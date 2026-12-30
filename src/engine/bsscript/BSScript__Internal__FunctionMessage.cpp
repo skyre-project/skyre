@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1414af3b0_obj_unk08) == 0x84, "Struct_1414af3b0_obj_
 namespace {
 // Struct_1414af3b0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414af3b0_obj {
-    char unk00;  // 00
+    char byteVal;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
     Struct_1414af3b0_obj_unk08* unk08;  // 08
     void* funcQuery;                    // 10  // src: FO4_PDB (confidence: medium) (BSScript::Internal::FunctionMessage::pFuncQuery)
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1414af4d0_refObj) == 0x10, "Struct_1414af4d0_refObj 
 namespace {
 // Struct_1414af4d0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414af4d0_record {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08
     void* funcQuery;                    // 10  // src: FO4_PDB (confidence: medium) (BSScript::Internal::FunctionMessage::pFuncQuery)
@@ -68,7 +68,7 @@ char BSScript__Internal__FunctionMessage::WriteMessage(BSMemStorage* storage /* 
     Struct_140ec2310* buf;  // src: GUESS (medium)
     Struct_140ec2310* buf2;  // src: GUESS (medium)
     char* dst;  // src: GUESS (medium)
-    byteVal = obj->unk00;
+    byteVal = obj->byteVal;
     if (storage->useStreamBuffer == 0 || storage->streamBuffer == nullptr) {
         if (storage->Write(1, &byteVal))
             goto L8;
@@ -127,7 +127,7 @@ bool BSScript__Internal__FunctionMessage::ReadMessage(BSMemStorage* stream /* sr
             readOk = true;
     }
 
-    record->unk00 = type;
+    record->type = type;
     uint32_t recordId = 0;  // src: GUESS (medium) (record id read from stream)
     // volatile: the swapped copy is kept in memory so the compiler does not fold the byte-swap path
     volatile uint32_t swapped_id = 0;

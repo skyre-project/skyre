@@ -37,7 +37,7 @@ struct Struct_140c5ba10_a2 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* parentName;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
@@ -99,7 +99,7 @@ extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* dat
     hkDataClassDict* obj = (hkDataClassDict*)alloc->blockAlloc(0x60);
     obj->memSize = 0x60;
     Struct_140c5ba10_v8* klass = (Struct_140c5ba10_v8*)hkDataClassDict_ctor(obj, dataWorldDict, cinfo->unk00, cinfo->unk08);
-    void* parentName = cinfo->unk10;
+    void* parentName = cinfo->parentName;
     if (parentName) {
         hkReferencedObject* parentClass = (hkReferencedObject*)hkCachedHashMap_getWithDefault(((Struct_140c5ba10_tracker*)dataWorldDict->tracker)->unk08, parentName, 0);
         if (parentClass)

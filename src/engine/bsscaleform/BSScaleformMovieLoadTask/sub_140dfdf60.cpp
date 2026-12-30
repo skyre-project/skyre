@@ -6,23 +6,23 @@ namespace {
 // Struct_140dfdf60_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfdf60_record {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* list;                        // 08  src: GUESS (low)
     unsigned short unk10;               // 10
     short unk12;                        // 12
     short unk14;                        // 14
     unsigned short unk16;               // 16
     unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short flags;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140dfdf60_record) == 0x20, "Struct_140dfdf60_record layout");
 }
 extern "C" unsigned __int64 sub_140dfdf60(__int64 unusedCtx /* src: GUESS (low) (never read in the body) */, Struct_140dfdf60_record* record /* src: GUESS (medium) */) {
-    unsigned short flags = record->unk1A;  // src: GUESS (high) (bit tests on +0x1a below)
+    unsigned short flags = record->flags;  // src: GUESS (high) (bit tests on +0x1a below)
     u64 hashBit = 0;  // src: GUESS (medium) (set to 1 only when both 0x80 flag bits are set)
     unsigned __int64 hash = 0;  // src: GUESS (medium) (accumulates the mixed field values)
     if ((flags & 0x40) != 0) {
-        unsigned int* list = (unsigned int*)record->unk08;  // src: GUESS (medium) (count stored in first dword)
+        unsigned int* list = (unsigned int*)record->list;  // src: GUESS (medium) (count stored in first dword)
         if (list) {
             unsigned int count = *list + 1;  // src: GUESS (medium) (element count including the header)
             unsigned __int64 byteVal;  // src: GUESS (low)

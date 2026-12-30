@@ -20,7 +20,7 @@ struct Struct_1405773c0_a1 {
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
     void* unk40;                        // 40
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int count;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1405773c0_a1) == 0x58, "Struct_1405773c0_a1 layout");
@@ -51,7 +51,7 @@ extern "C" void sub_1405773c0(Struct_1405773c0_a1* listOwner /* src: GUESS (medi
     LockGuard guard((char*)&listOwner->unk38);
 
     unsigned int idx = 0;
-    if (listOwner->unk50 > 0) {
+    if (listOwner->count > 0) {
         while (true) {
             char** arr = (char**)listOwner->unk40;
             Struct_1405773c0_elem* elem = (Struct_1405773c0_elem*)arr[idx];
@@ -67,7 +67,7 @@ extern "C" void sub_1405773c0(Struct_1405773c0_a1* listOwner /* src: GUESS (medi
                 break;
             }
             ++idx;
-            if (idx >= listOwner->unk50) {
+            if (idx >= listOwner->count) {
                 return;
             }
         }
@@ -77,14 +77,14 @@ extern "C" void sub_1405773c0(Struct_1405773c0_a1* listOwner /* src: GUESS (medi
             BSImageLoader_Entry_delete(elem, 1);
         }
 
-        unsigned int count = listOwner->unk50;
+        unsigned int count = listOwner->count;
         if (count == 1) {
             if (listOwner->unk40) {
-                listOwner->unk50 = 0;
+                listOwner->count = 0;
             }
         } else {
-            BSTArrayBase_MoveItems(&listOwner->unk50, (char*)listOwner->unk40, idx, idx + 1, count - idx - 1, 8);
-            --listOwner->unk50;
+            BSTArrayBase_MoveItems(&listOwner->count, (char*)listOwner->unk40, idx, idx + 1, count - idx - 1, 8);
+            --listOwner->count;
         }
     }
 }

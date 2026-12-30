@@ -144,14 +144,14 @@ namespace {
 // Struct_14155ca00_lightFrame: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155ca00_lightFrame {
     unsigned char _pad_0[0x48];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
+    float frameXx;                        // 48  src: GUESS (low)
+    float frameXy;                        // 4C  src: GUESS (low)
     unsigned char _pad_50[0x4];
-    float unk54;                        // 54
-    float unk58;                        // 58
+    float frameYx;                        // 54  src: GUESS (low)
+    float frameYy;                        // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
-    float unk60;                        // 60
-    float unk64;                        // 64
+    float frameZx;                        // 60  src: GUESS (low)
+    float frameZy;                        // 64  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14155ca00_lightFrame) == 0x68, "Struct_14155ca00_lightFrame layout");
 }
@@ -160,7 +160,7 @@ namespace {
 // Struct_14155cea0_sceneEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155cea0_sceneEntry {
     unsigned char _pad_0[0x118];
-    Struct_14155cea0_sceneNode* unk118;  // 118
+    Struct_14155cea0_sceneNode* sceneNode;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14155cea0_sceneEntry) == 0x120, "Struct_14155cea0_sceneEntry layout");
 }
@@ -169,7 +169,7 @@ namespace {
 // Struct_14155cea0_sceneNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155cea0_sceneNode {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* accumNode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14155cea0_sceneNode) == 0x20, "Struct_14155cea0_sceneNode layout");
 }
@@ -191,9 +191,9 @@ struct Struct_14155ca00_camera {
     unsigned char _pad_0[0x48];
     float unk48;  // 48
     unsigned char _pad_4C[0x20];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float posX;                        // 6C  src: GUESS (low)
+    float posY;                        // 70  src: GUESS (low)
+    float posZ;                        // 74  src: GUESS (low)
     unsigned char _pad_78[0xD8];
     unsigned unk150;  // 150
 };
@@ -410,12 +410,12 @@ void BSShadowLight::UpdateShadowMapCameras(float* target /* src: GUESS (low) */)
     slotBudget[3] = 0.0f;
     do {
         Struct_14155ca00_lightFrame* lightFrame = ((Struct_14155ca00_data*)this->shadowMapDataList.data)->unk40;  // src: GUESS (low)
-        float frameXx = lightFrame->unk48;  // src: GUESS (low)
-        float frameYx = lightFrame->unk54;  // src: GUESS (low)
-        float frameZx = lightFrame->unk60;  // src: GUESS (low)
-        float frameXy = lightFrame->unk4C;  // src: GUESS (low)
-        float frameYy = lightFrame->unk58;  // src: GUESS (low)
-        float frameZy = lightFrame->unk64;  // src: GUESS (low)
+        float frameXx = lightFrame->frameXx;  // src: GUESS (low)
+        float frameYx = lightFrame->frameYx;  // src: GUESS (low)
+        float frameZx = lightFrame->frameZx;  // src: GUESS (low)
+        float frameXy = lightFrame->frameXy;  // src: GUESS (low)
+        float frameYy = lightFrame->frameYy;  // src: GUESS (low)
+        float frameZy = lightFrame->frameZy;  // src: GUESS (low)
         Struct_14155ca00_slot* slot = (Struct_14155ca00_slot*)&((Struct_14155ca00_this_el*)this)[slotIndex];  // src: GUESS (high)
         if (slot->unk1A0 == nullptr) {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -442,9 +442,9 @@ void BSShadowLight::UpdateShadowMapCameras(float* target /* src: GUESS (low) */)
         float posX = ((NiAVObject*)entry)->worldBound.center.x - ((frameXx * scale) * 1.1f);  // src: GUESS (low)
         float posY = ((NiAVObject*)entry)->worldBound.center.y - ((frameYx * scale) * 1.1f);  // src: GUESS (low)
         float posZ = ((NiAVObject*)entry)->worldBound.center.z - ((frameZx * scale) * 1.1f);  // src: GUESS (low)
-        camera->unk6C = posX;
-        camera->unk70 = posY;
-        camera->unk74 = posZ;
+        camera->posX = posX;
+        camera->posY = posY;
+        camera->posZ = posZ;
         float cross3 = frameZy * frameYx - frameYy * frameZx;  // src: GUESS (low)
         float cross2 = frameZx * frameXy - frameXx * frameZy;  // src: GUESS (low)
         float cross1 = frameYy * frameXx - frameXy * frameYx;  // src: GUESS (low)
@@ -544,8 +544,8 @@ void BSShadowLight::ProcessCullingPasses(void* ctxSrc__p, uint32_t* counter /* s
     } else {
         // no list: dispatch once against the scene accumulation node
         Struct_14155cea0_sceneEntry* sceneEntry = (Struct_14155cea0_sceneEntry*)g_pMainShadowSceneNode[*(int32_t*)&this->sceneGraphIndex];  // src: GUESS (low)
-        Struct_14155cea0_sceneNode* sceneNode = sceneEntry->unk118;  // src: GUESS (low)
-        RefObj* accumNode = (RefObj*)sceneNode->unk18;  // src: GUESS (low)
+        Struct_14155cea0_sceneNode* sceneNode = sceneEntry->sceneNode;  // src: GUESS (low)
+        RefObj* accumNode = (RefObj*)sceneNode->accumNode;  // src: GUESS (low)
         int32_t accumCount = this->sceneAccumArray.size;  // src: GUESS (medium)
         if (accumCount != 0) {
             accumNode = nullptr;

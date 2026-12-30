@@ -45,7 +45,7 @@ namespace {
 // Struct_1410d3b80_tlsTimer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d3b80_tlsTimer {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -56,7 +56,7 @@ namespace {
 // Struct_1410d3b80_tlsTimerEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d3b80_tlsTimerEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -93,11 +93,11 @@ extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A,
 
 extern "C" void sub_1410d3b80(hkpHeightFieldAgent* agent /* src: GUESS (medium) */, hkpCdBody* cdBodyOne /* src: GUESS (medium) */, hkpCdBody* cdBodyTwo /* src: GUESS (medium) */, hkpProcessCollisionInput* collInput /* src: GUESS (medium) */, hkpProcessCollisionOutput* collOutput /* src: GUESS (medium) */) {
     Struct_1410d3b80_tlsTimer* tlsTimer = (Struct_1410d3b80_tlsTimer*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d3b80_curTimer* curTimer = (Struct_1410d3b80_curTimer*)tlsTimer->unk08;
+    Struct_1410d3b80_curTimer* curTimer = (Struct_1410d3b80_curTimer*)tlsTimer->timer;
     if ((uint64_t)curTimer < tlsTimer->unk18) {
         curTimer->unk00 = str_TtHeightField;
         curTimer->unk08 = __rdtsc();
-        tlsTimer->unk08 = (uint64_t)&curTimer->unk10;
+        tlsTimer->timer = (uint64_t)&curTimer->unk10;
     }
 
     uintptr_t bodyA = (uintptr_t)cdBodyOne->shape;
@@ -231,10 +231,10 @@ extern "C" void sub_1410d3b80(hkpHeightFieldAgent* agent /* src: GUESS (medium) 
     }
 
     Struct_1410d3b80_tlsTimerEnd* tlsTimerEnd = (Struct_1410d3b80_tlsTimerEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d3b80_curTimerEnd* curTimerEnd = (Struct_1410d3b80_curTimerEnd*)tlsTimerEnd->unk08;
+    Struct_1410d3b80_curTimerEnd* curTimerEnd = (Struct_1410d3b80_curTimerEnd*)tlsTimerEnd->timerEnd;
     if ((uint64_t)curTimerEnd < tlsTimerEnd->unk18) {
         curTimerEnd->unk00 = str_Et;
         curTimerEnd->unk08 = __rdtsc();
-        tlsTimerEnd->unk08 = (uint64_t)&curTimerEnd->unk10;
+        tlsTimerEnd->timerEnd = (uint64_t)&curTimerEnd->unk10;
     }
 }

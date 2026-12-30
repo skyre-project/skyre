@@ -42,7 +42,7 @@ namespace {
 // Struct_140dc7aa0_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc7aa0_array {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc7aa0_array) == 0x10, "Struct_140dc7aa0_array layout");
 }
@@ -68,7 +68,7 @@ extern "C" long long sub_140dc7aa0(long long* owner /* src: GUESS (low) */, Stru
     entry = (Struct_140dc7aa0_entry*)GASFunctionRefBase_ForEachChild_GC_15850(owner + 0x1E, (long long)ctx);  // src: GUESS (low)
     array = (Struct_140dc7aa0_array*)((Struct_140dc7aa0_a0*)owner)->unk108;
     if (array) {
-        count = array->unk08;
+        count = array->count;
         for (index = 0; index < count; ++index) {
             entry = (Struct_140dc7aa0_entry*)((long long*)(*(long long*)((Struct_140dc7aa0_a0*)owner)->unk108))[index];
             if (entry) {

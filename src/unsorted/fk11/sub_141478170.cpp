@@ -35,7 +35,7 @@ struct Struct_141478170_a2 {
     unsigned long long unkE0;           // E0
     unsigned char unkE8;                // E8
     unsigned char _pad_E9[0x14F];
-    int unk238;  // 238
+    int type;  // 238  src: GUESS (low)
     unsigned char _pad_23C[0x4];
 };
 static_assert(sizeof(Struct_141478170_a2) == 0x240, "Struct_141478170_a2 layout");
@@ -91,7 +91,7 @@ extern "C" void sub_141478170(char* jsonObject /* src: GUESS (low) */, Struct_14
         return;
 
     int type = (int)(intptr_t)details;
-    record->unk238 = type;
+    record->type = type;
 
     if (type == 0) {
         memset(record, 0, 0x238);

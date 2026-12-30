@@ -18,7 +18,7 @@ namespace {
 struct Struct_140586b90_node {
     unsigned char _pad_0[0x8];
     Struct_140586b90_parent* unk08;     // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
     Struct_140586b90_unk40* unk40;  // 40
 };
@@ -48,7 +48,7 @@ namespace {
 // Struct_140586b90_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140586b90_parent {
     unsigned char _pad_0[0x8];
-    Struct_140586b90_parent* unk08;     // 08
+    Struct_140586b90_parent* next;     // 08  src: GUESS (medium)
     void* unk10;                        // 10
     unsigned char _pad_18[0x1];
     char unk19;  // 19
@@ -78,19 +78,19 @@ extern "C" void sub_140586b90(Opaque_140586b90_ctx* ctx /* src: GUESS (low) */) 
             BSTArray_FindOrAppendKey(ctx, &node->unk40);
             head = (char*)g_pNode;
         }
-        Struct_140586b90_right* right = (Struct_140586b90_right*)node->unk10;  // src: GUESS (medium)
+        Struct_140586b90_right* right = (Struct_140586b90_right*)node->next;  // src: GUESS (medium)
         if (right->unk19) {
             Struct_140586b90_parent* parent = node->unk08;  // src: GUESS (medium)
             while (!parent->unk19) {
                 if ((char*)node != (char*)parent->unk10)
                     break;
                 node = (Struct_140586b90_node*)parent;
-                parent = parent->unk08;
+                parent = parent->next;
             }
             node = (Struct_140586b90_node*)parent;
         } else {
             Struct_140586b90_left* left = right->unk00;  // src: GUESS (medium)
-            for (node = (Struct_140586b90_node*)node->unk10; !left->unk19; left = left->unk00)
+            for (node = (Struct_140586b90_node*)node->next; !left->unk19; left = left->unk00)
                 node = (Struct_140586b90_node*)left;
         }
     }

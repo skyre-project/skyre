@@ -6,7 +6,7 @@ namespace {
 // Struct_1410b33b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b33b0_self {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* backend;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b33b0_self) == 0x2A0, "Struct_1410b33b0_self layout");
 }
@@ -22,7 +22,7 @@ struct Struct_1410b33b0_backend {
 static_assert(sizeof(Struct_1410b33b0_backend) == 0x18, "Struct_1410b33b0_backend layout");
 }
 extern "C" unsigned long long sub_1410b33b0(Struct_1410b33b0_self* self /* src: GUESS (low) */, u64* outQword /* src: GUESS (medium) */) {
-    Struct_1410b33b0_backend* backend = (Struct_1410b33b0_backend*)self->unk298;  // src: GUESS (low) object at self+0x298, type unknown
+    Struct_1410b33b0_backend* backend = (Struct_1410b33b0_backend*)self->backend;  // src: GUESS (low) object at self+0x298, type unknown
     int size = 4;  // src: GUESS (medium) in/out byte count passed to callee
     unsigned int value;  // src: GUESS (medium) value read back by callee
     backend->unk08 += (((int (*)(void*, unsigned int*, unsigned int, int*, int))backend->unk10))(backend, &value, 4, &size, 1);

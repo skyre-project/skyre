@@ -11,7 +11,7 @@ namespace {
 // Struct_140346800_headNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140346800_headNode {
     void* unk00;                        // 00
-    Struct_140346800_headNode* unk08;   // 08
+    Struct_140346800_headNode* next;   // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140346800_headNode) == 0x10, "Struct_140346800_headNode layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140346800_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140346800_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* headNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140346800_self) == 0x10, "Struct_140346800_self layout");
 }
@@ -31,18 +31,18 @@ extern "C" void sub_140346800(Struct_140346800_headNode* a1) throw(...);
 extern "C" void sub_140346800(Struct_140346800_headNode* listHead /* src: GUESS (medium) */) throw(...) {
     Struct_140346800_self* self = (Struct_140346800_self*)listHead;
     Opaque_140346800_link* link = 0;  // src: GUESS (medium) last unlinked link address, returned to caller
-    Struct_140346800_headNode* node = (Struct_140346800_headNode*)self->unk08;  // src: GUESS (medium) current node in the chain
+    Struct_140346800_headNode* node = (Struct_140346800_headNode*)self->headNode;  // src: GUESS (medium) current node in the chain
     if (node) {
         do {
-            link = (Opaque_140346800_link*)((char*)&node->unk08);
-            node = node->unk08;
+            link = (Opaque_140346800_link*)((char*)&node->next);
+            node = node->next;
             *(void**)link = 0;
-            Struct_140346800_headNode* headNode = (Struct_140346800_headNode*)self->unk08;  // src: GUESS (medium) head node to free
+            Struct_140346800_headNode* headNode = (Struct_140346800_headNode*)self->headNode;  // src: GUESS (medium) head node to free
             if (headNode) {
                 CallNoexcept(sub_140346800, headNode);
                 CallNoexcept(operator_delete_sized, (void*)(headNode), 16);
             }
-            self->unk08 = node;
+            self->headNode = node;
         } while (node);
         self->unk00 = 0;
     } else {

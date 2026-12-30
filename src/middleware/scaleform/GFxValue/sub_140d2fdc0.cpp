@@ -116,7 +116,7 @@ namespace {
 struct Struct_140d2fdc0_slot {
     unsigned char _pad_0[0x10];
     long long unk10;                     // 10
-    Struct_140d2fdc0_slot_unk18* unk18;  // 18
+    Struct_140d2fdc0_slot_unk18* valNode;  // 18  src: GUESS (low)
     unsigned char unk20;                 // 20
     unsigned char _pad_21[0x7];
 };
@@ -127,7 +127,7 @@ namespace {
 // Struct_140d2fdc0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2fdc0_t {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long mask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2fdc0_t) == 0x10, "Struct_140d2fdc0_t layout");
 }
@@ -155,7 +155,7 @@ extern "C" long long* sub_140d2fdc0(void** table /* src: GUESS (low) */, long lo
 
     t = (Struct_140d2fdc0_t*)*table;
     if (t) {
-        mask = t->unk08;
+        mask = t->mask;
         if (5ULL * t->unk00 <= 4ULL * mask + 4ULL)
             goto L6;
         n = 2ULL * mask + 2ULL;
@@ -172,7 +172,7 @@ L6:
     if (cur == -2) {
         slot->unk10 = -1;
         valNode = (Struct_140d2fdc0_v21*)*(long long*)entryRec->unk00;
-        *(long long*)&slot->unk18 = (long long)valNode;
+        *(long long*)&slot->valNode = (long long)valNode;
         ++valNode->unk10;
         result = (Struct_140d2fdc0_result*)entryRec->unk08;
         slot->unk20 = result->unk00;
@@ -183,19 +183,19 @@ L6:
             j = hv & (j + 1);
         } while (((Struct_140d2fdc0_base_el*)base)[j].unk10 != -2);
         pb = (Struct_140d2fdc0_pb*)((Struct_140d2fdc0_base_el*)base)[j].unk00;
-        unsigned long long home = (unsigned long long)slot->unk18->unk14 & hv;
+        unsigned long long home = (unsigned long long)slot->valNode->unk14 & hv;
         if (home == idx) {
             pb->unk10 = cur;
-            Struct_140d2fdc0_ov* ov = (Struct_140d2fdc0_ov*)slot->unk18;
+            Struct_140d2fdc0_ov* ov = (Struct_140d2fdc0_ov*)slot->valNode;
             pb->unk18 = (long long)ov;
             ++ov->unk10;
             pb->unk20 = slot->unk20;
             nv = (Struct_140d2fdc0_nv*)*(long long*)entryRec->unk00;
             ++nv->unk10;
-            ob = (Struct_140d2fdc0_ob*)slot->unk18;
+            ob = (Struct_140d2fdc0_ob*)slot->valNode;
             if (--ob->unk10 == 0)
                 GASStringNode_ReleaseNode((Obj*)ob);
-            *(long long*)&slot->unk18 = (long long)nv;
+            *(long long*)&slot->valNode = (long long)nv;
             result = (Struct_140d2fdc0_result*)entryRec->unk08;
             slot->unk20 = result->unk00;
             slot->unk10 = j;
@@ -207,17 +207,17 @@ L6:
                 link = (unsigned long long*)((Struct_140d2fdc0_base_el_2*)base)[*link].unk10;
             }
             pb->unk10 = cur;
-            Struct_140d2fdc0_ov* ov = (Struct_140d2fdc0_ov*)slot->unk18;
+            Struct_140d2fdc0_ov* ov = (Struct_140d2fdc0_ov*)slot->valNode;
             pb->unk18 = (long long)ov;
             ++ov->unk10;
             pb->unk20 = slot->unk20;
             *link = j;
             nv = (Struct_140d2fdc0_nv*)*(long long*)entryRec->unk00;
             ++nv->unk10;
-            ob = (Struct_140d2fdc0_ob*)slot->unk18;
+            ob = (Struct_140d2fdc0_ob*)slot->valNode;
             if (--ob->unk10 == 0)
                 GASStringNode_ReleaseNode((Obj*)ob);
-            *(long long*)&slot->unk18 = (long long)nv;
+            *(long long*)&slot->valNode = (long long)nv;
             result = (Struct_140d2fdc0_result*)entryRec->unk08;
             slot->unk20 = result->unk00;
             slot->unk10 = -1;

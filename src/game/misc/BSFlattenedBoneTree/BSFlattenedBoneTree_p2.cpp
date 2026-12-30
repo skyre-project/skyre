@@ -83,7 +83,7 @@ namespace {
 // Struct_140ef4e10_boneEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef4e10_boneEntry {
     unsigned char _pad_0[0x70];
-    long long unk70;  // 70
+    long long nodeData;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef4e10_boneEntry) == 0x78, "Struct_140ef4e10_boneEntry layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_140ef4e10_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef4e10_owner {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int count;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef4e10_owner) == 0x5C, "Struct_140ef4e10_owner layout");
 }
@@ -110,7 +110,7 @@ struct Struct_140ef4f50_entry {
     unsigned int unk58;                 // 58
     unsigned int unk5C;                 // 5C
     unsigned int unk60;                 // 60
-    float unk64;                        // 64
+    float scale;                        // 64  src: GUESS (low)
     unsigned short unk68;               // 68
     unsigned char _pad_6A[0x6];
 };
@@ -189,8 +189,8 @@ namespace {
 // Struct_140ef4a40_chainNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef4a40_chainNode {
     long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long index;                    // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef4a40_chainNode) == 0x18, "Struct_140ef4a40_chainNode layout");
 }
@@ -213,7 +213,7 @@ struct Struct_140ef4af0_record {
     int unk58;                          // 58
     int unk5C;                          // 5C
     int unk60;                          // 60
-    int unk64;                          // 64
+    int scale;                          // 64  src: GUESS (medium)
     short unk68;                        // 68
     unsigned char _pad_6A[0x6];
     void* unk70;                        // 70
@@ -245,7 +245,7 @@ struct Struct_140ef4f50_computed {
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
     unsigned int unk2C;                 // 2C
-    float unk30;                        // 30
+    float scale;                        // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140ef4f50_computed) == 0x38, "Struct_140ef4f50_computed layout");
@@ -260,7 +260,7 @@ struct Struct_140ef4f50_linkedNode {
     unsigned int unkA0;                 // A0
     unsigned int unkA4;                 // A4
     unsigned int unkA8;                 // A8
-    float unkAC;                        // AC
+    float scale;                        // AC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef4f50_linkedNode) == 0xB0, "Struct_140ef4f50_linkedNode layout");
 }
@@ -478,10 +478,10 @@ int BSFlattenedBoneTree::GetBoneIndex(Struct_14069e080* key /* src: GUESS (mediu
         Struct_140ef4a40_chainNode* chainNode = (Struct_140ef4a40_chainNode*)&((Struct_140ef4a40_unk10_el*)bucketArray)[bucketIndex];  // src: GUESS (medium) (current chain node)
         if (((Struct_140ef4a40_unk10_el*)bucketArray)[bucketIndex].unk10 != 0) {
             while (chainNode->unk00 != (long long)key->unk00) {
-                chainNode = (Struct_140ef4a40_chainNode*)chainNode->unk10;
+                chainNode = (Struct_140ef4a40_chainNode*)chainNode->next;
                 if ((long long*)chainNode == (long long*)this->boneMap.sentinel) return -1;
             }
-            int storedIndex = (int)chainNode->unk08;  // src: GUESS (medium) (index stored with matching key)
+            int storedIndex = (int)chainNode->index;  // src: GUESS (medium) (index stored with matching key)
             if (-1 < storedIndex) {
                 result = -1;
                 if (storedIndex < (int)this->numBones) result = storedIndex;
@@ -524,7 +524,7 @@ NiNode* BSFlattenedBoneTree::GetOrCreateBoneNode(int recordIndex /* src: GUESS (
     *(int*)&boneObj->world.translate.x = record->unk58;
     *(int*)&boneObj->world.translate.y = record->unk5C;
     *(int*)&boneObj->world.translate.z = record->unk60;
-    *(int*)&boneObj->world.scale = record->unk64;
+    *(int*)&boneObj->world.scale = record->scale;
     return (NiNode*)boneObj;  // src: GUESS (low)
 }
 
@@ -551,7 +551,7 @@ void BSFlattenedBoneTree::FillSkinSlotTables(long long* slots /* src: GUESS (med
     long long entries = (long long)source->unk28;  // src: GUESS (low)
     if (!entries)
         return;
-    unsigned count = owner->unk58;  // src: GUESS (low)
+    unsigned count = owner->count;  // src: GUESS (low)
     if (!count)
         return;
     s64 remaining = count;  // src: GUESS (medium)
@@ -562,7 +562,7 @@ void BSFlattenedBoneTree::FillSkinSlotTables(long long* slots /* src: GUESS (med
             int boneIndex = this->GetBoneIndex((Struct_14069e080*)(entry + 0x10));  // src: GUESS (medium)
             if (boneIndex >= 0) {
                 Struct_140ef4e10_boneEntry* boneEntry = (Struct_140ef4e10_boneEntry*)((char*)this->boneEntries + ((long long)boneIndex << 7));  // src: GUESS (medium)
-                long long nodeData = boneEntry->unk70;  // src: GUESS (low)
+                long long nodeData = boneEntry->nodeData;  // src: GUESS (low)
                 *(long long*)(byteOffset + slots[5]) = 0;
                 char* slotValue = (char*)(nodeData + 0x48);  // src: GUESS (low)
                 if (!nodeData)
@@ -599,7 +599,7 @@ unsigned long long BSFlattenedBoneTree::UpdateBoneArray() {
                 entry->unk5C = linkedNode->unkA4;
                 result = linkedNode->unkA8;
                 entry->unk60 = (unsigned int)result;
-                scale = linkedNode->unkAC;
+                scale = linkedNode->scale;
             } else {
                 short parent = entry->unk68;  // src: GUESS (medium) parent entry index, <0 = root
                 char* parentXform;  // src: GUESS (medium) parent transform source (root = this->world)
@@ -616,10 +616,10 @@ unsigned long long BSFlattenedBoneTree::UpdateBoneArray() {
                 entry->unk5C = computed->unk28;
                 result = computed->unk2C;
                 entry->unk60 = (unsigned int)result;
-                scale = computed->unk30;
+                scale = computed->scale;
             }
             i += 0x80;
-            entry->unk64 = scale;
+            entry->scale = scale;
             --n;
         } while (n);
     }

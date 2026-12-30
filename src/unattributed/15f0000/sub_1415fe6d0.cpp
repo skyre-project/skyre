@@ -26,7 +26,7 @@ namespace {
 // Struct_1415fe6d0_child2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fe6d0_child2 {
     void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    unsigned char negative;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1415fe6d0_child2) == 0x10, "Struct_1415fe6d0_child2 layout");
@@ -40,7 +40,7 @@ struct Struct_1415fe6d0_self {
     float unk70;                        // 70
     float unk74;                        // 74
     unsigned int unk78;                 // 78
-    unsigned int unk7C;                 // 7C
+    unsigned int flags;                 // 7C  src: GUESS (low)
     unsigned long long unk80;           // 80
     unsigned char _pad_88[0x28];
     Struct_1415fe6d0_child* unkB0;  // B0
@@ -74,7 +74,7 @@ extern "C" void** sub_1415fe6d0(Struct_1415fe6d0_self* self /* src: GUESS (mediu
         self->unk80 = 0;
         self->unk70 = prevValue;
         self->unk74 = target;
-        self->unk7C = flags;
+        self->flags = flags;
         self->unk78 = 1;
     }
     // Child at +0xb0: if it is the default vtable, flag it directly; otherwise call its vfunc.
@@ -90,6 +90,6 @@ extern "C" void** sub_1415fe6d0(Struct_1415fe6d0_self* self /* src: GUESS (mediu
     unsigned char negative = !(target >= 0.0f);  // src: GUESS (medium)
     if (ret != (void**)UI_Button3_vftable)
         return ((VFnRet)ret[5])(child2, negative);
-    child2->unk08 = negative;
+    child2->negative = negative;
     return ret;  // src: GUESS (low)
 }

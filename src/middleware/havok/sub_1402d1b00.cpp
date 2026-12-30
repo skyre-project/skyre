@@ -25,7 +25,7 @@ namespace {
 struct Struct_1402d1b00_v3 {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* refObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d1b00_v3) == 0x18, "Struct_1402d1b00_v3 layout");
 }
@@ -43,7 +43,7 @@ extern "C" void** sub_1402d1b00(bhkEntityListener* self) {
         if ((char*)next != (char*)unk10) {
             do {
                 unk00 = next->unk00;
-                NiRefObject* refObject = (NiRefObject*)next->unk10;
+                NiRefObject* refObject = (NiRefObject*)next->refObject;
                 if (refObject && _InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1)
                     refObject->DeleteThis();
                 if (MemoryManager_Instance_uiinitFence != 2)

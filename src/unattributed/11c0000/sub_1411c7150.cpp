@@ -9,9 +9,9 @@ namespace {
 // Struct_1411c7150_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c7150_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elements;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411c7150_self) == 0x20, "Struct_1411c7150_self layout");
@@ -19,15 +19,15 @@ static_assert(sizeof(Struct_1411c7150_self) == 0x20, "Struct_1411c7150_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_1411c7150(Struct_1411c7150_self* self, int index /* src: GUESS (low) */, int removeCount /* src: GUESS (medium) */) {
-    int count = self->unk18;  // src: GUESS (medium)
-    int* countPtr = &self->unk18;  // src: GUESS (medium)
-    Opaque_1411c7150_elements* elements = (Opaque_1411c7150_elements*)self->unk08;  // src: GUESS (medium)
+    int count = self->count;  // src: GUESS (medium)
+    int* countPtr = &self->count;  // src: GUESS (medium)
+    Opaque_1411c7150_elements* elements = (Opaque_1411c7150_elements*)self->elements;  // src: GUESS (medium)
     if (removeCount == count) {
         if (elements)
             *countPtr = 0;
     } else {
         // Compact the array: move the tail down over the removed range, then shrink the count.
-        BSTArrayBase_MoveItems(&self->unk18, elements, index, index + removeCount, count - index - removeCount, 0x18);
+        BSTArrayBase_MoveItems(&self->count, elements, index, index + removeCount, count - index - removeCount, 0x18);
         *countPtr -= removeCount;
     }
 }

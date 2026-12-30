@@ -64,7 +64,7 @@ struct Struct_1404ffd40_target {
     unsigned char _pad_0[0x1A];
     unsigned char unk1A;  // 1A
     unsigned char _pad_1B[0x35];
-    float unk50;  // 50
+    float angle;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ffd40_target) == 0x54, "Struct_1404ffd40_target layout");
 }
@@ -193,7 +193,7 @@ extern "C" bool sub_1404ffd40(Struct_1404ffd40_path* self, Struct_1404ffd40_path
     float radius = self->unk00->unkC0;  // src: GUESS (medium)
     float angle = ((Struct_1404ffd40_DAT_14331c458*)NiPoint3_ZERO)->unk08;  // src: GUESS (medium)
     if (target) {
-        angle = target->unk50;
+        angle = target->angle;
         Actor* actor = (Actor*)(target->unk1A == 0x3e ? (char*)target : nullptr);  // src: GUESS (medium)
         if (actor) {
             if ((actor->actorState1.lifeState & 0x1c0000u) == 0xc0000u) formType = 0x59;

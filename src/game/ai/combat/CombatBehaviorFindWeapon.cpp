@@ -465,7 +465,7 @@ struct Struct_140876dd0_dest {
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* ref;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140876dd0_dest) == 0x38, "Struct_140876dd0_dest layout");
 }
@@ -474,7 +474,7 @@ namespace {
 struct Struct_140876dd0_req {
     long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    Struct_140876dd0_refObj* unk18;  // 18
+    Struct_140876dd0_refObj* ref;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140876dd0_req) == 0x20, "Struct_140876dd0_req layout");
 }
@@ -528,8 +528,8 @@ void CombatBehaviorFindWeapon::Enter() {
 void CombatBehaviorFindWeapon::Update() {
     SKD_FN(140876dd0);
     Struct_140876dd0_req* req /* src: GUESS (medium) */ = (Struct_140876dd0_req*)this;
-    CombatPath_Update(req->unk18);  // CombatBehaviorTreeNodeObjectBase::Update
-    Struct_140876dd0_refObj* refObj = req->unk18;  // src: GUESS (medium)
+    CombatPath_Update(req->ref);  // CombatBehaviorTreeNodeObjectBase::Update
+    Struct_140876dd0_refObj* refObj = req->ref;  // src: GUESS (medium)
     unsigned int kind = refObj->unk14;  // src: GUESS (medium)
     unsigned int kindIdx = kind - 4;  // src: GUESS (low)
     if (kindIdx <= 1) {
@@ -548,7 +548,7 @@ void CombatBehaviorFindWeapon::Update() {
                                                 (unsigned long long)*((unsigned int*)&slotPair + 2));
             else
                 dest = 0;
-            unsigned int index = CombatPathUtilities_GetGoalIndex((CombatPathT*)req->unk18);  // CombatController::GetMultiGoalPathingRequest
+            unsigned int index = CombatPathUtilities_GetGoalIndex((CombatPathT*)req->ref);  // CombatController::GetMultiGoalPathingRequest
             unsigned long long recOffset = 0x38ULL * index;  // src: GUESS (medium)
             // copy the 0x38-byte record into the slot
             dest->unk00 = *(unsigned int*)(recOffset + req->unk00);
@@ -558,12 +558,12 @@ void CombatBehaviorFindWeapon::Update() {
             dest->unk20 = *(unsigned long long*)(recOffset + req->unk00 + 0x20);
             dest->unk28 = *(unsigned int*)(recOffset + req->unk00 + 0x28);
             // swap the refcounted ref held at +0x30
-            NiRefObject* oldRef = (NiRefObject*)dest->unk30;  // src: GUESS (medium)
-            volatile long* newRef = (volatile long*)req->unk18;  // src: GUESS (medium)
+            NiRefObject* oldRef = (NiRefObject*)dest->ref;  // src: GUESS (medium)
+            volatile long* newRef = (volatile long*)req->ref;  // src: GUESS (medium)
             if ((volatile long*)oldRef != newRef) {
                 if (newRef)
                     _InterlockedIncrement(newRef + 2);
-                *(volatile long**)&dest->unk30 = newRef;
+                *(volatile long**)&dest->ref = newRef;
                 if (oldRef) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                         oldRef->DeleteThis();

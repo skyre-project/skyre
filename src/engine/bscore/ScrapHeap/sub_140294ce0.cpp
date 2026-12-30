@@ -19,7 +19,7 @@ namespace {
 // Struct_140294ce0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140294ce0_head {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140294ce0_head) == 0x18, "Struct_140294ce0_head layout");
 }
@@ -142,7 +142,7 @@ extern "C" u64* sub_140294ce0(clib::BSTScatterTableBody* table /* src: GUESS (me
                     }
                 } else {
                     Struct_140294ce0_walk* walk;  // src: GUESS (medium)
-                    for (walk = (Struct_140294ce0_walk*)head->unk10; (unsigned*)walk != &bucket->unk00; walk = (Struct_140294ce0_walk*)walk->unk10)
+                    for (walk = (Struct_140294ce0_walk*)head->freeNode; (unsigned*)walk != &bucket->unk00; walk = (Struct_140294ce0_walk*)walk->unk10)
                         head = (Struct_140294ce0_head*)walk;
                     if (freeNode) {
                         copy16(freeNode, bucket);
@@ -151,7 +151,7 @@ extern "C" u64* sub_140294ce0(clib::BSTScatterTableBody* table /* src: GUESS (me
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();
                     }
-                    head->unk10 = (char*)freeNode;
+                    head->freeNode = (char*)freeNode;
                     copy16(bucket, oldNode);
                     bucket->unk10 = (u64)table->sentinel;
                 }

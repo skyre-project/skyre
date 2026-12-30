@@ -88,7 +88,7 @@ struct Opaque_1415c1cc0_extraArg;
 namespace {
 // Struct_141604460_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141604460_target {
-    Struct_141604460_handler* unk00;  // 00
+    Struct_141604460_handler* handler;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;                          // 0C
     int unk10;                          // 10
@@ -370,8 +370,8 @@ void** Options::Update_141604460(float f /* src: GUESS (low) scale passed to eac
         packed[1] = c4;
         packed[2] = c5;
         packed[3] = c6;
-        Struct_141604460_handler* handler = target->unk00;  // src: GUESS (medium) vtable of target
-        if ((void**)target->unk00 != (void**)UI_image3_vftable) {
+        Struct_141604460_handler* handler = target->handler;  // src: GUESS (medium) vtable of target
+        if ((void**)target->handler != (void**)UI_image3_vftable) {
             return (*(void** (**)(void*, int*))handler->unk40)(target, packed);
         }
         // Default vtable: write the fields directly into target.

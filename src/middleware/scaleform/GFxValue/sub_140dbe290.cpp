@@ -18,7 +18,7 @@ struct Struct_140dbe290_self {
     unsigned char _pad_0[0x70];
     unsigned char unk70[0x18];           // 70  src: SHAPE (embedded object: address only)
     unsigned char unk88[0x18];           // 88  src: SHAPE (embedded object: address only)
-    Struct_140dbe290_self_unkA0* unkA0;  // A0
+    Struct_140dbe290_self_unkA0* table;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbe290_self) == 0xA8, "Struct_140dbe290_self layout");
 }
@@ -33,12 +33,12 @@ extern "C" char sub_140dbe290(Struct_140dbe290_self* self, GRefCountCollector_32
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk70, (char*)pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk88, (char*)pool);
-    char* arr = (char*)self->unkA0;
+    char* arr = (char*)self->table;
     if (arr) {
-        unsigned long long n = self->unkA0->unk08;
+        unsigned long long n = self->table->unk08;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
-                char* tbl = (char*)self->unkA0;
+                char* tbl = (char*)self->table;
                 Struct_140dbe1d0* e = (Struct_140dbe1d0*)((char**)(*(char**)tbl))[i];
                 if (e) {
                     if ((--e->unk10) & 0x3ffffff) {

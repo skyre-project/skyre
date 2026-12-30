@@ -18,7 +18,7 @@ namespace {
 // Struct_140d39e90_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d39e90_v6 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* perspectiveMatrix;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d39e90_v6) == 0x20, "Struct_140d39e90_v6 layout");
 }
@@ -66,7 +66,7 @@ extern "C" long long sub_140d39e90(GFxCharacter* character) {
     } else {
         perspectiveState = (Struct_140d39e90_v6*)(*(void*(__fastcall**)(void*, int))(r->unk10 + 0x18))(&r->unk10, 1);
         if (perspectiveState) {
-            perspectiveMatrix = (char*)perspectiveState->unk18;
+            perspectiveMatrix = (char*)perspectiveState->perspectiveMatrix;
             if (perspectiveMatrix)
                 RefCountImpl_AddRef(perspectiveMatrix);
         } else {

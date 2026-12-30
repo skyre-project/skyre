@@ -52,7 +52,7 @@ namespace {
 // Struct_140d06040_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d06040_v14 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long sizeMask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d06040_v14) == 0x10, "Struct_140d06040_v14 layout");
 }
@@ -61,8 +61,8 @@ namespace {
 // Struct_140d06040_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d06040_v20 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    unsigned long long unk18;           // 18
+    long long freeIndex;                    // 10  src: GUESS (low)
+    unsigned long long slotIndex;           // 18  src: GUESS (low)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d06040_v20) == 0x28, "Struct_140d06040_v20 layout");
@@ -157,7 +157,7 @@ extern "C" void sub_140d06040(long long* self, void* tableArg /* src: GUESS (med
     Struct_140d06040_v14* tableData = (Struct_140d06040_v14*)*self;
     unsigned long long newCapacity;
     if (tableData) {
-        unsigned long long sizeMask = tableData->unk08;
+        unsigned long long sizeMask = tableData->sizeMask;
         if (5 * tableData->unk00 <= 4 * sizeMask + 4) {
             goto place;
         }
@@ -173,11 +173,11 @@ place:
     unsigned long long slotIndex = keyHash & hashMask;
     Struct_140d06040_v19* saved = (Struct_140d06040_v19*)*self;
     Struct_140d06040_v20* unk00 = (Struct_140d06040_v20*)((Struct_140d06040_v19_el*)saved)[slotIndex].unk00;
-    long long unk10 = unk00->unk10;
+    long long unk10 = unk00->freeIndex;
     if (unk10 == -2) {
-        unk00->unk10 = -1;
+        unk00->freeIndex = -1;
         __m128i keyCopy = _mm_loadu_si128(key);
-        unk00->unk18 = slotIndex;
+        unk00->slotIndex = slotIndex;
         _mm_storeu_si128((__m128i*)&unk00->unk20, keyCopy);
         return;
     }
@@ -187,15 +187,15 @@ place:
         freeIndex = saved->unk08 & (freeIndex + 1);
     } while (((Struct_140d06040_v19_el*)saved)[freeIndex].unk10 != -2);
 
-    unsigned long long unk18 = unk00->unk18;
+    unsigned long long unk18 = unk00->slotIndex;
     Struct_140d06040_v26* freeEntry = (Struct_140d06040_v26*)((Struct_140d06040_v19_el*)saved)[freeIndex].unk00;
     if (unk18 == slotIndex) {
         freeEntry->unk10 = unk10;
-        freeEntry->unk18 = unk00->unk18;
+        freeEntry->unk18 = unk00->slotIndex;
         _mm_storeu_si128((__m128i*)&freeEntry->unk20, _mm_loadu_si128((const __m128i*)&unk00->unk20));
         __m128i replacedKey = _mm_loadu_si128(key);
-        unk00->unk10 = freeIndex;
-        unk00->unk18 = slotIndex;
+        unk00->freeIndex = freeIndex;
+        unk00->slotIndex = slotIndex;
         _mm_storeu_si128((__m128i*)&unk00->unk20, replacedKey);
     } else {
         unsigned long long* chainLink = (unsigned long long*)(&((Struct_140d06040_v19_el*)saved)[unk18].unk10);
@@ -203,12 +203,12 @@ place:
             chainLink = (unsigned long long*)(&((Struct_140d06040_v19_el*)saved)[i].unk10);
         }
         freeEntry->unk10 = unk10;
-        freeEntry->unk18 = unk00->unk18;
+        freeEntry->unk18 = unk00->slotIndex;
         _mm_storeu_si128((__m128i*)&freeEntry->unk20, _mm_loadu_si128((const __m128i*)&unk00->unk20));
         *chainLink = freeIndex;
         __m128i chainedKey = _mm_loadu_si128(key);
-        unk00->unk10 = -1;
-        unk00->unk18 = slotIndex;
+        unk00->freeIndex = -1;
+        unk00->slotIndex = slotIndex;
         _mm_storeu_si128((__m128i*)&unk00->unk20, chainedKey);
     }
 }

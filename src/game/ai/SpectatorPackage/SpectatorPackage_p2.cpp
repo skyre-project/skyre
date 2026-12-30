@@ -100,7 +100,7 @@ namespace {
 // Struct_1407c0c70_watched: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c0c70_watched {
     unsigned char _pad_0[0x104];
-    unsigned int unk104;  // 104
+    unsigned int refHandle;  // 104  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407c0c70_watched) == 0x108, "Struct_1407c0c70_watched layout");
 }
@@ -234,10 +234,10 @@ namespace {
 // Struct_1407c1aa0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c1aa0_src {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
+    float bound;                        // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
     float unk20;                        // 20
-    float unk24;                        // 24
+    float posY;                        // 24  src: GUESS (low)
     unsigned int unk28;                 // 28
     float unk2C;                        // 2C
     float unk30;                        // 30
@@ -250,12 +250,12 @@ static_assert(sizeof(Struct_1407c1aa0_src) == 0x38, "Struct_1407c1aa0_src layout
 namespace {
 // Struct_1407c1aa0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407c1aa0_dst {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    unsigned int handleBits;                 // 00  src: GUESS (low)
+    float posX;                        // 04  src: GUESS (low)
+    float posY;                        // 08  src: GUESS (low)
     unsigned char unk0C[0x8];           // 0C
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float heightOffset;                        // 14  src: GUESS (low)
+    float bound;                        // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
@@ -390,7 +390,7 @@ void SpectatorPackage::Update(Actor* runner /* src: GUESS (medium) */) {
                 char* spectator = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&spectatorHandle, &spectator);
                 if (watched) {
-                    unsigned refHandle = watched->unk104;  // src: GUESS (medium)
+                    unsigned refHandle = watched->refHandle;  // src: GUESS (medium)
                     char* refActor = 0;  // src: GUESS (medium)
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, &refActor);
                     if (refActor && refActor != spectator) {
@@ -456,7 +456,7 @@ void SpectatorPackage::Update(Actor* runner /* src: GUESS (medium) */) {
                     ReleaseRef(watched);
                     continue;
                 }
-                unsigned refHandle = ((Struct_1407c0c70_watched*)watched)->unk104;  // src: GUESS (medium)
+                unsigned refHandle = ((Struct_1407c0c70_watched*)watched)->refHandle;  // src: GUESS (medium)
                 char* refActor = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&refHandle, &refActor);
                 if (spectator && refActor != spectator) {
@@ -661,39 +661,39 @@ void* SpectatorPackage::CreateAvoidNodeArray() {
             Struct_1407c1aa0_src* src = (Struct_1407c1aa0_src*)(base + offset);
             Struct_1407c1aa0_dst* dst = (Struct_1407c1aa0_dst*)(data + idx9 * 4);
             if (src->unk34 != 0) {
-                float bound = src->unk18;
+                float bound = src->bound;
                 uint32_t handleBits = src->unk1C;
                 if (src->unk35 != 0) {
                     __m128 positionPacked = _mm_loadu_ps(&src->unk20);
                     float heightOffset = src->unk30;
-                    dst->unk00 = handleBits;
-                    _mm_storeu_ps(&dst->unk04, positionPacked);
-                    dst->unk14 = heightOffset;
+                    dst->handleBits = handleBits;
+                    _mm_storeu_ps(&dst->posX, positionPacked);
+                    dst->heightOffset = heightOffset;
                     dst->unk1C = 0x42C80000;
                     dst->unk20 = 1;
                 } else {
                     float posX = src->unk20;
-                    float posY = src->unk24;
-                    dst->unk00 = handleBits;
-                    dst->unk04 = posX;
-                    dst->unk08 = posY;
+                    float posY = src->posY;
+                    dst->handleBits = handleBits;
+                    dst->posX = posX;
+                    dst->posY = posY;
                     (*(uint64_t*)&dst->unk0C) = 0;
-                    *(uint32_t*)&dst->unk14 = 0;
+                    *(uint32_t*)&dst->heightOffset = 0;
                     *(uint64_t*)&dst->unk1C = 0x42C80000ULL;  // src: GUESS (confidence: low) (read off the code: member Struct_1407c1aa0_dst)
                 }
-                dst->unk18 = bound;
+                dst->bound = bound;
             } else if (src->unk35 != 0) {
                 float posX = src->unk2C;
                 float posY = src->unk30;
-                float bound = src->unk18;
+                float bound = src->bound;
                 uint32_t handleBits = src->unk28;
-                dst->unk00 = handleBits;
-                dst->unk04 = posX;
-                dst->unk08 = posY;
+                dst->handleBits = handleBits;
+                dst->posX = posX;
+                dst->posY = posY;
                 (*(uint64_t*)&dst->unk0C) = 0;
-                *(uint32_t*)&dst->unk14 = 0;
+                *(uint32_t*)&dst->heightOffset = 0;
                 *(uint64_t*)&dst->unk1C = 0x42C80000ULL;
-                dst->unk18 = bound;
+                dst->bound = bound;
             }
             offset += 0x40;
         } while (--rem);

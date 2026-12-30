@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14024dce0_child) == 0x40, "Struct_14024dce0_child la
 namespace {
 // Struct_14024dce0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024dce0_slot {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14024dce0_slot) == 0x8, "Struct_14024dce0_slot layout");
 }
@@ -47,9 +47,9 @@ void NiNode::ReleaseChildren() {
     if (count) {
         do {
             Struct_14024dce0_slot* slot = &((Struct_14024dce0_slot*)this->children.data)[slotIdx];  // src: GUESS (medium)
-            NiRefObject* ref = (NiRefObject*)slot->unk00;  // src: GUESS (medium)
+            NiRefObject* ref = (NiRefObject*)slot->ref;  // src: GUESS (medium)
             if (ref) {
-                slot->unk00 = 0;
+                slot->ref = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
                     ref->DeleteThis();
             }

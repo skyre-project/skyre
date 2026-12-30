@@ -32,7 +32,7 @@ namespace {
 struct Struct_14062e6a0_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062e6a0_entry) == 0x18, "Struct_14062e6a0_entry layout");
 }
@@ -69,7 +69,7 @@ extern "C" IUIMessageData* sub_14062e6a0(unsigned long long* key /* src: GUESS (
         // bucket index: hash masked by (bucket count - 1)
         unsigned long long bucket = (unsigned long long)(((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->unk04 - 1u) & hash;  // src: GUESS (medium)
         Struct_14062e6a0_entry* entry = &((Struct_14062e6a0_entry*)MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2)[bucket];  // src: GUESS (low)
-        if (entry->unk10 != 0) {
+        if (entry->next != 0) {
             do {
                 if (entry->unk00 == *key) {
                     Struct_14062e6a0_obj* obj = (Struct_14062e6a0_obj*)entry->unk08;  // src: GUESS (medium)
@@ -77,7 +77,7 @@ extern "C" IUIMessageData* sub_14062e6a0(unsigned long long* key /* src: GUESS (
                     typedef long long (*Fn)(void*);  // src: GUESS (low)
                     return (IUIMessageData*)(((Fn)(*(const AutoRegisterCreator_vtbl**)obj)->Create)(obj));
                 }
-                entry = (Struct_14062e6a0_entry*)entry->unk10;
+                entry = (Struct_14062e6a0_entry*)entry->next;
             } while ((char*)entry != ((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->unk10);
         }
     }

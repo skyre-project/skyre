@@ -7,8 +7,8 @@
 namespace {
 // Struct_1411b0850_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b0850_self {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long shift;           // 00  src: GUESS (low)
+    unsigned long long size;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
@@ -43,9 +43,9 @@ extern "C" unsigned long long* sub_1411b0850(Struct_1411b0850_self* self, u64 n)
     }
     s64 shift = s;
     s64 size = 1ull << s;
-    self->unk08 = size;
+    self->size = size;
     self->unk10 = size - 1;
-    self->unk00 = shift;
+    self->shift = shift;
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk28 = 0;

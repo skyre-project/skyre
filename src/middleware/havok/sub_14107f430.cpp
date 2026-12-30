@@ -53,11 +53,11 @@ namespace {
 struct Struct_14107f430_v11 {
     unsigned char _pad_0[0x10];
     int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    int extraInfo;                          // 14  src: GUESS (medium)
+    int shapeKey;                          // 18  src: GUESS (medium)
+    int pad;                          // 1C  src: GUESS (medium)
     unsigned char unk20[0x30];          // 20  src: SHAPE (embedded object: address only)
-    void* unk50;                        // 50
+    void* body;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14107f430_v11) == 0x58, "Struct_14107f430_v11 layout");
 }
@@ -101,9 +101,9 @@ extern "C" long long sub_14107f430(hkpAllRayHitTempCollector* self /* src: GUESS
     Struct_14107f430_v11* newHit = (Struct_14107f430_v11*)&((Struct_14107f430_unk00_el*)unk00)[unk08];
     _mm_storeu_si128((__m128i*)newHit, _mm_loadu_si128((__m128i*)castCollectorOutput));
     newHit->unk10 = *(int*)&castCollectorOutput->hitFraction;
-    newHit->unk14 = castCollectorOutput->extraInfo;
-    newHit->unk18 = (int)castCollectorOutput->shapeKey;
-    newHit->unk1C = castCollectorOutput->pad;
+    newHit->extraInfo = castCollectorOutput->extraInfo;
+    newHit->shapeKey = (int)castCollectorOutput->shapeKey;
+    newHit->pad = castCollectorOutput->pad;
     hkpRayHitCollector_shapeKeysFromCdBody((char*)&newHit->unk20, 8, body);
     Struct_14107f430_result* result = (Struct_14107f430_result*)body->parent;
     if (result) {
@@ -112,9 +112,9 @@ extern "C" long long sub_14107f430(hkpAllRayHitTempCollector* self /* src: GUESS
             curResult = (long long)result;
             result = (Struct_14107f430_result*)result->unk18;
         } while (result);
-        *(long long*)&newHit->unk50 = curResult;
+        *(long long*)&newHit->body = curResult;
     } else {
-        newHit->unk50 = body;
+        newHit->body = body;
     }
     return (long long)result;
 }

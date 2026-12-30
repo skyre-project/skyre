@@ -25,7 +25,7 @@ namespace {
 // Struct_140c10f10_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f10_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140c10f10_a3) == 0x10, "Struct_140c10f10_a3 layout");
@@ -47,11 +47,11 @@ extern "C" char DAT_1420bce08[];
 
 // Append a 16-byte {a1+0x10, other+0x10} record to the growable array at a3; returns other+0x10.
 extern "C" long long sub_140c10f10(Struct_140c10f10_a1* self /* src: GUESS (medium) */, Struct_140c10f10_a2* other /* src: GUESS (medium) */, Struct_140c10f10_a3* object /* src: GUESS (low) */) {
-    if (object->unk08 == (object->unk0C & 0x3FFFFFFF))
+    if (object->index == (object->unk0C & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, 0x10);
-    int idx = object->unk08;
+    int idx = object->index;
     Struct_140c10f10_v6* newPair = &((Struct_140c10f10_v6*)(*(char**)object))[(long long)idx];
-    object->unk08 = idx + 1;
+    object->index = idx + 1;
     newPair->unk00 = self->unk10;
     long long result = other->unk10;
     newPair->unk08 = result;

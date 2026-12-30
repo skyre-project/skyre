@@ -711,7 +711,7 @@ struct Struct_1406d8400_probe {
     float unk34;                        // 34
     float unk38;                        // 38
     unsigned char _pad_3C[0x4];
-    float unk40;  // 40
+    float defaultResult;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     char unk48;  // 48
     unsigned char _pad_49[0x7];
@@ -848,7 +848,7 @@ namespace {
 // Struct_140720440_dataBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140720440_dataBlock {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int targetHandle;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140720440_dataBlock) == 0x1C, "Struct_140720440_dataBlock layout");
 }
@@ -1815,7 +1815,7 @@ char Actor::EvaluateCollisionProbe(void* probe__p) {
     unsigned char ok = Actor_CheckWardPower(this, (void*)probe->unk00, (void*)probe->unk08, &defaultResult, (void*)probe->unk10);  // src: GUESS (low)
     // on failure, write the default result back into the probe
     if (!ok)
-        probe->unk40 = defaultResult;
+        probe->defaultResult = defaultResult;
     return ok;
 }
 
@@ -2210,7 +2210,7 @@ void Actor::RetargetProcessHandle(Actor* actor /* src: GUESS (medium) */, unsign
     Opaque_140720440_subPackage* subPackage = 0;  // src: GUESS (medium)
     if (pkg) subPackage = (Opaque_140720440_subPackage*)pkg->runOncePackage.package;
     Struct_140720440_dataBlock* dataBlock = (Struct_140720440_dataBlock*)(subPackage ? (char*)&pkg->runOncePackage : (char*)&this->inGameFormFlags);  // src: GUESS (low)
-    dataBlock->unk18 = newTargetHandle;
+    dataBlock->targetHandle = newTargetHandle;
     *(unsigned int*)&this->underWaterTimer = *handle;
     TESObjectREFR* newTarget = (TESObjectREFR*)(newRef.p);  // src: GUESS (medium)
     if (newTarget && *(void**)&static_cast<BSHandleRefObject&>(*this) && TESPackage_GetShouldReserveTarget(*(void**)&static_cast<BSHandleRefObject&>(*this)))

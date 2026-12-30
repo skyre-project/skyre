@@ -27,7 +27,7 @@ namespace {
 // Struct_1404c2530_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c2530_entry {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* verts;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x10];
     Struct_1404c2530_unk50_el* unk50;  // 50
 };
@@ -107,7 +107,7 @@ unsigned int NavMeshArray::FindClosestNavmeshAndTriangleForPoint(float* point /*
                 } else {
                     Struct_1404c2530_entry* entry = (Struct_1404c2530_entry*)((long long*)candidates->navMeshes.data)[(size_t)i];  // src: GUESS (medium)
                     unsigned short* tri = (unsigned short*)(entry->unk50)[(size_t)subIdx].unk00;  // src: GUESS (medium)
-                    char* verts = (char*)entry->unk38;  // src: GUESS (medium)
+                    char* verts = (char*)entry->verts;  // src: GUESS (medium)
                     unsigned long long idx0 = tri[0], idx1 = tri[1], idx2 = tri[2];  // src: GUESS (medium)
                     float dz = (float)((float)((float)(*(float*)(verts + 0xC * idx1 + 8) + *(float*)(verts + 0xC * idx0 + 8))  // src: GUESS (low)
                                                + *(float*)(verts + 0xC * idx2 + 8)) *

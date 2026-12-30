@@ -37,8 +37,8 @@ namespace {
 // Struct_14117e640_ReadToken_reader: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_14117e640_ReadToken_reader {
     unsigned char _pad_0[0x200];
-    void* unk200;                       // 200
-    char* unk208;                       // 208
+    void* reader;                       // 200  src: GUESS (low)
+    char* stream;                       // 208  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117e640_ReadToken_reader) == 0x210, "Struct_14117e640_ReadToken_reader layout");
 }
@@ -120,17 +120,17 @@ void ReadToken(char* readerArg /* src: GUESS (high) */, WStr* tok /* src: GUESS 
     for (;;) {
         wchar_t* p;
         do {
-            p = (wchar_t*)reader->unk200;
+            p = (wchar_t*)reader->reader;
             if (!*p) {
                 unsigned n = 2;
-                char* stream = reader->unk208;  // src: GUESS (low)
+                char* stream = reader->stream;  // src: GUESS (low)
                 NiBinaryStream* source = (NiBinaryStream*)((BSStreamParserData*)stream)->GetStream();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 if (!source) return;
                 unsigned got = (*(FunctionPointer<unsigned(char*, char*, unsigned, unsigned*, int)>*)(&source->_readFn))((char*)source, (char*)reader, 0x200 - n, &n, 1);  // src: GUESS (low)
                 source->_absoluteCurrentPos += got;
                 unsigned long long cnt = got / n;
                 ((unsigned short*)reader)[cnt] = 0;
-                reader->unk200 = (wchar_t*)reader;
+                reader->reader = (wchar_t*)reader;
                 p = (wchar_t*)reader;
                 if (!(unsigned)cnt) return;
             }
@@ -139,7 +139,7 @@ void ReadToken(char* readerArg /* src: GUESS (high) */, WStr* tok /* src: GUESS 
         bool restart = false;
         while (!*haveTok) {
             if (!IsDelim(c)) break;
-            reader->unk200 = ++p;
+            reader->reader = ++p;
             c = *p;
             if (!*p) {
                 restart = true;
@@ -152,8 +152,8 @@ void ReadToken(char* readerArg /* src: GUESS (high) */, WStr* tok /* src: GUESS 
             wchar_t* q = p;
             bool hitEnd = false;
             while (!IsDelim(c)) {
-                *(long long*)&reader->unk200 += 2;
-                q = (wchar_t*)reader->unk200;
+                *(long long*)&reader->reader += 2;
+                q = (wchar_t*)reader->reader;
                 c = *q;
                 if (!*q) {
                     hitEnd = true;
@@ -162,7 +162,7 @@ void ReadToken(char* readerArg /* src: GUESS (high) */, WStr* tok /* src: GUESS 
             }
             if (!hitEnd) {
                 *q = 0;
-                *(long long*)&reader->unk200 += 2;
+                *(long long*)&reader->reader += 2;
                 if (*haveTok)
                     WStr_Append(tok, p);
                 else

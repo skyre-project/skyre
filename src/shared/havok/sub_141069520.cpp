@@ -63,7 +63,7 @@ struct Struct_141069520_sink {
     unsigned char _pad_14[0x4];
     unsigned unk18;  // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
+    void* shape;                        // 20  src: GUESS (low)
     char unk28;                         // 28
     char unk29;                         // 29
     unsigned char _pad_2A[0x6];
@@ -123,12 +123,12 @@ extern "C" __int64 sub_141069520(Struct_141069520_sink* sink /* src: GUESS (low)
     }
     Struct_141069520_geomData* geomData = (Struct_141069520_geomData*)((Struct_141069520_shape*)(bhkWorldObject_GetShape(shape)))->unk10;  // src: GUESS (low)
     if (geomData && geomData->unk18 == 5) {
-        if (sink->unk20) {
+        if (sink->shape) {
             sink->unk28 = 1;
         } else {
             // single slot empty: take a reference and store
             _InterlockedIncrement((volatile long*)&shape->_refCount);
-            sink->unk20 = shape;
+            sink->shape = shape;
         }
         return 0;
     }

@@ -47,7 +47,7 @@ namespace {
 // Struct_1409add90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409add90_entry {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int delay;                          // 04  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -78,9 +78,9 @@ void SkyrimScript__Internal__CallbackList::FlushPendingEvents() {
     *tag = 0x14;
     for (unsigned i = 0; i < this->pendingLatentReturns.size; ++i) {  // src: GUESS (high) -- loop index over queue count
         Struct_1409add90_entry* entry = (Struct_1409add90_entry*)((char**)this->pendingLatentReturns.data)[i];  // src: GUESS (medium) -- queued event entry
-        int delay = entry->unk04;  // src: GUESS (medium) -- delay counter
+        int delay = entry->delay;  // src: GUESS (medium) -- delay counter
         if (delay) {
-            entry->unk04 = --delay;
+            entry->delay = --delay;
             if (delay) continue;
         }
         BSScript__IVirtualMachine* target = (BSScript__IVirtualMachine*)entry->unk10;  // src: GUESS (medium) -- object to answer

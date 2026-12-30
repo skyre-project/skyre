@@ -20,7 +20,7 @@ namespace {
 // Struct_140f7fc80_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7fc80_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7fc80_rtti) == 0x10, "Struct_140f7fc80_rtti layout");
 }
@@ -40,7 +40,7 @@ namespace {
 struct Struct_140f7fa80_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7fa80_node) == 0x18, "Struct_140f7fa80_node layout");
 }
@@ -53,7 +53,7 @@ struct Struct_140f7f610_parent {
     float unkA0;                        // A0
     float unkA4;                        // A4
     float unkA8;                        // A8
-    float unkAC;                        // AC
+    float parentScale;                        // AC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f7f610_parent) == 0xB0, "Struct_140f7f610_parent layout");
 }
@@ -67,9 +67,9 @@ struct Struct_140f7f610_target {
     unsigned char unk48[0x10];          // 48
     unsigned char unk58[0x10];          // 58
     float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float worldX;                        // 6C  src: GUESS (low)
+    float worldY;                        // 70  src: GUESS (low)
+    float worldZ;                        // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f7f610_target) == 0x78, "Struct_140f7f610_target layout");
 }
@@ -263,18 +263,18 @@ void NiLookAtController::Update(void* updateData /* src: GUESS (high) */) {
     Struct_140f7f610_parent* parent = (Struct_140f7f610_parent*)target->unk30;  // src: GUESS (medium) target's parent node
     if (parent) {
         memcpy(parentRot, &parent->unk7C, 0x24);
-        float localY = target->unk70;  // src: GUESS (medium) target local translate
-        float localX = target->unk6C;  // src: GUESS (medium) target local translate
-        float localZ = target->unk74;  // src: GUESS (medium) target local translate
-        float parentScale = parent->unkAC;  // src: GUESS (medium) parent scale
+        float localY = target->worldY;  // src: GUESS (medium) target local translate
+        float localX = target->worldX;  // src: GUESS (medium) target local translate
+        float localZ = target->worldZ;  // src: GUESS (medium) target local translate
+        float parentScale = parent->parentScale;  // src: GUESS (medium) parent scale
         worldX = ((localX * parentRot[0] + localY * parentRot[1]) + localZ * parentRot[2]) * parentScale + parent->unkA0;
         worldY = ((localX * parentRot[3] + localY * parentRot[4]) + localZ * parentRot[5]) * parentScale + parent->unkA4;
         worldZ = ((localX * parentRot[6] + localY * parentRot[7]) + localZ * parentRot[8]) * parentScale + parent->unkA8;
     } else {
         memcpy(parentRot, NiMatrix3_IDENTITY, 0x24);
-        worldX = target->unk6C;
-        worldY = target->unk70;
-        worldZ = target->unk74;
+        worldX = target->worldX;
+        worldY = target->worldY;
+        worldZ = target->worldZ;
     }
 
     float dirVec[3];  // src: GUESS (medium) direction from target to look-at
@@ -384,9 +384,9 @@ long long NiLookAtController::ProcessClone(NiCloningProcess* map /* src: GUESS (
     if (buckets) {
         value = 3ULL * (hash & (unsigned)(hashMap->cloneMap.capacity - 1));
         node = (Struct_140f7fa80_node*)(buckets + 0x18ULL * (hash & (unsigned)(hashMap->cloneMap.capacity - 1)));
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140f7fa80_node*)node->unk10;
+                node = (Struct_140f7fa80_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)hashMap->cloneMap.sentinel)
                     goto LABEL_7;
             }
@@ -400,9 +400,9 @@ LABEL_7: {
         Struct_140f7fa80_node* node2;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key50);
         buckets2 = (unsigned long long)hashMap->cloneMap.entries;
-        if (buckets2 && (node2 = (Struct_140f7fa80_node*)(buckets2 + 0x18ULL * (hash & (unsigned)(hashMap->cloneMap.capacity - 1))), node2->unk10)) {
+        if (buckets2 && (node2 = (Struct_140f7fa80_node*)(buckets2 + 0x18ULL * (hash & (unsigned)(hashMap->cloneMap.capacity - 1))), node2->next)) {
             while (node2->unk00 != key50) {
-                node2 = (Struct_140f7fa80_node*)node2->unk10;
+                node2 = (Struct_140f7fa80_node*)node2->next;
                 if ((unsigned long long*)node2 == (unsigned long long*)hashMap->cloneMap.sentinel)
                     goto LABEL_12;
             }
@@ -437,7 +437,7 @@ bool NiLookAtController::TargetIsRequiredType() {
     if (!rtti)
         return 0;
     while ((char*)rtti != NiAVObject_ms_RTTI) {
-        rtti = (Struct_140f7fc80_rtti*)rtti->unk08;
+        rtti = (Struct_140f7fc80_rtti*)rtti->next;
         if (!rtti)
             return 0;
     }

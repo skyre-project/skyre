@@ -65,7 +65,7 @@ namespace {
 // Struct_141159e80_tls1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141159e80_tls1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long beginRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -76,7 +76,7 @@ namespace {
 // Struct_141159e80_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141159e80_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lenRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -87,7 +87,7 @@ namespace {
 // Struct_141159e80_tls3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141159e80_tls3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long endRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -129,11 +129,11 @@ extern "C" hkReferencedObject* hkResource_getContents_hkReferencedObject(long lo
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /* name src: FO4_PDB */, hkSerializeUtil__ErrorDetails* errorDetails /* name src: FO4_PDB */) {
     Struct_141159e80_tls1* tls1 = (Struct_141159e80_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159e80_p1* beginRec = (Struct_141159e80_p1*)tls1->unk08;
+    Struct_141159e80_p1* beginRec = (Struct_141159e80_p1*)tls1->beginRec;
     if ((uint64_t)beginRec < tls1->unk18) {
         beginRec->unk00 = "Ttread obj";
         beginRec->unk08 = __rdtsc();
-        tls1->unk08 = (uint64_t)&beginRec->unk10;
+        tls1->beginRec = (uint64_t)&beginRec->unk10;
     }
 
     ArrData arr;
@@ -155,11 +155,11 @@ extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /
     hkIArchive_readRaw((char*)stream, arr.data, n);
 
     Struct_141159e80_tls2* tls2 = (Struct_141159e80_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159e80_p2* lenRec = (Struct_141159e80_p2*)tls2->unk08;
+    Struct_141159e80_p2* lenRec = (Struct_141159e80_p2*)tls2->lenRec;
     if ((uint64_t)lenRec < tls2->unk18) {
         lenRec->unk00 = "Mibytes";
         lenRec->unk08 = n;
-        tls2->unk08 = (uint64_t)&lenRec->unk10;
+        tls2->lenRec = (uint64_t)&lenRec->unk10;
     }
 
     RefObj* obj = (RefObj*)hkSerializeUtil_loadOnHeap_2b2f0(arr.data, arr.size, errorDetails, nullptr, nullptr, 1);
@@ -198,11 +198,11 @@ extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /
 
 done:
     Struct_141159e80_tls3* tls3 = (Struct_141159e80_tls3*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159e80_p3* endRec = (Struct_141159e80_p3*)tls3->unk08;
+    Struct_141159e80_p3* endRec = (Struct_141159e80_p3*)tls3->endRec;
     if ((uint64_t)endRec < tls3->unk18) {
         endRec->unk00 = str_Et;
         endRec->unk08 = __rdtsc();
-        tls3->unk08 = (uint64_t)&endRec->unk10;
+        tls3->endRec = (uint64_t)&endRec->unk10;
     }
 
     arr.size = 0;

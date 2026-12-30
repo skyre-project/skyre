@@ -58,7 +58,7 @@ struct Struct_14072a2c0_entry {
     long long unk08;                    // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int recordField;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14072a2c0_entry) == 0x20, "Struct_14072a2c0_entry layout");
@@ -68,8 +68,8 @@ extern "C" void sub_140703bf0(AIProcess* self);
 namespace {
 // Struct_14072a6a0_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14072a6a0_listHead {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* nextNode;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14072a6a0_listHead) == 0x10, "Struct_14072a6a0_listHead layout");
 }
@@ -188,8 +188,8 @@ long long AIProcess::SwapMiddleHighEntry(unsigned int idx, Struct_14072a2c0* rec
         }
         unsigned int savedRecordField = record->unk10;  // src: GUESS (low)
         Struct_14072a2c0_entry* entry = (Struct_14072a2c0_entry*)tableBase->subGraphHandles.data + entryIndex;  // src: GUESS (medium) [retyped member Struct_14072a2c0_entry*: GUESS (confidence: low), read off the code]
-        record->unk10 = entry->unk18;
-        entry->unk18 = savedRecordField;
+        record->unk10 = entry->recordField;
+        entry->recordField = savedRecordField;
         unsigned int savedField8 = record->unk08;  // src: GUESS (low)
         record->unk08 = entry->unk10;
         entry->unk10 = savedField8;
@@ -254,7 +254,7 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
 
     for (;;) {
         TESPackage* packRef;  // src: GUESS (medium) package-owning reference
-        bool empty = (listNode == nullptr && listHead->unk00 == nullptr);
+        bool empty = (listNode == nullptr && listHead->nextNode == nullptr);
         if (empty) {
             emptyPass = true;
             TESObjectCELL* targetCell = curTarget->parentCell;  // src: GUESS (medium) parent cell of target
@@ -402,32 +402,32 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
 
         for (;;) {
             listNode = (AIPackageListNode*)this->objects.next;
-            if (!listNode && !listHead->unk00)
+            if (!listNode && !listHead->nextNode)
                 break;
 
-            char* nextNode = (char*)listHead->unk00;  // src: GUESS (medium) next acquire candidate
+            char* nextNode = (char*)listHead->nextNode;  // src: GUESS (medium) next acquire candidate
             *(char**)&this->acquireObject = nextNode;
             if (nextNode) {
                 AIPackageListNode* listNext = (AIPackageListNode*)this->objects.next;  // src: GUESS (low)
                 Struct_14072a6a0_listHead* cursor = listHead;  // src: GUESS (low)
                 Struct_14072a6a0_listHead* prevCursor = listHead;  // src: GUESS (low)
-                while ((char*)cursor->unk00 != nextNode) {
+                while ((char*)cursor->nextNode != nextNode) {
                     prevCursor = cursor;
-                    cursor = (Struct_14072a6a0_listHead*)cursor->unk08;
+                    cursor = (Struct_14072a6a0_listHead*)cursor->next;
                     if (!cursor)
                         goto label_93;
                 }
                 if (cursor != listHead) {
-                    prevCursor->unk08 = cursor->unk08;
-                    cursor->unk08 = nullptr;
+                    prevCursor->next = cursor->next;
+                    cursor->next = nullptr;
                     BSSimpleList_delete_35990((long long*)cursor, 1);  // src: GUESS (low)
                 } else if (listNext) {
                     *(char**)&this->objects.next = (char*)listNext->next;
-                    listHead->unk00 = listNext->item;
+                    listHead->nextNode = listNext->item;
                     listNext->next = nullptr;
                     BSSimpleList_delete_35990((long long*)listNext, 1);  // src: GUESS (low)
                 } else {
-                    listHead->unk00 = nullptr;
+                    listHead->nextNode = nullptr;
                 }
             }
         label_93:

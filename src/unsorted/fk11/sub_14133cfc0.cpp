@@ -58,7 +58,7 @@ struct Struct_14133cfc0_s {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 18  src: GUESS (low)
     unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
 };
 static_assert(sizeof(Struct_14133cfc0_s) == 0x28, "Struct_14133cfc0_s layout");
@@ -134,7 +134,7 @@ extern "C" bool sub_14133cfc0(Struct_14133cfc0_a1* target /* src: GUESS (low) */
         if (cur != cur + count) {
             do {
                 Struct_14133cfc0_s* s = (Struct_14133cfc0_s*)((Struct_14133cfc0_cur*)cur)->unkD58;
-                uint64_t len = s->unk18;
+                uint64_t len = s->length;
                 const void* p = s->unk00;
                 if (p == (const void*)s->unk08) {
                     p = &s->unk20;

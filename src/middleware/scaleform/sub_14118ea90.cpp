@@ -5,7 +5,7 @@ namespace {
 // Struct_14118ea90_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118ea90_p {
     unsigned char _pad_0[0x10];
-    bool unk10;  // 10
+    bool enabled;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x2F];
     void* unk40;                        // 40
     void* unk48;                        // 48
@@ -27,5 +27,5 @@ extern "C" void sub_14118ea90(Struct_14118ea90_p* self, bool enabled /* src: GUE
     p->unk48 = 0;
     p->unk50 = 0;
     p->unk88 = 0;
-    p->unk10 = enabled;
+    p->enabled = enabled;
 }

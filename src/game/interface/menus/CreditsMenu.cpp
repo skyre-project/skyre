@@ -48,7 +48,7 @@ namespace {
 struct Struct_140929620_queue {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x370];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk378;                // 378
+    unsigned int index;                // 378  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140929620_queue) == 0x37C, "Struct_140929620_queue layout");
 }
@@ -353,7 +353,7 @@ void CreditsMenu::Call(Struct_140929620* params /* src: GUESS (medium) */) {
     if (caseIdx == 1) {
         InterfaceStrings* srcCtx = g_pInterfaceStrings;  // src: GUESS (low)
         Struct_140929620_queue* queue = (Struct_140929620_queue*)g_pUIMessageQueue;  // src: GUESS (low)
-        uint32_t idx = queue->unk378;  // src: GUESS (medium)
+        uint32_t idx = queue->index;  // src: GUESS (medium)
         MsgItem* itemPtr;  // src: GUESS (medium)
         if (idx < 0x40) {
             MsgItem* slot = (MsgItem*)((Struct_140929620_queue_el*)queue)[((uint64_t)idx + 0x1C)].unk00;  // src: GUESS (medium)
@@ -361,10 +361,10 @@ void CreditsMenu::Call(Struct_140929620* params /* src: GUESS (medium) */) {
             slot->type = 3;
             slot->val = 0;
             slot->flag = 1;
-            itemPtr = (MsgItem*)((Struct_140929620_queue_el*)queue)[((uint64_t)(queue->unk378) + 0x1C)].unk00;
+            itemPtr = (MsgItem*)((Struct_140929620_queue_el*)queue)[((uint64_t)(queue->index) + 0x1C)].unk00;
             void* handler = &queue->unk08;  // src: GUESS (low)
             (*(bool (**)(void*, MsgItem**))(*(char**)handler + 8))(handler, &itemPtr);
-            ++queue->unk378;
+            ++queue->index;
             SendUIMessage_On_5ab50();
         } else {
             MsgItem* p = new MsgItem();  // src: GUESS (medium)

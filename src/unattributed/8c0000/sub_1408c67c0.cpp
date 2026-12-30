@@ -39,7 +39,7 @@ namespace {
 // Struct_1408c67c0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c67c0_tlsBase {
     unsigned char _pad_0[0x6A0];
-    Struct_1408c67c0_ctx* unk6A0;  // 6A0
+    Struct_1408c67c0_ctx* context;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c67c0_tlsBase) == 0x6A8, "Struct_1408c67c0_tlsBase layout");
 }
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1408c67c0_tlsBase) == 0x6A8, "Struct_1408c67c0_tlsBa
 namespace {
 // Struct_1408c67c0_timerState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c67c0_timerState {
-    float unk00;                        // 00
+    float lastTime;                        // 00  src: GUESS (low)
     float unk04;                        // 04
 };
 static_assert(sizeof(Struct_1408c67c0_timerState) == 0x8, "Struct_1408c67c0_timerState layout");
@@ -96,10 +96,10 @@ struct HandlePair {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1408c67c0(Struct_1408c67c0_timerState* timerState /* src: GUESS (medium) */) {
     bool res = true;  // src: GUESS (medium) result of dispatch, true = no work done
-    float lastTime = timerState->unk00;  // src: GUESS (medium) last-run timestamp
+    float lastTime = timerState->lastTime;  // src: GUESS (medium) last-run timestamp
     if ((AITimer_fTimer - lastTime) > timerState->unk04) {
         Struct_1408c67c0_tlsBase* tlsBase = (Struct_1408c67c0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) thread-local block base
-        Struct_1408c67c0_ctx* ctx = tlsBase->unk6A0;  // src: GUESS (medium) per-thread context from TLS slot
+        Struct_1408c67c0_ctx* ctx = tlsBase->context;  // src: GUESS (medium) per-thread context from TLS slot
         Struct_1408c67c0_mgr* mgr = (ctx->unk158)->unk20;  // src: GUESS (low) manager object
 
         char* target;  // src: GUESS (low) target object pointer
@@ -124,8 +124,8 @@ extern "C" unsigned int sub_1408c67c0(Struct_1408c67c0_timerState* timerState /*
             guard.p = outPtr;
             target = outPtr;
             resolved = outPtr;
-            lastTime = timerState->unk00;
-            ctx = tlsBase->unk6A0;
+            lastTime = timerState->lastTime;
+            ctx = tlsBase->context;
         } else {
             resolved = target;
         }
@@ -133,7 +133,7 @@ extern "C" unsigned int sub_1408c67c0(Struct_1408c67c0_timerState* timerState /*
 
         Opaque_1408c67c0_disp* disp = (Opaque_1408c67c0_disp*)*(char**)ctx->unk158->unk20;  // src: GUESS (low) dispatcher
         res = (CombatGroup_FindSearchLocation(disp, (Actor*)target, *(int*)((float*)timerState + 2), lastTime) == nullptr);
-        timerState->unk00 = AITimer_fTimer;
+        timerState->lastTime = AITimer_fTimer;
         timerState->unk04 = 0.25f;
     }
     return res;

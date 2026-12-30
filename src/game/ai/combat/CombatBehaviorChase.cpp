@@ -212,9 +212,9 @@ namespace {
 // Struct_1408980d0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408980d0_cur {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int offset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408980d0_cur) == 0x18, "Struct_1408980d0_cur layout");
 }
@@ -230,7 +230,7 @@ namespace {
 // Struct_1408980d0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408980d0_ctx {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
+    unsigned int state;                 // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x14];
     Struct_1408980d0_ctx_unk30* unk30;  // 30
@@ -444,7 +444,7 @@ void CombatBehaviorChase::Update() {
 
     Struct_1408980d0_ctx* ctx = (Struct_1408980d0_ctx*)args->path;  // src: GUESS (low) args[0] record, shape only
     if (ctx->unk18 == 1 &&
-        ((ctx->unk14 - 1) & 0xFFFFFFFD) != 0 &&
+        ((ctx->state - 1) & 0xFFFFFFFD) != 0 &&
         CombatTargetLocationSearchResult_GetResult((char*)args->targetLocationSearchResult, (char**)&guard.p)) {
         RefObj* newObj = guard.p;  // src: GUESS (medium) object returned by sub_14085a890
         Pair16 tmp = *(Pair16*)((Struct_1408980d0_tls_6a0*)tls_6a0)->unk128;  // src: GUESS (low) TLS slot descriptor
@@ -462,7 +462,7 @@ void CombatBehaviorChase::Update() {
     }
 
     ctx = (Struct_1408980d0_ctx*)args->path;
-    if (ctx->unk14 - 1 <= 2 &&
+    if (ctx->state - 1 <= 2 &&
         (*(unsigned char*)&ctx->unk30->unk2C & 1) != 0) {
         Struct_1408980d0_params* params = (Struct_1408980d0_params*)args->targetLocationSearch;  // src: GUESS (medium) float at +0x60 read here
         Pair16 tmp = *(Pair16*)((Struct_1408980d0_tls_6a0*)tls_6a0)->unk128;  // src: GUESS (low) TLS slot descriptor
@@ -473,7 +473,7 @@ void CombatBehaviorChase::Update() {
     }
 
     ctx = (Struct_1408980d0_ctx*)args->path;
-    unsigned int state = ctx->unk14;  // src: GUESS (medium) state field at +0x14
+    unsigned int state = ctx->state;  // src: GUESS (medium) state field at +0x14
     if (state == 5) {
         Struct_1408980d0_params* params = (Struct_1408980d0_params*)args->targetLocationSearch;  // src: GUESS (medium) same param block as above
         if (params->unk68 != 2) {
@@ -489,14 +489,14 @@ void CombatBehaviorChase::Update() {
             if (entries) {
                 unsigned int mask = tbl->unk0C - 1;  // src: GUESS (medium) bucket count mask
                 Struct_1408980d0_cur* cur = &((Struct_1408980d0_cur*)entries)[(unsigned long long)(hash & mask)];  // src: GUESS (medium) current bucket node
-                if (cur->unk10 != nullptr) {
+                if (cur->next != nullptr) {
                     char* sentinel = (char*)tbl->unk18;  // src: GUESS (medium) end-of-chain marker
                     do {
                         if (cur->unk00 == key) {
-                            offset = cur->unk08;
+                            offset = cur->offset;
                             goto found;
                         }
-                        cur = (Struct_1408980d0_cur*)cur->unk10;
+                        cur = (Struct_1408980d0_cur*)cur->next;
                     } while ((char*)cur != sentinel);
                 }
             }

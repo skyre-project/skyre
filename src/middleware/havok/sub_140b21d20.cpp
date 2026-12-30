@@ -114,7 +114,7 @@ namespace {
 // Struct_140b21d20_info: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b21d20_info {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* bwRec;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x4];
     float unk44;  // 44
 };
@@ -143,7 +143,7 @@ namespace {
 struct Struct_140b21d20_bw {
     unsigned char _pad_0[0x30];
     void* unk30;                        // 30
-    int unk38;                          // 38
+    int count;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140b21d20_bw) == 0x40, "Struct_140b21d20_bw layout");
@@ -154,7 +154,7 @@ namespace {
 struct Struct_140b21d20_bwRec {
     unsigned char _pad_0[0x30];
     void* unk30;                        // 30
-    int unk38;                          // 38
+    int count;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140b21d20_bwRec) == 0x40, "Struct_140b21d20_bwRec layout");
@@ -325,10 +325,10 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
                 unsigned* bits = (unsigned*)((char*)o + o->unk34 + 0x30 * n);
                 float* tw = 0;
                 long long cnt = 0;
-                Struct_140b21d20_bw* bw = (Struct_140b21d20_bw*)info->unk38;
+                Struct_140b21d20_bw* bw = (Struct_140b21d20_bw*)info->bwRec;
                 if (bw) {
                     tw = (float*)bw->unk30;
-                    cnt = bw->unk38;
+                    cnt = bw->count;
                 }
                 bool all = true;
                 unsigned mask = 1;
@@ -472,9 +472,9 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* s
             float w = hkbBlenderGeneratorUtils_getGeneratorWeight(self, idx);
             int cnt = 0;
             float* bw = 0;
-            Struct_140b21d20_bwRec* bwRec = (Struct_140b21d20_bwRec*)info->unk38;
+            Struct_140b21d20_bwRec* bwRec = (Struct_140b21d20_bwRec*)info->bwRec;
             if (bwRec) {
-                cnt = bwRec->unk38;
+                cnt = bwRec->count;
                 bw = (float*)bwRec->unk30;
             }
             if (pass == 0) {

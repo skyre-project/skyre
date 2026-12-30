@@ -25,7 +25,7 @@ namespace {
 // Struct_141051f10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141051f10_entry {
     unsigned char _pad_0[0x8];
-    Struct_141051f10_entry* unk08;  // 08
+    Struct_141051f10_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141051f10_entry) == 0x10, "Struct_141051f10_entry layout");
 }
@@ -92,7 +92,7 @@ extern "C" void sub_141051f10(void* self /* src: GUESS (medium) */) {
                     unsigned char found;  // src: GUESS (low)
                     if (entry) {
                         while ((char*)entry != NiMultiTargetTransformController_ms_RTTI) {
-                            entry = entry->unk08;
+                            entry = entry->next;
                             if (!entry)
                                 goto LABEL_9;
                         }

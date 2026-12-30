@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140cd4510_newRef) == 0xC, "Struct_140cd4510_newRef l
 namespace {
 // Struct_140cd4510_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd4510_srcRef {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd4510_srcRef) == 0x8, "Struct_140cd4510_srcRef layout");
 }
@@ -43,7 +43,7 @@ namespace {
 struct Struct_140cd28f0_src {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int tickCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned char unk18[0x8];           // 18
@@ -71,7 +71,7 @@ void BSSoundMessage::SetSPData(void* srcRef__p) {
         QueueNiRefObjectForDeferredRelease(&tempRef.obj);
     }
     NiRefObject* oldRef = (NiRefObject*)self->unk18;  // src: GUESS (medium)
-    Struct_140cd4510_newRef* newRef = (Struct_140cd4510_newRef*)srcRef->unk00;  // src: GUESS (medium)
+    Struct_140cd4510_newRef* newRef = (Struct_140cd4510_newRef*)srcRef->ref;  // src: GUESS (medium)
     if (((char*)oldRef) != (char*)newRef) {
         if (newRef) _InterlockedIncrement((long*)&newRef->unk08);
         self->unk18 = newRef;
@@ -89,7 +89,7 @@ Struct_140ccdc90* BSSoundMessage::sub_140cd28f0(void* src__p) {
     Struct_140cd28f0_src* src /* src: GUESS (medium) */ = (Struct_140cd28f0_src*)src__p;
     dst->unk00 = src->unk00;
     dst->unk04 = src->unk04;
-    dst->tickCount = src->unk08;
+    dst->tickCount = src->tickCount;
     *(unsigned long long*)&dst->unk10 = src->unk10;
     BSSoundMessage_SetSPData(dst, &src->unk18);  // src: GUESS (low)
     *(unsigned int*)&dst->unk20 = src->unk20;

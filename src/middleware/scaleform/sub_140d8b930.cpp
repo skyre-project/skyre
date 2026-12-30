@@ -21,7 +21,7 @@ struct Struct_140d8b930_p {
     unsigned char _pad_0[0x80];
     unsigned char unk80[0x18];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
-    long long unkB0;                    // B0
+    long long entryArray;                    // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8b930_p) == 0xB8, "Struct_140d8b930_p layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d8b930_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8b930_v5 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long entryCount;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8b930_v5) == 0x10, "Struct_140d8b930_v5 layout");
 }
@@ -43,11 +43,11 @@ extern "C" long long sub_140d8b930(Struct_140d8b930_p* p, GRefCountCollector_323
     GASObject_ForEachChild_GC((long long)p, collector);
     GASFunctionRefBase_ForEachChild_GC_15850((long long)&p->unk80, (long long)collector);
     result = (Struct_140d8b930_result*)GASFunctionRefBase_ForEachChild_GC_15850((long long)&p->unk98, (long long)collector);
-    Struct_140d8b930_v5* entryArray = (Struct_140d8b930_v5*)p->unkB0;
+    Struct_140d8b930_v5* entryArray = (Struct_140d8b930_v5*)p->entryArray;
     if (entryArray) {
-        unsigned long long entryCount = entryArray->unk08;
+        unsigned long long entryCount = entryArray->entryCount;
         for (unsigned long long i = 0; i < entryCount; ++i) {
-            result = (Struct_140d8b930_result*)((long long*)(*(char**)p->unkB0))[i];
+            result = (Struct_140d8b930_result*)((long long*)(*(char**)p->entryArray))[i];
             if (result) {
                 unsigned v = --result->unk10;
                 if ((v & 0x8000000u) == 0) {

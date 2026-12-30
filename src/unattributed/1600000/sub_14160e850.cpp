@@ -16,7 +16,7 @@ struct Struct_14160e850_rec {
     unsigned long long unk38;           // 38
     unsigned char unk40;                // 40
     unsigned char _pad_41[0xF];
-    int unk50;  // 50
+    int flags;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14160e850_rec) == 0x58, "Struct_14160e850_rec layout");
@@ -35,7 +35,7 @@ extern "C" void* sub_14160e850(Struct_14160e850_rec* self /* src: GUESS (high) *
         (*(unsigned long long*)&rec->unk04) = 0;
         rec->unk0C = 0x44D48000u;  // float default, kept as bits
         rec->unk10 = 0x42C80000u;  // float default, kept as bits
-        rec->unk50 = flags;
+        rec->flags = flags;
         rec->unk40 = 0;
         MarkupParser_FeedText(self, text);  // MarkupParser_FeedText(self, text)
     } catch (...) {

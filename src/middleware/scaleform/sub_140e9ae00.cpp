@@ -16,7 +16,7 @@ struct Struct_140e9ae00_a1 {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long pageArray;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9ae00_a1) == 0x20, "Struct_140e9ae00_a1 layout");
 }
@@ -28,18 +28,18 @@ extern "C" long long sub_140e9ae00(Struct_140e9ae00_a1* self, u64 page /* src: G
     s64 unk10 = (unsigned long long)self->unk10;
     if (page >= unk10) {
         s64 pageArray;
-        if (self->unk18) {
-            pageArray = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)self->unk18, 8 * unk10 + 0x200);
+        if (self->pageArray) {
+            pageArray = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)self->pageArray, 8 * unk10 + 0x200);
         } else {
             int allocInfo = 0x88;
             pageArray = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (long long*)self, 0x200, &allocInfo);
         }
-        self->unk18 = pageArray;
+        self->pageArray = pageArray;
         self->unk10 += 0x40;
     }
     int statId = 0x88;
     s64 result = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (long long*)self, 0xC00, &statId);
-    ((long long*)self->unk18)[page] = result;
+    ((long long*)self->pageArray)[page] = result;
     ++self->unk08;
     return result;
 }

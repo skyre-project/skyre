@@ -17,7 +17,7 @@ struct MemoryManager;
 namespace {
 // Struct_140665080_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140665080_outPtr {
-    void* unk00;  // 00
+    void* file;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140665080_outPtr) == 0x8, "Struct_140665080_outPtr layout");
 }
@@ -47,7 +47,7 @@ extern "C" bool sub_140665080(_A0x3b6c7024__MemoryManagerFileFactory* ctx /* src
     } else {
         file = nullptr;
     }
-    outPtr->unk00 = file;
+    outPtr->file = file;
     bool nonNull = file != nullptr;  // src: GUESS (high) return value is non-null test
     return nonNull;  // src: GUESS (low)
 }

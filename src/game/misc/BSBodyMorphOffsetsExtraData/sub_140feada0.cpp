@@ -12,7 +12,7 @@ struct Struct_140feada0_kids1 {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140feada0_kids1) == 0x128, "Struct_140feada0_kids1 layout");
@@ -33,8 +33,8 @@ extern "C" char sub_140feada0(NiNode* self /* src: GUESS (medium) */, NiAVObject
             Struct_140feada0_kids1* kids1 = (Struct_140feada0_kids1*)self->AsNode();  // src: GUESS (low)
             Struct_140feada0_kids1* kids2 = (Struct_140feada0_kids1*)tree2->AsNode();  // src: GUESS (low)
             if (kids1 != 0 && kids2 != 0) {
-                unsigned count = kids2->unk122;  // src: GUESS (low)
-                if ((unsigned)kids1->unk122 < count) count = kids1->unk122;
+                unsigned count = kids2->count;  // src: GUESS (low)
+                if ((unsigned)kids1->count < count) count = kids1->count;
                 if (count != 0) {
                     long long byteOff = 0;  // src: GUESS (medium)
                     u64 remaining = count;  // src: GUESS (medium)

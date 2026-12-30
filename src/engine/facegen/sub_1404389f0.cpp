@@ -10,7 +10,7 @@ namespace {
 // Struct_1404389f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404389f0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* allocation;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404389f0_self) == 0x20, "Struct_1404389f0_self layout");
 }
@@ -20,7 +20,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_1404389f0(Struct_1404389f0_self* self /* src: GUESS (medium) */) {
     try {
         // Frees the buffer held at +0x18 through the MemoryManager singleton (sub_140cde6a0 = MemoryManager::Deallocate)
-        Opaque_1404389f0_allocation* allocation = (Opaque_1404389f0_allocation*)self->unk18;  // src: GUESS (medium)
+        Opaque_1404389f0_allocation* allocation = (Opaque_1404389f0_allocation*)self->allocation;  // src: GUESS (medium)
         if (allocation) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

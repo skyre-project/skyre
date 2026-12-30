@@ -6,12 +6,12 @@ namespace {
 // Struct_14050a3c0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050a3c0_tbl {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long capacity;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050a3c0_tbl) == 0x10, "Struct_14050a3c0_tbl layout");
 }
 extern "C" long long* sub_14050a3c0(Struct_14050a3c0_tbl* tbl /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, long long* hint /* src: GUESS (medium) */) {
-    unsigned capacity = tbl->unk08;  // src: GUESS (medium)
+    unsigned capacity = tbl->capacity;  // src: GUESS (medium)
     long long* slot = 0;  // src: GUESS (medium)
     unsigned mask = capacity - 1;  // src: GUESS (high)
     unsigned index = key[0] & mask;  // src: GUESS (high)

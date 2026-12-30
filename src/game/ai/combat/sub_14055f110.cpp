@@ -14,8 +14,8 @@ namespace {
 // Struct_14055f110_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055f110_self {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int capacity;                 // 08  src: GUESS (low)
+    unsigned int used;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055f110_self) == 0x10, "Struct_14055f110_self layout");
 }
@@ -26,17 +26,17 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSz, const vo
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_14055f110* sub_14055f110(Struct_14055f110_self* self /* src: GUESS (high) */, Struct_14055f110* out /* src: GUESS (high) */, unsigned n /* src: GUESS (medium) */) {
     // align4(n) + used
-    unsigned newUsed = ((n + 3) & ~3u) + self->unk0C;  // src: GUESS (high)
-    if (newUsed > self->unk08) {
+    unsigned newUsed = ((n + 3) & ~3u) + self->used;  // src: GUESS (high)
+    if (newUsed > self->capacity) {
         Opaque_14055f110_old* old = (Opaque_14055f110_old*)(self->unk00);  // src: GUESS (high)
         unsigned doubledSize = newUsed * 2;  // src: GUESS (medium)
         u64 cap = (0x10 < doubledSize) ? doubledSize : 0x10;  // src: GUESS (medium)
-        self->unk08 = cap;
+        self->capacity = cap;
         Opaque_14055f110_nb* nb = (Opaque_14055f110_nb*)(MMAlloc(cap));  // src: GUESS (medium)
         self->unk00 = nb;
         if (old) {
             try {
-                crt_memcpy_s_0c240(nb, self->unk08, old, self->unk0C);
+                crt_memcpy_s_0c240(nb, self->capacity, old, self->used);
             } catch (...) { throw; }
             try {
                 MMFree(old);
@@ -44,7 +44,7 @@ extern "C" Struct_14055f110* sub_14055f110(Struct_14055f110_self* self /* src: G
         }
     }
     out->unk00 = self;
-    out->unk08 = self->unk0C;
-    self->unk0C = newUsed;
+    out->unk08 = self->used;
+    self->used = newUsed;
     return out;
 }

@@ -26,7 +26,7 @@ namespace {
 // Struct_14094b680_payload: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14094b680_payload {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long currentLocation;                    // 10  src: GUESS (medium)
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
 };
@@ -234,7 +234,7 @@ int LoadingMenu::ProcessMessage_14094b680(UIMessage* request /* src: GUESS (medi
         Struct_14094b680_payload* payload = (Struct_14094b680_payload*)*(char**)&request->data;  // src: GUESS (medium) (attached payload pointer)
         if (payload && *(long long*)request == ((long long)g_pInterfaceStrings->loadingMenu.data) && !this->loadScreenShown && (this->root.type & 0x8fu) - 6 <= 2u) {
             if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->mistMenu)) {
-                *(long long*)&this->currentLocation = payload->unk10;
+                *(long long*)&this->currentLocation = payload->currentLocation;
                 *((char*)&this->loadingIntoInterior) = payload->unk18;
                 this->PopulateLoadScreens();
                 GFxValue_ObjectInterface_Invoke((void**)this->root.objectInterface, (char*)this->root.value, 0, str_FadeInMenu, 0, 0,

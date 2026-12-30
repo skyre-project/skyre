@@ -16,7 +16,7 @@ namespace {
 // Struct_1406ba500_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ba500_container {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entryArray;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -27,7 +27,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void* sub_1406ba500(Struct_1406ba500_container* container /* src: GUESS (low) */) {
-    Struct_1406ba500_entryArray* entryArray = (Struct_1406ba500_entryArray*)container->unk08;  // src: GUESS (medium)
+    Struct_1406ba500_entryArray* entryArray = (Struct_1406ba500_entryArray*)container->entryArray;  // src: GUESS (medium)
     unsigned int* countPtr = (unsigned int*)&container->unk18;  // src: GUESS (medium)
     if (entryArray) {
         if (*countPtr) {

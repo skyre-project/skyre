@@ -18,7 +18,7 @@ namespace {
 // Struct_1401c0470_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c0470_entries {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -51,7 +51,7 @@ extern "C" void sub_1401c0470(Struct_1401c0470_self* self /* src: GUESS (high) *
         if (entries->unk18) {
             do {
                 // array of pointers from the source entries
-                char* items = (char*)entries->unk08;  // src: GUESS (medium)
+                char* items = (char*)entries->items;  // src: GUESS (medium)
                 AllocArr allocArr;  // src: GUESS (medium)
                 allocArr.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocArr.self = holder;

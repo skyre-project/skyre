@@ -63,8 +63,8 @@ namespace {
 struct Struct_140fc41e0_obj {
     Struct_140fc41e0_owner* unk00;  // 00
     unsigned char _pad_8[0x30];
-    void* unk38;                        // 38
-    unsigned int unk40;                 // 40
+    void* freeHead;                        // 38  src: GUESS (low)
+    unsigned int freedCount;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140fc41e0_obj) == 0x48, "Struct_140fc41e0_obj layout");
@@ -97,7 +97,7 @@ extern "C" int sub_140fc41e0(Struct_140fc41e0_nodeTable* nodeTable /* src: GUESS
         do {
             Struct_140fc41e0_obj* obj = (Struct_140fc41e0_obj*)((Struct_140fc41e0_unk08_el*)nodeTable->unk08)[index].unk08;  // src: GUESS (medium)
             if (obj) {
-                if (obj->unk40) {
+                if (obj->freedCount) {
                     unsigned int* tagWord = (unsigned int*)(*tlsSlot + 0x768);  // src: GUESS (medium)
                     do {
                         TagScope scope(tagWord);  // src: GUESS (medium)
@@ -109,8 +109,8 @@ extern "C" int sub_140fc41e0(Struct_140fc41e0_nodeTable* nodeTable /* src: GUESS
                         crt_memcpy(buf, owner->unk08, bytes);
                         char* freeHead = nullptr;  // src: GUESS (medium)
                         int freedCount = 0;  // src: GUESS (medium)
-                        for (Struct_140fc41e0_node* node = (Struct_140fc41e0_node*)obj->unk38; node; node = (Struct_140fc41e0_node*)obj->unk38) {  // src: GUESS (medium)
-                            obj->unk38 = node->unk08;
+                        for (Struct_140fc41e0_node* node = (Struct_140fc41e0_node*)obj->freeHead; node; node = (Struct_140fc41e0_node*)obj->freeHead) {  // src: GUESS (medium)
+                            obj->freeHead = node->unk08;
                             unsigned int k = 0;  // src: GUESS (medium)
                             if (count) {
                                 unsigned long long* cursor = buf;  // src: GUESS (medium)
@@ -135,10 +135,10 @@ extern "C" int sub_140fc41e0(Struct_140fc41e0_nodeTable* nodeTable /* src: GUESS
                                 operator_delete_sized(node, 0x18);
                             }
                         }
-                        obj->unk38 = freeHead;
-                        obj->unk40 = freedCount;
+                        obj->freeHead = freeHead;
+                        obj->freedCount = freedCount;
                         MemoryManager_AutoScrapBuffer_dtor((unsigned long long*)&buf);
-                    } while (obj->unk40);
+                    } while (obj->freedCount);
                     index = prevIndex;
                 }
                 operator_delete_sized(obj, 0x48);

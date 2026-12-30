@@ -67,7 +67,7 @@ struct Struct_14117ff60_v27 {
     long long unk20;                    // 20
     long long unk28;                    // 28
     long long unk30;                    // 30
-    char* unk38;                        // 38
+    char* ownerSlotPtr;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117ff60_v27) == 0x40, "Struct_14117ff60_v27 layout");
 }
@@ -238,7 +238,7 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
             newFontManager->unk20 = 0;
             newFontManager->unk28 = 0;
             newFontManager->unk30 = 0;
-            newFontManager->unk38 = ownerSlotPtr;
+            newFontManager->ownerSlotPtr = ownerSlotPtr;
         }
         Struct_14117f8a0* reloadedImpl = (Struct_14117f8a0*)self->pImpl;
         void* unk20 = reloadedImpl->unk20;

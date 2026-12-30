@@ -7,9 +7,9 @@ namespace {
 // Struct_1412731c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412731c0_a1 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1412731c0_a1) == 0x18, "Struct_1412731c0_a1 layout");
@@ -39,7 +39,7 @@ extern "C" bool sub_1412731c0(Struct_1412731c0_self* self, unsigned n) {
     volatile long* o;
     if (n == 0) {
         if (pointerArray->unk00) {
-            cnt = pointerArray->unk10;
+            cnt = pointerArray->count;
             if (cnt) {
                 p = (volatile long**)(pointerArray->unk00 + 8);
                 do {
@@ -57,12 +57,12 @@ extern "C" bool sub_1412731c0(Struct_1412731c0_self* self, unsigned n) {
         }
         goto store;
     }
-    cnt = pointerArray->unk10;
+    cnt = pointerArray->count;
     if (n == cnt) {
         r = true;
         goto store;
     }
-    cap = pointerArray->unk08;
+    cap = pointerArray->capacity;
     if (n <= cap) {
         if (n < cnt) {
             BSTArray_DestroyItems_72850(pointerArray, n, cnt - n);
@@ -80,6 +80,6 @@ extern "C" bool sub_1412731c0(Struct_1412731c0_self* self, unsigned n) {
 grow_tail:
     ZeroFillPairRange(pointerArray, cnt, n - cnt);
 store:
-    pointerArray->unk10 = n;
+    pointerArray->count = n;
     return r;
 }

@@ -31,7 +31,7 @@ namespace {
 // Struct_140255270_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140255270_head {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140255270_head) == 0x10, "Struct_140255270_head layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_1402555a0_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402555a0_listNode {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
     int unk14;  // 14
 };
@@ -81,7 +81,7 @@ namespace {
 // Struct_1402556f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402556f0_node {
     Struct_1402556f0_unk00* unk00;      // 00
-    Struct_1402556f0_node* unk08;       // 08
+    Struct_1402556f0_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402556f0_node) == 0x10, "Struct_1402556f0_node layout");
 }
@@ -182,17 +182,17 @@ bool TESRegionList::Add(TESRegion* item /* src: GUESS (medium) */) {
     if (head) {
         do {
             if (cur->unk00 == (void*)item) return true;
-            cur = (Struct_140255270_head*)cur->unk08;
+            cur = (Struct_140255270_head*)cur->next;
         } while (cur);
     }
     if (head->unk00) {
         Struct_140255270_head* newNode = (Struct_140255270_head*)G4_MMAlloc(0x10);  // src: GUESS (medium) node that takes over the old head
         if (newNode) {
             newNode->unk00 = head->unk00;
-            newNode->unk08 = 0;
+            newNode->next = 0;
         }
-        newNode->unk08 = head->unk08;
-        head->unk08 = newNode;
+        newNode->next = head->next;
+        head->next = newNode;
     }
     head->unk00 = item;
     return true;
@@ -345,7 +345,7 @@ TESRegion* TESRegionList::Find_1402555a0(int key /* src: GUESS (medium) */) {
     while (listNode) {
         Struct_1402555a0_listNode* item = (Struct_1402555a0_listNode*)listNode->unk00;  // src: GUESS (medium) list entry payload
         if (item && item->unk14 == key) return (TESRegion*)item;
-        listNode = (Struct_1402555a0_listNode*)listNode->unk08;
+        listNode = (Struct_1402555a0_listNode*)listNode->next;
     }
     return (TESRegion*)listNode;  // src: GUESS (low)
 }
@@ -362,7 +362,7 @@ char TESRegionList::HasData(int key /* src: GUESS (low) */, char checkFlag /* sr
             TESRegionData* match = TESRegionDataList_Find((TESRegionDataList*)node->unk00->unk20, key);  // src: GUESS (low)
             if (match && (!checkFlag || match->IsLoaded()))
                 return 1;
-            node = node->unk08;
+            node = node->next;
             if (!node)
                 return 0;
         }

@@ -27,12 +27,12 @@ namespace {
 // Struct_141440bf0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141440bf0_a2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* externalId;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     char* unk18;  // 18
     unsigned char _pad_20[0x8];
     unsigned char unk28[0x40];          // 28  src: SHAPE (embedded object: address only)
-    char* unk68;                        // 68
+    char* currencyExternalId;                        // 68  src: GUESS (low)
     unsigned char _pad_70[0x8];
     char* unk78;  // 78
     unsigned char _pad_80[0x8];
@@ -82,21 +82,21 @@ extern "C" long long* sub_141440bf0(long long* object /* src: GUESS (low) */, St
             unk20 = (char*)((Struct_141440bf0_p_2*)p)->unk20;
         bnet_Url_AppendParameter(object, "catalog_id", unk20);
     } else {
-        char* unk08 = options->unk08;
+        char* unk08 = options->externalId;
         if (options->unk18 == unk08)
             unk08 = (char*)options->unk28;
         if (unk08 && strnlen(unk08, -1)) {
-            char* externalId = options->unk08;
+            char* externalId = options->externalId;
             if (options->unk18 == externalId)
                 externalId = (char*)options->unk28;
             bnet_Url_AppendParameter(object, "catalog_external_id", externalId);
         }
     }
-    char* unk68 = options->unk68;
+    char* unk68 = options->currencyExternalId;
     if (options->unk78 == unk68)
         unk68 = (char*)options->unk88;
     if (unk68 && strnlen(unk68, -1)) {
-        char* currencyExternalId = options->unk68;
+        char* currencyExternalId = options->currencyExternalId;
         if (options->unk78 == currencyExternalId)
             currencyExternalId = (char*)options->unk88;
         bnet_Url_AppendParameter(object, "currency_external_id", currencyExternalId);

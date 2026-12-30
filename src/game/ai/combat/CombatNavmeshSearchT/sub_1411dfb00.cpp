@@ -8,7 +8,7 @@ namespace {
 // Struct_1411dfb00_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dfb00_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int mask;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411dfb00_entry) == 0x10, "Struct_1411dfb00_entry layout");
 }
@@ -42,7 +42,7 @@ extern "C" char sub_1411dfb00(CombatNavmeshSearchT* self /* src: GUESS (medium) 
     Struct_1411dfb00_entry* entry = (Struct_1411dfb00_entry*)(table + (unsigned long long)entryIndex * 0x10);  // src: GUESS (medium)
     if (*(unsigned short*)((char*)entry + 2 * (long long)slot + 6) == 0xFFFF)
         return 0;
-    unsigned int mask = entry->unk0C;  // src: GUESS (medium)
+    unsigned int mask = entry->mask;  // src: GUESS (medium)
     if (_bittest((const long*)&mask, slot)) {
         Struct_1411dfb00_rec* rec = 0;  // src: GUESS (medium)
         if ((unsigned)slot <= 2) {

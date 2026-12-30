@@ -21,7 +21,7 @@ namespace {
 struct Struct_140a87870_node {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    unsigned int flags;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a87870_node) == 0x30, "Struct_140a87870_node layout");
@@ -40,7 +40,7 @@ struct Guard {
 extern "C" void* sub_140a87870(uint64_t* holder /* src: GUESS (medium) */, Struct_140a87870_a2* result /* src: GUESS (medium) */) {
     Guard g;
     Struct_140a87870_node* node = (Struct_140a87870_node*)*holder;
-    uint32_t flags = node->unk28;
+    uint32_t flags = node->flags;
     char* cstr;
     char* orig;
     if ((flags & 3) != 0 && (orig = (char*)node->unk20) != nullptr) {
@@ -51,7 +51,7 @@ extern "C" void* sub_140a87870(uint64_t* holder /* src: GUESS (medium) */, Struc
         orig = cstr;
     }
 
-    uint32_t flags2 = node->unk28;
+    uint32_t flags2 = node->flags;
     uint32_t storage;
     if (orig) {
         storage = (flags2 & 3) != 0 ? 1u : 0u;

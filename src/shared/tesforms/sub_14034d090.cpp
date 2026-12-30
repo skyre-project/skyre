@@ -28,7 +28,7 @@ namespace {
 // Struct_14034d090_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14034d090_item {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char type;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0x5];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
@@ -99,7 +99,7 @@ extern "C" bool sub_14034d090(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
         BSTArrayBase_InitialReserve(&arr.size, &f, 0x10, 0x28);
         f.vt = vtbl_1417e1408;
     }
-    unsigned char type = item->unk1A;
+    unsigned char type = item->type;
     if (type == 0x35) {
         TESLeveledList_CalculateCurrentFormList((TESLeveledList*)&item->unk30, level, count, &arr, 0, 1);
     } else if (type == 0x5b) {

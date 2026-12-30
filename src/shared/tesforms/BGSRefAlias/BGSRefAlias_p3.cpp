@@ -23,7 +23,7 @@ namespace {
 struct Struct_1406c0a60_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    Struct_1406c0a60_node* unk10;       // 10
+    Struct_1406c0a60_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406c0a60_node) == 0x18, "Struct_1406c0a60_node layout");
 }
@@ -70,14 +70,14 @@ unsigned long long BGSRefAlias::sub_1406c0a60() {
     BSCRC32_CRC_8Bytes(&hash, key);
     if (g_BGSRefAlias_pScatterEntry_5) {
         const Struct_1406c0a60_node* node = &((Struct_1406c0a60_node*)g_BGSRefAlias_pScatterEntry_5)[(hash & (g_BGSRefAlias_int_4 - 1))];  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             bool found = false;
             do {
                 if (node->unk00 == key) {
                     result = node->unk08;
                     found = true;
                 } else {
-                    node = node->unk10;
+                    node = node->next;
                 }
             } while (!found && (char*)node != (char*)g_BGSRefAlias_pScatterEntry_4);
         }

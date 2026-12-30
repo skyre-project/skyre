@@ -57,7 +57,7 @@ namespace {
 // Struct_140942b80_v35: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140942b80_v35 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* eventName;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140942b80_v35) == 0x18, "Struct_140942b80_v35 layout");
 }
@@ -80,7 +80,7 @@ struct Struct_140942b80_v40 {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* updatedForm;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140942b80_v40) == 0x20, "Struct_140942b80_v40 layout");
 }
@@ -451,7 +451,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         Struct_140942b80_v40* updateInfo = (Struct_140942b80_v40*)*(char**)&msg->data;
         if (!updateInfo || updateInfo->unk10 != hPlayer)
             break;
-        uint64_t updatedForm = (uint64_t)updateInfo->unk18;
+        uint64_t updatedForm = (uint64_t)updateInfo->updatedForm;
         if (updatedForm) {
             clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->pendingUpdateObjects;
             bool found = false;
@@ -521,7 +521,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                         ((uint64_t*)arr->data)[insIdx] = updatedForm;
                     }
                 }
-                TESForm* item = (TESForm*)updateInfo->unk18;
+                TESForm* item = (TESForm*)updateInfo->updatedForm;
                 if (item->formType == 0x1a) {
                     int shieldSlot = TESObjectREFR_GetRaceShieldBipedObject(g_pPlayer);
                     BGSBipedObjectForm* bipedModel = item->GetBipedModel();
@@ -549,14 +549,14 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         Struct_140942b80_v35* uiMessageInfo = (Struct_140942b80_v35*)*(char**)&msg->data;
         if (!uiMessageInfo)
             break;
-        double userEventIndex = GetItemCategoryIndex(&uiMessageInfo->unk10);
+        double userEventIndex = GetItemCategoryIndex(&uiMessageInfo->eventName);
         unsigned char isHandled = 1;
         if (userEventIndex != kDouble_Neg1) {
             isHandled = ItemMenu_InvokeSelectCategory(&this->root, userEventIndex - kDouble_10);
             Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->unk18, isHandled);
             break;
         }
-        Opaque_140942b80_v38* eventName = (Opaque_140942b80_v38*)uiMessageInfo->unk10;
+        Opaque_140942b80_v38* eventName = (Opaque_140942b80_v38*)uiMessageInfo->eventName;
         if (eventName == ((void*)g_pInterfaceStrings->closeMenu.data)) {
             KeyEventStruct kev;
             kev.a = 5;

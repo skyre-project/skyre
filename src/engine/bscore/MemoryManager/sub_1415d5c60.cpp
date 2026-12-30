@@ -9,7 +9,7 @@ namespace {
 // Struct_1415d5c60_params: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d5c60_params {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long dataPtr;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d5c60_params) == 0x10, "Struct_1415d5c60_params layout");
 }
@@ -57,7 +57,7 @@ extern "C" long long* sub_1415d5c60(Struct_1415d5c60* out /* src: GUESS (medium)
     out->unk20 = 0;
     (out->unk08) = ((unsigned*)params)[0];
     (out->unk0C) = ((unsigned*)params)[1];
-    long long dataPtr = params->unk08;  // src: GUESS (low)
+    long long dataPtr = params->dataPtr;  // src: GUESS (low)
     long long dataBegin = dataPtr + 0x10;  // src: GUESS (low)
     if (!dataPtr)
         dataBegin = 0;

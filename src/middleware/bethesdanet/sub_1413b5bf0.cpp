@@ -18,7 +18,7 @@ struct Struct_1413b5bf0_p {
     unsigned char _pad_0[0x160];
     unsigned char unk160[0x4];          // 160  src: SHAPE (embedded object: address only)
     float unk164;                       // 164
-    int unk168;                         // 168
+    int waiterCount;                         // 168  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413b5bf0_p) == 0x16C, "Struct_1413b5bf0_p layout");
 }
@@ -48,7 +48,7 @@ extern "C" long long sub_1413b5bf0(Struct_1413b5bf0_a1* self /* src: GUESS (medi
     copiedCount = source[0xCA];
     Struct_1413b5bf0_p* p = (Struct_1413b5bf0_p*)self->unk08;
     unsigned int result = _InterlockedExchangeAdd((volatile long*)&p->unk160, -1);
-    int waiterCount = p->unk168;
+    int waiterCount = p->waiterCount;
     if (waiterCount > 0) {
         float f = 1.0f / (float)waiterCount;
         p->unk164 = f + p->unk164;

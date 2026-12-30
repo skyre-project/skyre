@@ -59,7 +59,7 @@ struct Struct_140d00380_v19 {
     unsigned char unk10[0x8];  // +10
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x10];
-    unsigned int unk30;  // 30
+    unsigned int stringCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140d00380_v19) == 0x38, "Struct_140d00380_v19 layout");
@@ -123,10 +123,10 @@ extern "C" __declspec(safebuffers) long long sub_140d00380(GFxMovieRoot* self /*
     if (i) {
         ((Struct_140d00380_unk24A8*)(int64_t)self->pRetValHolder)->unk30 = 0;
         Struct_140d00380_v19* unk24A8 = (Struct_140d00380_v19*)(int64_t)self->pRetValHolder;
-        unsigned long long unk30 = unk24A8->unk30;
-        unk24A8->unk30 = (int)(unk30 + 1);
+        unsigned long long unk30 = unk24A8->stringCount;
+        unk24A8->stringCount = (int)(unk30 + 1);
         Struct_140d00380_v19* stringHolder = (Struct_140d00380_v19*)(int64_t)self->pRetValHolder;
-        unsigned long long stringCount = stringHolder->unk30;
+        unsigned long long stringCount = stringHolder->stringCount;
         if (stringHolder->unk18 < stringCount) {
             if (!(unsigned int)stringCount)
                 stringCount = 1;

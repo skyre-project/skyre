@@ -150,8 +150,8 @@ struct Struct_1407f8850_Projectile_1407f8a50_d {
     char* unk20;                        // 20
     char* unk28;                        // 28
     unsigned char _pad_30[0x8];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* weapon;                        // 38  src: GUESS (low)
+    void* ammo;                        // 40  src: GUESS (low)
     float unk48;                        // 48
     float unk4C;                        // 4C
     unsigned char _pad_50[0x20];
@@ -396,7 +396,7 @@ namespace {
 // Struct_1407fe850_root: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fe850_root {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* shapePtr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fe850_root) == 0x18, "Struct_1407fe850_root layout");
 }
@@ -405,7 +405,7 @@ namespace {
 // Struct_1407fe850_shapePtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fe850_shapePtr {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int matId;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fe850_shapePtr) == 0x24, "Struct_1407fe850_shapePtr layout");
 }
@@ -528,7 +528,7 @@ namespace {
 // Struct_1407fcab0_shapeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fcab0_shapeData {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int layerInfo;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fcab0_shapeData) == 0x30, "Struct_1407fcab0_shapeData layout");
 }
@@ -537,7 +537,7 @@ namespace {
 // Struct_1407fe850_resNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fe850_resNode {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* childNode;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fe850_resNode) == 0x38, "Struct_1407fe850_resNode layout");
 }
@@ -614,7 +614,7 @@ namespace {
 // Struct_1407fcab0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fcab0_owner {
     unsigned char _pad_0[0x18];
-    Struct_1407fcab0_shapeInfo* unk18;  // 18
+    Struct_1407fcab0_shapeInfo* shapeInfo;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fcab0_owner) == 0x20, "Struct_1407fcab0_owner layout");
 }
@@ -623,7 +623,7 @@ namespace {
 // Struct_1407fcab0_shapeInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fcab0_shapeInfo {
     unsigned char _pad_0[0x10];
-    Struct_1407fcab0_collisionShape* unk10;  // 10
+    Struct_1407fcab0_collisionShape* collisionShape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fcab0_shapeInfo) == 0x18, "Struct_1407fcab0_shapeInfo layout");
 }
@@ -632,7 +632,7 @@ namespace {
 // Struct_1407fe850_modPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fe850_modPtr {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* prop;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fe850_modPtr) == 0x20, "Struct_1407fe850_modPtr layout");
 }
@@ -662,7 +662,7 @@ namespace {
 // Struct_1407fa910_impactNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407fa910_impactNode {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fa910_impactNode) == 0x10, "Struct_1407fa910_impactNode layout");
 }
@@ -671,7 +671,7 @@ namespace {
 // Struct_1407fb000_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407fb000_listNode {
     unsigned long long unk00;           // 00
-    Struct_1407fb000_listNode* unk08;   // 08
+    Struct_1407fb000_listNode* next;   // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fb000_listNode) == 0x10, "Struct_1407fb000_listNode layout");
 }
@@ -694,10 +694,10 @@ struct Struct_1407fbb70_entry {
     unsigned char _pad_0[0x18];
     unsigned unk18;  // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* foundObj;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x1C];
-    short unk44;                        // 44
-    short unk46;                        // 46
+    short entryType;                        // 44  src: GUESS (low)
+    short entryIndex;                        // 46  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fbb70_entry) == 0x48, "Struct_1407fbb70_entry layout");
 }
@@ -720,7 +720,7 @@ namespace {
 struct Struct_1407fe850_body {
     Struct_1407fe850_root* unk00;  // 00
     unsigned char _pad_8[0x18];
-    unsigned char unk20;  // 20
+    unsigned char off;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
     unsigned char unk28;  // 28
     unsigned char _pad_29[0x3];
@@ -965,15 +965,15 @@ struct Projectile_1407f8a50 : RefrBase {
         // TESObjectREFR::SetObjectReference
         TESObjectREFR_SetObjectReference((char*)this, d->unk20);
 
-        if (d->unk38) {
-            weapon = d->unk38;
-            ammo = d->unk40;
+        if (d->weapon) {
+            weapon = d->weapon;
+            ammo = d->ammo;
             float s = 1.0f;
             // AIProcess::GetCurrentWeapon
             if (actor && actor->currentProcess && AIProcess_GetCurrentWeapon(actor->currentProcess, 0)) {
                 s = InventoryEntryData_GetMaxHealthPercent(AIProcess_GetCurrentWeapon(actor->currentProcess, 0));
             }
-            float p = CombatFormulas_CalcWeaponDamage_1e9b0(actor ? &static_cast<ActorValueOwner&>(*actor) : 0, d->unk38, d->unk40, s, 1.0f, false);
+            float p = CombatFormulas_CalcWeaponDamage_1e9b0(actor ? &static_cast<ActorValueOwner&>(*actor) : 0, d->weapon, d->ammo, s, 1.0f, false);
             ((Projectile*)this)->weaponDamage = p;
             Struct_1407f8850_Projectile_1407f8a50_ex* ex = (Struct_1407f8850_Projectile_1407f8a50_ex*)((TESObjectWEAP*)weapon)->weaponData.rangedData;
             unsigned char div = ex ? ex->unk18 : g_BGSProjectile_GetPreCloneCount_flag;
@@ -2339,7 +2339,7 @@ void Projectile::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) */) {
                 Projectile_ImpactData_SaveGame((char*)listNode->unk00, (char*)buf);
                 ++activeCount;
             }
-            listNode = listNode->unk08;
+            listNode = listNode->next;
         } while (listNode);
     }
     buf->WriteVariableSizedInt(activeCount, listMark);
@@ -2383,21 +2383,21 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium)
     if (listNode) {
         do {
             Struct_1407fbb70_entry* entry = (Struct_1407fbb70_entry*)listNode->unk00;  // src: GUESS (medium) list payload
-            if (entry && entry->unk44 && entry->unk46 != -1) {
+            if (entry && entry->entryType && entry->entryIndex != -1) {
                 TESObjectREFR* resolved = 0;  // src: GUESS (low)
                 BSPointerHandleManagerInterface_GetSmartPointer(&entry->unk18, (Struct_14017be10*)(&resolved));
                 TESObjectREFR* refObj = resolved;  // src: GUESS (low) resolved reference object
                 if (refObj) {
                     NiNode* refBase = (NiNode*)refObj->Get3D2();  // src: GUESS (low)
                     short resolvedType = GetHavokWorldObjectCountInSceneGraph(refBase);  // src: GUESS (low)
-                    short entryType = entry->unk44;  // src: GUESS (medium) entry +0x44 type id
+                    short entryType = entry->entryType;  // src: GUESS (medium) entry +0x44 type id
                     if (entryType == resolvedType) {
-                        short entryIndex = entry->unk46;  // src: GUESS (medium) entry +0x46 index
+                        short entryIndex = entry->entryIndex;  // src: GUESS (medium) entry +0x46 index
                         if (entryIndex != -1) {
                             int index = entryIndex;  // src: GUESS (low)
                             NiNode* container = (NiNode*)refObj->Get3D2();  // src: GUESS (low)
                             Opaque_1407f6f80_child* foundObj = (Opaque_1407f6f80_child*)GetHavokWorldObjectByIndexInSceneGraph(container, index);  // src: GUESS (low)
-                            entry->unk20 = foundObj;
+                            entry->foundObj = foundObj;
                             if (foundObj)
                                 ((hkReferencedObject*)foundObj)->AddReference();
                         }
@@ -2412,7 +2412,7 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium)
                 if (refObj && ((_InterlockedExchangeAdd(&*(long*)&refObj->_refCount, -1) - 1) & 0x3ff) == 0)
                     ((BSHandleRefObject*)&(((Struct_1407fbb70_refObj_2*)refObj)->unk20))->DeleteThis();
             }
-            listNode = (Struct_1407fa910_impactNode*)listNode->unk08;
+            listNode = (Struct_1407fa910_impactNode*)listNode->next;
         } while (listNode);
     }
     if (!this->Get3D2())
@@ -2560,13 +2560,13 @@ bool Projectile::TestProjectileInTriggerZone() {
                 if (collObj->unk28 == 2) {
                     Struct_1407fcab0_owner* owner = (Struct_1407fcab0_owner*)((char*)collObj + collObj->unk20);  // src: GUESS (low)
                     if (owner) {
-                        Struct_1407fcab0_shapeInfo* shapeInfo = owner->unk18;  // src: GUESS (low)
+                        Struct_1407fcab0_shapeInfo* shapeInfo = owner->shapeInfo;  // src: GUESS (low)
                         if (shapeInfo) {
-                            Struct_1407fcab0_collisionShape* collisionShape = shapeInfo->unk10;  // src: GUESS (low)
+                            Struct_1407fcab0_collisionShape* collisionShape = shapeInfo->collisionShape;  // src: GUESS (low)
                             Struct_1407fcab0_shapeData* shapeData = (Struct_1407fcab0_shapeData*)(collisionShape ? (char*)&collisionShape->unk20 : nullptr);  // src: GUESS (low)
                             uint32_t layerInfo = 0;  // src: GUESS (medium)
                             if (collisionShape && shapeData)
-                                layerInfo = shapeData->unk2C;
+                                layerInfo = shapeData->layerInfo;
                             found = false;
                             uint32_t layer = layerInfo & 0x7f;  // src: GUESS (medium)
                             // layer 0x0C, 0x17 or 0x18 marks a water/trigger hit
@@ -3039,14 +3039,14 @@ void Projectile::ApplyDecals(float* hitPoint /* src: GUESS (medium) */, float* h
                 if (shapeKey == 0xFFFFFFFF) {
                     Struct_1407fe850_root* root = body->unk00;
                     if (!root) goto next_iter;
-                    Struct_1407fe850_shapePtr* shapePtr = (Struct_1407fe850_shapePtr*)root->unk10;
+                    Struct_1407fe850_shapePtr* shapePtr = (Struct_1407fe850_shapePtr*)root->shapePtr;
                     if (!shapePtr) goto next_iter;
-                    matId = shapePtr->unk20;
+                    matId = shapePtr->matId;
                     matched = (matId == materialId);
                 } else {
                     Struct_1407fe850_root* root = body->unk00;
                     if (!root) goto next_iter;
-                    char* shapePtr = root->unk10;
+                    char* shapePtr = root->shapePtr;
                     if (!shapePtr) goto next_iter;
                     char* container = ((char* (*)(char*))(*(const bhkShape_vtbl**)shapePtr)->FindShapeCollection)(shapePtr);
                     if (!container) {
@@ -3064,15 +3064,15 @@ void Projectile::ApplyDecals(float* hitPoint /* src: GUESS (medium) */, float* h
                     if (colLayer != 1) {
                         node = (char*)bhkUtilFunctions_GetNiAVObject((char*)body);
                     } else if (body->unk28 == 1) {
-                        int64_t off = (int8_t)body->unk20;
+                        int64_t off = (int8_t)body->off;
                         Struct_1407fe850_modPtr* modPtr = (Struct_1407fe850_modPtr*)((char*)body + off);
                         if (modPtr) {
-                            bhkRefObject* prop = (bhkRefObject*)modPtr->unk18;
+                            bhkRefObject* prop = (bhkRefObject*)modPtr->prop;
                             if (prop) {
                                 Struct_1407fe850_resNode* resNode = (Struct_1407fe850_resNode*)bhkWorldObject_GetAVObject_48090((char*)prop, 0);
                                 node = (char*)resNode;
                                 if (resNode) {
-                                    char* childNode = resNode->unk30;
+                                    char* childNode = resNode->childNode;
                                     if (childNode) {
                                         node = childNode;
                                     }

@@ -39,7 +39,7 @@ namespace {
 struct Struct_140afdba0_a2 {
     void* unk00;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int next;                          // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
     int unk14;                          // 14
     void* unk18;                        // 18
@@ -82,13 +82,13 @@ extern "C" void sub_140afdba0(Struct_140afdba0_a1* dest /* src: GUESS (high) */,
     if (n <= 0)
         return;
     for (unsigned long long left = (unsigned)n; left; --left) {
-        int head = source->unk0C;
+        int head = source->next;
         Ent e = ((Ent*)source->unk00)[head];
         int next = head + 1;
         if (next == source->unk08)
             next = 0;
         --source->unk14;
-        source->unk0C = next;
+        source->next = next;
 
         char* m2 = (char*)source->unk18;
         int id = e.id;

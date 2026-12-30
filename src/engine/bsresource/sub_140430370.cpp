@@ -11,7 +11,7 @@ namespace {
 struct Struct_140430370_refObj {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140430370_refObj) == 0x18, "Struct_140430370_refObj layout");
@@ -99,11 +99,11 @@ L20: {
     // Drop the reference we took; free the object when its count reaches zero.
     Struct_140430370_refObj* refObj = (Struct_140430370_refObj*)heldRef;  // src: GUESS (low)
     if (refObj) {
-        refCount = refObj->unk10;
+        refCount = refObj->refCount;
         do {
             expectedWord = refCount;
             desiredWord = refCount - 0x1000;
-            refCount = _InterlockedCompareExchange((volatile long*)&refObj->unk10, desiredWord, refCount);
+            refCount = _InterlockedCompareExchange((volatile long*)&refObj->refCount, desiredWord, refCount);
         } while (refCount != expectedWord);
         if ((desiredWord & 0xFFFFF000) == 0)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);

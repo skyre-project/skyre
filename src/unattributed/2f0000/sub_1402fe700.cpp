@@ -6,7 +6,7 @@ struct Struct_1402fe700_array {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    int unk10;                          // 10
+    int elementCount;                          // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402fe700_array) == 0x14, "Struct_1402fe700_array layout");
 }
@@ -14,17 +14,17 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 // Removes removeCount elements at index from a count-prefixed array of 8-byte elements.
 extern "C" unsigned long long sub_1402fe700(Struct_1402fe700_array* array /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
-    unsigned elementCount = array->unk10;  // src: GUESS (medium) element count at +0x10
+    unsigned elementCount = array->elementCount;  // src: GUESS (medium) element count at +0x10
     char* storage = (char*)&array->unk08;  // src: GUESS (medium) inline storage or heap pointer
     if (removeCount == (int)elementCount) {
         // removing everything: reset the count when storage is valid
         if (array->unk00 >= 0) storage = *(char**)storage;
-        if (storage) array->unk10 = 0;
+        if (storage) array->elementCount = 0;
         return elementCount;  // src: GUESS (low)
     }
     int tailCount = (int)elementCount - index - removeCount;  // src: GUESS (medium) elements after the removed range
     if (array->unk00 >= 0) storage = *(char**)storage;
-    BSTArrayBase_MoveItems(&array->unk10, storage, index, index + removeCount, tailCount, 8);
-    array->unk10 -= removeCount;
+    BSTArrayBase_MoveItems(&array->elementCount, storage, index, index + removeCount, tailCount, 8);
+    array->elementCount -= removeCount;
     return 0;
 }

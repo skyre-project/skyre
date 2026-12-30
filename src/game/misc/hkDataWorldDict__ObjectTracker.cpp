@@ -78,7 +78,7 @@ namespace {
 // Struct_140c61d60_item2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c61d60_item2 {
     unsigned char _pad_0[0xA];
-    unsigned short unk0A;  // 0A
+    unsigned short refCount;  // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c61d60_item2) == 0x10, "Struct_140c61d60_item2 layout");
@@ -138,7 +138,7 @@ namespace {
 // Struct_140c627c0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c627c0_v8 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long internedName;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c627c0_v8) == 0x18, "Struct_140c627c0_v8 layout");
 }
@@ -260,7 +260,7 @@ void hkDataWorldDict__ObjectTracker::removeClassContent(char* classRef /* src: G
                     char* item = *(char**)((char*)arr.data + off);
                     void* cls = (*(void*(__fastcall**)(char*))(*(void***)item + 2))(item);
                     Struct_140c61d60_item2* item2 = (Struct_140c61d60_item2*)*(char**)((char*)arr.data + off);
-                    unsigned int refCnt = (unsigned int)(int)(int16_t)item2->unk0A;
+                    unsigned int refCnt = (unsigned int)(int)(int16_t)item2->refCount;
                     const char* clsName = (*(const char*(__fastcall**)(void*))(*(void***)cls + 2))(cls);
                     Opaque_140c61d60_s1* messageStart = (Opaque_140c61d60_s1*)hkOstream_write_char_const((char*)stream, "The object of class ");
                     Opaque_140c61d60_s2* messageClass = (Opaque_140c61d60_s2*)hkOstream_write_char_const((char*)messageStart, clsName);
@@ -379,7 +379,7 @@ __int64 hkDataWorldDict__ObjectTracker::retrackRenamedClass(__int64 oldName /* n
     if (oldName != internedName) {
         typeNode = (Struct_140c627c0_v8*)hkCachedHashMap_getWithDefault(&object->classWrappers, (void*)oldName, 0);
         hkCachedHashMap_remove_b5d60(&object->classWrappers, (const char*)oldName);
-        typeNode->unk10 = internedName;
+        typeNode->internedName = internedName;
         hkCachedHashMap_insert_b5b10(&object->classWrappers, (const char*)internedName, typeNode);
     }
     hkCachedHashMap_remove_b5d60(&object->classes, (const char*)oldName);

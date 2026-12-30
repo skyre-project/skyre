@@ -13,7 +13,7 @@ struct Struct_140e43140_p {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;  // 08
     unsigned char _pad_10[0x28];
-    unsigned long long unk38;  // 38
+    unsigned long long run;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e43140_p) == 0x40, "Struct_140e43140_p layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140e43140_sp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e43140_sp {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -115,7 +115,7 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
             long long half = cnt >> 1;  // src: GUESS (low)
             long long mid = half + lo;  // src: GUESS (low)
             Struct_140e43140_p* p = (Struct_140e43140_p*)Para((char*)arr, mid);  // src: GUESS (low)
-            unsigned long long start = p->unk38;  // src: GUESS (low)
+            unsigned long long start = p->run;  // src: GUESS (low)
             if ((pos >= start && pos < p->unk08 + start) || (int)start - (int)pos >= 0) {
                 cnt = half;
             } else {
@@ -182,7 +182,7 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
             if (k < 0 || k >= (long long)(int)(long long)source->Paragraphs_Size || remaining == 0)
                 break;
             Struct_140e43140_sp* sp = (Struct_140e43140_sp*)((char**)source->Paragraphs)[k];  // src: GUESS (medium)
-            unsigned long long rawLen = sp->unk08;  // src: GUESS (low)
+            unsigned long long rawLen = sp->length;  // src: GUESS (low)
             unsigned long long len = TrimLen((char*)sp);  // src: GUESS (low)
             bool whole;  // src: GUESS (low)
             if (len > remaining) {
@@ -220,9 +220,9 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
         ++cur;
     while (cur >= 0 && cur < *(int*)&arr->unk08) {
         Struct_140e43140_p* p = (Struct_140e43140_p*)Para((char*)arr, cur);  // src: GUESS (low)
-        if (p->unk38 == run)
+        if (p->run == run)
             break;
-        p->unk38 = run;
+        p->run = run;
         run += p->unk08;
         if (cur < arr->unk08)
             ++cur;

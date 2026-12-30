@@ -42,8 +42,8 @@ struct Struct_140d28a60_vm {
     void* unk10;                        // 10
     unsigned long long unk18;           // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* countVal;                        // 28  src: GUESS (low)
+    void* pages;                        // 30  src: GUESS (low)
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
 };
@@ -111,7 +111,7 @@ extern "C" void sub_140d28a60(void** ctxRef /* src: GUESS (medium) */) {
     uintptr_t sp = (uintptr_t)ctx->unk10;
     Val* countVal = (Val*)(sp - 0x20);
     if (sp <= (uintptr_t)ctx->unk18) {
-        countVal = (Val*)ctx->unk28;
+        countVal = (Val*)ctx->countVal;
     }
     unsigned int count = GASValue_ToInt32(countVal, (char*)ctx);
 
@@ -158,7 +158,7 @@ extern "C" void sub_140d28a60(void** ctxRef /* src: GUESS (medium) */) {
                             (curVm->unk38 << 5) - 0x20;
                         if (i <= depth) {
                             unsigned int idx = depth - i;
-                            char** pages = (char**)curVm->unk30;
+                            char** pages = (char**)curVm->pages;
                             itemVal = pages[idx >> 5] + ((uintptr_t)(idx & 0x1F) << 5);
                         }
                         if (IsObjectOrFunc(itemVal)) {

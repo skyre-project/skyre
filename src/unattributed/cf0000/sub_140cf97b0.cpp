@@ -16,7 +16,7 @@ namespace {
 // Struct_140cf97b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf97b0_self {
     unsigned char _pad_0[0x70];
-    void** unk70;  // 70
+    void** attached;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf97b0_self) == 0x78, "Struct_140cf97b0_self layout");
 }
@@ -25,7 +25,7 @@ extern "C" bool sub_140cf97b0(Struct_140cf97b0_self* self) {
     BSWin32SystemUtility* sysUtility = BSWin32SystemUtility_func();  // src: GUESS (medium) BSWin32SystemUtility instance
     if (sysUtility->isRunningOnSteamDeck != 0) goto yes;
     {
-        Struct_140cf97b0_attached* attached = (Struct_140cf97b0_attached*)self->unk70;  // src: GUESS (medium) attached object
+        Struct_140cf97b0_attached* attached = (Struct_140cf97b0_attached*)self->attached;  // src: GUESS (medium) attached object
         if (attached != 0) {
             typedef char (*Fn)(void*);
             if (((Fn)(*(const BSIInputDevice_vtbl**)attached)->IsEnabled)(attached) != 0) {

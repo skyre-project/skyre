@@ -5,7 +5,7 @@
 namespace {
 // Struct_141216f00_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141216f00_array {
-    int unk00;  // 00
+    int storageWord;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
     unsigned char _pad_10[0xA8];
@@ -20,7 +20,7 @@ extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void sub_141216f00(Struct_141216f00_array* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned int removeCount /* src: GUESS (medium) */) {
     typedef void (*ElemFn)(void*);
     Struct_141216f00_array* array = self;  // src: GUESS (medium)
-    int storageWord = array->unk00;  // src: GUESS (low)
+    int storageWord = array->storageWord;  // src: GUESS (low)
     int* countPtr = &array->unkB8;  // src: GUESS (high)
     int count = *countPtr;  // src: GUESS (medium)
     char* dataSlot = (char*)&array->unk08;  // src: GUESS (low)
@@ -54,7 +54,7 @@ extern "C" void sub_141216f00(Struct_141216f00_array* self /* src: GUESS (medium
                 --n;
             } while (n);
             count = *countPtr;
-            storageWord = array->unk00;
+            storageWord = array->storageWord;
         }
         int tailCount = count - (int)index - (int)removeCount;  // src: GUESS (medium)
         if (storageWord >= 0)

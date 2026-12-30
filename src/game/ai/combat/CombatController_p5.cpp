@@ -93,7 +93,7 @@ namespace {
 // Struct_140563dc0_curEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140563dc0_curEntry {
     unsigned char _pad_0[0x28];
-    int unk28;                          // 28
+    int bestPriority;                          // 28  src: GUESS (low)
     unsigned char unk2C;                // 2C
     unsigned char unk2D;                // 2D
     unsigned char _pad_2E[0x2];
@@ -108,7 +108,7 @@ struct Struct_140563dc0_self {
     unsigned char _pad_88[0x8];
     unsigned int unk90;  // 90
     unsigned char _pad_94[0x4];
-    void* unk98;  // 98
+    void* best;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140563dc0_self) == 0xA0, "Struct_140563dc0_self layout");
 }
@@ -219,14 +219,14 @@ long long CombatController::UpdateAndSelectBestEntry() {
             Struct_140563dc0_curEntry* curEntry = (Struct_140563dc0_curEntry*)*cursor;  // src: GUESS (medium)
             result = (long long)curEntry;
             // pick the flagged, enabled entry with the highest priority at +0x28
-            if (curEntry->unk2C && curEntry->unk2D && curEntry->unk28 > bestPriority) {
-                bestPriority = curEntry->unk28;
+            if (curEntry->unk2C && curEntry->unk2D && curEntry->bestPriority > bestPriority) {
+                bestPriority = curEntry->bestPriority;
                 best = curEntry;
             }
             ++cursor;
             --remaining;
         } while (remaining);
     }
-    self->unk98 = best;
+    self->best = best;
     return result;  // src: GUESS (low)
 }

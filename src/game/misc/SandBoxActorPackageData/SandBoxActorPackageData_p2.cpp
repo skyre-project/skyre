@@ -374,7 +374,7 @@ namespace {
 struct Struct_1407bed40_ctx {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* queue;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407bed40_ctx) == 0x10, "Struct_1407bed40_ctx layout");
 }
@@ -1170,7 +1170,7 @@ bool SandBoxActorPackageData::IsActivityFinished(char* outFlag /* src: GUESS (me
 char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* src: GUESS (low) */, void* ctx__p) {
     SKD_FN(1407bed40);
     Struct_1407bed40_ctx* ctx /* src: GUESS (low) */ = (Struct_1407bed40_ctx*)ctx__p;
-    char* queue = (char*)ctx->unk08;  // src: GUESS (medium) output list at ctx+8, entries written at +0x28
+    char* queue = (char*)ctx->queue;  // src: GUESS (medium) output list at ctx+8, entries written at +0x28
     unsigned handle = ctx->unk00;  // src: GUESS (medium) form handle read from ctx
     RefGuard_1407bed40 ownerHolder;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ownerHolder.p);

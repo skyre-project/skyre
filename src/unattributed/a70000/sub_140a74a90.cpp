@@ -6,7 +6,7 @@
 namespace {
 // Struct_140a74a90_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a74a90_src {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a74a90_src) == 0x8, "Struct_140a74a90_src layout");
 }
@@ -42,8 +42,8 @@ extern "C" unsigned sub_140a74a90(clib::BSTArray<void>* array /* src: GUESS (hig
     slot->unk00 = 0;
     slot->unk08 = 0;
     char* text = str_Empty_19;  // src: GUESS (medium) default string when *src is null
-    if (src->unk00)
-        text = (char*)src->unk00;
+    if (src->text)
+        text = (char*)src->text;
     BSString_Set_0d710(slot, text, 0);
     return index;  // src: GUESS (low)
 }

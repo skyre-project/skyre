@@ -22,8 +22,8 @@ struct Struct_14136d180_v10 {
     char* unk10;                        // 10
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x7];
-    unsigned long long unk20;           // 20
-    char* unk28;                        // 28
+    unsigned long long loadOrder;           // 20  src: GUESS (low)
+    char* contentIdText;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136d180_v10) == 0x30, "Struct_14136d180_v10 layout");
 }
@@ -94,7 +94,7 @@ struct Struct_14136d180_a2 {
     unsigned char unk502[0x6];          // 502
     unsigned char unk508[0x1A8];        // 508
     unsigned char unk6B0[0x70];         // 6B0
-    void* unk720;                       // 720
+    void* versionBase;                       // 720  src: GUESS (low)
     void* unk728;                       // 728
     unsigned char _pad_730[0x8];
     unsigned long long unk738;          // 738
@@ -219,11 +219,11 @@ extern "C" void sub_14136d180(Struct_14136d180_a1* writer /* src: GUESS (medium)
 
     if (object->unk738) {
         JsonWriter_BeginArray_Named(unk21FB8, "content_versions");
-        Struct_14136d180_v10* unk720 = (Struct_14136d180_v10*)object->unk720;
+        Struct_14136d180_v10* unk720 = (Struct_14136d180_v10*)object->versionBase;
         if ((char*)unk720 == (char*)object->unk728)
             unk720 = (Struct_14136d180_v10*)&object->unk740;
         while (true) {
-            char* versionBase = (char*)object->unk720;
+            char* versionBase = (char*)object->versionBase;
             uint64_t entriesBytes = 0x30ULL * object->unk738;
             char* versionEnd = (versionBase == (char*)object->unk728) ? ((char*)&object->unk740 + entriesBytes) : (versionBase + entriesBytes);
             if ((char*)unk720 == versionEnd)
@@ -231,12 +231,12 @@ extern "C" void sub_14136d180(Struct_14136d180_a1* writer /* src: GUESS (medium)
 
             JsonWriter_BeginObject_AsMember(unk21FB8);
 
-            const char* contentIdText = unk720->unk28;
+            const char* contentIdText = unk720->contentIdText;
             JsonWriter_BeginMember(unk21FB8);
             JsonWriter_WriteKey(unk21FB8, "content_id");
             FixedString_Append_8b8d0((Buf*)unk21FB8, TempStr(contentIdText).c_str());
 
-            uint64_t loadOrder = unk720->unk20;
+            uint64_t loadOrder = unk720->loadOrder;
             JsonWriter_BeginMember(unk21FB8);
             JsonWriter_WriteKey(unk21FB8, "load_order");
             FixedString_Append_8b8d0((Buf*)unk21FB8, TempStr(loadOrder, 0).c_str());

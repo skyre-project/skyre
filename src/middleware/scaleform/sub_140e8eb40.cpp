@@ -8,8 +8,8 @@ namespace {
 struct Struct_140e8eb40_a1 {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    unsigned long long capacity;           // 10  src: GUESS (low)
+    void* newp;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e8eb40_a1) == 0x20, "Struct_140e8eb40_a1 layout");
 }
@@ -17,10 +17,10 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e8eb40(Struct_140e8eb40_a1* vec /* src: GUESS (medium) */, unsigned long long page /* src: GUESS (medium) */) {
-    unsigned long long cap = vec->unk10;
+    unsigned long long cap = vec->capacity;
     int statId;
     if (page >= cap) {
-        void* p = vec->unk18;
+        void* p = vec->newp;
         void* newp;
         if (p) {
             newp = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, p, 0x200 + cap * 8);
@@ -28,12 +28,12 @@ extern "C" void* sub_140e8eb40(Struct_140e8eb40_a1* vec /* src: GUESS (medium) *
             statId = 0x85;
             newp = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, vec, 0x200, &statId);
         }
-        vec->unk18 = newp;
-        vec->unk10 += 0x40;
+        vec->newp = newp;
+        vec->capacity += 0x40;
     }
     statId = 0x85;
     void* result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, vec, 0x400, &statId);
-    ((void**)vec->unk18)[page] = result;
+    ((void**)vec->newp)[page] = result;
     (vec->unk08)++;
     return result;
 }

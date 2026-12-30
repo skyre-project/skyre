@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_14059df30_self) == 0x18, "Struct_14059df30_self layo
 namespace {
 // Struct_14059df30_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059df30_src {
-    void* unk00;  // 00
+    void* fallbackName;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     char unk10;  // 10
     unsigned char _pad_11[0x3];
@@ -76,8 +76,8 @@ extern "C" unsigned sub_14059df30(Struct_14059df30_self* arrayOwner /* src: GUES
     e->unk00 = 0;
     e->unk08 = 0;
     const char* fallbackName = str_Empty_19;
-    if (src->unk00)
-        fallbackName = (const char*)src->unk00;
+    if (src->fallbackName)
+        fallbackName = (const char*)src->fallbackName;
     BSString_Set_0d710((BSStr*)e, fallbackName, 0);
     e->unk10 = src->unk10;
     e->unk14 = src->unk14;

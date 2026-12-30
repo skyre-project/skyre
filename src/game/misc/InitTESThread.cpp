@@ -14,7 +14,7 @@ namespace {
 // Struct_14065efc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065efc0_obj {
     unsigned char _pad_0[0x48];
-    unsigned char unk48;  // 48
+    unsigned char running;  // 48  src: GUESS (low)
     unsigned char _pad_49[0x7];
 };
 static_assert(sizeof(Struct_14065efc0_obj) == 0x50, "Struct_14065efc0_obj layout");
@@ -45,7 +45,7 @@ __int64 InitTESThread::WaitFinished() {
     SKD_FN(14065efc0);
     Struct_14065efc0_obj* self /* src: GUESS (high) */ = (Struct_14065efc0_obj*)this;
     Struct_14065efc0_obj* obj = self;  // src: GUESS (medium)
-    unsigned __int64 running = obj->unk48;  // src: GUESS (medium)
+    unsigned __int64 running = obj->running;  // src: GUESS (medium)
     while (running) {
         Sleep(0);
         MSG msg;  // src: GUESS (medium)
@@ -54,7 +54,7 @@ __int64 InitTESThread::WaitFinished() {
             TranslateMessage(&msg);
             DispatchMessageA(&msg);
         }
-        running = obj->unk48;
+        running = obj->running;
     }
     return (__int64)running;
 }

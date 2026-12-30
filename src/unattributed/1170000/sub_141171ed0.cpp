@@ -12,7 +12,7 @@ namespace {
 // Struct_141171ed0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141171ed0_ctx {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* scan;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141171ed0_ctx) == 0x30, "Struct_141171ed0_ctx layout");
 }
@@ -40,7 +40,7 @@ extern "C" bool sub_141171ed0(Struct_141171ed0_ctx* ctx /* src: GUESS (low) */, 
             // Default table is used unless ctx+0x28 supplies its own token list.
             char* scan = str_Empty_19;  // src: GUESS (medium)
             result = 0;
-            if (ctx->unk28) scan = (char*)ctx->unk28;
+            if (ctx->scan) scan = (char*)ctx->scan;
             Opaque_141171ed0_scanCursor* scanCursor = (Opaque_141171ed0_scanCursor*)scan;  // src: GUESS (medium)
             int tableToken = Scaleform_UTF8Util_DecodeNextChar_Advance0((char**)&scanCursor);  // src: GUESS (medium)
             do {

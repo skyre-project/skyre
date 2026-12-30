@@ -18,7 +18,7 @@ namespace {
 // Struct_1410b6c30_hkObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b6c30_hkObj {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* pairs;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b6c30_hkObj) == 0x20, "Struct_1410b6c30_hkObj layout");
 }
@@ -28,7 +28,7 @@ namespace {
 struct Struct_1410b6c30_pairs {
     unsigned char _pad_0[0x30];
     void* unk30;                        // 30
-    int unk38;                          // 38
+    int pairCount;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1410b6c30_pairs) == 0x40, "Struct_1410b6c30_pairs layout");
@@ -53,8 +53,8 @@ extern "C" void sub_1410b6c30(bhkRefObject* self, Struct_1410b6c30_cinfo* cinfo 
     ArrData* arr = (ArrData*)&cinfo->unk38;  // src: GUESS (medium)
     arr->size = 0;
     int capacity = arr->capAndFlags & 0x3FFFFFFF;  // src: GUESS (medium)
-    Struct_1410b6c30_pairs* pairs = (Struct_1410b6c30_pairs*)hkObj->unk18;  // src: GUESS (low)
-    int pairCount = pairs->unk38;  // src: GUESS (medium)
+    Struct_1410b6c30_pairs* pairs = (Struct_1410b6c30_pairs*)hkObj->pairs;  // src: GUESS (low)
+    int pairCount = pairs->pairCount;  // src: GUESS (medium)
     int needed = pairCount * 2;  // src: GUESS (medium)
     if (capacity < needed) {
         int allocCount = pairCount;  // src: GUESS (low)
@@ -64,7 +64,7 @@ extern "C" void sub_1410b6c30(bhkRefObject* self, Struct_1410b6c30_cinfo* cinfo 
     }
     arr->size = needed;
     int i = 0;  // src: GUESS (high)
-    if (pairs->unk38 > 0) {
+    if (pairs->pairCount > 0) {
         size_t off = 0;  // src: GUESS (medium)
         do {
             __m128* srcPtr = (__m128*)((char*)pairs->unk30 + off);  // src: GUESS (medium)
@@ -75,6 +75,6 @@ extern "C" void sub_1410b6c30(bhkRefObject* self, Struct_1410b6c30_cinfo* cinfo 
             _mm_storeu_ps((float*)(dstPtr + 1), _mm_loadu_ps((const float*)(srcPtr + 1)));
             ++i;
             off += 0x20;
-        } while (i < pairs->unk38);
+        } while (i < pairs->pairCount);
     }
 }

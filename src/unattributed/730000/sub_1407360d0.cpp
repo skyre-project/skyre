@@ -17,7 +17,7 @@ namespace {
 // Struct_1407360d0_playerRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407360d0_playerRef {
     unsigned char _pad_0[0x378];
-    void* unk378;  // 378
+    void* actor;  // 378  src: GUESS (low)
     unsigned char _pad_380[0x8AB];
     char unkC2B;  // C2B
     unsigned char _pad_C2C[0x4];
@@ -49,7 +49,7 @@ extern "C" void sub_1407360d0(Actor* obj /* src: GUESS (medium) (event target ob
     if (playerRef->unkC2B == 0)
         actor = 0;
     else
-        actor = (BGSKeyword*)playerRef->unk378;
+        actor = (BGSKeyword*)playerRef->actor;
     ActionInput_ctor((ActionInput*)&ad, 2, obj, actor, 0);
     ActionOutput_ctor(ad.l40);
     ad.l10 = 0;

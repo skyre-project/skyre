@@ -23,7 +23,7 @@ struct Struct_140837fd0_node {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140837fd0_node) == 0x18, "Struct_140837fd0_node layout");
 }
@@ -119,13 +119,13 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(CombatController* apCombatContr
     char* buckets = (char*)lookupTable->unk28;  // src: GUESS (medium)
     if (buckets) {
         Struct_140837fd0_node* node = (Struct_140837fd0_node*)(buckets + 0x18ull * (hashKey & (lookupTable->unk0C - 1)));  // src: GUESS (medium)
-        if (node->unk10 != nullptr) {
+        if (node->next != nullptr) {
             for (;;) {
                 if (node->unk00 == (void*)MagicParalyzeRestrictionTimerKey) {
                     thresholds = (float*)((char*)lookupTable->unk30 + node->unk08);
                     break;
                 }
-                node = (Struct_140837fd0_node*)node->unk10;
+                node = (Struct_140837fd0_node*)node->next;
                 if ((char*)node == (char*)lookupTable->unk18)
                     break;
             }

@@ -11,8 +11,8 @@ struct Struct_14161be80_base {
     long long unkA0;                    // A0
     long long unkA8;                    // A8
     unsigned char _pad_B0[0x40];
-    void* unkF0;                        // F0
-    void* unkF8;                        // F8
+    void* firstObj;                        // F0  src: GUESS (low)
+    void* secondObj;                        // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161be80_base) == 0x100, "Struct_14161be80_base layout");
 }
@@ -23,9 +23,9 @@ extern "C" long long sub_14161be80(Struct_14161be80_base* self) {
     if (base->unk08 && base->unk98) {
         count = (base->unkA8 - base->unkA0) >> 3;
         if ((int)count > 5) {
-            void* firstObj = base->unkF0;  // src: GUESS (low)
+            void* firstObj = base->firstObj;  // src: GUESS (low)
             (*(void (**)(void*))(*(char**)firstObj + 0x10))(firstObj);
-            void* secondObj = base->unkF8;  // src: GUESS (low)
+            void* secondObj = base->secondObj;  // src: GUESS (low)
             return (*(long long (**)(void*))(*(char**)secondObj + 0x10))(secondObj);
         }
     }

@@ -324,7 +324,7 @@ struct Struct_140af2d60_trans {
     int unk30;                          // 30
     int unk34;                          // 34
     unsigned char _pad_38[0xA];
-    unsigned short unk42;  // 42
+    unsigned short flags;  // 42  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140af2d60_trans) == 0x48, "Struct_140af2d60_trans layout");
@@ -335,7 +335,7 @@ namespace {
 // Struct_140af2d60_stateInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af2d60_stateInfo {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* transitions;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x8];
     unsigned long long unk60;  // 60
 };
@@ -392,12 +392,12 @@ namespace {
 // Struct_140af5390_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af5390_entry {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* cond;                        // 28  src: GUESS (low)
     int unk30;                          // 30
     int unk34;                          // 34
     int unk38;                          // 38
     unsigned char _pad_3C[0x6];
-    unsigned short unk42;  // 42
+    unsigned short flags;  // 42  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140af5390_entry) == 0x48, "Struct_140af5390_entry layout");
@@ -1110,7 +1110,7 @@ bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
         uint64_t stateOffset = 0;
         do {
             Struct_140af2d60_stateInfo* stateInfo = (Struct_140af2d60_stateInfo*)*(char**)((char*)self_->states.data + stateOffset);
-            hkbStateMachine__TransitionInfoArray* transitions = (hkbStateMachine__TransitionInfoArray*)stateInfo->unk50;
+            hkbStateMachine__TransitionInfoArray* transitions = (hkbStateMachine__TransitionInfoArray*)stateInfo->transitions;
             if (transitions) {
                 int transIdx = 0;
                 if (transitions->transitions.size > 0) {
@@ -1128,7 +1128,7 @@ bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
                             hkStringBuf_add((char*)&msgBuf, (const char*)(toState->unk60 & ~1ULL));
                             suffix = " should have a valid event.\n";
                         } else {
-                            uint16_t flags = trans->unk42;
+                            uint16_t flags = trans->flags;
                             if (((flags & 1) != 0 && trans->unk00 == -1 && trans->unk04 == -1) ||
                                 ((flags & 2) != 0 && trans->unk10 == -1 && trans->unk14 == -1)) {
                                 hkStringBuf_ctor_ad370((char*)&msgBuf, "Transition from state ");
@@ -1244,14 +1244,14 @@ void hkbStateMachine::findValidTransitions(hkbStateMachine* owner /* src: GUESS 
             continue;
 
         if (strictMode) {
-            uint16_t flags1 = entry->unk42;
+            uint16_t flags1 = entry->flags;
             if ((flags1 & 0x800) == 0)
                 continue;
             if (this->currentStateID == entry->unk34 && (flags1 & 0x200) == 0)
                 continue;
         }
 
-        uint16_t flags = entry->unk42;
+        uint16_t flags = entry->flags;
         if ((flags & 1) != 0 && !bit)
             continue;
         if ((flags & 0x20) != 0)
@@ -1274,7 +1274,7 @@ void hkbStateMachine::findValidTransitions(hkbStateMachine* owner /* src: GUESS 
                 continue;
         }
 
-        void* cond = entry->unk28;
+        void* cond = entry->cond;
         if (cond && (flags & 0x100) == 0) {
             bool ok = ((bool (*)(void*, void*))(*(const hkbCondition_vtbl**)cond)->isTrue)(cond, context);  // class: GUESS (confidence: medium) (read, not recorded)
             if (!ok)

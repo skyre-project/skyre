@@ -9,7 +9,7 @@ namespace {
 struct Struct_140474510_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140474510_entry) == 0x18, "Struct_140474510_entry layout");
 }
@@ -34,7 +34,7 @@ extern "C" unsigned long long sub_140474510() {
             Struct_140474510_entry* entry = (Struct_140474510_entry*)(buckets + idx * 8);  // src: GUESS (medium) (current chain node)
             for (;;) {
                 if (entry->unk00 == key) break;
-                entry = (Struct_140474510_entry*)entry->unk10;
+                entry = (Struct_140474510_entry*)entry->next;
                 if ((char*)entry == (char*)owner->unk18) return result;
             }
             unsigned long long value = entry->unk08;  // src: GUESS (medium) (found value)

@@ -52,7 +52,7 @@ namespace {
 // Struct_1405061d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405061d0_owner {
     unsigned char _pad_0[0x8];
-    Struct_1405061d0_ownerData* unk08;  // 08
+    Struct_1405061d0_ownerData* ownerData;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405061d0_owner) == 0x10, "Struct_1405061d0_owner layout");
 }
@@ -75,7 +75,7 @@ struct Struct_1405061d0_self {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x10];
-    unsigned int unk1C;  // 1C
+    unsigned int lockWord;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405061d0_self) == 0x20, "Struct_1405061d0_self layout");
 }
@@ -106,11 +106,11 @@ struct LockGuard {
 
 extern "C" long long sub_1405061d0(Struct_1405061d0_self* self /* src: GUESS (medium) */) {
     s64 result;  // src: GUESS (low) return value, holds the lock word read on entry
-    unsigned int lockWord = self->unk1C;  // src: GUESS (medium) lock word at +0x1C
+    unsigned int lockWord = self->lockWord;  // src: GUESS (medium) lock word at +0x1C
     for (;;) {
         unsigned int expected = lockWord & 0x7FFFFFFFu;  // src: GUESS (medium) unlocked count
         unsigned int prev = _InterlockedCompareExchange(  // src: GUESS (low)
-            (volatile long*)&self->unk1C, expected + 1, expected);
+            (volatile long*)&self->lockWord, expected + 1, expected);
         if (prev == expected)
             break;
         lockWord = prev;
@@ -128,9 +128,9 @@ extern "C" long long sub_1405061d0(Struct_1405061d0_self* self /* src: GUESS (me
         _InterlockedIncrement((volatile long*)&entry->unk0C);
         unsigned int k = 0;  // src: GUESS (low) child index
         Struct_1405061d0_owner* owner = entry->unk28;  // src: GUESS (low) owner of the child list
-        if (owner->unk08->unk124) {  // src: GUESS (confidence: low) (read off the code: member unsigned short (member `unk124` of Struct_1405061d0_ownerData))
+        if (owner->ownerData->unk124) {  // src: GUESS (confidence: low) (read off the code: member unsigned short (member `unk124` of Struct_1405061d0_ownerData))
             do {
-                Struct_1405061d0_ownerData* ownerData = owner->unk08;  // src: GUESS (low) owner data block
+                Struct_1405061d0_ownerData* ownerData = owner->ownerData;  // src: GUESS (low) owner data block
                 char* flagged;  // src: GUESS (low) child result
                 if (k >= ownerData->unk124) {
                     flagged = 0;
@@ -145,7 +145,7 @@ extern "C" long long sub_1405061d0(Struct_1405061d0_self* self /* src: GUESS (me
                     target->unk171 = 1;
                 ++k;
                 owner = entry->unk28;
-            } while (k < owner->unk08->unk124);
+            } while (k < owner->ownerData->unk124);
         }
         Struct_1405061d0_mm* mm = (Struct_1405061d0_mm*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium) manager singleton
         unsigned int res = entry->unk0C;  // src: GUESS (medium) refcount word

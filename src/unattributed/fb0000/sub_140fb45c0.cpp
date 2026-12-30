@@ -4,7 +4,7 @@ namespace {
 // Struct_140fb45c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb45c0_self {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* subObject;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fb45c0_self) == 0x2A0, "Struct_140fb45c0_self layout");
 }
@@ -20,7 +20,7 @@ struct Struct_140fb45c0_subObject {
 static_assert(sizeof(Struct_140fb45c0_subObject) == 0x18, "Struct_140fb45c0_subObject layout");
 }
 extern "C" unsigned int sub_140fb45c0(Struct_140fb45c0_self* self /* src: GUESS (medium) */, unsigned int* outValue /* src: GUESS (medium) */) {
-    Struct_140fb45c0_subObject* subObject = (Struct_140fb45c0_subObject*)self->unk298;  // src: GUESS (low)
+    Struct_140fb45c0_subObject* subObject = (Struct_140fb45c0_subObject*)self->subObject;  // src: GUESS (low)
     int bufferSize = 4;  // src: GUESS (low)
     unsigned int readValue;  // src: GUESS (low)
     unsigned int returned;  // src: GUESS (low)

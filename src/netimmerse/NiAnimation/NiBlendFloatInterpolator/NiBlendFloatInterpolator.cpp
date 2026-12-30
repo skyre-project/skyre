@@ -24,11 +24,11 @@ struct Struct_140f68a10_keys {
 namespace {
 // Struct_140f68a10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f68a10_entry {
-    void* unk00;  // 00
+    void* entryObj;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    float unk0C;  // 0C
+    float weight;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    float unk18;  // 18
+    float entryTime;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f68a10_entry) == 0x20, "Struct_140f68a10_entry layout");
@@ -170,16 +170,16 @@ char NiBlendFloatInterpolator::Update(float time /* src: GUESS (medium) */, NiOb
             do {
                 size_t offset = (size_t)i << 5;  // src: GUESS (high) 0x20-byte entries
                 Struct_140f68a10_entry* entry = (Struct_140f68a10_entry*)(keys + offset);  // src: GUESS (medium)
-                NiInterpolator* entryObj = (NiInterpolator*)entry->unk00;  // src: GUESS (medium)
+                NiInterpolator* entryObj = (NiInterpolator*)entry->entryObj;  // src: GUESS (medium)
                 if (entryObj) {
-                    float weight = entry->unk0C;  // src: GUESS (medium)
+                    float weight = entry->weight;  // src: GUESS (medium)
                     if (weight > 0.0f) {
                         float entryTime = time;  // src: GUESS (medium)
                         bool failed = true;  // src: GUESS (medium)
                         float entryValue;  // src: GUESS (medium)
                         if (entryObj) {
                             if (this->flags & 1)
-                                entryTime = entry->unk18;
+                                entryTime = entry->entryTime;
                             if (entryTime != kFloat_NegMax_copy2) {
                                 unsigned char ok = entryObj->Update5(entryTime, interpTarget, &entryValue);  // src: GUESS (medium) entry evaluation success
                                 keys = (char*)this->interpArray;

@@ -51,7 +51,7 @@ struct Struct_14087db70_ctx {
     unsigned char _pad_0[0x8];
     Struct_14087db70_unk08* unk08;  // 08
     unsigned char _pad_10[0x18];
-    unsigned int unk28;  // 28
+    unsigned int handleKind;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -105,7 +105,7 @@ extern "C" unsigned int sub_14087db70() {
             target = (Actor*)ctx->unkD0;
             handleKind = 0;
         } else {
-            handleKind = ctx->unk28;
+            handleKind = ctx->handleKind;
             target = 0;
         }
         FHandle handleRec;  // src: GUESS (medium)

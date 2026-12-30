@@ -17,9 +17,9 @@ struct Struct_140d7af60_dst {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned int flags;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* tailPtr;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7af60_dst) == 0x28, "Struct_140d7af60_dst layout");
 }
@@ -32,9 +32,9 @@ extern "C" void* sub_140d7af60(Struct_140d7af60_dst* dst /* src: GUESS (high) */
     dst->unk08 = src->unk08;
     GStringLH_CopyConstructHelper(&dst->unk10, recordTail);  // init sub-object at +0x10
     unsigned int flags = *((unsigned int*)recordTail + 2);  // src: GUESS (low) (32-bit field at +0x18)
-    dst->unk18 = flags;
+    dst->flags = flags;
     void* tailPtr = (void*)recordTail[2];  // src: GUESS (low) (pointer at +0x20)
-    dst->unk20 = tailPtr;
+    dst->tailPtr = tailPtr;
     if (!flags && tailPtr)
         GFxResource_AddRef_077d0(tailPtr);
     return dst;

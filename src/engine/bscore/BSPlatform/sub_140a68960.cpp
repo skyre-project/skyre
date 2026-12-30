@@ -14,7 +14,7 @@ struct Struct_140a68960_self {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140a68960_self) == 0x28, "Struct_140a68960_self layout");
@@ -56,7 +56,7 @@ struct ArchiveObj {
 }
 
 extern "C" void sub_140a68960(Struct_140a68960_self* self /* src: GUESS (high) */) {
-    unsigned int count = self->unk20;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high)
         const char** entry = ((const char***)self->unk10)[i];  // src: GUESS (medium)
         const char* name = *entry ? *entry : str_Empty_19;  // src: GUESS (medium)
@@ -76,6 +76,6 @@ extern "C" void sub_140a68960(Struct_140a68960_self* self /* src: GUESS (high) *
                 TESFile_SetChecked((char*)archive, (char*)1);
             }
         }
-        count = self->unk20;
+        count = self->count;
     }
 }

@@ -37,7 +37,7 @@ namespace {
 struct Struct_1409c2500_writer {
     char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;  // 08
+    void* sink;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c2500_writer) == 0x10, "Struct_1409c2500_writer layout");
 }
@@ -80,9 +80,9 @@ extern "C" unsigned char sub_1409c2500(Struct_1409c2500_table* table /* src: GUE
     while ((char*)it != last && res == 1) {
         bool ok = false;  // src: GUESS (medium)
         if (writer->unk00) {
-            if (WriteU32((char*)writer->unk08, *(unsigned*)it)) {
+            if (WriteU32((char*)writer->sink, *(unsigned*)it)) {
                 writer->unk00 = 1;
-                Opaque_1409c2500_sink* sink = (Opaque_1409c2500_sink*)writer->unk08;  // src: GUESS (medium)
+                Opaque_1409c2500_sink* sink = (Opaque_1409c2500_sink*)writer->sink;  // src: GUESS (medium)
                 volatile long* ref = 0;  // src: GUESS (medium)
                 BSScript__IVirtualMachine* g = GameVM_pInstance->impl;  // src: GUESS (low)
                 if (g) {

@@ -57,7 +57,7 @@ struct Struct_1405b01f0_box {
     unsigned char _pad_0[0x38];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
+    void* callback;                        // 40  src: GUESS (low)
     unsigned int unk48;                 // 48
     unsigned char _pad_4C[0x4];
 };
@@ -658,11 +658,11 @@ void ModManagerMenu::Call(void* params__p) {
         BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->unk20, (void*)sYes);
         box->unk38 = 0x19;
         DeleteAllConfirmCB* cb = new DeleteAllConfirmCB();
-        DeleteAllConfirmCB* old = (DeleteAllConfirmCB*)box->unk40;
+        DeleteAllConfirmCB* old = (DeleteAllConfirmCB*)box->callback;
         if (cb != old) {
             if (cb)
                 _InterlockedIncrement((volatile long*)&cb->rc);
-            box->unk40 = cb;
+            box->callback = cb;
             if (old && _InterlockedExchangeAdd((volatile long*)&old->rc, -1) == 1)
                 ((PolymorphicObject*)old)->DeletingDtor(1);
         }
@@ -681,11 +681,11 @@ void ModManagerMenu::Call(void* params__p) {
             BSTArray_AppendStringSlot(&((Struct_1405b01f0_box_2*)box)->unk20, (void*)sYes);
             box->unk38 = 0x19;
             CloseConfirmCB* cb = new CloseConfirmCB();
-            CloseConfirmCB* old = (CloseConfirmCB*)box->unk40;
+            CloseConfirmCB* old = (CloseConfirmCB*)box->callback;
             if (cb != old) {
                 if (cb)
                     _InterlockedIncrement((volatile long*)&cb->rc);
-                box->unk40 = cb;
+                box->callback = cb;
                 if (old && _InterlockedExchangeAdd((volatile long*)&old->rc, -1) == 1)
                     ((PolymorphicObject*)old)->DeletingDtor(1);
             }

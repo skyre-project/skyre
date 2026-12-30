@@ -76,7 +76,7 @@ struct Struct_14079adb0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14079adb0_entry) == 0x18, "Struct_14079adb0_entry layout");
 }
@@ -132,10 +132,10 @@ char PathingStreamLoadGame::sub_14079adb0(void** cachedRef /* src: GUESS (medium
         if (BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr_3) {
             unsigned idx = (BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr - 1) & hash;  // src: GUESS (medium) bucket index
             entry = &((Struct_14079adb0_entry*)BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr_3)[(size_t)idx];
-            if (entry->unk10) {
+            if (entry->next) {
                 // Walk the bucket chain until the key matches or the chain sentinel is hit.
                 while (entry->unk00 != key) {
-                    entry = (Struct_14079adb0_entry*)entry->unk10;
+                    entry = (Struct_14079adb0_entry*)entry->next;
                     if ((void*)entry == BSTSingletonImplicit_BSTFactoryManager_unsigned_int_IBSTCreator_MovementMessage_static_ptr_2)
                         goto LABEL_10;
                 }

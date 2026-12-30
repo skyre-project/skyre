@@ -32,7 +32,7 @@ namespace {
 // Struct_14157d420_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157d420_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14157d420_rtti* unk08;  // 08
+    Struct_14157d420_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157d420_rtti) == 0x10, "Struct_14157d420_rtti layout");
 }
@@ -150,7 +150,7 @@ bool BSPSysSimpleColorModifier::Update(float time /* src: GUESS (medium) */, NiP
 
         Struct_14157d420_rtti* rtti = (Struct_14157d420_rtti*)(((void*** (*)(NiParticlesData*))(*(const NiObject_vtbl**)data)->GetRTTI)(data));  // src: GUESS (medium) RTTI of data
         while (rtti && (char*)rtti != NiMeshPSysData_ms_RTTI) {
-            rtti = rtti->unk08;
+            rtti = rtti->next;
         }
         if (rtti) {
             // push alpha into each mesh node of the container

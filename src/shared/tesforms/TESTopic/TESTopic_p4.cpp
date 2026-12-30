@@ -20,7 +20,7 @@ struct Opaque_1403edf40_info;
 namespace {
 // Struct_1403edf40_reentryGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403edf40_reentryGuard {
-    unsigned char unk00;  // 00
+    unsigned char guard;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1403edf40_reentryGuard) == 0x8, "Struct_1403edf40_reentryGuard layout");
@@ -51,8 +51,8 @@ void TESTopic::RefreshFromSourceFiles(TESFile* refreshSource /* src: GUESS (low)
     // TLS slot holding the re-entry guard byte at +0x5d8
     Struct_1403edf40_reentryGuard* reentryGuard = (Struct_1403edf40_reentryGuard*)&tls[g_tls_index]->unk5D8;  // src: GUESS (medium)
     TESTopic_pLastTopic = (long long)this;
-    unsigned char savedGuard = reentryGuard->unk00;  // src: GUESS (medium)
-    reentryGuard->unk00 = 1;
+    unsigned char savedGuard = reentryGuard->guard;  // src: GUESS (medium)
+    reentryGuard->guard = 1;
     TESFile* refreshFile = refreshSource->GetThreadSafeFile(0x4000u);  // src: GUESS (medium)
     if (refreshFile && (refreshFile->IsOpen() || refreshFile->OpenTES(0, 0))) {
         if ((((char*)refreshSource) == (char*)TESForm_GetFile(this, 0) &&
@@ -110,5 +110,5 @@ void TESTopic::RefreshFromSourceFiles(TESFile* refreshSource /* src: GUESS (low)
             } while ((unsigned int)secondIndex < this->numTopicInfos);
         }
     }
-    reentryGuard->unk00 = savedGuard;
+    reentryGuard->guard = savedGuard;
 }

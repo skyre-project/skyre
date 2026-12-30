@@ -225,8 +225,8 @@ namespace {
 // Struct_1407a3fd0_path_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3fd0_path_2 {
     unsigned char _pad_0[0x208];
-    unsigned int unk208;                // 208
-    unsigned int unk20C;                // 20C
+    unsigned int firstIndex;                // 208  src: GUESS (low)
+    unsigned int secondIndex;                // 20C  src: GUESS (low)
     float unk210;                       // 210
     unsigned char unk214;               // 214
     unsigned char _pad_215[0x3];
@@ -247,7 +247,7 @@ namespace {
 // Struct_1407a3fd0_steerSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a3fd0_steerSrc {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int nodeCount;  // 204  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407a3fd0_steerSrc) == 0x208, "Struct_1407a3fd0_steerSrc layout");
 }
@@ -653,7 +653,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         }
         if (!(speed >= 5.0f)) {
             Struct_1407a3fd0_steerSrc* steerSrc = (Struct_1407a3fd0_steerSrc*)handler->registerInterface;  // src: GUESS (low)
-            unsigned nodeCount = steerSrc->unk204;  // src: GUESS (low)
+            unsigned nodeCount = steerSrc->nodeCount;  // src: GUESS (low)
             unsigned long long lastIdx = nodeCount ? (nodeCount - 1) : 0x1f;  // src: GUESS (low)
             heading = ((Struct_1407a3fd0_steerSrc_el*)steerSrc)[lastIdx].unk00;
         }
@@ -702,9 +702,9 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
                 if (ifaceB && !((IMovementSelectIdle*)ifaceB)->IsWaitingForIdle()) {
                     Struct_1407a3fd0_path_2* path = (Struct_1407a3fd0_path_2*)handler->registerInterface;  // src: GUESS (low)
                     if (path && !(((Struct_1407a3fd0_DAT_1420b8168*)Setting_fControllerBufferDepth_Controls)->unk08 > path->unk210) && path->unk214 == 0) {
-                        unsigned firstIdx = path->unk208;  // src: GUESS (low)
+                        unsigned firstIdx = path->firstIndex;  // src: GUESS (low)
                         if (firstIdx != 0xffffffffu) {
-                            unsigned secondIdx = path->unk20C;  // src: GUESS (low)
+                            unsigned secondIdx = path->secondIndex;  // src: GUESS (low)
                             if (secondIdx != 0xffffffffu) {
                                 float firstX = ((Struct_1407a3fd0_path_el*)path)[firstIdx].unk00;  // src: GUESS (low)
                                 float firstY = ((Struct_1407a3fd0_path_el*)path)[firstIdx].unk04;  // src: GUESS (low)

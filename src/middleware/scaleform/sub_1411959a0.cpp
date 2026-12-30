@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1411959a0_self) == 0x18, "Struct_1411959a0_self layo
 namespace {
 // Struct_1411959a0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411959a0_v5 {
-    void* unk00;                        // 00
+    void* psourceFile;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -75,11 +75,11 @@ extern "C" void* sub_1411959a0(Struct_1411959a0_self* a1, void* psourceFile) {
         GMemoryHeap* mm = GMemory_pGlobalHeap;
         Struct_1411959a0_v5* object = (Struct_1411959a0_v5*)mm->vtbl->AllocAutoHeap_E(mm, self, 0x1880, &statId);
         if (object) {
-            object->unk00 = 0;
+            object->psourceFile = 0;
             RefCountImpl_AddRef(psourceFile);
-            if (object->unk00)
-                RefCountImpl_Release(object->unk00);
-            object->unk00 = psourceFile;
+            if (object->psourceFile)
+                RefCountImpl_Release(object->psourceFile);
+            object->psourceFile = psourceFile;
             int unk60 = (*(int (**)(void*))(*(char**)psourceFile + 0x20))(psourceFile);
             object->unk64 = 0;
             object->unk60 = unk60;

@@ -83,7 +83,7 @@ struct Struct_140330730_ctx {
     unsigned char _pad_0[0x30];
     char unk30;  // 30
     unsigned char _pad_31[0x1F];
-    float unk50;  // 50
+    float secondsPassed;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140330730_ctx) == 0x58, "Struct_140330730_ctx layout");
@@ -237,7 +237,7 @@ namespace {
 // Struct_140335fe0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140335fe0_node {
     unsigned char _pad_0[0x8];
-    Struct_140335fe0_node* unk08;  // 08
+    Struct_140335fe0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140335fe0_node) == 0x10, "Struct_140335fe0_node layout");
 }
@@ -329,7 +329,7 @@ namespace {
 // Struct_14036efb0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14036efb0_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* form;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_14036efb0_cur) == 0x18, "Struct_14036efb0_cur layout");
@@ -338,7 +338,7 @@ namespace {
 // Struct_14036efb0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14036efb0_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char ftype;  // 1A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14036efb0_form) == 0x1B, "Struct_14036efb0_form layout");
 }
@@ -489,7 +489,7 @@ namespace {
 // Struct_140373a10_avInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140373a10_avInfo {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int flags;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140373a10_avInfo) == 0x68, "Struct_140373a10_avInfo layout");
@@ -650,8 +650,8 @@ char Script::GetSecondsPassedConditionFunction(TESObjectREFR* self /* src: GUESS
     Struct_140330730_ctx* ctx /* src: GUESS (low) */ = (Struct_140330730_ctx*)ctx__p;
     Opaque_140330730_param3* param3 /* src: GUESS (low) */ = (Opaque_140330730_param3*)param3__p;
     double secondsPassed;  // src: GUESS (medium)
-    if (ctx && ctx->unk30 && (ctx->unk50 > 0.0f)) {
-        secondsPassed = ctx->unk50;
+    if (ctx && ctx->unk30 && (ctx->secondsPassed > 0.0f)) {
+        secondsPassed = ctx->secondsPassed;
     } else {
         secondsPassed = *(float*)appTimer_2;
     }
@@ -1104,7 +1104,7 @@ char Script::CanHaveFlamesConditionFunction(TESObjectREFR* self /* src: GUESS (h
             bool isMatch;  // src: GUESS (medium)
             if (node) {
                 while (node != (void*)BSXFlags_ms_RTTI) {
-                    node = node->unk08;
+                    node = node->next;
                     if (!node)
                         goto L6;
                 }
@@ -1684,14 +1684,14 @@ bool Script::HelpFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */
             FormArray matchedForms;
             for (; (char*)cur != stopEntry;) {
                 if (cur) {
-                    form = (Struct_14036efb0_form*)cur->unk08;
+                    form = (Struct_14036efb0_form*)cur->form;
                 }
                 do {
                     ++cur;
                 } while ((char*)cur < endEntry && cur->unk10 == nullptr);
 
                 if (form) {
-                    unsigned char ftype = form->unk1A;
+                    unsigned char ftype = form->ftype;
                     if (ftype != 9 && (ftype != 0x3c || (((char*)form)[0x40] & 1) != 0) && (!filterType || filterType == ftype)) {
                         const char* name = ((const char* (*)(void*))(*(TESForm_vtbl**)form)->GetFormEditorID)(form);
                         if (!name || !name[0]) {
@@ -1868,7 +1868,7 @@ bool Script::GetActorValueInfoFunction(SCRIPT_PARAMETER* apParameters /* name sr
                 const char* derivedNote = emptyStr;  // src: GUESS (medium)
                 if ((char*)actor != TESObjectREFR_pPlayerRefr && !CallIsAutoCalc((char*)actor)) {
                     Struct_140373a10_avInfo* avInfo = (Struct_140373a10_avInfo*)*(char**)(g_ActorValueList_ctor_pTable + idx * 8 + 8);  // src: GUESS (medium) (ActorValue info record)
-                    unsigned int flags = avInfo->unk60;  // src: GUESS (medium)
+                    unsigned int flags = avInfo->flags;  // src: GUESS (medium)
                     if ((unsigned char)(flags >> 7) & 1) {
                         derivedNote = "(Ignored)";
                     }

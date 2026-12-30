@@ -8,7 +8,7 @@ namespace {
 // Struct_1406436a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406436a0_self {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -66,7 +66,7 @@ extern "C" void sub_1406436a0(Struct_1406436a0_self* self /* src: GUESS (high) *
         if (wantCount != 0) {
             unsigned int curSize = self->unk10;  // src: GUESS (medium)
             if (wantCount != curSize) {
-                unsigned int cap = self->unk08;  // src: GUESS (medium)
+                unsigned int cap = self->capacity;  // src: GUESS (medium)
                 if (wantCount > cap) {
                     bool ok;  // src: GUESS (high)
                     if (cap == 0) {

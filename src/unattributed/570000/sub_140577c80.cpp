@@ -7,13 +7,13 @@ namespace {
 // Struct_140577c80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140577c80_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ctrlBlock;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140577c80_self) == 0x10, "Struct_140577c80_self layout");
 }
 
 extern "C" __int64 sub_140577c80(Struct_140577c80_self* self /* src: GUESS (high) */) {
-    volatile long* ctrlBlock = (volatile long*)self->unk08;  // src: GUESS (medium) refcount block at +8
+    volatile long* ctrlBlock = (volatile long*)self->ctrlBlock;  // src: GUESS (medium) refcount block at +8
     __int64 result;  // src: GUESS (low) previous strong count, then destroy return value
     if (ctrlBlock) {
         result = (unsigned int)_InterlockedExchangeAdd(ctrlBlock + 2, -1);

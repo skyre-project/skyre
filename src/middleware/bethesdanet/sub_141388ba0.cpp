@@ -7,7 +7,7 @@ namespace {
 struct Struct_141388ba0_self {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
+    long long fileSize;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
     void* unk18;                        // 18
 };
@@ -21,7 +21,7 @@ extern "C" __declspec(dllimport) int fclose(void*);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_141388ba0(Struct_141388ba0_self* self, const char* path) {
     self->unk00 = 1;
-    self->unk08 = 0;
+    self->fileSize = 0;
     self->unk10 = 0;
     self->unk18 = 0;
     if (fopen_s(&self->unk18, path, "rb") || self->unk18 == 0) {
@@ -33,7 +33,7 @@ extern "C" char* sub_141388ba0(Struct_141388ba0_self* self, const char* path) {
     if (savedPosition >= 0 && !fseek(self->unk18, 0, 2)) {
         long long fileSize = ftell(self->unk18);
         if (!fseek(self->unk18, savedPosition, 0) && (int)fileSize >= 0) {
-            self->unk08 = fileSize;
+            self->fileSize = fileSize;
             return (char*)self;
         }
     }

@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140c055d0_objA) == 0x8, "Struct_140c055d0_objA layou
 namespace {
 // Struct_140c055d0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c055d0_table {
-    void* unk00;  // 00
+    void* tableBase;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_140c055d0_table) == 0x30, "Struct_140c055d0_table la
 extern "C" int* sub_140c055d0(Struct_140c055d0_objA* objA /* src: GUESS (medium) */, Struct_140c055d0_objA* objB /* src: GUESS (medium) */,
                               Struct_140c055d0_table* table /* src: GUESS (medium) */, int* outByte /* src: GUESS (medium) */,
                               int* outFlag /* src: GUESS (medium) */) {
-    char* tableBase = (char*)table->unk00;  // src: GUESS (medium)
+    char* tableBase = (char*)table->tableBase;  // src: GUESS (medium)
     long long idxA = objA->unk00->unk18;  // src: GUESS (medium)
     long long idxB = objB->unk00->unk18;  // src: GUESS (medium)
     long long rowBase = idxA + 0xc6;  // src: GUESS (medium)

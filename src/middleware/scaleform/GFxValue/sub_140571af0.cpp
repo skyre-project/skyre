@@ -38,7 +38,7 @@ namespace {
 // Struct_140571af0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140571af0_a1 {
     unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
+    void* movie;                        // 48  src: GUESS (low)
     void* unk50;                        // 50
     unsigned int unk58;                 // 58
     unsigned char _pad_5C[0x4];
@@ -130,9 +130,9 @@ extern "C" void sub_140571af0(Struct_140571af0_a1* menu /* src: GUESS (high) */)
         GValue str;
         str.iface = 0;
         str.type = 0;
-        void* movie = menu->unk48;
+        void* movie = menu->movie;
         (*(void (**)(void*, GValue*, int, int, int))(*(char**)movie + 0x68))(movie, &obj, 0, 0, 0);
-        GFxMovieView_CreateString(menu->unk48, &str, e->unk40);
+        GFxMovieView_CreateString(menu->movie, &str, e->unk40);
         GFxValue_ObjectInterface_SetMember(obj.iface, (void*)obj.data, "text", &str, IsDisplayObj(obj.type));
         GFxValue_ObjectInterface_SetMember(obj.iface, (void*)obj.data, "filename", &str, IsDisplayObj(obj.type));
         SetNum(obj, "fileSizeDisplay", e->unk48);

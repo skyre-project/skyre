@@ -29,7 +29,7 @@ namespace {
 // Struct_1404d1910_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d1910_form {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int typeCode;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d1910_form) == 0x18, "Struct_1404d1910_form layout");
 }
@@ -60,7 +60,7 @@ struct Struct_1404d1910_ref {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d1910_ref) == 0x28, "Struct_1404d1910_ref layout");
 }
@@ -86,7 +86,7 @@ __forceinline char* ElemAt(char* ref, unsigned int i) {
 }
 
 extern "C" int sub_1404d1910(Struct_1404d1910_ref* ref /* src: GUESS (medium) */, Struct_1404d1910_logger* logger /* src: GUESS (medium) */) {
-    char* entries = (char*)ref->unk20;  // src: GUESS (medium)
+    char* entries = (char*)ref->entries;  // src: GUESS (medium)
     Struct_1404d1910_entry* entry = nullptr;  // src: GUESS (medium)
     Opaque_1404d1910_end* end = nullptr;  // src: GUESS (medium)
     char* stop = nullptr;  // src: GUESS (low)
@@ -114,7 +114,7 @@ extern "C" int sub_1404d1910(Struct_1404d1910_ref* ref /* src: GUESS (medium) */
                 unsigned int formId = *(unsigned int*)entry;  // src: GUESS (medium)
                 Struct_1404d1910_form* form = (Struct_1404d1910_form*)((char* (*)(char*, char*))Pathing_GetFormByNumericID)(Pathing_pInstance, (char*)(uintptr_t)formId);  // src: GUESS (low)
                 if (form) {
-                    int typeCode = form->unk14;  // src: GUESS (low)
+                    int typeCode = form->typeCode;  // src: GUESS (low)
                     Struct_1404d1910_vtbl* vtbl = (Struct_1404d1910_vtbl*)*(char**)logger->unk00;  // src: GUESS (low)
                     char* displayName = (char*)((TESForm*)form)->GetFormEditorID();  // src: GUESS (low)
                     (((void (*)(char*, int, int, const char*, ...))vtbl->unk30))((char*)logger->unk00, 1, 3, str_ReferenceSX, displayName, typeCode);

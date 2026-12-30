@@ -16,7 +16,7 @@ namespace {
 struct Struct_140605b60_holder {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140605b60_holder) == 0x18, "Struct_140605b60_holder layout");
@@ -28,7 +28,7 @@ extern "C" void sub_140605b60(Struct_140605b60_self* self /* src: GUESS (medium)
     Struct_140605b60_holder* holder = (Struct_140605b60_holder*)&self->unkA8;  // src: GUESS (medium) (sub-object at +0xA8 of self)
     char* entry = (char*)holder->unk00;  // src: GUESS (medium) (first 0x28-byte element)
     if (entry) {
-        unsigned int count = holder->unk10;  // src: GUESS (medium) (element count, reset below)
+        unsigned int count = holder->count;  // src: GUESS (medium) (element count, reset below)
         if (count) {
             u64 remaining = count;  // src: GUESS (high) (counts down to zero)
             do {
@@ -38,6 +38,6 @@ extern "C" void sub_140605b60(Struct_140605b60_self* self /* src: GUESS (medium)
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(holder);
-        holder->unk10 = 0;
+        holder->count = 0;
     }
 }

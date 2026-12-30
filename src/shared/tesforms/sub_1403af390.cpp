@@ -8,7 +8,7 @@ namespace {
 // Struct_1403af390_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403af390_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403af390_entry) == 0x18, "Struct_1403af390_entry layout");
@@ -20,7 +20,7 @@ extern "C" __int64 sub_1403af390(Opaque_1403af390_self* self /* src: GUESS (medi
     if ((unsigned)index <= 7) {
         Struct_1403af390_entry* entry = (Struct_1403af390_entry*)((void**)self)[(__int64)index];  // src: GUESS (medium)
         if (entry) {
-            unsigned count = entry->unk10;  // src: GUESS (medium)
+            unsigned count = entry->count;  // src: GUESS (medium)
             if (count > 1)
                 return QuickSortEntriesByKey(entry, &outByte, 0, count - 1);
         }

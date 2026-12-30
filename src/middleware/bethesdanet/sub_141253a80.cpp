@@ -5,7 +5,7 @@ namespace {
 // Struct_141253a80_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141253a80_other {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* otherCallback;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141253a80_other) == 0x40, "Struct_141253a80_other layout");
 }
@@ -34,17 +34,17 @@ extern "C" long long sub_141253a80(Struct_141253a80_self* self, Struct_141253a80
             slf_tmp_t1& callbackResult = *reinterpret_cast<slf_tmp_t1*>(slf_tmp + 0x8 + 0x38);
             static_assert(sizeof(slf_tmp_t1) <= 0x8, "splitlocal_fix: callbackResult overruns its retail slot");
             callbackResult = 0;
-            void* o = other->unk38;
+            void* o = other->otherCallback;
             if (o) {
                 callbackResult = (***(long long (****)(void*, void*))&o)(o, tmp);
             }
             r = BSPlatform_Account_RetrieveExternalAccount_a4eb0(self->unk38, tmp);
         }
     }
-    char* otherCallback = (char*)other->unk38;
+    char* otherCallback = (char*)other->otherCallback;
     if (otherCallback) {
         (*(void (**)(void*, bool))(*(char**)otherCallback + 0x20))(otherCallback, otherCallback != (char*)other);
-        other->unk38 = 0;
+        other->otherCallback = 0;
     }
     return r;
 }

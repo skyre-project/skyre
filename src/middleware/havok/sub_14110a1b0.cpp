@@ -103,7 +103,7 @@ namespace {
 struct Struct_14110a1b0_j {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x2F];
-    void* unk30;  // 30
+    void* shared;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x28];
     long long unk60;  // 60
 };
@@ -122,7 +122,7 @@ static_assert(sizeof(Struct_14110a1b0_a1_unk00) == 0x420, "Struct_14110a1b0_a1_u
 namespace {
 // Struct_14110a1b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110a1b0_a1 {
-    Struct_14110a1b0_a1_unk00* unk00;  // 00
+    Struct_14110a1b0_a1_unk00* dispatchContext;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x148];
     void* unk150;  // 150
 };
@@ -134,7 +134,7 @@ namespace {
 struct Struct_14110a1b0_curNode {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
 };
@@ -156,17 +156,17 @@ struct Struct_14110a1b0_dst {
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
-    unsigned short unk38;               // 38
-    unsigned short unk3A;               // 3A
-    unsigned short unk3C;               // 3C
+    unsigned short totalBatches;               // 38  src: GUESS (low)
+    unsigned short count;               // 3A  src: GUESS (low)
+    unsigned short divisor;               // 3C  src: GUESS (low)
     unsigned char unk3E;                // 3E
     unsigned char _pad_3F[0x1];
-    unsigned long long unk40;  // 40
+    unsigned long long dataPtr;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     float unk50;  // 50
     unsigned char _pad_54[0xC];
     unsigned long long unk60;           // 60
-    unsigned short unk68;               // 68
+    unsigned short subTag;               // 68  src: GUESS (low)
     unsigned char _pad_6A[0x6];
 };
 static_assert(sizeof(Struct_14110a1b0_dst) == 0x70, "Struct_14110a1b0_dst layout");
@@ -175,10 +175,10 @@ static_assert(sizeof(Struct_14110a1b0_dst) == 0x70, "Struct_14110a1b0_dst layout
 namespace {
 // Struct_14110a1b0_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110a1b0_sub {
-    unsigned short unk00;  // 00
+    unsigned short subTag;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x6];
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    unsigned long long dataPtr;           // 08  src: GUESS (low)
+    int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14110a1b0_sub) == 0x18, "Struct_14110a1b0_sub layout");
@@ -317,23 +317,23 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
 
     Struct_14110a1b0* jobData = (Struct_14110a1b0*)jobAlias->unk20;
     if (jobData->unk08 != 0 &&
-        ((char*)broadCtx->unk00)[0x155] != 0 &&
+        ((char*)broadCtx->dispatchContext)[0x155] != 0 &&
         (islandRec->unk32 & 0xC) != 0 &&
         (islandRec->unk31 & 0xC) == 0) {
-        hkpWorldOperationUtil_markIslandInactiveMt((char*)broadCtx->unk00, islandRec);
+        hkpWorldOperationUtil_markIslandInactiveMt((char*)broadCtx->dispatchContext, islandRec);
     }
 
     int32_t pendingCount = 0;
     volatile uint8_t* waitFlag = ((Struct_14110a1b0_unk20*)jobAlias->unk20)->unk28;
 
     LifoArray arrAdd;
-    InitLifoArray(arrAdd, broadCtx->unk00->unk41C);
+    InitLifoArray(arrAdd, broadCtx->dispatchContext->unk41C);
 
     LifoArray arrRem;
-    InitLifoArray(arrRem, broadCtx->unk00->unk41C);
+    InitLifoArray(arrRem, broadCtx->dispatchContext->unk41C);
 
     Struct_14110a1b0* text = (Struct_14110a1b0*)jobAlias->unk20;
-    hkpContinuousSimulation_collideEntitiesBroadPhaseContinuousFindPairs(broadCtx->unk150, islandRec->unk60, islandRec->unk68, broadCtx->unk00, &arrAdd, &arrRem);
+    hkpContinuousSimulation_collideEntitiesBroadPhaseContinuousFindPairs(broadCtx->unk150, islandRec->unk60, islandRec->unk68, broadCtx->dispatchContext, &arrAdd, &arrRem);
 
     int32_t numThreads = text->unk10;
     int32_t targetCount = 1 - numThreads;
@@ -357,7 +357,7 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
             unsigned int total = 0;
             do {
                 total += list->unk00;
-                list = (Struct_14110a1b0_curNode*)list->unk08;
+                list = (Struct_14110a1b0_curNode*)list->next;
             } while (list);
 
             hkLifoAllocator* tls = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -371,7 +371,7 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
             }
 
             Struct_14110a1b0_curNode* curNode = (Struct_14110a1b0_curNode*)text->unk30;
-            for (int offset = 0; curNode; curNode = (Struct_14110a1b0_curNode*)curNode->unk08) {
+            for (int offset = 0; curNode; curNode = (Struct_14110a1b0_curNode*)curNode->next) {
                 uint32_t* src = &curNode->unk10;
                 int countDwords = 8 * curNode->unk00;
                 if (countDwords > 0) {
@@ -386,7 +386,7 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
                 offset += (int)curNode->unk00;
             }
 
-            hkpWorldCallbackUtil_fireContactImpulseLimitBreached((char*)broadCtx->unk00, buf, total);
+            hkpWorldCallbackUtil_fireContactImpulseLimitBreached((char*)broadCtx->dispatchContext, buf, total);
 
             hkMemoryRouter* tlsFree = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             int freeAligned = (allocBytes + 0xF) & ~0xF;
@@ -414,7 +414,7 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
 
     if ((int)(arrRem.m_size + arrAdd.m_size) > 0) {
         LogTimer2("LtAddRemoveAgnts", "StInit");
-        Struct_1410d4ee0* dispatchCtx = (Struct_1410d4ee0*)broadCtx->unk00;
+        Struct_1410d4ee0* dispatchCtx = (Struct_1410d4ee0*)broadCtx->dispatchContext;
         char* v3_60 = (char*)islandRec->unk60;
         if ((int)(arrRem.m_size + arrAdd.m_size) > 0) {
             LogTimer("StRemoveAgt");
@@ -482,15 +482,15 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
 
     for (int64_t idx = 0; idx < 2; ++idx, ++iter) {
         Struct_14110a1b0_sub* sub = (Struct_14110a1b0_sub*)subStructs[idx];
-        Struct_1410d4ee0* obj = (Struct_1410d4ee0*)broadCtx->unk00;
+        Struct_1410d4ee0* obj = (Struct_1410d4ee0*)broadCtx->dispatchContext;
         int divisor = idx ? obj->unk160 : obj->unk164;
-        int count = sub->unk10;
-        uint64_t dataPtr = sub->unk08;
+        int count = sub->count;
+        uint64_t dataPtr = sub->dataPtr;
         if (count > 0) {
             int batches = (count - 1) / divisor + 1;
             Struct_14110a1b0_dst* dst = (Struct_14110a1b0_dst*)*curJobPtr;
             if (dst) {
-                uint16_t subTag = sub->unk00;
+                uint16_t subTag = sub->subTag;
                 dst->unk00 = 0xD;
                 dst->unk02 = 1;
                 dst->unk04 = 0x70;
@@ -501,20 +501,20 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
                 dst->unk28 = (uint64_t)jobIn->unk28;
                 _mm_storeu_ps(&dst->unk50, _mm_load_ps((const float*)((Struct_14110a1b0_obj*)obj)->unk2B0));
                 dst->unk10 = jobIn->unk10;
-                dst->unk38 = 0;
+                dst->totalBatches = 0;
                 dst->unk3E = (iter == 0) + 1;
-                dst->unk40 = dataPtr;
-                dst->unk3A = count;
-                dst->unk3C = divisor;
+                dst->dataPtr = dataPtr;
+                dst->count = count;
+                dst->divisor = divisor;
                 dst->unk30 = 0;
                 dst->unk60 = 0;
                 ((Struct_14110a1b0_dst_2*)dst)->unk01 = 1;
-                dst->unk68 = subTag;
+                dst->subTag = subTag;
             } else {
                 dst = nullptr;
             }
             ++validJobs;
-            dst->unk38 = totalBatches;
+            dst->totalBatches = totalBatches;
             ++curJobPtr;
             totalBatches += batches;
         }
@@ -532,7 +532,7 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
             for (int64_t i = 0; i < validJobs; ++i) {
                 Struct_14110a1b0_j* j = (Struct_14110a1b0_j*)jobPtrs[i];
                 bool isTypeE = (j->unk00 == 0xE);
-                j->unk30 = shared;
+                j->shared = shared;
                 if (isTypeE) {
                     j->unk60 = 16LL * (*(int32_t*)&j->unk60);
                 }

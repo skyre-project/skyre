@@ -80,7 +80,7 @@ namespace {
 // Struct_140c34cc0_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c34cc0_v16 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -91,7 +91,7 @@ namespace {
 // Struct_140c34cc0_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c34cc0_v19 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long endCmd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -150,24 +150,24 @@ extern "C" __int64 sub_140c34cc0(hkBvTreeAgent3* self /* src: GUESS (medium) */,
     hkpShape* Q = *(hkpShape**)self->unk08;
     long long containerB = (long long)Q->getContainer();
     Struct_140c34cc0_v16* monitorStream = (Struct_140c34cc0_v16*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c34cc0_v17* timerCommand = (Struct_140c34cc0_v17*)monitorStream->unk08;
+    Struct_140c34cc0_v17* timerCommand = (Struct_140c34cc0_v17*)monitorStream->timerCommand;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
         timerCommand->unk00 = str_StNarrow;
         unsigned long long t = __rdtsc();
         timerCommand->unk08 = t;
-        monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     long long keyBufOpt = 0;
     if (numShapeKeys >= 0)
         keyBufOpt = current;
     hkAgent1nMachine_Process(&agentData->unk08, self, containerB, keyBufOpt, (__int64)outBuf);
     Struct_140c34cc0_v19* endTls = (Struct_140c34cc0_v19*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c34cc0_v20* endCmd = (Struct_140c34cc0_v20*)endTls->unk08;
+    Struct_140c34cc0_v20* endCmd = (Struct_140c34cc0_v20*)endTls->endCmd;
     if ((unsigned long long)endCmd < endTls->unk18) {
         endCmd->unk00 = str_lt;
         unsigned long long t = __rdtsc();
         endCmd->unk08 = t;
-        endTls->unk08 = (unsigned long long)&endCmd->unk10;
+        endTls->endCmd = (unsigned long long)&endCmd->unk10;
     }
     hkMemoryRouter* stackAllocator = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     if (stackAllocator->stack.slabSize < 0x2000 || (unsigned long long)current + 0x2000 != (unsigned long long)stackAllocator->stack.cur || (long long)stackAllocator->stack.firstNonLifoEnd == current)

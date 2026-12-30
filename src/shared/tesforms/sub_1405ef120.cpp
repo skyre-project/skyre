@@ -19,8 +19,8 @@ namespace {
 // Struct_1405ef120_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ef120_self {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* allocated;                        // 20  src: GUESS (low)
+    void* link;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ef120_self) == 0x30, "Struct_1405ef120_self layout");
 }
@@ -36,7 +36,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void sub_1405ef120(Struct_1405ef120_self* self /* src: GUESS (medium) */, Opaque_1405ef120_node* node /* src: GUESS (medium) */) {
     if (!node)
         return;
-    if (self->unk20) {
+    if (self->allocated) {
         // one-time init of the memory manager before allocating a link record
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -45,15 +45,15 @@ extern "C" void sub_1405ef120(Struct_1405ef120_self* self /* src: GUESS (medium)
         link = allocated;
         if (allocated) {
             // link record: [0] = previous head, [1] = previous spill chain
-            *(void**)allocated = self->unk20;
+            *(void**)allocated = self->allocated;
             ((void**)allocated)[1] = NULL;
         } else {
             link = (Struct_1405ef120_allocated*)(NULL);
         }
-        link->unk08 = self->unk28;
-        self->unk28 = link;
-        self->unk20 = node;
+        link->unk08 = self->link;
+        self->link = link;
+        self->allocated = node;
     } else {
-        self->unk20 = node;
+        self->allocated = node;
     }
 }

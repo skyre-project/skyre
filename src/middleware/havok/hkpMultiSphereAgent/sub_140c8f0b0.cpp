@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140c8f0b0_shapeList) == 0x38, "Struct_140c8f0b0_shap
 namespace {
 // Struct_140c8f0b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8f0b0_a1 {
-    void* unk00;  // 00
+    void* shapeList;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -82,7 +82,7 @@ struct TempCdBody {
 
 extern "C" void sub_140c8f0b0(Struct_140c8f0b0_a1* owner /* src: GUESS (medium) */, void** pairIn /* src: GUESS (medium) */, char** dispRef /* src: GUESS (medium) */, void* collectorOut /* src: GUESS (medium) */) {
     const MotionBlock* srcMotion = static_cast<const MotionBlock*>(owner->unk10);
-    Struct_140c8f0b0_shapeList* shapeList = (Struct_140c8f0b0_shapeList*)owner->unk00;
+    Struct_140c8f0b0_shapeList* shapeList = (Struct_140c8f0b0_shapeList*)owner->shapeList;
 
     MotionBlock localMotion;
     __m128 c0 = srcMotion->col0;

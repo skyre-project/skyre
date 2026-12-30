@@ -33,7 +33,7 @@ struct Struct_140fc4420_owner {
     Struct_140fc4420_unk00* unk00;      // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* countPtr;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc4420_owner) == 0x30, "Struct_140fc4420_owner layout");
 }
@@ -70,7 +70,7 @@ extern "C" void sub_140fc4420(unsigned long long* list /* src: GUESS (medium) no
             TlsRestore restore = {tlsSlot, savedTls};  // src: GUESS (low) restores the TLS word on scope exit
             *tlsSlot = 4;
             Struct_140fc4420_owner* owner = (Struct_140fc4420_owner*)list[0];  // src: GUESS (low)
-            unsigned* countPtr = (unsigned int*)owner->unk28;  // src: GUESS (low)
+            unsigned* countPtr = (unsigned int*)owner->countPtr;  // src: GUESS (low)
             count = 3 * *countPtr;
             u64 bytes = (unsigned long long)count * 8;
             MemoryManager_AutoScrapBuffer_ctor(&buf, bytes, 8);

@@ -41,7 +41,7 @@ namespace {
 // Struct_140fc0140_ownerA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc0140_ownerA {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long ownerB;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc0140_ownerA) == 0x38, "Struct_140fc0140_ownerA layout");
 }
@@ -51,7 +51,7 @@ namespace {
 struct Struct_140fc0140_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc0140_node) == 0x18, "Struct_140fc0140_node layout");
 }
@@ -324,9 +324,9 @@ void* BSPSysInheritVelocityModifier::ProcessClone(NiCloningProcess* arCloning /*
     table = (unsigned long long)self->cloneMap.entries;
     if (table) {
         node = &((Struct_140fc0140_node*)table)[(bucketIndex & (unsigned)(self->cloneMap.capacity - 1))];
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140fc0140_node*)node->unk10;
+                node = (Struct_140fc0140_node*)node->next;
                 if ((char*)node == (char*)self->cloneMap.sentinel)
                     goto LABEL_7;
             }
@@ -339,9 +339,9 @@ LABEL_7:
     table2 = (unsigned long long)self->cloneMap.entries;
     if (table2) {
         result = &((Struct_140fc0140_node*)table2)[(bucketIndex & (unsigned)(self->cloneMap.capacity - 1))];
-        if (result->unk10) {
+        if (result->next) {
             while (result->unk00 != key2) {
-                result = (Struct_140fc0140_node*)result->unk10;
+                result = (Struct_140fc0140_node*)result->next;
                 if (result == self->cloneMap.sentinel)
                     goto LABEL_13;
             }
@@ -349,7 +349,7 @@ LABEL_7:
         }
     }
 LABEL_13:
-    ownerA->unk30 = ownerB;
+    ownerA->ownerB = ownerB;
     return result;
 }
 

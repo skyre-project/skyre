@@ -43,7 +43,7 @@ struct Struct_140d08b30_p {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* pheap;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
     void* unk28;                        // 28
     void* unk30;                        // 30
@@ -67,7 +67,7 @@ extern "C" void* sub_140d08b30(GASStringManager* self, void* pheap) {
     p->unk08 = 1;
     p->unk00 = DAT_141a27a60;
     p->unk10 = 0;
-    p->unk18 = pheap;
+    p->pheap = pheap;
     p->unk48 = 0;
     GStringLH_ctor_fd1b0(((Struct_140d08b30_p_2*)p)->unk50);
     p->unk28 = 0;

@@ -41,7 +41,7 @@ struct Struct_140a1ca70_stopFn {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
     long long unk28;                       // 28
-    Struct_140a1ca70_stopFn_unk30* unk30;  // 30
+    Struct_140a1ca70_stopFn_unk30* stopParams;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x18];
     void* unk50;  // 50
 };
@@ -90,11 +90,11 @@ extern "C" long long sub_140a1ca70(void** frame /* src: GUESS (low) */) {
         int savedTag = *tlsTag;  // src: GUESS (low)
         *tlsTag = 0x14;
         playFn->unk28 = 0;
-        playFn->unk30->unk08 = *(long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmp14, (BSScript__IVirtualMachine*)*frame);
+        playFn->stopParams->unk08 = *(long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmp14, (BSScript__IVirtualMachine*)*frame);
         tmp15 = 0;
         *(int*)&tmp15 = 4;
-        playFn->unk30->unk18 = tmp15;
-        playFn->unk30->unk28 = *(long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmp15, (BSScript__IVirtualMachine*)*frame);
+        playFn->stopParams->unk18 = tmp15;
+        playFn->stopParams->unk28 = *(long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmp15, (BSScript__IVirtualMachine*)*frame);
         *tlsTag = savedTag;
     } else {
         playFn = nullptr;
@@ -113,7 +113,7 @@ extern "C" long long sub_140a1ca70(void** frame /* src: GUESS (low) */) {
         int savedTag2 = *tlsTag;  // src: GUESS (low)
         *tlsTag = 0x14;
         stopFn->unk28 = 0;
-        Struct_140a1ca70_stopParams* stopParams = (Struct_140a1ca70_stopParams*)stopFn->unk30;  // src: GUESS (low)
+        Struct_140a1ca70_stopParams* stopParams = (Struct_140a1ca70_stopParams*)stopFn->stopParams;  // src: GUESS (low)
         stopParams->unk08 = *(long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmp16, (BSScript__IVirtualMachine*)*frame);
         *tlsTag = savedTag2;
     } else {

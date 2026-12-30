@@ -755,9 +755,9 @@ namespace {
 // Struct_140e4c870_pGlyph: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e4c870_pGlyph {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
+    unsigned short adv;               // 02  src: GUESS (low)
     unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
+    unsigned short flags;               // 06  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e4c870_pGlyph) == 0x8, "Struct_140e4c870_pGlyph layout");
 }
@@ -774,7 +774,7 @@ namespace {
 struct Struct_140e4c870_line {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned int unk08;  // 08
+    unsigned int startPos;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     int unk10;  // 10
     unsigned char _pad_14[0x2];
@@ -996,14 +996,14 @@ namespace {
 // Struct_140e4f0b0_e2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4f0b0_e2 {
     unsigned char _pad_0[0x18];
-    Struct_140e4f0b0_unk18* unk18;  // 18
+    Struct_140e4f0b0_unk18* spanFmt;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e4f0b0_e2) == 0x20, "Struct_140e4f0b0_e2 layout");
 }
 namespace {
 // Struct_140e4f0b0_lineArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4f0b0_lineArr {
-    unsigned long long unk00;           // 00
+    unsigned long long spanStart;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_140e4f0b0_lineArr) == 0x10, "Struct_140e4f0b0_lineArr layout");
@@ -1098,8 +1098,8 @@ static_assert(sizeof(Struct_140e4faf0_entry) == 0x30, "Struct_140e4faf0_entry la
 namespace {
 // Struct_140e4faf0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e4faf0_list {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long items;           // 00  src: GUESS (low)
+    unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e4faf0_list) == 0x10, "Struct_140e4faf0_list layout");
 }
@@ -1508,7 +1508,7 @@ bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* bounds /* src: G
     bool res = false;
     if (lineIt.arr && (uint64_t)(uint32_t)lineIt.idx < lineIt.arr[1] && lineIt.idx >= 0) {
         Struct_140e4c870_line* line = (Struct_140e4c870_line*)((char**)lineIt.arr[0])[(uint32_t)lineIt.idx];
-        uint32_t startPos = line->unk08;
+        uint32_t startPos = line->startPos;
         if ((line->unk00 >> 31) != 0) {
             startPos &= 0xFFFFFFu;
             if (startPos == 0xFFFFFFu)
@@ -1525,15 +1525,15 @@ bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* bounds /* src: G
             if (!pGlyph || (uint64_t)pGlyph >= glyphIt.end)
                 break;
 
-            uint16_t flags = pGlyph->unk06;
+            uint16_t flags = pGlyph->flags;
             if ((uint64_t)i == relIdx) {
                 if (((flags >> 8) & 1) == 0) {
                     *(uint64_t*)bounds = 0;
                     res = true;
                     ((Struct_140e4c870_a2*)bounds)->unk08 = 0;
 
-                    int32_t adv = pGlyph->unk02;
-                    uint8_t negFlag = (*(uint8_t*)&pGlyph->unk06 >> 6) & 1;
+                    int32_t adv = pGlyph->adv;
+                    uint8_t negFlag = (*(uint8_t*)&pGlyph->flags >> 6) & 1;
                     bounds[1] = 40.0f;
                     if (negFlag)
                         adv = -adv;
@@ -1559,7 +1559,7 @@ bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* bounds /* src: G
                 break;
             }
 
-            int32_t step = pGlyph->unk02;
+            int32_t step = pGlyph->adv;
             if (((uint8_t)(flags >> 6) & 1) != 0)
                 step = -step;
 
@@ -1900,7 +1900,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
     if ((uint64_t)(uint32_t)lineIdx >= lineArr->unk08 || lineIdx < 0)
         return (bool)(result);
 
-    int32_t* line = *(int32_t**)(lineArr->unk00 + 8ULL * (uint32_t)lineIdx);
+    int32_t* line = *(int32_t**)(lineArr->spanStart + 8ULL * (uint32_t)lineIdx);
     float lineX = line[3];
     if (x < lineX)
         return (bool)(result);
@@ -1925,7 +1925,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
         if ((float)(unsigned int)curX > targetX) {
             result = (((uint8_t)flags >> 7) & 1) != 0;
             if (result && outRange) {
-                outRange->unk00 = 0;
+                outRange->spanStart = 0;
                 outRange->unk08 = 0;
                 uint32_t basePos = line[2];
                 if (line[0] < 0) {
@@ -1947,12 +1947,12 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
                         Struct_140e4f0b0_e1* startRun = (Struct_140e4f0b0_e1*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
                         uint64_t spanStart = (uint64_t)startRun->unk08 + styledText->unk38;
                         Struct_140e4f0b0_e2* formatRun = (Struct_140e4f0b0_e2*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
-                        GFxTextSpanRecord* spanFmt = (GFxTextSpanRecord*)formatRun->unk18;
+                        GFxTextSpanRecord* spanFmt = (GFxTextSpanRecord*)formatRun->spanFmt;
                         if ((spanFmt->spanFlags & 0x100) != 0 &&
                             GString_GetLength(&spanFmt->stringHandle) != 0) {
                             Struct_140e4f0b0_e2* urlRun = (Struct_140e4f0b0_e2*)GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
                             char* formatText = (char*)((fmt.strB & ~3ULL) + 0xC);
-                            char* spanText = (char*)((urlRun->unk18->unk18 & ~3ULL) + 0xC);
+                            char* spanText = (char*)((urlRun->spanFmt->unk18 & ~3ULL) + 0xC);
                             ptrdiff_t diff = formatText - spanText;
                             int cmp;
                             int formatChar;
@@ -1965,26 +1965,26 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
                                 ++spanText;
                             } while (formatChar != 0);
                             if (cmp == 0) {
-                                if (outRange->unk00 + outRange->unk08 >= spanStart) {
+                                if (outRange->spanStart + outRange->unk08 >= spanStart) {
                                     long long* lengthRun = GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
                                     outRange->unk08 += (uint64_t)lengthRun[2];
                                 } else {
                                     if (spanStart > absPos)
                                         break;
-                                    outRange->unk00 = spanStart;
+                                    outRange->spanStart = spanStart;
                                     long long* lengthRun = GFxTextParagraph_FormatRunIterator_times(fmtIt.data);
                                     outRange->unk08 = lengthRun[2];
                                 }
                             } else {
                                 if (spanStart > absPos)
                                     break;
-                                outRange->unk00 = 0;
+                                outRange->spanStart = 0;
                                 outRange->unk08 = 0;
                             }
                         } else {
                             if (spanStart > absPos)
                                 break;
-                            outRange->unk00 = 0;
+                            outRange->spanStart = 0;
                             outRange->unk08 = 0;
                         }
                         sub_140e3bc00(fmtIt.data);
@@ -2044,10 +2044,10 @@ char Scaleform__Render__Text__DocView::SetBottomVScroll(unsigned int targetIndex
     s64 index = targetIndex;  // src: GUESS (medium)
     if (!list)
         return 0;
-    uint64_t count = list->unk08;
+    uint64_t count = list->count;
     if ((uint64_t)index >= count || (int32_t)targetIndex < 0)
         return 0;
-    uint64_t* items = (uint64_t*)list->unk00;  // src: GUESS (medium)
+    uint64_t* items = (uint64_t*)list->items;  // src: GUESS (medium)
     Struct_140e4faf0_entry* entry = (Struct_140e4faf0_entry*)items[index];  // src: GUESS (medium)
     unsigned int lineHeight;  // src: GUESS (low)
     int extraSpacing;  // src: GUESS (low)

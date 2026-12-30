@@ -9,7 +9,7 @@ namespace {
 // Struct_140fcc400_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fcc400_rec {
     unsigned char _pad_0[0x2C];
-    float unk2C;  // 2C
+    float linkBits;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fcc400_rec) == 0x30, "Struct_140fcc400_rec layout");
 }
@@ -20,7 +20,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstsz, const vo
 namespace {
 // the record after rec inside the pool, or null when rec is the last one; the link is the float at +0x2c read as an index
 Struct_140fcc400_rec* NextRecord_140fcc400(Struct_140fcc400_rec* rec, unsigned long long rangeEnd) {
-    float linkBits = rec->unk2C;  // src: GUESS (low)
+    float linkBits = rec->linkBits;  // src: GUESS (low)
     int linkIndex = *(int*)&linkBits;  // src: GUESS (low)
     unsigned long long next = (unsigned long long)rec + ((unsigned long long)(unsigned)BSCurrent_Action_Size[linkIndex] << 4);  // src: GUESS (low)
     return next < rangeEnd ? (Struct_140fcc400_rec*)next : nullptr;

@@ -14,7 +14,7 @@ namespace {
 struct Struct_1409c3f30_entry {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3f30_entry) == 0x18, "Struct_1409c3f30_entry layout");
 }
@@ -60,7 +60,7 @@ int SkyrimScript__Profiler::MoveEntryAndErase(unsigned long long key /* src: GUE
     char* entries = (char*)this->objectLogs.entries;  // src: GUESS (medium)
     if (entries) {
         Struct_1409c3f30_entry* entry = &((Struct_1409c3f30_entry*)entries)[(bucket & (unsigned)(this->objectLogs.capacity - 1))];  // src: GUESS (medium)
-        if (entry->unk10 != nullptr) {
+        if (entry->next != nullptr) {
             for (;;) {
                 if (entry->unk00 == key) {
                     Opaque_1409c3f30_oldValue* oldValue = (Opaque_1409c3f30_oldValue*)entry->unk08;  // src: GUESS (medium)
@@ -69,7 +69,7 @@ int SkyrimScript__Profiler::MoveEntryAndErase(unsigned long long key /* src: GUE
                     result = BSTHashMap_Remove_c6150(&this->objectLogs, &keyCopy);
                     break;
                 }
-                entry = (Struct_1409c3f30_entry*)entry->unk10;
+                entry = (Struct_1409c3f30_entry*)entry->next;
                 if ((char*)entry == (char*)this->objectLogs.sentinel) break;
             }
         }

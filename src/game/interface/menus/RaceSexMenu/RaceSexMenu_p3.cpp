@@ -236,7 +236,7 @@ struct Struct_14096d6d0_fd {
     unsigned char _pad_0[0x98];
     char* unk98;                        // 98
     char* unkA0;                        // A0
-    Struct_14096d6d0_presets* unkA8;    // A8
+    Struct_14096d6d0_presets* presets;    // A8  src: GUESS (low)
     char* unkB0;                        // B0
 };
 static_assert(sizeof(Struct_14096d6d0_fd) == 0xB8, "Struct_14096d6d0_fd layout");
@@ -258,7 +258,7 @@ struct Struct_14096d6d0_hp {
     unsigned char _pad_0[0x68];
     signed char unk68;  // 68
     unsigned char _pad_69[0x3];
-    int unk6C;  // 6C
+    int type;  // 6C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14096d6d0_hp) == 0x70, "Struct_14096d6d0_hp layout");
 }
@@ -326,7 +326,7 @@ namespace {
 // Struct_14096ca90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096ca90_entry {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int packedRgb;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14096ca90_entry) == 0x38, "Struct_14096ca90_entry layout");
@@ -339,7 +339,7 @@ namespace {
 // Struct_14096ca90_raceSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096ca90_raceSlot {
     unsigned char _pad_0[0xB0];
-    Struct_14096d6d0_colors* unkB0;  // B0
+    Struct_14096d6d0_colors* entryList;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14096ca90_raceSlot) == 0xB8, "Struct_14096ca90_raceSlot layout");
 }
@@ -359,7 +359,7 @@ namespace {
 struct Struct_14096d6d0_colors {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14096d6d0_colors) == 0x18, "Struct_14096d6d0_colors layout");
@@ -369,7 +369,7 @@ namespace {
 // Struct_14096d6d0_fd2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096d6d0_fd2 {
     unsigned char _pad_0[0xB8];
-    void* unkB8;  // B8
+    void* col;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14096d6d0_fd2) == 0xC0, "Struct_14096d6d0_fd2 layout");
 }
@@ -1242,14 +1242,14 @@ void* RaceSexMenu::InitOptionSliderEntry(unsigned int slot /* src: GUESS (medium
     long long slotIdx = (int)reinterpret_cast<int (*)(char*)>(&Actor_GetSex)((char*)(g_pPlayer));  // src: GUESS (low)
     Struct_14096ca90_raceSlot* raceSlot = (Struct_14096ca90_raceSlot*)*(char**)&((Struct_14096ca90_raceData_a*)raceData)->unk4A8[slotIdx];  // src: GUESS (medium)
     if (raceSlot) {
-        Struct_14096d6d0_colors* entryList = raceSlot->unkB0;  // src: GUESS (medium)
+        Struct_14096d6d0_colors* entryList = raceSlot->entryList;  // src: GUESS (medium)
         if (entryList) {
-            if (slot < entryList->unk10) {
+            if (slot < entryList->count) {
                 Struct_14096ca90_entry* entry = (Struct_14096ca90_entry*)((char**)entryList->unk00)[slot64];  // src: GUESS (medium)
                 if (entry) {
                     TESNPC* tintState = (TESNPC*)(((unsigned long long (*)(char* player /* src: GUESS (medium) */))Actor_GetActorBase)((char*)(g_pPlayer)));  // src: GUESS (low)
                     tintState->SetHeadRelatedData((BGSColorForm*)entry);
-                    unsigned int packedRgb = entry->unk30;  // src: GUESS (medium)
+                    unsigned int packedRgb = entry->packedRgb;  // src: GUESS (medium)
                     float rgb[3];  // src: GUESS (medium)
                     // packed 0xRRGGBB bytes -> 0..1 floats (1/255)
                     rgb[0] = (float)(unsigned char)packedRgb * 0.0078431377f;
@@ -1511,7 +1511,7 @@ void RaceSexMenu::SetUpOptionSliders(TESNPC* preset, bool applyPreset) {
             int s = ((int (*)(char* a))Actor_GetSex)((char*)g_pPlayer);
             Struct_14096d6d0_fd* fd = (Struct_14096d6d0_fd*)*(char**)(prace + (long long)s * 8 + 0x4a8);
             if (fd) {
-                Struct_14096d6d0_presets* presets = fd->unkA8;
+                Struct_14096d6d0_presets* presets = fd->presets;
                 if (presets && presets->unk10 > 0) {
                     npc = (TESNPC*)**(char***)presets;
                     if (npc)
@@ -1556,7 +1556,7 @@ have_npc:
             do {
                 Struct_14096d6d0_hp* hp = (Struct_14096d6d0_hp*)*parts;
                 if (hp && BGSHeadPart_TestFlags((char*)hp)) {
-                    int type = hp->unk6C;
+                    int type = hp->type;
                     bool dup = false;
                     if (own.size) {
                         for (char** p = own.data; p != own.data + own.size; ++p) {
@@ -1613,7 +1613,7 @@ have_npc:
                 else
                     fl >>= 2;
                 if ((~fl & 1) && BGSHeadPart_TestFlags((char*)hp)) {
-                    Struct_14096d6d0_lst* lst = (Struct_14096d6d0_lst*)tbl[hp->unk6C];
+                    Struct_14096d6d0_lst* lst = (Struct_14096d6d0_lst*)tbl[hp->type];
                     Functor fn;
                     fn.vtbl = vtbl_1417e16e8;
                     fn.arr = lst;
@@ -1675,7 +1675,7 @@ have_npc:
         {
             Struct_14096d6d0_fd* fd = (Struct_14096d6d0_fd*)*(char**)(((char*)g_pPlayer->race) + sexIdx * 8 + 0x4a8);
             if (fd) {
-                Struct_14096d6d0_presets* presets = fd->unkA8;
+                Struct_14096d6d0_presets* presets = fd->presets;
                 if (presets)
                     presetMax = presets->unk10 - 1;
             }
@@ -1815,14 +1815,14 @@ have_npc:
                     int npcSex = TESActorBase_GetSex((char*)npc);
                     Struct_14096d6d0_fd2* raceSexData = (Struct_14096d6d0_fd2*)*(char**)(npcRace + (long long)npcSex * 8 + 0x4a8);
                     if (raceSexData)
-                        col = (char*)raceSexData->unkB8;
+                        col = (char*)raceSexData->col;
                 }
             }
             Struct_14096d6d0_fd* fd = (Struct_14096d6d0_fd*)*(char**)(((char*)race) + sexIdx * 8 + 0x4a8);
             Struct_14096d6d0_colors* colors = (Struct_14096d6d0_colors*)(fd ? fd->unkB0 : 0);
             if (colors) {
                 unsigned i = 0;
-                unsigned n = colors->unk10;
+                unsigned n = colors->count;
                 do {
                     if (i >= n)
                         break;
@@ -1830,7 +1830,7 @@ have_npc:
                         cur = (float)(unsigned long long)i;
                     ++i;
                 } while (cur == 0.0f);
-                unsigned cnt = colors->unk10;
+                unsigned cnt = colors->count;
                 Fill(rec, 0x100, 5, ((Struct_14096d6d0_DAT_1420ade18*)Setting_sRSMHairColorPresets)->unk08, 0, slot, 0, 0, "ChangeHairColorPreset", 0.0f,
                      (float)(unsigned long long)(unsigned)(cnt - 1), cur, 1.0f);
                 Add_14096d6d0((char*)this, rec);

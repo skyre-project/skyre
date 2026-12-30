@@ -142,7 +142,7 @@ namespace {
 // Struct_1407f43a0_c20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f43a0_c20 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int filter;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f43a0_c20) == 0x30, "Struct_1407f43a0_c20 layout");
 }
@@ -168,7 +168,7 @@ namespace {
 // Struct_1407f43a0_collision: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f43a0_collision {
     unsigned char _pad_0[0x10];
-    Struct_1407f43a0_c10* unk10;  // 10
+    Struct_1407f43a0_c10* collisionOwner;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f43a0_collision) == 0x18, "Struct_1407f43a0_collision layout");
 }
@@ -177,7 +177,7 @@ namespace {
 // Struct_1407f43a0_hitObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f43a0_hitObj {
     unsigned char _pad_0[0x10];
-    Struct_1407f43a0_hitOwner* unk10;  // 10
+    Struct_1407f43a0_hitOwner* hitOwner;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f43a0_hitObj) == 0x18, "Struct_1407f43a0_hitObj layout");
 }
@@ -411,7 +411,7 @@ namespace {
 // Struct_1407f3080_cc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f3080_cc {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int layer;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f3080_cc) == 0x30, "Struct_1407f3080_cc layout");
 }
@@ -419,7 +419,7 @@ namespace {
 // Struct_1407f3080_mine: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f3080_mine {
     unsigned char _pad_0[0x10];
-    Struct_1407f3080_rbB* unk10;  // 10
+    Struct_1407f3080_rbB* rbB;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f3080_mine) == 0x18, "Struct_1407f3080_mine layout");
 }
@@ -482,7 +482,7 @@ namespace {
 // Struct_1407f3080_p2k: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f3080_p2k {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int filter;  // 24  src: GUESS (low)
     unsigned char _pad_28[0x80];
     unsigned long long unkA8;           // A8
     unsigned long long unkB0;           // B0
@@ -614,7 +614,7 @@ namespace {
 // Struct_1407f4c80_childData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f4c80_childData {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f4c80_childData) == 0x30, "Struct_1407f4c80_childData layout");
 }
@@ -712,10 +712,10 @@ void MissileProjectile::ProcessStick() {
             if (!impact->hitBone) Projectile_ImpactData_FindClosestBone((char*)impact);
             if (impact->hitBone) {
                 if (collision) {
-                    Struct_1407f43a0_c10* collisionOwner = collision->unk10;  // src: GUESS (low)
+                    Struct_1407f43a0_c10* collisionOwner = collision->collisionOwner;  // src: GUESS (low)
                     Struct_1407f43a0_c20* filterInfo = (Struct_1407f43a0_c20*)(collisionOwner ? (char*)&collisionOwner->unk20 : nullptr);  // src: GUESS (low)
                     unsigned int filter = 0;  // src: GUESS (medium)
-                    if (collisionOwner && filterInfo) filter = filterInfo->unk2C;
+                    if (collisionOwner && filterInfo) filter = filterInfo->filter;
                     filter |= 0x4000;
                     if (Actor_GetCharController((char*)hitRef)) {
                         bhkCharacterController* race = (bhkCharacterController*)Actor_GetCharController((char*)hitRef);  // src: GUESS (medium)
@@ -819,7 +819,7 @@ void MissileProjectile::ProcessStick() {
         void* upd = nullptr;  // src: GUESS (low)
         NiAVObject_Update(node, &upd);
 
-        Struct_1407f43a0_hitOwner* hitOwner = hitObj->unk10;  // src: GUESS (low)
+        Struct_1407f43a0_hitOwner* hitOwner = hitObj->hitOwner;  // src: GUESS (low)
         if (!hitOwner || hitOwner->unk160 == 5) {
             bhkWorld::SetMotion(((NiAVObject*)node), 5, 1, 0, 1);
         } else {
@@ -1135,7 +1135,7 @@ void MissileProjectile::ProcessImpale() {
                         hkHingeConstraintCinfo_CreateData(&ci);
                         Struct_1407f3080_rbA* rbA = (Struct_1407f3080_rbA*)*(char**)&body->referencedObject;
                         ci.bodyA = rbA;
-                        Struct_1407f3080_rbB* rbB = mine->unk10;  // retail reads [0x10] when mine is null
+                        Struct_1407f3080_rbB* rbB = mine->rbB;  // retail reads [0x10] when mine is null
                         ci.bodyB = mine ? (char*)rbB : 0;
                         alignas(16) char xa[0x40], xb[0x40];
                         memcpy(xa, &rbA->unk170, 0x40);
@@ -1226,7 +1226,7 @@ void MissileProjectile::ProcessImpale() {
                             filter = (g << 16) | (filter & 0x7f);
                         }
                         float dist = this->range - this->distanceMoved;
-                        p2k->unk24 = filter;
+                        p2k->filter = filter;
                         *(__m128*)((Struct_1407f3080_pk*)p2k)->unk00 = Vec3(px * k, py * k, pz * k);
                         *(__m128*)((Struct_1407f3080_pk*)p2k)->unk90 = Vec3(direction[0] * dist * k, direction[1] * dist * k, direction[2] * dist * k);
                         Collector coll2;
@@ -1255,7 +1255,7 @@ void MissileProjectile::ProcessImpale() {
                                 unsigned layer = 0;
                                 Struct_1407f3080_cc* cc = (Struct_1407f3080_cc*)(rb ? (char*)((Struct_1407f3080_rb_3*)rb)->unk20 : 0);
                                 if (rb && cc)
-                                    layer = cc->unk2C;
+                                    layer = cc->layer;
                                 layer &= 0x7f;
                                 if (layer <= 0x14 && ((0x122206u >> layer) & 1) &&
                                     (!rb || (unsigned char)(rb->unk160 - 4) <= 1))
@@ -1352,7 +1352,7 @@ uint64_t MissileProjectile::AddCollisionObjectToWorld(bhkRigidBodyT* collisionOb
     uint32_t savedFlags = 0;  // src: GUESS (low)
     Struct_1407f4c80_childData* childData = (Struct_1407f4c80_childData*)(child ? (char*)&child->unk20 : nullptr);  // src: GUESS (low)
     if (child && childData) {
-        savedFlags = childData->unk2C;
+        savedFlags = childData->flags;
     }
 
     HavokCollidableRecord* flagsDst = obj->GetCollidable();  // src: GUESS (low)

@@ -61,7 +61,7 @@ namespace {
 // Struct_141330030_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141330030_req {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callable;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141330030_req) == 0x88, "Struct_141330030_req layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_141330030_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141330030_a2 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long listPtr;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
@@ -201,7 +201,7 @@ extern "C" void sub_141330030(Opaque_141330030_a1* a1, Struct_141330030_a2* resp
             unsigned int resArg = res;
             {
                 UserContentArray arr;
-                Struct_141330030_listPtr* listPtr = (Struct_141330030_listPtr*)response->unk08;
+                Struct_141330030_listPtr* listPtr = (Struct_141330030_listPtr*)response->listPtr;
                 if (!res && listPtr) {
                     RawItem* cur = (RawItem*)listPtr->unk28;
                     RawItem* end = cur + ((RawItem*)listPtr->unk30 - cur);
@@ -253,7 +253,7 @@ extern "C" void sub_141330030(Opaque_141330030_a1* a1, Struct_141330030_a2* resp
                         res = resArg;
                     }
                 }
-                void* callable = req->unk80;
+                void* callable = req->callable;
                 if (callable) {
                     uint64_t keyArg = response->unk00;
                     resArg = res;
@@ -266,7 +266,7 @@ extern "C" void sub_141330030(Opaque_141330030_a1* a1, Struct_141330030_a2* resp
     }
     void(__fastcall * deleter)(uint64_t) = (void(__fastcall*)(uint64_t))response->unk10;
     if (deleter) {
-        deleter(response->unk08);
+        deleter(response->listPtr);
     }
-    response->unk08 = 0;
+    response->listPtr = 0;
 }

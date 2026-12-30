@@ -6,7 +6,7 @@ namespace {
 // Struct_14043b380_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043b380_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043b380_node) == 0x10, "Struct_14043b380_node layout");
 }
@@ -16,7 +16,7 @@ namespace {
 struct Struct_14043b380_self {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20
-    unsigned short unk28;               // 28
+    unsigned short count;               // 28  src: GUESS (low)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_14043b380_self) == 0x30, "Struct_14043b380_self layout");
@@ -33,7 +33,7 @@ extern "C" void* sub_14043b380(Struct_14043b380_self* self /* src: GUESS (medium
     bool found;  // src: GUESS (medium)
     if (!self)
         return 0;
-    count = self->unk28;
+    count = self->count;
     if (!count)
         return 0;
     index = 0;
@@ -45,7 +45,7 @@ extern "C" void* sub_14043b380(Struct_14043b380_self* self /* src: GUESS (medium
             node = (Struct_14043b380_node*)(*(void* (**)(void*, void*))(*(char**)entry + 0x10))(entry, result);
             if (node) {
                 while ((char*)node != BSFaceGenAnimationData_ms_RTTI) {
-                    node = (Struct_14043b380_node*)node->unk08;
+                    node = (Struct_14043b380_node*)node->next;
                     if (!node)
                         goto LABEL_9;
                 }

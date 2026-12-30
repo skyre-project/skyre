@@ -56,7 +56,7 @@ namespace {
 // Struct_1405106b0_table: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405106b0_table {
     unsigned char _pad_0[0x230];
-    long long unk230;  // 230
+    long long recordValue;  // 230  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405106b0_table) == 0x238, "Struct_1405106b0_table layout");
 }
@@ -182,7 +182,7 @@ static_assert(sizeof(Struct_1401a5fd0_optionalChild) == 0x8, "Struct_1401a5fd0_o
 namespace {
 // Struct_1401a6070_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a6070_slot {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a6070_slot) == 0x8, "Struct_1401a6070_slot layout");
 }
@@ -204,7 +204,7 @@ extern "C" void NiAVObject_Update(NiAVObject* obj, void* out);  // 140ee0930
 namespace {
 // Struct_1401a6af0_cellSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a6af0_cellSlot {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a6af0_cellSlot) == 0x8, "Struct_1401a6af0_cellSlot layout");
 }
@@ -244,7 +244,7 @@ struct Opaque_1401ac3d0_ctxp;
 namespace {
 // Struct_1401ac3d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ac3d0_entry {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ac3d0_entry) == 0x8, "Struct_1401ac3d0_entry layout");
 }
@@ -674,7 +674,7 @@ void TES::UpdateGridLights() {
         for (unsigned int y = 0; y < gridSize; ++y) {  // src: GUESS (low) outer grid index
             for (unsigned int x = 0; x < uGridsToLoad_General; ++x) {  // src: GUESS (low) inner grid index
                 Struct_1401a6070_slot* slot = (Struct_1401a6070_slot*)GridCellArray_Get(this->gridCells, y, x);  // src: GUESS (medium) grid slot for (y, x)
-                TESObjectCELL* cell = (TESObjectCELL*)slot->unk00;  // src: GUESS (medium) cell stored in the slot
+                TESObjectCELL* cell = (TESObjectCELL*)slot->cell;  // src: GUESS (medium) cell stored in the slot
                 if (cell != nullptr && cell->cellState == 7) {
                     cell->AttachLights(1);
                 }
@@ -760,7 +760,7 @@ void TES::UpdateLoadedCells(unsigned char flag /* src: GUESS (medium) */) {
         for (unsigned int gridY = 0; gridY < gridCount; ++gridY) {  // src: GUESS (medium) (grid row index)
             for (unsigned int gridX = 0; gridX < uGridsToLoad_General; ++gridX) {  // src: GUESS (medium) (grid column index)
                 Struct_1401a6af0_cellSlot* cellSlot = (Struct_1401a6af0_cellSlot*)GridCellArray_Get(this->gridCells, gridY, gridX);  // src: GUESS (medium) (grid entry slot)
-                TESObjectCELL* cell = (TESObjectCELL*)cellSlot->unk00;  // src: GUESS (medium) (cellState at +0x44 read as type byte)
+                TESObjectCELL* cell = (TESObjectCELL*)cellSlot->cell;  // src: GUESS (medium) (cellState at +0x44 read as type byte)
                 if (cell != nullptr && cell->cellState == 7) {
                     TESObjectCELL_SetBoundMarkersHidden(cell, flag);
                 }
@@ -957,7 +957,7 @@ unsigned int TES::VisitCellsInRadius_1401ac3d0(s64 extra /* src: GUESS (low) */,
                     break;
                 {
                     Struct_1401ac3d0_entry* entry = (Struct_1401ac3d0_entry*)((unsigned long long (*)(char* a, char* b, char* c))GridCellArray_Get)((char*)list, (char*)(unsigned long long)outerIdx, (char*)(unsigned long long)innerIdx);  // src: GUESS (low)
-                    TESObjectCELL* cell = (TESObjectCELL*)(entry->unk00);  // src: GUESS (low)
+                    TESObjectCELL* cell = (TESObjectCELL*)(entry->cell);  // src: GUESS (low)
                     if (cell) {
                         if (cell->cellState == 7) {
                             state = 1;
@@ -1109,7 +1109,7 @@ void TES::InitGlobalTable() {
         BSResource_EntryDB_BGSBtrDB_DB_pInstance = (long long)&g_BSResource_EntryDB_BGSBtrDB_DBTraits;
     }
     // store the saved record value into table slot 0x46 before publishing
-    table->unk230 = recordValue;
+    table->recordValue = recordValue;
     BSResource_RegisterDBForExtension(g_TES_InitGlobalTable_int, (void*)BSResource_EntryDB_BGSBtrDB_DB_pInstance);
 }
 

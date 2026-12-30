@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_141063e80_b) == 0x28, "Struct_141063e80_b layout");
 namespace {
 // Struct_141063e80_coll: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141063e80_coll {
-    void* unk00;  // 00
+    void* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x24];
     unsigned int unk2C;  // 2C
 };
@@ -190,14 +190,14 @@ struct Struct_1410646d0_block {
     unsigned char _pad_0[0x18];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float delta;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
     float unk30;  // 30
     unsigned char _pad_34[0x8];
-    int unk3C;                          // 3C
+    int baseBits;                          // 3C  src: GUESS (low)
     float unk40;                        // 40
     unsigned char _pad_44[0x8];
-    int unk4C;  // 4C
+    int tailBits;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410646d0_block) == 0x50, "Struct_1410646d0_block layout");
 }
@@ -205,7 +205,7 @@ namespace {
 // Struct_1410646d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410646d0_self {
     unsigned char _pad_0[0x280];
-    void* unk280;  // 280
+    void* linked;  // 280  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410646d0_self) == 0x288, "Struct_1410646d0_self layout");
 }
@@ -357,7 +357,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
             } body;
             Xf xf = saved;
             __m128 from = saved.t;
-            body.shape = coll->unk00;
+            body.shape = coll->shape;
             body.motion = &xf;
             body.parent = 0;
             body.shapeKey = 0xffffffff;
@@ -411,18 +411,18 @@ void bhkCharacterController::Jump(float jumpHeightRaw /* src: GUESS (medium) */)
 void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS (low) */) {
     SKD_FN(1410646d0);
     Struct_1410646d0_self* self /* src: GUESS (medium) */ = (Struct_1410646d0_self*)this;
-    bhkShape* linked = (bhkShape*)self->unk280;  // src: GUESS (medium)
+    bhkShape* linked = (bhkShape*)self->linked;  // src: GUESS (medium)
     if (!linked) return;
     Struct_1410646d0_block* block = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
     if (!block) return;
     if (block->unk18 != 5) return;
-    float base = block->unk20;  // src: GUESS (medium)
+    float base = block->delta;  // src: GUESS (medium)
     float offset = base - delta;  // src: GUESS (low)
     __m128 vecA = _mm_loadu_ps(&block->unk30);  // src: GUESS (medium)
     __m128 vecB = _mm_loadu_ps(&block->unk40);  // src: GUESS (medium)
     // Lane 2 of each block holds the z component being shifted.
     float zB = _mm_cvtss_f32(_mm_shuffle_ps(vecB, vecB, 0xAA)) - offset;  // src: GUESS (low)
-    int baseBits = *(int*)&block->unk20;  // src: GUESS (medium)
+    int baseBits = *(int*)&block->delta;  // src: GUESS (medium)
     float zA = _mm_cvtss_f32(_mm_shuffle_ps(vecA, vecA, 0xAA)) + offset;  // src: GUESS (low)
     float lanesA[4], lanesB[4];  // src: GUESS (medium)
     _mm_storeu_ps(lanesA, vecA);
@@ -430,15 +430,15 @@ void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS 
     lanesA[2] = zA;
     lanesB[2] = zB;
     _mm_storeu_ps(&block->unk30, _mm_loadu_ps(lanesA));
-    block->unk3C = baseBits;
+    block->baseBits = baseBits;
     Struct_1410646d0_block* block2 = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
     if (block2) {
-        int tailBits = *(int*)&block2->unk20;  // src: GUESS (medium)
+        int tailBits = *(int*)&block2->delta;  // src: GUESS (medium)
         _mm_storeu_ps(&block2->unk40, _mm_loadu_ps(lanesB));
-        block2->unk4C = tailBits;
+        block2->tailBits = tailBits;
         Struct_1410646d0_block* block3 = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
         if (block3)
-            block3->unk20 = delta;
+            block3->delta = delta;
     }
 }
 

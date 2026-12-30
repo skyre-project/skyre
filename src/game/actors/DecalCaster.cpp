@@ -184,7 +184,7 @@ namespace {
 // Struct_14105dd10_otherObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105dd10_otherObj {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* otherBody;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105dd10_otherObj) == 0x438, "Struct_14105dd10_otherObj layout");
 }
@@ -408,7 +408,7 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
         Struct_14105dd10_otherObj* otherObjCopy = otherObj;  // src: GUESS (low)
         castOrigin = (long long)otherObj;
         if (otherObj) {
-            Opaque_14105dd10_otherBody* otherBody = (Opaque_14105dd10_otherBody*)otherObj->unk430;  // src: GUESS (low)
+            Opaque_14105dd10_otherBody* otherBody = (Opaque_14105dd10_otherBody*)otherObj->otherBody;  // src: GUESS (low)
             if (otherBody)
                 ((void (*)(char* a))bhkWorld_LockForRead)((char*)otherBody);
         }
@@ -417,7 +417,7 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
         hkpWorld* otherChain = (hkpWorld*)(*(long long (**)(void*))(*(char**)other + 0x138))(other);  // src: GUESS (low) [retyped otherChain -> hkpWorld: GUESS (confidence: low), read off the code]
         hkpWorld_LinearCast(otherChain, physRootData, offsetHk, self, self);
         if (otherObjCopy) {
-            Opaque_14105dd10_otherBody* otherBody2 = (Opaque_14105dd10_otherBody*)otherObjCopy->unk430;  // src: GUESS (low)
+            Opaque_14105dd10_otherBody* otherBody2 = (Opaque_14105dd10_otherBody*)otherObjCopy->otherBody;  // src: GUESS (low)
             if (otherBody2)
                 ((void (*)(char* a))bhkWorld_UnlockForRead)((char*)otherBody2);
         }

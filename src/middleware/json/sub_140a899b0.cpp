@@ -19,7 +19,7 @@ namespace {
 // Struct_140a899b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a899b0_cur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int slotBits;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a899b0_cur) == 0x10, "Struct_140a899b0_cur layout");
@@ -130,13 +130,13 @@ extern "C" char sub_140a899b0(Struct_140a848d0* self /* src: GUESS (medium) */, 
     void* payload = initVal.value;
 
     Struct_140a899b0_cur* cur = (Struct_140a899b0_cur*)Deque_Back(self);
-    int oldType = (signed char)*(char*)&cur->unk08;
-    *(char*)&cur->unk08 = initVal.bits;
+    int oldType = (signed char)*(char*)&cur->slotBits;
+    *(char*)&cur->slotBits = initVal.bits;
     void* previousPayload = cur->unk00;
     cur->unk00 = payload;
     initVal.value = previousPayload;
-    unsigned int slotBits = cur->unk08;
-    cur->unk08 = slotBits & 0xFFFFFEFFu;
+    unsigned int slotBits = cur->slotBits;
+    cur->slotBits = slotBits & 0xFFFFFEFFu;
     initVal.bits = ((slotBits & 0x100u) | initBits) ^ (unsigned char)(oldType ^ initBits);
 
     uint64_t offset = token->unk08 - (uint64_t)self->unk70;

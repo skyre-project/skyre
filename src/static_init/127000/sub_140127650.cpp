@@ -6,7 +6,7 @@ namespace {
 // Struct_140127650_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140127650_n {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     char* unk28;                        // 28
 };
@@ -60,7 +60,7 @@ extern "C" void sub_140127650(void** hdr) {
                 if (((char*)pl)[0xc] == 0) { pl->unk18 = 0; ReleaseMenuTexture((char*)&pl->unk10); pl->unk20 = 0; }
                 operator_delete_sized(pl, 0x28);
             }
-            n = (Struct_140127650_n*)n->unk10;
+            n = (Struct_140127650_n*)n->next;
         } while ((char*)n != (char*)*hdr);
     }
     std_Tree_clear_283a0(hdr);

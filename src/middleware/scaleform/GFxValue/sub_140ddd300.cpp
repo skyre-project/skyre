@@ -11,7 +11,7 @@ struct Struct_140ddd300_p {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    char* pPrev;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddd300_p) == 0x20, "Struct_140ddd300_p layout");
 }
@@ -52,7 +52,7 @@ extern "C" char sub_140ddd300(Struct_140ddd240* objectBase /* src: GUESS (medium
                     if (((e >> 0x1b) & 1) == 0) {
                         GRefCountBaseGC_323* head = collector->pLastPtr;
                         GRefCountBaseGC_323* sn = head->pNext;
-                        p->unk18 = (char*)(Struct_140d87100*)sn->pPrev;
+                        p->pPrev = (char*)(Struct_140d87100*)sn->pPrev;
                         p->unk08 = (char*)sn;
                         *(char**)(Struct_140d87100**)&sn->pPrev = (char*)p;
                         *(void**)(Struct_140d87100**)&head->pNext = p;

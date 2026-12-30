@@ -27,10 +27,10 @@ struct Struct_141389f30_buffer {
     char* unk00;  // 00  heap text
     unsigned char _pad_8[0x8];
     char* unk10;                        // 10  equal to unk00 when the inline storage is used
-    unsigned long long unk18;           // 18  length
+    unsigned long long size;           // 18  length  src: GUESS (medium)
     char unk20[8];                      // 20  inline storage
 };
-static_assert(offsetof(Struct_141389f30_buffer, unk18) == 0x18, "Struct_141389f30_buffer unk18");
+static_assert(offsetof(Struct_141389f30_buffer, size) == 0x18, "Struct_141389f30_buffer unk18");
 static_assert(offsetof(Struct_141389f30_buffer, unk20) == 0x20, "Struct_141389f30_buffer unk20");
 
 // pointer and length of the JSON text; src: SHAPE
@@ -64,7 +64,7 @@ extern "C" Struct_141389f30_result* sub_141389f30(Struct_141389f30_result* out /
 
     Struct_141389f30_text text;
     text.data = buffer->unk10 == buffer->unk00 ? buffer->unk20 : buffer->unk00;
-    text.size = buffer->unk18;
+    text.size = buffer->size;
     bnet_Connection_SendFrame(target, out, 0, 1, sessionId, &text, payload, payloadSize);
 
     bnet_Buffer_dtor_89b60(writer.unk1020);

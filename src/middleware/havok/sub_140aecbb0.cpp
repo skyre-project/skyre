@@ -34,7 +34,7 @@ namespace {
 struct Struct_140aecbb0_e {
     short unk00;                        // 00
     short unk02;                        // 02
-    short unk04;                        // 04
+    short off;                        // 04  src: GUESS (low)
     short unk06;                        // 06
     short unk08;                        // 08
     short unk0A;                        // 0A
@@ -62,7 +62,7 @@ extern "C" void sub_140aecbb0(unsigned numBytes /* src: GUESS (low) */, int n, c
                 e->unk02 = e->unk00;
             else
                 e->unk02 = 0;
-            e->unk04 = off;
+            e->off = off;
             off = off + (((int)e->unk06 * (int)e->unk00 + 0xfu) & 0xfffffff0u);
             if ((e->unk0C & 6) != 0) off = off + (((int)e->unk00 + 0xfu) & 0xfffffff0u);
             if (i == 2) {

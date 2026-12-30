@@ -65,7 +65,7 @@ namespace {
 // Struct_1414d7400_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d7400_block {
     unsigned char _pad_0[0x8];
-    Struct_1414d7400_block* unk08;      // 08
+    Struct_1414d7400_block* nextBlock;      // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     Struct_1414d7400_unk18_el* unk18;  // 18
@@ -153,7 +153,7 @@ struct Struct_1414d76c0_bucket {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d76c0_bucket) == 0x18, "Struct_1414d76c0_bucket layout");
 }
@@ -161,7 +161,7 @@ namespace {
 // Struct_1414d76c0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d76c0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     Struct_1414d76c0_unk18_el* unk18;  // 18
@@ -305,7 +305,7 @@ namespace {
 struct Struct_1414d8e40_block {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int used;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
     unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
@@ -325,7 +325,7 @@ static_assert(sizeof(Struct_1414d74d0_lhs) == 0xC, "Struct_1414d74d0_lhs layout"
 namespace {
 // Struct_1414d74d0_rhs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d74d0_rhs {
-    long long unk00;                    // 00
+    long long swapTmp;                    // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x8];
@@ -393,7 +393,7 @@ void BSScript__UnlinkedTypes__InstructionStream::Destruct_1414d7400() {
         Struct_1414d7400_block* block = (Struct_1414d7400_block*)self->head;  // src: GUESS (high) (first block of the list at +0x30)
         if (block) {
             do {
-                Struct_1414d7400_block* nextBlock = block->unk08;  // src: GUESS (high) (+8 is the next link)
+                Struct_1414d7400_block* nextBlock = block->nextBlock;  // src: GUESS (high) (+8 is the next link)
                 for (unsigned long long entryIndex = 0; (unsigned)entryIndex < block->unk10; entryIndex = (unsigned)(entryIndex + 1)) {  // src: GUESS (medium) (loop index over used entries)
                     unsigned* entry = (unsigned*)(block->unk18)[entryIndex].unk00;  // src: GUESS (medium) (12-byte Value entry)
                     if (*entry - 1 <= 1) BSFixedString_Release(entry + 1);  // tag 1 or 2 holds a BSFixedString at +4
@@ -495,7 +495,7 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
                                     char* buckets = (char*)classMap->entries;  // src: GUESS (medium)
                                     if (buckets) {
                                         Struct_1414d76c0_bucket* bucket = &((Struct_1414d76c0_bucket*)buckets)[(hash & (unsigned)(classMap->capacity - 1))];  // src: GUESS (medium)
-                                        for (bool done = bucket->unk10 == nullptr; !done; done = (char*)bucket == (char*)classMap->sentinel) {  // src: GUESS (medium)
+                                        for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)classMap->sentinel) {  // src: GUESS (medium)
                                             if ((const char*)bucket->unk00 == fixName.p) {
                                                 unsigned need = bucket->unk08 + 2;  // src: GUESS (medium)
                                                 unsigned newMax = need;  // src: GUESS (medium)
@@ -507,7 +507,7 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
                                                 resolved = 1;
                                                 break;
                                             }
-                                            bucket = (Struct_1414d76c0_bucket*)bucket->unk10;
+                                            bucket = (Struct_1414d76c0_bucket*)bucket->next;
                                         }
                                     }
                                 }
@@ -532,7 +532,7 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
                     if (++idx >= entry->unk10) break;
                 }
             }
-            entry = (Struct_1414d76c0_entry*)entry->unk08;
+            entry = (Struct_1414d76c0_entry*)entry->next;
             if (!entry) {
                 maxClassCount = maxFixCount;
                 retVal = (unsigned long long)scriptData;
@@ -841,10 +841,10 @@ void* BSScript__UnlinkedTypes__InstructionStream::AddArgument(void* arArgument__
     Opaque_1414d8e40_value* arArgument /* name src: FO4_PDB */ = (Opaque_1414d8e40_value*)arArgument__p;
     TagScope tag(0x17);  // src: GUESS (low) (scope tag id, purpose not evident)
     Struct_1414d8e40_block* block = (Struct_1414d8e40_block*)self->current;  // src: GUESS (medium)
-    if (!block || block->unk10 == 0x20) {
+    if (!block || block->used == 0x20) {
         // Tail block is missing or full (0x20 values): allocate and link a new one.
         block = (Struct_1414d8e40_block*)ScrapHeap_Allocate(self->scrapHeap, 0x1a0, 8);
-        block->unk10 = 0;
+        block->used = 0;
         block->unk18 = &block->unk20;
         block->unk08 = 0;
         block->unk00 = self->current;
@@ -853,9 +853,9 @@ void* BSScript__UnlinkedTypes__InstructionStream::AddArgument(void* arArgument__
         self->current = block;
     }
     if (!self->head) self->head = block;
-    unsigned used = block->unk10;  // src: GUESS (medium)
+    unsigned used = block->used;  // src: GUESS (medium)
     Opaque_1414d8e40_result* slot = (Opaque_1414d8e40_result*)ARRAY_ELEMENT(Struct_1414d8e40_unk18_el, block->unk18, used);  // src: GUESS (high)
-    block->unk10 = used + 1;
+    block->used = used + 1;
     Opaque_1414d8e40_result* result = (Opaque_1414d8e40_result*)BSScript_Variable_ctor(slot, arArgument);  // src: GUESS (low)
     ++self->numArguments;
     return result;
@@ -868,8 +868,8 @@ void BSScript__UnlinkedTypes__InstructionStream::Swap(void* rhs__p) {
     long long* lhs /* src: GUESS (medium) */ = (long long*)this;
     Struct_1414d74d0_rhs* rhs /* src: GUESS (medium) */ = (Struct_1414d74d0_rhs*)rhs__p;
     // Layout: qword @0, dword @8, dword @0xC, qwords @0x18..0x40 (swapped in place).
-    long long swapTmp = rhs->unk00;  // src: GUESS (medium)
-    rhs->unk00 = *lhs;
+    long long swapTmp = rhs->swapTmp;  // src: GUESS (medium)
+    rhs->swapTmp = *lhs;
     *lhs = swapTmp;
     unsigned dwordAt8 = rhs->unk08;  // src: GUESS (medium)
     rhs->unk08 = ((Struct_1414d74d0_lhs*)lhs)->unk08;

@@ -120,7 +120,7 @@ namespace {
 struct Struct_140168780_activateHolder {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long next;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140168780_activateHolder) == 0x20, "Struct_140168780_activateHolder layout");
 }
@@ -129,7 +129,7 @@ namespace {
 // Struct_140168b30_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140168b30_holder {
     unsigned char _pad_0[0x18];
-    long long unk18;                    // 18
+    long long next;                    // 18  src: GUESS (medium)
     float unk20;                        // 20
     unsigned char _pad_24[0x4];
 };
@@ -140,7 +140,7 @@ namespace {
 // Struct_140168b30_kept: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140168b30_kept {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140168b30_kept) == 0x10, "Struct_140168b30_kept layout");
 }
@@ -162,7 +162,7 @@ struct Struct_1401675c0_pairHolder {
     unsigned char _pad_14[0x4];
     long long unk18;  // 18
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1401675c0_pairHolder) == 0x30, "Struct_1401675c0_pairHolder layout");
@@ -291,7 +291,7 @@ namespace {
 struct Struct_140168590_extra {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];  // +10
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140168590_extra) == 0x20, "Struct_140168590_extra layout");
 }
@@ -318,7 +318,7 @@ namespace {
 // Struct_14016d000_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14016d000_holder {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016d000_holder) == 0x20, "Struct_14016d000_holder layout");
 }
@@ -359,7 +359,7 @@ namespace {
 // Struct_14016dbb0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14016dbb0_head {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016dbb0_head) == 0x10, "Struct_14016dbb0_head layout");
 }
@@ -402,7 +402,7 @@ namespace {
 struct Struct_1401682c0_activateRef {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401682c0_activateRef) == 0x20, "Struct_1401682c0_activateRef layout");
 }
@@ -461,8 +461,8 @@ struct Struct_140174800_record {
     unsigned int unk34;                 // 34
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
+    unsigned int extraA;                 // 40  src: GUESS (low)
+    unsigned int extraB;                 // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140174800_record) == 0x48, "Struct_140174800_record layout");
 }
@@ -514,7 +514,7 @@ void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */,
             this->Add((BSExtraData*)ref);
         }
         bool found = false;  // src: GUESS (high)
-        if (pairHolder->unk28 != 0) {
+        if (pairHolder->count != 0) {
             unsigned long long i = 0;  // src: GUESS (high)
             do {
                 if (found) return;
@@ -529,14 +529,14 @@ void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */,
                 }
                 unsigned ni = (unsigned)i + 1;
                 i = ni;
-            } while ((unsigned)i < (unsigned int)pairHolder->unk28);
+            } while ((unsigned)i < (unsigned int)pairHolder->count);
             if (found) return;
         }
         unsigned* sizeField = (unsigned*)&pairHolder->unk10;  // src: GUESS (medium)
         AllocFunctor fn;  // src: GUESS (medium)
         fn.vtbl = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
         fn.sizeField = sizeField;
-        unsigned idx = BSTArrayBase_AddUninitialized(&pairHolder->unk28, &fn, *sizeField & 0x7fffffff, 0x10);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized(&pairHolder->count, &fn, *sizeField & 0x7fffffff, 0x10);  // src: GUESS (medium)
         if (idx != 0xffffffff) {
             if ((int)*sizeField < 0) {
                 ((long long*)pairHolder)[(unsigned long long)idx * 2 + 3] = key;
@@ -550,7 +550,7 @@ void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */,
     } else {
         if (pairHolder != 0) {
             bool found = false;  // src: GUESS (high)
-            unsigned count = pairHolder->unk28;  // src: GUESS (medium)
+            unsigned count = pairHolder->count;  // src: GUESS (medium)
             if (count != 0) {
                 unsigned long long i = 0;  // src: GUESS (high)
                 do {
@@ -562,9 +562,9 @@ void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */,
                         unsigned shift = (count - (unsigned)i != 1);  // src: GUESS (low)
                         long long* pairData = &pairHolder->unk18;  // src: GUESS (low)
                         if (pairHolder->unk10 >= 0) pairData = (long long*)pairHolder->unk18;
-                        BSTArrayBase_MoveItems(&pairHolder->unk28, pairData, i, count - shift, shift, 0x10);
-                        pairHolder->unk28 = pairHolder->unk28 - 1;
-                        count = pairHolder->unk28;
+                        BSTArrayBase_MoveItems(&pairHolder->count, pairData, i, count - shift, shift, 0x10);
+                        pairHolder->count = pairHolder->count - 1;
+                        count = pairHolder->count;
                     }
                     unsigned ni = (unsigned)i + 1;
                     i = ni;
@@ -604,8 +604,8 @@ void ExtraDataList::SetActivateParent(TESObjectREFR* key /* src: GUESS (low) */,
         if (newRec != 0) {
             if (activateHolder->unk10 != 0) {
                 SNode* node = new SNode((void*)activateHolder->unk10);  // src: GUESS (medium)
-                node->next = (void*)activateHolder->unk18;
-                activateHolder->unk18 = (long long)node;
+                node->next = (void*)activateHolder->next;
+                activateHolder->next = (long long)node;
             }
             activateHolder->unk10 = (long long)newRec;
         }
@@ -644,7 +644,7 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
     BSExtraData* inner;  // plVar12   // src: GUESS (medium) inner scan cursor
     if (cur != 0) {
         do {
-            if (cur->unk08 == 0 && cur->unk00 == 0) break;
+            if (cur->next == 0 && cur->unk00 == 0) break;
             if (matched) return;
             rec = (long long*)cur->unk00;
             next = cur;
@@ -655,12 +655,12 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
                 BSPointerHandleManagerInterface_GetSmartPointer(rec, &ref);
                 if (ref == 0) {
                     if (kept == 0) {
-                        long long* n = (long long*)cur->unk08;  // src: GUESS (medium) following node
+                        long long* n = (long long*)cur->next;  // src: GUESS (medium) following node
                         if (n == 0) {
                             cur->unk00 = 0;
                             operator_delete_sized(rec, 8);
                         } else {
-                            cur->unk08 = *(long long*)&((BSExtraData*)n)->next;
+                            cur->next = *(long long*)&((BSExtraData*)n)->next;
                             cur->unk00 = *n;
                             *(long long*)&((BSExtraData*)n)->next = 0;
                             ExtraActivateRefChildren_ClearChildList(n);
@@ -678,7 +678,7 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
                             while (true) {
                                 if ((long long*)(*(long long*)inner) == rec) {
                                     if (inner != kept) {
-                                        next->unk08 = (long long)inner->next;
+                                        next->next = (long long)inner->next;
                                         inner->next = 0;
                                         ExtraActivateRefChildren_ClearChildList(inner);
                                         operator_delete_sized(inner, 0x10);
@@ -710,7 +710,7 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
                         }
                     }
                 } else {
-                    next = (Struct_140168b30_kept*)cur->unk08;
+                    next = (Struct_140168b30_kept*)cur->next;
                     kept = (BSExtraData*)cur;
                 }
             after_remove:
@@ -741,8 +741,8 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
     }
     if (*head != 0) {
         SNode* n = new SNode((void*)*head);  // src: GUESS (medium) node linking old head
-        n->next = (void*)holder->unk18;
-        holder->unk18 = (long long)n;
+        n->next = (void*)holder->next;
+        holder->next = (long long)n;
     }
     *head = (long long)out;
 }
@@ -833,7 +833,7 @@ void ExtraDataList::RemoveActivateRecord(TESObjectREFR* lookupKey /* src: GUESS 
     if (lookupKey != nullptr && (extra = (Struct_140168590_extra*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(this, 0x52)) != 0 &&
         (record = ExtraActivateRef_GetData_82fb0(extra, lookupKey)) != 0) {
         s64* head = (s64*)&extra->unk10[0];  // src: GUESS (medium) embedded list head
-        BSExtraData* first = (BSExtraData*)extra->unk18;  // src: GUESS (medium) first node after head
+        BSExtraData* first = (BSExtraData*)extra->next;  // src: GUESS (medium) first node after head
         long long* prev = head;  // src: GUESS (medium) trailing node for unlink
         long long* cur = head;  // src: GUESS (medium) list iterator
         if (first != 0 || *head != 0) {
@@ -845,7 +845,7 @@ void ExtraDataList::RemoveActivateRecord(TESObjectREFR* lookupKey /* src: GUESS 
                             *head = 0;
                             break;
                         }
-                        extra->unk18 = first->next;
+                        extra->next = first->next;
                         *head = (*(long long*)first);
                         first->next = 0;
                         SinglyLinkedList_Clear(first, 0, 0, freeCtx);
@@ -863,7 +863,7 @@ void ExtraDataList::RemoveActivateRecord(TESObjectREFR* lookupKey /* src: GUESS 
             }
         }
         operator_delete_sized((void*)record, 8);
-        if (extra->unk18 == nullptr && *head == 0)
+        if (extra->next == nullptr && *head == 0)
             ((void (*)(void*, int))BaseExtraList_RemoveExtraByType)(this, 0x52);
     }
 }
@@ -897,7 +897,7 @@ void ExtraDataList::SetWaterLightRef(long long item /* src: GUESS (low) */, char
         if (add == 0) {
             BSExtraData* first;  // src: GUESS (medium)
             if (item != 0 &&
-                ((first = (BSExtraData*)holder->unk18) != 0 || *head != 0)) {
+                ((first = (BSExtraData*)holder->next) != 0 || *head != 0)) {
                 long long* prev = head;  // src: GUESS (medium)
                 long long* cur = head;  // src: GUESS (medium)
                 BSExtraData* node;  // src: GUESS (medium)
@@ -907,7 +907,7 @@ void ExtraDataList::SetWaterLightRef(long long item /* src: GUESS (low) */, char
                             if (first == 0) {
                                 *head = 0;
                             } else {
-                                holder->unk18 = first->next;
+                                holder->next = first->next;
                                 *head = (*(long long*)first);
                                 first->next = 0;
                                 BSSimpleList_Clear_7f6b0(first, 0, 0);
@@ -935,8 +935,8 @@ void ExtraDataList::SetWaterLightRef(long long item /* src: GUESS (low) */, char
                     *head = item;
                 } else {
                     WNode* wn = new WNode(*head);  // src: GUESS (medium)
-                    wn->next = (long long)holder->unk18;
-                    holder->unk18 = wn;
+                    wn->next = (long long)holder->next;
+                    holder->next = wn;
                     *head = item;
                 }
             }
@@ -967,13 +967,13 @@ void ExtraDataList::SetExtraSayTopicInfoOnceADayExtra(long long value /* src: GU
             this->Add(newEntry);
         } else {
             Struct_14016dbb0_head* head = (Struct_14016dbb0_head*)*(long long**)&holder->unk10;  // src: GUESS (medium) -- list head
-            for (Struct_14016dbb0_head* cur = head; cur != 0; cur = (Struct_14016dbb0_head*)cur->unk08) {  // src: GUESS (low)
+            for (Struct_14016dbb0_head* cur = head; cur != 0; cur = (Struct_14016dbb0_head*)cur->next) {  // src: GUESS (low)
                 if (cur->unk00 == value) return;
             }
             if (head->unk00 != 0) {
                 WNode_14016dbb0* node = new WNode_14016dbb0(head->unk00);  // src: GUESS (low)
-                node->next = head->unk08;
-                head->unk08 = (long long)node;
+                node->next = head->next;
+                head->next = (long long)node;
             }
             head->unk00 = value;
         }
@@ -1151,8 +1151,8 @@ void ExtraDataList::AddActivateParent(TESObjectREFR* parentHandle /* src: GUESS 
                 *(int*)record = *got;
                 if (activateRef->unk10 != nullptr) {
                     SNode* node = new SNode(activateRef->unk10);  // src: GUESS (medium)
-                    node->next = activateRef->unk18;
-                    activateRef->unk18 = node;
+                    node->next = activateRef->next;
+                    activateRef->next = node;
                 }
                 activateRef->unk10 = record;
             }
@@ -1233,7 +1233,7 @@ void ExtraDataList::AddGroupConstraint(unsigned id /* src: GUESS (low) */, unsig
         record->unk34 = vecB[0];
         record->unk38 = vecB[1];
         record->unk3C = vecB[2];
-        record->unk40 = extraA;
-        record->unk44 = extraB;
+        record->extraA = extraA;
+        record->extraB = extraB;
     }
 }

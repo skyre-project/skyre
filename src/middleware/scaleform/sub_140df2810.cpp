@@ -49,10 +49,10 @@ struct Struct_140df2810_a2 {
     Struct_140df2810_a2_unk18* unk18;   // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* log;                        // 30  src: GUESS (low)
+    void* jpgState;                        // 38  src: GUESS (low)
+    void* pngState;                        // 40  src: GUESS (low)
+    void* heap;                        // 48  src: GUESS (low)
     char unk50;                         // 50
     unsigned char _pad_51[0x7];
 };
@@ -76,7 +76,7 @@ struct Struct_140df2810_res {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0xC];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df2810_res) == 0x30, "Struct_140df2810_res layout");
 }
@@ -101,8 +101,8 @@ extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* loadR
     void* result = 0;
     unsigned* img = 0;
     void* heap = GMemory_pGlobalHeap;
-    if (loadRequest->unk48)
-        heap = loadRequest->unk48;
+    if (loadRequest->heap)
+        heap = loadRequest->heap;
     unsigned w, h;
     int kind = loadRequest->unk00;
 
@@ -126,10 +126,10 @@ extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* loadR
             ((GString__DataDesc*)(loadRequest->unk18->unk20 & ~3ULL))->Data, 0x21, 0x1b6);
         if (!file)
             goto done;
-        void* arg = loadRequest->unk48;
-        Struct_140df2810_log* log = (Struct_140df2810_log*)loadRequest->unk30;
-        void* pngState = loadRequest->unk40;
-        void* jpgState = loadRequest->unk38;
+        void* arg = loadRequest->heap;
+        Struct_140df2810_log* log = (Struct_140df2810_log*)loadRequest->log;
+        void* pngState = loadRequest->pngState;
+        void* jpgState = loadRequest->jpgState;
         int sub = loadRequest->unk04;
         int fmt = loadRequest->unk18->unk10;
         const char* name = (*(const char* (**)(void*))(*(char**)file + 8))(file);
@@ -198,7 +198,7 @@ create:
         char* src = (char*)res->unk18;
         if (!src)
             goto done;
-        unsigned flags = res->unk2C;
+        unsigned flags = res->flags;
         if (flags & 0x10000)
             goto plain;
         if (loadRequest->unk50 && !(flags & 0x100000)) {

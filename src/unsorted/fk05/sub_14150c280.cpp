@@ -43,7 +43,7 @@ namespace {
 // Struct_14150c280_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150c280_arr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14150c280_arr) == 0x14, "Struct_14150c280_arr layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_14150c280_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150c280_elem {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* listNode;  // 138  src: GUESS (low)
     unsigned char _pad_140[0x8];
     unsigned int unk148;  // 148
     unsigned char _pad_14C[0x4];
@@ -179,7 +179,7 @@ extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */
                 if (elem) {
                     (*(void (**)(void*, void*, unsigned int))(*(uintptr_t*)elem + 0x1A0))(elem, cullProcess, 0xFFFFFFFFu);
                     if (elem->unk148) {
-                        void** listNode = (void**)elem->unk138;
+                        void** listNode = (void**)elem->listNode;
                         while (listNode) {
                             Struct_14150c280_item* item = (Struct_14150c280_item*)listNode[2];
                             listNode = (void**)*listNode;
@@ -205,11 +205,11 @@ extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */
             Struct_14150c280_arr* arr = (Struct_14150c280_arr*)&cullProcess->portalGraphEntry->multiBoundRoomAccumList;
             if ((((*(unsigned int*)&cullProcess->cullMode) - 1) & 0xFFFFFFFD) == 0)
                 arr = (Struct_14150c280_arr*)((char*)shadowNode->portalGraph + 0x40);
-            char** iter = arr->unk10 ? *(char***)arr : nullptr;
+            char** iter = arr->count ? *(char***)arr : nullptr;
             {
                 ScopedObj scoped;
                 for (;;) {
-                    unsigned int cnt = arr->unk10;
+                    unsigned int cnt = arr->count;
                     char** end = cnt ? (*(char***)arr + cnt) : nullptr;
                     if (iter == end)
                         break;

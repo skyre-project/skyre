@@ -36,7 +36,7 @@ struct Struct_1403874b0_in {
     unsigned long long unk08;           // 08
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
-    void* unk18;  // 18
+    void* text;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403874b0_in) == 0x20, "Struct_1403874b0_in layout");
 }
@@ -77,7 +77,7 @@ void* ScriptVariable::Construct_1403874b0(void* other__p) {
         dst->unk00 = in->unk00;
         dst->unk08 = in->unk08;
         dst->unk10 = in->unk10;
-        const char* srcText = (char*)in->unk18;  // src: GUESS (medium)
+        const char* srcText = (char*)in->text;  // src: GUESS (medium)
         const char* src = str_Empty_19;
         if (srcText)
             src = srcText;

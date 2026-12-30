@@ -190,7 +190,7 @@ struct Struct_140151aa0_self {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140151aa0_self) == 0x30, "Struct_140151aa0_self layout");
@@ -386,7 +386,7 @@ namespace {
 // Struct_140151420_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140151420_entry {
     unsigned char _pad_0[0x10];
-    Struct_140151420_entry* unk10;  // 10
+    Struct_140151420_entry* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x53];
     unsigned char unk6B;  // 6B
     unsigned char _pad_6C[0x4];
@@ -544,7 +544,7 @@ namespace {
 // Struct_1401516b0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401516b0_sub {
     unsigned char _pad_0[0xC0];
-    int unkC0;  // C0
+    int index;  // C0  src: GUESS (low)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_1401516b0_sub) == 0xC8, "Struct_1401516b0_sub layout");
@@ -932,7 +932,7 @@ bool MagicItem::HasKeyword_140151aa0(BGSKeyword* keyword /* src: GUESS (high) */
     f.vt = (void**)vtbl_1417e32d8;
     f.keyword = (long long)keyword;
     unsigned hitIndex = 0xFFFFFFFFu;  // src: GUESS (medium)
-    u64 count = self->unk28;  // src: GUESS (medium)
+    u64 count = self->count;  // src: GUESS (medium)
     if ((unsigned)count) {
         long long* cur = (long long*)self->unk18;  // src: GUESS (medium)
         long long* end = cur + count;  // src: GUESS (medium)
@@ -1097,7 +1097,7 @@ void MagicItem::HasEntryForObject(char* targetObj /* src: GUESS (medium) */) {
             // entry is reused: first the array element, then the object it points to
             Struct_140151420_entry* entry = (Struct_140151420_entry*)*(char**)(*(char**)((char*)this + 0x58) + index * 8);  // src: GUESS (medium)
             if (entry != 0) {
-                entry = entry->unk10;
+                entry = entry->next;
                 if ((char*)entry == targetObj) {
                     found = false;
                     if ((entry->unk6B & 1) == 0) found = true;
@@ -1318,7 +1318,7 @@ bool MagicItem::HasSummonedActorEffect() {
         if (item) {
             Struct_1401516b0_sub* sub = item->unk10;
             if (sub) {
-                int idx = sub->unkC0;
+                int idx = sub->index;
                 if (table[idx].type == 0x2B)
                     return true;
             }

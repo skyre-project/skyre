@@ -91,7 +91,7 @@ namespace {
 // Struct_141537fd0_ctxData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141537fd0_ctxData {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* ctxSub;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141537fd0_ctxData) == 0x18, "Struct_141537fd0_ctxData layout");
 }
@@ -309,7 +309,7 @@ extern "C" void sub_141537fd0(volatile long* newRef /* src: GUESS (medium) */) {
 
         Struct_141537fd0_firstCtx* firstCtx = (Struct_141537fd0_firstCtx*)g_pBSCullingProcess[0];  // src: GUESS (medium)
         Struct_141537fd0_ctxData* ctxData = (Struct_141537fd0_ctxData*)firstCtx->unk30190;  // src: GUESS (low)
-        Struct_141537fd0_ctxSub* ctxSub = (Struct_141537fd0_ctxSub*)ctxData->unk10;  // src: GUESS (low)
+        Struct_141537fd0_ctxSub* ctxSub = (Struct_141537fd0_ctxSub*)ctxData->ctxSub;  // src: GUESS (low)
         BSShadowDirectionalLight_UpdateFullFrustumCulling(shadowLight, &g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator, &ctxSub->unk58);
     } else {
         BSShadowDirectionalLight* shadowDirLight = sceneNode->sunShadowDirLight;  // src: GUESS (medium)

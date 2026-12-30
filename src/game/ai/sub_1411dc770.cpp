@@ -4,7 +4,7 @@
 namespace {
 // Struct_1411dc770_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411dc770_rec {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
     unsigned char _pad_10[0x68];
@@ -29,7 +29,7 @@ struct TeardownGuard {
 }
 
 extern "C" void sub_1411dc770(Struct_1411dc770_rec* rec /* src: GUESS (high) */) {
-    int flags = rec->unk00;  // src: GUESS (medium) (sign bit selects inline vs heap buffer)
+    int flags = rec->flags;  // src: GUESS (medium) (sign bit selects inline vs heap buffer)
     void* data = &rec->unk08;  // src: GUESS (medium) (inline buffer at +8 unless flag set)
     if (flags >= 0)
         data = rec->unk08;

@@ -12,7 +12,7 @@ struct Struct_140ab33c0_a1 {
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* procAddress;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     void* unk30;                        // 30
     void* unk38;                        // 38
@@ -48,7 +48,7 @@ extern "C" void sub_140ab33c0(Struct_140ab33c0_a1* table /* src: GUESS (medium) 
         table->unk10 = 1;
         table->unk18 = (void*)GetProcAddress(*(HMODULE*)table, "SymInitialize");
         void* procAddress = (void*)GetProcAddress(*(HMODULE*)table, "SymRefreshModuleList");
-        table->unk20 = procAddress;
+        table->procAddress = procAddress;
         if (!procAddress)
             hkStackTracer_DebugOutput("Havok StackTracer: Could not load symbol SymRefreshModuleList from dbghelp.dll, version too old, but"
                                       " will continue without it.\r\n");

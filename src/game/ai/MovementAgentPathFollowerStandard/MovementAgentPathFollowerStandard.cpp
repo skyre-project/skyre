@@ -374,9 +374,9 @@ struct Struct_1411cdfd0_self {
     float unkDC;                        // DC
     unsigned char _pad_E0[0x10];
     unsigned char lastPointOnPath[0x8];  // F0  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (MovementAgentPathFollowerStandard::LastPointOnPath)
-    unsigned int unkF8;                  // F8
+    unsigned int state;                  // F8  src: GUESS (low)
     unsigned char _pad_FC[0x4];
-    Struct_1411cdfd0_cfg* unk100;  // 100
+    Struct_1411cdfd0_cfg* cfg;  // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411cdfd0_self) == 0x108, "Struct_1411cdfd0_self layout");
 }
@@ -404,7 +404,7 @@ struct Struct_1411cf430_self {
     float unkD4;                        // D4
     float unkD8;                        // D8
     unsigned char _pad_DC[0x14];
-    int unkF0;  // F0
+    int followState;  // F0  src: GUESS (low)
     unsigned char _pad_F4[0xC];
     Struct_1411ce850_target* unk100;  // 100
 };
@@ -482,7 +482,7 @@ struct Struct_1411ce770_pathData {
     int unk8C;                          // 8C
     void* unk90;                        // 90
     unsigned char _pad_98[0x8];
-    int unkA0;  // A0
+    int count;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
     unsigned char unkA8;  // A8
     unsigned char _pad_A9[0x7];
@@ -539,7 +539,7 @@ struct Struct_1411ceb40_self {
     float unkD8;  // D8
     unsigned char _pad_DC[0xC];
     unsigned char unkE8[0x8];           // E8
-    int unkF0;                          // F0
+    int state;                          // F0  src: GUESS (low)
     unsigned char _pad_F4[0xC];
     Struct_1411ceb40_self_unk100* unk100;  // 100
 };
@@ -569,7 +569,7 @@ struct Struct_1411ce5b0_pathData {
     int unk8C;                          // 8C
     void* unk90;                        // 90
     unsigned char _pad_98[0x8];
-    int unkA0;  // A0
+    int nodeCount;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
     char unkA8;  // A8
     unsigned char _pad_A9[0x7];
@@ -600,10 +600,10 @@ namespace {
 struct Struct_1411ce5b0_self {
     unsigned char _pad_0[0xE8];
     unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
-    int unkF0;                          // F0
+    int state;                          // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
-    Struct_1411ce5b0_self_unkF8* unkF8;    // F8
-    Struct_1411ce5b0_self_unk100* unk100;  // 100
+    Struct_1411ce5b0_self_unkF8* fallback;    // F8  src: GUESS (low)
+    Struct_1411ce5b0_self_unk100* pathData;  // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411ce5b0_self) == 0x108, "Struct_1411ce5b0_self layout");
 }
@@ -617,7 +617,7 @@ struct Struct_1411cee90_ctrl {
     int unk8C;                          // 8C
     void* unk90;                        // 90
     unsigned char _pad_98[0x8];
-    int unkA0;  // A0
+    int segCount;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
     unsigned char unkA8;                // A8
     unsigned char unkA9;                // A9
@@ -633,10 +633,10 @@ struct Struct_1411cee90_raw {
     float unkD8;  // D8
     unsigned char _pad_DC[0xC];
     unsigned char unkE8[0x8];           // E8
-    int unkF0;                          // F0
+    int pathMode;                          // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
     void* unkF8;                        // F8
-    void* unk100;                       // 100
+    void* ctrl;                       // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411cee90_raw) == 0x108, "Struct_1411cee90_raw layout");
 }
@@ -1448,11 +1448,11 @@ void MovementAgentPathFollowerStandard::PathManagerUpdate(void* unusedArg /* src
     // lock guards the path state read below
     LockGuard guard((unsigned*)&self->lastPointOnPath);
     *outStatus = 0;
-    uint32_t state = self->unkF8;  // src: GUESS (medium)
+    uint32_t state = self->state;  // src: GUESS (medium)
     if (state == 4 || state == 0xD) {
         IMovementState* owner = (IMovementState*)((Struct_1411cdfd0_self_b*)self)[-1].unk00;  // src: GUESS (medium)
         int mode = owner->DoGetCharacterState();  // src: GUESS (medium)
-        Struct_1411cdfd0_cfg* cfg = self->unk100;  // src: GUESS (medium)
+        Struct_1411cdfd0_cfg* cfg = self->cfg;  // src: GUESS (medium)
         float thresh = fMaxDistFromPathRadiusMult_Pathfinding * cfg->unkC0;  // src: GUESS (medium)
         float thresh_sq = thresh * thresh;  // src: GUESS (medium)
         float dist_sq = 0.0f;  // src: GUESS (medium)
@@ -1592,20 +1592,20 @@ unsigned int MovementAgentPathFollowerStandard::GetCurrentGoalAndRadius(unsigned
     LockGuard_1411ce5b0 g{(char*)&self->unkE8};  // src: GUESS (medium)
     BSReadWriteLock_LockForRead((unsigned*)&self->unkE8);
     unsigned char found = 0;  // src: GUESS (medium)
-    int state = self->unkF0;  // src: GUESS (medium)
+    int state = self->state;  // src: GUESS (medium)
     if ((unsigned)(state - 1) <= 7 || state == 0xD) {
-        Struct_1411ce5b0_pathData* pathData = (Struct_1411ce5b0_pathData*)self->unk100;  // src: GUESS (medium)
+        Struct_1411ce5b0_pathData* pathData = (Struct_1411ce5b0_pathData*)self->pathData;  // src: GUESS (medium)
         if (pathData) {
-            int nodeCount = pathData->unkA0;  // src: GUESS (medium)
+            int nodeCount = pathData->nodeCount;  // src: GUESS (medium)
             if (nodeCount) {
                 unsigned int* node = (unsigned int*)ARRAY_ELEMENT(Struct_1411ce5b0_unk90_el, pathData->unk90, (unsigned)(nodeCount - 1));  // src: GUESS (medium)
-                if (node && (pathData->unkA8 || pathData->unk8C != pathData->unk80 - 1 || BSPathingNode_IsTeleportDoorNode((Struct_141204080*)node) || self->unk100->unkA9 || (self->unkF8->unk82 & 2) != 0)) {
+                if (node && (pathData->unkA8 || pathData->unk8C != pathData->unk80 - 1 || BSPathingNode_IsTeleportDoorNode((Struct_141204080*)node) || self->pathData->unkA9 || (self->fallback->unk82 & 2) != 0)) {
                     outPos[0] = node[0];
                     outPos[1] = node[1];
                     outPos[2] = node[2];
                     *outValue = 0x41200000;  // float bit pattern 10.0f
                 } else {
-                    unsigned int* fallback = (unsigned int*)self->unkF8;  // src: GUESS (medium)
+                    unsigned int* fallback = (unsigned int*)self->fallback;  // src: GUESS (medium)
                     outPos[0] = fallback[0x16];
                     outPos[1] = fallback[0x17];
                     outPos[2] = fallback[0x18];
@@ -1630,7 +1630,7 @@ unsigned int MovementAgentPathFollowerStandard::HasCurrentGoalAngle() {
     if ((state - 1u) <= 7u || state == 0xDu) {
         Struct_1411ce770_pathData* pathData = (Struct_1411ce770_pathData*)*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce770_this*)this)[-1].unk00[0])->path;  // src: GUESS (low)
         if (pathData) {
-            int count = pathData->unkA0;  // src: GUESS (low)
+            int count = pathData->count;  // src: GUESS (low)
             if (count) {
                 Opaque_1411ce770_segment* segment = (Opaque_1411ce770_segment*)ARRAY_ELEMENT(Struct_1411ce770_unk90_el, pathData->unk90, (unsigned)(count - 1));  // src: GUESS (low)
                 if (segment) {
@@ -1736,7 +1736,7 @@ unsigned int MovementAgentPathFollowerStandard::FindPointOnPath(float dt /* src:
     BSReadWriteLock_LockForRead((unsigned*)lock);
     LockGuard_1411ceb40 g(lock);
     unsigned char result = 0;
-    int state = self->unkF0;  // src: GUESS (medium)
+    int state = self->state;  // src: GUESS (medium)
     if ((unsigned)(state - 1) <= 7 || state == 0xd) {
         MovementAgentPathFollowerStandard* target = (MovementAgentPathFollowerStandard*)self->unk100;  // src: GUESS (low)
         if (target && target->unkA0) {
@@ -1776,19 +1776,19 @@ unsigned int MovementAgentPathFollowerStandard::GetDistanceToCurrentGoal(float* 
     BSReadWriteLock_LockForRead((unsigned*)lockPtr);  // src: GUESS (low)
     LockGuard_1411cee90 g(lockPtr);  // src: GUESS (low)
     unsigned char result;  // src: GUESS (medium)
-    int pathMode = raw->unkF0;  // src: GUESS (low)
+    int pathMode = raw->pathMode;  // src: GUESS (low)
     MovementAgentPathFollowerStandard* segCtrl;  // src: GUESS (medium)
     if (((unsigned)(pathMode - 1) <= 7 || pathMode == 0xD) &&
-        (segCtrl = (MovementAgentPathFollowerStandard*)raw->unk100) != 0 && segCtrl->unkA0) {
+        (segCtrl = (MovementAgentPathFollowerStandard*)raw->ctrl) != 0 && segCtrl->unkA0) {
         result = 1;
         unsigned n = segCtrl->unkA0 - 1;  // src: GUESS (low)
         float baseDist = BSPathingSolution_ComputeDistanceBetweenParameters(segCtrl, raw->unkD8, (float)(long long)n);  // src: GUESS (medium)
         float dist = baseDist;  // src: GUESS (medium)
-        Struct_1411cee90_ctrl* ctrl = (Struct_1411cee90_ctrl*)raw->unk100;  // src: GUESS (medium)
+        Struct_1411cee90_ctrl* ctrl = (Struct_1411cee90_ctrl*)raw->ctrl;  // src: GUESS (medium)
         if (!ctrl->unkA8 && !ctrl->unkA9 &&
             ctrl->unk8C == ctrl->unk80 - 1) {
             float* target = (float*)raw->unkF8;  // src: GUESS (medium)
-            int segCount = ctrl->unkA0;  // src: GUESS (medium)
+            int segCount = ctrl->segCount;  // src: GUESS (medium)
             float* lastSeg;  // src: GUESS (medium)
             if (segCount)
                 lastSeg = (float*)ARRAY_ELEMENT(Struct_1411cee90_unk90_el, ctrl->unk90, (unsigned)(segCount - 1));
@@ -1906,7 +1906,7 @@ char MovementAgentPathFollowerStandard::IterateOverNextNodes(char* callback /* s
 unsigned int MovementAgentPathFollowerStandard::GetCurrentPathDirection(Opaque_1411cf430_extra* extra /* src: GUESS (low) */) {
     SKD_FN(1411cf430);
     Struct_1411cf430_self* self /* src: GUESS (high) */ = (Struct_1411cf430_self*)this;
-    int followState = self->unkF0;  // src: GUESS (medium)
+    int followState = self->followState;  // src: GUESS (medium)
     if ((unsigned)(followState - 1) > 7 && followState != 0xD)
         return 0;
     Struct_1411ce850_target* pathData = self->unk100;  // src: GUESS (low)

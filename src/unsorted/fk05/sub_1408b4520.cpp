@@ -54,11 +54,11 @@ namespace {
 // Struct_1408b4520_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b4520_mgr {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleVal;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* targetPtr;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4520_mgr) == 0xD8, "Struct_1408b4520_mgr layout");
 }
@@ -180,10 +180,10 @@ extern "C" void sub_1408b4520(CombatBehaviorTreeNode* node /* src: GUESS (low) *
     char* targetPtr;
     unsigned int handleVal;
     if (mgr->unkC8 != 0) {
-        targetPtr = (char*)mgr->unkD0;
+        targetPtr = (char*)mgr->targetPtr;
         handleVal = 0;
     } else {
-        handleVal = mgr->unk28;
+        handleVal = mgr->handleVal;
         targetPtr = nullptr;
     }
 

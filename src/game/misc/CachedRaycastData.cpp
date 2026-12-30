@@ -33,7 +33,7 @@ namespace {
 // Struct_14054b280_cacheEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054b280_cacheEntry {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
+    char* link;                        // 18  src: GUESS (low)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14054b280_cacheEntry) == 0x28, "Struct_14054b280_cacheEntry layout");
@@ -69,7 +69,7 @@ namespace {
 // Struct_14054b280_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054b280_link {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* nextObj;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054b280_link) == 0x18, "Struct_14054b280_link layout");
 }
@@ -342,9 +342,9 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
                 unsigned char kind = entry->unk28;  // src: GUESS (low) entry kind
                 if (kind == 2) {
                     if ((char*)entry + entry->unk20 != nullptr) {
-                        Struct_14054b280_link* link = (Struct_14054b280_link*)cacheEntry->unk18;  // src: GUESS (low) linked node
+                        Struct_14054b280_link* link = (Struct_14054b280_link*)cacheEntry->link;  // src: GUESS (low) linked node
                         if (link) {
-                            char* nextObj = (char*)link->unk10;  // src: GUESS (low) next object
+                            char* nextObj = (char*)link->nextObj;  // src: GUESS (low) next object
                             if (nextObj) {
                                 LockGuard lock2((char*)this->world);
                                 if (((unsigned int (*)(char*))(*(const hkpPhantom_vtbl**)nextObj)->getType)(nextObj) == 2) {

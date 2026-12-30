@@ -11,7 +11,7 @@ struct Struct_1410eb860_prevNode;
 namespace {
 // Struct_1410eb860_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410eb860_listHead {
-    Struct_1410eb860_nextAfterUnlink* unk00;  // 00
+    Struct_1410eb860_nextAfterUnlink* nextNode;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410eb860_listHead) == 0x8, "Struct_1410eb860_listHead layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1410eb860_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410eb860_prevNode {
     unsigned char _pad_0[0x610];
-    Struct_1410eb860_nextAfterUnlink* unk610;  // 610
+    Struct_1410eb860_nextAfterUnlink* nextNode;  // 610  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410eb860_prevNode) == 0x618, "Struct_1410eb860_prevNode layout");
 }
@@ -47,14 +47,14 @@ static_assert(sizeof(Struct_1410eb860_node) == 0x618, "Struct_1410eb860_node lay
 extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_1410eb860(Struct_1410eb860_listHead* listHead /* src: GUESS (medium) */) {
-    while (listHead->unk00) {
-        Struct_1410eb860_node* node = (Struct_1410eb860_node*)listHead->unk00;  // src: GUESS (medium)
+    while (listHead->nextNode) {
+        Struct_1410eb860_node* node = (Struct_1410eb860_node*)listHead->nextNode;  // src: GUESS (medium)
         Struct_1410eb860_prevNode* prevNode = (Struct_1410eb860_prevNode*)node->unk608;  // src: GUESS (medium)
         char* nextNode = (char*)node->unk610;  // src: GUESS (medium)
         if (prevNode)
-            *(char**)&prevNode->unk610 = nextNode;
+            *(char**)&prevNode->nextNode = nextNode;
         else
-            *(void**)&listHead->unk00 = nextNode;
+            *(void**)&listHead->nextNode = nextNode;
         Struct_1410eb860_nextAfterUnlink* nextAfterUnlink = (Struct_1410eb860_nextAfterUnlink*)node->unk610;  // src: GUESS (medium)
         if (nextAfterUnlink)
             *(char**)&nextAfterUnlink->unk608 = (char*)node->unk608;

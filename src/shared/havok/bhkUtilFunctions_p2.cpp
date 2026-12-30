@@ -41,7 +41,7 @@ namespace {
 // Struct_1410527f0_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410527f0_v25 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* physicsBody;  // 18  src: GUESS (low)
 };
 }
 namespace {
@@ -55,7 +55,7 @@ namespace {
 // Struct_141052e20_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141052e20_v10 {
     unsigned char _pad_0[0x8];
-    Struct_141052e20_v10* unk08;  // 08
+    Struct_141052e20_v10* next;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -68,7 +68,7 @@ namespace {
 // Struct_1410527f0_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410527f0_v17 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* constraintOwner;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 }
@@ -78,7 +78,7 @@ struct Struct_141052e20_ext {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
     Struct_1410527f0_v17* unk10;        // 10
-    Struct_141052e20_v15* unk18;        // 18
+    Struct_141052e20_v15* extraDataEntry;        // 18  src: GUESS (low)
 };
 }
 struct IAllocatorFunctor;
@@ -205,7 +205,7 @@ void bhkUtilFunctions::RemoveSpringConstraints(NiAVObject* self) {
                         bool isKind = false;
                         if (unk08) {
                             while (unk08 != (void*)g_strbhkConstraint) {
-                                unk08 = unk08->unk08;
+                                unk08 = unk08->next;
                                 if (!unk08)
                                     goto not_kind;
                             }
@@ -219,7 +219,7 @@ void bhkUtilFunctions::RemoveSpringConstraints(NiAVObject* self) {
                             if (unk10) {
                                 unk18 = unk10->unk18;
                             } else {
-                                Struct_141052e20_v15* extraDataEntry = ext->unk18;
+                                Struct_141052e20_v15* extraDataEntry = ext->extraDataEntry;
                                 unk18 = extraDataEntry ? extraDataEntry->unk00 : nullptr;
                             }
 
@@ -231,7 +231,7 @@ void bhkUtilFunctions::RemoveSpringConstraints(NiAVObject* self) {
                             if (typeOffset == 0) {
                                 Struct_1410527f0_v25* collisionObject = (Struct_1410527f0_v25*)(*(uintptr_t (**)(void*))((uintptr_t)ext->unk00 + 0x1A0))(ext);
                                 if (collisionObject) {
-                                    void* physicsBody = collisionObject->unk18;
+                                    void* physicsBody = collisionObject->physicsBody;
                                     if (physicsBody) {
                                         (*(void (**)(void*))(*(uintptr_t*)physicsBody + 0x138))(physicsBody);
                                         (*(void (**)(void*))((uintptr_t)ext->unk00 + 0x150))(ext);
@@ -255,15 +255,15 @@ void bhkUtilFunctions::RemoveSpringConstraints(NiAVObject* self) {
                             } else if (typeOffset == 5) {
                             label_23:
                                 Struct_1410527f0_v17* instance = ext->unk10;
-                                if (!instance->unk10) {
+                                if (!instance->constraintOwner) {
                                     Struct_1410527f0_v25* ragdollObject = (Struct_1410527f0_v25*)(*(uintptr_t (**)(void*))((uintptr_t)ext->unk00 + 0x1A0))(ext);
-                                    void* ragdollBody = ragdollObject ? ragdollObject->unk18 : nullptr;
+                                    void* ragdollBody = ragdollObject ? ragdollObject->physicsBody : nullptr;
                                     Struct_1410527f0_v44* ragdollWorld = (Struct_1410527f0_v44*)(*(uintptr_t (**)(void*))(*(uintptr_t*)ragdollBody + 0x138))(ragdollBody);
                                     Opaque_141052e20_v29* ragdollInstance = (Opaque_141052e20_v29*)(ragdollWorld ? ragdollWorld->unk430 : nullptr);
                                     (*(void (**)(void*, void*))((uintptr_t)ext->unk00 + 0x148))(ext, ragdollInstance);
                                     instance = ext->unk10;
                                 }
-                                Opaque_141052e20_v30* constraintOwner = (Opaque_141052e20_v30*)instance->unk10;
+                                Opaque_141052e20_v30* constraintOwner = (Opaque_141052e20_v30*)instance->constraintOwner;
                                 if (constraintOwner) {
                                     hkpResponseModifier_enableConstraint(instance, constraintOwner);
                                 }

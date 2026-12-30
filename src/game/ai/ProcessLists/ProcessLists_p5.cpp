@@ -141,7 +141,7 @@ namespace {
 // Struct_140786a40_lastNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140786a40_lastNode {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* lastNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140786a40_lastNode) == 0x10, "Struct_140786a40_lastNode layout");
 }
@@ -310,7 +310,7 @@ void* ProcessLists::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
             lastNode = (Struct_140786a40_lastNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
             if (lastNode) {
                 lastNode->unk00 = 0;
-                lastNode->unk08 = 0;
+                lastNode->lastNode = 0;
             } else {
                 lastNode = 0;
             }
@@ -330,12 +330,12 @@ void* ProcessLists::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
                         lastNode = (Struct_140786a40_lastNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
                         if (lastNode) {
                             lastNode->unk00 = slotCur->unk00;
-                            lastNode->unk08 = 0;
+                            lastNode->lastNode = 0;
                         } else {
                             lastNode = 0;
                         }
-                        lastNode->unk08 = slotCur->unk08;
-                        slotCur->unk08 = lastNode;
+                        lastNode->lastNode = slotCur->lastNode;
+                        slotCur->lastNode = lastNode;
                     }
                     slotCur->unk00 = node;
                 }

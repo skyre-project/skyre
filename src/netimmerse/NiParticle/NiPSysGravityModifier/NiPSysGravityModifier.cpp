@@ -20,7 +20,7 @@ namespace {
 // Struct_140f9d470_clonedSelf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9d470_clonedSelf {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long clonedGravityObj;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f9d470_clonedSelf) == 0x38, "Struct_140f9d470_clonedSelf layout");
 }
@@ -30,7 +30,7 @@ namespace {
 struct Struct_140f9d470_gravityNode {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9d470_gravityNode) == 0x18, "Struct_140f9d470_gravityNode layout");
 }
@@ -474,9 +474,9 @@ void NiPSysGravityModifier::ProcessClone(long long kCloning /* name src: FO4_PDB
         unsigned long long bucketMask = cloning->unk0C - 1;  // src: GUESS (medium) (bucket count mask)
         unsigned long long bucketIndex = bucketMask & hash;  // src: GUESS (medium) (bucket index)
         Struct_140f9d470_gravityNode* node = &((Struct_140f9d470_gravityNode*)buckets)[bucketIndex];  // src: GUESS (medium) (map node in bucket)
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140f9d470_gravityNode*)node->unk10;
+                node = (Struct_140f9d470_gravityNode*)node->next;
                 if ((char*)node == (char*)cloning->unk18) goto LABEL_7;
             }
             clonedSelf = (Struct_140f9d470_clonedSelf*)node->unk08;
@@ -489,9 +489,9 @@ LABEL_7: {
         char* gravityBuckets = (char*)cloning->unk28;  // src: GUESS (low)
         Struct_140f9d470_gravityNode* gravityNode;  // src: GUESS (medium) (map node for gravity object)
         if (gravityBuckets && (gravityNode = &((Struct_140f9d470_gravityNode*)gravityBuckets)[((unsigned long long)(cloning->unk0C - 1) & hash)],
-                               gravityNode->unk10)) {
+                               gravityNode->next)) {
             while (gravityNode->unk00 != gravityObjKey) {
-                gravityNode = (Struct_140f9d470_gravityNode*)gravityNode->unk10;
+                gravityNode = (Struct_140f9d470_gravityNode*)gravityNode->next;
                 if ((char*)gravityNode == (char*)cloning->unk18) goto LABEL_12;
             }
             clonedGravityObj = gravityNode->unk08;
@@ -499,7 +499,7 @@ LABEL_7: {
         LABEL_12:
             clonedGravityObj = (unsigned long long)this->gravityObj;
         }
-        clonedSelf->unk30 = clonedGravityObj;
+        clonedSelf->clonedGravityObj = clonedGravityObj;
     }
 }
 }

@@ -35,7 +35,7 @@ namespace {
 // Struct_140237050_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140237050_cur {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140237050_cur) == 0x10, "Struct_140237050_cur layout");
 }
@@ -59,7 +59,7 @@ extern "C" void sub_140237050(int*** entryLists /* src: GUESS (low) */, clib::BS
         Struct_140237050_cur* cur = (Struct_140237050_cur*)entryExtras;  // src: GUESS (low) iterator over extras
         while (cur && cur->unk00) {
             unsigned char matched = ExtraDataList_HasLeveledItem(cur->unk00);  // src: GUESS (low) predicate result
-            cur = (Struct_140237050_cur*)cur->unk08;
+            cur = (Struct_140237050_cur*)cur->next;
             if (matched) {
                 if (entry->countDelta < 0)
                     ItemChange_SetWorn((InventoryEntryData*)entry, 0, 0, 1);
@@ -80,7 +80,7 @@ extern "C" void sub_140237050(int*** entryLists /* src: GUESS (low) */, clib::BS
                     ((void**)outArray->data)[(size_t)slot] = form;
                     break;
                 }
-                extra = (Struct_140237050_cur*)extra->unk08;
+                extra = (Struct_140237050_cur*)extra->next;
                 if (!extra)
                     break;
             }

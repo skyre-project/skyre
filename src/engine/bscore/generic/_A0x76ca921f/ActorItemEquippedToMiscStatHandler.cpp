@@ -10,7 +10,7 @@ namespace {
 // Struct_14066d1e0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14066d1e0_pair {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long typeId;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14066d1e0_pair) == 0x10, "Struct_14066d1e0_pair layout");
 }
@@ -28,7 +28,7 @@ BSEventNotifyControl ActorItemEquippedToMiscStatHandler::ProcessEvent(void* pair
     Struct_14066d1e0_pair* pair /* src: GUESS (medium) */ = (Struct_14066d1e0_pair*)pair__p;
     MagicItem* obj = (MagicItem*)pair->unk00;  // src: GUESS (medium) object from first qword of pair
     if (obj) {
-        unsigned long long typeId = pair->unk08;  // src: GUESS (low) second qword compared to a global id
+        unsigned long long typeId = pair->typeId;  // src: GUESS (low) second qword compared to a global id
         if (typeId) {
             if ((long long)typeId == TESObjectREFR_pPlayerRefr) {
                 char typeByte = obj->formType;  // src: GUESS (medium) type byte at +0x1a selects the branch

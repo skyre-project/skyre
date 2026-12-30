@@ -7,14 +7,14 @@ namespace {
 // the assembler fields this function reads; src: SHAPE (unk<offset>)
 struct Struct_14112d530_assembler {
     unsigned char _pad_0[0x5C];
-    float unk5C;  // 5C  // src: GUESS (confidence: medium) (quantization scale: world size to integer units)
+    float scale;  // 5C  // src: GUESS (confidence: medium) (quantization scale: world size to integer units); name src: GUESS (low)
     unsigned char _pad_60[0x18];
-    float unk78;  // 78  // src: GUESS (confidence: low) (smallest margin)
+    float minMargin;  // 78  // src: GUESS (confidence: low) (smallest margin); name src: GUESS (low)
     unsigned char _pad_7C[0x4];
     float unk80[3];  // 80  // src: GUESS (confidence: low) (per-axis margin cap for small nodes)
 };
-static_assert(offsetof(Struct_14112d530_assembler, unk5C) == 0x5C, "unk5C");
-static_assert(offsetof(Struct_14112d530_assembler, unk78) == 0x78, "unk78");
+static_assert(offsetof(Struct_14112d530_assembler, scale) == 0x5C, "unk5C");
+static_assert(offsetof(Struct_14112d530_assembler, minMargin) == 0x78, "unk78");
 static_assert(offsetof(Struct_14112d530_assembler, unk80) == 0x80, "unk80");
 static_assert(sizeof(Struct_14112d530_assembler) == 0x8C, "Struct_14112d530_assembler layout");
 
@@ -49,8 +49,8 @@ extern "C" void sub_14112d530(Struct_14112d530_assembler* self /* src: GUESS (me
                               Struct_14112d530_node* node /* src: GUESS (medium) */,
                               Struct_14112d530_state* state /* src: GUESS (medium) */) {
     for (int axis = 0; axis < 3; ++axis) {
-        const float scale = self->unk5C;
-        const float minMargin = self->unk78;
+        const float scale = self->scale;
+        const float minMargin = self->minMargin;
         const float extent = node->unk10[axis][1] - node->unk10[axis][0];
 
         float margin = (float)(1 << state->unk24) / scale;

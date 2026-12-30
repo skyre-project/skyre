@@ -11,7 +11,7 @@ struct Struct_140764ba0_src {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140764ba0_src) == 0x20, "Struct_140764ba0_src layout");
@@ -41,9 +41,9 @@ extern "C" char* sub_140764ba0(clib::BSTArray<void>* self /* src: GUESS (medium)
     BSTArrayBase_ctor(&self->size);
     {
         AllocFunctor functor((char*)self);  // src: GUESS (medium)
-        BSTArrayBase_InitialReserve(&self->size, &functor, src->unk18, 8);
+        BSTArrayBase_InitialReserve(&self->size, &functor, src->count, 8);
     }
-    unsigned int count = src->unk18;  // src: GUESS (medium)
+    unsigned int count = src->count;  // src: GUESS (medium)
     if (count) {
         void** cur = (void**)src->unk08;  // src: GUESS (medium)
         void** end = cur + count;  // src: GUESS (medium)

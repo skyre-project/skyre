@@ -6,7 +6,7 @@
 namespace {
 // Struct_141029420_allocSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141029420_allocSlot {
-    void* unk00;  // 00
+    void* allocation;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141029420_allocSlot) == 0x8, "Struct_141029420_allocSlot layout");
 }
@@ -19,7 +19,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_141029420(Struct_141029420_allocSlot* allocSlot /* src: GUESS (medium) */) {
     try {
         // DAT_14369a810 is the global MemoryManager instance (types/MemoryManager.h)
-        Opaque_141029420_allocation* allocation = (Opaque_141029420_allocation*)allocSlot->unk00;  // src: GUESS (medium) (pointer read from the slot)
+        Opaque_141029420_allocation* allocation = (Opaque_141029420_allocation*)allocSlot->allocation;  // src: GUESS (medium) (pointer read from the slot)
         if (allocation) {
             // DAT_14369ac98 is a once-init flag; init runs unless it already reads 2
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

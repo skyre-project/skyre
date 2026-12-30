@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_14161b440_unk00) == 0x70, "Struct_14161b440_unk00 la
 namespace {
 // Struct_14161b440_pendingVec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161b440_pendingVec {
-    unsigned long long unk00;           // 00
+    unsigned long long items;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161b440_pendingVec) == 0x18, "Struct_14161b440_pendingVec layout");
 }
@@ -32,7 +32,7 @@ struct Struct_14161b440_self {
     void* unk40;                        // 40
     unsigned char _pad_48[0x58];
     unsigned char unkA0[0x8];           // A0
-    unsigned long long unkA8;           // A8
+    unsigned long long items;           // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161b440_self) == 0xB0, "Struct_14161b440_self layout");
 }
@@ -45,7 +45,7 @@ extern "C" void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" unsigned long long sub_14161b440(Struct_14161b440_self* self /* src: GUESS (high) */) {
     Struct_14161b440_pendingVec* pendingVec = (Struct_14161b440_pendingVec*)&self->unkA0;  // src: GUESS (medium) pending-item vector at self+0xa0
-    unsigned long long items = pendingVec->unk00;  // src: GUESS (medium) vector begin
+    unsigned long long items = pendingVec->items;  // src: GUESS (medium) vector begin
     unsigned long long idx = 0;  // src: GUESS (high) loop index
     unsigned long long ret = (pendingVec->unk08 - items) >> 3;  // src: GUESS (medium) element count
     if (ret) {
@@ -71,21 +71,21 @@ extern "C" unsigned long long sub_14161b440(Struct_14161b440_self* self /* src: 
                 removeChild(self, item);
             }
         LABEL_9: {
-            void** child = *(void***)(pendingVec->unk00 + 8 * idx);  // src: GUESS (medium) pending child object
+            void** child = *(void***)(pendingVec->items + 8 * idx);  // src: GUESS (medium) pending child object
             if (child)
                 ((PolymorphicObject*)child)->DeletingDtor(1);
         }
-            items = pendingVec->unk00;
+            items = pendingVec->items;
             ++idx;
-            ret = (pendingVec->unk08 - pendingVec->unk00) >> 3;
+            ret = (pendingVec->unk08 - pendingVec->items) >> 3;
         } while (idx < ret);
     }
-    self->unkA8 = items;
-    unsigned long long cap = pendingVec->unk10;  // src: GUESS (medium) vector capacity end
+    self->items = items;
+    unsigned long long cap = pendingVec->capacity;  // src: GUESS (medium) vector capacity end
     if (cap != items) {
-        ret = pendingVec->unk00;
+        ret = pendingVec->items;
         unsigned long long end = pendingVec->unk08;  // src: GUESS (medium) vector end
-        if (pendingVec->unk00 == end) {
+        if (pendingVec->items == end) {
             if (ret) {
                 unsigned long long sz = (cap - ret) & ~7ULL;  // src: GUESS (low) allocation size
                 if (sz >= 0x1000) {
@@ -95,9 +95,9 @@ extern "C" unsigned long long sub_14161b440(Struct_14161b440_self* self /* src: 
                 }
                 sz += 0x27;
                 operator_delete_sized((void*)ret, sz);  // src: GUESS (low)
-                pendingVec->unk00 = 0;
+                pendingVec->items = 0;
                 pendingVec->unk08 = 0;
-                pendingVec->unk10 = 0;
+                pendingVec->capacity = 0;
             }
         } else {
             return std_vector_T_Reallocate_exactly((char*)pendingVec, (end - ret) >> 3);  // src: GUESS (low) BSTArrayBase::Reserve

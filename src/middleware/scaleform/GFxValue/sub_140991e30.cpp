@@ -7,7 +7,7 @@ namespace {
 // Struct_140991e30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140991e30_a1 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* fallback;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140991e30_a1) == 0x30, "Struct_140991e30_a1 layout");
 }
@@ -110,7 +110,7 @@ struct FxResponseArgs1 : FxResponseArgsBase {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140991e30(Struct_140991e30_a1* request /* src: GUESS (medium) */) {
-    GFxValElem* arg = (GFxValElem*)request->unk28;
+    GFxValElem* arg = (GFxValElem*)request->fallback;
     const char* s = ((arg->type >> 6) & 1) ? *(const char**)arg->val : arg->val;
     GString key(s);
     GString out;
@@ -126,7 +126,7 @@ extern "C" void sub_140991e30(Struct_140991e30_a1* request /* src: GUESS (medium
     if ((unsigned int)BSFixedString_length(&out.p)) {
         res = out.p;
     } else {
-        GFxValElem* fallbackArg = (GFxValElem*)request->unk28;
+        GFxValElem* fallbackArg = (GFxValElem*)request->fallback;
         res = ((fallbackArg->type >> 6) & 1) ? *(const char**)fallbackArg->val : fallbackArg->val;
     }
 

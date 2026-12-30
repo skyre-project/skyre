@@ -36,7 +36,7 @@ namespace {
 struct Struct_140e96870_elem {
     float unk00;                        // 00
     float unk04;                        // 04
-    unsigned int unk08;                 // 08
+    unsigned int style;                 // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e96870_elem) == 0xC, "Struct_140e96870_elem layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140e96870_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxEdgeAAGenerator at the same offsets
 struct Struct_140e96870_a1 {
-    unsigned int unk00;  // 00
+    unsigned int vtxCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x14];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x98];
@@ -78,7 +78,7 @@ namespace {
 struct Struct_140e96870_vtxDesc {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* handler;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e96870_vtxDesc) == 0x10, "Struct_140e96870_vtxDesc layout");
 }
@@ -129,12 +129,12 @@ __forceinline uint32_t SwapRB(uint32_t c) {
 }  // namespace
 
 extern "C" char sub_140e96870(Struct_140e96870_a1* shapeSource /* src: GUESS (medium) */, GFxVertexArray* vertexArray /* src: GUESS (medium) */, uintptr_t indexOwner /* src: GUESS (medium) */, float* matrix /* src: GUESS (medium) */) {
-    GFxVertexArray_Resize((unsigned int*)vertexArray, shapeSource->unk00);
+    GFxVertexArray_Resize((unsigned int*)vertexArray, shapeSource->vtxCount);
     uint32_t i = 0;
     int fmt = *(int*)(void*)vertexArray->pVertexDesc;
     int maxStyle = shapeSource->pFills ? shapeSource->unk100 : 0;
 
-    uint32_t vtxCount = shapeSource->unk00;
+    uint32_t vtxCount = shapeSource->vtxCount;
     for (uint32_t v = 0; v < vtxCount; ++v) {
         uintptr_t page = ((uintptr_t*)shapeSource->unk18)[((uint64_t)v >> 8)];
         Struct_140e96870_vtxDesc* vtxDesc = (Struct_140e96870_vtxDesc*)*(uintptr_t*)(void**)&vertexArray->pVertexDesc;
@@ -147,7 +147,7 @@ extern "C" char sub_140e96870(Struct_140e96870_a1* shapeSource /* src: GUESS (me
         inPt.y = y;
 
         uintptr_t dstVtx = *(uintptr_t*)&vertexArray->pData + offset;
-        Struct_140e67a50* handler = (Struct_140e67a50*)vtxDesc->unk08;
+        Struct_140e67a50* handler = (Struct_140e67a50*)vtxDesc->handler;
 
         Vec2f outPt;
         GMatrix2D_Transform(matrix, &outPt.x, &inPt.x);
@@ -168,7 +168,7 @@ extern "C" char sub_140e96870(Struct_140e96870_a1* shapeSource /* src: GUESS (me
         (*(void(__fastcall**)(void*, uintptr_t, float, float, int))((uintptr_t)handler->unk00 + 0x8))(
             handler, dstVtx, outPt.x, outPt.y, 0);
 
-        uint32_t rawStyle = elem->unk08;
+        uint32_t rawStyle = elem->style;
         int styleIdx = rawStyle & 0xFFFFFF;
         uintptr_t styleBase = shapeSource->pFills;
         bool flag = (styleIdx >= maxStyle) || (*(uint8_t*)&((Struct_140e96870_styleBase_el*)styleBase)[styleIdx].unk00 == 0);

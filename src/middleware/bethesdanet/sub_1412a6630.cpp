@@ -29,10 +29,10 @@ static_assert(sizeof(Struct_1412a6630_v9) == 0x88, "Struct_1412a6630_v9 layout")
 namespace {
 // Struct_1412a6630_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a6630_v14 {
-    char* unk00;  // 00
+    char* ownedBuffer;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long position;           // 10  src: GUESS (low)
+    unsigned long long capacity;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412a6630_v14) == 0x20, "Struct_1412a6630_v14 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1412a6630_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a6630_v22 {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* callback;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412a6630_v22) == 0x88, "Struct_1412a6630_v22 layout");
 }
@@ -102,7 +102,7 @@ extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medi
             do
                 ++position;
             while (accountText[position]);
-            unsigned long long unk18 = unk10->unk18;
+            unsigned long long unk18 = unk10->capacity;
             if (position > unk18) {
                 unsigned long long newCapacity = 0x7FFFFFFFFFFFFFFFULL;
                 if (position > 0x7FFFFFFFFFFFFFFFULL)
@@ -116,12 +116,12 @@ extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medi
                     }
                 }
                 char* unk00 = (char*)MemoryManager_AllocAligned_0ec50(newCapacity + 1);
-                unk10->unk10 = position;
-                unk10->unk18 = newCapacity;
+                unk10->position = position;
+                unk10->capacity = newCapacity;
                 crt_memcpy(unk00, accountText, position);
                 unk00[position] = 0;
                 if (unk18 >= 0x10) {
-                    char* ownedBuffer = unk10->unk00;
+                    char* ownedBuffer = unk10->ownedBuffer;
                     unsigned long long sz = unk18 + 1;
                     if (sz >= 0x1000) {
                         sz += 0x27;
@@ -132,20 +132,20 @@ extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medi
                     }
                     operator_delete_sized(ownedBuffer, sz);
                 }
-                unk10->unk00 = unk00;
+                unk10->ownedBuffer = unk00;
                 selfRef = (char**)self;
             } else {
                 char* unk00 = (char*)unk10;
                 if (unk18 >= 0x10)
-                    unk00 = unk10->unk00;
-                unk10->unk10 = position;
+                    unk00 = unk10->ownedBuffer;
+                unk10->position = position;
                 crt_memmove(unk00, accountText, position);
                 unk00[position] = 0;
             }
             Fn f1;
             f1.ptr = nullptr;
             Struct_1412a6630_v22* boolRequest = (Struct_1412a6630_v22*)typedRequest;
-            char* cb = boolRequest->unk80;
+            char* cb = boolRequest->callback;
             if (cb)
                 f1.ptr = (*(void* (**)(char*, void*))(*(char**)cb))(cb, f1.space);
             Closure L;
@@ -159,7 +159,7 @@ extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medi
                 L.f.ptr = nullptr;
             }
             if (BSPlatform_Mods_UpdateFirstPartyEntitlements((char*)selfRef, f2.space) == 0xFFFFFFFFFFFFFFFFULL) {
-                char* unk80 = boolRequest->unk80;
+                char* unk80 = boolRequest->callback;
                 if (unk80) {
                     long long copy = key;
                     unsigned long long noError = 0;

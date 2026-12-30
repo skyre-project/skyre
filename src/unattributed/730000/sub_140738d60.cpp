@@ -16,7 +16,7 @@ namespace {
 // Struct_140738d60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140738d60_self {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* table;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140738d60_self) == 0x50, "Struct_140738d60_self layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140738d60_self) == 0x50, "Struct_140738d60_self layo
 extern "C" uint32_t DAT_143244620[];
 
 extern "C" bool sub_140738d60(Struct_140738d60_self* self /* src: GUESS (low) */, int index /* src: GUESS (medium) */, uint32_t* outValue /* src: GUESS (medium) */) {
-    char* table = (char*)self->unk48;  // src: GUESS (medium)
+    char* table = (char*)self->table;  // src: GUESS (medium)
     uint64_t idx = g_ActorValueStorage_GetPermanentValue_data[index];  // src: GUESS (medium)
     // Entry layout: u32 value at +0, u8 flag at +4, 8 bytes per entry.
     *outValue = *(uint32_t*)&((Struct_140738d60_table_el*)table)[idx].unk00;

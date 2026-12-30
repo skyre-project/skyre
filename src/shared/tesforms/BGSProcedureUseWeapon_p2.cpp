@@ -230,7 +230,7 @@ namespace {
 // Struct_140491990_q11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140491990_q11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int burstLimit;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140491990_q11) == 0x18, "Struct_140491990_q11 layout");
@@ -240,7 +240,7 @@ namespace {
 // Struct_140491990_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140491990_slot {
     void* unk00;                        // 00
-    float unk08;                        // 08
+    float weight;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140491990_slot) == 0x10, "Struct_140491990_slot layout");
@@ -771,7 +771,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
         p5 = paramBool((Struct_140491990_paramBool_p*)randomBurstParam);
         p7 = paramBool((Struct_140491990_paramBool_p*)suppressDamageParam);
         crossfireCheck = paramBool((Struct_140491990_paramBool_p*)crossfireParam);
-        burstLimit = burstLimitParam->unk10;
+        burstLimit = burstLimitParam->burstLimit;
         p14 = allowCombatParam ? paramBool((Struct_140491990_paramBool_p*)allowCombatParam) : 0;
         p15 = holdAttackParam ? paramBool((Struct_140491990_paramBool_p*)holdAttackParam) : 0;
         Opaque_140491990_q16* spellsOnlyParam = (Opaque_140491990_q16*)BGSProcedureBase_ParameterArray_GetParam(params, 0x10, ((Struct_140491990_unk00*)procedureContext->params)->unk10);
@@ -795,8 +795,8 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             if (p5) {
                 Struct_140491990_q11* burstRangeFirstParam = (Struct_140491990_q11*)BGSProcedureBase_ParameterArray_GetParam(params, 0xc, pkgData);
                 Struct_140491990_q11* burstRangeSecondParam = (Struct_140491990_q11*)BGSProcedureBase_ParameterArray_GetParam(params, 0xd, pkgData);
-                int b = burstRangeSecondParam->unk10;
-                int hi = burstRangeFirstParam->unk10;
+                int b = burstRangeSecondParam->burstLimit;
+                int hi = burstRangeFirstParam->burstLimit;
                 int lo = b;
                 if (hi <= b) {
                     lo = hi;
@@ -1167,7 +1167,7 @@ L10a6:
                             if (c)
                                 _InterlockedIncrement((volatile long*)&((NiRefObject*)c)->_refCount);
                             slot->unk00 = c;
-                            slot->unk08 = weight;
+                            slot->weight = weight;
                             if (c)
                                 releaseRef(c);
                         }

@@ -184,7 +184,7 @@ namespace {
 // Struct_1402a8ff0_fillLayer_e: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_1402a8ff0_fillLayer_e {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int formID;                 // 08  src: GUESS (medium)
     float unk0C;                        // 0C
     float unk10;                        // 10
     float unk14;                        // 14
@@ -451,7 +451,7 @@ namespace {
 // Struct_1402ad340_quad: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ad340_quad {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* entryTable;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
     unsigned short unk122;  // 122
     unsigned char _pad_124[0x4];
@@ -652,7 +652,7 @@ __forceinline void fillLayer(char* eArg /* src: GUESS (high) */, char* objArg /*
     TESObjectLAND* obj = (TESObjectLAND*)objArg;
     memset(e, 0, 0x50);
     *(void**)e = ((void* (*)(char*))(*(const TESModel_vtbl**)((char*)&obj->parentCell))->GetModel)((char*)&obj->parentCell);  // class: GUESS (confidence: low) (read, not recorded)
-    e->unk08 = obj->formID;
+    e->formID = obj->formID;
     e->unk18 = fWaveOffsetRange_Grass;
     char* vt = *(char**)obj;
     e->unk1C = ((FloatFn)((const TESGrass_vtbl*)vt)->GetWavePeriod)((char*)obj);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -832,18 +832,18 @@ static_assert(offsetof(LoadedLand, layerTextures) == 0x48B0, "LandTextureLayerDa
 namespace {
 // Struct_1402af440_outRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402af440_outRecord {
-    float unk00;                        // 00
+    float deltaX;                        // 00  src: GUESS (low)
     float unk04;                        // 04
     float unk08;                        // 08
     float unk0C;                        // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int gridX;                          // 10  src: GUESS (low)
+    int gridY;                          // 14  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x10];
-    int unk2C;                          // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
-    int unk38;                          // 38
+    int cellX;                          // 2C  src: GUESS (low)
+    float posX;                        // 30  src: GUESS (low)
+    float posY;                        // 34  src: GUESS (low)
+    int recordTail;                          // 38  src: GUESS (low)
     int vertidx;                        // 3C  // src: FO4_PDB (confidence: medium) (COORD_DATA::iVertidx)
 };
 static_assert(sizeof(Struct_1402af440_outRecord) == 0x40, "Struct_1402af440_outRecord layout");
@@ -1225,7 +1225,7 @@ float TESObjectLAND::GetFadeAmount() {
     for (long long quadIndex = 0; quadIndex < 4; ++quadIndex) {  // src: GUESS (high) (loop over four quadrants)
         Struct_1402ad340_quad* quad = (Struct_1402ad340_quad*)quadrants[quadIndex];  // src: GUESS (medium) (one quadrant record)
         if (quad && quad->unk122) {  // only quadrants with a nonzero count at +0x122
-            LandTextureLayerData* entryTable = (LandTextureLayerData*)quad->unk118;  // src: GUESS (low) (table pointer at +0x118)
+            LandTextureLayerData* entryTable = (LandTextureLayerData*)quad->entryTable;  // src: GUESS (low) (table pointer at +0x118)
             if (entryTable->unk00) {
                 Struct_1402ad340_entryObject* entryObject = ((Struct_1402ad340_unk00*)entryTable->unk00)->unk128;  // src: GUESS (low) (object at +0x128 of first entry)
                 if (entryObject) return entryObject->unk108;  // float value read from the object
@@ -1829,7 +1829,7 @@ unsigned long long TESObjectLAND::GetGeometry(long long position /* src: GUESS (
             unsigned int idx = ((Struct_1402b0f50_buf*)buf)->unk18;  // src: GUESS (medium) index into loadedData
             Struct_1402ad340_quad* entry = (Struct_1402ad340_quad*)((long long*)landData)[(unsigned long long)idx];  // src: GUESS (medium) per-entry pointer
             if (entry != 0 && entry->unk122 != 0) {
-                return *(unsigned long long*)entry->unk118;
+                return *(unsigned long long*)entry->entryTable;
             }
         }
     }
@@ -2076,7 +2076,7 @@ void TESObjectLAND::InitDistantTextureBlending() {
         if (!quad || !mgr)
             continue;
 
-        NiObject* node = (NiObject*)((quad->unk122 != 0) ? *(void**)quad->unk118 : nullptr);  // src: GUESS (low) (scene node)
+        NiObject* node = (NiObject*)((quad->unk122 != 0) ? *(void**)quad->entryTable : nullptr);  // src: GUESS (low) (scene node)
         BSGeometry* geom = node->AsGeometry();  // src: GUESS (low) (geometry)
         BSShaderProperty* prop = geom->shaderProperty;  // src: GUESS (low) (shader property)
         if (!prop)
@@ -2267,7 +2267,7 @@ unsigned char TESObjectLAND::InitLandscape() {
             Struct_1402ad340_quad* entry3 = (Struct_1402ad340_quad*)*(char**)((char*)this->loadedData + slotOff);  // src: GUESS (medium)
             BSGeometry* node;  // src: GUESS (medium)
             if (entry3->unk122)
-                node = (BSGeometry*)*(char**)entry3->unk118;
+                node = (BSGeometry*)*(char**)entry3->entryTable;
             else
                 node = 0;
             BSShaderProperty_SetFlags(shaderProp, 0xE, 1);
@@ -2291,7 +2291,7 @@ unsigned char TESObjectLAND::InitLandscape() {
             Struct_1402ad340_quad* entry4 = (Struct_1402ad340_quad*)*(char**)((char*)this->loadedData + slotOff);  // src: GUESS (medium)
             NiAVObject* node2;  // src: GUESS (medium)
             if (entry4->unk122)
-                node2 = (NiAVObject*)*(char**)entry4->unk118;
+                node2 = (NiAVObject*)*(char**)entry4->entryTable;
             else
                 node2 = 0;
             g_pMainShadowSceneNode->AddObject(node2);
@@ -2437,27 +2437,27 @@ char TESObjectLAND::GetCoordData(void* outRecord__p, int cellX /* src: GUESS (lo
     float posY = *((float*)&record + 1);  // src: GUESS (medium)
     float deltaX = *(float*)&record - baseX;  // src: GUESS (medium)
     outRecord->vertidx = cellY;
-    outRecord->unk2C = cellX;
-    outRecord->unk30 = posX;
-    outRecord->unk34 = posY;
+    outRecord->cellX = cellX;
+    outRecord->posX = posX;
+    outRecord->posY = posY;
     float baseY = (float)offY * 4096.0f;  // src: GUESS (medium)
-    outRecord->unk38 = recordTail;
+    outRecord->recordTail = recordTail;
     float deltaY = posY - baseY;  // src: GUESS (medium)
-    outRecord->unk00 = deltaX;
+    outRecord->deltaX = deltaX;
     int gridX = (int)(float)(deltaX * 0.00048828125f);  // src: GUESS (medium)
     outRecord->unk04 = posY - baseY;
-    outRecord->unk10 = gridX;
+    outRecord->gridX = gridX;
     int gridXAdj = gridX;  // src: GUESS (medium)
     if (!((int)deltaX % 0x800) && (int)deltaX) {
         gridXAdj = gridX - 1;
-        outRecord->unk10 = gridX - 1;
+        outRecord->gridX = gridX - 1;
     }
     int gridY = (int)(float)(deltaY * 0.00048828125f);  // src: GUESS (medium)
-    outRecord->unk14 = gridY;
+    outRecord->gridY = gridY;
     int gridYAdj = gridY;  // src: GUESS (medium)
     if (!((int)deltaY % 0x800) && (int)deltaY) {
         gridYAdj = gridY - 1;
-        outRecord->unk14 = gridY - 1;
+        outRecord->gridY = gridY - 1;
     }
     outRecord->unk18 = gridXAdj + 2 * gridYAdj;
     outRecord->unk08 = posX - (float)((float)(gridXAdj << 0xB) + baseX);

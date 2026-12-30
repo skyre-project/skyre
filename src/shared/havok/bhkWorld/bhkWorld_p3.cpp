@@ -107,7 +107,7 @@ namespace {
 // Struct_14104ac30_p18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104ac30_p18 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* rbInfo;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104ac30_p18) == 0x18, "Struct_14104ac30_p18 layout");
 }
@@ -136,13 +136,13 @@ namespace {
 // Struct_14104ac30_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14104ac30_v18 {
     unsigned char _pad_0[0x2C4];
-    float unk2C4;                       // 2C4
-    float unk2C8;                       // 2C8
+    float adaptBlend;                       // 2C4  src: GUESS (low)
+    float adaptBase;                       // 2C8  src: GUESS (low)
     unsigned char _pad_2CC[0x44];
     float unk310;                       // 310
     float unk314;                       // 314
     unsigned char _pad_318[0xBC];
-    int unk3D4;  // 3D4
+    int sliceSteps;  // 3D4  src: GUESS (low)
     unsigned char _pad_3D8[0x8];
     float unk3E0;  // 3E0
     unsigned char _pad_3E4[0x4];
@@ -370,13 +370,13 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         if (!(t > 2.0f))
             t = 2.0f;
         int sliceSteps = t;
-        timingRec->unk3D4 = sliceSteps;
+        timingRec->sliceSteps = sliceSteps;
         timingRec->unk3E0 = 1.0f / (float)sliceSteps;
         float f1770 = g_Main_OnIdle_UpdateTimer_float;
         g_bhkWorld_Update_float = f1770;
         float adaptBlend = ((stepFraction * f1770) + (1.0f - f1770)) * 0.60000002f;
-        timingRec->unk2C4 = adaptBlend;
-        float adaptBase = timingRec->unk2C8;
+        timingRec->adaptBlend = adaptBlend;
+        float adaptBase = timingRec->adaptBase;
         timingRec->unk310 = adaptBase / adaptBlend;
         timingRec->unk314 = adaptBlend / adaptBase;
         if (!wrapper->criticalOperationsLockCount && !wrapper->blockExecutingPendingOperations) {
@@ -455,7 +455,7 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
                     continue;
                 Struct_14104ac30_p18* rbExtra = (Struct_14104ac30_p18*)((Struct_14104ac30_rb*)rb)->unk18;
                 if (rbExtra) {
-                    Struct_14104ac30_p10* rbInfo = (Struct_14104ac30_p10*)rbExtra->unk10;
+                    Struct_14104ac30_p10* rbInfo = (Struct_14104ac30_p10*)rbExtra->rbInfo;
                     Struct_14104ac30_p20* rbFlags = (Struct_14104ac30_p20*)(rbInfo ? (char*)&rbInfo->unk20 : 0);
                     unsigned e = 0;
                     if (rbInfo && rbFlags)

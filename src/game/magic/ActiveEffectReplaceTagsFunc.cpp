@@ -16,7 +16,7 @@ namespace {
 // Struct_1405be4e0_eff: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405be4e0_eff {
     unsigned char _pad_0[0x10];
-    Struct_1405be4e0_mgef* unk10;  // 10
+    Struct_1405be4e0_mgef* mgef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405be4e0_eff) == 0x18, "Struct_1405be4e0_eff layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1405be4e0_avInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405be4e0_avInfo {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int avFlags;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_1405be4e0_avInfo) == 0x68, "Struct_1405be4e0_avInfo layout");
@@ -89,9 +89,9 @@ namespace {
 // Struct_1405be4e0_mgef2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405be4e0_mgef2 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int mgefFlags;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x58];
-    int unkC4;  // C4
+    int avIndex;  // C4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405be4e0_mgef2) == 0xC8, "Struct_1405be4e0_mgef2 layout");
 }
@@ -184,16 +184,16 @@ const char* ActiveEffectReplaceTagsFunc::sub_1405be4e0(const char* tag, void* fm
         if (!_stricmp(tag, "MAG")) {
             ActiveEffect* ae = (ActiveEffect*)ctx->activeEffect;  // src: GUESS (medium) [retyped member ActiveEffect: GUESS (confidence: medium), read off the code]
             Struct_1405be4e0_eff* eff = (Struct_1405be4e0_eff*)ae->effect;  // src: GUESS (medium)
-            Struct_1405be4e0_mgef* mgef = eff->unk10;  // src: GUESS (medium)
+            Struct_1405be4e0_mgef* mgef = eff->mgef;  // src: GUESS (medium)
             if (((mgef->unk68 >> 10) & 1) == 0) {
                 float mag = ae->GetMagnitude();
                 Struct_1405be4e0_eff2* eff2 = (Struct_1405be4e0_eff2*)(ctx->activeEffect)->unk48;
                 Struct_1405be4e0_mgef2* mgef2 = eff2->unk10;
-                int64_t avIdx = mgef2->unkC4;
+                int64_t avIdx = mgef2->avIndex;
                 if ((int32_t)avIdx != -1) {
-                    uint32_t mgefFlags = mgef2->unk68;
+                    uint32_t mgefFlags = mgef2->mgefFlags;
                     Struct_1405be4e0_avInfo* avInfo = (Struct_1405be4e0_avInfo*)*(char**)(g_ActorValueList_ctor_pTable + avIdx * 8 + 8);
-                    uint32_t avFlags = avInfo->unk60;
+                    uint32_t avFlags = avInfo->avFlags;
                     uint8_t isDetrimental = (mgefFlags >> 2) & 1;
                     uint8_t avBit9 = (avFlags >> 9) & 1;
                     if (isDetrimental ? !avBit9 : avBit9) {
@@ -215,7 +215,7 @@ const char* ActiveEffectReplaceTagsFunc::sub_1405be4e0(const char* tag, void* fm
         } else if (!_stricmp(tag, "DUR")) {
             ActiveEffect* ae = (ActiveEffect*)ctx->activeEffect;
             Struct_1405be4e0_eff* eff = (Struct_1405be4e0_eff*)ae->effect;
-            Struct_1405be4e0_mgef* mgef = eff->unk10;
+            Struct_1405be4e0_mgef* mgef = eff->mgef;
             if (((mgef->unk68 >> 9) & 1) == 0) {
                 float dur = ae->duration;  // src: GUESS (medium)
                 int32_t iDur = dur;
@@ -225,7 +225,7 @@ const char* ActiveEffectReplaceTagsFunc::sub_1405be4e0(const char* tag, void* fm
             }
         } else if (!_stricmp(tag, "AREA")) {
             Struct_1405be4e0_eff* eff = (Struct_1405be4e0_eff*)(ctx->activeEffect)->unk48;
-            Struct_1405be4e0_mgef* mgef = eff->unk10;
+            Struct_1405be4e0_mgef* mgef = eff->mgef;
             if (((mgef->unk68 >> 11) & 1) == 0) {
                 uint32_t area = EffectItem_GetArea((char*)eff);
                 FormatString_27190(ctx, "%s%d%s", ctx->prefix, area, ctx->suffix);

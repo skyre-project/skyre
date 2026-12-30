@@ -19,7 +19,7 @@ namespace {
 struct Struct_140cf63c0_v5 {
     unsigned char _pad_0[0x68];
     char* unk68;                        // 68
-    long long unk70;                    // 70
+    long long user;                    // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf63c0_v5) == 0x78, "Struct_140cf63c0_v5 layout");
 }
@@ -171,7 +171,7 @@ extern "C" long long sub_140cf63c0(char* delegateBase /* src: GUESS (medium) */,
         params.args1 = data + 1;
     char* unk68 = copy->unk68;
     params.argc = index - 1;
-    params.user = copy->unk70;
+    params.user = copy->user;
     params.args = data;
     (*(void (**)(char*, Params*))(*(char**)unk68 + 8))(unk68, &params);
     if ((gfxVal.type & 0x8f) != 0)

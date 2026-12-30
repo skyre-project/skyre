@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140df9e70_slotTable_unk00) == 0x10, "Struct_140df9e7
 namespace {
 // Struct_140df9e70_slotTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df9e70_slotTable {
-    Struct_140df9e70_slotTable_unk00* unk00;  // 00
+    Struct_140df9e70_slotTable_unk00* tableBase;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df9e70_slotTable) == 0x8, "Struct_140df9e70_slotTable layout");
 }
@@ -37,12 +37,12 @@ static_assert(sizeof(Struct_140df9e70_slotTable) == 0x8, "Struct_140df9e70_slotT
 extern "C" void* DAT_143275ae0;
 
 extern "C" void sub_140df9e70(Struct_140df9e70_slotTable* slotTable /* src: GUESS (medium) */) {
-    if (slotTable->unk00 != nullptr) {
+    if (slotTable->tableBase != nullptr) {
         s64 slotOffset /* src: GUESS (high) */ = 0;
         // Slot count is stored at table+8; the loop runs once per slot.
-        s64 remaining /* src: GUESS (medium) */ = slotTable->unk00->unk08 + 1;
+        s64 remaining /* src: GUESS (medium) */ = slotTable->tableBase->unk08 + 1;
         do {
-            char* tableBase /* src: GUESS (medium) */ = (char*)slotTable->unk00;
+            char* tableBase /* src: GUESS (medium) */ = (char*)slotTable->tableBase;
             if (((Struct_140df9e70_tableBase*)((char*)tableBase + slotOffset))->unk10 != -2) {
                 // Low two bits of the stored pointer are flags, not part of the address.
                 unsigned long long objAddr /* src: GUESS (medium) */ =
@@ -60,7 +60,7 @@ extern "C" void sub_140df9e70(Struct_140df9e70_slotTable* slotTable /* src: GUES
             --remaining;
         } while (remaining != 0);
         void** memMgr /* src: GUESS (medium) */ = (void**)GMemory_pGlobalHeap;
-        ((void (*)(void*, void*))(*(const GMemoryHeap_vtbl**)memMgr)->Free)(memMgr, slotTable->unk00);  // class: GUESS (confidence: medium) (read, not recorded)
-        slotTable->unk00 = nullptr;
+        ((void (*)(void*, void*))(*(const GMemoryHeap_vtbl**)memMgr)->Free)(memMgr, slotTable->tableBase);  // class: GUESS (confidence: medium) (read, not recorded)
+        slotTable->tableBase = nullptr;
     }
 }

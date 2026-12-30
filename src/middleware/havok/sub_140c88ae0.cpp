@@ -77,8 +77,8 @@ namespace {
 // Struct_140c88ae0_shapeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c88ae0_shapeA {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* rays;                        // 20  src: GUESS (low)
+    int numRays;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140c88ae0_shapeA) == 0x30, "Struct_140c88ae0_shapeA layout");
@@ -125,8 +125,8 @@ extern "C" void sub_140c88ae0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionIn
     __m128 transform[4];
     hkTransform_setMulInverseMul_a4460(transform, (const __m128*)bodyB->motion, (const __m128*)bodyA->motion);
 
-    int numRays = shapeA->unk28;
-    const __m128* rays = (const __m128*)shapeA->unk20;
+    int numRays = shapeA->numRays;
+    const __m128* rays = (const __m128*)shapeA->rays;
 
     RayCastInput rayIn;
     RayHitOutput rayOut;

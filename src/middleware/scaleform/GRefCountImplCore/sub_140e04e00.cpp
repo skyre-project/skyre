@@ -25,7 +25,7 @@ struct Struct_140e04e00_v18 {
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
-    void* unk18;                        // 18
+    void* creatorRecord;                        // 18  src: GUESS (low)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     int unk30;                          // 30
     unsigned char _pad_34[0x4];
@@ -118,16 +118,16 @@ extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib,
             pres->unk00 = vtbl_141a2b938;
             pres->unk08 = 1;
             pres->unk00 = vtbl_141a3be78;
-            pres->unk18 = 0;
+            pres->creatorRecord = 0;
             GFxResourceKey_ctor_06980((char*)&pres->unk20);
             if (creatorRecord) {
                 ++creatorRecord->unk08;
             }
-            unk18 = (char*)pres->unk18;
+            unk18 = (char*)pres->creatorRecord;
             if (unk18) {
                 GRefCountNTSImpl_Release(unk18);
             }
-            pres->unk18 = creatorRecord;
+            pres->creatorRecord = creatorRecord;
             GFxResourceKey_assign((void**)&pres->unk20, (void**)keyPair);
             pres->unk30 = 2;
             result = (long long)pres;

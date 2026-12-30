@@ -186,7 +186,7 @@ namespace {
 // Struct_141170350_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141170350_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141170350_refObj) == 0x10, "Struct_141170350_refObj layout");
@@ -206,7 +206,7 @@ struct GFxMovieDef;
 namespace {
 // Struct_141170760_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141170760_slot {
-    void* unk00;  // 00
+    void* resolved;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141170760_slot) == 0x8, "Struct_141170760_slot layout");
 }
@@ -816,9 +816,9 @@ __int64 BSScaleformManager::GetTextManager(s64* aspTextManager /* name src: FO4_
     Struct_141170350_refObj* refObj = (Struct_141170350_refObj*)*(__int64*)&self->unk18;  // src: GUESS (medium)
     if (refObj) {
         // bump the refcount stored at +8 of the held object
-        int refCount = refObj->unk08;  // src: GUESS (medium)
+        int refCount = refObj->refCount;  // src: GUESS (medium)
         refCount++;
-        refObj->unk08 = refCount;
+        refObj->refCount = refCount;
     }
     if (*aspTextManager) {
         ((void (*)(void*))GRefCountNTSImpl_Release)((void*)(*aspTextManager));
@@ -868,9 +868,9 @@ unsigned char BSScaleformManager::LoadMovieDef(void* slot__p, const char* name /
             if (resolved) {
                 acquired = 1;
                 ((long (*)(void* p))GFxResource_AddRef_077d0)(resolved);
-                if (slot->unk00)
-                    GFxResource_Release_07fb0(slot->unk00);
-                slot->unk00 = resolved;
+                if (slot->resolved)
+                    GFxResource_Release_07fb0(slot->resolved);
+                slot->resolved = resolved;
             }
         }
     }

@@ -7,10 +7,10 @@
 namespace {
 // Struct_14085efd0_extraRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085efd0_extraRecord {
-    long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    long long extraKey;                    // 00  src: GUESS (low)
+    unsigned short extraFlags;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int extraValue;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14085efd0_extraRecord) == 0x18, "Struct_14085efd0_extraRecord layout");
@@ -20,16 +20,16 @@ namespace {
 // Struct_14085efd0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085efd0_slot {
     long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    unsigned short flags;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     float unk10;                        // 10
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x4];
-    long long unk20;                    // 20
-    unsigned short unk28;               // 28
+    long long extraKey;                    // 20  src: GUESS (low)
+    unsigned short extraFlags;               // 28  src: GUESS (low)
     unsigned char _pad_2A[0x6];
-    unsigned int unk30;  // 30
+    unsigned int extraValue;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14085efd0_slot) == 0x38, "Struct_14085efd0_slot layout");
@@ -39,7 +39,7 @@ namespace {
 // Struct_14085efd0_srcRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085efd0_srcRecord {
     long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    unsigned short flags;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     float unk10;                        // 10
     float unk14;                        // 14
@@ -71,22 +71,22 @@ extern "C" unsigned sub_14085efd0(Struct_14085efd0* array /* src: GUESS (medium)
     unsigned index = BSTArrayBase_AddUninitialized(&array->unk18, &allocator,  // src: GUESS (low)
                                                    array->unk10, 0x38);
     if (index != 0xFFFFFFFF) {
-        long long extraKey = extraRecord->unk00;  // src: GUESS (low)
-        unsigned short extraFlags = extraRecord->unk08;  // src: GUESS (low)
-        unsigned int extraValue = extraRecord->unk10;  // src: GUESS (low)
-        unsigned short srcFlags = srcRecord->unk08;  // src: GUESS (low)
+        long long extraKey = extraRecord->extraKey;  // src: GUESS (low)
+        unsigned short extraFlags = extraRecord->extraFlags;  // src: GUESS (low)
+        unsigned int extraValue = extraRecord->extraValue;  // src: GUESS (low)
+        unsigned short srcFlags = srcRecord->flags;  // src: GUESS (low)
         float srcX = srcRecord->unk10;  // src: GUESS (low)
         float srcY = srcRecord->unk14;  // src: GUESS (low)
         float srcZ = srcRecord->unk18;  // src: GUESS (low)
         Struct_14085efd0_slot* slot = &((Struct_14085efd0_slot*)array->unk08)[(size_t)index];  // src: GUESS (medium)
         slot->unk00 = srcRecord->unk00;
-        slot->unk08 = srcFlags;
+        slot->flags = srcFlags;
         slot->unk10 = srcX;
         slot->unk14 = srcY;
         slot->unk18 = srcZ;
-        slot->unk20 = extraKey;
-        slot->unk28 = extraFlags;
-        slot->unk30 = extraValue;
+        slot->extraKey = extraKey;
+        slot->extraFlags = extraFlags;
+        slot->extraValue = extraValue;
     }
     return index;  // src: GUESS (low)
 }

@@ -62,7 +62,7 @@ namespace {
 // Struct_1411c0a10_t1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c0a10_t1 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int flags;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411c0a10_t1) == 0x10, "Struct_1411c0a10_t1 layout");
 }
@@ -177,7 +177,7 @@ unsigned int TrianglePathWaterAndLedgeSplitter::ShouldSplit(Opaque_1411c0a10_tri
     uint32_t* edgeInfo = nullptr;
 
     if ((uint32_t)edgeIdx <= 2) {
-        int32_t flags = firstTri->unk0C;
+        int32_t flags = firstTri->flags;
         if (_bittest((const long*)&flags, edgeIdx)) {
             uint32_t idx = ((uint16_t*)((Struct_1411c0a10_tris1_h*)tris1)->unk06)[(edgeIdx + 8LL * triIdx1)];
             if (idx < mesh1->unk50) {
@@ -191,7 +191,7 @@ unsigned int TrianglePathWaterAndLedgeSplitter::ShouldSplit(Opaque_1411c0a10_tri
 
     if (!edgeInfo || *edgeInfo != 2) {
         uint32_t secondFlags = secondTri->unk0C >> 9;
-        uint32_t firstFlags = (uint32_t)firstTri->unk0C >> 9;
+        uint32_t firstFlags = (uint32_t)firstTri->flags >> 9;
         if (((uint8_t)(secondFlags ^ firstFlags) & 1) == 0)
             return (unsigned int)(bool)(false);
     }

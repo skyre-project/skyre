@@ -57,7 +57,7 @@ namespace {
 // Struct_140a32c80_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a32c80_refPtr {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int refValue;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a32c80_refPtr) == 0x18, "Struct_140a32c80_refPtr layout");
 }
@@ -209,7 +209,7 @@ unsigned int SkyrimScript___A0xc56ccd02__CastFunctor::IsValidFor(SaveStorageWrap
     hold.p = (char*)refPtr;
     unsigned refValue = 0;  // src: GUESS (low)
     if (refPtr)
-        refValue = refPtr->unk14;
+        refValue = refPtr->refValue;
     bool finalOk = passedChecks && GameScript_WriteFormIDToSave(target, refValue);  // src: GUESS (medium)
     return (unsigned int)(bool)(finalOk);
 }

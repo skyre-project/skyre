@@ -10,7 +10,7 @@ namespace {
 // Struct_14017e9b0_hostNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14017e9b0_hostNode {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
     long long unk18;                    // 18
     char unk20;                         // 20
     unsigned char _pad_21[0x7];
@@ -22,7 +22,7 @@ namespace {
 // Struct_14017e9b0_bucket: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14017e9b0_bucket {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long nextNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14017e9b0_bucket) == 0x10, "Struct_14017e9b0_bucket layout");
 }
@@ -32,7 +32,7 @@ namespace {
 struct Struct_14017e9b0_cur {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017e9b0_cur) == 0x10, "Struct_14017e9b0_cur layout");
 }
@@ -75,15 +75,15 @@ extern "C" int* sub_14017e9b0(int* outState /* src: GUESS (medium) */, BaseExtra
                     if (hostNode == 0)
                         isLeaf = true;
                     else {
-                        hostNode = (Struct_14017e9b0_hostNode*)hostNode->unk10;
+                        hostNode = (Struct_14017e9b0_hostNode*)hostNode->next;
                         if (hostNode->unk20 != 0)
                             isLeaf = true;
                         else
-                            isLeaf = (hostNode->unk18 == 0 && *(int*)&hostNode->unk10 == 0);  // src: GUESS (low)
+                            isLeaf = (hostNode->unk18 == 0 && *(int*)&hostNode->next == 0);  // src: GUESS (low)
                     }
                     if (isLeaf) *outState = key;
                 }
-                cur = (Struct_14017e9b0_cur*)cur->unk08;
+                cur = (Struct_14017e9b0_cur*)cur->next;
                 if (refToRelease != 0) niRelease((long long)refToRelease);
             }
 
@@ -101,14 +101,14 @@ extern "C" int* sub_14017e9b0(int* outState /* src: GUESS (medium) */, BaseExtra
                         // walk the hash bucket chain looking for key
                         Struct_14017e9b0_bucket* bucket = (Struct_14017e9b0_bucket*)((unsigned long long)((visited->unk0C - 1U) & hash[0]) * 0x10 +  // src: GUESS (low)
                                                                                      visited->unk1020);  // src: GUESS (medium) hash bucket
-                        long long nextNode = bucket->unk08;  // src: GUESS (low)
+                        long long nextNode = bucket->nextNode;  // src: GUESS (low)
                         while (nextNode != 0) {
                             if (*(int*)bucket == key) {
                                 flag = ((int*)bucket)[1];
                                 hit = true;
                                 break;
                             }
-                            bucket = (Struct_14017e9b0_bucket*)*(int**)&bucket->unk08;
+                            bucket = (Struct_14017e9b0_bucket*)*(int**)&bucket->nextNode;
                             nextNode = (long long)bucket - visited->unk18;
                         }
                     }
@@ -120,7 +120,7 @@ extern "C" int* sub_14017e9b0(int* outState /* src: GUESS (medium) */, BaseExtra
                         *outState = *res;
                     }
                 }
-                cur = (Struct_14017e9b0_cur*)cur->unk08;
+                cur = (Struct_14017e9b0_cur*)cur->next;
                 if (childRef2 != 0) niRelease(childRef2);
             }
         }

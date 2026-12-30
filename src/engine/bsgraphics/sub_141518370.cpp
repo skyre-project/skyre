@@ -24,7 +24,7 @@ namespace {
 // Struct_141518370_scrap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141518370_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* slots;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_141518370_scrap) == 0x20, "Struct_141518370_scrap la
 namespace {
 // Struct_141518370_scrapCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141518370_scrapCtx {
-    void* unk00;                        // 00
+    void* scrap;                        // 00  src: GUESS (low)
     unsigned char unk08;                // 08
     unsigned char unk09;                // 09
     unsigned char _pad_A[0x6];
@@ -77,7 +77,7 @@ extern "C" long long sub_141518370(Struct_141518370_scrapCtx* scrapCtx /* src: G
                         if (entry)
                             _InterlockedIncrement((volatile long*)&entry->_refCount);
                         if (entry && ((((Struct_141518370_entry*)entry)->unk2C >> 8) & 1) && ((Struct_141518370_entry*)entry)->unk2B == 6) {
-                            Struct_141518370_scrap* scrap = (Struct_141518370_scrap*)scrapCtx->unk00;  // src: GUESS (medium)
+                            Struct_141518370_scrap* scrap = (Struct_141518370_scrap*)scrapCtx->scrap;  // src: GUESS (medium)
                             unsigned slot;  // src: GUESS (medium)
                             {
                                 AllocFunctor allocFn(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, (char*)scrap);  // src: GUESS (low)
@@ -85,7 +85,7 @@ extern "C" long long sub_141518370(Struct_141518370_scrapCtx* scrapCtx /* src: G
                                                                      scrap->unk10, 8);
                             }
                             if (slot != 0xFFFFFFFFu) {
-                                void** slots = (void**)scrap->unk08;  // src: GUESS (medium)
+                                void** slots = (void**)scrap->slots;  // src: GUESS (medium)
                                 slots[slot] = entry;
                                 _InterlockedIncrement((volatile long*)&entry->_refCount);
                                 slots[slot] = entry;

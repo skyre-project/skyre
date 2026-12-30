@@ -143,7 +143,7 @@ namespace {
 // Struct_1410dcc30_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dcc30_v6 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffsetB;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x10F];
     unsigned char unk130[0x30];         // 130  src: SHAPE (embedded object: address only)
     unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
@@ -192,7 +192,7 @@ namespace {
 struct Struct_1410dc390_entity {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x110];         // 20  src: SHAPE (embedded object: address only)
-    unsigned long long unk130;          // 130
+    unsigned long long group;          // 130  src: GUESS (low)
     unsigned char _pad_138[0x28];
     unsigned char unk160;  // 160
     unsigned char _pad_161[0x6B];
@@ -205,7 +205,7 @@ namespace {
 // Struct_1410dc390_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dc390_other {
     unsigned char _pad_0[0x130];
-    unsigned long long unk130;  // 130
+    unsigned long long group;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dc390_other) == 0x138, "Struct_1410dc390_other layout");
 }
@@ -214,7 +214,7 @@ namespace {
 // Struct_1410dc390_tCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dc390_tCur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -225,7 +225,7 @@ namespace {
 // Struct_1410dc390_tCurEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dc390_tCurEnd {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -555,7 +555,7 @@ namespace {
 // Struct_1410da2e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410da2e0_cur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
 };
@@ -567,9 +567,9 @@ struct Struct_1410da2e0_solver {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0xEC];          // 20  src: SHAPE (embedded object: address only)
-    float unk10C;                       // 10C
+    float scaledDt;                       // 10C  src: GUESS (low)
     float unk110;                       // 110
-    int unk114;                         // 114
+    int substeps;                         // 114  src: GUESS (low)
     unsigned char _pad_118[0x8];
     float unk120;  // 120
     unsigned char _pad_124[0x4];
@@ -588,11 +588,11 @@ namespace {
 // Struct_1410da2e0_w0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410da2e0_w0 {
     unsigned char _pad_0[0x48];
-    int unk48;  // 48
+    int numIslands;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0xC];
     unsigned int unk58;  // 58
     unsigned char _pad_5C[0x14];
-    void* unk70;  // 70
+    void* listener;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x48];
     void* unkC0;                        // C0
     Struct_1410da2e0_w0_unkC8* unkC8;   // C8
@@ -607,7 +607,7 @@ struct Struct_1410da2e0_w0 {
     unsigned char _pad_114[0xC];
     unsigned char unk120;  // 120
     unsigned char _pad_121[0x167];
-    void* unk288;  // 288
+    void* sharedCfg;  // 288  src: GUESS (low)
     unsigned char _pad_290[0x28];
     float unk2B8;                       // 2B8
     float unk2BC;                       // 2BC
@@ -666,8 +666,8 @@ struct Struct_1410da2e0_a1 {
     unsigned char _pad_0[0x18];
     Struct_1410da2e0_a1_unk18* unk18;  // 18
     unsigned char _pad_20[0x8];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float startTime;                        // 28  src: GUESS (low)
+    float stepLength;                        // 2C  src: GUESS (low)
     unsigned char _pad_30[0x8];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x64];
@@ -700,7 +700,7 @@ struct Struct_1410da2e0_dst {
     unsigned int unk64;                 // 64
     unsigned char _pad_68[0x8];
     unsigned char unk70[0x20];          // 70
-    void* unk90;                        // 90
+    void* sharedCfg;                        // 90  src: GUESS (low)
     unsigned char _pad_98[0x18];
     unsigned long long unkB0;           // B0
     unsigned int unkB8;                 // B8
@@ -796,7 +796,7 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
     if ((uint64_t)tCur < tlsTimer->unk18) {
         tCur->unk00 = str_TtRecollidePSI;
         uint64_t tsc = __rdtsc();
-        tCur->unk08 = tsc;
+        tCur->tsc = tsc;
         tlsTimer->unk08 = (uint64_t)&tCur->unk10;
     }
 
@@ -852,14 +852,14 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
                         bool isZeroMass = (entity->unk1CC == 0.0f);
                         if (*(int32_t*)&((Struct_1410dc390_disp*)((char*)disp + cType))->unk2760 == 0 ||
                             (*(uint8_t*)&((Struct_1410dc390_disp*)((char*)disp + cType))->unk2764 != 0 && isZeroMass)) {
-                            uint64_t group = entity->unk130;
+                            uint64_t group = entity->group;
                             if (entity->unk160 == 5) {
                                 Struct_1410dc390_b0* b0 = (Struct_1410dc390_b0*)entry->unk18;
                                 Struct_1410dc390_b1* b1 = (Struct_1410dc390_b1*)entry->unk20;
                                 uint64_t e0 = (uint64_t)b0 + (int8_t)b0->unk20;
                                 uint64_t e1 = (uint64_t)b1 + (int8_t)b1->unk20;
                                 Struct_1410dc390_other* other = (Struct_1410dc390_other*)((e1 ^ e0) ^ (uint64_t)entity);
-                                group = other->unk130;
+                                group = other->group;
                             }
                             hkMapBase_insert_a6a60(&visited, hkContainerHeapAllocator_s_alloc, (uint64_t)entry, 1);
 
@@ -982,7 +982,7 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS
     if ((uint64_t)tCurEnd < tlsTimerEnd->unk18) {
         tCurEnd->unk00 = str_Et;
         uint64_t tsc = __rdtsc();
-        tCurEnd->unk08 = tsc;
+        tCurEnd->tsc = tsc;
         tlsTimerEnd->unk08 = (uint64_t)&tCurEnd->unk10;
     }
 
@@ -1045,7 +1045,7 @@ void* hkpMultiThreadedSimulation::removeCollisionPair(void** pair /* src: GUESS 
     long long unk20 = collidableA->unk20;
     Struct_1410dcc30_p1* ownerB = (Struct_1410dcc30_p1*)pair[1];
     Struct_1410dcc30_v6* collidableB = (Struct_1410dcc30_v6*)((char*)ownerB + ownerB->unk05);
-    long long ownerOffsetB = collidableB->unk20;
+    long long ownerOffsetB = collidableB->ownerOffsetB;
     void* result;
     if (!unk08->unkA0 || *(char*)(unk20 + (char*)&collidableA->unk160) == 5 || *(char*)(ownerOffsetB + (char*)&collidableB->unk160) == 5 || *(unsigned long long*)(unk20 + (char*)&collidableA->unk130) == *(unsigned long long*)(ownerOffsetB + (char*)&collidableB->unk130)) {
         void* r = hkAgentNnMachine_FindAgent(collidableA, collidableB);
@@ -1233,7 +1233,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
         cur->unk00 = "LtPhysics";
         cur->unk10 = "StInit";
         u64 tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)cur + 0x18;
     }
 
@@ -1241,10 +1241,10 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     ++self->unk18->unkF8;
 
     __declspec(align(16)) float stepInfo[4];
-    float startTime = self->unk28;
+    float startTime = self->startTime;
     stepInfo[0] = startTime;
     float endTime = startTime + stepLength;
-    self->unk2C = stepLength;
+    self->stepLength = stepLength;
     stepInfo[1] = endTime;
     float deltaTime = endTime - startTime;
     float invDeltaTime = 0.0f;
@@ -1259,7 +1259,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     *(__m128*)((Struct_1410da2e0_unkC8*)w1->unkC8)->unk60 = *(__m128*)stepInfo;
 
     Struct_1410da2e0_w0* w2 = (Struct_1410da2e0_w0*)self->unk18;
-    char* listener = (char*)w2->unk70;
+    char* listener = (char*)w2->listener;
     (*(void(__fastcall**)(char*, char*, float*))(*(void***)listener + 5))(listener, (char*)w2, stepInfo);
 
     uint32_t outVal[4];
@@ -1288,8 +1288,8 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
 
     Struct_1410da2e0_solver* solver = (Struct_1410da2e0_solver*)&self->unk18->unk2C0;
     float scaledDt = stepInfo[2] * solver->unk120;
-    float substeps = solver->unk114;
-    solver->unk10C = scaledDt;
+    float substeps = solver->substeps;
+    solver->scaledDt = scaledDt;
     solver->unk110 = substeps * stepInfo[3];
 
     __m128 vScaled = _mm_set_ss(scaledDt);
@@ -1325,7 +1325,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     dst->unk140 = src->unk90;
 
     Struct_1410da2e0_w0* w5 = (Struct_1410da2e0_w0*)self->unk18;
-    Opaque_1410da2e0_p288* sharedCfg = (Opaque_1410da2e0_p288*)w5->unk288;
+    Opaque_1410da2e0_p288* sharedCfg = (Opaque_1410da2e0_p288*)w5->sharedCfg;
     dst->unk10 = *(uint32_t*)&w5->unk3CC;
     dst->unk14 = w5->unk3DC * w5->unk3CC;
     dst->unk18 = *(uint32_t*)&w5->unk3D0;
@@ -1333,7 +1333,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     dst->unk28 = w5->unk3DC * w5->unk3E0;
     dst->unk60 = w5->unk2C4;
     dst->unk64 = w5->unk2C8;
-    dst->unk90 = sharedCfg;
+    dst->sharedCfg = sharedCfg;
     dst->unk30 = w5->unk314 * w5->unk3D0;
     dst->unk34 = w5->unk2C8;
     dst->unk38 = w5->unk31C * w5->unk3D0;
@@ -1347,7 +1347,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     dst->unk00 = self->unk18;
 
     Struct_1410da2e0_w0* w6 = (Struct_1410da2e0_w0*)self->unk18;
-    int32_t numIslands = w6->unk48;
+    int32_t numIslands = w6->numIslands;
     if (numIslands > 0) {
         if (w6->unk120) {
             Struct_1410da2e0_tls* tls2 = (Struct_1410da2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
@@ -1392,7 +1392,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     }
 
     Struct_1410da2e0_w0* w9 = (Struct_1410da2e0_w0*)self->unk18;
-    self->unk11C = w9->unk48;
+    self->unk11C = w9->numIslands;
     self->unk120 = w9->unk58;
     EmptyFunction_58ae0();
 

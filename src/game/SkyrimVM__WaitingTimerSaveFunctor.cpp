@@ -16,7 +16,7 @@ namespace {
 // Struct_1409ea950_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1409ea950_entry {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int encodedId;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1409ea950_entry) == 0x10, "Struct_1409ea950_entry layout");
@@ -26,12 +26,12 @@ namespace {
 namespace {
 // Struct_1409ea950_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409ea950_state {
-    unsigned char unk00;  // 00
+    unsigned char pending;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    void* unk08;                        // 08
+    void* stream;                        // 08  src: GUESS (low)
     int unk10;                          // 10
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned int maxOffset;                 // 14  src: GUESS (low)
+    void* log;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ea950_state) == 0x20, "Struct_1409ea950_state layout");
 }
@@ -67,24 +67,24 @@ bool SkyrimVM__WaitingTimerSaveFunctor::sub_1409ea950(void* saveStateRaw__p) {
     char* end = (char*)((Struct_1409ea950_entry_el*)entry)[(unsigned long long)count].unk00;  // src: GUESS (medium)
     if ((char*)list->waitingTimers.data == end)
         return true;
-    unsigned char pending = state->unk00;  // src: GUESS (medium) - loop continues while set
+    unsigned char pending = state->pending;  // src: GUESS (medium) - loop continues while set
     do {
         if (pending) {
             int target = state->unk10;  // src: GUESS (medium)
             int offset = *(int*)entry - target;  // src: GUESS (medium)
-            unsigned maxOffset = state->unk14;  // src: GUESS (medium)
+            unsigned maxOffset = state->maxOffset;  // src: GUESS (medium)
             int signMask = offset >> 31;  // src: GUESS (low) - sign of offset, used for abs
             int absOffset = (offset ^ signMask) - signMask;  // src: GUESS (medium)
             if (maxOffset && (unsigned)absOffset > maxOffset) {
                 char warnText[1024];  // src: GUESS (medium) - formatted warning message
                 crt_sprintf_s_18990(warnText, 0x400u,
                                     "Wait offset for stack ID %u is over the maximum - forcing to 1 second before save. (Target: %u, Current: %u, Offset: %d)",
-                                    entry->unk04, *(int*)entry, target, offset);
-                char* log = (char*)state->unk18;  // src: GUESS (medium) - log/warning sink
+                                    entry->encodedId, *(int*)entry, target, offset);
+                char* log = (char*)state->log;  // src: GUESS (medium) - log/warning sink
                 (*(void (**)(void*, char*, int))(*(char**)log + 0x18))(log, warnText, 1);
                 offset = 0x3E8;  // forced to 1000 ms
             }
-            SaveStorageWrapper* stream = (SaveStorageWrapper*)state->unk08;  // src: GUESS (medium)
+            SaveStorageWrapper* stream = (SaveStorageWrapper*)state->stream;  // src: GUESS (medium)
             unsigned encodedOffset = offset;  // src: GUESS (medium)
             if (stream->swapBytes)
                 encodedOffset = _byteswap_ulong(encodedOffset);
@@ -101,10 +101,10 @@ bool SkyrimVM__WaitingTimerSaveFunctor::sub_1409ea950(void* saveStateRaw__p) {
                 // generic path: stream virtual write
                 rc = stream->Write(4u, &encodedOffset);  // src: GUESS (confidence: low) (read off the code: vcall SaveStorageWrapper)
             }
-            state->unk00 = rc == 0;
+            state->pending = rc == 0;
             if (!rc) {
-                SaveStorageWrapper* stream2 = (SaveStorageWrapper*)state->unk08;  // src: GUESS (medium)
-                unsigned encodedId = entry->unk04;  // src: GUESS (medium)
+                SaveStorageWrapper* stream2 = (SaveStorageWrapper*)state->stream;  // src: GUESS (medium)
+                unsigned encodedId = entry->encodedId;  // src: GUESS (medium)
                 if (stream2->swapBytes)
                     encodedId = _byteswap_ulong(encodedId);
                 if (stream2->useStreamBuffer && stream2->streamBuffer) {
@@ -113,17 +113,17 @@ bool SkyrimVM__WaitingTimerSaveFunctor::sub_1409ea950(void* saveStateRaw__p) {
                         *((unsigned int*)cursor->cursor) = encodedId;
                         pending = 1;
                         (*(char**)&cursor->cursor) += 4;
-                        state->unk00 = pending;
+                        state->pending = pending;
                         goto LABEL_26;
                     }
                 } else if (!stream2->Write(4u, &encodedId)) {  // src: GUESS (confidence: low) (read off the code: vcall SaveStorageWrapper)
                     pending = 1;
-                    state->unk00 = pending;
+                    state->pending = pending;
                     goto LABEL_26;
                 }
             }
             pending = 0;
-            state->unk00 = pending;
+            state->pending = pending;
         }
     LABEL_26:
         if (!pending)

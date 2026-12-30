@@ -18,7 +18,7 @@ namespace {
 // Struct_1413f9ed0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f9ed0_a2 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* objectEnd;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     unsigned long long unk18;           // 18
 };
@@ -44,7 +44,7 @@ extern "C" char* sub_1413f9ed0(Struct_1413f9ed0_a1* self /* src: GUESS (medium) 
         self->unk08 = self->unk00;
     }
     self->unk18 = 0;
-    if (object->unk00 == object->unk08) {
+    if (object->unk00 == object->objectEnd) {
         unsigned long long index = 0;
         unsigned long long unk18 = object->unk18;
         if (unk18) {
@@ -57,21 +57,21 @@ extern "C" char* sub_1413f9ed0(Struct_1413f9ed0_a1* self /* src: GUESS (medium) 
             } while (index < unk18);
         }
         self->unk18 = unk18;
-        void* objectEnd = object->unk08;
+        void* objectEnd = object->objectEnd;
         if (object->unk00 == objectEnd) {
             bnet_FixedVector_0xA0_Destroy_Inline((char*)object);
         } else {
             std_Destroy_range_64f50(object->unk00, objectEnd, object);
-            object->unk08 = object->unk00;
+            object->objectEnd = object->unk00;
         }
     } else {
         if ((char*)self != (char*)object) {
             std_vector_dtor_73be0((char*)self);
             self->unk00 = object->unk00;
-            self->unk08 = object->unk08;
+            self->unk08 = object->objectEnd;
             *(void**)&self->unk10 = object->unk10;
             object->unk00 = 0;
-            object->unk08 = 0;
+            object->objectEnd = 0;
             object->unk10 = 0;
         }
         self->unk18 = object->unk18;

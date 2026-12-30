@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140407350_node) == 0x8, "Struct_140407350_node layou
 namespace {
 // Struct_140407350_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140407350_listNode {
-    void* unk00;                        // 00
+    void* listNode;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -81,11 +81,11 @@ extern "C" void sub_140407350(Struct_140407350_self* self /* src: GUESS (medium)
                 node->unk00 = *(int*)((char*)self->unk00 + offset);
                 Struct_140407350_listNode* listNode = (Struct_140407350_listNode*)(*(void* (**)(void*))(self->unk10)->unk08)(&self->unk10);  // src: GUESS (medium)
                 listNode->unk10 = node;
-                listNode->unk00 = 0;
+                listNode->listNode = 0;
                 listNode->unk08 = self->unk20;
                 Struct_140407350_listNode* tail = self->unk20;  // src: GUESS (medium)
                 if (tail)
-                    tail->unk00 = listNode;
+                    tail->listNode = listNode;
                 else
                     self->unk18 = listNode;
                 ++self->unk28;

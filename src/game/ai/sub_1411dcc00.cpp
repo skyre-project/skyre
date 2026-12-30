@@ -36,7 +36,7 @@ namespace {
 // Struct_1411dcc00_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dcc00_home {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411dcc00_home) == 0x18, "Struct_1411dcc00_home layout");
 }
@@ -59,7 +59,7 @@ namespace {
 struct Struct_1411dcc00_slot {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    unsigned long long unk10;  // 10
+    unsigned long long freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411dcc00_slot) == 0x18, "Struct_1411dcc00_slot layout");
 }
@@ -96,7 +96,7 @@ extern "C" unsigned long long sub_1411dcc00(Struct_1411dc470* self /* src: GUESS
                 if (newBuckets) {
                     int mask = self->unk04 - 1;  // src: GUESS (medium)
                     Struct_1411dcc00_slot* slot = (Struct_1411dcc00_slot*)(newBuckets + 0x18ULL * (oldHash & (unsigned)mask));  // src: GUESS (medium)
-                    if (slot->unk10) {
+                    if (slot->freeSlot) {
                         int freeCount = self->unk08;  // src: GUESS (medium)
                         Struct_1411dcc00_cursor* freeSlot = 0;  // src: GUESS (medium)
                         if (freeCount) {
@@ -119,37 +119,37 @@ extern "C" unsigned long long sub_1411dcc00(Struct_1411dc470* self /* src: GUESS
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)oldEntries));
                                 *(unsigned long long*)&freeSlot->unk10 = oldEntries->unk10;
-                                ret = slot->unk10;
+                                ret = slot->freeSlot;
                                 *(unsigned long long*)&freeSlot->unk10 = ret;
-                                slot->unk10 = (unsigned long long)freeSlot;
+                                slot->freeSlot = (unsigned long long)freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                ret = slot->unk10;
+                                ret = slot->freeSlot;
                                 *(unsigned long long*)&freeSlot->unk10 = ret;
-                                slot->unk10 = 0;
+                                slot->freeSlot = 0;
                             }
                         } else {
-                            for (Struct_1411dcc00_cursor_2* cursor = (Struct_1411dcc00_cursor_2*)home->unk10; (char*)cursor != (char*)slot; cursor = (Struct_1411dcc00_cursor_2*)cursor->unk10)  // src: GUESS (medium)
+                            for (Struct_1411dcc00_cursor_2* cursor = (Struct_1411dcc00_cursor_2*)home->freeSlot; (char*)cursor != (char*)slot; cursor = (Struct_1411dcc00_cursor_2*)cursor->unk10)  // src: GUESS (medium)
                                 home = (Struct_1411dcc00_home*)cursor;
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)slot));
-                                *(unsigned long long*)&freeSlot->unk10 = slot->unk10;
+                                *(unsigned long long*)&freeSlot->unk10 = slot->freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            home->unk10 = (char*)freeSlot;
+                            home->freeSlot = (char*)freeSlot;
                             _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((__m128i*)oldEntries));
-                            slot->unk10 = oldEntries->unk10;
+                            slot->freeSlot = oldEntries->unk10;
                             ret = self->unk10;
-                            slot->unk10 = ret;
+                            slot->freeSlot = ret;
                         }
                     } else {
                         _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((__m128i*)oldEntries));
-                        slot->unk10 = oldEntries->unk10;
+                        slot->freeSlot = oldEntries->unk10;
                         ret = self->unk10;
-                        slot->unk10 = ret;
+                        slot->freeSlot = ret;
                         --*(int*)&self->unk08;
                     }
                 }

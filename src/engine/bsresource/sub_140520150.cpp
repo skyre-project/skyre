@@ -7,7 +7,7 @@
 namespace {
 // Struct_140520150_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140520150_slot {
-    void* unk00;  // 00
+    void* writeSlot;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140520150_slot) == 0x8, "Struct_140520150_slot layout");
 }
@@ -132,7 +132,7 @@ extern "C" void sub_140520150(HashTable* table) {
         uint32_t capacity;  // src: GUESS (medium) bucket count re-read each pass
         do {
             Struct_140520150_slot* slot = (Struct_140520150_slot*)&table->buckets[index];  // src: GUESS (medium) current old bucket
-            if (slot->unk00 && slot->unk00 != static_cast<void*>(g_BSResource_GetOrCreateEntry_pNode)) {
+            if (slot->writeSlot && slot->writeSlot != static_cast<void*>(g_BSResource_GetOrCreateEntry_pNode)) {
                 void** writeSlot;  // src: GUESS (medium) next free entry in queue
                 if (!queue.tail || (writeSlot = queue.writePtr, writeSlot == &queue.tail->items[128])) {
                     Chunk* chunk = queue.freeList;  // src: GUESS (medium) reuse freed chunk if any
@@ -153,7 +153,7 @@ extern "C" void sub_140520150(HashTable* table) {
                 }
                 queue.writePtr = writeSlot + 1;
                 ++queue.count;
-                *writeSlot = slot->unk00;
+                *writeSlot = slot->writeSlot;
             }
             ++index;
             capacity = table->capacity;

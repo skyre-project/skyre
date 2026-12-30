@@ -6,8 +6,8 @@
 namespace {
 // Struct_140146160_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140146160_a1 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int firstWord;                 // 00  src: GUESS (low)
+    unsigned int secondWord;                 // 04  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -53,8 +53,8 @@ extern "C" void sub_140146160(Struct_140146160_a1* record /* src: GUESS (medium)
         ++rd;
         *pc = rd;
     }
-    record->unk00 = firstWord;
-    record->unk04 = secondWord;
+    record->firstWord = firstWord;
+    record->secondWord = secondWord;
     if ((unsigned long long)(rd + 1) <= end) {
         unsigned int t = *rd;
         if (((char*)hp)[0x19])

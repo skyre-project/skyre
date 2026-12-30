@@ -12,13 +12,13 @@ struct Struct_1410eb4e0_a2 {
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
     char* unk20;                        // 20
-    int unk28;                          // 28
+    int bufSize;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     char* unk30;                        // 30
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
-    short unk40;                        // 40
-    short unk42;                        // 42
+    short reference;                        // 40  src: GUESS (medium)
+    short transformIndex;                        // 42  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1410eb4e0_a2) == 0x48, "Struct_1410eb4e0_a2 layout");
@@ -34,7 +34,7 @@ struct Struct_1410eb4e0_a1 {
     int unk1C;                          // 1C
     void* faceVertices;                        // 20
     int unk28;                          // 28
-    int unk2C;                          // 2C
+    int bufSize;                          // 2C  src: GUESS (low)
     void* faceOffsets;                        // 30
     int unk38;                          // 38
     int unk3C;                          // 3C
@@ -55,7 +55,7 @@ extern "C" char* sub_1410eb4e0(Struct_1410eb4e0_a1* copyDst /* src: GUESS (mediu
     copyDst->unk18 = 0;
     copyDst->faceVertices = 0;
     copyDst->unk28 = 0;
-    copyDst->unk2C = 0x80000000u;
+    copyDst->bufSize = 0x80000000u;
     copyDst->faceOffsets = 0;
     copyDst->unk38 = 0;
     copyDst->unk3C = 0x80000000u;
@@ -87,19 +87,19 @@ extern "C" char* sub_1410eb4e0(Struct_1410eb4e0_a1* copyDst /* src: GUESS (mediu
     }
 
     {
-        int cap = copyDst->unk2C & 0x3fffffff;
-        if (cap < copySrc->unk28) {
-            if (copyDst->unk2C >= 0)
+        int cap = copyDst->bufSize & 0x3fffffff;
+        if (cap < copySrc->bufSize) {
+            if (copyDst->bufSize >= 0)
                 ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(copyDst->faceVertices, cap);
-            int bufSize = copySrc->unk28;
+            int bufSize = copySrc->bufSize;
             copyDst->faceVertices =
                 ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&bufSize);
-            copyDst->unk2C = bufSize;
+            copyDst->bufSize = bufSize;
         }
     }
     {
         char* d = (char*)copyDst->faceVertices;
-        long long n = copySrc->unk28;
+        long long n = copySrc->bufSize;
         copyDst->unk28 = n;
         if (n > 0) {
             long long diff = copySrc->unk20 - d;
@@ -136,7 +136,7 @@ extern "C" char* sub_1410eb4e0(Struct_1410eb4e0_a1* copyDst /* src: GUESS (mediu
         }
     }
 
-    copyDst->reference = copySrc->unk40;
-    copyDst->transformIndex = copySrc->unk42;
+    copyDst->reference = copySrc->reference;
+    copyDst->transformIndex = copySrc->transformIndex;
     return (char*)copyDst;
 }

@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140cfd440_oldBlock) == 0xC, "Struct_140cfd440_oldBlo
 namespace {
 // Struct_140cfd440_newBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfd440_newBlock {
-    unsigned long long unk00;           // 00
+    unsigned long long length;           // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
@@ -64,7 +64,7 @@ extern "C" void sub_140cfd440(Struct_140cfe3d0* self, const char* str) {
         newBlock = (Struct_140cfd440_newBlock*)((void* (*)(void*, unsigned long long, int))(*(const GMemoryHeap_vtbl**)allocator)->Alloc_A)(allocator, len + 0x10, 0);
         ((char*)newBlock)[len + 0xc] = 0;
         newBlock->unk08 = 1;
-        newBlock->unk00 = len;
+        newBlock->length = len;
     }
     memcpy(&newBlock->unk0C, str, len);
     self->unk00 = (unsigned long long)((unsigned)self->unk00 & 3) | (unsigned long long)newBlock;

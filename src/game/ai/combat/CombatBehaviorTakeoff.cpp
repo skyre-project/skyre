@@ -28,7 +28,7 @@ namespace {
 // Struct_1408a93b0_playerCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a93b0_playerCtx {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* aiState;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a93b0_playerCtx) == 0x28, "Struct_1408a93b0_playerCtx layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1408a93b0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a93b0_threadData {
     unsigned char _pad_0[0x6A0];
-    Struct_1408a93b0_tlsCtx* unk6A0;  // 6A0
+    Struct_1408a93b0_tlsCtx* tlsContext;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a93b0_threadData) == 0x6A8, "Struct_1408a93b0_threadData layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1408a93b0_tlsCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a93b0_tlsCtx {
     unsigned char _pad_0[0x158];
-    Struct_1408a93b0_playerCtx* unk158;  // 158
+    Struct_1408a93b0_playerCtx* playerContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a93b0_tlsCtx) == 0x160, "Struct_1408a93b0_tlsCtx layout");
 }
@@ -52,11 +52,11 @@ namespace {
 // Struct_1408a93b0_aiState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408a93b0_aiState {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actor;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a93b0_aiState) == 0xD8, "Struct_1408a93b0_aiState layout");
 }
@@ -89,16 +89,16 @@ void CombatBehaviorTakeoff::Enter() {
     Rel r;  // src: GUESS (low) scope guard for holder release
     r.p = 0;
     Struct_1408a93b0_threadData* threadData = (Struct_1408a93b0_threadData*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium) TLS slot block
-    Struct_1408a93b0_tlsCtx* tlsCtx = threadData->unk6A0;  // src: GUESS (low) per-thread context
-    Struct_1408a93b0_playerCtx* playerCtx = tlsCtx->unk158;  // src: GUESS (low) context sub-object
-    Struct_1408a93b0_aiState* aiState = (Struct_1408a93b0_aiState*)playerCtx->unk20;  // src: GUESS (low) state object
+    Struct_1408a93b0_tlsCtx* tlsCtx = threadData->tlsContext;  // src: GUESS (low) per-thread context
+    Struct_1408a93b0_playerCtx* playerCtx = tlsCtx->playerContext;  // src: GUESS (low) context sub-object
+    Struct_1408a93b0_aiState* aiState = (Struct_1408a93b0_aiState*)playerCtx->aiState;  // src: GUESS (low) state object
     unsigned handleId;  // src: GUESS (medium) handle value
     Actor* actor;  // src: GUESS (medium) resolved actor
     if (aiState->unkC8 != 0) {
-        actor = (Actor*)aiState->unkD0;
+        actor = (Actor*)aiState->actor;
         handleId = 0;
     } else {
-        handleId = aiState->unk28;
+        handleId = aiState->handleId;
         actor = 0;
     }
     unsigned handle = handleId;  // src: GUESS (medium) copy passed by pointer to the getter

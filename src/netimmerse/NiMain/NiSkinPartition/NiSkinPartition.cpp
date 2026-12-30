@@ -98,7 +98,7 @@ namespace {
 struct Struct_140f07040_partitionData {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x40];
-    char* unk48;  // 48
+    char* geom;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f07040_partitionData) == 0x50, "Struct_140f07040_partitionData layout");
 }
@@ -123,7 +123,7 @@ struct Opaque_140f084c0_child;
 namespace {
 // Struct_140f084c0_ctxFirst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f084c0_ctxFirst {
-    Struct_140f084c0_firstVt* unk00;  // 00
+    Struct_140f084c0_firstVt* firstVt;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f084c0_ctxFirst) == 0x8, "Struct_140f084c0_ctxFirst layout");
 }
@@ -395,7 +395,7 @@ void NiSkinPartition::SaveBinary(NiStream* stream /* src: COMMONLIB (param a_str
         NiBinaryStream* outStr4 = stream->oStr;  // src: GUESS (low)
         written = (((int (*)(char*, char*, int, int*, int))outStr4->_writeFn))((char*)outStr4, (char*)partitionData, 8, &elemSize, 1);
         *(int*)&outStr4->_absoluteCurrentPos += written;
-        Struct_1404ab410* geom = (Struct_1404ab410*)partitionData->unk48;  // src: GUESS (low) nested buffer owner
+        Struct_1404ab410* geom = (Struct_1404ab410*)partitionData->geom;  // src: GUESS (low) nested buffer owner
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         Struct_140f07040_tmpBuf* tmpBuf = (Struct_140f07040_tmpBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 16, 0, 0);  // src: GUESS (low) 16-byte temp allocation
@@ -498,7 +498,7 @@ char NiSkinPartition::Render(void** ctx /* src: GUESS (low) */, unsigned int rec
     if (!g_NiSkinPartition_data[gateIdx * 3 + rec->unk42])
         return 0;
     Struct_140f084c0_ctxFirst* ctxFirst = (Struct_140f084c0_ctxFirst*)ctx[0];  // src: GUESS (low)
-    Struct_140f084c0_firstVt* firstVt = ctxFirst->unk00;  // src: GUESS (low)
+    Struct_140f084c0_firstVt* firstVt = ctxFirst->firstVt;  // src: GUESS (low)
     ((void (*)(void*, void*, void*, void*))(*(const NiBoneMatrixSetterI_vtbl**)ctxFirst)->SetupBoneMatrices)(ctxFirst, ((Struct_140f084c0_ctx_b*)((Struct_140f084c0_ctx*)ctx)->unk08)->unk130, rec, (char*)((Struct_140f084c0_ctx*)ctx)->unk08 + 0x7c);
     Struct_140f084c0_second* second = (Struct_140f084c0_second*)((Struct_140f084c0_ctx*)ctx)->unk08;  // src: GUESS (low)
     Struct_140f084c0_secondRefVt* secondVt = second->unk00;  // src: GUESS (low)

@@ -10,7 +10,7 @@ namespace {
 // Struct_140a8f900_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a8f900_target {
     void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    unsigned char type;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140a8f900_target) == 0x10, "Struct_140a8f900_target layout");
@@ -172,7 +172,7 @@ extern "C" bool sub_140a8f900(Json__CharReaderBuilder* builder /* src: GUESS (me
     }
 
     uint32_t resSize = 0;
-    int8_t type = target->unk08;
+    int8_t type = target->type;
     if (type < 0) {
         _wassert(L"false", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0xCBBu);
     } else if (type <= 5) {

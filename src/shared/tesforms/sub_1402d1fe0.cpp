@@ -20,11 +20,11 @@ namespace {
 struct Struct_1402d1fe0_obj {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int flags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
     Struct_1402d1fe0_unk20* unk20;  // 20
     unsigned char _pad_28[0x18];
-    long long unk40;  // 40
+    long long formType;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d1fe0_obj) == 0x48, "Struct_1402d1fe0_obj layout");
 }
@@ -41,7 +41,7 @@ extern "C" bool TESObjectREFR_IsProceduralWater(TESObjectREFR* self);  // 1402e3
 extern "C" long long sub_1402d1fe0(int** dispatch /* src: GUESS (low) */, Struct_14017bca0* formSlot /* src: GUESS (medium) */) {
     Struct_1402d1fe0_obj* obj = (Struct_1402d1fe0_obj*)formSlot->unk00;  // src: GUESS (medium)
     if (obj) {
-        long long formType = obj->unk40;  // src: GUESS (medium)
+        long long formType = obj->formType;  // src: GUESS (medium)
         bool isMatchingType = formType && (formType == pRoomMarker || formType == pBoundMarker || formType == pPortalMarker);  // src: GUESS (medium)
         int mode = **dispatch;  // src: GUESS (low)
         if (mode) {
@@ -58,7 +58,7 @@ extern "C" long long sub_1402d1fe0(int** dispatch /* src: GUESS (low) */, Struct
             }
             return 1;
         }
-        unsigned flags = obj->unk10;  // src: GUESS (medium)
+        unsigned flags = obj->flags;  // src: GUESS (medium)
         if ((flags & 0x800) == 0 && (flags & 0x20) == 0) {
             (*(void (**)(long long))(obj->unk00 + 0x488))((long long)obj);
             ModelLoader_QueueReference((void*)ModelLoader_pInstance, (TESObjectREFR*)formSlot->unk00, *dispatch[1], 0);

@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1412277d0_self) == 0x18, "Struct_1412277d0_self layo
 namespace {
 // Struct_1412277d0_aNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412277d0_aNode {
-    void* unk00;  // 00
+    void* endNode;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412277d0_aNode) == 0x8, "Struct_1412277d0_aNode layout");
 }
@@ -71,10 +71,10 @@ struct Struct_1412277d0_path {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* nodes;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x70];
-    int unk88;                          // 88
-    int unk8C;                          // 8C
+    int startIndex;                          // 88  src: GUESS (low)
+    int endIndex;                          // 8C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412277d0_path) == 0x90, "Struct_1412277d0_path layout");
 }
@@ -213,32 +213,32 @@ void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(Opaque_1412277
             BSPathingSolution_GetPrevAndNextNodeIndex((void*)self->movementState, t, &idxA, &idxB);
             int edgeKind = 2;  // src: GUESS (medium)
             Struct_1412277d0_path* path = (Struct_1412277d0_path*)self->movementState;  // src: GUESS (medium)
-            int startIdx = path->unk88;  // src: GUESS (medium)
-            int endIdx = path->unk8C;  // src: GUESS (medium)
+            int startIdx = path->startIndex;  // src: GUESS (medium)
+            int endIdx = path->endIndex;  // src: GUESS (medium)
             if (startIdx != -1 && endIdx != -1 && idxA >= startIdx) {
                 if (idxB == endIdx + 1)
                     edgeKind = 1;
                 else if (idxB <= endIdx)
                     edgeKind = 0;
             }
-            char* nodes = (char*)&path->unk10;  // src: GUESS (low)
+            char* nodes = (char*)&path->nodes;  // src: GUESS (low)
             if (path->unk08 >= 0)
-                nodes = (char*)path->unk10;
+                nodes = (char*)path->nodes;
             Struct_1412277d0_aNode* aNode = (Struct_1412277d0_aNode*)BSPathingLocation_GetCell((char*)ARRAY_ELEMENT(Struct_1412277d0_nodes2_el, nodes, (unsigned)idxA));  // src: GUESS (low)
             Struct_1412277d0_path* path2 = (Struct_1412277d0_path*)self->movementState;  // src: GUESS (low)
-            char* nodes2 = (char*)&path2->unk10;  // src: GUESS (low)
+            char* nodes2 = (char*)&path2->nodes;  // src: GUESS (low)
             if (path2->unk08 >= 0)
-                nodes2 = (char*)path2->unk10;
+                nodes2 = (char*)path2->nodes;
             Struct_1412277d0_aNode* bNode = (Struct_1412277d0_aNode*)BSPathingLocation_GetCell((char*)ARRAY_ELEMENT(Struct_1412277d0_nodes2_el, nodes2, (unsigned)idxB));  // src: GUESS (low)
-            if (!fromNode->unk00 || !aNode->unk00 || !bNode->unk00 || !vc50(fromNode->unk00, aNode) || !vc50(fromNode->unk00, bNode)) {
+            if (!fromNode->endNode || !aNode->endNode || !bNode->endNode || !vc50(fromNode->endNode, aNode) || !vc50(fromNode->endNode, bNode)) {
                 *outClass = 3;
             } else {
                 int kind = edgeKind - 1;  // src: GUESS (low)
                 void* endNode = 0;  // src: GUESS (low)
                 if (kind == 0)
-                    endNode = bNode->unk00;
+                    endNode = bNode->endNode;
                 else if (kind == 1)
-                    endNode = fromNode->unk00;
+                    endNode = fromNode->endNode;
                 if (endNode && vc40(endNode))
                     *outClass = 3;
             }

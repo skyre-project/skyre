@@ -10,7 +10,7 @@ struct Struct_140b144d0_a2 {
     float unk10;  // 10
     unsigned char _pad_14[0xC];
     unsigned int unk20;                 // 20
-    unsigned char unk24;                // 24
+    unsigned char isTargetInsideLimitCone;                // 24  src: GUESS (medium)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_140b144d0_a2) == 0x28, "Struct_140b144d0_a2 layout");
@@ -53,7 +53,7 @@ void hkbLookAtModifier::getInternalState_140b144d0(void* object__p) {
     Struct_140b144d0_a2* object /* src: GUESS (low) */ = (Struct_140b144d0_a2*)object__p;
     _mm_store_ps(&object->unk10, _mm_load_ps((const float*)&this->lookAtLastTargetWS));
     object->unk20 = *(const uint32_t*)&this->lookAtWeight;
-    object->unk24 = this->isTargetInsideLimitCone;
+    object->isTargetInsideLimitCone = this->isTargetInsideLimitCone;
 }
 
 // sub_140b14500  name: hkbLookAtModifier::setInternalState  // src: LE_MAP (?setInternalState@hkbLookAtModifier@@UAEXABVhkReferencedObject@@@Z, matched by vtable slot 0x10 of hkbLookAtModifier)

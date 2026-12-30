@@ -6,8 +6,8 @@
 namespace {
 // Struct_141034120_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141034120_block {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char endpointAByte;                // 00  src: GUESS (low)
+    unsigned char endpointBByte;                // 01  src: GUESS (low)
     unsigned char unk02;                // 02
     unsigned char unk03;                // 03
     unsigned char unk04;                // 04
@@ -34,8 +34,8 @@ __forceinline void SetAlpha(__m128& dst, float a) {
 extern "C" void sub_141034120(__m128* outPixels, const Struct_141034120_block* block) {
     DirectX_DecodeBC1(outPixels, (const uint8_t*)block + 8);
 
-    uint8_t endpointAByte = block->unk00;
-    uint8_t endpointBByte = block->unk01;
+    uint8_t endpointAByte = block->endpointAByte;
+    uint8_t endpointBByte = block->endpointBByte;
     float endpointA = endpointAByte;
     float endpointB = endpointBByte;
 

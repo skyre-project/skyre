@@ -35,7 +35,7 @@ namespace {
 // Struct_141083970_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141083970_owner {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* hook;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141083970_owner) == 0x438, "Struct_141083970_owner layout");
 }
@@ -53,14 +53,14 @@ extern "C" void sub_141083970(bhkRefObject* self /* src: GUESS (high) */, Struct
         if (data) {
             Struct_141083970_owner* owner = (Struct_141083970_owner*)(*(void* (**)(char*))(*(char**)self + 0x140))((char*)self);  // src: GUESS (medium)
             if (owner) {
-                Opaque_141083970_hook* hook = (Opaque_141083970_hook*)owner->unk430;  // src: GUESS (medium)
+                Opaque_141083970_hook* hook = (Opaque_141083970_hook*)owner->hook;  // src: GUESS (medium)
                 if (hook)
                     bhkWorld_LockForRead((char*)hook);
             }
             __m128 block0 = _mm_loadu_ps(&data->unkF0);  // src: GUESS (medium)
             __m128 block1 = _mm_loadu_ps(&data->unk100);  // src: GUESS (medium)
             if (owner) {
-                Opaque_141083970_hook* hook2 = (Opaque_141083970_hook*)owner->unk430;  // src: GUESS (medium)
+                Opaque_141083970_hook* hook2 = (Opaque_141083970_hook*)owner->hook;  // src: GUESS (medium)
                 if (hook2)
                     bhkWorld_UnlockForRead((char*)hook2);
             }

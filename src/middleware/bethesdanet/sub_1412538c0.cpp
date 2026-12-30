@@ -14,7 +14,7 @@ namespace {
 // Struct_1412538c0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412538c0_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* pendingCallback;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412538c0_a3) == 0x40, "Struct_1412538c0_a3 layout");
 }
@@ -35,7 +35,7 @@ extern "C" long long sub_1412538c0(Struct_1412538c0_a1* platform /* src: GUESS (
             slf_local_t1& callbackResult = *reinterpret_cast<slf_local_t1*>(slf_local + 0x8 + 0x38);
             static_assert(sizeof(slf_local_t1) <= 0x8, "splitlocal_fix: callbackResult overruns its retail slot");
             callbackResult = 0;
-            char* p = callback->unk38;
+            char* p = callback->pendingCallback;
             if (p) {
                 callbackResult = (*(long long (**)(void*, void*))(*(char**)p + 0))(p, local);
                 c = platform->unk38;
@@ -43,10 +43,10 @@ extern "C" long long sub_1412538c0(Struct_1412538c0_a1* platform /* src: GUESS (
             status = BSPlatform_Account_QuickCreate(c, accountName, local);
         }
     }
-    char* pendingCallback = callback->unk38;
+    char* pendingCallback = callback->pendingCallback;
     if (pendingCallback) {
         (*(void (**)(void*, bool))(*(char**)pendingCallback + 0x20))(pendingCallback, pendingCallback != (char*)callback);
-        callback->unk38 = 0;
+        callback->pendingCallback = 0;
     }
     return status;
 }

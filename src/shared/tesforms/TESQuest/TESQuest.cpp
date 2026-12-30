@@ -206,7 +206,7 @@ namespace {
 // Struct_1403d1230_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d1230_it {
     unsigned char _pad_0[0x8];
-    Struct_1403d1230_list* unk08;       // 08
+    Struct_1403d1230_list* list;       // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1403d1230_it) == 0x18, "Struct_1403d1230_it layout");
@@ -216,7 +216,7 @@ namespace {
 // Struct_1403d1230_arr: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1403d1230_arr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403d1230_arr) == 0x18, "Struct_1403d1230_arr layout");
@@ -360,7 +360,7 @@ namespace {
 // Struct_1403d9200_v50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d9200_v50 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char baseKind;  // 1A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d9200_v50) == 0x1B, "Struct_1403d9200_v50 layout");
 }
@@ -428,7 +428,7 @@ struct Struct_1403d9200_v103 {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x2C];
-    Struct_1403d9200_v50* unk40;  // 40
+    Struct_1403d9200_v50* baseDef;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d9200_v103) == 0x48, "Struct_1403d9200_v103 layout");
 }
@@ -447,7 +447,7 @@ namespace {
 // Struct_1403ce9d0_last: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ce9d0_last {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ce9d0_last) == 0x10, "Struct_1403ce9d0_last layout");
 }
@@ -457,7 +457,7 @@ namespace {
 struct Struct_1403d1230_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int listCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403d1230_list) == 0x18, "Struct_1403d1230_list layout");
@@ -477,9 +477,9 @@ namespace {
 // Struct_1403d9200_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d9200_e {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int index;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d9200_e) == 0x18, "Struct_1403d9200_e layout");
 }
@@ -1447,10 +1447,10 @@ bool TESQuest::Load(TESFile* mod) {
                         Struct_1403ce9d0_last* n = (Struct_1403ce9d0_last*)mmAlloc(0x10);
                         if (n) {
                             n->unk00 = logEntry;
-                            n->unk08 = 0;
-                            last->unk08 = n;
+                            n->next = 0;
+                            last->next = n;
                         } else {
-                            last->unk08 = 0;
+                            last->next = 0;
                         }
                     } else {
                         last->unk00 = logEntry;
@@ -1788,7 +1788,7 @@ short TESQuest::ResetQuest() {
             do {
                 char* stageData = (char*)stageNode->unk00;  // src: GUESS (low)
                 if (stageData) stageData[2] &= ~1u;
-                stageNode = (Struct_1403ce9d0_last*)stageNode->unk08;
+                stageNode = (Struct_1403ce9d0_last*)stageNode->next;
             } while (stageNode);
         }
     }
@@ -1801,7 +1801,7 @@ short TESQuest::ResetQuest() {
                 Struct_1403d1230_waitData* waitData = (Struct_1403d1230_waitData*)waitNode->unk00;  // src: GUESS (low)
                 if (!waitData) break;
                 waitData->unk1F = 0;
-                waitNode = (Struct_1403ce9d0_last*)waitNode->unk08;
+                waitNode = (Struct_1403ce9d0_last*)waitNode->next;
             } while (waitNode);
         }
     }
@@ -1831,9 +1831,9 @@ short TESQuest::ResetQuest() {
             }
             if ((char*)it != itBegin) {
                 do {
-                    Struct_1403d1230_list* list = it->unk08;  // src: GUESS (low)
+                    Struct_1403d1230_list* list = it->list;  // src: GUESS (low)
                     if (list) {
-                        unsigned int listCount = list->unk10;  // src: GUESS (low)
+                        unsigned int listCount = list->listCount;  // src: GUESS (low)
                         if (listCount) {
                             void** item = (void**)list->unk00;  // src: GUESS (low)
                             void** listEnd = item + listCount;  // src: GUESS (low)
@@ -1855,7 +1855,7 @@ short TESQuest::ResetQuest() {
         int arrCount = 6;  // src: GUESS (medium)
         do {
             if (arr) {
-                unsigned int entryCount = arr->unk10;  // src: GUESS (low)
+                unsigned int entryCount = arr->entryCount;  // src: GUESS (low)
                 if (entryCount) {
                     void** entry = *(void***)arr;  // src: GUESS (low)
                     void** entryEnd = entry + entryCount;  // src: GUESS (low)
@@ -2356,17 +2356,17 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
                 BSCRC32_CRC_8Bytes(&hashCode, (unsigned long long)slotObj);
                 if (g_BGSRefAlias_KillSDM_ptr) {
                     Struct_1403d9200_e* e = &((Struct_1403d9200_e*)g_BGSRefAlias_KillSDM_ptr)[(hashCode & (g_BGSRefAlias_KillSDM_qword - 1))];
-                    if (e->unk10) {
+                    if (e->next) {
                         bool found = true;  // src: GUESS (medium) (bucket search hit)
                         while ((char*)e->unk00 != (char*)slotObj) {
-                            e = (Struct_1403d9200_e*)e->unk10;
+                            e = (Struct_1403d9200_e*)e->next;
                             if ((char*)e == g_BGSLocAlias_dtor_92450_pScatterEntry) {
                                 found = false;
                                 break;
                             }
                         }
                         if (found) {
-                            oldIndex = e->unk08;
+                            oldIndex = e->index;
                             newIndex = oldIndex;
                         }
                     }
@@ -2450,9 +2450,9 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
                     TESObjectREFR* sourceObj = lookedRec;  // src: GUESS (medium) (placed reference)
                     if (sourceObj && !(sourceObj->formFlags & 0x4000)) {
                         Struct_1403d9200_v50* baseDef = (Struct_1403d9200_v50*)(targetSlot->fillType == 4 ? (*(unsigned long long*)&targetSlot->fillData) : 0);
-                        unsigned char baseKind = baseDef->unk1A;
+                        unsigned char baseKind = baseDef->baseKind;
                         if (baseKind == 0x35 || baseKind == 0x2C)
-                            baseDef = placedCopy->unk40;
+                            baseDef = placedCopy->baseDef;
                         if (baseDef) {
                             char* areaHolder = (char*)sourceObj->parentCell;  // src: GUESS (high) (parent cell of reference)
                             TESDataHandler* dataMgr = g_pTESDataHandler;
@@ -2696,7 +2696,7 @@ void TESQuest::UpdateSortedItemEffects() {
         Struct_1403ce9d0_last* node = (Struct_1403ce9d0_last*)&mgr->files;  // src: GUESS (medium)
         if (node) {
             do {
-                Struct_1403ce9d0_last* next = (Struct_1403ce9d0_last*)node->unk08;  // src: GUESS (medium)
+                Struct_1403ce9d0_last* next = (Struct_1403ce9d0_last*)node->next;  // src: GUESS (medium)
                 if (!next && !node->unk00)
                     break;
                 char* item = (char*)node->unk00;  // src: GUESS (medium)

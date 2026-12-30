@@ -30,7 +30,7 @@ struct Struct_14161caa0_obj {
     unsigned char _pad_70[0x1C];
     unsigned char unk8C;  // 8C
     unsigned char _pad_8D[0x4B];
-    unsigned long long unkD8;  // D8
+    unsigned long long drawTarget;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161caa0_obj) == 0xE0, "Struct_14161caa0_obj layout");
 }
@@ -104,9 +104,9 @@ struct Struct_14161ce30_layoutElem {
     Struct_14161ce30_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
     float unk0C;                        // 0C
-    float unk10;                        // 10
+    float topY;                        // 10  src: GUESS (low)
     float unk14;                        // 14
-    float unk18;                        // 18
+    float bottomY;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14161ce30_layoutElem) == 0x20, "Struct_14161ce30_layoutElem layout");
@@ -385,14 +385,14 @@ void FilterSideBar::UpdateChildren() {
         void (*fn)(char*) = *(void (**)(char*))(vtbl + 0x10);  // src: GUESS (medium) virtual slot 2
         if (vtbl == vtbl_141b599b8) {
             if (obj->unk68 > 0) {
-                if (obj->unkD8 == 0) {
+                if (obj->drawTarget == 0) {
                     (*(void (**)(char*))(vtbl + 0x70))((char*)obj);
                 }
             }
-            if (obj->unkD8 != 0 && obj->unk08 != 0) {
+            if (obj->drawTarget != 0 && obj->unk08 != 0) {
                 PushMenuViewport(obj->unk20);
                 GFxDrawTextManager_SetDisplayState();
-                void* drawTarget = (void*)obj->unkD8;  // src: GUESS (low) nested object
+                void* drawTarget = (void*)obj->drawTarget;  // src: GUESS (low) nested object
                 (*(void (**)(void*))(*(char**)drawTarget + 0x110))(drawTarget);
                 int state = g_MenuManager_UpdateViewportLayout_int_5;  // src: GUESS (low) pending action code
                 if (state != 0) {
@@ -422,14 +422,14 @@ void FilterSideBar::UpdateChildren() {
         void (*fn)(char*) = *(void (**)(char*))(vtbl + 0x10);  // src: GUESS (medium) virtual slot 2
         if (vtbl == vtbl_141b599b8) {
             if (obj->unk68 > 0) {
-                if (obj->unkD8 == 0) {
+                if (obj->drawTarget == 0) {
                     (*(void (**)(char*))(vtbl + 0x70))((char*)obj);
                 }
             }
-            if (obj->unkD8 != 0 && obj->unk08 != 0) {
+            if (obj->drawTarget != 0 && obj->unk08 != 0) {
                 PushMenuViewport(obj->unk20);
                 GFxDrawTextManager_SetDisplayState();
-                void* drawTarget = (void*)obj->unkD8;  // src: GUESS (low) nested object
+                void* drawTarget = (void*)obj->drawTarget;  // src: GUESS (low) nested object
                 (*(void (**)(void*))(*(char**)drawTarget + 0x110))(drawTarget);
                 int state = g_MenuManager_UpdateViewportLayout_int_5;  // src: GUESS (low) pending action code
                 if (state != 0) {
@@ -558,8 +558,8 @@ void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
 
     // Default-vtable elements get the rect written directly; others go through their virtual.
     if ((char*)layoutElem->unk00 == vtbl_141b59880) {
-        layoutElem->unk10 = topY;
-        layoutElem->unk18 = bottomY;
+        layoutElem->topY = topY;
+        layoutElem->bottomY = bottomY;
         layoutElem->unk0C = 30.0f;
         layoutElem->unk14 = 990.0f;
     } else {

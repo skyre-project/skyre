@@ -16,7 +16,7 @@ namespace {
 // Struct_14021e990_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021e990_base {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -37,7 +37,7 @@ struct ArrGuard {
 extern "C" void sub_14021e990(ScrapArray* scrapArr /* src: GUESS (medium) */) {
     ArrGuard g{scrapArr};
     Struct_14021e990_base* base = (Struct_14021e990_base*)g.p;  // src: GUESS (low)
-    void** entries = (void**)base->unk08;  // src: GUESS (medium)
+    void** entries = (void**)base->entries;  // src: GUESS (medium)
     unsigned int* count = (unsigned int*)&base->unk18;  // src: GUESS (medium)
     if (entries) {
         if (*count) {

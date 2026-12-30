@@ -24,16 +24,16 @@ namespace {
 // Struct_140f9a4d0_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f9a4d0_d {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int fNumKeys;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    int unk20;                          // 20
+    void* fKeys;                        // 18  src: GUESS (low)
+    int fKeyType;                          // 20  src: GUESS (low)
     unsigned char unk24;                // 24
     unsigned char _pad_25[0x3];
-    int unk28;  // 28
+    int bNumKeys;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* bKeys;                        // 30  src: GUESS (low)
+    int bKeyType;                          // 38  src: GUESS (low)
     unsigned char unk3C;                // 3C
     unsigned char _pad_3D[0x3];
 };
@@ -159,9 +159,9 @@ void NiPSysEmitterCtlr::LinkObject(NiStream* stream) {
         Struct_140f9a4d0_d* d = (Struct_140f9a4d0_d*)spData.p;
         if (d) {
             FloatInterp* fInterp = new FloatInterp();
-            int fNumKeys = d->unk10;
-            int fKeyType = d->unk20;
-            Opaque_140f9a4d0_fKeys* fKeys = (Opaque_140f9a4d0_fKeys*)d->unk18;
+            int fNumKeys = d->fNumKeys;
+            int fKeyType = d->fKeyType;
+            Opaque_140f9a4d0_fKeys* fKeys = (Opaque_140f9a4d0_fKeys*)d->fKeys;
             if (fNumKeys) {
                 if (!fInterp->data) {
                     FloatDataObj* fd = new FloatDataObj();
@@ -173,16 +173,16 @@ void NiPSysEmitterCtlr::LinkObject(NiStream* stream) {
                 if (fInterp->data)
                     NiFloatData_ReplaceAnim((char*)fInterp->data, nullptr, 0, 0);
             }
-            d->unk10 = 0;
-            d->unk18 = nullptr;
-            d->unk20 = 0;
+            d->fNumKeys = 0;
+            d->fKeys = nullptr;
+            d->fKeyType = 0;
             d->unk24 = 0;
             this->SetInterpolator((NiInterpolator*)fInterp, 0);
 
             BoolInterp* bInterp = new BoolInterp();
-            int bNumKeys = d->unk28;
-            int bKeyType = d->unk38;
-            Opaque_140f9a4d0_bKeys* bKeys = (Opaque_140f9a4d0_bKeys*)d->unk30;
+            int bNumKeys = d->bNumKeys;
+            int bKeyType = d->bKeyType;
+            Opaque_140f9a4d0_bKeys* bKeys = (Opaque_140f9a4d0_bKeys*)d->bKeys;
             if (bNumKeys) {
                 if (!bInterp->data) {
                     BoolDataObj* bd = new BoolDataObj();
@@ -194,8 +194,8 @@ void NiPSysEmitterCtlr::LinkObject(NiStream* stream) {
                 if (bInterp->data)
                     NiBoolData_ReplaceAnim((char*)bInterp->data, nullptr, 0, 0);
             }
-            d->unk28 = 0;
-            d->unk30 = nullptr;
+            d->bNumKeys = 0;
+            d->bKeys = nullptr;
             d->unk3C = 0;
             this->SetInterpolator((NiInterpolator*)bInterp, 1);
         }

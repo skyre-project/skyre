@@ -15,15 +15,15 @@ struct Struct_14045ab50_manager {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x1800];
-    void* unk1820;  // 1820
+    void* bucketArray;  // 1820  src: GUESS (low)
 };
 }
 namespace {
 // Struct_14045ab50_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045ab50_entry {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* handler;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 }
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
@@ -38,16 +38,16 @@ void BGSProcedureTreeExecStateFactory::DestroySafe(BGSTypedItem* self) {
     Struct_14045ab50_manager* manager = (Struct_14045ab50_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (singleton map owner)
     unsigned keyHash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&keyHash, *key);
-    char* bucketArray = (char*)manager->unk1820;  // src: GUESS (medium)
+    char* bucketArray = (char*)manager->bucketArray;  // src: GUESS (medium)
     if (bucketArray) {
         // Bucket index is hash masked by (bucket count - 1), so the count is a power of two.
         Struct_14045ab50_entry* entry = ARRAY_ELEMENT(Struct_14045ab50_entry, bucketArray, (keyHash & (manager->unk0C - 1)));  // src: GUESS (medium)
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != *key) {
-                entry = (Struct_14045ab50_entry*)entry->unk10;
+                entry = (Struct_14045ab50_entry*)entry->next;
                 if ((char*)entry == (char*)manager->unk18) return;  // reached the sentinel: key not present
             }
-            BSTDerivedCreator* handler = (BSTDerivedCreator*)entry->unk08;  // src: GUESS (medium)
+            BSTDerivedCreator* handler = (BSTDerivedCreator*)entry->handler;  // src: GUESS (medium)
             if (handler)
                 handler->Destroy(self);
         }

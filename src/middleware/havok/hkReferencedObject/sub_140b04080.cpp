@@ -5,7 +5,7 @@ namespace {
 // Struct_140b04080_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b04080_a1 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* gen;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b04080_a1) == 0x58, "Struct_140b04080_a1 layout");
 }
@@ -17,8 +17,8 @@ extern "C" void sub_140b04080(Struct_140b04080_a1* self, char* gen /* src: GUESS
     char* unk50;
     if (gen)
         hkReferencedObject_AddReference(gen);
-    unk50 = self->unk50;
+    unk50 = self->gen;
     if (unk50)
         hkReferencedObject_RemoveReference((RefObj*)unk50);
-    self->unk50 = gen;
+    self->gen = gen;
 }

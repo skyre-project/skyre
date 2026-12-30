@@ -67,7 +67,7 @@ namespace {
 // Struct_1401b3d80_hits: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b3d80_hits {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int count;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
 };
 static_assert(sizeof(Struct_1401b3d80_hits) == 0x10, "Struct_1401b3d80_hits layout");
@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_1401b3d80_hits) == 0x10, "Struct_1401b3d80_hits layo
 namespace {
 // Struct_1401b3d80_collector: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b3d80_collector {
-    unsigned long long unk00;           // 00
+    unsigned long long hits;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -134,20 +134,20 @@ extern "C" undefined8 sub_1401b3d80(Struct_1401b3d80_collector* collector /* src
                         byte kind = node->unk160;  // src: GUESS (medium)
                         if (kind != 5) {
                             B32 bounds = *(B32*)node->unk230;  // src: GUESS (medium)
-                            Struct_1401b3d80_hits* hits = (Struct_1401b3d80_hits*)collector->unk00;  // src: GUESS (medium)
-                            uint count = hits->unk08;  // src: GUESS (medium)
+                            Struct_1401b3d80_hits* hits = (Struct_1401b3d80_hits*)collector->hits;  // src: GUESS (medium)
+                            uint count = hits->count;  // src: GUESS (medium)
                             if (count == ((uint)hits->unk0C & 0x3fffffff)) {
                                 hkArrayUtil_reserveMore(&obj_1420bce08, ((longlong*)hits), 0x30);
-                                count = hits->unk08;
+                                count = hits->count;
                             }
                             undefined8* entry = (undefined8*)((longlong)(int)count * 0x30 + (longlong)hits->unk00);  // src: GUESS (medium)
                             if (entry != 0) {
                                 *(B32*)entry = bounds;
                                 ((Struct_1401b3d80_entry*)entry)->unk20 = kind;
                                 entry[5] = (undefined8)node;
-                                count = hits->unk08;
+                                count = hits->count;
                             }
-                            hits->unk08 = count + 1;
+                            hits->count = count + 1;
                         }
                     }
                     i = i + 1;

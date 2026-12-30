@@ -16,7 +16,7 @@ namespace {
 // Struct_141468250_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141468250_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long state;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141468250_a1) == 0x10, "Struct_141468250_a1 layout");
 }
@@ -99,10 +99,10 @@ struct MovedHandle {
 extern "C" void sub_141468250(Struct_141468250_a1* self /* src: GUESS (medium) */, long long* payload /* src: GUESS (medium) */) {
     Payload240 p(payload);
 
-    Struct_141468250_v_sub* v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->unk08)->unk58;
+    Struct_141468250_v_sub* v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->state)->unk58;
     v_sub->unk78 = p.f0;
 
-    v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->unk08)->unk58;
+    v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->state)->unk58;
     v_sub->unk88 = p.f10;
 
     const char* str_ptr = p.v14;
@@ -111,17 +111,17 @@ extern "C" void sub_141468250(Struct_141468250_a1* self /* src: GUESS (medium) *
 
     {
         TempStr ts(str_ptr);
-        v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->unk08)->unk58;
+        v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->state)->unk58;
         FixedString_FixedString_Copy_627a0((long long)&v_sub->unk90, (long long)ts.buf);
     }
 
-    Struct_141468250_v5* state = (Struct_141468250_v5*)self->unk08;
+    Struct_141468250_v5* state = (Struct_141468250_v5*)self->state;
     {
         MovedHandle mh;
         mh.ptr = state->unk58;
         mh.dtor = (void (*)(long long))state->unk60;
         state->unk58 = 0;
         state->unk60 = 0;
-        bnet_JobQueueSet_Push_dd9e0((char**)(self->unk08 + 0x50), &mh.ptr);
+        bnet_JobQueueSet_Push_dd9e0((char**)(self->state + 0x50), &mh.ptr);
     }
 }

@@ -14,7 +14,7 @@ struct Struct_1411f2c00_self {
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -53,7 +53,7 @@ extern "C" bool sub_1411f2c00(Struct_1411f2c00_self* self, Opaque_1411f2c00_out*
     unsigned* lock = &self->unk28;  // src: GUESS (high) lock at +0x28 passed to acquire and release
     LockRelease guard = {lock};  // src: GUESS (low)
     BSRecursiveLock_Lock(lock, 0);
-    int count = self->unk20;  // src: GUESS (medium) element count at +0x20
+    int count = self->count;  // src: GUESS (medium) element count at +0x20
     bool hasItems = count != 0;  // src: GUESS (medium) return flag: container non-empty
     if (count) {
         char* srcPtr = (char*)&self->unk10;  // src: GUESS (low) inline storage at +0x10

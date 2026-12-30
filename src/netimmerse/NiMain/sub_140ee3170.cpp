@@ -8,7 +8,7 @@ namespace {
 // Struct_140ee3170_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee3170_self {
     unsigned char _pad_0[0x2A0];
-    void* unk2A0;  // 2A0
+    void* stream;  // 2A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee3170_self) == 0x2A8, "Struct_140ee3170_self layout");
 }
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140ee3170_stream) == 0x20, "Struct_140ee3170_stream 
 }
 
 extern "C" int sub_140ee3170(Struct_140ee3170_self* self /* src: GUESS (high) */, Opaque_140ee3170_buffer* buffer /* src: GUESS (low) */) {
-    Struct_140ee3170_stream* stream = (Struct_140ee3170_stream*)self->unk2A0;  // src: GUESS (low)
+    Struct_140ee3170_stream* stream = (Struct_140ee3170_stream*)self->stream;  // src: GUESS (low)
     int size = 4;  // src: GUESS (low)
     int bytesRead = ((int (*)(void*, void*, int, int*, int))stream->unk18)(stream, buffer, 4, &size, 1);  // src: GUESS (medium)
     stream->unk08 += bytesRead;  // running byte total on the stream

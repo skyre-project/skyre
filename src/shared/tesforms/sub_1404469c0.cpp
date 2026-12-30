@@ -19,7 +19,7 @@ namespace {
 // Struct_1404469c0_recordBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404469c0_recordBase {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -63,10 +63,10 @@ extern "C" char* sub_1404469c0(clib::BSTScatterTable* table /* src: GUESS (mediu
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     recordBase->unk18 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
-    Struct_1404469c0_records* records = (Struct_1404469c0_records*)ScrapHeap_Allocate((ScrapHeap*)recordBase->unk18, 0x18ULL * recordBase->unk04, 8);  // src: GUESS (medium)
+    Struct_1404469c0_records* records = (Struct_1404469c0_records*)ScrapHeap_Allocate((ScrapHeap*)recordBase->unk18, 0x18ULL * recordBase->count, 8);  // src: GUESS (medium)
     recordBase->unk20 = &records->unk00;
     if (records) {
-        int count = recordBase->unk04;  // src: GUESS (medium)
+        int count = recordBase->count;  // src: GUESS (medium)
         if (count) {
             // zero the first qword of each 24-byte record
             char* cursor = (char*)&records->unk10;  // src: GUESS (medium)

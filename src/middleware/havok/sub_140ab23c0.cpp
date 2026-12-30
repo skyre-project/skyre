@@ -17,7 +17,7 @@ namespace {
 // Struct_140ab23c0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab23c0_v6 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     Struct_140ab23c0_unk28_el* unk28;   // 28
     int unk30;                          // 30
@@ -39,7 +39,7 @@ extern "C" int sub_140ab23c0(Struct_140ab23c0_v6* self, int memberIndex, void** 
         sum += unk08->unk30;
         if (sum >= 0)
             break;
-        unk08 = (Struct_140ab23c0_v6*)unk08->unk08;
+        unk08 = (Struct_140ab23c0_v6*)unk08->next;
         if (!unk08)
             return 1;
     }

@@ -25,7 +25,7 @@ struct Struct_14149a590_self {
     unsigned char _pad_64[0x10];
     unsigned int unk74;  // 74
     unsigned char _pad_78[0x18];
-    void* unk90;  // 90
+    void* entries;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14149a590_self) == 0x98, "Struct_14149a590_self layout");
 }
@@ -35,7 +35,7 @@ extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199
 extern "C" unsigned int sub_14149a590(Struct_14149a590_self* self /* src: GUESS (medium) */) {
     Opaque_14149a590_lockGuard* lockGuard = 0;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->unk60);
-    char* entries = (char*)self->unk90;  // src: GUESS (medium)
+    char* entries = (char*)self->entries;  // src: GUESS (medium)
     unsigned int total = 0;  // src: GUESS (medium)
     Struct_14149a590_cur* cur = 0;  // src: GUESS (medium)
     char* end = 0;  // src: GUESS (medium)

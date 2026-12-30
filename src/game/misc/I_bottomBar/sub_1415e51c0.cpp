@@ -6,7 +6,7 @@
 namespace {
 // Struct_1415e51c0_elemPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e51c0_elemPtr {
-    void* unk00;                        // 00
+    void* elemForm;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -19,7 +19,7 @@ struct Struct_1415e51c0_elemForm {
     unsigned char _pad_0[0x50];
     int unk50;  // 50
     unsigned char _pad_54[0x14];
-    void* unk68;  // 68
+    void* nameStringObj;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e51c0_elemForm) == 0x70, "Struct_1415e51c0_elemForm layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1415e51c0_nameStringObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e51c0_nameStringObj {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* nameCStr;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x10];
     unsigned long long unk70;  // 70
 };
@@ -39,7 +39,7 @@ namespace {
 // Struct_1415e51c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e51c0_self {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* ownerSubList;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
     unsigned int unk88;  // 88
     unsigned char _pad_8C[0x4];
@@ -63,7 +63,7 @@ extern "C" char sub_1415e51c0(Struct_1415e51c0_self* self /* src: GUESS (medium)
     if (self->unk88 == 0)
         return 0;
     for (;;) {
-        ownerSubList = (char*)self->unk78;
+        ownerSubList = (char*)self->ownerSubList;
         listByteOffset = 8 * listIndex;
         elemIndex = 0;
         if ((unsigned int)((*(long long*)(*(char**)(ownerSubList + listByteOffset) + 0x60) - *(long long*)(*(char**)(ownerSubList + listByteOffset) + 0x58)) >> 3)) {
@@ -71,14 +71,14 @@ extern "C" char sub_1415e51c0(Struct_1415e51c0_self* self /* src: GUESS (medium)
                 elemPtr = (Struct_1415e51c0_elemPtr*)(*(char* (**)(void*, unsigned int))(*(char**)(*(char**)(ownerSubList + listByteOffset)) + 0xe0))(*(char**)(ownerSubList + listByteOffset), elemIndex);
                 matchedElem = elemPtr;
                 if (elemPtr) {
-                    elemForm = (Struct_1415e51c0_elemForm*)elemPtr->unk00;
+                    elemForm = (Struct_1415e51c0_elemForm*)elemPtr->elemForm;
                     if (elemForm) {
                         if (elemForm->unk50 == 1) {
-                            nameStringObj = (Struct_1415e51c0_nameStringObj*)elemForm->unk68;
+                            nameStringObj = (Struct_1415e51c0_nameStringObj*)elemForm->nameStringObj;
                             if (nameStringObj) {
-                                nameCStr = (char*)&nameStringObj->unk58;
+                                nameCStr = (char*)&nameStringObj->nameCStr;
                                 if (nameStringObj->unk70 >= 0x10u)
-                                    nameCStr = (const char*)nameStringObj->unk58;
+                                    nameCStr = (const char*)nameStringObj->nameCStr;
                             } else {
                                 nameCStr = str_Empty_19;
                             }
@@ -87,7 +87,7 @@ extern "C" char sub_1415e51c0(Struct_1415e51c0_self* self /* src: GUESS (medium)
                         }
                     }
                 }
-                ownerSubList = (char*)self->unk78;
+                ownerSubList = (char*)self->ownerSubList;
                 if (++elemIndex >= (unsigned int)((*(long long*)(*(char**)(ownerSubList + listByteOffset) + 0x60) - *(long long*)(*(char**)(ownerSubList + listByteOffset) + 0x58)) >> 3))
                     break;
             }

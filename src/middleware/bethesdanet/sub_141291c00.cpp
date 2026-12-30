@@ -9,8 +9,8 @@ namespace {
 struct Struct_141291c00_a1 {
     unsigned char _pad_0[0x28];
     char* unk28;                        // 28
-    unsigned short unk30;               // 30
-    unsigned short unk32;               // 32
+    unsigned short finalLength;               // 30  src: GUESS (low)
+    unsigned short capacity;               // 32  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141291c00_a1) == 0x38, "Struct_141291c00_a1 layout");
@@ -39,7 +39,7 @@ extern "C" int sub_141291c00(Struct_141291c00_a1* dest /* src: GUESS (medium) */
         ++len;
     } while (buffer[len] != 0);
 
-    uint16_t cap = dest->unk32;
+    uint16_t cap = dest->capacity;
     uint32_t req = (uint32_t)len + 1;
     char* dst;
     if (req <= cap) {
@@ -47,7 +47,7 @@ extern "C" int sub_141291c00(Struct_141291c00_a1* dest /* src: GUESS (medium) */
     } else {
         cap = 0x28;
         dest->unk28 = (char*)dest;
-        dest->unk32 = 0x28;
+        dest->capacity = 0x28;
         dst = (char*)dest;
         if (req > 0x28) {
             req = 0x28;
@@ -73,9 +73,9 @@ extern "C" int sub_141291c00(Struct_141291c00_a1* dest /* src: GUESS (medium) */
             if (copyLen <= 0xFFFF) {
                 finalLen = copyLen;
             }
-            dest->unk30 = finalLen;
+            dest->finalLength = finalLen;
         } else {
-            dest->unk30 = 0;
+            dest->finalLength = 0;
         }
     }
 

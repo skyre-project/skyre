@@ -38,7 +38,7 @@ namespace {
 // Struct_1401667d0_baseObj: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401667d0_baseObj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char baseType;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0x182];
     unsigned char unk19D;  // 19D
 };
@@ -533,7 +533,7 @@ void BaseExtraList::GetFirstValidDroppedItem(void* out__p) {
             if (ref.p) {
                 // ref+0x40 is the base object pointer (TESObjectREFR::data), type byte at +0x1a
                 Struct_1401667d0_baseObj* baseObj = (Struct_1401667d0_baseObj*)((Struct_1401667d0_p*)ref.p)->unk40;  // src: GUESS (medium)
-                unsigned char baseType = baseObj->unk1A;  // src: GUESS (medium)
+                unsigned char baseType = baseObj->baseType;  // src: GUESS (medium)
                 if (baseType == 0x1a || baseType == 0x1f || (baseType == 0x29 && baseObj->unk19D == 8))
                     found = ref;
                 node = node->next;

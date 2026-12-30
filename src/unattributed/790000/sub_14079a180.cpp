@@ -17,7 +17,7 @@ namespace {
 // Struct_14079a180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079a180_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -29,7 +29,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(struct ScrapArray* arr /* src: 
 
 extern "C" void sub_14079a180(Struct_14079a180_self* self /* src: GUESS (medium) */) {
     try {
-        char** entries = (char**)self->unk08;  // src: GUESS (medium) array of refcounted pointers at +0x8
+        char** entries = (char**)self->entries;  // src: GUESS (medium) array of refcounted pointers at +0x8
         unsigned int* count = (unsigned int*)&self->unk18;  // src: GUESS (medium) element count at +0x18
         if (entries) {
             if (*count) {

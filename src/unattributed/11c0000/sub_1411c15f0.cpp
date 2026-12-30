@@ -10,7 +10,7 @@ struct Struct_1411c15f0_scrap {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411c15f0_scrap) == 0x20, "Struct_1411c15f0_scrap layout");
@@ -45,7 +45,7 @@ struct Functor {
 extern "C" unsigned char sub_1411c15f0(Struct_1411c15f0_scrap* scrap /* src: GUESS (medium) (count at +0x18, data at +0x8) */,
                                        clib::BSTArray<void>* dstArray /* src: GUESS (medium) (BSTArray destination) */) {
     // required = source count + existing destination size
-    unsigned int req = scrap->unk18 + dstArray->size;  // src: GUESS (medium)
+    unsigned int req = scrap->count + dstArray->size;  // src: GUESS (medium)
     unsigned int cur = dstArray->capacity;  // src: GUESS (medium)
     if (cur < req) {
         Functor f((char*)dstArray);  // src: GUESS (low) (scoped allocator functor)
@@ -53,7 +53,7 @@ extern "C" unsigned char sub_1411c15f0(Struct_1411c15f0_scrap* scrap /* src: GUE
             return 0;
         }
     }
-    unsigned int count = scrap->unk18;  // src: GUESS (medium)
+    unsigned int count = scrap->count;  // src: GUESS (medium)
     if (count != 0) {
         char* curElem = (char*)scrap->unk08;  // src: GUESS (medium)
         char* endElem = curElem + (uintptr_t)count * 0x48;  // src: GUESS (medium)

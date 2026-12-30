@@ -30,7 +30,7 @@ namespace {
 struct Struct_140a6b1e0_cfg {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* fallbackName;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a6b1e0_cfg) == 0x10, "Struct_140a6b1e0_cfg layout");
 }
@@ -92,8 +92,8 @@ extern "C" bool sub_140a6b1e0(
             }
             BSString_Set_0d710(&entry->unk20, str, 0);
             entry->unk78 = cfg->unk00;
-            if (cfg->unk08)
-                fallbackName = (char*)cfg->unk08;
+            if (cfg->fallbackName)
+                fallbackName = (char*)cfg->fallbackName;
             BSString_Set_0d710(((Struct_140a6b1e0_entry*)entry)->unk80, fallbackName, 0);
             BSTArray_BSFixedString_Assign(entry, owner);
             entry->unk70 = value;

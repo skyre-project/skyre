@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140cd41d0_next) == 0x10, "Struct_140cd41d0_next layo
 namespace {
 // Struct_140cd41d0_outNext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd41d0_outNext {
-    Struct_140cd41d0_next* unk00;  // 00
+    Struct_140cd41d0_next* next;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd41d0_outNext) == 0x8, "Struct_140cd41d0_outNext layout");
 }
@@ -56,6 +56,6 @@ extern "C" void* sub_140cd41d0(void* a1 /* src: GUESS (low) unused */,
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(node, false);
-    outNext->unk00 = next;
+    outNext->next = next;
     return outNext;  // src: GUESS (low)
 }

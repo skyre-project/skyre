@@ -16,9 +16,9 @@ struct Struct_14090cac0_rec {
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
     int unk20;                          // 20
-    int unk24;                          // 24
+    int currentId;                          // 24  src: GUESS (low)
     unsigned int unk28;                 // 28
-    char unk2C;                         // 2C
+    char flags;                         // 2C  src: GUESS (low)
     unsigned char _pad_2D[0x3];
 };
 static_assert(sizeof(Struct_14090cac0_rec) == 0x30, "Struct_14090cac0_rec layout");
@@ -46,9 +46,9 @@ extern "C" __int64 sub_14090cac0(Struct_14090cac0_rec* rec /* src: GUESS (medium
     rec->unk10 = 0;
     rec->unk18 = 0;
     BSString_Set_0d710(&rec->unk10, alias, 0);  // src: GUESS (low) sets the alias string
-    rec->unk24 = -1;
+    rec->currentId = -1;
     rec->unk28 = 0;
-    rec->unk2C = flags;
+    rec->flags = flags;
     token = (const char**)pModifierNameArray;
     do {
         const char* tokenStr = *token;  // src: GUESS (medium) current table entry
@@ -66,14 +66,14 @@ extern "C" __int64 sub_14090cac0(Struct_14090cac0_rec* rec /* src: GUESS (medium
         ++token;
         --remaining;
     } while (remaining);
-    currentId = rec->unk24;
+    currentId = rec->currentId;
     do {
         if (currentId != -1) break;
         char* tmpStr[1];  // src: GUESS (medium) temp string for the lookup call
         Opaque_14090cac0_resolved* resolved = (Opaque_14090cac0_resolved*)BSFixedString_ctor_b0f90(tmpStr, cursor);  // src: GUESS (low) resolved name
-        rec->unk24 = BSInputDeviceManager_GetKeyFromName(g_Main_ctor_ptr, index, resolved);  // src: GUESS (low) lookup result id
+        rec->currentId = BSInputDeviceManager_GetKeyFromName(g_Main_ctor_ptr, index, resolved);  // src: GUESS (low) lookup result id
         BSFixedString_Release(tmpStr);  // retail 0x14090cbbd: rcx = &temp (rsp+0x20)
-        currentId = rec->unk24;
+        currentId = rec->currentId;
         int stored = 7;  // src: GUESS (medium) fallback value when lookup fails
         if (currentId != -1) stored = index;
         rec->unk20 = stored;

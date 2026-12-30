@@ -7,7 +7,7 @@ namespace {
 // Struct_141413320_rep: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141413320_rep {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int count;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141413320_rep) == 0x10, "Struct_141413320_rep layout");
@@ -19,11 +19,11 @@ extern "C" uint64_t* sub_141413320(const uint64_t* self, uint64_t* out) {
     Struct_141413320_rep* rep = (Struct_141413320_rep*)self[1];
     if (rep) {
         for (;;) {
-            long count = rep->unk08;
+            long count = rep->count;
             if (count == 0) {
                 return out;
             }
-            if (_InterlockedCompareExchange((volatile long*)&rep->unk08, count + 1, count) == count) {
+            if (_InterlockedCompareExchange((volatile long*)&rep->count, count + 1, count) == count) {
                 break;
             }
         }

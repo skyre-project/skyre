@@ -27,7 +27,7 @@ namespace {
 // Struct_1406d07c0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406d07c0_head {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* childHead;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406d07c0_head) == 0x10, "Struct_1406d07c0_head layout");
 }
@@ -48,16 +48,16 @@ struct FreeGuard {
 extern "C" void* sub_1406d07c0(void* list /* src: GUESS (medium) */, char freeSelf /* src: GUESS (medium) */) {
     FreeGuard g = {list, freeSelf};  // src: GUESS (low)
     Struct_1406d07c0_head* head = (Struct_1406d07c0_head*)list;  // src: GUESS (medium)
-    Struct_1406d07c0_child* child = (Struct_1406d07c0_child*)head->unk08;  // src: GUESS (medium)
+    Struct_1406d07c0_child* child = (Struct_1406d07c0_child*)head->childHead;  // src: GUESS (medium)
     if (child) {
         do {
             void** link = (void**)&child->unk08;  // src: GUESS (medium)
             child = (Struct_1406d07c0_child*)*link;
             *link = 0;
-            Struct_1406d07c0_childHead* childHead = (Struct_1406d07c0_childHead*)head->unk08;  // src: GUESS (medium)
+            Struct_1406d07c0_childHead* childHead = (Struct_1406d07c0_childHead*)head->childHead;  // src: GUESS (medium)
             if (childHead)
                 sub_1406d07c0(childHead, 1);
-            head->unk08 = child;
+            head->childHead = child;
         } while (child);
     }
     head->unk00 = 0;

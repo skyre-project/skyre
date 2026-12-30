@@ -81,7 +81,7 @@ namespace {
 // Struct_14151e4e0_lightData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e4e0_lightData {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char lightDataByte;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14151e4e0_lightData) == 0x21, "Struct_14151e4e0_lightData layout");
 }
@@ -123,7 +123,7 @@ struct Opaque_14151e180_o3;
 namespace {
 // Struct_14151e4e0_additionalPasses: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e4e0_additionalPasses {
-    Struct_14151e4e0_pass* unk00;  // 00
+    Struct_14151e4e0_pass* pass;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14151e4e0_additionalPasses) == 0x8, "Struct_14151e4e0_additionalPasses layout");
 }
@@ -213,7 +213,7 @@ namespace {
 struct Struct_14151ec10_node {
     unsigned char _pad_0[0x18];
     unsigned int unk18;                 // 18
-    unsigned char unk1C;                // 1C
+    unsigned char nodeType;                // 1C  src: GUESS (low)
     unsigned char _pad_1D[0xB];
     Struct_14151ec10_node* unk28;  // 28
 };
@@ -286,7 +286,7 @@ namespace {
 struct Struct_14151e9c0_nodeBytes {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned long long unk38;  // 38
+    unsigned long long nodeFlags;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x30];
     Struct_14151e9c0_extra* unk70;  // 70
     unsigned char _pad_78[0x8];
@@ -421,7 +421,7 @@ struct BSTriShape;
 namespace {
 // Struct_1415215b0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415215b0_next {
-    long long unk00;                    // 00
+    long long next;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
 };
@@ -636,7 +636,7 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
     if (multiIndex) {
         Struct_14151e4e0_lightData* lightData = (Struct_14151e4e0_lightData*)*(char**)&shaderProperty->lightData;  // src: GUESS (medium)
         if (lightData)
-            lightDataByte = lightData->unk20;
+            lightDataByte = lightData->lightDataByte;
     }
 
     Struct_14151e4e0_passList* passList = (Struct_14151e4e0_passList*)shaderProperty->GetRenderPasses(geometry, this->renderMode, this);  // src: GUESS (medium)
@@ -711,7 +711,7 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
                     ((Struct_14151e4e0_lightData_2*)additionalProperty->lightData)->lightListChanged = lightDataByte;
                     Struct_14151e4e0_additionalPasses* additionalPasses = (Struct_14151e4e0_additionalPasses*)additionalProperty->GetRenderPasses(geometry, this->renderMode, this);  // src: GUESS (medium)
                     if (additionalPasses) {
-                        Struct_14151e4e0_pass* pass = additionalPasses->unk00;  // src: GUESS (medium)
+                        Struct_14151e4e0_pass* pass = additionalPasses->pass;  // src: GUESS (medium)
                         if (pass) {
                             do {
                                 pass->unk1C = 12;
@@ -751,7 +751,7 @@ char BSShaderAccumulator::RegisterObject_LocalMap(void* ref /* src: GUESS (low) 
     // Early out: ref is beyond the 50.0 distance threshold, so skip the visit.
     if (50.0f > refBytes->unk11C)
         return 1;
-    unsigned long long nodeFlags = nodeBytes->unk38;  // src: GUESS (medium)
+    unsigned long long nodeFlags = nodeBytes->nodeFlags;  // src: GUESS (medium)
     Struct_14151e9c0_subject* subject = 0;  // src: GUESS (low)
     if ((nodeFlags & 0x4000000000000ULL) == 0 && (((nodeFlags & 0x4000000) == 0 && (nodeFlags & 0x8000000) == 0) || ((char*)this)[0x12c] || (((char*)this)[0x12d] && (nodeFlags & 0x100000000ULL) != 0 && (nodeFlags & 0x40000) != 0 && (subject = refBytes->unk120) != 0 && (subject->unk30 & 1) != 0)) && (!((char*)this)[0x128] || (char*)(*(void* (**)(void*))(*(char**)node + 0x10))(node) != g_SetShaderPropertyValueRecursive_data)) {
         char savedFlag = 0;  // src: GUESS (low)
@@ -821,7 +821,7 @@ char BSShaderAccumulator::FinishAccumulatingAppendPasses_1ec10(BSGeometry* geome
         shaderProp->lastAccumulatedFrameCount = g_BSGraphics_Renderer_End_count;
         if (renderPasses) {
             for (node = renderPasses->unk00; node; node = node->unk28) {
-                unsigned char nodeType = node->unk1C;  // src: GUESS (medium)
+                unsigned char nodeType = node->nodeType;  // src: GUESS (medium)
                 BSBatchRenderer* batchRenderer = this->batchRenderer;  // src: GUESS (medium)
                 if (nodeType == 0xB) {
                     BSBatchRenderer_RegisterPassGeometryGroup(batchRenderer, node, 9, 0);
@@ -1081,8 +1081,8 @@ __int64 BSShaderAccumulator::FinishAccumulating_Standard_PostResolveDepth(Struct
     }
     for (; self->unk28; --self->unk28) {
         freeNode = (Struct_1415215b0_next*)self->unk18;
-        next = (Struct_1415215b0_next*)freeNode->unk00;
-        *(long long*)&self->unk18 = freeNode->unk00;
+        next = (Struct_1415215b0_next*)freeNode->next;
+        *(long long*)&self->unk18 = freeNode->next;
         if (next)
             next->unk08 = 0;
         else

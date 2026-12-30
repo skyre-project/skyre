@@ -10,7 +10,7 @@ namespace {
 // Struct_1412a48c0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a48c0_a3 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long pendingFn;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412a48c0_a3) == 0x40, "Struct_1412a48c0_a3 layout");
 }
@@ -217,10 +217,10 @@ extern "C" unsigned long long sub_1412a48c0(unsigned long long contextPtr /* src
         }
     }
 
-    unsigned long long pendingFn = src->unk38;
+    unsigned long long pendingFn = src->pendingFn;
     if (pendingFn) {
         (*(void (**)(unsigned long long, bool))(*(unsigned long long*)pendingFn + 0x20))(pendingFn, pendingFn != (unsigned long long)src);
-        src->unk38 = 0;
+        src->pendingFn = 0;
     }
 
     return result;

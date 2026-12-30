@@ -74,7 +74,7 @@ struct Struct_140c3f510_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c3f510_table) == 0x30, "Struct_140c3f510_table layout");
 }
@@ -85,7 +85,7 @@ struct Struct_140c3f510_node {
     unsigned long long unk00;           // 00
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3f510_node) == 0x18, "Struct_140c3f510_node layout");
 }
@@ -96,7 +96,7 @@ struct Struct_140c40660_node {
     void* unk00;                        // 00
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c40660_node) == 0x18, "Struct_140c40660_node layout");
 }
@@ -142,12 +142,12 @@ char BShkbUtils__SaveDataRestoreFunctor::sub_140c3f510(void* ctx /* src: GUESS (
     Struct_140c3f510_table* table = ((Struct_140c3f510_unk08*)this->saveData)->unk10;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, s.h);
-    char* buckets = (char*)table->unk28;  // src: GUESS (medium)
+    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (buckets) {
         Struct_140c3f510_node* node = (Struct_140c3f510_node*)(buckets + 0x18 * (hash & (table->unk0C - 1)));  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != s.h) {
-                node = (Struct_140c3f510_node*)node->unk10;
+                node = (Struct_140c3f510_node*)node->next;
                 if ((char*)node == (char*)table->unk18) goto LABEL_9;
             }
             (*(void (**)(void*, float))(*(char**)obj + 0xd0))(obj, node->unk08);
@@ -175,14 +175,14 @@ char BShkbUtils__SaveDataRestoreFunctor::sub_140c40660(char* ctx /* src: GUESS (
     Struct_140c3f510_table* hashTable = ((Struct_140c40660_unk08*)this->saveData)->unk08;  // src: GUESS (medium)
     int hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)keyStr.h[0]);
-    char* buckets = (char*)hashTable->unk28;  // src: GUESS (medium)
+    char* buckets = (char*)hashTable->buckets;  // src: GUESS (medium)
     if (buckets) {
         unsigned long long bucketIdx = (unsigned long long)(unsigned)hash &  // src: GUESS (medium)
                                        (unsigned long long)(hashTable->unk0C - 1);
         Struct_140c40660_node* node = (Struct_140c40660_node*)(buckets + 0x18 * bucketIdx);
-        if (node->unk10) {
+        if (node->next) {
             while ((char*)node->unk00 != keyStr.h[0]) {
-                node = (Struct_140c40660_node*)node->unk10;
+                node = (Struct_140c40660_node*)node->next;
                 if ((char*)node == (char*)hashTable->unk18)
                     goto done;
             }

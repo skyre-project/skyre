@@ -79,7 +79,7 @@ namespace {
 // Struct_140cc3bf0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc3bf0_child {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int col;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc3bf0_child) == 0x1C, "Struct_140cc3bf0_child layout");
 }
@@ -109,7 +109,7 @@ struct Struct_140cc3bf0_a1 {
     unsigned char _pad_0[0x18];
     Struct_140cc3bf0_a1_unk18* unk18;   // 18
     float unk20;                        // 20
-    int unk24;                          // 24
+    int row;                          // 24  src: GUESS (low)
     float unk28;                        // 28
     float unk2C;                        // 2C
     Struct_140cc3bf0_a1_unk30* unk30;   // 30
@@ -580,9 +580,9 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* query /* src: GUES
             CdBody cd;
             cd.parent = ci->unk40;
             cd.motion = ((Struct_140cc3bf0_parent*)cd.parent)->unk10;
-            long long row = a1->unk24;
+            long long row = a1->row;
             cd.shape = child;
-            long long col = child->unk18;
+            long long col = child->col;
             cd.key = key;
             char* disp = *(char**)ci->unk30;
             unsigned long long t = *(unsigned char*)(disp + row * 32 + col + 0x2B0);

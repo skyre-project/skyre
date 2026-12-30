@@ -77,7 +77,7 @@ namespace {
 // Struct_140522c10_waterNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140522c10_waterNode {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x4];
     unsigned short unk124;  // 124
     unsigned char _pad_126[0x2];
@@ -190,7 +190,7 @@ extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
         float halfScale = kFloat_0p5_copy3;  // src: GUESS (medium)
         float one = kFloat_Max;  // src: GUESS (medium)
         do {
-            void** children = (void**)waterNode->unk118;  // src: GUESS (medium)
+            void** children = (void**)waterNode->children;  // src: GUESS (medium)
             BSGeometry* child = (BSGeometry*)(children[childIdx]);  // src: GUESS (medium)
             const Struct_140ef51b0* name = (Struct_140ef51b0*)*(const char**)&child->name.data;  // src: GUESS (medium)
             if (name && _stricmp((const char*)name, "River") == 0) {

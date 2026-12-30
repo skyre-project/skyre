@@ -5,7 +5,7 @@
 namespace {
 // Struct_14125af20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125af20_a1 {
-    int unk00;                          // 00
+    int contentKind;                          // 00  src: GUESS (low)
     int unk04;                          // 04
     long long unk08;                    // 08
     unsigned char _pad_10[0x8];
@@ -20,7 +20,7 @@ extern "C" char DAT_141b58020[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14125af20(Struct_14125af20_a1* self /* src: GUESS (medium) */, int contentKind /* src: GUESS (medium) */, long long numericId /* src: GUESS (medium) */) {
-    self->unk00 = contentKind;
+    self->contentKind = contentKind;
     ((void (*)(void*, const char*, long long))FormatString_27190)(&self->unk08, str_D, numericId);
     self->unk04 = 0;
     const char* folderName = str_Empty_19;

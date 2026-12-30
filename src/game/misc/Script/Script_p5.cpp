@@ -191,7 +191,7 @@ namespace {
 // Struct_140331c10_actorRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140331c10_actorRef {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int tierFlags;  // C8  src: GUESS (low)
 };
 }
 extern "C" char DAT_141837118[];
@@ -202,7 +202,7 @@ namespace {
 // Struct_140331cf0_actorRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140331cf0_actorRef {
     unsigned char _pad_0[0xC8];
-    int unkC8;  // C8
+    int flags;  // C8  src: GUESS (low)
 };
 }
 extern "C" char DAT_141837130[];
@@ -277,7 +277,7 @@ namespace {
 // Struct_140331ee0_furnRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140331ee0_furnRef {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* proc;  // F8  src: GUESS (low)
 };
 }
 namespace {
@@ -296,7 +296,7 @@ namespace {
 // Struct_140335d70_baseRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140335d70_baseRef {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* linkedRef;  // F8  src: GUESS (low)
 };
 }
 namespace {
@@ -314,7 +314,7 @@ namespace {
 // Struct_140335d70_baseForm: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140335d70_baseForm {
     unsigned char _pad_0[0x24];
-    char unk24;  // 24
+    char formType;  // 24  src: GUESS (low)
     unsigned char _pad_25[0xBF];
     int unkE4;  // E4
 };
@@ -362,7 +362,7 @@ namespace {
 // Struct_1403370f0_magicCaster: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403370f0_magicCaster {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* castingType;  // 28  src: GUESS (low)
 };
 }
 extern "C" char str_1418388b0[];
@@ -763,7 +763,7 @@ char Script::GetSleepingConditionFunction(TESForm* self_140331c10, long long unu
         actorRef = (Struct_140331c10_actorRef*)self;
     double logValue = 0.0;  // src: GUESS (medium)
     if (actorRef) {
-        unsigned int tierFlags = actorRef->unkC8;  // src: GUESS (medium)
+        unsigned int tierFlags = actorRef->tierFlags;  // src: GUESS (medium)
         if ((tierFlags & 0x3c000u) >= 0x14000) {
             s64 tierBits;  // src: GUESS (medium)
             if ((tierFlags & 0x3c000u) <= 0x18000) {
@@ -804,7 +804,7 @@ char Script::GetSittingConditionFunction(TESForm* self_140331cf0, __int64 unused
         actorRef = (Struct_140331cf0_actorRef*)self;
     markerType = 0.0;
     if (actorRef) {
-        int flags = actorRef->unkC8;  // src: GUESS (medium) actor flags at +0xC8
+        int flags = actorRef->flags;  // src: GUESS (medium) actor flags at +0xC8
         if ((flags & 0x3c000) != 0) {
             if ((flags & 0x3c000) <= 0x8000) {
                 markerType = 2.0;
@@ -1186,12 +1186,12 @@ bool Script::GetCurrentAIProcedureConditionFunction(TESForm* self, void* a2, voi
     *outValue = 0.0;
     if (self) {
         Struct_140331ee0_furnRef* actor = (Struct_140331ee0_furnRef*)((self->formType == 0x3E) ? ((char*)self) : nullptr);  // src: GUESS (medium)
-        if (actor && actor->unkF8) {
+        if (actor && actor->proc) {
             typedef char* (*GetPkgFn)(char*);
             GetPkgFn getPkg = (GetPkgFn)&Actor_GetCurrentPackage_a15c0;
             if (getPkg((char*)actor)) {
                 Struct_1403358a0_pkg* pkg = (Struct_1403358a0_pkg*)getPkg((char*)actor);  // src: GUESS (medium)
-                AIProcess* proc = (AIProcess*)actor->unkF8;  // src: GUESS (medium)
+                AIProcess* proc = (AIProcess*)actor->proc;  // src: GUESS (medium)
                 int idx1 = pkg->unkD8;  // src: GUESS (low)
                 int idx2 = proc->GetProcedureIndexRunning();  // src: GUESS (low)
                 // Map the (table[idx1][idx2]) procedure code to the condition's return value
@@ -1282,7 +1282,7 @@ char Script::GetTrespassWarningLevelConditionFunction(TESForm* self, void* unuse
         if (baseRef) {
             Struct_140335d70_baseForm* baseForm = (Struct_140335d70_baseForm*)Actor_GetCurrentPackage_a15c0((char*)baseRef);  // src: GUESS (medium)
             if (baseForm) {
-                unsigned char formType = baseForm->unk24;  // src: GUESS (medium)
+                unsigned char formType = baseForm->formType;  // src: GUESS (medium)
                 __m128i valueVec;  // src: GUESS (medium)
                 if (formType != 0xE) {
                     if (formType != 0x17)
@@ -1292,7 +1292,7 @@ char Script::GetTrespassWarningLevelConditionFunction(TESForm* self, void* unuse
                     goto done;
                 }
                 {
-                    AIProcess* linkedRef = (AIProcess*)baseRef->unkF8;  // src: GUESS (medium)
+                    AIProcess* linkedRef = (AIProcess*)baseRef->linkedRef;  // src: GUESS (medium)
                     if (linkedRef) {
                         Struct_140335d70_linkedFormData* linkedFormData = (Struct_140335d70_linkedFormData*)linkedRef->GetInstanceDataThatIsRunning();  // src: GUESS (medium)
                         if (linkedFormData) {
@@ -1469,7 +1469,7 @@ char Script::GetCurrentCastingTypeConditionFunction(TESForm* self_1403370f0, uns
     if (caster) {
         // GetMagicCaster(source): retail never changes edx before the call, so castSource passes through
         Struct_1403370f0_magicCaster* magicCaster = (Struct_1403370f0_magicCaster*)((void* (*)(void*, unsigned int))(*(const TESObjectREFR_vtbl**)caster)->GetMagicCaster)(caster, castSource);  // src: GUESS (medium)
-        castingType = magicCaster->unk28;
+        castingType = magicCaster->castingType;
         if (!castingType)
             castingType = ((void**)((Struct_1403370f0_caster_h*)caster)->unk1C8)[(long long)(int)castSource];
     }

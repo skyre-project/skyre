@@ -21,8 +21,8 @@ struct Struct_141020b60_desc {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long elemCount;           // 18  src: GUESS (low)
+    unsigned long long outSize;           // 20  src: GUESS (low)
     unsigned int unk28;                 // 28
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
@@ -49,10 +49,10 @@ namespace {
 // Struct_1410211b0_desc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410211b0_desc {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    unsigned long long elemCount;           // 08  src: GUESS (low)
+    int typeId;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long stride;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned long long unk28;  // 28
 };
@@ -70,13 +70,13 @@ __forceinline void FreeA(void* block /* src: GUESS (high) */) noexcept { MemoryM
 namespace {
 // Struct_141021580_meta: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141021580_meta {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long width;           // 00  src: GUESS (low)
+    unsigned long long height;           // 08  src: GUESS (low)
+    unsigned long long depth;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long mipLevels;           // 20  src: GUESS (low)
     unsigned int unk28;                 // 28
-    int unk2C;                          // 2C
+    int format;                          // 2C  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
 };
@@ -118,7 +118,7 @@ int DirectX__ScratchImage::Initialize(void* req__p) {
 
     if ((unsigned int)(req->unk2C - 1) > 0x62)
         return 0x80070057;
-    outSize = desc->unk20;
+    outSize = desc->outSize;
     shapeKind = req->unk30 - 2;
     if (shapeKind) {
         unsigned int shapeIdx = shapeKind - 1;  // src: GUESS (low)
@@ -130,7 +130,7 @@ int DirectX__ScratchImage::Initialize(void* req__p) {
                 return 0x80070057;
             if (!desc->unk08)
                 return 0x80070057;
-            if (!desc->unk10 || desc->unk18 != 1)
+            if (!desc->unk10 || desc->elemCount != 1)
                 return 0x80070057;
             ok = DirectX_CalculateMipLevels3D(desc->unk00, desc->unk08, desc->unk10, &outSize);
         } else {
@@ -141,7 +141,7 @@ int DirectX__ScratchImage::Initialize(void* req__p) {
             if (desc->unk10 != 1)
                 return 0x80070057;
             {
-                unsigned long long elemCount = desc->unk18;  // src: GUESS (low)
+                unsigned long long elemCount = desc->elemCount;  // src: GUESS (low)
                 if (!elemCount)
                     return 0x80070057;
                 if ((req->unk28 & 4) != 0 && elemCount != 6 * (elemCount / 6))
@@ -151,7 +151,7 @@ int DirectX__ScratchImage::Initialize(void* req__p) {
         }
         if (!ok)
             return 0x80070057;
-    } else if (!desc->unk00 || desc->unk08 != 1 || desc->unk10 != 1 || !desc->unk18 || !DirectX_CalculateMipLevels2D(desc->unk00, 1, &outSize)) {
+    } else if (!desc->unk00 || desc->unk08 != 1 || desc->unk10 != 1 || !desc->elemCount || !DirectX_CalculateMipLevels2D(desc->unk00, 1, &outSize)) {
         return 0x80070057;
     }
 
@@ -159,7 +159,7 @@ int DirectX__ScratchImage::Initialize(void* req__p) {
     pool->unk10 = desc->unk00;
     pool->unk18 = desc->unk08;
     pool->unk20 = desc->unk10;
-    pool->unk28 = desc->unk18;
+    pool->unk28 = desc->elemCount;
     pool->unk30 = outSize;
     pool->unk38 = req->unk28 & 4;
     pool->unk3C = req->unk2C;
@@ -237,11 +237,11 @@ int DirectX__ScratchImage::InitializeFromImage(void* desc__p, bool validate /* s
     SKD_FN(1410211b0);
     Struct_141020dc0* dst /* src: GUESS (medium) */ = (Struct_141020dc0*)this;
     Struct_1410211b0_desc* desc /* src: GUESS (medium) */ = (Struct_1410211b0_desc*)desc__p;
-    unsigned long long elemCount = desc->unk08;  // src: GUESS (medium)
+    unsigned long long elemCount = desc->elemCount;  // src: GUESS (medium)
     int hr;  // src: GUESS (medium)
     if (elemCount <= 1 && validate) {
         unsigned long long srcData = desc->unk00;  // src: GUESS (medium)
-        int typeId = desc->unk10;  // src: GUESS (medium)
+        int typeId = desc->typeId;  // src: GUESS (medium)
         // typeId must be in 1..0x63 and the source pointer must be set
         if ((unsigned)(typeId - 1) <= 0x62 && srcData) {
             hr = ((unsigned int (*)(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6))DirectX_ScratchImage_Initialize2D)(dst, typeId, (void*)srcData, (void*)1, (void*)1, 1);  // src: GUESS (low)
@@ -253,7 +253,7 @@ int DirectX__ScratchImage::InitializeFromImage(void* desc__p, bool validate /* s
             hr = 0x80070057;
         }
     } else {
-        hr = ((unsigned int (*)(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6))DirectX_ScratchImage_Initialize2D)(dst, desc->unk10, (void*)desc->unk00, (void*)elemCount, (void*)1, 1);  // src: GUESS (low)
+        hr = ((unsigned int (*)(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6))DirectX_ScratchImage_Initialize2D)(dst, desc->typeId, (void*)desc->unk00, (void*)elemCount, (void*)1, 1);  // src: GUESS (low)
     }
     if (hr >= 0) {
         unsigned long long srcPtr = desc->unk28;  // src: GUESS (medium)
@@ -264,17 +264,17 @@ int DirectX__ScratchImage::InitializeFromImage(void* desc__p, bool validate /* s
         unsigned long long dstStride;  // src: GUESS (medium)
         if (srcPtr && (dstDesc = (Struct_1410211b0*)dst->unk48, (dstPtr = dstDesc->unk28) != 0)) {
             elemIndex = 0;
-            if (desc->unk08) {
-                srcStride = desc->unk18;
+            if (desc->elemCount) {
+                srcStride = desc->stride;
                 dstStride = *(unsigned long long*)((unsigned long long)dst->unk48 + 0x18);
                 do {
-                    DirectX_CopyScanline(dstPtr, dstStride, srcPtr, srcStride, desc->unk10, 0);
+                    DirectX_CopyScanline(dstPtr, dstStride, srcPtr, srcStride, desc->typeId, 0);
                     ++elemIndex;
-                    srcStride = desc->unk18;
+                    srcStride = desc->stride;
                     srcPtr += srcStride;
                     dstStride = *(unsigned long long*)((unsigned long long)dst->unk48 + 0x18);
                     dstPtr += dstStride;
-                } while (elemIndex < desc->unk08);
+                } while (elemIndex < desc->elemCount);
             }
             return 0;
         } else {
@@ -357,13 +357,13 @@ long DirectX__ScratchImage::Initialize3DFromImages(void* images__p, size_t depth
 
     // metadata block inside ((MemoryManager*)this), written field by field
     Struct_141021580_meta* meta = (Struct_141021580_meta*)((char*)((MemoryManager*)this) + 0x10);  // src: GUESS (medium)
-    meta->unk00 = width;
-    meta->unk08 = height;
-    meta->unk10 = depth;
+    meta->width = width;
+    meta->height = height;
+    meta->depth = depth;
     meta->unk18 = 1;
-    meta->unk20 = mipLevels;
+    meta->mipLevels = mipLevels;
     meta->unk28 = 0;
-    meta->unk2C = format;
+    meta->format = format;
     meta->unk30 = 4;
 
     unsigned long long nImages = 0;  // src: GUESS (medium)

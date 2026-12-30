@@ -31,7 +31,7 @@ namespace {
 // Struct_1411f7740_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f7740_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int entriesLeft;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
@@ -48,7 +48,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_1411f7740(Struct_1411f7740_self* self) {
     Struct_1411f7740_entry* entry = (Struct_1411f7740_entry*)self->unk20;  // src: GUESS (medium)
     if (entry) {
-        int entriesLeft = self->unk04;  // src: GUESS (medium)
+        int entriesLeft = self->entriesLeft;  // src: GUESS (medium)
         if (entriesLeft) {
             do {
                 --entriesLeft;
@@ -70,11 +70,11 @@ extern "C" void sub_1411f7740(Struct_1411f7740_self* self) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-        *(unsigned long long*)&self->unk04 = 0;
+        *(unsigned long long*)&self->entriesLeft = 0;
         self->unk20 = 0;
         self->unk0C = 0;
     } else {
-        *(unsigned long long*)&self->unk04 = 0;
+        *(unsigned long long*)&self->entriesLeft = 0;
         self->unk0C = 0;
     }
 }

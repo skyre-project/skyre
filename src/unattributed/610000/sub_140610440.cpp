@@ -16,7 +16,7 @@ struct Struct_140610440_arr {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140610440_arr) == 0x18, "Struct_140610440_arr layout");
@@ -42,7 +42,7 @@ extern "C" long long sub_140610440(Struct_140610230* self /* src: GUESS (low) */
     Struct_140610440_arr* arr = (Struct_140610440_arr*)(&self->unk08);  // src: GUESS (medium) BSTArray member at +8
     void** entry = (void**)arr->unk00;  // src: GUESS (high) first element
     if (entry) {
-        unsigned count = arr->unk10;  // src: GUESS (medium) element count
+        unsigned count = arr->count;  // src: GUESS (medium) element count
         if (count) {
             unsigned remaining = count;  // src: GUESS (high) loop counter
             do {
@@ -52,7 +52,7 @@ extern "C" long long sub_140610440(Struct_140610230* self /* src: GUESS (low) */
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(arr);
-        arr->unk10 = 0;
+        arr->count = 0;
     }
     BSWin32SystemUtility_func();
     BSGameDataSystemUtility* globals = BSGameDataSystemUtility_QInstance();  // src: GUESS (low) global table owner
@@ -65,7 +65,7 @@ extern "C" long long sub_140610440(Struct_140610230* self /* src: GUESS (low) */
             for (; it != endIt; it += 1) {
                 allocCtx[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocCtx[1] = arr;
-                unsigned index = BSTArrayBase_AddUninitialized(&arr->unk10, allocCtx, arr->unk08, 8);  // src: GUESS (medium) insert slot index
+                unsigned index = BSTArrayBase_AddUninitialized(&arr->count, allocCtx, arr->unk08, 8);  // src: GUESS (medium) insert slot index
                 allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                 ret = index;
                 if (index != 0xFFFFFFFFu) {

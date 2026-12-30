@@ -47,7 +47,7 @@ struct Struct_140fce250_firstActive {
     unsigned int unkE4;                 // E4
     unsigned int unkE8;                 // E8
     unsigned int unkEC;                 // EC
-    unsigned int unkF0;                 // F0
+    unsigned int radius;                 // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_140fce250_firstActive) == 0xF8, "Struct_140fce250_firstActive layout");
@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140fce250_firstActive) == 0xF8, "Struct_140fce250_fi
 namespace {
 // Struct_140fce250_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fce250_node {
-    void* unk00;  // 00
+    void* nxt;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -432,7 +432,7 @@ long long BSMultiBoundRoom::UpdateWorldBound_140fce250() {
             Struct_140fce250_node* node = (Struct_140fce250_node*)this->joinedMultiBoundList.head;
             while (node) {
                 BSMultiBound* item = (BSMultiBound*)node->unk10;  // src: GUESS (low) list payload
-                Opaque_140fce250_nxt* nxt = (Opaque_140fce250_nxt*)node->unk00;  // src: GUESS (medium) next list node
+                Opaque_140fce250_nxt* nxt = (Opaque_140fce250_nxt*)node->nxt;  // src: GUESS (medium) next list node
                 BSMultiBoundShape* obj = item->data;  // src: GUESS (medium) object whose 0x158 slot is called
                 // splitlocal_fix: retail stack record rsp+0x20..0x30 {v16 +0x0, v18 +0xc} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_v16[0x0 + 0x10];
@@ -460,12 +460,12 @@ long long BSMultiBoundRoom::UpdateWorldBound_140fce250() {
             for (;;) {
                 char** arr = (char**)this->children.data;  // src: GUESS (medium) entry array at 0x118
                 firstActive = (Struct_140fce250_firstActive*)arr[idx];
-                if (firstActive && firstActive->unkF0) break;
+                if (firstActive && firstActive->radius) break;
                 idx++;
                 if (idx >= count) return callResult;
             }
             unsigned nextIdx = idx + 1;  // src: GUESS (medium) index after the first active entry
-            unsigned radius = firstActive->unkF0;  // src: GUESS (high) copied into worldBound.radius
+            unsigned radius = firstActive->radius;  // src: GUESS (high) copied into worldBound.radius
             *(unsigned*)&this->worldBound.center.x = firstActive->unkE4;
             *(unsigned*)&this->worldBound.center.y = firstActive->unkE8;
             *(unsigned*)&this->worldBound.center.z = firstActive->unkEC;

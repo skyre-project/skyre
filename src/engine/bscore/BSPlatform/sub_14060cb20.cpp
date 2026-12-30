@@ -16,7 +16,7 @@ namespace {
 // Struct_14060cb20_query: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060cb20_query {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long queryKey;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14060cb20_query) == 0x10, "Struct_14060cb20_query layout");
 }
@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_14060cb20_query) == 0x10, "Struct_14060cb20_query la
 namespace {
 // Struct_14060cb20_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14060cb20_list {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14060cb20_list) == 0x18, "Struct_14060cb20_list layout");
@@ -38,13 +38,13 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" long long sub_14060cb20(Struct_14060cb20_query* query /* src: GUESS (low) */, Struct_14060cb20_list* list /* src: GUESS (high) */) {
-    unsigned int count = list->unk10;  // src: GUESS (high) element count of the array
-    int* countField = (int*)&list->unk10;  // src: GUESS (medium) same field as count, written back on removal
+    unsigned int count = list->count;  // src: GUESS (high) element count of the array
+    int* countField = (int*)&list->count;  // src: GUESS (medium) same field as count, written back on removal
     unsigned int entryIndex = 0;  // src: GUESS (high) scan position in the array
     s64 result;
     if (count) {
-        char* entries = (char*)list->unk00;  // src: GUESS (high) pointer array storage
-        long long queryKey = query->unk08;  // src: GUESS (medium) key compared against entry +8
+        char* entries = (char*)list->entries;  // src: GUESS (high) pointer array storage
+        long long queryKey = query->queryKey;  // src: GUESS (medium) key compared against entry +8
         Struct_14060cb20_entry* entry;  // src: GUESS (high) matched element
         for (;;) {
             entry = (Struct_14060cb20_entry*)*(char**)(entries + 8 * (long long)entryIndex);

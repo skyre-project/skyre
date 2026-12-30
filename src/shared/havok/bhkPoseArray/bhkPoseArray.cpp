@@ -46,7 +46,7 @@ struct Struct_1410c2700_v22 {
     Struct_1410c2700_unk00_el* unk00;   // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int want;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410c2700_v22) == 0x18, "Struct_1410c2700_v22 layout");
@@ -57,7 +57,7 @@ namespace {
 struct Struct_1410c2af0_poseEntry {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int recordCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410c2af0_poseEntry) == 0x18, "Struct_1410c2af0_poseEntry layout");
@@ -304,8 +304,8 @@ void bhkPoseArray::Load(NiStream* loadStream /* src: GUESS (medium) */) {
         unsigned want = tmp1;  // src: GUESS (medium)
         unsigned curSize;  // src: GUESS (low)
         unsigned curCap;  // src: GUESS (low)
-        if (!want || (curSize = poseItem->unk10, want == curSize) || (curCap = poseItem->unk08, want <= curCap) || (curCap ? BSTArrayHeapAllocator_Reallocate((void**)poseItem, want, curSize, 0, 0, 0x30) : BSTArrayHeapAllocator_Allocate((void**)poseItem, want, 0x30))) {
-            poseItem->unk10 = want;
+        if (!want || (curSize = poseItem->want, want == curSize) || (curCap = poseItem->unk08, want <= curCap) || (curCap ? BSTArrayHeapAllocator_Reallocate((void**)poseItem, want, curSize, 0, 0, 0x30) : BSTArrayHeapAllocator_Allocate((void**)poseItem, want, 0x30))) {
+            poseItem->want = want;
         }
 
         unsigned n = tmp1;  // src: GUESS (low)
@@ -363,10 +363,10 @@ long long bhkPoseArray::SaveBinary_1410c2af0(NiStream* stream /* src: GUESS (hig
         poseStream = stream->oStr;
         countValue = 4;
         poseEntry = (Struct_1410c2af0_poseEntry*)*(char**)(poseBase + 8 * j);
-        recordCount = poseEntry->unk10;
+        recordCount = poseEntry->recordCount;
         result = (((int (*)(void*, int*, int, int*, int))poseStream->_writeFn))(poseStream, &recordCount, 4, &countValue, 1);
         *(int*)&poseStream->_absoluteCurrentPos += (int)result;
-        for (k = 0; k < (unsigned int)poseEntry->unk10; k++)
+        for (k = 0; k < (unsigned int)poseEntry->recordCount; k++)
             result = sub_141094d30(stream, (char*)poseEntry->unk00 + 0x30 * k);
     }
     return result;

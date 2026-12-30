@@ -46,7 +46,7 @@ struct Struct_1406c4370_table {
     unsigned char _pad_20[0x8];
     void* unk28;  // 28
     unsigned char _pad_30[0x8];
-    void* unk38;                        // 38
+    void* buckets;                        // 38  src: GUESS (low)
     void* backupResponse;                        // 40
 };
 static_assert(sizeof(Struct_1406c4370_table) == 0x48, "Struct_1406c4370_table layout");
@@ -57,7 +57,7 @@ namespace {
 struct Struct_1406c4370_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406c4370_node) == 0x18, "Struct_1406c4370_node layout");
 }
@@ -83,16 +83,16 @@ extern "C" unsigned char sub_1406c4370(Struct_1406c4370_table* table /* src: GUE
     char* target = nullptr;  // src: GUESS (medium)
     // Hash the key into the bucket array (scratch written through &okFlag).
     BSCRC32_CRC_8Bytes(&okFlag, (unsigned long long)key->tag.data);
-    char* buckets = (char*)table->unk38;  // src: GUESS (medium)
+    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     Struct_1406c4370_node* node = nullptr;  // src: GUESS (medium)
     if (buckets) {
         unsigned long long bucketIndex = (unsigned long long)(table->unk1C - 1) & (unsigned long long)*(unsigned*)&okFlag;  // src: GUESS (medium)
         node = &((Struct_1406c4370_node*)buckets)[bucketIndex];
     }
-    if (!node || !node->unk10)
+    if (!node || !node->next)
         goto notFound;
     while (node->unk00 != (unsigned long long)key->tag.data) {
-        node = (Struct_1406c4370_node*)node->unk10;
+        node = (Struct_1406c4370_node*)node->next;
         if ((char*)node == (char*)table->unk28)
             goto notFound;
     }

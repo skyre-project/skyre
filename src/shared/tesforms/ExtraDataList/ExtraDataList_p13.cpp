@@ -22,7 +22,7 @@ struct Struct_140162d80_extraEntry {
     unsigned char _pad_0[0x10];
     Struct_140162d80_unk10_el* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140162d80_extraEntry) == 0x28, "Struct_140162d80_extraEntry layout");
@@ -99,7 +99,7 @@ void ExtraDataList::RemoveFollower(int* key /* src: GUESS (medium) */) {
     ListLock lk((char*)&this->_lock);  // src: GUESS (medium) list lock lives at +0x18 of the list
     Struct_140162d80_extraEntry* extraEntry = (Struct_140162d80_extraEntry*)BaseExtraList_GetExtraByType(this, 0x1d);  // src: GUESS (medium)
     if (extraEntry != 0) {
-        unsigned count = extraEntry->unk20;  // src: GUESS (medium)
+        unsigned count = extraEntry->count;  // src: GUESS (medium)
         unsigned foundIdx = 0xffffffff;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (low)
         if (count != 0) {
@@ -113,7 +113,7 @@ void ExtraDataList::RemoveFollower(int* key /* src: GUESS (medium) */) {
                 unsigned tail = count - foundIdx - 1;  // src: GUESS (low)
                 unsigned shift = 1;  // src: GUESS (low)
                 if (tail < shift) shift = tail;
-                int* countPtr = (int*)&extraEntry->unk20;  // src: GUESS (medium)
+                int* countPtr = (int*)&extraEntry->count;  // src: GUESS (medium)
                 BSTArrayBase_MoveItems(countPtr, extraEntry->unk10, foundIdx, count - shift, shift, 8);
                 *countPtr += -1;
             }

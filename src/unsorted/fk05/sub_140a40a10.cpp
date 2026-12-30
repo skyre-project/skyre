@@ -12,7 +12,7 @@ struct Opaque_140a40a10_a3;
 namespace {
 // Struct_140a40a10_arg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a40a10_arg {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;  // 08
 };
@@ -63,7 +63,7 @@ extern "C" unsigned int sub_140a40a10(NativeFunction1* nativeFunction /* src: GU
     bool flag;
     if (frame->size > 0) {
         Struct_140a40a10_arg* arg = (Struct_140a40a10_arg*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, nullptr, idx);
-        unsigned int type = arg->unk00;
+        unsigned int type = arg->type;
         if (type >= 0x10u) {
             bool isObj = (unsigned int)(type - 0xB) <= 4u || (type & 1u) != 0;
             type = isObj ? 0xBu : 1u;

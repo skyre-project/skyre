@@ -41,7 +41,7 @@ struct Struct_140faea20_entry;
 namespace {
 // Struct_140faea20_chainNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140faea20_chainNode {
-    Struct_140faea20_chainNode* unk00;  // 00
+    Struct_140faea20_chainNode* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140faea20_entry* unk10;  // 10
 };
@@ -52,7 +52,7 @@ namespace {
 // Struct_140faea20_resultObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140faea20_resultObj {
     unsigned char _pad_0[0x8];
-    Struct_140faea20_resultObj* unk08;  // 08
+    Struct_140faea20_resultObj* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faea20_resultObj) == 0x10, "Struct_140faea20_resultObj layout");
 }
@@ -159,7 +159,7 @@ bool NiPSysEmitterLifeSpanCtlr::InterpTargetIsCorrectType(NiObjectNET* subject /
     Struct_140faea20_entry* entry;  // src: GUESS (medium) list entry whose payload matches this->unk50
     for (;;) {
         entry = chainNode->unk10;
-        chainNode = chainNode->unk00;
+        chainNode = chainNode->next;
         if (entry) {
             if (entry->unk10 == *(void**)&this->modifierName)
                 break;
@@ -172,7 +172,7 @@ bool NiPSysEmitterLifeSpanCtlr::InterpTargetIsCorrectType(NiObjectNET* subject /
         return 0;
     // walk the next-link chain until it reaches the sentinel object
     while ((void*)resultObj != (void*)NiPSysEmitter_ms_RTTI) {
-        resultObj = resultObj->unk08;
+        resultObj = resultObj->next;
         if (!resultObj)
             return 0;
     }

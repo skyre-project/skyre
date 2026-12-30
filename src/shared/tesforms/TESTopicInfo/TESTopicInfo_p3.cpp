@@ -207,7 +207,7 @@ namespace {
 struct Struct_1403f2930_node {
     const void* unk00;                  // 00
     long long unk08;                    // 08
-    Struct_1403f2930_node* unk10;       // 10
+    Struct_1403f2930_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f2930_node) == 0x18, "Struct_1403f2930_node layout");
 }
@@ -441,7 +441,7 @@ namespace {
 // Struct_1403f31b0_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f31b0_listNode {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long listNode;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f31b0_listNode) == 0x10, "Struct_1403f31b0_listNode layout");
 }
@@ -450,7 +450,7 @@ namespace {
 struct Struct_1403f31b0_bucket {
     long long unk00;                    // 00
     void* unk08;                        // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f31b0_bucket) == 0x18, "Struct_1403f31b0_bucket layout");
 }
@@ -461,7 +461,7 @@ namespace {
 // Struct_1403f3710_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f3710_node {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* next;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f3710_node) == 0x48, "Struct_1403f3710_node layout");
 }
@@ -496,7 +496,7 @@ namespace {
 struct Struct_1405ed570_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ed570_entry) == 0x18, "Struct_1405ed570_entry layout");
 }
@@ -658,7 +658,7 @@ BGSSoundOutput* TESTopicInfo::BSTHashMap_Find() {
         unsigned long long bucket = (unsigned long long)(g_TESTopicInfo_InitItemImpl_int - 1u) & hash;  // src: GUESS (medium) (bucket index from mask)
         Struct_1403f2930_node* entry = &table[bucket];  // src: GUESS (medium) (first node of the bucket chain)
         // the link in the bucket slot is zero when the bucket is empty
-        if (entry->unk10) {
+        if (entry->next) {
             char* end = g_TESTopicInfo_InitItemImpl_ptr_2;  // src: GUESS (medium) (chain terminator sentinel)
             bool found = false;
             do {
@@ -666,7 +666,7 @@ BGSSoundOutput* TESTopicInfo::BSTHashMap_Find() {
                     result = (BGSSoundOutput*)entry->unk08;
                     found = true;
                 } else {
-                    entry = entry->unk10;
+                    entry = entry->next;
                 }
             } while (!found && (char*)entry != end);
         }
@@ -1312,9 +1312,9 @@ long long TESTopicInfo::RemoveKeyEntry() {
             BSCRC32_CRC_8Bytes((unsigned*)&hashValue, (unsigned long long)this);
             if (g_TESTopicInfo_KillSDM_ptr) {
                 Struct_1403f31b0_bucket* bucket = (Struct_1403f31b0_bucket*)(((long long)g_TESTopicInfo_KillSDM_ptr) + 0x18LL * ((unsigned)hashValue & (g_TESTopicInfo_KillSDM_qword - 1)));  // src: GUESS (medium)
-                if (bucket->unk10) {
+                if (bucket->next) {
                     while (bucket->unk00 != (long long)this) {
-                        bucket = (Struct_1403f31b0_bucket*)bucket->unk10;
+                        bucket = (Struct_1403f31b0_bucket*)bucket->next;
                         if ((long long)bucket == ((long long)g_TESTopic_RebuildRandomizedChainList_pBucketEntry))
                             goto LABEL_9;
                     }
@@ -1323,11 +1323,11 @@ long long TESTopicInfo::RemoveKeyEntry() {
             }
         LABEL_9:
             // Unlink the first list node from the bucket node, or clear the bucket if the list is empty.
-            Struct_1403f31b0_listNode* listNode = (Struct_1403f31b0_listNode*)node->unk08;  // src: GUESS (medium)
+            Struct_1403f31b0_listNode* listNode = (Struct_1403f31b0_listNode*)node->listNode;  // src: GUESS (medium)
             if (listNode) {
-                node->unk08 = listNode->unk08;
+                node->listNode = listNode->listNode;
                 node->unk00 = listNode->unk00;
-                listNode->unk08 = 0;
+                listNode->listNode = 0;
                 listNode->unk00 = 0;
                 operator_delete_sized(listNode, 0x10);
             } else {
@@ -1359,7 +1359,7 @@ void TESTopicInfo::ClearResponseNodes() {
     Struct_1403f3710_node* node = (Struct_1403f3710_node*)m_ListResponses;  // src: GUESS (medium)
     if (node) {
         do {
-            char* next = node->unk40;  // src: GUESS (medium)
+            char* next = node->next;  // src: GUESS (medium)
             BSFixedString_Release_AtOffset_0x28((char*)node);
             operator_delete_sized(node, 0x48);
             node = (Struct_1403f3710_node*)next;
@@ -1477,9 +1477,9 @@ unsigned long long TESTopicInfo::LookupLockedMapping() {
     BSCRC32_CRC_8Bytes(&bucket, (unsigned long long)this);
     if (g_pEntry_2) {
         Struct_1405ed570_entry* entry = &((Struct_1405ed570_entry*)g_pEntry_2)[(bucket & (unsigned)((g_TESTopicInfo_KillSDM_int)-1))];  // src: GUESS (medium) hash-table node
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != (unsigned long long)this) {
-                entry = (Struct_1405ed570_entry*)entry->unk10;
+                entry = (Struct_1405ed570_entry*)entry->next;
                 if ((unsigned long long)entry == ((unsigned long long)g_pEntry))
                     return result;
             }

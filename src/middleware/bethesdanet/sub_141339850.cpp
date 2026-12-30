@@ -17,7 +17,7 @@ namespace {
 struct Struct_141339850_a1 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    char* unk10;                        // 10
+    char* ctrl;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141339850_a1) == 0x18, "Struct_141339850_a1 layout");
 }
@@ -33,10 +33,10 @@ struct SnapTmp {
 
 // Copies a shared-pointer-like handle at a1 into a2 via helper sub_1413328c0, then releases the temp control block.
 extern "C" void** sub_141339850(Struct_141339850_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    Struct_141339850_ctrl* ctrl = (Struct_141339850_ctrl*)self->unk10;
+    Struct_141339850_ctrl* ctrl = (Struct_141339850_ctrl*)self->ctrl;
     if (ctrl) {
         _InterlockedIncrement((volatile long*)&ctrl->unk08);
-        ctrl = (Struct_141339850_ctrl*)self->unk10;
+        ctrl = (Struct_141339850_ctrl*)self->ctrl;
     }
     void* src[2];
     src[0] = self->unk08;

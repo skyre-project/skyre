@@ -23,7 +23,7 @@ namespace {
 namespace {
 // Struct_1408b5180_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b5180_ctx {
-    Struct_1408b5180_unk00* unk00;  // 00
+    Struct_1408b5180_unk00* cleanupObj;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b5180_ctx) == 0x8, "Struct_1408b5180_ctx layout");
 }
@@ -96,14 +96,14 @@ char CombatBehaviorCastImmediateSpell::Enter() {
     CombatBehaviorCastImmediateSpell* node /* src: GUESS (low) */ = this;
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)  // TEB thread-local storage pointer
     Struct_1408b5180_ctx* ctx = (Struct_1408b5180_ctx*)(((char**)tlsBase)[(uint64_t)g_tls_index] + 0x6A0);  // src: GUESS (medium)
-    __m128i ptrAndIndex = _mm_loadu_si128((const __m128i*)(ctx->unk00)->unk128);  // src: GUESS (low)
+    __m128i ptrAndIndex = _mm_loadu_si128((const __m128i*)(ctx->cleanupObj)->unk128);  // src: GUESS (low)
     CombatBehaviorTreeNode* base = (CombatBehaviorTreeNode*)_mm_cvtsi128_si64(ptrAndIndex);  // src: GUESS (low)
     // Null base yields a null target; the callees below reject it.
     CombatBehaviorTreeNode* target = (CombatBehaviorTreeNode*)(base ? (*(char**)base + (unsigned)_mm_extract_epi32(ptrAndIndex, 2)) : (char*)0);  // src: GUESS (low)
     char* child = (char*)target->children;  // src: GUESS (low)
     char flag;  // src: GUESS (medium)
     if ((child && !CombatProjectileAimController_CheckRange(child)) || !CombatBehaviorContextMagic_CheckStartCast((CombatBehaviorTreeNodeObjectBase*)target) || (flag = CombatBehaviorContextMagic_CastSpell((char*)target, node->dualCast)) == 0) {
-        Opaque_1408b5180_cleanupObj* cleanupObj = (Opaque_1408b5180_cleanupObj*)ctx->unk00;  // src: GUESS (low)
+        Opaque_1408b5180_cleanupObj* cleanupObj = (Opaque_1408b5180_cleanupObj*)ctx->cleanupObj;  // src: GUESS (low)
         CombatBehaviorThread_SetStatus(cleanupObj, (char*)1);
         CombatBehaviorThread_Ascend(cleanupObj);
         return flag;  // src: GUESS (low)

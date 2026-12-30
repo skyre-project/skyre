@@ -61,7 +61,7 @@ namespace {
 // Struct_1414804e0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414804e0_v11 {
     unsigned char _pad_0[0x1B0];
-    void* unk1B0;  // 1B0
+    void* channel;  // 1B0  src: GUESS (low)
     unsigned char _pad_1B8[0x10B0];
     unsigned char unk1268;  // 1268
     unsigned char _pad_1269[0x7];
@@ -175,7 +175,7 @@ extern "C" void** sub_1414804e0(Struct_1414804e0_a1* captures /* src: GUESS (low
     if (channel && !channel->unk1250 && !bnet_SocketHolder_IsClosed(((Struct_1414804e0_v10_3*)channel)->unk1A0)) {
         Struct_1414804e0_v11* channelState = (Struct_1414804e0_v11*)captures->unk00;
         int flag = channelState->unk1268;
-        Opaque_1414804e0_v12* channelArg = (Opaque_1414804e0_v12*)channelState->unk1B0;
+        Opaque_1414804e0_v12* channelArg = (Opaque_1414804e0_v12*)channelState->channel;
         TaskObj* raw = new (flag) TaskObj(
             (char*)((Struct_1414804e0_v11_2*)channelState)->unk1A0,
             (void*)channelArg,

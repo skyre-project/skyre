@@ -55,7 +55,7 @@ namespace {
 // Struct_140e9fc80_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9fc80_v12 {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short slotWidth;  // 06  src: GUESS (low)
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
 };
@@ -66,7 +66,7 @@ namespace {
 // Struct_140e9fc80_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9fc80_v9 {
     unsigned short unk00;               // 00
-    unsigned short unk02;               // 02
+    unsigned short slotY;               // 02  src: GUESS (low)
     unsigned short unk04;               // 04
     unsigned short unk06;               // 06
     unsigned char _pad_8[0x18];
@@ -91,7 +91,7 @@ extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int gly
             unk00 = (Struct_140e9fc80_v9*)((char*)((Struct_140e9fc80_unkD0_el*)p->Bands)[(unsigned long long)unkF0].unk00);
             unk00->unk00 = (unsigned short)(unkF0 / p->NumBandsInTexture + *(uint16_t*)&p->FirstTexture);
             unsigned short slotY = (unsigned short)(slotInTexture * *(unsigned short*)&p->MaxSlotHeight);
-            unk00->unk02 = slotY;
+            unk00->slotY = slotY;
             unsigned int unk10;
             if (slotInTexture + 1 == p->NumBandsInTexture)
                 unk10 = p->TextureHeight - slotY;
@@ -105,14 +105,14 @@ extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int gly
         }
     }
     Struct_140e9fc80_v12* band = (Struct_140e9fc80_v12*)((char*)((Struct_140e9fc80_unkD0_el*)p->Bands)[(unsigned long long)(numSlots - 1)].unk00);
-    unsigned int unk06 = band->unk06;
+    unsigned int unk06 = band->slotWidth;
     if (glyphWidth > unk06)
         return nullptr;
     unsigned int slotWidth = glyphWidth;
     if (unk06 - glyphWidth < glyphWidth)
-        slotWidth = band->unk06;
+        slotWidth = band->slotWidth;
     Struct_140ea0ae0* unk0C = (Struct_140ea0ae0*)GFxGlyphSlotQueue_initNewSlot((char*)p, (unsigned short*)band, (short)(p->TextureWidth - unk06), (short)slotWidth);
-    band->unk06 -= unk0C->unk44;
+    band->slotWidth -= unk0C->unk44;
     *(char**)&unk0C->unk00 = (char*)p->SlotQueue;
     *(char**)&unk0C->unk08 = (char*)&p->SlotQueue;
     ((Struct_140e9fc80_unk48*)p->SlotQueue)->unk08 = (char*)unk0C;

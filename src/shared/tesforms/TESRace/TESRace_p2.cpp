@@ -95,7 +95,7 @@ namespace {
 // Struct_1403e3da0_hd: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e3da0_hd {
     unsigned char _pad_0[0x90];
-    char* unk90;  // 90
+    char* list;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e3da0_hd) == 0x98, "Struct_1403e3da0_hd layout");
 }
@@ -418,7 +418,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                     hd = (Struct_1403e3da0_hd*)m;
                     ((char**)(&this->faceRelatedData[0]))[(long long)sex] = (char*)hd;
                 }
-                char* list = hd->unk90;  // src: GUESS (medium)
+                char* list = hd->list;  // src: GUESS (medium)
                 if (!list) {
                     ensureMM();
                     char* m = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
@@ -429,7 +429,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                         m = 0;
                     }
                     list = m;
-                    hd->unk90 = list;
+                    hd->list = list;
                 }
                 unsigned i = arrPush(list, 8);  // src: GUESS (medium)
                 if (i != 0xFFFFFFFFu) (*(char***)list)[i] = (char*)tint;

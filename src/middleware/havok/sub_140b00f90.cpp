@@ -18,7 +18,7 @@ namespace {
 // Struct_140b00f90_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b00f90_v10 {
     unsigned char _pad_0[0x78];
-    unsigned long long unk78;  // 78
+    unsigned long long nameTable;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b00f90_v10) == 0x80, "Struct_140b00f90_v10 layout");
 }
@@ -94,7 +94,7 @@ extern "C" void sub_140b00f90(hkbExpressionCondition* condition /* src: GUESS (m
 
     Struct_140b00f90_v10* graphData = (Struct_140b00f90_v10*)*(uint64_t*)&context->behavior->data;
     if (graphData) {
-        Struct_140b00f90_v11* nameTable = (Struct_140b00f90_v11*)graphData->unk78;
+        Struct_140b00f90_v11* nameTable = (Struct_140b00f90_v11*)graphData->nameTable;
         int idx1 = 0;
         int64_t count1 = nameTable->unk38;
         for (int64_t i = 0; i < count1; ++i, ++idx1) {

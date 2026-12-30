@@ -33,7 +33,7 @@ namespace {
 struct Struct_1409b16c0_entry {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    Struct_1409b16c0_entry* unk10;      // 10
+    Struct_1409b16c0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b16c0_entry) == 0x18, "Struct_1409b16c0_entry layout");
 }
@@ -49,7 +49,7 @@ extern "C" bool sub_1409b16c0(clib::BSTScatterTable* self /* src: GUESS (medium)
         // bucket count is a power of two, so the mask replaces a modulo
         unsigned long long idx = (unsigned long long)hashValue & (unsigned)(self->capacity - 1);  // src: GUESS (medium)
         Struct_1409b16c0_entry* entry = &((Struct_1409b16c0_entry*)buckets)[idx];  // src: GUESS (medium)
-        if (entry->unk10) {
+        if (entry->next) {
             for (;;) {
                 if (entry->unk00 == (unsigned long long)key->tag.data) {
                     Struct_1409b16c0_newValue* newValue = (Struct_1409b16c0_newValue*)entry->unk08;  // src: GUESS (medium)
@@ -66,7 +66,7 @@ extern "C" bool sub_1409b16c0(clib::BSTScatterTable* self /* src: GUESS (medium)
                     }
                     return true;
                 }
-                entry = entry->unk10;
+                entry = entry->next;
                 if ((char*)entry == (char*)self->sentinel)
                     return false;
             }

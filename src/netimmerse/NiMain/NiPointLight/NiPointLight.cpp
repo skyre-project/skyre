@@ -28,7 +28,7 @@ namespace {
 // Struct_140275600_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140275600_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140275600_rtti) == 0x10, "Struct_140275600_rtti layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140275600_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140275600_target {
     unsigned char _pad_0[0x140];
-    unsigned int unk140;                // 140
+    unsigned int constValue;                // 140  src: GUESS (low)
     float unk144;                       // 144
     float unk148;                       // 148
     unsigned char _pad_14C[0x4];
@@ -121,7 +121,7 @@ void NiPointLight::SetLightAttenuation(int level /* src: GUESS (low) */) {
                 hasMatch = true;
                 break;
             }
-            rtti = (Struct_140275600_rtti*)rtti->unk08;
+            rtti = (Struct_140275600_rtti*)rtti->next;
             if (!rtti)
                 break;
         }
@@ -133,7 +133,7 @@ void NiPointLight::SetLightAttenuation(int level /* src: GUESS (low) */) {
             constValue = fConstantValue_bLightAttenuation;
         else
             constValue = 0;
-        target->unk140 = constValue;
+        target->constValue = constValue;
         float defaultFloat = *(float*)&kFloat_0p01_copy3;  // src: GUESS (low)
         *(unsigned long long*)&target->unk144 = 0;
         // Flag bit 2 or (interior-cell check with mode 1) selects the distance-based branch.

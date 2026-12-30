@@ -27,7 +27,7 @@ namespace {
 // Struct_1405095b0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405095b0_entry {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
+    int stateWord;                          // 0C  src: GUESS (low)
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1405095b0_entry) == 0x18, "Struct_1405095b0_entry layout");
@@ -68,7 +68,7 @@ extern "C" long long BSResource_ClaimCacheSlot(void* pool, BSResourceCacheSlot* 
 // the owner's queue at a1+0x128 or run its completion (sub_140509420) and recycle the payload node into a lock-free
 // pool at a1+0x168 (Sleep back-off on contention).
 extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (medium) */, Struct_1405095b0_entry* entry /* src: GUESS (medium) */) {
-    long stateWord = entry->unk0C;  // src: GUESS (high) (refcount/state word at +0xC)
+    long stateWord = entry->stateWord;  // src: GUESS (high) (refcount/state word at +0xC)
     long oldState;  // src: GUESS (medium)
     long busyBits;  // src: GUESS (medium)
     long refCount;  // src: GUESS (medium)
@@ -84,7 +84,7 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
             if (stateWord & 0x8000000) {
                 refCount = stateWord & 0x7FFFFFF;
                 newState = refCount ? (unsigned)(stateWord & 0xF7FFFFFF) : 0x40000000u;
-                stateWord = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newState, stateWord);
+                stateWord = _InterlockedCompareExchange((volatile long*)&entry->stateWord, newState, stateWord);
                 if (stateWord == oldState) {
                     if (!refCount)
                         BSResource_EntryQueue_Push(&owner->unk128, entry, owner->unk158 + 1);
@@ -94,7 +94,7 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
             }
             if ((((unsigned)stateWord - 0x10000000u) & 0xEFFFFFFFu) != 0)
                 break;
-            stateWord = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0xF0000000u, stateWord);
+            stateWord = _InterlockedCompareExchange((volatile long*)&entry->stateWord, 0xF0000000u, stateWord);
             if (stateWord == oldState) {
                 Struct_1405095b0_node* node = (Struct_1405095b0_node*)entry->unk10;  // src: GUESS (medium) (payload node)
                 Struct_1405095b0_pool* pool = (Struct_1405095b0_pool*)&owner->unk168;  // src: GUESS (medium) (lock-free node pool)
@@ -120,7 +120,7 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
                 }
                 for (;;) {
                     long prev = stateWord;  // src: GUESS (medium)
-                    stateWord = _InterlockedCompareExchange((volatile long*)&entry->unk0C, stateWord & 0x7FFFFFF, stateWord);
+                    stateWord = _InterlockedCompareExchange((volatile long*)&entry->stateWord, stateWord & 0x7FFFFFF, stateWord);
                     if (stateWord == prev)
                         return (unsigned)stateWord;
                 }
@@ -128,7 +128,7 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
         }
         if (busyBits == 0x20000000 || busyBits == 0x10000000) {
             pendingState = (unsigned)stateWord | 0x80000000u;
-            prevState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, pendingState, stateWord & 0x7FFFFFFF);
+            prevState = _InterlockedCompareExchange((volatile long*)&entry->stateWord, pendingState, stateWord & 0x7FFFFFFF);
             bool hit = ((stateWord & 0x7FFFFFFF) == prevState);  // src: GUESS (medium)
             stateWord = prevState;
             if (hit)
@@ -141,10 +141,10 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
     int done = sub_140509420(owner, entry, payload->name, payload, busyBits);
     BSResource_ClaimCacheSlot(&owner->unk168, payload);
     if (done) {
-        long cur = entry->unk0C;  // src: GUESS (medium)
+        long cur = entry->stateWord;  // src: GUESS (medium)
         for (;;) {
             long prev = cur;  // src: GUESS (medium)
-            cur = _InterlockedCompareExchange((volatile long*)&entry->unk0C, (cur & 0x7FFFFFF) | 0x50000000, cur);
+            cur = _InterlockedCompareExchange((volatile long*)&entry->stateWord, (cur & 0x7FFFFFF) | 0x50000000, cur);
             if (cur == prev)
                 return (unsigned)cur;
         }
@@ -154,13 +154,13 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
             startState = pendingState;
             if (pendingState & 0x7FFFFFF)
                 break;
-            pendingState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x40000000, pendingState);
+            pendingState = _InterlockedCompareExchange((volatile long*)&entry->stateWord, 0x40000000, pendingState);
             if (pendingState == startState) {
                 BSResource_EntryQueue_Push(&owner->unk128, entry, owner->unk158 + 1);
                 return ret;  // src: GUESS (low)
             }
         }
-        ret = (unsigned)_InterlockedCompareExchange((volatile long*)&entry->unk0C, (pendingState & 0x7FFFFFF) | 0x30000000,
+        ret = (unsigned)_InterlockedCompareExchange((volatile long*)&entry->stateWord, (pendingState & 0x7FFFFFF) | 0x30000000,
                                                     pendingState);
         pendingState = ret;
         if (pendingState == startState)

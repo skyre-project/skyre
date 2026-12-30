@@ -13,7 +13,7 @@ namespace {
 // Struct_140c07560_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c07560_a {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int newsize;                          // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
 };
 static_assert(sizeof(Struct_140c07560_a) == 0x10, "Struct_140c07560_a layout");
@@ -42,5 +42,5 @@ extern "C" void sub_140c07560(Struct_140c07560_a* a, hkMemoryAllocator* b, int c
             --cnt;
         } while (cnt);
     }
-    a->unk08 = newsize;
+    a->newsize = newsize;
 }

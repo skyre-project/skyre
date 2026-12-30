@@ -11,7 +11,7 @@ struct Struct_140d8b9f0_a1 {
     unsigned char _pad_0[0x80];
     unsigned char unk80[0x18];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
-    void* unkB0;                        // B0
+    void* listenerArray;                        // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8b9f0_a1) == 0xB8, "Struct_140d8b9f0_a1 layout");
 }
@@ -33,11 +33,11 @@ extern "C" void sub_140d8b9f0(Struct_140d8b9f0_a1* self, GRefCountCollector_323*
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, prcc);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk80, (char*)prcc);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk98, (char*)prcc);
-    Struct_140d8b9f0_v5* unkB0 = (Struct_140d8b9f0_v5*)self->unkB0;
+    Struct_140d8b9f0_v5* unkB0 = (Struct_140d8b9f0_v5*)self->listenerArray;
     if (unkB0) {
         unsigned long long unk08 = unkB0->unk08;
         for (unsigned long long i = 0; i < unk08; ++i) {
-            char** listenerArray = (char**)self->unkB0;
+            char** listenerArray = (char**)self->listenerArray;
             char** arr = (char**)*listenerArray;
             Struct_140d8b930* object = (Struct_140d8b930*)arr[i];
             if (object) {

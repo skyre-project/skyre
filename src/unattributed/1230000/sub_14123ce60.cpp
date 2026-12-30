@@ -8,9 +8,9 @@ namespace {
 // Struct_14123ce60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123ce60_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elements;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int elemCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14123ce60_self) == 0x20, "Struct_14123ce60_self layout");
@@ -23,8 +23,8 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void sub_14123ce60(Struct_14123ce60_self* self, char releaseFlag /* src: GUESS (low) (release flag) */) {
-    unsigned elemCount = self->unk18;  // src: GUESS (medium) (element count at +0x18)
-    u64* elements = (u64*)self->unk08;  // src: GUESS (medium) (element array at +0x8)
+    unsigned elemCount = self->elemCount;  // src: GUESS (medium) (element count at +0x18)
+    u64* elements = (u64*)self->elements;  // src: GUESS (medium) (element array at +0x8)
     if (elemCount) {
         u64* elemsEnd = elements + elemCount;  // src: GUESS (medium) (one past last element)
         if (elements != elemsEnd) {
@@ -36,12 +36,12 @@ extern "C" void sub_14123ce60(Struct_14123ce60_self* self, char releaseFlag /* s
                 heap->Deallocate(elemValue);
                 ++elements;
             } while (elements != elemsEnd);
-            elements = (u64*)self->unk08;  // reload array pointer after the loop
+            elements = (u64*)self->elements;  // reload array pointer after the loop
         }
     }
     if (elements) {
         if (releaseFlag)
             BSScrapArrayAllocator_Deallocate(self);
-        self->unk18 = 0;  // clear the element count
+        self->elemCount = 0;  // clear the element count
     }
 }

@@ -10,7 +10,7 @@ struct TESFile;
 namespace {
 // Struct_1403e1640_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e1640_out {
-    unsigned short unk00;               // 00
+    unsigned short dataWord;               // 00  src: GUESS (low)
     char unk02;                         // 02
     unsigned char _pad_3[0x5];
 };
@@ -56,7 +56,7 @@ namespace {
 // Struct_1403e19b0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e19b0_cursor {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e19b0_cursor) == 0x10, "Struct_1403e19b0_cursor layout");
 }
@@ -74,7 +74,7 @@ void TESQuestStage::Load(TESFile* self /* src: GUESS (high) */) {
         if (self->currentform.formVersion <= 0x17u) {
             unsigned short dataWord = 0;  // src: GUESS (low)
             self->ReadData(&dataWord, 2u);
-            out->unk00 = (unsigned char)dataWord;
+            out->dataWord = (unsigned char)dataWord;
             out->unk02 = (char)(unsigned char)(dataWord >> 8);
         } else {
             sub_1403e21a0(self, out);
@@ -113,7 +113,7 @@ unsigned char TESQuestStage::SetDone(TESForm* form /* src: GUESS (medium) */, un
         if (cursor) {
             do {
                 Struct_1403e1f60* node = (Struct_1403e1f60*)cursor->unk00;  // src: GUESS (medium)
-                cursor = (Struct_1403e19b0_cursor*)cursor->unk08;
+                cursor = (Struct_1403e19b0_cursor*)cursor->next;
                 if (node) {
                     if (logMask)
                         BGSStoryTeller_AddWaitingStageForQuest(BGSStoryTeller_pInstance, form->formID, *(unsigned short*)linkHeader, node->unk15);

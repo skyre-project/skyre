@@ -161,7 +161,7 @@ static_assert(sizeof(Struct_140c9f1b0_input) == 0x78, "Struct_140c9f1b0_input la
 namespace {
 // Struct_140c9f1b0_sector: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c9f1b0_sector {
-    int unk00;  // 00
+    int used;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x1FC];
     unsigned char unk200[0x8];  // 200  src: SHAPE (embedded object: address only)
 };
@@ -175,7 +175,7 @@ struct Struct_140c9f1b0_a6 {
     void* unk08;                        // 08
     unsigned char _pad_10[0x3000];
     unsigned char unk3010[0x20];        // 3010  src: SHAPE (embedded object: address only)
-    float unk3030;                      // 3030
+    float tim;                      // 3030  src: GUESS (low)
     unsigned char _pad_3034[0x4];
 };
 static_assert(sizeof(Struct_140c9f1b0_a6) == 0x3038, "Struct_140c9f1b0_a6 layout");
@@ -582,7 +582,7 @@ redispatch:
         ContactPair_CopyFlipped(&in, &flip202);
         ent = (Struct_140c9f1b0_ent*)out;
         fetchShapes(sc, cdA, cdB, bufA, bufB);
-        tim = a6->unk3030;
+        tim = a6->tim;
         p0 = a6->unk00;
         out = (Struct_140c9f1b0_out*)(*(ProcessFn*)(fnEntry(disp, ((unsigned char*)out)[1]) + 0x1D18))(&flip202, (unsigned char*)out, (unsigned char*)&out->unk10, nullptr, (char*)a6);
         ent->unk03 = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
@@ -703,12 +703,12 @@ redispatch:
         flip186.m70.m128_f32[0] = f;
         fetchShapes(sc, cdA, cdB, bufA, bufB);
         p0 = a6->unk00;
-        tim = a6->unk3030;
+        tim = a6->tim;
         out = (Struct_140c9f1b0_out*)(*(ProcessFn*)(fnEntry(disp, ((unsigned char*)out)[1]) + 0x1D18))(&flip186, (unsigned char*)out, ((Struct_140c9f1b0_out_2*)out)->unk20, r9v, (char*)a6);
         ent->unk03 = (unsigned char)(unsigned long long)out - (unsigned char)(unsigned long long)ent;
         flipPoints((char*)a6, p0);
     timCheck:
-        if (!eqOrUnordered(tim, a6->unk3030))
+        if (!eqOrUnordered(tim, a6->tim))
             hkGskCache_FlipBodies(&a6->unk3010);
         break;
 
@@ -782,7 +782,7 @@ check:
         }
         inTemp = false;
     }
-    sector->unk00 = used;
+    sector->used = used;
     if (writeIdx >= readIdx64) {
         // the write cursor caught up with unread sectors: open a slot
         int size = a1->size;
@@ -829,7 +829,7 @@ finish: {
         total = (int)(unsigned long long)out - (int)(unsigned long long)sector - 0x10;
     }
     long long idx = outCount;
-    sector->unk00 = total;
+    sector->used = total;
     int cap = a1->cap & 0x3FFFFFFF;
     int nsize = outCount + 1;
     if (cap < nsize) {

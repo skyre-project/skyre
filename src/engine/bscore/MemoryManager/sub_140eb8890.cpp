@@ -12,7 +12,7 @@ namespace {
 struct Struct_140eb8890_record {
     unsigned char _pad_0[0x8];
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int sizeFlags;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb8890_record) == 0x10, "Struct_140eb8890_record layout");
 }
@@ -42,7 +42,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void* sub_140eb8890(Archive* archive /* src: GUESS (low) */, Struct_140eb8890_record* record /* src: GUESS (medium) */, int nameMode /* src: GUESS (medium) */, char* name /* src: GUESS (medium) */) {
     Opaque_140eb8890_result* result = 0;  // src: GUESS (medium)
     if (record) {
-        int sizeFlags = record->unk0C;  // src: GUESS (medium)
+        int sizeFlags = record->sizeFlags;  // src: GUESS (medium)
         int signBit = (unsigned)sizeFlags >> 31;  // src: GUESS (medium)
         int archiveBit = (archive->archiveFlags >> 3) & 1;  // src: GUESS (medium)
         if (signBit == archiveBit && (sizeFlags & 0x7fffffff) != 0) {
@@ -51,7 +51,7 @@ extern "C" void* sub_140eb8890(Archive* archive /* src: GUESS (low) */, Struct_1
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 CompressedArchiveFile* allocated = (CompressedArchiveFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1b0, 0, 0);  // src: GUESS (medium)
                 if (allocated) {
-                    unsigned size = record->unk0C & 0x7fffffff;  // src: GUESS (medium)
+                    unsigned size = record->sizeFlags & 0x7fffffff;  // src: GUESS (medium)
                     unsigned offset = record->unk08 & 0x3fffffff;  // src: GUESS (medium)
                     return allocated->Construct(name, archive, (void*)(unsigned long long)size, offset, nameMode);
                 }
@@ -60,7 +60,7 @@ extern "C" void* sub_140eb8890(Archive* archive /* src: GUESS (low) */, Struct_1
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 ArchiveFile* allocated = (ArchiveFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x190, 0, 0);  // src: GUESS (medium) [retyped allocated -> ArchiveFile: GUESS (confidence: medium), read off the code]
                 if (allocated) {
-                    unsigned size = record->unk0C & 0x7fffffff;  // src: GUESS (medium)
+                    unsigned size = record->sizeFlags & 0x7fffffff;  // src: GUESS (medium)
                     unsigned offset = record->unk08 & 0x3fffffff;  // src: GUESS (medium)
                     result = (Opaque_140eb8890_result*)allocated->Construct(name, archive, size, offset, nameMode);
                     return result;

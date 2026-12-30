@@ -45,7 +45,7 @@ namespace {
 struct Struct_1403f7090_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f7090_node) == 0x18, "Struct_1403f7090_node layout");
 }
@@ -120,7 +120,7 @@ struct Struct_1403f7290_entry {
     Struct_1403f7290_unk00* unk00;      // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0xC];
@@ -216,7 +216,7 @@ namespace {
 struct Struct_1403f71f0_node {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f71f0_node) == 0x18, "Struct_1403f71f0_node layout");
 }
@@ -261,7 +261,7 @@ namespace {
 struct Struct_1403f7720_child {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* ownerListHead;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     void* unk28;  // 28
 };
@@ -290,7 +290,7 @@ void** BGSZoneTargetListener::Destruct() {
     if (node) {
         Struct_1403f7090_node* next;  // src: GUESS (medium) (next node at +0x10)
         do {
-            next = (Struct_1403f7090_node*)node->unk10;
+            next = (Struct_1403f7090_node*)node->next;
             result = (void**)(void*)((PolymorphicObject*)node)->DeletingDtor(1);
             node = next;
         } while (next);
@@ -307,7 +307,7 @@ BGSZoneTargetListener* BGSZoneTargetListener::DeletingDtor(unsigned int flags /*
     Struct_1403f7090_node* node = (Struct_1403f7090_node*)this->zones;  // src: GUESS (medium) (head of the owned node list)
     if (node) {
         do {
-            Struct_1403f7090_node* next = (Struct_1403f7090_node*)node->unk10;  // src: GUESS (medium) (list link at +0x10)
+            Struct_1403f7090_node* next = (Struct_1403f7090_node*)node->next;  // src: GUESS (medium) (list link at +0x10)
             ((PolymorphicObject*)node)->DeletingDtor(1);
             node = next;
         } while (node);
@@ -443,7 +443,7 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
             do {
                 if (entry->unk20 == target_h)
                     break;
-                entry = (Struct_1403f7290_entry*)entry->unk10;
+                entry = (Struct_1403f7290_entry*)entry->next;
             } while (entry);
         } else {
             entry = nullptr;
@@ -453,7 +453,7 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
         if (!entry) {
             entry = (Struct_1403f7290_entry*)new TrapTargetEntry(target_h, col2);
             entry->unk08 |= flags;
-            entry->unk10 = zoneEntry->unk28;
+            entry->next = zoneEntry->unk28;
             zoneEntry->unk28 = entry;
         }
     } else {
@@ -513,7 +513,7 @@ long long BGSZoneTargetListener::EmptyList() {
         char* next;  // src: GUESS (high)
         do {
             // Read the link before the call, since the call frees the node.
-            next = node->unk10;
+            next = node->next;
             lastResult = (*(long long (**)(char*, int))(node->unk00))((char*)node, 1);
             node = (Struct_1403f71f0_node*)next;
         } while (next);
@@ -640,7 +640,7 @@ long long BGSZoneTargetListener::RemoveTargetFromZone_1403f7720(void* node__p, u
         if (!child->unk28) {
             char* ownerListHead = (char*)owner->unk08;  // src: GUESS (medium)
             if ((char*)child == ownerListHead) {
-                ownerListHead = (char*)child->unk10;
+                ownerListHead = (char*)child->ownerListHead;
             } else {
                 Struct_1403f7720* ownerPrevNode = owner->unk08;  // src: GUESS (medium)
                 if (ownerListHead) {

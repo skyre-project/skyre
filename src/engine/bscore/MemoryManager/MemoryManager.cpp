@@ -56,7 +56,7 @@ namespace {
 // Struct_140cdd7e0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdd7e0_tls {
     unsigned char _pad_0[0x6C0];
-    void* unk6C0;  // 6C0
+    void* heap;  // 6C0  src: GUESS (low)
     unsigned char _pad_6C8[0xA0];
     unsigned int unk768;  // 768
     unsigned char _pad_76C[0x4];
@@ -185,7 +185,7 @@ namespace {
 struct Struct_140cdd4f0_tlsBlock {
     unsigned char _pad_0[0x6B4];
     int unk6B4;                         // 6B4
-    unsigned int unk6B8;                // 6B8
+    unsigned int lastValue;                // 6B8  src: GUESS (low)
     unsigned char _pad_6BC[0x4];
 };
 static_assert(sizeof(Struct_140cdd4f0_tlsBlock) == 0x6C0, "Struct_140cdd4f0_tlsBlock layout");
@@ -209,7 +209,7 @@ namespace {
 // Struct_1415e3f40_ancestor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3f40_ancestor {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
     void* unk10;                        // 10
     unsigned char _pad_18[0x1];
     char unk19;  // 19
@@ -232,7 +232,7 @@ static_assert(sizeof(Struct_1415e3f40_entry) == 0x28, "Struct_1415e3f40_entry la
 namespace {
 // Struct_1415e3f40_leftmost: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3f40_leftmost {
-    long long unk00;  // 00
+    long long leftmost;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x11];
     char unk19;  // 19
     unsigned char _pad_1A[0x6];
@@ -283,7 +283,7 @@ void MemoryManager::RegisterMemoryManager() {
 ScrapHeap* MemoryManager::GetThreadScrapHeap(const char* name) {
     SKD_FN(140cdd7e0);
     Struct_140cdd7e0_tls* tls = (Struct_140cdd7e0_tls*)*(char**)(__readgsqword(0x58) + 8ull * _tls_index);  // src: GUESS (medium)
-    ScrapHeap* heap = (ScrapHeap*)tls->unk6C0;  // src: GUESS (medium)
+    ScrapHeap* heap = (ScrapHeap*)tls->heap;  // src: GUESS (medium)
     if (!heap) {
         unsigned savedTag = tls->unk768;  // src: GUESS (medium)
         tls->unk768 = 0;
@@ -293,19 +293,19 @@ ScrapHeap* MemoryManager::GetThreadScrapHeap(const char* name) {
         unsigned ctorArg = Return0x4000000_3bce0();  // src: GUESS (low)
         ScrapHeap_ctor(obj, ctorArg, 0x20000, nm);
         obj->unk90 = 0;
-        tls->unk6C0 = obj;
+        tls->heap = obj;
         long long head = (long long)this->threadScrapHeap;  // src: GUESS (medium)
         long long seen;  // src: GUESS (medium)
         do {
-            ((Struct_140cdd7e0_unk6C0*)tls->unk6C0)->unk90 = head;
+            ((Struct_140cdd7e0_unk6C0*)tls->heap)->unk90 = head;
             seen = _InterlockedCompareExchange64((volatile long long*)&this->threadScrapHeap,
-                                                 (long long)tls->unk6C0, head);
+                                                 (long long)tls->heap, head);
             bool retry = (seen != head);  // src: GUESS (high)
             head = seen;
             if (!retry) break;
         } while (true);
         tls->unk768 = savedTag;
-        heap = (ScrapHeap*)tls->unk6C0;
+        heap = (ScrapHeap*)tls->heap;
     }
     return heap;
 }
@@ -561,13 +561,13 @@ __int64 MemoryManager::AllocateCompactablePinned(__int64 a2 /* src: GUESS (low) 
         int token = 0;  // src: GUESS (low)
         BSTEventSource_SendEvent_dec60(GetPairs3Instance(), &token);
         if (++tlsBlock->unk6B4 != 1)
-            lastValue = tlsBlock->unk6B8;
+            lastValue = tlsBlock->lastValue;
         int newValue = MemoryManager_ProcessMemoryProblemImpl(self, owner, lastValue, &guard);  // src: GUESS (low)
         --tlsBlock->unk6B4;
-        tlsBlock->unk6B8 = newValue;
+        tlsBlock->lastValue = newValue;
         token = 1;
         BSTEventSource_SendEvent_dec60(GetPairs3Instance(), &token);
-        lastValue = tlsBlock->unk6B8;
+        lastValue = tlsBlock->lastValue;
         result = CompactingStore_Compact((Struct_140ce4c40*)(self->unk438), 0, 0, a2, a3);
     } while (!result);
     return result;
@@ -648,12 +648,12 @@ void MemoryManager::ShutdownGlobalObjectRegistry() {
                         if (node != (long long*)ancestor->unk10)
                             break;
                         node = (long long*)ancestor;
-                        ancestor = (Struct_1415e3f40_ancestor*)ancestor->unk08;
+                        ancestor = (Struct_1415e3f40_ancestor*)ancestor->next;
                     }
                     node = (long long*)ancestor;
                 } else {
-                    Struct_1415e3f40_leftmost* leftmost = (Struct_1415e3f40_leftmost*)right->unk00;  // src: GUESS (medium)
-                    for (node = (long long*)right; !leftmost->unk19; leftmost = (Struct_1415e3f40_leftmost*)leftmost->unk00)
+                    Struct_1415e3f40_leftmost* leftmost = (Struct_1415e3f40_leftmost*)right->leftmost;  // src: GUESS (medium)
+                    for (node = (long long*)right; !leftmost->unk19; leftmost = (Struct_1415e3f40_leftmost*)leftmost->leftmost)
                         node = (long long*)leftmost;
                 }
             } while (node != (long long*)tree->unk00);

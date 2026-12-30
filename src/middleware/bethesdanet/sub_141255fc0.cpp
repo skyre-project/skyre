@@ -16,7 +16,7 @@ namespace {
 // Struct_141255fc0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141255fc0_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141255fc0_a3) == 0x40, "Struct_141255fc0_a3 layout");
 }
@@ -31,7 +31,7 @@ extern "C" long long sub_141255fc0(Struct_141255fc0_a1* self /* src: GUESS (medi
         void* unkC8 = self->unkC8;
         if (unkC8) {
             copy = 0;
-            void* unk38 = object->unk38;
+            void* unk38 = object->function;
             if (unk38) {
                 copy = (*(long long (**)(void*, void*))(*(char**)unk38 + 0))(unk38, local);
                 unkC8 = self->unkC8;
@@ -39,11 +39,11 @@ extern "C" long long sub_141255fc0(Struct_141255fc0_a1* self /* src: GUESS (medi
             result = sub_1412bf900(unkC8, searchText, local);
         }
     }
-    void* function = object->unk38;
+    void* function = object->function;
     if (function) {
         bool b = (function != object);
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, b);
-        object->unk38 = 0;
+        object->function = 0;
     }
     return result;
 }

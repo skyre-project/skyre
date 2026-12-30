@@ -18,7 +18,7 @@ namespace {
 struct Struct_140582c40_table {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int retval;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140582c40_table) == 0x18, "Struct_140582c40_table layout");
@@ -36,7 +36,7 @@ extern "C" __int64 sub_140582c40(Struct_140582c40_table* table /* src: GUESS (me
     const char* name;  // src: GUESS (medium)
     __int64 val;  // src: GUESS (medium)
     sub_140582b10();
-    retval = table->unk10;
+    retval = table->retval;
     if ((unsigned int)retval) {
         cur = (char*)table->unk00;
         end = cur + ((unsigned __int64)(unsigned int)retval << 4);

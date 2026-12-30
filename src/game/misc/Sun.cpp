@@ -491,7 +491,7 @@ namespace {
 // Struct_14041ca70_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041ca70_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14041ca70_cur) == 0x10, "Struct_14041ca70_cur layout");
 }
@@ -499,7 +499,7 @@ namespace {
 // Struct_14041ca70_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041ca70_cur2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14041ca70_cur2) == 0x10, "Struct_14041ca70_cur2 layout");
 }
@@ -1143,7 +1143,7 @@ char** Sun::RemoveTextures() {
         char found;  // src: GUESS (medium)
         if (cur) {
             while ((char*)cur != BSSkyShaderProperty_ms_RTTI) {
-                cur = (Struct_14041ca70_cur*)cur->unk08;
+                cur = (Struct_14041ca70_cur*)cur->next;
                 if (!cur) goto l5;
             }
             found = 1;
@@ -1170,7 +1170,7 @@ char** Sun::RemoveTextures() {
         char found2;  // src: GUESS (medium)
         if (cur2) {
             while ((char*)cur2 != BSSkyShaderProperty_ms_RTTI) {
-                cur2 = (Struct_14041ca70_cur2*)cur2->unk08;
+                cur2 = (Struct_14041ca70_cur2*)cur2->next;
                 if (!cur2) goto l17;
             }
             found2 = 1;

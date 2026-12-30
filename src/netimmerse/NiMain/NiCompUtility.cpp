@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_14156b030_samples) == 0xC, "Struct_14156b030_samples
 namespace {
 // Struct_14156b030_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14156b030_out {
-    long long unk00;                    // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    unsigned int unk10;                 // 10
+    long long buffer;                    // 00  src: GUESS (low)
+    float mid;                        // 08  src: GUESS (low)
+    float halfRange;                        // 0C  src: GUESS (low)
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14156b030_out) == 0x18, "Struct_14156b030_out layout");
@@ -69,10 +69,10 @@ long long NiCompUtility::CompressFloatArray(void* out__p, void* samples__p, unsi
     long long buf = crt_NiMalloc(2LL * count);  // src: GUESS (medium) int16 buffer
     unsigned int written = 0;  // src: GUESS (medium) samples quantized in blocks of 4
     long long bufPos = buf;  // src: GUESS (medium)
-    out->unk08 = mid;
-    out->unk0C = halfRange;
-    out->unk00 = buf;
-    out->unk10 = count;
+    out->mid = mid;
+    out->halfRange = halfRange;
+    out->buffer = buf;
+    out->count = count;
     if (count >= 4) {
         float* cur = &samples->unk08;  // src: GUESS (medium)
         unsigned int blockCount = ((count - 4) >> 2) + 1;  // src: GUESS (medium)

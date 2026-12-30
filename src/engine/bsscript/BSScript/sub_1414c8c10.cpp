@@ -20,8 +20,8 @@ namespace {
 struct Struct_1414c8c10_newElem {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* firstRef;                        // 08  src: GUESS (low)
+    void* secondRef;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c8c10_newElem) == 0x18, "Struct_1414c8c10_newElem layout");
 }
@@ -45,14 +45,14 @@ extern "C" unsigned sub_1414c8c10(clib::BSTArray<void>* array /* src: GUESS (med
     unsigned newIndex = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, 0x18u);  // src: GUESS (medium)
     Struct_1414c8c10_newElem* newElem = &((Struct_1414c8c10_newElem*)(*(char**)array))[newIndex];  // src: GUESS (medium)
     newElem->unk00 = srcElem->unk00;
-    newElem->unk08 = srcElem->unk08;
+    newElem->firstRef = srcElem->firstRef;
     // copy the first refcounted pointer and take a reference on it
-    volatile long* firstRef = (volatile long*)srcElem->unk08;  // src: GUESS (medium)
+    volatile long* firstRef = (volatile long*)srcElem->firstRef;  // src: GUESS (medium)
     if (firstRef)
         _InterlockedIncrement(firstRef);
-    newElem->unk10 = srcElem->unk10;
+    newElem->secondRef = srcElem->secondRef;
     // copy the second refcounted pointer and take a reference on its counter at +8
-    volatile Struct_1414c8c10_secondRef* secondRef = (Struct_1414c8c10_secondRef*)srcElem->unk10;  // src: GUESS (medium)
+    volatile Struct_1414c8c10_secondRef* secondRef = (Struct_1414c8c10_secondRef*)srcElem->secondRef;  // src: GUESS (medium)
     if (secondRef)
         _InterlockedIncrement((volatile long*)&secondRef->unk08);
     return newIndex;  // src: GUESS (low)

@@ -24,7 +24,7 @@ namespace {
 // Struct_1409563b0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409563b0_rec {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* shout;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409563b0_rec) == 0x20, "Struct_1409563b0_rec layout");
 }
@@ -86,7 +86,7 @@ extern "C" long long sub_1409563b0(SpendSoulCallback* self /* src: GUESS (medium
             result = MagicItemList_GetSelectedItem(owner->itemList);
             Struct_1409563b0_rec* rec = (Struct_1409563b0_rec*)result;  // src: GUESS (medium)
             if (rec) {
-                TESForm* shout = (TESForm*)rec->unk18;  // src: GUESS (medium)
+                TESForm* shout = (TESForm*)rec->shout;  // src: GUESS (medium)
                 if (shout) {
                     if (shout->formType == 0x77) {
                         int total = TESShout_GetHighestKnownVariation((TESShout*)shout);  // src: GUESS (medium)

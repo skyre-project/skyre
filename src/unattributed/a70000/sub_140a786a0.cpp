@@ -8,7 +8,7 @@ struct Struct_140a786a0_lhs {
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
     void* unk18;                        // 18
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a786a0_lhs) == 0x30, "Struct_140a786a0_lhs layout");
@@ -41,7 +41,7 @@ extern "C" bool BSFixedString_EqualsNoCase(const char** a /* src: GUESS (low) */
 extern "C" bool sub_140a78920(const char** a /* src: GUESS (low) */, const char** b /* src: GUESS (low) */);
 
 extern "C" char sub_140a786a0(Struct_140a786a0_lhs* lhs /* src: GUESS (medium) */, Struct_140a786a0_rhs* rhs /* src: GUESS (medium) */) {
-    unsigned int count = lhs->unk28;  // src: GUESS (medium)
+    unsigned int count = lhs->count;  // src: GUESS (medium)
     if (count != rhs->unk28)
         return 1;
     unsigned int index = 0;  // src: GUESS (medium)
@@ -53,7 +53,7 @@ extern "C" char sub_140a786a0(Struct_140a786a0_lhs* lhs /* src: GUESS (medium) *
             if ((char*)lhsEntry->unk00 != (char*)rhsEntry->unk00 || (char*)lhsEntry->unk08 != (char*)rhsEntry->unk08 || !sub_140a78920((const char**)((char**)lhsEntry + 2), (const char**)((char**)rhsEntry + 2)))
                 break;
             index = index + 1;
-            if (index >= lhs->unk28)
+            if (index >= lhs->count)
                 goto LABEL_8;
         }
     } else {

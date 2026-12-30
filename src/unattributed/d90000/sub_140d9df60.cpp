@@ -29,7 +29,7 @@ struct Struct_140d9df60_settings {
     double unk00;                       // 00
     double unk08;                       // 08
     unsigned char _pad_10[0xD0];
-    unsigned short unkE0;  // E0
+    unsigned short flags;  // E0  src: GUESS (low)
     unsigned char _pad_E2[0x6];
 };
 static_assert(sizeof(Struct_140d9df60_settings) == 0xE8, "Struct_140d9df60_settings layout");
@@ -40,7 +40,7 @@ extern "C" void GMatrix2D_Transform(const void* self, void* out, const void* in)
 extern "C" float* GFxTextDocView_GetViewRect(void* obj);  // 140e4df10
 
 extern "C" float* sub_140d9df60(GFxEditTextCharacter* self /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, Struct_140d9df60_settings* settings /* src: GUESS (medium) */) {
-    unsigned short flags = settings->unkE0;  // src: GUESS (medium)
+    unsigned short flags = settings->flags;  // src: GUESS (medium)
     float y;  // src: GUESS (medium)
     float x;  // src: GUESS (medium)
     float adjusted[2];  // src: GUESS (medium)

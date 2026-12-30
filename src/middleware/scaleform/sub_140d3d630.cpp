@@ -25,8 +25,8 @@ namespace {
 struct Struct_140d3d630_e {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long homeSlot;                    // 18  src: GUESS (low)
+    long long replacedRef;                    // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3d630_e) == 0x28, "Struct_140d3d630_e layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140d3d630_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3d630_v17 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long movedKey;                    // 10  src: GUESS (low)
     long long unk18;                    // 18
     long long unk20;                    // 20
 };
@@ -83,23 +83,23 @@ L6: {
             RefCountImpl_AddRef((void*)result);
             result = *state;
         }
-        e->unk20 = result;
+        e->replacedRef = result;
     } else {
         unsigned __int64 unk10 = homeSlot;
         do {
             unk10 = ((__int64*)d)[1] & (__int64)(unk10 + 1);
         } while (*(__int64*)&((Struct_140d3d630_140d3d630_el*)d)[unk10].unk10 != -2);
         Struct_140d3d630_v17* entry = (Struct_140d3d630_v17*)&((Struct_140d3d630_140d3d630_el*)d)[unk10];
-        __int64 unk18 = e->unk18;
+        __int64 unk18 = e->homeSlot;
         if (unk18 == (__int64)homeSlot) {
-            sub_140d3d7f0(&entry->unk10, &e->unk10, movedKey, heapOwner);
+            sub_140d3d7f0(&entry->movedKey, &e->unk10, movedKey, heapOwner);
             if (*state)
                 RefCountImpl_AddRef((void*)*state);
-            __int64 unk20 = e->unk20;
+            __int64 unk20 = e->replacedRef;
             if (unk20)
                 RefCountImpl_Release((void*)unk20);
             result = *state;
-            e->unk20 = *state;
+            e->replacedRef = *state;
             e->unk10 = unk10;
         } else {
             long long* previousLink = &((long long*)d)[(3 * unk18 + 2)];
@@ -108,26 +108,26 @@ L6: {
                 previousLink = &((long long*)d)[(3 * i + 2)];
                 i = *previousLink;
             }
-            entry->unk10 = movedKey;
-            entry->unk18 = e->unk18;
-            __int64 unk20 = e->unk20;
+            entry->movedKey = movedKey;
+            entry->unk18 = e->homeSlot;
+            __int64 unk20 = e->replacedRef;
             if (unk20) {
-                RefCountImpl_AddRef((void*)e->unk20);
-                unk20 = e->unk20;
+                RefCountImpl_AddRef((void*)e->replacedRef);
+                unk20 = e->replacedRef;
             }
             entry->unk20 = unk20;
             *previousLink = unk10;
             if (*state)
                 RefCountImpl_AddRef((void*)*state);
-            __int64 replacedRef = e->unk20;
+            __int64 replacedRef = e->replacedRef;
             if (replacedRef)
                 RefCountImpl_Release((void*)replacedRef);
             result = *state;
-            e->unk20 = *state;
+            e->replacedRef = *state;
             e->unk10 = -1;
         }
     }
-    e->unk18 = homeSlot;
+    e->homeSlot = homeSlot;
     return result;
 }
 }

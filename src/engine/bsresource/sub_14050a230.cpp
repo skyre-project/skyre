@@ -19,7 +19,7 @@ namespace {
 // Struct_14050a230_lockObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050a230_lockObj {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int lockWord;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050a230_lockObj) == 0x10, "Struct_14050a230_lockObj layout");
 }
@@ -45,7 +45,7 @@ extern "C" int sub_14050a230(Struct_14050a230_owner* owner /* src: GUESS (low) *
     long cur;  // src: GUESS (low)
     long expect;  // src: GUESS (low)
     long desired;  // src: GUESS (low)
-    lockWord = lockObj->unk0C;
+    lockWord = lockObj->lockWord;
     heldRef = 0;
     *outFlag = 0;
 L_retry:  // somebody else changed the word meanwhile: from the start
@@ -56,7 +56,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
                 break;
             BSTSmartPointer_CompareExchange_51e20(&((Struct_14050a230_lockObj_2*)lockObj)->unk20, &((Struct_14050a230_lockObj_2*)lockObj)->unk20, &heldRef);
             if (heldRef) {
-                prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->unk0C, 0x20000001, 1);
+                prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, 0x20000001, 1);
                 lockWord = prevWord;
                 if (prevWord == 1) {
                     *outFlag = 1;
@@ -67,7 +67,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
             } else {
                 if (owner->unk160 == 0)
                     return 1;
-                lockWord = _InterlockedCompareExchange((volatile long*)&lockObj->unk0C, 0x10000001, 1);
+                lockWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, 0x10000001, 1);
                 if (lockWord == 1) {
                     *outFlag = 1;
                     return 6;
@@ -83,13 +83,13 @@ L_retry:  // somebody else changed the word meanwhile: from the start
             ++spinCount;
             Sleep(0);
         }
-        lockWord = lockObj->unk0C;
+        lockWord = lockObj->lockWord;
     }
     if (stateBits == 0x50000000) {
         BSTSmartPointer_CompareExchange_51e20(&((Struct_14050a230_lockObj_2*)lockObj)->unk20, &((Struct_14050a230_lockObj_2*)lockObj)->unk20, &heldRef);
         if (!heldRef)
             return 1;
-        prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->unk0C, (lockWord & 0x7FFFFFF) | 0x20000000, lockWord);
+        prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, (lockWord & 0x7FFFFFF) | 0x20000000, lockWord);
         {
             bool z = (prevWord == lockWord);
             lockWord = prevWord;

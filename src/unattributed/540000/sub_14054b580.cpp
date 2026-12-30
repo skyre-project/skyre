@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14054b580_ctxPtr_unk00) == 0xC8, "Struct_14054b580_c
 namespace {
 // Struct_14054b580_ctxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054b580_ctxPtr {
-    Struct_14054b580_ctxPtr_unk00* unk00;  // 00
+    Struct_14054b580_ctxPtr_unk00* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054b580_ctxPtr) == 0x8, "Struct_14054b580_ctxPtr layout");
 }
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_14054b580_ctxPtr) == 0x8, "Struct_14054b580_ctxPtr l
 namespace {
 // Struct_14054b580_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054b580_ctx {
-    unsigned long long unk00;           // 00
+    unsigned long long table;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     Struct_14054b580_unk10* unk10;      // 10
 };
@@ -48,7 +48,7 @@ struct Struct_14054b580_self {
     int unk40;  // 40
     unsigned char _pad_44[0x4];
     void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    unsigned int count;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
     unsigned long unkA0;  // A0
@@ -128,20 +128,20 @@ extern "C" void sub_14054b580(Struct_14054b580_self* self /* src: GUESS (high) *
     TagScope tag(0x3A);
     SpinLockGuard guard((volatile unsigned long*)&self->unkA0);
 
-    unsigned count = self->unk50;
+    unsigned count = self->count;
     for (unsigned i = 0; i < count; ++i) {
         void** base = &self->unk48;
         if (self->unk40 >= 0) {
             base = (void**)self->unk48;
         }
         Struct_14054b580_ctxPtr* slot = (Struct_14054b580_ctxPtr*)&base[i];  // src: GUESS (medium)
-        if (slot->unk00) {
+        if (slot->context) {
             Struct_14054b580_ctxPtr* rtti = (Struct_14054b580_ctxPtr*)BShkbAnimationGraph_GetClassID();  // src: GUESS (medium)
-            if (rtti->unk00 == BShkbAnimationGraph_GraphTypeName) {
+            if (rtti->context == BShkbAnimationGraph_GraphTypeName) {
                 // Hash lookup keyed by the child's address + 0xC0.
-                char* key = (char*)&slot->unk00->unkC0;  // src: GUESS (medium)
-                Struct_14054b580_ctx* ctx = (Struct_14054b580_ctx*)ctxPtr->unk00;  // src: GUESS (medium)
-                ScatterTable* tbl = (ScatterTable*)ctx->unk00;  // src: GUESS (medium)
+                char* key = (char*)&slot->context->unkC0;  // src: GUESS (medium)
+                Struct_14054b580_ctx* ctx = (Struct_14054b580_ctx*)ctxPtr->context;  // src: GUESS (medium)
+                ScatterTable* tbl = (ScatterTable*)ctx->table;  // src: GUESS (medium)
                 unsigned hash = 0;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
                 ScatterEntry* entries = tbl->entries;
@@ -183,6 +183,6 @@ extern "C" void sub_14054b580(Struct_14054b580_self* self /* src: GUESS (high) *
                 }
             }
         }
-        count = self->unk50;
+        count = self->count;
     }
 }

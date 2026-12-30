@@ -24,7 +24,7 @@ struct Struct_140d42390_n {
     unsigned char _pad_0[0x8];
     char* unk08;  // 08
     unsigned char _pad_10[0x10];
-    char* unk20;  // 20
+    char* state;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d42390_n) == 0x28, "Struct_140d42390_n layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140d42390_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d42390_tail {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long queueObj;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d42390_tail) == 0x10, "Struct_140d42390_tail layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140d42390_v24: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d42390_v24 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int level;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     void* unk20;  // 20
     unsigned char _pad_28[0xA0];
@@ -106,7 +106,7 @@ struct Struct_140d42390_v6 {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    Struct_140d42390_v6_unk20* unk20;  // 20
+    Struct_140d42390_v6_unk20* state;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d42390_v6) == 0x28, "Struct_140d42390_v6 layout");
 }
@@ -141,10 +141,10 @@ extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (mediu
         queueObj = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadXML_ctor(m, pqueueEntry, pmovieRoot);
         if (!queueObj)
             return GFxLoadStates_delete_40be0(pqueueEntry, 1);
-        if (GASValue_ToObject(&queueObj->unk20->unk78, 0)) {
-            long long id = GASValue_ToObject(&queueObj->unk20->unk78, 0);
+        if (GASValue_ToObject(&queueObj->state->unk78, 0)) {
+            long long id = GASValue_ToObject(&queueObj->state->unk78, 0);
             for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)pmovieRoot->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
-                char* o = n->unk20;
+                char* o = n->state;
                 char c = *(char*)&((Struct_140d42390_unk20*)o)->unk78;
                 if (c && c != 0xA && id == GASValue_ToObject((char*)&((Struct_140d42390_unk20*)o)->unk78, 0))
                     *((char*)&((Struct_140d42390_unk20*)o)->unkC8[0]) = 1;
@@ -159,10 +159,10 @@ extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (mediu
         queueObj = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadCSS_ctor(m, pqueueEntry, pmovieRoot);
         if (!queueObj)
             return GFxLoadStates_delete_40be0(pqueueEntry, 1);
-        if (GASValue_ToObject(&queueObj->unk20->unkA0, 0)) {
-            long long id = GASValue_ToObject(&queueObj->unk20->unkA0, 0);
+        if (GASValue_ToObject(&queueObj->state->unkA0, 0)) {
+            long long id = GASValue_ToObject(&queueObj->state->unkA0, 0);
             for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)pmovieRoot->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
-                char* o = n->unk20;
+                char* o = n->state;
                 char c = *(char*)&((Struct_140d42390_unk20*)o)->unkA0;
                 if (c && c != 0xA && id == GASValue_ToObject((char*)&((Struct_140d42390_unk20*)o)->unkA0, 0))
                     *((char*)&((Struct_140d42390_unk20*)o)->unkC8[0]) = 1;
@@ -176,8 +176,8 @@ extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (mediu
         if (!queueObj)
             return GFxLoadStates_delete_40be0(pqueueEntry, 1);
         for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)pmovieRoot->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
-            Struct_140d42390_v23* newState = (Struct_140d42390_v23*)queueObj->unk20;
-            Struct_140d42390_v24* oldState = (Struct_140d42390_v24*)n->unk20;
+            Struct_140d42390_v23* newState = (Struct_140d42390_v23*)queueObj->state;
+            Struct_140d42390_v24* oldState = (Struct_140d42390_v24*)n->state;
             Struct_140d42390_v25* newTarget = (Struct_140d42390_v25*)newState->unk20;
             bool eq;
             if (newTarget) {
@@ -186,7 +186,7 @@ extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (mediu
                     continue;
                 eq = oldTarget->unk18 == newTarget->unk18;
             } else {
-                int oldLevel = oldState->unk18;
+                int oldLevel = oldState->level;
                 if (oldLevel == -1)
                     continue;
                 eq = oldLevel == newState->unk18;
@@ -201,9 +201,9 @@ extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (mediu
     pqueueEntry->unk70 = result;
     Struct_140d42390_tail* tail = (Struct_140d42390_tail*)(GFxLoadQueueEntryMT_LoadMovie*)pmovieRoot->pLoadQueueMTHead;
     if (tail) {
-        for (result = tail->unk08; result; result = ((Struct_140d42390_result*)result)->unk08)
+        for (result = tail->queueObj; result; result = ((Struct_140d42390_result*)result)->unk08)
             tail = (Struct_140d42390_tail*)result;
-        *(char**)&tail->unk08 = (char*)queueObj;
+        *(char**)&tail->queueObj = (char*)queueObj;
         queueObj->unk10 = tail;
     } else {
         pmovieRoot->pLoadQueueMTHead = (GFxLoadQueueEntryMT_LoadMovie*)queueObj;

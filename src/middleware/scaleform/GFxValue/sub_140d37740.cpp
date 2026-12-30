@@ -49,12 +49,12 @@ struct Struct_140d37740_disp {
     unsigned char _pad_0[0x24];
     int unk24;  // 24
     unsigned char _pad_28[0x48];
-    void* unk70;  // 70
+    void* mem;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x1E];
     unsigned short unk96;  // 96
     unsigned char _pad_98[0x20];
     Struct_140d37740_cur* unkB8;        // B8
-    void* unkC0;                        // C0
+    void* pPlayListOptHead;                        // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x20];
     unsigned int unkE8;  // E8
     unsigned char _pad_EC[0x4];
@@ -90,7 +90,7 @@ struct Struct_140d37740_obj {
     char* unk20;  // 20
     unsigned char _pad_28[0x48];
     char* unk70;                        // 70
-    int unk78;                          // 78
+    int count;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140d37740_obj) == 0x80, "Struct_140d37740_obj layout");
@@ -156,7 +156,7 @@ namespace {
 struct Struct_140d37740_cur {
     unsigned char _pad_0[0xB8];
     void* unkB8;                        // B8
-    void* unkC0;                        // C0
+    void* disp;                        // C0  src: GUESS (low)
     unsigned char _pad_C8[0x20];
     unsigned int unkE8;  // E8
     unsigned char _pad_EC[0x4];
@@ -298,14 +298,14 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
                                     cur = (Struct_140d37740_cur*)cur->unkB8;
                                 } while (cur);
                                 if (cur) {
-                                    disp->unkC0 = cur->unkC0;
-                                    cur->unkC0 = disp;
+                                    disp->pPlayListOptHead = cur->disp;
+                                    cur->disp = disp;
                                 } else {
-                                    disp->unkC0 = root->pPlayListOptHead;
+                                    disp->pPlayListOptHead = root->pPlayListOptHead;
                                     root->pPlayListOptHead = (GFxASCharacter*)disp;
                                 }
                             } else {
-                                disp->unkC0 = root->pPlayListOptHead;
+                                disp->pPlayListOptHead = root->pPlayListOptHead;
                                 root->pPlayListOptHead = (GFxASCharacter*)disp;
                             }
                             disp->unkE8 |= 0x80000u;
@@ -389,7 +389,7 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
                 if (obj) {
                     if ((*(int(__fastcall**)(char*))(obj->unk20 + 0x10))((char*)&obj->unk20) == 7) {
                         NiMatrix4_SetIdentity((char*)&mat);
-                        intptr_t count = obj->unk78;
+                        intptr_t count = obj->count;
                         if (count > 0) {
                             for (intptr_t i = 0; i < count; ++i) {
                                 char* elem = ((char**)obj->unk70)[i];
@@ -400,7 +400,7 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
                             }
                         }
                         GFxASCharacter_EnsureGeomDataCreated(disp);
-                        if (!disp->unk70) {
+                        if (!disp->mem) {
                             GFxMovieRoot* root = (GFxMovieRoot*)(*(char*(__fastcall**)(void*))(*(char**)disp + 0xA8))(disp);
                             void* heap = root->pHeap;
                             char* mem = (*(char*(__fastcall**)(void*, uint32_t, long long))(*(char**)heap + 0x50))(heap, 0x40, 0);
@@ -408,10 +408,10 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
                                 NiMatrix4_SetIdentity(mem);
                             else
                                 mem = nullptr;
-                            disp->unk70 = mem;
+                            disp->mem = mem;
                         }
                         if (IsMatrix4x4Valid(mat.m)) {
-                            Matrix3F* dst = (Matrix3F*)disp->unk70;
+                            Matrix3F* dst = (Matrix3F*)disp->mem;
                             if (!dst) {
                                 GFxMovieRoot* root = (GFxMovieRoot*)(*(char*(__fastcall**)(void*))(*(char**)disp + 0xA8))(disp);
                                 void* heap = root->pHeap;
@@ -421,7 +421,7 @@ extern "C" char sub_140d37740(GFxASCharacter* character /* src: GUESS (medium) *
                                 else
                                     mem = nullptr;
                                 dst = (Matrix3F*)mem;
-                                disp->unk70 = dst;
+                                disp->mem = dst;
                             }
                             *dst = mat;
                         }

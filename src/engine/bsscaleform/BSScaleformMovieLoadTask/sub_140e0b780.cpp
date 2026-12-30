@@ -21,7 +21,7 @@ namespace {
 struct Struct_140e0b780_self {
     unsigned char _pad_0[0x48];
     unsigned char unk48[0x3A0];         // 48  src: SHAPE (embedded object: address only)
-    char* unk3E8;                       // 3E8
+    char* stream;                       // 3E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0b780_self) == 0x3F0, "Struct_140e0b780_self layout");
 }
@@ -55,7 +55,7 @@ extern "C" void sub_140e0b780(Struct_140e0b780_self* self /* src: GUESS (low) */
     u64 count = 16;  // src: GUESS (high) 16 bytes read
     do {
         // Use the secondary input stream if one is attached, else the inline one.
-        Struct_140e0b780_stream* stream = (Struct_140e0b780_stream*)self->unk3E8;  // src: GUESS (medium) input stream
+        Struct_140e0b780_stream* stream = (Struct_140e0b780_stream*)self->stream;  // src: GUESS (medium) input stream
         if (!stream) {
             stream = (Struct_140e0b780_stream*)&self->unk48;
         }

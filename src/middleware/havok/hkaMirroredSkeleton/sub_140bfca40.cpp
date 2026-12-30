@@ -10,13 +10,13 @@ struct Struct_140bfca40_a2 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* parentIndices;                        // 10  src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
+    void* boneInvariants;                        // 20  src: GUESS (medium)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
+    void* bonePairMap;                        // 30  src: GUESS (medium)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
 };
@@ -28,13 +28,13 @@ extern "C" unsigned int sub_140bfca40(hkaMirroredSkeleton* self, Struct_140bfca4
     chunksOut->unk00 = self;
     chunksOut->unk08 = 0x50;
     unsigned int numDofs = hkaMirroredSkeleton_GetNumBones((char*)self);
-    chunksOut->unk10 = self->parentIndices;
+    chunksOut->parentIndices = self->parentIndices;
     chunksOut->unk18 = numDofs + numDofs;
     unsigned int numTracks = hkaMirroredSkeleton_GetNumBones((char*)self);
-    chunksOut->unk20 = self->boneInvariants;
+    chunksOut->boneInvariants = self->boneInvariants;
     chunksOut->unk28 = (numTracks + 1) << 4;
     unsigned int r = hkaMirroredSkeleton_GetNumBones((char*)self) * 2;
-    chunksOut->unk30 = self->bonePairMap;
+    chunksOut->bonePairMap = self->bonePairMap;
     chunksOut->unk38 = r;
     return r;
 }

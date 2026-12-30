@@ -11,8 +11,8 @@ namespace {
 struct Struct_140327130_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* listener;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140327130_entry) == 0x18, "Struct_140327130_entry layout");
 }
@@ -41,14 +41,14 @@ void BGSMusicTrackFormWrapper::Destruct() {
         if (buckets) {
             unsigned long long bucketIdx = (unsigned long long)(listenerMap->listenerMapCapacity - 1) & (unsigned long long)hashKey;  // src: GUESS (medium)
             Struct_140327130_entry* entry = (Struct_140327130_entry*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium)
-            for (bool isLastEntry = entry->unk10 == 0; !isLastEntry; isLastEntry = ((char*)entry == (char*)listenerMap->trackTable)) {
+            for (bool isLastEntry = entry->next == 0; !isLastEntry; isLastEntry = ((char*)entry == (char*)listenerMap->trackTable)) {
                 if (entry->unk00 == trackId) {
-                    void* listener = entry->unk08;  // src: GUESS (medium)
+                    void* listener = entry->listener;  // src: GUESS (medium)
                     if (listener)
                         (*(void (**)(void*, void*))(*(char**)listener + 0x10))(listener, trackArg);
                     break;
                 }
-                entry = (Struct_140327130_entry*)entry->unk10;
+                entry = (Struct_140327130_entry*)entry->next;
             }
         }
         this->track = 0;

@@ -80,7 +80,7 @@ namespace {
 // Struct_141240560_queryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141240560_queryObj {
     unsigned char _pad_0[0xA8];
-    char* unkA8;                        // A8
+    char* collector;                        // A8  src: GUESS (low)
     long long unkB0;                    // B0
     long long unkB8;                    // B8
 };
@@ -290,7 +290,7 @@ char BSPathingSearchRayCast::Init() {
     this->hitCollector = collector;
     queryObj->unkB0 = 0;
     queryObj->unkB8 = 0;
-    queryObj->unkA8 = (char*)collector;
+    queryObj->collector = (char*)collector;
     return 1;
 }
 

@@ -5,7 +5,7 @@
 namespace {
 // Struct_140738e80_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140738e80_slots {
-    void* unk00;  // 00
+    void* slotBase;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140738e80_slots) == 0x8, "Struct_140738e80_slots layout");
 }
@@ -28,7 +28,7 @@ extern "C" int sub_140738e80(BGSLoadGameBuffer* self /* src: GUESS (medium) */, 
             result = resolveId(recordId);
             if (result >= 0) {
                 // slot table entries are 8 bytes: float value at +0, byte flag at +4
-                char* slotBase = (char*)slots->unk00;  // src: GUESS (medium)
+                char* slotBase = (char*)slots->slotBase;  // src: GUESS (medium)
                 unsigned slot = result;  // src: GUESS (medium)
                 result = flag;
                 *(unsigned char*)(slotBase + 8 * slot + 4) = flag;

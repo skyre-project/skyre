@@ -24,7 +24,7 @@ struct Struct_140493c80_mgr {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* entries;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140493c80_mgr) == 0x1A8, "Struct_140493c80_mgr layout");
 }
@@ -301,7 +301,7 @@ void BGSProcedureUseWeaponExecState::LoadGame(BGSLoadGameBuffer* stream /* src: 
         Struct_140493c80_mgr* mgr = (Struct_140493c80_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key.data);
-        TableEntry* entries = (TableEntry*)mgr->unk1A0;  // src: GUESS (medium)
+        TableEntry* entries = (TableEntry*)mgr->entries;  // src: GUESS (medium)
         if (entries) {
             TableEntry* e = &entries[hash & (mgr->unk0C - 1)];  // src: GUESS (medium)
             if (e->next) {
@@ -328,7 +328,7 @@ void BGSProcedureUseWeaponExecState::LoadGame(BGSLoadGameBuffer* stream /* src: 
         Struct_140493c80_mgr* mgr = (Struct_140493c80_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key.data);
-        TableEntry* entries = (TableEntry*)mgr->unk1A0;  // src: GUESS (medium)
+        TableEntry* entries = (TableEntry*)mgr->entries;  // src: GUESS (medium)
         if (entries) {
             TableEntry* e = &entries[hash & (mgr->unk0C - 1)];  // src: GUESS (medium)
             if (e->next) {

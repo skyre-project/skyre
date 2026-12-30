@@ -21,7 +21,7 @@ namespace {
 // Struct_140c04820_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c04820_v12 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -67,7 +67,7 @@ namespace {
 // Struct_140c04820_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c04820_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -94,7 +94,7 @@ extern "C" void* sub_140c04820(hkpSimpleWorldRayCaster* self, void** broadphase,
     if ((unsigned long long)unk08 < Value->unk18) {
         unk08->unk00 = str_TtRayCstFSPSim;
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
     self->result = outputs;
@@ -116,12 +116,12 @@ extern "C" void* sub_140c04820(hkpSimpleWorldRayCaster* self, void** broadphase,
     traceArg.v24 = 0x30;
     (*(void (**)(void*, void*, void*, int))(*(char**)broadphase + 0xc8))(broadphase, &traceArg, self, 0);
     Struct_140c04820_result* result = (Struct_140c04820_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c04820_v20* monitorEntry = (Struct_140c04820_v20*)result->unk08;
+    Struct_140c04820_v20* monitorEntry = (Struct_140c04820_v20*)result->monitorEntry;
     if ((unsigned long long)monitorEntry < result->unk18) {
         monitorEntry->unk00 = str_Et;
         unsigned long long t = __rdtsc();
         monitorEntry->unk08 = t;
-        result->unk08 = (unsigned long long)&monitorEntry->unk10;
+        result->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return result;
 }

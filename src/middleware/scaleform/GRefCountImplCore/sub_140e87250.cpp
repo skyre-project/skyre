@@ -6,12 +6,12 @@ namespace {
 struct Struct_140e87250_out {
     short unk00;                        // 00
     short unk02;                        // 02
-    unsigned int unk04;                 // 04
+    unsigned int packedValue;                 // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e87250_out) == 0x8, "Struct_140e87250_out layout");
 }
 extern "C" void sub_140e87250(void* unusedArg /* src: GUESS (low) */, Struct_140e87250_out* out, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, unsigned packedValue /* src: GUESS (medium) */) {
     out->unk00 = (short)(int)value0;
     out->unk02 = (short)(int)value1;
-    out->unk04 = packedValue;
+    out->packedValue = packedValue;
 }

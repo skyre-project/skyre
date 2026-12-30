@@ -13,7 +13,7 @@ namespace {
 // Struct_140422280_phonemeData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140422280_phonemeData {
     unsigned char _pad_0[0x150];
-    char* unk150;  // 150
+    char* table;  // 150  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140422280_phonemeData) == 0x158, "Struct_140422280_phonemeData layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1404224a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404224a0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404224a0_node) == 0x10, "Struct_1404224a0_node layout");
 }
@@ -112,7 +112,7 @@ void BGShkPhonemeController::Sync(void** arOutput /* name src: FO4_PDB */) {
             unsigned bigBits = 0x7F7FFFEE;  // src: GUESS (high) retail 0x141867468: the track's "no value" float (HK_REAL_MAX), not FLT_MAX
             float maxFloat = *(float*)&bigBits;  // src: GUESS (high)
             if (rawValue != maxFloat) {
-                Struct_140422280_table* table = (Struct_140422280_table*)phonemeData->unk150;  // src: GUESS (medium) phoneme table
+                Struct_140422280_table* table = (Struct_140422280_table*)phonemeData->table;  // src: GUESS (medium) phoneme table
                 float scaled = rawValue * 0.0099999998f;  // src: GUESS (medium) percent scale
                 float clamped = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(scaled), _mm_set_ss(1.0f)));  // src: GUESS (medium) clamp to [0,1]
                 if (table) {
@@ -212,7 +212,7 @@ char BGShkPhonemeController::FindTarget(const char* apName /* name src: FO4_PDB 
         obj = this->target;
         if (obj && (node = (Struct_1404224a0_node*)obj->GetRTTI()) != 0) {
             while ((char*)node != BSFaceGenNiNode_ms_RTTI) {
-                node = (Struct_1404224a0_node*)node->unk08;
+                node = (Struct_1404224a0_node*)node->next;
                 if (!node)
                     goto LABEL_8;
             }

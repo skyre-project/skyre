@@ -6,14 +6,14 @@ namespace {
 // Struct_1405fc0c0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fc0c0_holder {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ctrlBlock;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fc0c0_holder) == 0x10, "Struct_1405fc0c0_holder layout");
 }
 extern "C" __int64 sub_1405fc0c0(Struct_1405fc0c0_holder* holder /* src: GUESS (medium) */) {
     volatile long* ctrlBlock;  // src: GUESS (medium)
     s64 released = 0;  // src: GUESS (medium) [retyped released -> s64: GUESS (confidence: low), read off the code]
-    ctrlBlock = (volatile long*)holder->unk08;
+    ctrlBlock = (volatile long*)holder->ctrlBlock;
     if (ctrlBlock) {
         // Drop one strong ref; the last strong ref runs the dtor (vtbl[0]).
         released = (unsigned int)_InterlockedExchangeAdd(ctrlBlock + 2, -1);

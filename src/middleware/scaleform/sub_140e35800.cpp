@@ -22,8 +22,8 @@ struct Struct_140e35800_recordBase {
 namespace {
 // Struct_140e35800_records: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e35800_records {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long recordBase;                    // 00  src: GUESS (low)
+    long long recordCount;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e35800_records) == 0x10, "Struct_140e35800_records layout");
 }
@@ -37,7 +37,7 @@ extern "C" char DAT_141b58020[];
 
 extern "C" void sub_140e35800(long long ctx /* src: GUESS (low) */, unsigned long long* entries /* src: GUESS (medium) */, Struct_140e35800_records* records /* src: GUESS (medium) */) {
     char* strBuf[9];  // src: GUESS (medium) string builder state
-    unsigned long long recordCount = records->unk08;  // src: GUESS (high) record count at [1]
+    unsigned long long recordCount = records->recordCount;  // src: GUESS (high) record count at [1]
     unsigned long long entryIndex = 0;  // src: GUESS (medium) index into entries
     unsigned long long recordIndex = 0;  // src: GUESS (medium) current record
     long long recordBase;  // src: GUESS (medium) record array base
@@ -54,7 +54,7 @@ extern "C" void sub_140e35800(long long ctx /* src: GUESS (low) */, unsigned lon
     if (!recordCount) goto LABEL_15;
 LABEL_2:
     if (strBuf[1]) GStringBuffer_AppendChar((char*)strBuf, 0x2Cu);  // append ',' separator when buffer is non-empty
-    recordBase = records->unk00;
+    recordBase = records->recordBase;
     if (((Struct_140e35800_recordBase_el*)recordBase)[recordIndex].unk00 != 2 || (++recordIndex, recordCount >= recordIndex + 1)) {
         recordKind = ((Struct_140e35800_recordBase_el*)recordBase)[recordIndex].unk00;
         recordOffset = 0x18 * recordIndex;
@@ -70,7 +70,7 @@ LABEL_2:
             GStringBuffer_AppendString((char*)strBuf, (char*)segPtr, segCount);
             while (recordIndex < recordCount) {
                 ++recordIndex;
-                nextKind = *(int*)(recordOffset + records->unk00);
+                nextKind = *(int*)(recordOffset + records->recordBase);
                 recordOffset += 0x18;
                 if (nextKind == 5) {
                     if (recordIndex < recordCount) goto LABEL_2;

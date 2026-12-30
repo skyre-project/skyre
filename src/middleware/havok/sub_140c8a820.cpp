@@ -76,7 +76,7 @@ struct Struct_140c8a820_v9 {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* mgr;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140c8a820_v9) == 0x20, "Struct_140c8a820_v9 layout");
@@ -109,7 +109,7 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
     hkMemoryAllocator* mm = tls->heap;
     Struct_140c8a820_v9* memory = (Struct_140c8a820_v9*)mm->blockAlloc(0x20);
     memory->unk08 = 0x1FFFF;
-    memory->unk10 = mgr;
+    memory->mgr = mgr;
     memory->unk00 = hkpTransformAgent_vftable;
 
     __m128* transform = bodyB[2];

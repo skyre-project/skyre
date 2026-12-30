@@ -54,7 +54,7 @@ namespace {
 // Struct_140be4330_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4330_head {
     unsigned char _pad_0[0x200];
-    long long unk200;  // 200
+    long long next;  // 200  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4330_head) == 0x208, "Struct_140be4330_head layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_140be4330_page: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4330_page {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int count;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4330_page) == 0x10, "Struct_140be4330_page layout");
 }
@@ -90,7 +90,7 @@ extern "C" long long sub_140be4330(Struct_140be4330_queue* queue /* src: GUESS (
             Struct_140be4330_page* page = (Struct_140be4330_page*)((Struct_140be4330_unk30*)self_->unk30)->unk08;  // src: GUESS (medium)
             if (page) {
                 Struct_140be4330_pool* pool = (Struct_140be4330_pool*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
-                long count = page->unk0C;  // src: GUESS (medium)
+                long count = page->count;  // src: GUESS (medium)
                 long prev;  // src: GUESS (medium)
                 bool released = false;  // src: GUESS (medium)
                 do {
@@ -98,7 +98,7 @@ extern "C" long long sub_140be4330(Struct_140be4330_queue* queue /* src: GUESS (
                         prev = count;
                         if (count == 0x30000001)
                             break;
-                        count = _InterlockedCompareExchange((volatile long*)&page->unk0C, count - 1, count);
+                        count = _InterlockedCompareExchange((volatile long*)&page->count, count - 1, count);
                         if (count == prev) {
                             released = true;
                             break;
@@ -106,7 +106,7 @@ extern "C" long long sub_140be4330(Struct_140be4330_queue* queue /* src: GUESS (
                     }
                     if (released)
                         break;
-                    count = _InterlockedCompareExchange((volatile long*)&page->unk0C, 0x40000000, 0x30000001);
+                    count = _InterlockedCompareExchange((volatile long*)&page->count, 0x40000000, 0x30000001);
                 } while (count != 0x30000001);
                 if (!released)
                     BSResource_EntryQueue_Push_c8620(&pool->unk1F8, page, pool->unk228 + 1);
@@ -151,7 +151,7 @@ extern "C" long long sub_140be4330(Struct_140be4330_queue* queue /* src: GUESS (
         long long next;  // src: GUESS (medium)
         do {
             Struct_140be4330_head* head = (Struct_140be4330_head*)*(char**)&self_->unk20;  // src: GUESS (medium)
-            next = head->unk200;
+            next = head->next;
             cur = DeallocateFromScrapHeap((char*)queue, (char*)head);  // src: GUESS (low)
             *(long long*)&self_->unk20 = next;
         } while (next);

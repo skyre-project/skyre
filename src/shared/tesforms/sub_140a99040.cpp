@@ -13,7 +13,7 @@ struct Struct_140a99040_src {
     unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    char* unk28;                        // 28
+    char* work;                        // 28  src: GUESS (low)
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     double unk50;                       // 50
@@ -63,7 +63,7 @@ extern "C" int sub_140a99040(Struct_140a99040_dst* dst /* src: GUESS (medium) */
     Struct_140a985b0* const self_ = (Struct_140a985b0*)dst;
     if (!src) return -2;
     if (!dst) return -2;
-    Struct_140a99040_srcWork* srcWork = (Struct_140a99040_srcWork*)src->unk28;  // src: GUESS (medium) source work buffer, checked before any copy
+    Struct_140a99040_srcWork* srcWork = (Struct_140a99040_srcWork*)src->work;  // src: GUESS (medium) source work buffer, checked before any copy
     if (!srcWork) return -2;
     (*(OW16*)&dst->unk00) = *(OW16*)src->unk00;
     (*(OW16*)&dst->unk10) = *(OW16*)src->unk10;

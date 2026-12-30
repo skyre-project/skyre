@@ -36,7 +36,7 @@ namespace {
 // Struct_140fb2220_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb2220_chain {
     unsigned char _pad_0[0x8];
-    Struct_140fb2220_chain* unk08;  // 08
+    Struct_140fb2220_chain* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb2220_chain) == 0x10, "Struct_140fb2220_chain layout");
 }
@@ -44,9 +44,9 @@ static_assert(sizeof(Struct_140fb2220_chain) == 0x10, "Struct_140fb2220_chain la
 namespace {
 // Struct_140fb2220_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb2220_entry {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140fb2220_entry* unk10;  // 10
+    Struct_140fb2220_entry* match;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fb2220_entry) == 0x18, "Struct_140fb2220_entry layout");
 }
@@ -138,19 +138,19 @@ bool NiPSysInitialRotAngleVarCtlr::InterpTargetIsCorrectType(NiObjectNET* owner 
         return 0;
     Struct_140fb2220_entry* match;  // src: GUESS (medium) list entry whose key equals this->unk50
     for (;;) {
-        match = entry->unk10;
-        entry = (Struct_140fb2220_entry*)entry->unk00;
+        match = entry->match;
+        entry = (Struct_140fb2220_entry*)entry->next;
         if (match) {
-            if (match->unk10 == *(void**)&this->modifierName)
+            if (match->match == *(void**)&this->modifierName)
                 break;
         }
         if (!entry)
             return 0;
     }
-    Struct_140fb2220_chain* chain = (Struct_140fb2220_chain*)(*(void* (**)(void*))((Struct_140fb2220_unk00*)match->unk00)->unk10)(match);  // src: GUESS (low) vfunc+0x10 result
+    Struct_140fb2220_chain* chain = (Struct_140fb2220_chain*)(*(void* (**)(void*))((Struct_140fb2220_unk00*)match->next)->unk10)(match);  // src: GUESS (low) vfunc+0x10 result
     if (chain) {
         while ((char*)chain != NiPSysRotationModifier_ms_RTTI) {
-            chain = chain->unk08;
+            chain = chain->next;
             if (!chain)
                 return 0;
         }

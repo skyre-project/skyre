@@ -116,7 +116,7 @@ namespace {
 // Struct_141514c80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141514c80_self {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141514c80_self) == 0xF8, "Struct_141514c80_self layout");
 }
@@ -389,7 +389,7 @@ int BSShaderUtil::SetShadowFlags(void* self__p) {
     unsigned short queryResult = 0;  // src: GUESS (medium) 16-bit result filled by sub_141518110
     BSShaderUtil_FindShadowGeometry((NiAVObject*)self, &queryResult);
     Struct_141514c80_resultBytes* resultBytes = (Struct_141514c80_resultBytes*)&queryResult;  // src: GUESS (high) byte view of the result
-    unsigned int oldFlags = self->unkF4;  // src: GUESS (medium) flag word at +0xF4
+    unsigned int oldFlags = self->flags;  // src: GUESS (medium) flag word at +0xF4
     unsigned int flagsAfterBit23 = oldFlags & 0xFF7FFFFF;  // src: GUESS (medium) bit 23 cleared
     if (!resultBytes->unk00)
         flagsAfterBit23 = oldFlags | 0x800000;
@@ -397,7 +397,7 @@ int BSShaderUtil::SetShadowFlags(void* self__p) {
     unsigned int result = flagsAfterBit23 | 0x20000000;  // src: GUESS (medium) bit 29 set, returned as the new value
     if (!resultBytes->unk01)
         flagsAfterBit29 = result;
-    self->unkF4 = flagsAfterBit29;
+    self->flags = flagsAfterBit29;
     return result;
 }
 

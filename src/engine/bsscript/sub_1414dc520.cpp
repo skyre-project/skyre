@@ -32,13 +32,13 @@ struct Struct_1414dc520_table {
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x8];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* entries;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414dc520_table) == 0x28, "Struct_1414dc520_table layout");
 }
 extern "C" void EmptyFunction_dcc40(void*, void*);  // 1414dcc40
 extern "C" void sub_1414dc520(Struct_1414dc520_table* table /* src: GUESS (medium) */) noexcept {
-    Struct_1414dc520_entries* entries = (Struct_1414dc520_entries*)table->unk20;  // src: GUESS (medium) entry array pointer
+    Struct_1414dc520_entries* entries = (Struct_1414dc520_entries*)table->entries;  // src: GUESS (medium) entry array pointer
     if (entries) {
         unsigned remaining = table->unk04;  // src: GUESS (medium) live entry count
         if (remaining) {
@@ -51,11 +51,11 @@ extern "C" void sub_1414dc520(Struct_1414dc520_table* table /* src: GUESS (mediu
                 }
                 ++entries;
             } while (remaining);
-            entries = (Struct_1414dc520_entries*)table->unk20;
+            entries = (Struct_1414dc520_entries*)table->entries;
         }
         ScrapHeap_Deallocate(table->unk18, entries);  // ScrapHeap::Deallocate
         *(long long*)&table->unk04 = 0;
-        table->unk20 = 0;
+        table->entries = 0;
         table->unk0C = 0;
     } else {
         *(long long*)&table->unk04 = 0;

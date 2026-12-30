@@ -10,7 +10,7 @@ extern "C" __m128 DAT_1419ba510;
 namespace {
 // Struct_140b09690_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b09690_a3 {
-    void* unk00;  // 00
+    void* poseData;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b09690_a3) == 0x8, "Struct_140b09690_a3 layout");
 }
@@ -74,7 +74,7 @@ void hkbEvaluateHandleModifier::modify_140b09690(u64* characterRef /* src: GUESS
         if (handleRef->rigidBody && (t = this->extrapolationTimeStep, _mm_comigt_ss(_mm_set_ss(t), zero))) {
             hkbHandle_getExtrapolatedWorldFromHandle((char*)handleRef, (char*)&tf, t);
         } else if ((uint64_t)handleRef->character == *characterRef) {
-            Struct_140b09690_v5* poseData = (Struct_140b09690_v5*)output->unk00;
+            Struct_140b09690_v5* poseData = (Struct_140b09690_v5*)output->poseData;
             int numBones = (poseData->unk04 <= 2) ? 0 : (int16_t)poseData->unk32;
             hkbHandle_getWorldFromHandleTransform(
                 (char*)handleRef,

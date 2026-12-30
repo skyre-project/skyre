@@ -55,7 +55,7 @@ namespace {
 // Struct_141600de0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141600de0_entry {
     unsigned char _pad_0[0xB0];
-    int unkB0;  // B0
+    int slotCount;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141600de0_entry) == 0xB4, "Struct_141600de0_entry layout");
 }
@@ -189,7 +189,7 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
     *(__m128i*)&sizeStr.size = _mm_load_si128(&kInt4_0_0_f_0);
     sizeStr.buf[0] = 0;
 
-    int32_t slotCount = entry->unkB0;  // src: GUESS (low)
+    int32_t slotCount = entry->slotCount;  // src: GUESS (low)
     float slotCountF = slotCount;  // src: GUESS (low)
     float totalBytes = (double)slotCount * kDouble_9p094947em13;  // src: GUESS (low)
     MemoryStats_FormatSize(&sizeStr, slotCountF * kFloat_0p0009765625, slotCountF * kFloat_9p536743em7,

@@ -19,9 +19,9 @@ struct Struct_140d42770_rec {
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned short unk0C;               // 0C
-    char unk0E;                         // 0E
+    char extraFlag;                         // 0E  src: GUESS (low)
     char unk0F;                         // 0F
-    char unk10;                         // 10
+    char buttonBit;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0x3];
 };
 static_assert(sizeof(Struct_140d42770_rec) == 0x14, "Struct_140d42770_rec layout");
@@ -57,12 +57,12 @@ extern "C" unsigned sub_140d42770(Struct_140d42770_a1* self /* src: GUESS (mediu
         slotIndex = queueEnd;
     Struct_140d42770_rec* rec = (Struct_140d42770_rec*)(&((unsigned int*)self)[5 * slotIndex]);
     rec->unk00 = 0;
-    rec->unk10 = buttonBit;
+    rec->buttonBit = buttonBit;
     rec->unk04 = *(unsigned*)mousePosition;
     unsigned r = mousePosition->unk04;
     rec->unk0C = 0;
     rec->unk08 = r;
-    rec->unk0E = extraFlag;
+    rec->extraFlag = extraFlag;
     rec->unk0F = 0x20;
     return r;
 }

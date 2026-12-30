@@ -13,7 +13,7 @@ namespace {
 struct Struct_140171690_e {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    int unk18;                          // 18
+    int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140171690_e) == 0x20, "Struct_140171690_e layout");
@@ -46,7 +46,7 @@ void ExtraDataList::SetExtraAmmo(long long ptr /* src: GUESS (low) */, int cnt /
             this->Add(n);
         } else {
             e->unk10 = ptr;
-            e->unk18 = cnt;
+            e->count = cnt;
         }
     }
 }

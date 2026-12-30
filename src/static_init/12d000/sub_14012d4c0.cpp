@@ -8,7 +8,7 @@ namespace {
 // Struct_14012d4c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012d4c0_a1 {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* ownTarget;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14012d4c0_a1) == 0x40, "Struct_14012d4c0_a1 layout");
 }
@@ -32,11 +32,11 @@ struct Tmp56 {
 }
 
 extern "C" __int64 sub_14012d4c0(Struct_14012d4c0_a1* object /* src: GUESS (low) */, Struct_14012d4c0_a2* source /* src: GUESS (medium) */) {
-    char* unk38 = object->unk38;
+    char* unk38 = object->ownTarget;
     if (unk38 != (char*)object) {
         char* r = source->unk38;
         if (r != (char*)source) {
-            object->unk38 = r;
+            object->ownTarget = r;
             source->unk38 = unk38;
             return (__int64)r;
         }
@@ -46,14 +46,14 @@ extern "C" __int64 sub_14012d4c0(Struct_14012d4c0_a1* object /* src: GUESS (low)
     if (unk38) {
         if (unk38 == (char*)object) {
             savedTarget = (char*)(*(void* (**)(void*, void*))(*(void***)unk38 + 1))(unk38, localStorage.d);
-            char* ownTarget = object->unk38;
+            char* ownTarget = object->ownTarget;
             if (!ownTarget)
                 goto L10;
             (*(void (**)(void*, bool))(*(void***)ownTarget + 4))(ownTarget, ownTarget != (char*)object);
         } else {
             savedTarget = unk38;
         }
-        object->unk38 = nullptr;
+        object->ownTarget = nullptr;
     }
 L10:
     std_function_Move(object, source);

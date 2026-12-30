@@ -14,7 +14,7 @@ namespace {
 struct Struct_14124aa60_self {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* records;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x70];
     unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
 };
@@ -41,9 +41,9 @@ extern "C" unsigned sub_14124aa60(Struct_14124aa60_self* self /* src: GUESS (hig
         char* records;  // src: GUESS (medium)
         // high bit of the count word selects inline storage vs. heap pointer
         if ((int)self->unk00 >= 0)
-            records = (char*)self->unk08;
+            records = (char*)self->records;
         else
-            records = (char*)&self->unk08;
+            records = (char*)&self->records;
         unsigned* slot = (unsigned*)&((Struct_14124aa60_records_el*)records)[slotIndex];  // src: GUESS (medium)
         slot[0] = record[0];
         slot[1] = record[1];

@@ -24,7 +24,7 @@ namespace {
 // Struct_140dec690_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dec690_e {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long eMPTY;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     long long unk20;  // 20
 };
@@ -66,9 +66,9 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
         do {
             t = table->unk00;
             Struct_140dec690_e* e = (Struct_140dec690_e*)((unsigned char*)t + off);
-            if (e->unk10 != EMPTY) {
+            if (e->eMPTY != EMPTY) {
                 releaseValue((unsigned char*)e);
-                e->unk10 = EMPTY;
+                e->eMPTY = EMPTY;
             }
             off += 0x20;
         } while (--n);
@@ -95,7 +95,7 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
         long long left = ((long long*)table->unk00)[1] + 1;
         do {
             Struct_140dec690_e* e = (Struct_140dec690_e*)((unsigned char*)table->unk00 + off);
-            if (e->unk10 != EMPTY) {
+            if (e->eMPTY != EMPTY) {
                 unsigned long long h =
                     (unsigned long long)*(unsigned char*)&e->unk20 + 0xFC5D1543EC5F01ULL * ((unsigned char*)e)[0x24] + 0x5D02F409D62AEE81ULL * ((unsigned char*)e)[0x26] + 0xD7C3E496A311B1BFULL * ((unsigned char*)e)[0x27] + 0x1003FULL * ((unsigned long long)((unsigned char*)e)[0x21] + 0x1003FULL * ((unsigned long long)((unsigned char*)e)[0x22] + 0x1003FULL * ((unsigned char*)e)[0x23])) - 0x64CFD3D7E9D39EC1ULL * ((unsigned char*)e)[0x25] - 0x514D9AFBC3E934FBULL;
                 BSScatterTable_CheckGrow(&tmp, heap);
@@ -143,7 +143,7 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
                 }
                 T[hi + 3] = home;
                 releaseValue((unsigned char*)e);
-                e->unk10 = EMPTY;
+                e->eMPTY = EMPTY;
             }
             off += 0x20;
         } while (--left);

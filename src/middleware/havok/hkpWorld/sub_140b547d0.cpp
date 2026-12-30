@@ -137,7 +137,7 @@ struct Struct_140b547d0_a2 {
     unsigned char unkE9;                // E9
     unsigned char unkEA;                // EA
     unsigned char _pad_EB[0x1];
-    unsigned int unkEC;                 // EC
+    unsigned int minDesiredIslandSize;                 // EC  src: GUESS (medium)
     unsigned char unkF0;                // F0
     unsigned char unkF1;                // F1
     unsigned char _pad_F2[0x2];
@@ -263,7 +263,7 @@ extern "C" void sub_140b547d0(hkpWorld* world /* src: GUESS (medium) */, Struct_
     off->unkEA = *(uint8_t*)&world->wantSimulationIslands;
     off->unkF0 = *(uint8_t*)&world->processActionsInSingleThread;
     off->unkF1 = *(uint8_t*)&world->allowIntegrationOfIslandsWithoutConstraintsInASeparateJob;
-    off->unkEC = world->minDesiredIslandSize;
+    off->minDesiredIslandSize = world->minDesiredIslandSize;
 
     off->unkF8 = hkpWorld_findWorldExtension(world, 0x3E9) != 0;
 }

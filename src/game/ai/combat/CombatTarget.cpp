@@ -10,7 +10,7 @@ struct TESObjectREFR;
 namespace {
 // Struct_1408176a0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408176a0_base {
-    unsigned int unk00;                 // 00
+    unsigned int resolved;                 // 00  src: GUESS (low)
     int unk04;                          // 04
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
@@ -113,7 +113,7 @@ unsigned* CombatTarget::Construct_1408176a0(TESObjectREFR* ref /* src: GUESS (me
     SKD_FN(1408176a0);
     unsigned* out /* src: GUESS (medium) */ = (unsigned*)this;
     Struct_1408176a0_base* base = (Struct_1408176a0_base*)out;  // src: GUESS (medium)
-    base->unk00 = 0;
+    base->resolved = 0;
     base->unk04 = 0xFFFFFC18;
     base->unk08 = fCombatStealthPointMax - kFloat_1_copy10;
     base->unk10 = NiPoint3_ZERO;
@@ -148,10 +148,10 @@ unsigned* CombatTarget::Construct_1408176a0(TESObjectREFR* ref /* src: GUESS (me
         unsigned resolved;  // src: GUESS (low)
         // sub_14017e4b0 = BSPointerHandleManager::GetHandle
         BSPointerHandleManager_GetHandle(&resolved, ref);
-        base->unk00 = resolved;
+        base->resolved = resolved;
         return out;  // src: GUESS (low)
     } else {
-        base->unk00 = BSUntypedPointerHandle_16_10_hNull;
+        base->resolved = BSUntypedPointerHandle_16_10_hNull;
         return out;  // src: GUESS (low)
     }
 }

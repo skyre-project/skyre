@@ -26,7 +26,7 @@ namespace {
 // Struct_1411262c0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411262c0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* cmdBase;                        // 38  src: GUESS (low)
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
 };
@@ -146,7 +146,7 @@ extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCrit
     if (rayJob->unk40 > 0) {
         int64_t cmdOffset = 0;
         do {
-            uint8_t* cmdBase = (uint8_t*)rayJob->unk38;
+            uint8_t* cmdBase = (uint8_t*)rayJob->cmdBase;
             ShapeRayCastCommand* cmd = reinterpret_cast<ShapeRayCastCommand*>(cmdBase + cmdOffset);
             int collIdx = 0;
 

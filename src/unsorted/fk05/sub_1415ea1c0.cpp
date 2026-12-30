@@ -22,7 +22,7 @@ namespace {
 struct Struct_1415ea1c0_tag {
     Struct_1415ea1c0_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    unsigned long long unk20;  // 20
+    unsigned long long style;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
@@ -131,7 +131,7 @@ extern "C" void sub_1415ea1c0(DescriptionBox* self) {
                 uint64_t curStyle = tagField->unk20;
                 VFunc50 tagFn = *(VFunc50*)(tag->unk00)->unk50;
                 if ((void**)tag->unk00 == vtbl_141b5b998) {
-                    tag->unk20 = curStyle;
+                    tag->style = curStyle;
                     int j = 0;
                     if (((int64_t)(tag->unk40 - tag->unk38) >> 3) != 0) {
                         do {
@@ -172,7 +172,7 @@ extern "C" void sub_1415ea1c0(DescriptionBox* self) {
                         Struct_1415ea1c0_tag* elem = (Struct_1415ea1c0_tag*)subBegin[k];
                         VFunc50 elemFn = *(VFunc50*)(elem->unk00)->unk50;
                         if ((void*)elemFn == (void*)&sub_1415e7590) {
-                            elem->unk20 = stylePtr2;
+                            elem->style = stylePtr2;
                             int m = 0;
                             if (((int64_t)(elem->unk40 - elem->unk38) >> 3) != 0) {
                                 do {

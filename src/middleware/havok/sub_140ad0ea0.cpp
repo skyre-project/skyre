@@ -18,7 +18,7 @@ namespace {
 struct Struct_140ad0ea0_par {
     unsigned char _pad_0[0x40];
     float unk40;                        // 40
-    float unk44;                        // 44
+    float lim;                        // 44  src: GUESS (low)
     unsigned char _pad_48[0x20];
     int unk68;  // 68
 };
@@ -48,7 +48,7 @@ namespace {
 struct Struct_140ad0ea0_src {
     unsigned char _pad_0[0x40];
     float unk40;                        // 40
-    float unk44;                        // 44
+    float offset;                        // 44  src: GUESS (low)
     float unk48;                        // 48
     unsigned char _pad_4C[0x4];
 };
@@ -106,10 +106,10 @@ extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, fl
             cycles = hkMath_TruncateToFloat(phase / period);
             phase = phase - (cycles * period);
         }
-        float wrapped = phase + par->unk44;
+        float wrapped = phase + par->lim;
         if (wrapped > period) {
             float r = hkMath_TruncateToFloat(wrapped / period);
-            float lim = par->unk44;
+            float lim = par->lim;
             wrapped = wrapped - (r * period);
             if (wrapped >= lim)
                 wrapped = lim - kFloat_1em5;
@@ -125,7 +125,7 @@ extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, fl
         if (hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition((char*)src, req, &syncTime)) {
             outTimes[i] = phase;
         } else {
-            float srcOffset = src->unk44;
+            float srcOffset = src->offset;
             float localTime = syncTime;
             if (localTime < srcOffset)
                 localTime = localTime + invLen;

@@ -45,7 +45,7 @@ namespace {
 // Struct_140b3aab0_out_2: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140b3aab0_out_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int frac;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2C];
     int unk40;  // 40
     unsigned char _pad_44[0xC];
@@ -137,7 +137,7 @@ extern "C" void* sub_140b3aab0(hkpSphereShape* self, void* result, void* input, 
                            _mm_mul_ps(rs, hkQuadRealHalf));
     __m128 root = _mm_or_ps(_mm_and_ps(_mm_mul_ps(nr, disc), pos), _mm_andnot_ps(pos, zero));
 
-    __m128 f0 = _mm_load_ss((float*)&out->unk10);
+    __m128 f0 = _mm_load_ss((float*)&out->frac);
     __m128 f2 = _mm_load_ss((float*)&((Struct_140b3aab0_out_3*)out)->unkB0);
     __m128 f1 = _mm_load_ss((float*)&((Struct_140b3aab0_out_3*)out)->unk60);
     __m128 f3 = _mm_load_ss((float*)&((Struct_140b3aab0_out_3*)out)->unk100);
@@ -172,7 +172,7 @@ extern "C" void* sub_140b3aab0(hkpSphereShape* self, void* result, void* input, 
         if (hkVector4Comparison_s_components[k] & bits) {
             uint32_t frac = ((uint32_t*)&loc.t)[k];
             *(__m128*)out = loc.v[k];
-            *(uint32_t*)&out->unk10 = frac;
+            *(uint32_t*)&out->frac = frac;
             ((uint32_t*)((Struct_140b3aab0_out_h*)out)->unk20)[(long long)out->unk40] = 0xffffffff;
         }
     }

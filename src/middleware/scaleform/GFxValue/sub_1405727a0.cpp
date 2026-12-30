@@ -45,7 +45,7 @@ namespace {
 // Struct_1405727a0_mb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405727a0_mb {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* callback;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405727a0_mb) == 0x48, "Struct_1405727a0_mb layout");
 }
@@ -72,7 +72,7 @@ struct Struct_1405727a0_a1 {
     unsigned char _pad_80[0x7D];
     unsigned char unkFD;  // FD
     unsigned char _pad_FE[0xBA];
-    void* unk1B8;  // 1B8
+    void* messageBoxData;  // 1B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405727a0_a1) == 0x1C0, "Struct_1405727a0_a1 layout");
 }
@@ -184,7 +184,7 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
         messageBoxData->callback = nullptr;
         *(unsigned long long*)&messageBoxData->menuDepth = 0xA;
     }
-    object->unk1B8 = messageBoxData;
+    object->messageBoxData = messageBoxData;
 
     // message text "$CreateAcct_BNET_CANNOT_CONNECT" (31 chars) into the 32-byte BSString at +0x10
     unsigned copyLength = 0x1F;
@@ -219,8 +219,8 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
     }
 
     // button "$CONTINUE"
-    ((Struct_1405727a0_unk1B8*)object->unk1B8)->unk38 = 0x19;
-    Struct_1405727a0_arr* arr = (Struct_1405727a0_arr*)((Struct_1405727a0_unk1B8*)object->unk1B8)->unk20;
+    ((Struct_1405727a0_unk1B8*)object->messageBoxData)->unk38 = 0x19;
+    Struct_1405727a0_arr* arr = (Struct_1405727a0_arr*)((Struct_1405727a0_unk1B8*)object->messageBoxData)->unk20;
     void* functor[2] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)arr};
     unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, functor, arr->unk08, 0x10);
     functor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -256,14 +256,14 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
         *(char**)cb = ContentMenu_errorCallback_vftable;
         cb->unk10 = object;
     }
-    Struct_1405727a0_mb* mb = (Struct_1405727a0_mb*)object->unk1B8;
-    Struct_1405727a0_old* old = (Struct_1405727a0_old*)mb->unk40;
+    Struct_1405727a0_mb* mb = (Struct_1405727a0_mb*)object->messageBoxData;
+    Struct_1405727a0_old* old = (Struct_1405727a0_old*)mb->callback;
     if ((char*)cb != (char*)old) {
         if (cb) _InterlockedIncrement((volatile long*)&cb->_refCount);
-        mb->unk40 = (char*)cb;
+        mb->callback = (char*)cb;
         if (old && _InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
             (**(void (***)(char*, int))old)((char*)old, 1);
     }
-    ((Struct_1405727a0_unk1B8*)object->unk1B8)->unk48 = 0xA;
-    MessageBoxMenu_QueueMessage((long long)object->unk1B8);
+    ((Struct_1405727a0_unk1B8*)object->messageBoxData)->unk48 = 0xA;
+    MessageBoxMenu_QueueMessage((long long)object->messageBoxData);
 }

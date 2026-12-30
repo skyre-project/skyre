@@ -11,7 +11,7 @@ struct Struct_1401821a0_self {
     unsigned char _pad_0[0x10];
     void* reservedMarkerArray;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned char unk28[0x1];  // 28 only its address is used: extent unknown
 };
@@ -28,7 +28,7 @@ bool ExtraReservedMarkers::GetMarkerReserved(int key /* src: GUESS (medium) */) 
     LockG2 guard((char*)&self->unk28);  // src: GUESS (low)
     bool live = false;  // src: GUESS (high) -- set when a matching entry has not expired
     unsigned long long idx = 0;  // src: GUESS (medium) -- index into the 12-byte entry array
-    unsigned count = self->unk20;  // src: GUESS (medium) -- number of entries
+    unsigned count = self->count;  // src: GUESS (medium) -- number of entries
     if (count != 0) {
         char* entries = (char*)self->reservedMarkerArray;  // src: GUESS (medium) -- entry array base
         do {
@@ -37,8 +37,8 @@ bool ExtraReservedMarkers::GetMarkerReserved(int key /* src: GUESS (medium) */) 
                 if (*(float*)(entries + 8 + idx * 0xc) - AITimer_fTimer <= 0.0f) {
                     // expired: remove by shifting the tail down (only if not the last entry)
                     unsigned moveCount = count - (int)idx != 1;  // src: GUESS (low)
-                    BSTArrayBase_MoveItems(&self->unk20, entries, idx, count - moveCount, moveCount, 0xc);
-                    *(int*)&self->unk20 -= 1;
+                    BSTArrayBase_MoveItems(&self->count, entries, idx, count - moveCount, moveCount, 0xc);
+                    *(int*)&self->count -= 1;
                 } else {
                     live = true;
                 }

@@ -16,7 +16,7 @@ namespace {
 // Struct_140bf73a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf73a0_a1 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int outCapacity;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     int unk10;                          // 10
     int unk14;                          // 14
@@ -291,7 +291,7 @@ extern "C" unsigned int sub_140bf73a0(Struct_140bf73a0_a1* matrix /* src: GUESS 
         outArr.data = nullptr;
         outArr.size = 0;
         outArr.capAndFlags = 0x80000000;
-        int outCap = matrix->unk08;
+        int outCap = matrix->outCapacity;
         if (outCap > 0) {
             hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, &outArr, outCap, 0x10);
         }

@@ -327,7 +327,7 @@ namespace {
 struct Struct_140fe7790_record {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x58];          // 08  src: SHAPE (embedded object: address only)
-    int unk60;                          // 60
+    int mask;                          // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe7790_record) == 0x64, "Struct_140fe7790_record layout");
 }
@@ -761,7 +761,7 @@ char BSOcclusionBox::CompletelyWithinFrustum(void* record__p) {
     SKD_FN(140fe7790);
     Struct_140fe7790_self* self /* src: GUESS (medium) */ = (Struct_140fe7790_self*)this;
     Struct_140fe7790_record* record /* src: GUESS (medium) */ = (Struct_140fe7790_record*)record__p;
-    int mask = record->unk60;  // src: GUESS (high) per-row enable bits
+    int mask = record->mask;  // src: GUESS (high) per-row enable bits
     int row = 0;  // src: GUESS (high) row index, 0..5
     float* recordValues = (float*)&record->unk08;  // src: GUESS (medium) 4 floats per row
     float* weights;  // src: GUESS (medium) 3 floats per entry

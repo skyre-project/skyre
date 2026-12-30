@@ -22,7 +22,7 @@ namespace {
 // Struct_140a121f0_valuePtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a121f0_valuePtr {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float floatVal;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a121f0_valuePtr) == 0xC, "Struct_140a121f0_valuePtr layout");
 }
@@ -291,7 +291,7 @@ char NativeFunction2::MarshallAndDispatch_Actor_TESObjectREFRFloat_ToBool(void* 
                 valueType = 0xB;
         }
         if (valueType == 4)
-            floatArg = valuePtr->unk08;
+            floatArg = valuePtr->floatVal;
         else
             goto LABEL_11;
     }
@@ -343,7 +343,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_BGSLocation_BGSKeywordFloat(vo
                 typeId = 0xB;
         }
         if (typeId == 4)
-            floatArg = var->unk08;
+            floatArg = var->floatVal;
     }
     // callback pointer lives at offset 0x50 past the this, beyond the NativeFunction2 prefix struct
     void (*callback)(void*, unsigned, long long, long long, float) =  // src: GUESS (medium)
@@ -405,7 +405,7 @@ char NativeFunction2::MarshallAndDispatch_StaticFunctionTag(void* arg2 /* src: G
                 varType = 0xB;
         }
         if (varType == 4)
-            floatVal = varData->unk08;
+            floatVal = varData->floatVal;
         else
             floatVal = 0.0f;
     }
@@ -516,7 +516,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESImageSpaceModifier(int* obj
     if (argCount > 1u) {
         Struct_140a121f0_valuePtr* floatVar = (Struct_140a121f0_valuePtr*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, variantType);  // src: GUESS (medium)
         if (GetVariantType((int*)floatVar) == 4u) {
-            arg1 = floatVar->unk08;
+            arg1 = floatVar->floatVal;
         } else {
             arg1 = 0.0f;
         }
@@ -632,7 +632,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_ActorFloat(unsig
     if (((Struct_140a59b80_argRef*)frame)->unk38 > 1) {
         Struct_140a121f0_valuePtr* argVar = (Struct_140a121f0_valuePtr*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)1, idx);  // src: GUESS (low)
         if (get_type((unsigned*)argVar) == 4) {
-            arg1 = argVar->unk08;
+            arg1 = argVar->floatVal;
         }
     }
 

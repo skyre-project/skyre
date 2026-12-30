@@ -31,8 +31,8 @@ struct Struct_140cf7330_v5 {
     float unk68;                        // 68
     float unk6C;                        // 6C
     void* unk70;                        // 70
-    void* unk78;                        // 78
-    void* unk80;                        // 80
+    void* viewMatrix;                        // 78  src: GUESS (low)
+    void* perspectiveMatrix;                        // 80  src: GUESS (low)
     unsigned char _pad_88[0x50];
     char* unkD8;  // D8
 };
@@ -351,8 +351,8 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
 
     uint16_t unkE0 = info->unkE0;
     if ((unkE0 & 0x1000) != 0) {
-        GFxCharacter_CreateMatrix3D((char*)character, &character->unk78);
-        __m128* viewMatrix = (__m128*)character->unk78;
+        GFxCharacter_CreateMatrix3D((char*)character, &character->viewMatrix);
+        __m128* viewMatrix = (__m128*)character->viewMatrix;
         viewMatrix[0] = _mm_loadu_ps(&info->unkA0);
         viewMatrix[1] = _mm_loadu_ps(&info->unkB0);
         viewMatrix[2] = _mm_loadu_ps(&info->unkC0);
@@ -361,8 +361,8 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
     }
 
     if ((unkE0 & 0x2000) != 0) {
-        GFxCharacter_CreateMatrix3D((char*)character, &character->unk80);
-        __m128* perspectiveMatrix = (__m128*)character->unk80;
+        GFxCharacter_CreateMatrix3D((char*)character, &character->perspectiveMatrix);
+        __m128* perspectiveMatrix = (__m128*)character->perspectiveMatrix;
         perspectiveMatrix[0] = _mm_loadu_ps(&info->unk60);
         perspectiveMatrix[1] = _mm_loadu_ps(&info->unk70);
         perspectiveMatrix[2] = _mm_loadu_ps(&info->unk80);

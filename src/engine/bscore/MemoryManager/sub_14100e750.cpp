@@ -12,9 +12,9 @@ struct Opaque_14100e750_srcImg;
 namespace {
 // Struct_14100e750_dstImg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100e750_dstImg {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned long long width;           // 00  src: GUESS (medium)
+    unsigned long long height;           // 08  src: GUESS (medium)
+    unsigned int format;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14100e750_dstImg) == 0x18, "Struct_14100e750_dstImg layout");
@@ -141,12 +141,12 @@ extern "C" void sub_14100e750(
         TexMetadata meta;
         meta.miscFlags = 0;
         meta.dimension = 3;
-        meta.width = dstImg->unk00;
-        meta.height = dstImg->unk08;
+        meta.width = dstImg->width;
+        meta.height = dstImg->height;
         meta.depth = 1;
         meta.arraySize = 1;
         meta.mipLevels = 1;
-        meta.format = dstImg->unk10;
+        meta.format = dstImg->format;
         DirectX_SaveToDDSFile(dstImg, 1ULL, &meta, 0, dest);
         break;
     }

@@ -6,7 +6,7 @@
 namespace {
 // Struct_140a91640_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a91640_v3 {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -53,7 +53,7 @@ extern "C" long long sub_140a91640(Struct_140a91640_a1* self /* src: GUESS (medi
         stream = std_write_78a60(self->unk18, 0xA);
         unk10 = comment->unk10;
         if (comment->unk18 >= 0x10u)
-            comment = (Struct_140a91640_v3*)comment->unk00;
+            comment = (Struct_140a91640_v3*)comment->next;
         std_Insert_string(stream, (char*)comment, unk10);
         unk68 = self->unk68;
     }

@@ -18,7 +18,7 @@ namespace {
 // Struct_1409cd910_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cd910_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* refBlock;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1409cd910_entry) == 0x18, "Struct_1409cd910_entry layout");
@@ -63,9 +63,9 @@ extern "C" unsigned int sub_1409cd910(Struct_1409cd610* self /* src: GUESS (low)
             do {
                 --count;
                 if (entry->unk10) {
-                    EmptyFunction_ce440(entry, &entry->unk08);
+                    EmptyFunction_ce440(entry, &entry->refBlock);
                     entry->unk10 = 0;
-                    Struct_1409cd910_refBlock* refBlock /* src: GUESS (medium) */ = (Struct_1409cd910_refBlock*)entry->unk08;
+                    Struct_1409cd910_refBlock* refBlock /* src: GUESS (medium) */ = (Struct_1409cd910_refBlock*)entry->refBlock;
                     if (refBlock) {
                         // Drop one reference; free the block when it was the last.
                         result = _InterlockedExchangeAdd((volatile long*)refBlock, -1);

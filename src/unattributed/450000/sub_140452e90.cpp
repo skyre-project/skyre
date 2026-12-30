@@ -12,7 +12,7 @@ namespace {
 // Struct_140452e90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140452e90_self {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140452e90_self) == 0x18, "Struct_140452e90_self layout");
@@ -44,7 +44,7 @@ extern "C" void sub_140452e90(Struct_140452e90_self* self, Struct_1404529c0* key
     Arr* arr = (Arr*)self;  // src: GUESS (medium)
     Rec* probe = (Rec*)key;  // src: GUESS (medium)
     unsigned index = 0xFFFFFFFF;  // src: GUESS (medium)
-    int count = self->unk10;  // src: GUESS (high)
+    int count = self->count;  // src: GUESS (high)
     int lo = 0;  // src: GUESS (medium)
     if (count) {
         int hi = count - 1;  // src: GUESS (medium)

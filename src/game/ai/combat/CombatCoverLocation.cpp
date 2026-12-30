@@ -151,8 +151,8 @@ struct Struct_140814900_a1 {
     unsigned int unk88;  // 88
     unsigned char _pad_8C[0x4];
     unsigned int unk90;                 // 90
-    unsigned int unk94;                 // 94
-    float unk98;                        // 98
+    unsigned int flags;                 // 94  src: GUESS (medium)
+    float radius;                        // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_140814900_a1) == 0xA0, "Struct_140814900_a1 layout");
@@ -355,8 +355,8 @@ CombatCoverLocation* CombatCoverLocation::Construct_140814900(void* a2__p, const
 
     *(uint64_t*)&((Struct_140814900_a1_2*)self)->unk84 = 0;
     *(uint64_t*)&((Struct_140814900_a1_2*)self)->unk8C = 0;
-    self->unk94 = 0;
-    self->unk98 = radius;
+    self->flags = 0;
+    self->radius = radius;
 
     _ReadWriteBarrier();
 
@@ -366,17 +366,17 @@ CombatCoverLocation* CombatCoverLocation::Construct_140814900(void* a2__p, const
     ((Struct_140814900_a1_2*)self)->unk8C = segment->unk30;
     self->unk90 = edge->unk20;
 
-    uint32_t flags = self->unk94;
+    uint32_t flags = self->flags;
     if (((Struct_140814900_a2_b*)edge)->unk03 != 0)
         flags |= 2;
     else
         flags &= ~2u;
-    self->unk94 = flags;
+    self->flags = flags;
 
     if (((Struct_140814900_a2_b*)edge)->unk03 != 0 || *(const uint8_t*)((const char*)edge + 0x00) < (const uint8_t)segment->unk10)
-        self->unk94 = flags | 1;
+        self->flags = flags | 1;
     else
-        self->unk94 = flags & ~1u;
+        self->flags = flags & ~1u;
 
     return (CombatCoverLocation*)self;
 }

@@ -211,7 +211,7 @@ namespace {
 // Struct_140218e50_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140218e50_it {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int itemId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140218e50_it) == 0x18, "Struct_140218e50_it layout");
 }
@@ -299,7 +299,7 @@ namespace {
 struct Struct_140218e50_ad {
     void* unk00;  // 00
     unsigned char _pad_8[0xC];
-    unsigned int unk14;  // 14
+    unsigned int addonId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140218e50_ad) == 0x18, "Struct_140218e50_ad layout");
 }
@@ -552,7 +552,7 @@ namespace {
 struct Struct_14021cc90_node {
     Struct_14021cc90_unk00* unk00;  // 00
     unsigned char _pad_8[0x120];
-    Struct_14021cc90_matchNode* unk128;  // 128
+    Struct_14021cc90_matchNode* matchNode;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021cc90_node) == 0x130, "Struct_14021cc90_node layout");
 }
@@ -784,9 +784,9 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     w = weightOverride;
 
                 Struct_140218e50_it* it = (Struct_140218e50_it*)(*(char**)&((Struct_140218e50_slot*)slot)->unk10);
-                unsigned itemId = it->unk14;
+                unsigned itemId = it->itemId;
                 Struct_140218e50_ad* ad = (Struct_140218e50_ad*)(*(char**)&((Struct_140218e50_slot*)slot)->unk18);
-                unsigned addonId = ad->unk14;
+                unsigned addonId = ad->addonId;
                 double pct = w * 100.0f;
                 char* itemName = (char*)((TESForm*)it)->GetFormEditorID();
                 int sex = TESActorBase_GetSex((char*)b);
@@ -1134,7 +1134,7 @@ unsigned int BipedAnim::ScanChildrenForMatchFlag() {
     if (!(*(long long (**)(char*))(node->unk00)->unk38)((char*)node)) {
         matchNode = 0;
     } else {
-        matchNode = node->unk128;
+        matchNode = node->matchNode;
         bool isMatchType;  // src: GUESS (low)
         // Accept the candidate only if its type matches DAT_1433d49d8.
         if (matchNode)

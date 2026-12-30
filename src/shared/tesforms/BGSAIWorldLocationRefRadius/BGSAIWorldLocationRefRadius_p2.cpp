@@ -14,7 +14,7 @@ struct Opaque_140448940_form;
 namespace {
 // Struct_140448940_objRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140448940_objRef {
-    Struct_140448940_refr* unk00;  // 00
+    Struct_140448940_refr* refr;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140448940_objRef) == 0x8, "Struct_140448940_objRef layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140448940_refr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140448940_refr {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* form;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140448940_refr) == 0x48, "Struct_140448940_refr layout");
 }
@@ -54,11 +54,11 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::Allocate(void* objRef_
     Struct_140448940_objRef* objRef /* src: GUESS (low) */ = (Struct_140448940_objRef*)objRef__p;
     unsigned handle;  // src: GUESS (medium) // filled by TESObjectREFR::GetHandle
     BGSAIWorldLocationRefRadius* record = (BGSAIWorldLocationRefRadius*)((BSTDerivedCreator*)g_pAutoRegisterCreator)->CreateImpl();  // src: GUESS (medium) // pool-allocated 0x20-byte record
-    record->ref = *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)objRef->unk00, &handle);  // src: GUESS (low)
+    record->ref = *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)objRef->refr, &handle);  // src: GUESS (low)
     record->preferSoftPathing = true;
     record->height = maxss_(fAIMinLocationHeight, limit);
-    Struct_140448940_refr* refr = objRef->unk00;  // src: GUESS (medium)
-    Opaque_140448940_form* form = (Opaque_140448940_form*)refr->unk40;  // src: GUESS (medium)
+    Struct_140448940_refr* refr = objRef->refr;  // src: GUESS (medium)
+    Opaque_140448940_form* form = (Opaque_140448940_form*)refr->form;  // src: GUESS (medium)
     if (form == pXMarkerHeading || form == pXMarker) {
         record->radius = maxss_(fAIMarkerDestinationRadius, limit);
         record->angleTolerance = fHeadingMarkerAngleTolerance * kFloat_0p01745329;
@@ -66,7 +66,7 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::Allocate(void* objRef_
         record->preferSoftPathing = baseVal >= limit;
         return record;  // src: GUESS (low)
     }
-    if (TESObjectREFR_IsFurniture_ffa40((TESObjectREFR*)objRef->unk00)) {
+    if (TESObjectREFR_IsFurniture_ffa40((TESObjectREFR*)objRef->refr)) {
         record->radius = maxss_(fAIFurnitureDestinationRadius, limit);
         record->angleTolerance = fFurnitureMarkerAngleTolerance * kFloat_0p01745329;
         record->preferSoftPathing = fAIFurnitureDestinationRadius >= limit;

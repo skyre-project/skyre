@@ -92,7 +92,7 @@ struct Struct_140ba91a0_owner {
     Struct_140ba91a0_owner_unk20* unk20;  // 20
     unsigned char _pad_28[0x178];
     void* unk1A0;                       // 1A0
-    int unk1A8;                         // 1A8
+    int entryCount;                         // 1A8  src: GUESS (low)
     unsigned char _pad_1AC[0x4];
 };
 static_assert(sizeof(Struct_140ba91a0_owner) == 0x1B0, "Struct_140ba91a0_owner layout");
@@ -158,7 +158,7 @@ extern "C" void sub_140ba91a0(hkpCharacterProxy* self /* src: GUESS (medium) */,
     ctx.f70 = inputState->unk10;
 
     int32_t dispatchMode = ((int (*)(char*))(*(const hkpShapePhantom_vtbl**)owner)->getType)((char*)owner);  // src: GUESS (low)
-    int32_t entryCount = owner->unk1A8;  // src: GUESS (medium)
+    int32_t entryCount = owner->entryCount;  // src: GUESS (medium)
     if (dispatchMode == 1) {
         for (ptrdiff_t i = entryCount - 1; i >= 0; --i) {  // src: GUESS (medium)
             char** arr = (char**)owner->unk1A0;  // src: GUESS (medium)

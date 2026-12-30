@@ -45,7 +45,7 @@ struct Struct_140e582b0_child {
     int unk18;                          // 18
     unsigned short unk1C;               // 1C
     unsigned char _pad_1E[0x2];
-    int unk20;  // 20
+    int childTag;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
@@ -168,7 +168,7 @@ void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
             GStringLH_ctor_fd1b0(&child->unk10);
             child->unk18 = 0;
             child->unk1C = 0;
-            child->unk20 = childTag;
+            child->childTag = childTag;
             child->unk28 = 0;
             child->unk30 = 0;
             child->unk38 = 0;

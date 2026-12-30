@@ -9,7 +9,7 @@ struct Struct_14105c7e0_arr {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
     int unk20;                          // 20
-    int unk24;                          // 24
+    int allocCount;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105c7e0_arr) == 0x28, "Struct_14105c7e0_arr layout");
 }
@@ -18,7 +18,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void sub_14105c7e0(Struct_14105c7e0_arr* arr /* src: GUESS (medium) */) {
     try {
         arr->unk20 = 0;
-        int allocCount = arr->unk24;  // src: GUESS (low)
+        int allocCount = arr->allocCount;  // src: GUESS (low)
         if (allocCount >= 0) {
             allocCount &= 0x3fffffff;  // low 30 bits hold the element count
             hkContainerHeapAllocator__Allocator* manager = (hkContainerHeapAllocator__Allocator*)hkContainerHeapAllocator_s_alloc;  // src: GUESS (medium)
@@ -26,7 +26,7 @@ extern "C" void sub_14105c7e0(Struct_14105c7e0_arr* arr /* src: GUESS (medium) *
                 manager, arr->unk18, 8 * allocCount);
         }
         arr->unk18 = 0;
-        arr->unk24 = 0x80000000u;
+        arr->allocCount = 0x80000000u;
     } catch (...) {
         throw;
     }

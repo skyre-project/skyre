@@ -117,7 +117,7 @@ namespace {
 // Struct_1402cb300_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cb300_owner {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* ownerObj;  // 128  src: GUESS (low)
     unsigned char _pad_130[0x30];
     void* unk160;  // 160
     unsigned char _pad_168[0x8];
@@ -410,7 +410,7 @@ void TESObjectCELL::UpdateGrassFade() {
         Struct_1402cb300_owner* owner = (Struct_1402cb300_owner*)lst->unk10;  // src: GUESS (low) (owner object)
         if (!owner)
             continue;
-        BSGrassShaderProperty* ownerObj = (BSGrassShaderProperty*)owner->unk128;  // src: GUESS (medium) (grass property at owner+0x128)
+        BSGrassShaderProperty* ownerObj = (BSGrassShaderProperty*)owner->ownerObj;  // src: GUESS (medium) (grass property at owner+0x128)
         if (!ownerObj || lst->unk28 == 0)
             continue;
         for (unsigned int j = 0; j < (unsigned int)lst->unk28; j++) {

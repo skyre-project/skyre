@@ -104,8 +104,8 @@ namespace {
 struct Struct_14078d190_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* factory;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078d190_entry) == 0x18, "Struct_14078d190_entry layout");
 }
@@ -318,13 +318,13 @@ unsigned RefrInteraction::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
     BSCRC32_CRC_4Bytes(&hash, key);
     if (RefrInteraction_LoadGame_static_ptr_2) {
         Struct_14078d190_entry* entry = (Struct_14078d190_entry*)(RefrInteraction_LoadGame_static_ptr_2 + 0x18ULL * (hash & (unsigned)(RefrInteraction_LoadGame_static_qword - 1)));
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != key) {
-                entry = (Struct_14078d190_entry*)entry->unk10;
+                entry = (Struct_14078d190_entry*)entry->next;
                 if (entry == RefrInteraction_LoadGame_static_ptr)
                     goto done_lookup;
             }
-            void* factory = entry->unk08;  // src: GUESS (medium)
+            void* factory = entry->factory;  // src: GUESS (medium)
             if (factory) {
                 RefObj* created = (*(RefObj * (**)(void*))(*(char**)factory + 8))(factory);  // src: GUESS (medium)
                 found = created;

@@ -59,15 +59,15 @@ __forceinline void SaveFormID(BGSSaveGameBuffer* buf, unsigned long long form, u
 namespace {
 // Struct_1404a0030_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404a0030_src {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
+    unsigned int fov;                 // 00  src: GUESS (medium)
+    unsigned int ptopic;                 // 04  src: GUESS (medium)
+    unsigned char nOHeadtracking;                // 08  src: GUESS (medium)
+    unsigned char doNotControlTarget;                // 09  src: GUESS (medium)
     unsigned char _pad_A[0x2];
-    unsigned int unk0C;                 // 0C
-    unsigned char unk10;                // 10
+    unsigned int distanceStartTalking;                 // 0C  src: GUESS (medium)
+    unsigned char sayTo;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x3];
-    unsigned int unk14;  // 14
+    unsigned int triggerType;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a0030_src) == 0x18, "Struct_1404a0030_src layout");
 }
@@ -224,12 +224,12 @@ TESDialoguePackageData* TESDialoguePackageData::Construct_1404a0030(void* src__p
     const Struct_1404a0030_src* src = (const Struct_1404a0030_src*)src__p;
     this->targetLocation = nullptr;
     *(void**)this = vtbl_1418d59f8;
-    *(uint32_t*)&this->fov = src->unk00;
-    *(uint8_t*)&this->NOHeadtracking = src->unk08;
-    *(uint64_t*)&this->ptopic = (const uint32_t)src->unk04;
-    *(uint32_t*)&this->distanceStartTalking = src->unk0C;
-    *(uint8_t*)&this->doNotControlTarget = src->unk09;
-    *(uint8_t*)&this->sayTo = src->unk10;
-    this->triggerType = (const uint32_t)src->unk14;
+    *(uint32_t*)&this->fov = src->fov;
+    *(uint8_t*)&this->NOHeadtracking = src->nOHeadtracking;
+    *(uint64_t*)&this->ptopic = (const uint32_t)src->ptopic;
+    *(uint32_t*)&this->distanceStartTalking = src->distanceStartTalking;
+    *(uint8_t*)&this->doNotControlTarget = src->doNotControlTarget;
+    *(uint8_t*)&this->sayTo = src->sayTo;
+    this->triggerType = (const uint32_t)src->triggerType;
     return this;
 }

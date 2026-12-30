@@ -29,7 +29,7 @@ struct Struct_140918f50_hdr {
     unsigned int unk0C;                 // 0C
     long long unk10;                    // 10
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long slots;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140918f50_hdr) == 0x28, "Struct_140918f50_hdr layout");
 }
@@ -69,7 +69,7 @@ extern "C" long long sub_140918f50(s64 owner /* src: GUESS (medium) table owner 
     } else {
         slots = 0;
     }
-    hdr->unk20 = slots;
+    hdr->slots = slots;
     if (count) {
         if (slots) {
             int remaining = hdr->unk04;  // src: GUESS (medium) slot count to clear

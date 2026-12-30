@@ -45,7 +45,7 @@ namespace {
 // Struct_14161f260_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161f260_self {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float measured;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
     Struct_14161f260_self_unk70* unk70;  // 70
 };
@@ -60,7 +60,7 @@ struct Struct_14161f260_target {
     unsigned char _pad_10[0x4];
     float unk14;  // 14
     unsigned char _pad_18[0x58];
-    void* unk70;  // 70
+    void* rectOwner;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161f260_target) == 0x78, "Struct_14161f260_target layout");
 }
@@ -116,9 +116,9 @@ extern "C" void** sub_14161f260(Struct_14161f260_self* self, const char* text /*
         MeasureTextExtent(g_pGFxDrawTextManager, measuredOutArr, chars, avail, &measure->unk98);  // src: GUESS (low)
         measured = measuredOut;
     }
-    self->unk68 = measured;
+    self->measured = measured;
     Struct_14161f260_target* target = (Struct_14161f260_target*)self->unk70;  // src: GUESS (medium) layout target
-    Struct_14161f260_rectOwner* rectOwner = (Struct_14161f260_rectOwner*)target->unk70;  // src: GUESS (medium) object receiving the rect
+    Struct_14161f260_rectOwner* rectOwner = (Struct_14161f260_rectOwner*)target->rectOwner;  // src: GUESS (medium) object receiving the rect
     float left = ((target->unk14 - target->unk0C) - measured) - *(float*)kFloat_95;  // src: GUESS (medium) left edge
     float rect[4];  // src: GUESS (medium) layout rect
     rect[0] = left;

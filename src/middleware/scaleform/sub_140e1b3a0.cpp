@@ -65,7 +65,7 @@ struct Struct_140e1b3a0_self {
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
+    void* name;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     long long unk30;                    // 30
     unsigned long long unk38;           // 38
@@ -256,10 +256,10 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
     *flags = GFxStream_ReadUInt((char*)s, 1) ? *flags | 1 : *flags & ~1u;  // italic
     *flags = GFxStream_ReadUInt((char*)s, 1) ? *flags | 2 : *flags & ~2u;  // bold
     unsigned lang = rd8((char*)s);
-    self->unk20 = GFxStream_ReadStringWithLength_79730((char*)s, (char*)(void*)((GFxMovieDataDef__LoadTaskData*)((void*)ctx->pLoadData))->pHeap);
+    self->name = GFxStream_ReadStringWithLength_79730((char*)s, (char*)(void*)((GFxMovieDataDef__LoadTaskData*)((void*)ctx->pLoadData))->pHeap);
     unsigned glyphs = rd16((char*)s);
     if (GFxStream_IsVerboseParse((char*)s)) {
-        char* name = (char*)self->unk20;
+        char* name = (char*)self->name;
         GFxLogBase_LogParse_634c0(s, str_NameGlyphs, name ? name : str_none, glyphs);
         unsigned cp = *flags & 0x300;
         char* cpName = cp == 0x200 ? str_ShiftJIS : cp == 0x100 ? str_ANSI
@@ -347,7 +347,7 @@ extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoad
         if (GFxStream_IsVerboseParse((char*)s)) GFxLogBase_LogParse_634c0(s, str_KerningCount, kerning);
         for (unsigned k = 0; k < kerning; ++k) {
             if (tell((char*)s) >= tag[3] + tag[2]) {
-                char* name = (char*)self->unk20;
+                char* name = (char*)self->name;
                 GFxLogBase_GFxStream_LogError((char*)s, (long long)str_ErrorCorruptedFileKerningTableOfTheFont, (s->unk30 & ~3ull) + 0xc,
                                               name ? name : "<noname>");
                 break;

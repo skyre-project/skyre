@@ -72,9 +72,9 @@ struct Struct_1407948d0_dst {
     unsigned int unk08;                 // 08
     unsigned char unk0C[0xC];           // 0C  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned int unk20;                 // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
+    unsigned int entryId;                 // 20  src: GUESS (low)
+    float floatA;                        // 24  src: GUESS (low)
+    float floatB;                        // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1407948d0_dst) == 0x30, "Struct_1407948d0_dst layout");
@@ -137,12 +137,12 @@ extern "C" char sub_1407948d0(s64* holder /* src: GUESS (medium) */, unsigned* h
         float floatA = ((float (*)(void*))(*(IMovementState_vtbl**)(subObj))->DoGetMovementRadius)(subObj);  // src: GUESS (low) first float getter
         float floatB = subObj->DoGetMovementSpeed();  // src: GUESS (low) second float getter
         Struct_1407948d0_dst* dst = (Struct_1407948d0_dst*)&((Struct_1407948d0_holder_el*)(((Struct_1407948d0_holder*)(*holder))->unk08))[(unsigned long long)index];  // src: GUESS (medium) entry being filled
-        dst->unk20 = entryId;
+        dst->entryId = entryId;
         dst->unk00 = *(unsigned int*)&record->data.location.x;
         dst->unk04 = *(unsigned int*)&record->data.location.y;
         dst->unk08 = *(unsigned int*)&record->data.location.z;
-        dst->unk24 = floatA;
-        dst->unk28 = floatB;
+        dst->floatA = floatA;
+        dst->floatB = floatB;
         ((IMovementState*)subObj)->GetDirectionVector((long long)&dst->unk0C, 0);
         ((IMovementAvoidanceManager*)IMovementAvoidanceManager_pInstance)->GetAvoidancePriority(entryId, floatA, floatB, &dst->unk18);
     }

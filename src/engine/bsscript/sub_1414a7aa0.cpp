@@ -34,7 +34,7 @@ namespace {
 struct Struct_1414a7aa0_freeEntry {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nextLink;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a7aa0_freeEntry) == 0x18, "Struct_1414a7aa0_freeEntry layout");
 }
@@ -79,7 +79,7 @@ retry:
                 freeIdx = bucketMask & (freeIdx - 1);
                 tbl->good = freeIdx;
                 Struct_1414a7aa0_freeEntry* candidate = (Struct_1414a7aa0_freeEntry*)&((Struct_Holder_cap_el*)entries)[freeIdx];  // src: GUESS (low)
-                if (candidate->unk10) candidate = freeEntry;
+                if (candidate->nextLink) candidate = freeEntry;
                 freeEntry = candidate;
             } while (!freeEntry);
             tbl->free = freeCount - 1;
@@ -92,13 +92,13 @@ retry:
             unsigned long long nextLink = homeEntry->unk10;  // src: GUESS (medium) (saved chain link)
             BSFixedString_ctor_b1040(freeEntry, key);
             freeEntry->unk08 = *val;
-            freeEntry->unk10 = nextLink;
+            freeEntry->nextLink = nextLink;
             homeEntry->unk10 = (unsigned long long)freeEntry;
         } else {
             for (unsigned long long* it = (unsigned long long*)((Struct_1414a7aa0_prev*)prev)->unk10; it != (unsigned long long*)homeEntry; it = (unsigned long long*)((Struct_1414a7aa0_it*)it)->unk10) prev = it;  // src: GUESS (medium) (walk to predecessor)
             __m128i moved = _mm_loadu_si128((const __m128i*)homeEntry);  // src: GUESS (low) (copy of occupant)
             _mm_storeu_si128((__m128i*)freeEntry, moved);
-            freeEntry->unk10 = homeEntry->unk10;
+            freeEntry->nextLink = homeEntry->unk10;
             ((Struct_1414a7aa0_prev*)prev)->unk10 = (unsigned long long)freeEntry;
             unsigned long long nextLink = (unsigned long long)tbl->sentinel;  // src: GUESS (medium) (saved chain head)
             BSFixedString_ctor_b1040(homeEntry, key);

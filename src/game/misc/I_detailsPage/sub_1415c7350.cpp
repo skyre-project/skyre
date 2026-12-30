@@ -11,9 +11,9 @@ namespace {
 // Struct_1415c7350_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c7350_self {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* items;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x10];
-    unsigned int unk88;                 // 88
+    unsigned int state;                 // 88  src: GUESS (low)
     unsigned int unk8C;                 // 8C
     unsigned char _pad_90[0x40];
     int unkD0;                          // D0
@@ -33,7 +33,7 @@ extern "C" void ImageScroller_SetCompact(void* scroller, bool compact);  // 1415
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 
 extern "C" void sub_1415c7350(Struct_1415c7350_self* self /* src: GUESS (high) */) {
-    uint32_t state = self->unk88;  // src: GUESS (medium)
+    uint32_t state = self->state;  // src: GUESS (medium)
     if (state == 3) {
         UI_Button3_Activate((UIButtonControl*)self->unkE0);
     } else {
@@ -41,7 +41,7 @@ extern "C" void sub_1415c7350(Struct_1415c7350_self* self /* src: GUESS (high) *
             return;
         int cur = self->unkD0;  // src: GUESS (medium)
         if (cur < self->unkD4) {
-            char** items = (char**)self->unk70;  // src: GUESS (medium)
+            char** items = (char**)self->items;  // src: GUESS (medium)
             UIButtonControl* item = (UIButtonControl*)items[(uint32_t)cur];  // src: GUESS (medium)
             if (item->isPressed == 0)
                 return;
@@ -49,8 +49,8 @@ extern "C" void sub_1415c7350(Struct_1415c7350_self* self /* src: GUESS (high) *
         } else {
             // Out of items: close the list and advance state.
             ImageScroller_SetCompact(self->unk190, false);
-            self->unk8C = self->unk88;
-            self->unk88 = 2;
+            self->unk8C = self->state;
+            self->state = 2;
         }
     }
     SendMarketplaceEvent_c1cc0(3u, str_UIMenuOK, nullptr, nullptr);

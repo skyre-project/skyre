@@ -31,7 +31,7 @@ namespace {
 struct Struct_140407920_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_140407920_node* unk10;  // 10
+    Struct_140407920_node* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140407920_node) == 0x18, "Struct_140407920_node layout");
 }
@@ -44,7 +44,7 @@ extern "C" long long BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(void*
 namespace {
 // Struct_140407bc0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140407bc0_entry {
-    Struct_140407bc0_next* unk00;       // 00
+    Struct_140407bc0_next* next;       // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
 };
@@ -66,7 +66,7 @@ void** TESTrapListener::Destruct_140407920() {
     // walk the listener list, destroying each node (deleting flag 1)
     if (node) {
         do {
-            next = node->unk10;
+            next = node->next;
             ((PolymorphicObject*)node)->DeletingDtor(1);
             node = next;
         } while (next);
@@ -96,7 +96,7 @@ void TESTrapListener::UnregisterTrap(int* targetId /* src: GUESS (medium) */) {
     node->unk30 = 0;
     while (node->entryCount != 0) {
         Struct_140407bc0_entry* entry = (Struct_140407bc0_entry*)node->entryListHead;  // src: GUESS (medium)
-        Struct_140407bc0_next* next = entry->unk00;  // src: GUESS (medium)
+        Struct_140407bc0_next* next = entry->next;  // src: GUESS (medium)
         node->entryListHead = next;
         if (next == 0)
             node->unk48 = 0;

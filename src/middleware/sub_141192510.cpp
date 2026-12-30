@@ -24,7 +24,7 @@ namespace {
 // Struct_141192510_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141192510_v11 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
     Struct_141192510_v11_unk10* unk10;  // 10
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
@@ -46,7 +46,7 @@ namespace {
 // Struct_141192510_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141192510_v15 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
     Struct_141192510_v15_unk10* unk10;  // 10
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
@@ -84,7 +84,7 @@ extern "C" __int64 sub_141192510(Struct_141192510_a1* self, void* visitor, int s
                         (*(void (**)(void*, unsigned int, void*, unsigned __int64, unsigned __int64))(*(char**)visitor + 8))(
                             visitor, cat, p, start, end - start);
                     }
-                    unk08 = (Struct_141192510_v11*)unk08->unk08;
+                    unk08 = (Struct_141192510_v11*)unk08->next;
                 } while (unk08 != tinyHead);
             }
         }
@@ -108,7 +108,7 @@ extern "C" __int64 sub_141192510(Struct_141192510_a1* self, void* visitor, int s
                         (*(void (**)(void*, unsigned int, void*, unsigned __int64, unsigned __int64))(*(char**)visitor + 8))(
                             visitor, cat, p, start, end - start);
                     }
-                    treeNode = (Struct_141192510_v15*)treeNode->unk08;
+                    treeNode = (Struct_141192510_v15*)treeNode->next;
                 } while (treeNode != treeRoot);
             }
         }

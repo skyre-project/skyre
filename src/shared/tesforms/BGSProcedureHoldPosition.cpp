@@ -48,7 +48,7 @@ namespace {
 // Struct_140474160_threadBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140474160_threadBase {
     unsigned char _pad_0[0x2A08];
-    unsigned int unk2A08;  // 2A08
+    unsigned int threadCounter;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140474160_threadBase) == 0x2A10, "Struct_140474160_threadBase layout");
@@ -114,7 +114,7 @@ void BGSProcedureHoldPosition::InitSDM() {
         BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName, (char*)keyHandle);
         BSFixedString_Release((clib::BSFixedString*)keyStorage);
         Struct_140474160_threadBase* threadBase = (Struct_140474160_threadBase*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block base
-        int threadCounter = threadBase->unk2A08;  // src: GUESS (low) per-thread counter
+        int threadCounter = threadBase->threadCounter;  // src: GUESS (low) per-thread counter
         // Run registration only once: guard is -1 until the first init completes.
         if (BGSProcedureHoldPosition_InitSDM_guard > threadCounter) {
             crt_Init_thread_header(&BGSProcedureHoldPosition_InitSDM_guard);

@@ -10,7 +10,7 @@ namespace {
 // Struct_140ba3030_self: the part of an object this function uses; src: SHAPE (a view, the class is hkpReorientAction, field names from there)
 struct Struct_140ba3030_self {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* body;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
     unsigned char rotationAxis[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char upAxis[0x10];          // 50  src: SHAPE (embedded object: address only)
@@ -71,7 +71,7 @@ extern "C" void sub_140ba3030(Struct_140ba3030_self* self, hkStepInfo* stepInfo)
     __m128 axisStore;  // rsp+0x20
     __m128 out;  // rsp+0x30
 
-    Struct_140ba3030_body* body = (Struct_140ba3030_body*)self->unk30;
+    Struct_140ba3030_body* body = (Struct_140ba3030_body*)self->body;
     __m128 up = *(__m128*)self->upAxis;
     __m128 q = *(__m128*)&body->unk1E0;
     __m128 upWs = Rotate(q, up);

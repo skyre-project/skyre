@@ -7,7 +7,7 @@ namespace {
 // Struct_140242390_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140242390_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140242390_node) == 0x10, "Struct_140242390_node layout");
 }
@@ -29,7 +29,7 @@ int InventoryUtils___A0x3f954fdf__IsFavoriteVisitor::Visit(Struct_140242390* key
                 this->unk10 = 1;  // flag set on first match
                 result = 0;
             }
-            node = (Struct_140242390_node*)node->unk08;
+            node = (Struct_140242390_node*)node->next;
         }
         return result;
     }

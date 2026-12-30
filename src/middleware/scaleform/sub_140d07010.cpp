@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140d07010_unk00) == 0x10, "Struct_140d07010_unk00 la
 namespace {
 // Struct_140d07010_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d07010_cur {
-    void* unk00;                        // 00
+    void* type;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140d07010_cur) == 0x10, "Struct_140d07010_cur layout");
@@ -38,8 +38,8 @@ namespace {
 struct Struct_140d07010_rec {
     Struct_140d07010_unk00* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* type;                        // 28  src: GUESS (low)
+    void* own;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d07010_rec) == 0x38, "Struct_140d07010_rec layout");
 }
@@ -59,14 +59,14 @@ extern "C" unsigned long long sub_140d07010(GFxResourceWeakLib__ResourceNode__Ha
         ownArg = pair[1];
         own = pair[0];
         flags = 1;
-        type = cur->unk00;
+        type = cur->type;
     } else {
-        type = rec->unk28;
+        type = rec->type;
         if (type) {
-            (*(void(__fastcall**)(void*, void*))(*(char**)type + 8))(type, rec->unk30);
-            type = rec->unk28;
+            (*(void(__fastcall**)(void*, void*))(*(char**)type + 8))(type, rec->own);
+            type = rec->type;
         }
-        ownArg = rec->unk30;
+        ownArg = rec->own;
         cur = (Struct_140d07010_cur*)pair;
         pair[1] = ownArg;
         own = type;
@@ -75,7 +75,7 @@ extern "C" unsigned long long sub_140d07010(GFxResourceWeakLib__ResourceNode__Ha
     }
     if (type) {
         (*(void(__fastcall**)(void*, void*))(*(char**)type + 8))(type, cur->unk08);
-        type = cur->unk00;
+        type = cur->type;
     }
     void* arg = cur->unk08;
 

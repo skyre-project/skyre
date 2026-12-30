@@ -8,7 +8,7 @@ namespace {
 // Struct_140d55cc0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55cc0_result {
     unsigned char _pad_0[0xD0];
-    long long unkD0;  // D0
+    long long characterHandle;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d55cc0_result) == 0xD8, "Struct_140d55cc0_result layout");
 }
@@ -62,7 +62,7 @@ extern "C" long long sub_140d55cc0(GASFnCall* fnCall) {
     if (!result)
         return (long long)result;
     if (fnCall->NArgs < 1) {
-        Struct_140d55cc0_v4* characterHandle = (Struct_140d55cc0_v4*)result->unkD0;
+        Struct_140d55cc0_v4* characterHandle = (Struct_140d55cc0_v4*)result->characterHandle;
         if (!characterHandle)
             characterHandle = (Struct_140d55cc0_v4*)GFxASCharacter_CreateCharacterHandle((long long*)spriteChar);
         return GFxLogBase_GFxCharacter_LogScriptError((char*)&spriteChar->unk18, (long long)str_ErrorGFxSpriteGotoAndPlayNeedsOneArg, *(const char**)characterHandle->unk18);

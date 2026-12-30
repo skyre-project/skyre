@@ -44,9 +44,9 @@ namespace {
 // Struct_140876fc0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140876fc0_arr {
     Struct_140876fc0_unk00_el* unk00;   // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
 };
@@ -61,9 +61,9 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_InitElementRange(void* arr, uns
 
 extern "C" unsigned long long sub_140876fc0(Struct_140876fc0_arr* arr /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     unsigned newCount = stream->ReadVarCount();  // element count read from stream (src: GUESS (low))
-    if (newCount != 0 && newCount != arr->unk10) {
-        unsigned oldCount = arr->unk10;  // src: GUESS (high)
-        unsigned capacity = arr->unk08;  // src: GUESS (high)
+    if (newCount != 0 && newCount != arr->count) {
+        unsigned oldCount = arr->count;  // src: GUESS (high)
+        unsigned capacity = arr->capacity;  // src: GUESS (high)
         if (newCount > capacity) {
             bool ok;  // src: GUESS (high)
             // grow: realloc-with-gap when data exists, plain allocate when empty
@@ -73,7 +73,7 @@ extern "C" unsigned long long sub_140876fc0(Struct_140876fc0_arr* arr /* src: GU
                 ok = BSTArrayHeapAllocator_Allocate(arr, newCount, 0x38);  // src: GUESS (low)
             if (ok) {
                 CombatBehaviorTreeNodeObjectBase_InitElementRange(arr, oldCount, newCount - oldCount);  // src: GUESS (low)
-                arr->unk10 = newCount;
+                arr->count = newCount;
             }
         } else if (newCount >= oldCount) {
             if (newCount != oldCount) {
@@ -90,12 +90,12 @@ extern "C" unsigned long long sub_140876fc0(Struct_140876fc0_arr* arr /* src: GU
                     ++cursor;
                 } while (--fresh);
             }
-            arr->unk10 = newCount;
+            arr->count = newCount;
         } else {
-            arr->unk10 = newCount;
+            arr->count = newCount;
         }
     } else {
-        arr->unk10 = newCount;
+        arr->count = newCount;
     }
 
     // load each element from the stream

@@ -17,7 +17,7 @@ namespace {
 // Struct_14050ff90_refcount: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050ff90_refcount {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int state;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050ff90_refcount) == 0x10, "Struct_14050ff90_refcount layout");
 }
@@ -35,7 +35,7 @@ extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* slot, void* newv, vo
 
 // Spin/refcount acquire loop on refcount+0xC with Sleep backoff; returns status in eax.
 extern "C" int sub_14050ff90(Struct_14050ff90_owner* owner /* src: GUESS (medium) */, Struct_14050ff90_refcount* refcount /* src: GUESS (medium) */, int* outFlag /* src: GUESS (medium) */) {
-    volatile long* lock = (volatile long*)&refcount->unk0C;  // src: GUESS (high)
+    volatile long* lock = (volatile long*)&refcount->state;  // src: GUESS (high)
     long state;  // src: GUESS (medium)
     long stateMask;  // src: GUESS (medium)
     long prevState;  // src: GUESS (medium)
@@ -47,7 +47,7 @@ extern "C" int sub_14050ff90(Struct_14050ff90_owner* owner /* src: GUESS (medium
     BSResource__StreamBase* entry = 0;  // src: GUESS (medium)
     int result = 0;  // src: GUESS (medium)
 
-    state = refcount->unk0C;
+    state = refcount->state;
     *outFlag = 0;
 
 top:
@@ -76,7 +76,7 @@ top:
             ++spinCount;
             Sleep(0);
         }
-        state = refcount->unk0C;
+        state = refcount->state;
         goto top;
     }
     if (stateMask == 0x50000000) {

@@ -19,7 +19,7 @@ struct Struct_1407ed000_hdr {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ed000_hdr) == 0x14, "Struct_1407ed000_hdr layout");
 }
@@ -140,7 +140,7 @@ void Hazard__Manager::Add(TESObjectREFR* key /* src: GUESS (medium) -- object wh
     if (id != BSUntypedPointerHandle_16_10_hNull) {
         Struct_1407ed000_hdr* hdr = (Struct_1407ed000_hdr*)&self->listData;  // src: GUESS (medium) -- array header at self+0x10
         unsigned matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium) -- index of a matching element, or -1
-        unsigned count = hdr->unk10;  // src: GUESS (medium) -- element count
+        unsigned count = hdr->count;  // src: GUESS (medium) -- element count
         unsigned scanIdx = 0;  // src: GUESS (medium) -- scan cursor over the array
         if (count) {
             while (matchIdx == 0xFFFFFFFFu) {
@@ -156,7 +156,7 @@ void Hazard__Manager::Add(TESObjectREFR* key /* src: GUESS (medium) -- object wh
             Functor f;  // src: GUESS (medium) -- functor passed to the array insert
             f.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.arr = hdr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&hdr->unk10, &f, hdr->unk08, 4);  // src: GUESS (medium) -- index of the appended slot
+            unsigned idx = BSTArrayBase_AddUninitialized(&hdr->count, &f, hdr->unk08, 4);  // src: GUESS (medium) -- index of the appended slot
             if (idx != 0xFFFFFFFFu) ((int*)(*(char**)hdr))[idx] = id;
         }
     }

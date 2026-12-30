@@ -66,7 +66,7 @@ namespace {
 // Struct_14051a9b0_newHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051a9b0_newHandle {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051a9b0_newHandle) == 0x10, "Struct_14051a9b0_newHandle layout");
 }
@@ -231,18 +231,18 @@ __int64 BGSQueuedTerrainUpgrade::UpdateHandles() {
                 entry->unk08 = newHandle;
                 if (oldHandle) {
                     Struct_14051a9b0_manager* manager = (Struct_14051a9b0_manager*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (low) (global whose +0x1f8 is passed to release)
-                    long refCount = oldHandle->unk0C;  // src: GUESS (medium) (ref count of the old handle, packed state)
+                    long refCount = oldHandle->refCount;  // src: GUESS (medium) (ref count of the old handle, packed state)
                     long prevRefCount;  // src: GUESS (medium) (value seen by the last CAS attempt)
                     do {
                         for (;;) {
                             prevRefCount = refCount;
                             if (refCount == 0x30000001)
                                 break;
-                            refCount = _InterlockedCompareExchange((volatile long*)&oldHandle->unk0C, refCount - 1, refCount);
+                            refCount = _InterlockedCompareExchange((volatile long*)&oldHandle->refCount, refCount - 1, refCount);
                             if (refCount == prevRefCount)
                                 goto LABEL_12;
                         }
-                        refCount = _InterlockedCompareExchange((volatile long*)&oldHandle->unk0C, 0x40000000, 0x30000001);
+                        refCount = _InterlockedCompareExchange((volatile long*)&oldHandle->refCount, 0x40000000, 0x30000001);
                     } while (refCount != 0x30000001);
                     BSResource_EntryQueue_Push_14ca0((char*)&manager->unk1F8, (char*)oldHandle, manager->unk228 + 1);
                 }
@@ -274,7 +274,7 @@ void BGSQueuedTerrainUpgrade::ReleaseSlots() {
         if (refObj) {
             *slotPtr = 0;
             Struct_14051aac0_manager* manager = (Struct_14051aac0_manager*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (low) global whose +0x1F8 holds the release list
-            long refCount = refObj->unk0C;  // src: GUESS (medium) refcount field at +0xC
+            long refCount = refObj->refCount;  // src: GUESS (medium) refcount field at +0xC
             long prevCount;  // src: GUESS (high) value seen before each CAS attempt
             do {
                 while (1) {
@@ -282,11 +282,11 @@ void BGSQueuedTerrainUpgrade::ReleaseSlots() {
                     // 0x30000001 is the last-reference sentinel; 0x40000000 marks the object as released
                     if (refCount == 0x30000001)
                         break;
-                    refCount = _InterlockedCompareExchange((volatile long*)&refObj->unk0C, refCount - 1, refCount);
+                    refCount = _InterlockedCompareExchange((volatile long*)&refObj->refCount, refCount - 1, refCount);
                     if (refCount == prevCount)
                         goto LABEL_7;
                 }
-                refCount = _InterlockedCompareExchange((volatile long*)&refObj->unk0C, 0x40000000, 0x30000001);
+                refCount = _InterlockedCompareExchange((volatile long*)&refObj->refCount, 0x40000000, 0x30000001);
             } while (refCount != 0x30000001);
             BSResource_EntryQueue_Push_14ca0((char*)&manager->unk1F8, (char*)refObj, (long)manager->unk228 + 1);
         }

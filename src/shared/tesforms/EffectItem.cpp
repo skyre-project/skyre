@@ -38,7 +38,7 @@ namespace {
 // Struct_1401488a0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401488a0_sub {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int flags;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1401488a0_sub) == 0x70, "Struct_1401488a0_sub layout");
@@ -64,7 +64,7 @@ float EffectItem::GetMagnitude() {
     SKD_FN(1401488a0);
     const void* item = (const void*)this;
     const Struct_1401488a0_sub* sub = (Struct_1401488a0_sub*)((Struct_1401488a0_a1*)item)->unk10;
-    uint32_t flags = sub->unk68;
+    uint32_t flags = sub->flags;
     if ((uint8_t)(flags >> 10) & 1)
         return 0.0f;
     return *(const float*)item;

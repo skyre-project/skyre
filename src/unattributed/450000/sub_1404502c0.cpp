@@ -36,7 +36,7 @@ namespace {
 struct Struct_1404502c0_freeSlot {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nextLink;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404502c0_freeSlot) == 0x18, "Struct_1404502c0_freeSlot layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1404502c0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404502c0_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404502c0_prev) == 0x18, "Struct_1404502c0_prev layout");
 }
@@ -73,7 +73,7 @@ namespace {
 struct Struct_1404502c0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    Struct_1404502c0_node* unk10;       // 10
+    Struct_1404502c0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404502c0_node) == 0x18, "Struct_1404502c0_node layout");
 }
@@ -117,7 +117,7 @@ top:
                 node->unk08 = *value;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self_->unk10);
         count = self_->unk08;
         freeSlot = 0;
@@ -139,14 +139,14 @@ top:
             nextLink = (unsigned long long)bucket->unk10;
             BSFixedString_ctor_b1040(freeSlot, key);
             freeSlot->unk08 = *value;
-            freeSlot->unk10 = nextLink;
+            freeSlot->nextLink = nextLink;
             *(char**)&bucket->unk10 = (char*)freeSlot;
         } else {
-            for (cursor = (Struct_1404502c0_cursor_2*)prev->unk10; (char*)cursor != (char*)bucket; cursor = (Struct_1404502c0_cursor_2*)cursor->unk10)
+            for (cursor = (Struct_1404502c0_cursor_2*)prev->freeSlot; (char*)cursor != (char*)bucket; cursor = (Struct_1404502c0_cursor_2*)cursor->unk10)
                 prev = (Struct_1404502c0_prev*)cursor;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
-            freeSlot->unk10 = (unsigned long long)bucket->unk10;
-            prev->unk10 = (char*)freeSlot;
+            freeSlot->nextLink = (unsigned long long)bucket->unk10;
+            prev->freeSlot = (char*)freeSlot;
             freeHead = self_->unk10;
             BSFixedString_ctor_b1040(bucket, key);
             bucket->unk08 = *value;

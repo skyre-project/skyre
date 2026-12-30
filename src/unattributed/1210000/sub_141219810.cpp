@@ -31,9 +31,9 @@ struct Struct_141219810_record {
     Point3 localTarget;                 // 34  // src: GUESS (medium)
     Point3 angles;                      // 40  // src: GUESS (high)
     Point3 unk4C[4];                    // 4C
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
+    unsigned int correctionStartTime;                 // 7C  src: GUESS (medium)
+    unsigned int correctionEndTime;                 // 80  src: GUESS (medium)
+    unsigned int correctionStartRotateTime;                 // 84  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141219810_record) == 0x88, "Struct_141219810_record layout");
 
@@ -100,15 +100,15 @@ extern "C" bool sub_141219810(const Struct_141219810_goal* goal /* src: GUESS (m
     bool isNear = false;  // src: GUESS (high)
     if (ni_math::Dot(record->localTarget, record->localTarget) < kMaxDistanceSquared) {
         isNear = true;
-        record->unk7C = goal->correctionStartTime;
-        record->unk80 = goal->correctionEndTime;
+        record->correctionStartTime = goal->correctionStartTime;
+        record->correctionEndTime = goal->correctionEndTime;
     } else {
-        record->unk7C = 0;
-        record->unk80 = 0;
+        record->correctionStartTime = 0;
+        record->correctionEndTime = 0;
         record->angles = NiPoint3_ZERO;
         record->localTarget = NiPoint3_ZERO;
     }
-    record->unk84 = goal->correctionStartRotateTime;
+    record->correctionStartRotateTime = goal->correctionStartRotateTime;
     for (Point3& point : record->unk4C) point = NiPoint3_ZERO;
     return isNear;
 }

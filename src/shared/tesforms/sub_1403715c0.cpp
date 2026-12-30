@@ -21,7 +21,7 @@ struct Struct_1403715c0_extra {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1403715c0_extra) == 0x28, "Struct_1403715c0_extra layout");
@@ -219,7 +219,7 @@ extern "C" char sub_1403715c0() {
             bool truncated = false;
             {
                 SpinLockGuard slg(&g_BSTArray_Contains_data);
-                uint32_t count = extra->unk20;
+                uint32_t count = extra->count;
                 if (count) {
                     void** it = (void**)extra->unk10;
                     void** itEnd = it + count;

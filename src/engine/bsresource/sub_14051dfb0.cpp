@@ -16,11 +16,11 @@ namespace {
 struct Struct_14051dfb0_self {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    void* unk10;                        // 10
+    void* listHead;                        // 10  src: GUESS (low)
     long long unk18;                    // 18
-    void* unk20;                        // 20
+    void* nextChunk;                        // 20  src: GUESS (low)
     long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long nextNode;                    // 30  src: GUESS (low)
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
 };
@@ -34,19 +34,19 @@ extern "C" void sub_14051dfb0(Struct_14051dfb0_self* self /* src: GUESS (high) *
     long long node;  // src: GUESS (medium) current node
     if (self->unk38) {
         do {
-            self->unk30 += 8;
+            self->nextNode += 8;
             s64* blockEnd = (s64*)(*listHead + 0x400);  // src: GUESS (low) end of current 0x400 block
-            if ((unsigned long long)self->unk30 < (unsigned long long)blockEnd) {
+            if ((unsigned long long)self->nextNode < (unsigned long long)blockEnd) {
                 node = *listHead;
             } else {
                 node = *blockEnd;
                 if (*listHead == self->unk18) {
                     self->unk28 = 0;
-                    self->unk30 = 0;
-                    self->unk10 = listHead;
+                    self->nextNode = 0;
+                    self->listHead = listHead;
                     self->unk18 = 0;
                 } else {
-                    self->unk30 = node;
+                    self->nextNode = node;
                 }
                 DeallocateFromScrapHeap(self, (void*)*listHead);
                 *listHead = node;
@@ -61,27 +61,27 @@ extern "C" void sub_14051dfb0(Struct_14051dfb0_self* self /* src: GUESS (high) *
             nextNode = ((Struct_14051dfb0_node*)node)->unk400;
             if (node == self->unk18) {
                 self->unk28 = 0;
-                self->unk30 = 0;
-                self->unk10 = listHead;
+                self->nextNode = 0;
+                self->listHead = listHead;
                 self->unk18 = 0;
             } else {
-                self->unk30 = nextNode;
+                self->nextNode = nextNode;
             }
             DeallocateFromScrapHeap(self, (void*)node);
             *listHead = nextNode;
             node = nextNode;
         } while (nextNode);
     }
-    self->unk10 = listHead;
+    self->listHead = listHead;
     self->unk18 = 0;
     self->unk28 = 0;
-    self->unk30 = 0;
-    if (self->unk20) {
+    self->nextNode = 0;
+    if (self->nextChunk) {
         long long nextChunk;  // src: GUESS (medium) successor read from the block link at +0x400
         do {
-            nextChunk = *(long long*)((long long)self->unk20 + 0x400);
-            DeallocateFromScrapHeap(self, self->unk20);
-            *(long long*)&self->unk20 = nextChunk;
+            nextChunk = *(long long*)((long long)self->nextChunk + 0x400);
+            DeallocateFromScrapHeap(self, self->nextChunk);
+            *(long long*)&self->nextChunk = nextChunk;
         } while (nextChunk);
     }
     ScrapHeapAllocator_Dtor(self);

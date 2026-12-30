@@ -15,7 +15,7 @@ namespace {
 // Struct_140cf04c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf04c0_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140cf04c0_entry) == 0x18, "Struct_140cf04c0_entry layout");
@@ -34,7 +34,7 @@ extern "C" void sub_140cf04c0(Struct_140cf04c0_self* self /* src: GUESS (medium)
             long long items = *(long long*)(table + 0x18 * idx);  // src: GUESS (medium) item array for this entry
             Struct_140cf04c0_entry* entry = (Struct_140cf04c0_entry*)(table + 0x18 * idx);  // src: GUESS (medium) address of the entry record
             if (items) {
-                unsigned count = entry->unk10;  // src: GUESS (medium) item count stored in the record
+                unsigned count = entry->count;  // src: GUESS (medium) item count stored in the record
                 if (count) {
                     s64 remaining = count;  // src: GUESS (medium) countdown over the items
                     do {
@@ -44,7 +44,7 @@ extern "C" void sub_140cf04c0(Struct_140cf04c0_self* self /* src: GUESS (medium)
                     } while (remaining);
                 }
                 BSTArrayHeapAllocator_Deallocate(entry);
-                entry->unk10 = 0;
+                entry->count = 0;
             }
         }
         ++slotTable;

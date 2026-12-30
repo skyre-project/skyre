@@ -32,7 +32,7 @@ namespace {
 // Struct_14122c2a0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122c2a0_target {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float scaled;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14122c2a0_target) == 0x18, "Struct_14122c2a0_target layout");
@@ -70,7 +70,7 @@ void* MovementHandlerAgentAnglePassThrough::UpdateSmallDelta(Struct_14122c2a0* d
     ((Struct_14122c2a0_unk08*)dst->unk08)->unk18 = MovementUtils_ComputeRotationFromDelta(out.b, ((Struct_14122c2a0_unk00*)dst->unk00)->unk58, ((Struct_14122c2a0_unk00*)dst->unk00)->unk6C);
     float scaled = MovementUtils_ComputeRotationFromDelta(*(float*)&out.a, ((Struct_14122c2a0_unk00*)dst->unk00)->unk50, ((Struct_14122c2a0_unk00*)dst->unk00)->unk6C);  // src: GUESS (low) scaled value stored at +0x10
     Struct_14122c2a0_target* target = (Struct_14122c2a0_target*)dst->unk08;  // src: GUESS (medium) second slot of dst, written at +0x10
-    target->unk10 = scaled;
+    target->scaled = scaled;
     return target;  // src: GUESS (low)
 }
 

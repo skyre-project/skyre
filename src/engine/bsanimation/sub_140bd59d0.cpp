@@ -17,7 +17,7 @@ namespace {
 struct Struct_140bd59d0_node {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd59d0_node) == 0x18, "Struct_140bd59d0_node layout");
 }
@@ -47,10 +47,10 @@ extern "C" void sub_140bd59d0(AnimationStreamLoadGame* self, clib::BSTScatterTab
             // probe the bucket chain for an existing entry with this key
             if (hashMap->entries != nullptr) {
                 Struct_140bd59d0_node* node = (Struct_140bd59d0_node*)((char*)hashMap->entries + (unsigned long long)((hashMap->capacity - 1u) & hash[0]) * 0x18);  // src: GUESS (medium)
-                if (node->unk10 != 0) {
+                if (node->next != 0) {
                     do {
                         if (node->unk00 == key.v) break;
-                        node = (Struct_140bd59d0_node*)node->unk10;
+                        node = (Struct_140bd59d0_node*)node->next;
                     } while ((long long*)node != (long long*)hashMap->sentinel);
                 }
             }

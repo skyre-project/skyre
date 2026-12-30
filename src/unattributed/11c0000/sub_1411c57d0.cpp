@@ -14,7 +14,7 @@ namespace {
 struct Struct_1411c57d0_ctx {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    float unk18;  // 18
+    float ctxScale;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411c57d0_ctx) == 0x20, "Struct_1411c57d0_ctx layout");
@@ -64,7 +64,7 @@ extern "C" long long sub_1411c57d0(Struct_1411c57d0_ctx* ctx, Struct_1411c57d0* 
     float dstZ = dstLoc->pos.z;  // src: GUESS (medium) (destination position z)
 
     unsigned tries = 0;  // src: GUESS (high) (retry counter, capped at 3)
-    float ctxScale = ctx->unk18;  // src: GUESS (high) (scale applied to both allowed lengths)
+    float ctxScale = ctx->ctxScale;  // src: GUESS (high) (scale applied to both allowed lengths)
     *srcMaxLen = srcLen * ctxScale;
     *dstMaxLen = dstLen * ctxScale;
 

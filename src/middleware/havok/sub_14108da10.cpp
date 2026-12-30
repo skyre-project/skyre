@@ -16,7 +16,7 @@ namespace {
 // Struct_14108da10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108da10_a1 {
     unsigned char _pad_0[0xD0];
-    void* unkD0;                        // D0
+    void* listeners;                        // D0  src: GUESS (low)
     int unkD8;                          // D8
     unsigned char _pad_DC[0x34];
     unsigned char unk110;  // 110
@@ -79,7 +79,7 @@ extern "C" void sub_14108da10(Struct_14108da10_a1* eventOwner /* src: GUESS (low
     ev.cancel = 0;
     if (lIdx >= 0) {
         do {
-            void*** listeners = (void***)eventOwner->unkD0;
+            void*** listeners = (void***)eventOwner->listeners;
             void** l = listeners[lIdx];
             if (l) {
                 (*(void (**)(void*, EventInfo*))(*l))(l, &ev);

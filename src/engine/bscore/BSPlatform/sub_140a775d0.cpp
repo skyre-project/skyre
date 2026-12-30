@@ -7,7 +7,7 @@ namespace {
 // Struct_140a775d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a775d0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* name;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a775d0_self) == 0x20, "Struct_140a775d0_self layout");
 }
@@ -17,7 +17,7 @@ namespace {
 struct Struct_140a775d0_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entryName;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a775d0_entry) == 0x10, "Struct_140a775d0_entry layout");
 }
@@ -33,10 +33,10 @@ extern "C" void sub_140a775d0(const char* name /* src: GUESS (medium) */, Struct
         // entry+8 and self+0x18 hold optional name pointers; DAT_141b58020 is the empty default.
         const char* selfName = str_Empty_19;  // src: GUESS (medium)
         const char* entryName = str_Empty_19;  // src: GUESS (medium)
-        if (entry->unk08)
-            entryName = (const char*)entry->unk08;
-        if (self->unk18)
-            selfName = (const char*)self->unk18;
+        if (entry->entryName)
+            entryName = (const char*)entry->entryName;
+        if (self->name)
+            selfName = (const char*)self->name;
         ((F7)FormatString_27190)(out, "%s|%s|%d|%s|%d", (void*)name, (void*)selfName, entry->unk00, (void*)entryName, level);
         BSPlatform_ContentId_dtor(self);
         FreeBlockAndNull_Member08(entry);

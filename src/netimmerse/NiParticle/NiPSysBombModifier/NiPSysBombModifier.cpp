@@ -48,7 +48,7 @@ namespace {
 struct Struct_140fa77f0_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa77f0_entry) == 0x18, "Struct_140fa77f0_entry layout");
 }
@@ -61,7 +61,7 @@ struct Struct_140fa77f0_map {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fa77f0_map) == 0x30, "Struct_140fa77f0_map layout");
 }
@@ -481,12 +481,12 @@ void NiPSysBombModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */
     BSCRC32_CRC_8Bytes(&bucketHash, (unsigned long long)this);
 
     // map lookup: buckets at +0x28, bucket count at +0xC, chain sentinel at +0x18, 0x18-byte nodes
-    buckets = (char*)map->unk28;
+    buckets = (char*)map->buckets;
     if (buckets) {
         entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->unk0C - 1))];
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != (unsigned long long)this) {
-                entry = (Struct_140fa77f0_entry*)entry->unk10;
+                entry = (Struct_140fa77f0_entry*)entry->next;
                 if ((char*)entry == (char*)map->unk18) goto L7;
             }
             found = (Struct_140fa77f0_found*)entry->unk08;
@@ -495,10 +495,10 @@ void NiPSysBombModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */
 L7:
     key = (unsigned long long)this->bombObj;
     BSCRC32_CRC_8Bytes(&bucketHash, key);
-    buckets = (char*)map->unk28;
-    if (buckets && (entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->unk0C - 1))], entry->unk10)) {
+    buckets = (char*)map->buckets;
+    if (buckets && (entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->unk0C - 1))], entry->next)) {
         while (entry->unk00 != key) {
-            entry = (Struct_140fa77f0_entry*)entry->unk10;
+            entry = (Struct_140fa77f0_entry*)entry->next;
             if ((char*)entry == (char*)map->unk18) goto L11;
         }
         result = entry->unk08;

@@ -12,7 +12,7 @@ struct Struct_140c6ed90_a2 {
     int unk10;  // 10
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
-    int unk20;                          // 20
+    int sizeVal;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c6ed90_a2) == 0x28, "Struct_140c6ed90_a2 layout");
@@ -58,13 +58,13 @@ extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) *
     __int64 sizeVal;
 
     if ((unk10 & 0x20) != 0) {
-        *(int*)&sizeVal = object->unk20;
+        *(int*)&sizeVal = object->sizeVal;
         if (!*hkXmlStreamParser_hasAttribute((__int64)self, (bool*)&v20, (__int64)"size"))
             goto LABEL_5;
         int res = hkXmlStreamParser_getIntAttribute(self, "size", &sizeVal);
         if (res)
             return res;
-        if (*(int*)&sizeVal == object->unk20) {
+        if (*(int*)&sizeVal == object->sizeVal) {
         LABEL_5:
             hkRefPtr_ctor((char*)&objectReference, (char*)*dataOut);
             char* memberSlot = (char*)hkDataObject_at_5ad50(&objectReference, (long long)storage, object->unk00);
@@ -73,7 +73,7 @@ extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) *
             if (self->unkB0 == 1 && *hkSubString_equals_bb490(hkXmlStreamParser_getBlockName(self, storage), &v20, "tuple")) {
                 Reader_pushBlock(self);
                 hkXmlStreamParser_advance_c0c70(self);
-                result = Reader_parseArrayItems(self, object->unk20, &memberArray);
+                result = Reader_parseArrayItems(self, object->sizeVal, &memberArray);
                 if (!result)
                     result = Reader_popBlock(self);
             } else {

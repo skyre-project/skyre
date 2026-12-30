@@ -15,7 +15,7 @@ namespace {
 // Struct_1412ce510_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ce510_v3 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* categoryVector;                        // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     void* unk18;                        // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
@@ -53,7 +53,7 @@ extern "C" long long sub_1412ce510(Struct_1412ce510_a1* self /* src: GUESS (medi
         ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(*(void**)callbackParams, callbackParams->unk18, &callbackParams->unk20);
         ((Struct_1412ce510_unk08*)self->unk08)->unk20 = BSPlatform_GetBNetResultFromError(callbackParams->unk18);
         if (!callbackParams->unk18) {
-            __int64* categoryVector = (long long*)callbackParams->unk08;
+            __int64* categoryVector = (long long*)callbackParams->categoryVector;
             char* cursor = (char*)categoryVector[0];
             char* categoriesEnd = (char*)(categoryVector[0] + 0x70 * ((categoryVector[1] - categoryVector[0]) / 0x70));
             if ((char*)categoryVector[0] != categoriesEnd) {
@@ -69,8 +69,8 @@ extern "C" long long sub_1412ce510(Struct_1412ce510_a1* self /* src: GUESS (medi
         long long (*fn)(void*) = *(long long (**)(void*))(&callbackParams->unk10);
         long long result = (long long)fn;
         if (fn)
-            result = fn(callbackParams->unk08);
-        callbackParams->unk08 = nullptr;
+            result = fn(callbackParams->categoryVector);
+        callbackParams->categoryVector = nullptr;
         return result;
     } catch (...) {
         throw;

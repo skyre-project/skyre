@@ -151,7 +151,7 @@ namespace {
 // Struct_1403b85a0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b85a0_key {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int index;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1403b85a0_key) == 0x30, "Struct_1403b85a0_key layout");
@@ -455,7 +455,7 @@ void TESIdleManager::AddIdleForAction(void* apIdle__p, void* apAction__p, NiForm
     (void)ctx;
     if (apIdle && apAction && apRoot) {
         unsigned int freeIdx = apRoot->_freeIdx;  // src: GUESS (low)
-        unsigned int index = apAction->unk28;  // src: GUESS (medium)
+        unsigned int index = apAction->index;  // src: GUESS (medium)
         unsigned int nextIndex = index + 1;  // src: GUESS (high)
         if (index >= freeIdx) {
             ((void (*)(NiFormArray* array /* src: GUESS (medium) */, unsigned int capacity /* src: GUESS (medium) */))NiTLargeArray_SetSize_4afc0)(apRoot, nextIndex);

@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14017ed00_held) == 0x30, "Struct_14017ed00_held layo
 namespace {
 // Struct_14017ed00_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017ed00_out {
-    Struct_14017ed00_held* unk00;  // 00
+    Struct_14017ed00_held* resolved;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14017ed00_out) == 0x8, "Struct_14017ed00_out layout");
 }
@@ -35,27 +35,27 @@ extern "C" bool sub_14017ed00(unsigned* handle /* src: GUESS (high) (handle argu
         unsigned generation = handleValue & 0x3f00000;  // src: GUESS (high) (generation bits)
         HandleEntry* entry = HandleSlot(index);  // src: GUESS (medium) (slot for the index)
         Struct_14017ed00_held* resolved = (Struct_14017ed00_held*)(entry->ref ? entry->ref - 0x20 : 0);  // src: GUESS (medium) (object behind the slot)
-        held = out->unk00;
+        held = out->resolved;
         if (held != resolved) {
             if (resolved) RefAdd((char*)resolved);
-            out->unk00 = resolved;
+            out->resolved = resolved;
             if (held) RefRelease(RefSub((char*)held));
         }
         if (((entry->flags >> 26) & 1) && (entry->flags & 0x3f00000) == generation) {
-            held = out->unk00;
+            held = out->resolved;
             if ((held->unk28 >> 11) == index) goto done;
         } else {
-            held = out->unk00;
+            held = out->resolved;
         }
         if (!held) goto done;
-        out->unk00 = 0;
+        out->resolved = 0;
     } else {
-        held = out->unk00;
+        held = out->resolved;
         if (!held) goto done;
-        out->unk00 = 0;
+        out->resolved = 0;
         if (!held) goto done;
     }
     RefRelease(RefSub((char*)held));
 done:
-    return out->unk00 != nullptr;
+    return out->resolved != nullptr;
 }

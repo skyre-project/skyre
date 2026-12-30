@@ -25,9 +25,9 @@ struct Struct_141620170_row {
     UI_Text3* unk68;                    // 68
     UI_Text3* unk70;                    // 70  the description
     unsigned char _pad_78[0x38];
-    Struct_141620170_texture* unkB0;  // B0  the texture of the highlight picture
+    Struct_141620170_texture* texture;  // B0  the texture of the highlight picture  src: GUESS (low)
 };
-static_assert(offsetof(Struct_141620170_row, unk58) == 0x58 && offsetof(Struct_141620170_row, unkB0) == 0xB0, "Struct_141620170_row layout");
+static_assert(offsetof(Struct_141620170_row, unk58) == 0x58 && offsetof(Struct_141620170_row, texture) == 0xB0, "Struct_141620170_row layout");
 static_assert(sizeof(Struct_141620170_row) == 0xB8, "Struct_141620170_row layout");
 
 enum { kPicture_Highlight = 0xC };  // src: GUESS (confidence: medium) (as in sub_141620590)
@@ -64,8 +64,8 @@ void LoadOrderEntry::MakeTexts() {
     Struct_141620170_texture* const texture = (Struct_141620170_texture*)ui::FindPicture(kPicture_Highlight)->texture;
     AddRef(texture);  // the copy
     AddRef(texture);  // the member's reference
-    Release(row->unkB0);
-    row->unkB0 = texture;
+    Release(row->texture);
+    row->texture = texture;
     Release(texture);  // the copy goes
 
     row->unk58 = ui::NewText((UI_element*)row, "");

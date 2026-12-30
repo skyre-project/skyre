@@ -26,7 +26,7 @@ namespace {
 // Struct_141398790_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141398790_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* disp;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141398790_a1) == 0x28, "Struct_141398790_a1 layout");
 }
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_141398790_a1) == 0x28, "Struct_141398790_a1 layout")
 namespace {
 // Struct_141398790_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141398790_a2 {
-    unsigned long long unk00;           // 00
+    unsigned long long ptrValue;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_141398790_a2) == 0x10, "Struct_141398790_a2 layout");
@@ -99,7 +99,7 @@ extern "C" uint64_t sub_141398790(Struct_141398790_a1* owner /* src: GUESS (low)
         _InterlockedIncrement(refCtrl + 3);
         refCtrl = reinterpret_cast<volatile long*>(source->unk08);
     }
-    uint64_t ptrValue = source->unk00;
+    uint64_t ptrValue = source->ptrValue;
     if (refCtrl) {
         _InterlockedIncrement(refCtrl + 3);
     }
@@ -138,7 +138,7 @@ extern "C" uint64_t sub_141398790(Struct_141398790_a1* owner /* src: GUESS (low)
     callbackPair[0] = task;
     callbackPair[1] = reinterpret_cast<void*>(&bnet_DeleteObject_8be10);
 
-    void* disp = owner->unk20;
+    void* disp = owner->disp;
     uint64_t result = (*reinterpret_cast<uint64_t (**)(void*, void**)>(*reinterpret_cast<void**>(disp)))(disp, callbackPair);
 
     if (refCtrl) {

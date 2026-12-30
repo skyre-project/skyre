@@ -11,7 +11,7 @@ struct Struct_141010960_bucketTable {
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* bucket;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141010960_bucketTable) == 0x28, "Struct_141010960_bucketTable layout");
 }
@@ -21,7 +21,7 @@ namespace {
 struct Struct_141010960_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010960_node) == 0x18, "Struct_141010960_node layout");
 }
@@ -65,13 +65,13 @@ extern "C" void* sub_141010960(char* unusedCtx /* src: GUESS (low) */, unsigned 
     slot[1] = (void*)0xFFFFFFFFFFFFFFFEull;
     bucketTable = (Struct_141010960_bucketTable*)(g_BSGraphics_FindOrInsertCacheEntry_data + 0x50u * g_BSGraphics_SubmitAndAdvanceRingSlot_index);
     BSCRC32_CRC_8Bytes(&tag, *key);
-    bucket = (char*)bucketTable->unk20;
+    bucket = (char*)bucketTable->bucket;
     if (!bucket) goto L5;
     // bucket index = low hash bits masked by (bucketCount - 1)
     node = (Struct_141010960_node*)(bucket + 0x18ull * ((unsigned)tag & (bucketTable->unk04 - 1)));
-    if (!node->unk10) goto L5;
+    if (!node->next) goto L5;
     while (node->unk00 != *key) {
-        node = (Struct_141010960_node*)node->unk10;
+        node = (Struct_141010960_node*)node->next;
         if ((char*)node == (char*)bucketTable->unk10) goto L5;
     }
     entry = (char*)node->unk08;

@@ -6,9 +6,9 @@ namespace {
 // Struct_1411be760_pathState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411be760_pathState {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* nodes;  // 90  src: GUESS (low)
     unsigned char _pad_98[0x8];
-    int unkA0;  // A0
+    int nodeCount;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_1411be760_pathState) == 0xA8, "Struct_1411be760_pathState layout");
@@ -30,9 +30,9 @@ extern "C" uint64_t FKChain_SortAndApplyNodes(QueryParams* params);  // 1411c74c
 extern "C" uint64_t sub_1411be760(void* ctx /* src: GUESS (low) */, Struct_1411be760_pathState* pathState /* src: GUESS (medium) */, float val /* src: GUESS (medium) */, void* outRef /* src: GUESS (low) */) {
     (void)ctx;
     QueryParams params;  // src: GUESS (medium) (call context passed to sub_1411c74c0)
-    int nodeCount = pathState->unkA0;  // src: GUESS (medium) (path node count)
+    int nodeCount = pathState->nodeCount;  // src: GUESS (medium) (path node count)
     params.outPtr = &outRef;
-    char* nodes = (char*)pathState->unk90;  // src: GUESS (low)
+    char* nodes = (char*)pathState->nodes;  // src: GUESS (low)
     params.val = val;
     params.state = (char*)pathState;
     params.idx1 = nodeCount;

@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140c653a0_a1_unk18) == 0x49, "Struct_140c653a0_a1_un
 namespace {
 // Struct_140c653a0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c653a0_a3 {
-    unsigned long long unk00;           // 00
+    unsigned long long name;           // 00  src: GUESS (medium)
     void* unk08;                        // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -40,7 +40,7 @@ extern "C" void* DAT_1420c8b58;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c653a0(hkDataClassNative* self /* src: GUESS (medium) */, hkClassMember* classMember, Struct_140c653a0_a3* out /* src: GUESS (medium) */) {
-    out->unk00 = (unsigned long long)classMember->name;
+    out->name = (unsigned long long)classMember->name;
     out->unk08 = self;
     if ((classMember->flags & 0x400) == 0 ||
         ((Struct_140c653a0_a1_unk18*)self->unk18)->unk48) {

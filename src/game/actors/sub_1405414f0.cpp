@@ -17,8 +17,8 @@ namespace {
 // Struct_1405414f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405414f0_entry {
     long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long ref;                    // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405414f0_entry) == 0x18, "Struct_1405414f0_entry layout");
 }
@@ -38,10 +38,10 @@ extern "C" bool sub_1405414f0(clib::BSTScatterTable* self /* src: GUESS (medium)
         Struct_1405414f0_entry* entry = (Struct_1405414f0_entry*)&((Struct_Holder_cap_el*)buckets)[bucketIdx];  // src: GUESS (medium) first node in bucket
         if (((Struct_Holder_cap_el*)buckets)[bucketIdx].unk10 != 0) {
             while (entry->unk00 != *key) {
-                entry = (Struct_1405414f0_entry*)entry->unk10;
+                entry = (Struct_1405414f0_entry*)entry->next;
                 if ((long long*)entry == (long long*)self->sentinel) return false;  // sentinel reached: key absent
             }
-            int* newRef = (int*)entry->unk08;  // src: GUESS (medium) intrusive-ref value of matched entry
+            int* newRef = (int*)entry->ref;  // src: GUESS (medium) intrusive-ref value of matched entry
             int* oldRef = *out;  // src: GUESS (medium) previously held ref
             if (newRef != oldRef) {
                 if (newRef != 0) _InterlockedIncrement((volatile long*)newRef);  // take new reference

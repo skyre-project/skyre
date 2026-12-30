@@ -66,7 +66,7 @@ static_assert(sizeof(Struct_140406d80_outRef) == 0x2C, "Struct_140406d80_outRef 
 namespace {
 // Struct_140406d80_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140406d80_ctx {
-    void* unk00;  // 00
+    void* causeRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140406d80_ctx) == 0x8, "Struct_140406d80_ctx layout");
 }
@@ -119,7 +119,7 @@ char TriggerEntry::HandleCollidableInTrigger(hkpCollidable* refA /* src: GUESS (
     TESObjectREFR* form = TESHavokUtilities_FindCollidableRef(refA);  // src: GUESS (medium) collidable's ref as form
     if (!form)
         return 0;
-    TESForm* target = (TESForm*)*(char**)&((TESObjectREFR*)ctx->unk00)->data.objectReference;  // src: GUESS (low) ref held in ctx+0x40
+    TESForm* target = (TESForm*)*(char**)&((TESObjectREFR*)ctx->causeRef)->data.objectReference;  // src: GUESS (low) ref held in ctx+0x40
     if (target->formType == FormType::kActivator) {
         BGSKeyword* activatorData = TESBoundObject_LookupByID((TESBoundObject*)target);  // src: GUESS (low) activator's extra data
         if (activatorData) {
@@ -147,7 +147,7 @@ char TriggerEntry::HandleCollidableInTrigger(hkpCollidable* refA /* src: GUESS (
     Struct_140406d80_outRef* outRef = 0;  // src: GUESS (low) out-param of sub_14017ed00
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &outRef);
     Struct_140406d80_holder* holder = (Struct_140406d80_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) ScriptEventSourceHolder singleton
-    Struct_140406d80_causeRef* causeRef = (Struct_140406d80_causeRef*)ctx->unk00;  // src: GUESS (low)
+    Struct_140406d80_causeRef* causeRef = (Struct_140406d80_causeRef*)ctx->causeRef;  // src: GUESS (low)
     // ONE event object {cause, target} (retail rsp+0x28/+0x30) handed to the dispatcher: as two locals the
     // OnTrigger handler read garbage as the second field (crash in sub_1409e0000 in every interior/exterior)
     struct {

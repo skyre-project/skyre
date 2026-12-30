@@ -31,8 +31,8 @@ static_assert(sizeof(Struct_14017d1c0_data) == 0x28, "Struct_14017d1c0_data layo
 namespace {
 // Struct_1401893c0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401893c0_e {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long elemA;           // 00  src: GUESS (low)
+    unsigned long long elemB;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401893c0_e) == 0x10, "Struct_1401893c0_e layout");
 }
@@ -110,7 +110,7 @@ void ExtraMissingLinkedRefIDs::Append(BGSKeyword* elemA /* src: GUESS (medium) *
     }
     if (base != nullptr) {
         Struct_1401893c0_e* e = &((Struct_1401893c0_e*)base)[(unsigned long long)old];  // src: GUESS (medium) new element slot
-        e->unk00 = (unsigned long long)elemA;
-        e->unk08 = elemB;
+        e->elemA = (unsigned long long)elemA;
+        e->elemB = elemB;
     }
 }

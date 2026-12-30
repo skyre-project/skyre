@@ -93,7 +93,7 @@ namespace {
 // Struct_140b10090_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b10090_v13 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int trackCount;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b10090_v13) == 0x34, "Struct_140b10090_v13 layout");
 }
@@ -111,7 +111,7 @@ namespace {
 // Struct_140b10090_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b10090_v9 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long partialPose;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     void* unk30;  // 30
     unsigned char _pad_38[0x8];
@@ -191,8 +191,8 @@ extern "C" __int64 sub_140b10090(__m128* state /* src: GUESS (low) */, hkbContex
             if (idx1 >= 0 && idx1 < boneLimit) {
                 int16_t boneThird = ((Struct_140b10090_a1*)state)->unk6C;
                 if (boneThird >= 0 && boneThird < boneLimit && boneA != idx1 && idx1 != boneThird && boneThird != boneA) {
-                    Struct_140b10090_v13* partialPose = (Struct_140b10090_v13*)charSetup->unk20;
-                    int32_t trackCount = partialPose->unk30;
+                    Struct_140b10090_v13* partialPose = (Struct_140b10090_v13*)charSetup->partialPose;
+                    int32_t trackCount = partialPose->trackCount;
                     hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     int32_t partialBytes = (trackCount * 0x30 + 0x7F) & ~0x7F;
                     char* partialBuf = (char*)lifo1->stack.cur;

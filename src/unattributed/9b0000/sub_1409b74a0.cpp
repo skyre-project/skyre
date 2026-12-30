@@ -13,7 +13,7 @@ struct Struct_1409b74a0_dst {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
+    void* next;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b74a0_dst) == 0x28, "Struct_1409b74a0_dst layout");
 }
@@ -62,6 +62,6 @@ extern "C" void* sub_1409b74a0(Struct_1409b74a0_dst* dst /* src: GUESS (medium) 
     char* payload = (char*)&dst->unk08;  // src: GUESS (medium)
     __assume(payload != nullptr);
     new (payload) ValPayload(val);
-    dst->unk20 = next;
+    dst->next = next;
     return dst;
 }

@@ -82,7 +82,7 @@ struct Struct_141343c60_request {
     char* unk11D0;                      // 11D0
     char* unk11D8;                      // 11D8
     unsigned char _pad_11E0[0x8];
-    unsigned long long unk11E8;         // 11E8
+    unsigned long long contentLength;         // 11E8  src: GUESS (low)
     char unk11F0[0x1FA8];               // 11F0 inline buffer
     unsigned int unk3198;               // 3198
     unsigned int unk319C;               // 319C  // src: GUESS (confidence: medium) (Windows error number)
@@ -100,7 +100,7 @@ static_assert(offsetof(Struct_141343c60_request, unk208) == 0x208, "layout");
 static_assert(offsetof(Struct_141343c60_request, unk210) == 0x210, "layout");
 static_assert(offsetof(Struct_141343c60_request, unk230) == 0x230, "layout");
 static_assert(offsetof(Struct_141343c60_request, unk11D0) == 0x11D0, "layout");
-static_assert(offsetof(Struct_141343c60_request, unk11E8) == 0x11E8, "layout");
+static_assert(offsetof(Struct_141343c60_request, contentLength) == 0x11E8, "layout");
 static_assert(offsetof(Struct_141343c60_request, unk11F0) == 0x11F0, "layout");
 static_assert(offsetof(Struct_141343c60_request, unk3198) == 0x3198, "layout");
 static_assert(offsetof(Struct_141343c60_request, unk31A1) == 0x31A1, "layout");
@@ -222,7 +222,7 @@ extern "C" void sub_141343c60(Struct_141343c60_request* self /* src: GUESS (medi
 
     if (self->unk20C == 3) {
         Struct_141343c60_lock* arena = lock;
-        unsigned long long contentLength = self->unk11E8;
+        unsigned long long contentLength = self->contentLength;
         const char* content = DataOrInline(self->unk11D0, self->unk11D8, self->unk11F0);
         const char* headers = DataOrInline(self->unk210, self->unk218, self->unk230);
         long long number = ((long long (*)(void*))self->unk120[0x10 / 8])(&self->unk120);

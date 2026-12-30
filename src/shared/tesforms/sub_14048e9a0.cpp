@@ -11,8 +11,8 @@ namespace {
 // Struct_14048e9a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048e9a0_node {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    Struct_14048e9a0_node* unk10;       // 10
+    void* entryObj;                        // 08  src: GUESS (low)
+    Struct_14048e9a0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048e9a0_node) == 0x18, "Struct_14048e9a0_node layout");
 }
@@ -30,15 +30,15 @@ extern "C" long long sub_14048e9a0(void) {
         unsigned long long bucketIdx = (unsigned long long)hash &
                                        (unsigned long long)(self->unk0C - 1);  // src: GUESS (medium) (power-of-two mask)
         Struct_14048e9a0_node* node = (Struct_14048e9a0_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium) (chain node in bucket)
-        if (node->unk10) {
+        if (node->next) {
             unsigned long long key = BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName;  // src: GUESS (medium) (lookup key)
             // walk the chain until the key matches or the chain end sentinel is reached
             while (node->unk00 != key) {
-                node = node->unk10;
+                node = node->next;
                 if ((char*)node == (char*)self->unk18)
                     return key;
             }
-            char* entryObj = (char*)node->unk08;  // src: GUESS (medium) (entry object on hit)
+            char* entryObj = (char*)node->entryObj;  // src: GUESS (medium) (entry object on hit)
             if (entryObj) {
                 ret = (*(long long (**)(void*))(*(char**)entryObj + 0x8))(entryObj);
                 if (ret)

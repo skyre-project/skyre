@@ -39,7 +39,7 @@ struct Struct_14085be50_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085be50_node) == 0x18, "Struct_14085be50_node layout");
 }
@@ -201,7 +201,7 @@ struct Struct_14085c8c0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085c8c0_node) == 0x18, "Struct_14085c8c0_node layout");
 }
@@ -233,7 +233,7 @@ struct Struct_14085bfa0_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_14085bfa0_bucket* unk10;     // 10
+    Struct_14085bfa0_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085bfa0_bucket) == 0x18, "Struct_14085bfa0_bucket layout");
 }
@@ -331,14 +331,14 @@ bool CombatTargetMap::FindTargetReservations(unsigned key /* src: GUESS (high) *
         unsigned long long mask = self->capacity - 1;  // src: GUESS (medium)
         mask &= (unsigned long long)hash;
         Struct_14085be50_node* node = (Struct_14085be50_node*)(bucketTable + 0x18 * mask);  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             do {
                 if (node->unk00 == key) {
                     int keyCopy = *keyRef;  // src: GUESS (medium)
                     result = CombatTargetReservation_FindTargetReservations(node->unk08, &keyCopy, maxSlots, outList);
                     return result;
                 }
-                node = (Struct_14085be50_node*)node->unk10;
+                node = (Struct_14085be50_node*)node->next;
             } while ((char*)node != (char*)self->sentinel);
         }
     }
@@ -494,7 +494,7 @@ unsigned char CombatTargetMap::GetUnreservedAngle(unsigned key /* src: GUESS (me
     bucket = (char*)self->entries;
     if (bucket) {
         node = (Struct_14085c8c0_node*)(bucket + 0x18 * (unsigned long long)(hash & (unsigned)(self->capacity - 1)));
-        for (bool i = node->unk10 == 0; !i; i = (char*)node == (char*)self->sentinel) {
+        for (bool i = node->next == 0; !i; i = (char*)node == (char*)self->sentinel) {
             if (node->unk00 == key) {
                 entry = (Opaque_14085c8c0_entry*)node->unk08;
                 if (!entry)
@@ -503,7 +503,7 @@ unsigned char CombatTargetMap::GetUnreservedAngle(unsigned key /* src: GUESS (me
                 result = CombatTargetReservation_GetUnreservedAngle(entry, &lookupKey, angle, out);
                 goto LABEL_17;
             }
-            node = (Struct_14085c8c0_node*)node->unk10;
+            node = (Struct_14085c8c0_node*)node->next;
         }
     }
     {
@@ -541,7 +541,7 @@ bool CombatTargetMap::CanReserveTarget(unsigned int reserveKey /* src: GUESS (me
     char* table = (char*)lockedMap->unk28;
     if (table) {
         Struct_14085bfa0_bucket* bucket = &((Struct_14085bfa0_bucket*)table)[(hash & ((unsigned int)lockedMap->unk0C - 1))];
-        for (bool empty = (bucket->unk10 == nullptr); !empty; empty = ((char*)bucket == (char*)lockedMap->unk18)) {
+        for (bool empty = (bucket->next == nullptr); !empty; empty = ((char*)bucket == (char*)lockedMap->unk18)) {
             if (bucket->unk00 == reserveKey) {
                 Struct_14085bfa0_node* node = (Struct_14085bfa0_node*)bucket->unk08;
                 int target = *refKey;
@@ -597,7 +597,7 @@ bool CombatTargetMap::CanReserveTarget(unsigned int reserveKey /* src: GUESS (me
                 }
                 return res;
             }
-            bucket = bucket->unk10;
+            bucket = bucket->next;
         }
     }
     return true;

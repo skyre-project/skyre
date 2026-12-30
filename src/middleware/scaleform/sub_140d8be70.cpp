@@ -28,7 +28,7 @@ struct Struct_140d8be70_a1 {
     unsigned char _pad_EC[0x2C];
     Struct_140d8be70_unk118* unk118;  // 118
     unsigned char _pad_120[0x18];
-    Struct_140d8be70_p138* unk138;  // 138
+    Struct_140d8be70_p138* textParent;  // 138  src: GUESS (low)
     unsigned char _pad_140[0x20];
     unsigned short unk160;  // 160
     unsigned char _pad_162[0x6];
@@ -72,7 +72,7 @@ extern "C" char sub_140d8be70(Struct_140d8be70_a1* self /* src: GUESS (medium) *
         if (w160 & 0x4000) {
             ok = true;
         } else {
-            Struct_140d8be70_p138* textParent = self->unk138;
+            Struct_140d8be70_p138* textParent = self->textParent;
             al = (unsigned char)(uintptr_t)textParent;
             if (textParent->unk18 != 0) {
                 ok = true;

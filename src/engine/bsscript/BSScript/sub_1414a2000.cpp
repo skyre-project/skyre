@@ -20,7 +20,7 @@ namespace {
 struct Struct_1414a2000_self {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
     int unk38;  // 38
     unsigned char _pad_3C[0x4];
@@ -35,9 +35,9 @@ extern "C" void sub_1414a2000(Struct_1414a2000_self* self /* src: GUESS (medium)
         s64 lastIndex = (unsigned)(self->unk38 - 1);  // src: GUESS (high) (count - 1)
         char* entries;  // src: GUESS (medium) (heap pointer or inline storage)
         if (self->unk00 >= 0)
-            entries = (char*)self->unk08;
+            entries = (char*)self->entries;
         else
-            entries = (char*)&self->unk08;
+            entries = (char*)&self->entries;
         Opaque_1414a2000_entry* entry = (Opaque_1414a2000_entry*)((Struct_1414a2000_entries_el*)entries)[lastIndex].unk00;  // src: GUESS (high) (16-byte stride)
         if (entry) {
             // lazy one-time init of the MM allocator before freeing

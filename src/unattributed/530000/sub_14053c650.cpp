@@ -21,7 +21,7 @@ namespace {
 struct Struct_14053c650_ctx {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* ctxParent;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14053c650_ctx) == 0x10, "Struct_14053c650_ctx layout");
 }
@@ -43,7 +43,7 @@ extern "C" int sub_14053c650(Struct_14053c650_ctx* ctx /* src: GUESS (low) */, S
     try {
         if (entry) {
             if (entry->unk38 == ctx->unk00) {
-                char* ctxParent = ctx->unk08;  // src: GUESS (low)
+                char* ctxParent = ctx->ctxParent;  // src: GUESS (low)
                 if (!ctxParent || ctxParent == (char*)entry) {
                     char* listBase;  // src: GUESS (medium)
                     unsigned slot;  // src: GUESS (medium)

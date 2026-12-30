@@ -9,7 +9,7 @@ namespace {
 struct Struct_140cbe2c0_a4 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int flags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
     int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -38,7 +38,7 @@ extern "C" long long sub_140cbe2c0(Opaque_140cbe2c0_a1* clonerObj /* src: GUESS 
     __m128i arrayBuf, memberHandle;
     char buffer[16];
     long long arrayHandle;
-    unsigned flags = memberInfo->unk10;
+    unsigned flags = memberInfo->flags;
     if (flags & 0x20) {
         char* r9 = (char*)hkDataObject_at_5ad80((void**)sourceObject, (long long)&memberHandle, memberInfo->unk00);
         hkDataObject_Value_asArray(r9, (char*)&arrayBuf);

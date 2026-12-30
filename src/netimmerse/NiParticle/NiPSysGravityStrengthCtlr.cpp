@@ -33,7 +33,7 @@ namespace {
 // Struct_140fb1260_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb1260_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140fb1260_rtti* unk08;  // 08
+    Struct_140fb1260_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb1260_rtti) == 0x10, "Struct_140fb1260_rtti layout");
 }
@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_140fb1260_rtti) == 0x10, "Struct_140fb1260_rtti layo
 namespace {
 // Struct_140fb1260_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb1260_entry {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140fb1260_entry* unk10;  // 10
 };
@@ -138,7 +138,7 @@ bool NiPSysGravityStrengthCtlr::InterpTargetIsCorrectType(NiObjectNET* targetObj
     // find a list entry whose payload matches this controller's unk50
     for (;;) {
         entry = listNode->unk10;
-        listNode = (Struct_140fb1260_entry*)listNode->unk00;
+        listNode = (Struct_140fb1260_entry*)listNode->next;
         if (entry) {
             if (entry->unk10 == *(void**)&this->modifierName)
                 break;
@@ -146,11 +146,11 @@ bool NiPSysGravityStrengthCtlr::InterpTargetIsCorrectType(NiObjectNET* targetObj
         if (!listNode)
             goto fail;
     }
-    rtti = (Struct_140fb1260_rtti*)(*(char* (**)(void*))((Struct_140fb1260_unk00*)entry->unk00)->unk10)(entry);
+    rtti = (Struct_140fb1260_rtti*)(*(char* (**)(void*))((Struct_140fb1260_unk00*)entry->next)->unk10)(entry);
     if (rtti) {
         // walk the parent chain looking for DAT_14331f140
         while ((char*)rtti != NiPSysGravityModifier_ms_RTTI) {
-            rtti = rtti->unk08;
+            rtti = rtti->next;
             if (!rtti)
                 return 0;
         }

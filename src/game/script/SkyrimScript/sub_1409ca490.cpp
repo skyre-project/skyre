@@ -27,7 +27,7 @@ namespace {
 // Struct_1409ca490_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ca490_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ca490_prev) == 0x18, "Struct_1409ca490_prev layout");
 }
@@ -64,7 +64,7 @@ struct Struct_1409ca490_freeNode {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409ca490_freeNode* unk10;   // 10
+    Struct_1409ca490_freeNode* next;   // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ca490_freeNode) == 0x18, "Struct_1409ca490_freeNode layout");
 }
@@ -75,7 +75,7 @@ struct Struct_1409ca490_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409ca490_node* unk10;       // 10
+    Struct_1409ca490_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ca490_node) == 0x18, "Struct_1409ca490_node layout");
 }
@@ -115,7 +115,7 @@ top:
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)table->sentinel);
 
         int freeCount = table->free;  // src: GUESS (medium)
@@ -144,15 +144,15 @@ top:
             *(volatile long**)&freeNode->unk08 = *valuePtr;
             if (*valuePtr)
                 _InterlockedIncrement(*valuePtr);
-            freeNode->unk10 = next;
+            freeNode->next = next;
             bucket->unk10 = freeNode;
         } else {
             Struct_1409ca490_it* it;  // src: GUESS (low)
-            for (it = (Struct_1409ca490_it*)prev->unk10; (char*)it != (char*)bucket; it = (Struct_1409ca490_it*)it->unk10)
+            for (it = (Struct_1409ca490_it*)prev->freeNode; (char*)it != (char*)bucket; it = (Struct_1409ca490_it*)it->unk10)
                 prev = (Struct_1409ca490_prev*)it;
             *(__m128i*)freeNode = *(__m128i*)bucket;
-            *(void**)&freeNode->unk10 = bucket->unk10;
-            prev->unk10 = (char*)freeNode;
+            *(void**)&freeNode->next = bucket->unk10;
+            prev->freeNode = (char*)freeNode;
             char* head = (char*)table->sentinel;  // src: GUESS (medium)
             bucket->unk00 = *keyPtr;
             *(volatile long**)&bucket->unk08 = *valuePtr;

@@ -15,7 +15,7 @@ namespace {
 // Struct_141254ce0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141254ce0_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141254ce0_a3) == 0x40, "Struct_141254ce0_a3 layout");
 }
@@ -35,18 +35,18 @@ extern "C" long long sub_141254ce0(Struct_141254ce0_a1* self /* src: GUESS (medi
         typedef void* v15_ff_t;
         v15_ff_t& copy = *reinterpret_cast<v15_ff_t*>(v14_ff + 0x38);
         copy = 0;
-        char* unk38 = callbackHolder->unk38;
+        char* unk38 = callbackHolder->function;
         if (unk38)
             copy = (*(void* (**)(void*, void*))(*(char**)unk38))(unk38, resultBuffer);
         Rec* contentCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, object);
         result = BSPlatform_BNet_UserContentManager_RequestDetailsFromAll(self->unkC8, contentCopy, resultBuffer, true, -2LL);
     }
     BSPlatform_ContentId_dtor((char*)object);
-    char* function = callbackHolder->unk38;
+    char* function = callbackHolder->function;
     if (function) {
         bool isHeapFunction = (function != (char*)callbackHolder);
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, isHeapFunction);
-        callbackHolder->unk38 = 0;
+        callbackHolder->function = 0;
     }
     return result;
 }

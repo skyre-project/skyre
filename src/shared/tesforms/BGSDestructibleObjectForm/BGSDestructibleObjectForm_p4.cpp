@@ -122,7 +122,7 @@ namespace {
 // Struct_1401d4880_typeChain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d4880_typeChain {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -160,7 +160,7 @@ extern "C" void BGSDestructibleObjectForm_UpdateDamageStageNodes(TESObjectREFR* 
 namespace {
 // Struct_1401d4dd0_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d4dd0_cand {
-    unsigned char unk00;                // 00
+    unsigned char pick;                // 00  src: GUESS (low)
     unsigned char unk01;                // 01
     unsigned char _pad_2[0x6];
 };
@@ -168,10 +168,10 @@ struct Struct_1401d4dd0_cand {
 namespace {
 // Struct_1401d4dd0_entries2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d4dd0_entries2 {
-    unsigned int unk00;                 // 00
-    unsigned char unk04;                // 04
+    unsigned int count;                 // 00  src: GUESS (low)
+    unsigned char entryCount;                // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
 };
 }
 namespace {
@@ -182,7 +182,7 @@ struct Struct_1401d4dd0_entry {
     unsigned char _pad_2[0x2];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    long long unk20;  // 20
+    long long link;  // 20  src: GUESS (low)
 };
 }
 extern "C" void ExtraDataList_SetModelSwap(char* list, long long a, long long b);  // 14016fab0
@@ -284,7 +284,7 @@ namespace {
 // Struct_1401d6010_fileArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d6010_fileArray {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char entryCount;  // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
     void* unk08;  // 08
 };
@@ -371,7 +371,7 @@ int BGSDestructibleObjectForm::SpawnDebrisAtDebrisNodes(BSRangeNode* obj /* src:
     Struct_1401d4880_typeChain* typeChain = (Struct_1401d4880_typeChain*)(char*)obj->GetRTTI();  // src: GUESS (medium)
     if (typeChain) {
         while ((char*)typeChain != BSDebrisNode_ms_RTTI) {
-            typeChain = (Struct_1401d4880_typeChain*)typeChain->unk08;
+            typeChain = (Struct_1401d4880_typeChain*)typeChain->next;
             if (!typeChain) goto next;
         }
         if (obj->SetCurrent(flag)) {
@@ -427,26 +427,26 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* ref /* src: G
     float pct = ExtraDataList_GetObjectHealth(&ref->extraList);  // src: GUESS (medium)
     if (pct != -1.0f) {
         Struct_1401d4dd0_entries2* stageTable = (Struct_1401d4dd0_entries2*)*(char**)&self_->sourceFiles.array;  // src: GUESS (low)
-        float count = stageTable->unk00;  // src: GUESS (medium)
+        float count = stageTable->count;  // src: GUESS (medium)
         float scaled = (pct * 100.0f) / count;  // src: GUESS (medium)
         float thresh = (float)(int)scaled;  // src: GUESS (medium)
         if (thresh - scaled < 0.0f)
             thresh = thresh + 1.0f;
-        unsigned int entryCount = stageTable->unk04;  // src: GUESS (medium)
+        unsigned int entryCount = stageTable->entryCount;  // src: GUESS (medium)
         unsigned int prevVal = 0;  // src: GUESS (low)
         long long fallbackPtr = 0;  // src: GUESS (low)
         unsigned int idx = 0;  // src: GUESS (medium)
         unsigned char prevPct = 100;  // src: GUESS (low)
         unsigned char cutoff = (unsigned char)(int)thresh;  // src: GUESS (medium)
         if (entryCount) {
-            char* entries = (char*)stageTable->unk08;  // src: GUESS (medium)
+            char* entries = (char*)stageTable->entries;  // src: GUESS (medium)
             do {
                 Struct_1401d4dd0_entry* entry = (Struct_1401d4dd0_entry*)*(char**)(entries + idx * 8);  // src: GUESS (medium)
                 unsigned char pct8 = entry->unk01;  // src: GUESS (medium)
                 if (pct8 < cutoff) {
                     if (!prevVal)
                         break;
-                    long long link = entry->unk20;  // src: GUESS (low)
+                    long long link = entry->link;  // src: GUESS (low)
                     if (link)
                         fallbackPtr = link;
                 }
@@ -467,12 +467,12 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* ref /* src: G
                 unsigned int pick = 0;  // src: GUESS (low)
                 if (pct2 != -1.0f) {
                     Struct_1401d4dd0_entries2* entries2 = (Struct_1401d4dd0_entries2*)*(char**)&self_->sourceFiles.array;  // src: GUESS (low)
-                    float count2 = entries2->unk00;  // src: GUESS (low)
+                    float count2 = entries2->count;  // src: GUESS (low)
                     float scaled2 = (pct2 * 100.0f) / count2;  // src: GUESS (low)
                     float thresh2 = (float)(int)scaled2;  // src: GUESS (low)
                     if (thresh2 - scaled2 < 0.0f)
                         thresh2 = thresh2 + 1.0f;
-                    unsigned int entryCount2 = entries2->unk04;  // src: GUESS (low)
+                    unsigned int entryCount2 = entries2->entryCount;  // src: GUESS (low)
                     unsigned int idx2 = 0;  // src: GUESS (low)
                     unsigned char cutoff2 = (unsigned char)(int)thresh2;  // src: GUESS (low)
                     if (entryCount2) {
@@ -480,12 +480,12 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* ref /* src: G
                             unsigned int prevRes = pick;  // src: GUESS (low)
                             Struct_1401d4dd0_cand* cand;  // src: GUESS (low)
                             if (entries2 && idx2 < entryCount2)
-                                cand = (Struct_1401d4dd0_cand*)*(char**)((char*)entries2->unk08 + 8 * idx2);
+                                cand = (Struct_1401d4dd0_cand*)*(char**)((char*)entries2->entries + 8 * idx2);
                             else
                                 cand = 0;
                             if (cand->unk01 < cutoff2)
                                 break;
-                            pick = cand->unk00;
+                            pick = cand->pick;
                             idx2++;
                             if (!(unsigned char)pick)
                                 pick = prevRes;
@@ -611,7 +611,7 @@ unsigned int BGSDestructibleObjectForm::GetSelfDamage(TESObjectREFR* self, float
     if ((float)(truncated - ratioPct) < 0.0f)
         truncated = truncated + 1.0f;  // round toward +inf for negative fractions
     unsigned int result = 0;  // src: GUESS (medium)
-    unsigned int entryCount = fileArray->unk04;  // src: GUESS (medium)
+    unsigned int entryCount = fileArray->entryCount;  // src: GUESS (medium)
     unsigned char threshold = (unsigned char)(int)truncated;  // src: GUESS (medium)
     for (unsigned int idx = 0; idx < entryCount; ++idx) {  // src: GUESS (high)
         Struct_1401d6010_entry* entry = (Struct_1401d6010_entry*)*(char**)((char*)fileArray->unk08 + 8 * idx);  // src: GUESS (medium)

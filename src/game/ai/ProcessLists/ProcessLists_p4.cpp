@@ -518,7 +518,7 @@ struct HandleRef {
 namespace {
 // Struct_14077cd80_handleArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077cd80_handleArray {
-    long long unk00;  // 00
+    long long handleBase;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -574,7 +574,7 @@ static_assert(sizeof(Struct_14077e410_allocated) == 0x10, "Struct_14077e410_allo
 namespace {
 // Struct_14077e410_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077e410_listHead {
-    int unk00;  // 00
+    int formId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -670,7 +670,7 @@ namespace {
 // Struct_140782350_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140782350_e {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int linkedHandle;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x50];
     void* unk60;  // 60
@@ -819,7 +819,7 @@ struct LockGuard_140785130 {
 namespace {
 // Struct_140785a00_handleArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140785a00_handleArray {
-    void* unk00;  // 00
+    void* handles;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -846,7 +846,7 @@ namespace {
 // Struct_140786930_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140786930_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140786930_node) == 0x10, "Struct_140786930_node layout");
 }
@@ -855,7 +855,7 @@ namespace {
 // Struct_140786c50_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140786c50_child {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140786c50_child) == 0x10, "Struct_140786c50_child layout");
 }
@@ -1499,7 +1499,7 @@ void ProcessLists::Update3DAfterResting() {
         Struct_14077cd80_handleArray* handleArray = (Struct_14077cd80_handleArray*)*handleArrayPtr;  // src: GUESS (medium)
         if (handleArray) {
             for (unsigned index = 0; index < handleArray->unk10; ++index) {  // src: GUESS (medium)
-                long long handleBase = handleArray->unk00;  // src: GUESS (medium)
+                long long handleBase = handleArray->handleBase;  // src: GUESS (medium)
                 Actor* resolved = nullptr;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)(handleBase + 4 * (long long)index), (char**)&resolved);
                 Actor* obj = resolved;  // src: GUESS (medium)
@@ -1649,16 +1649,16 @@ void ProcessLists::InsertAliveActor(int* entryId /* src: GUESS (medium) */) {
         Struct_14077e410_listHead* listHead = (Struct_14077e410_listHead*)&this->aliveActorList;  // src: GUESS (medium) inline head node at 0x170
         Struct_14077e410_listHead* node = listHead;  // src: GUESS (medium) walking cursor
         do {
-            if (node->unk00 == formId) return;  // duplicate: nothing to add
+            if (node->formId == formId) return;  // duplicate: nothing to add
             node = (Struct_14077e410_listHead*)node->unk08;
         } while (node);
-        if (listHead->unk00 != 0) {
+        if (listHead->formId != 0) {
             // Lazy one-time init of the memory manager before the first allocation.
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_14077e410_listHead* newNode = (Struct_14077e410_listHead*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) allocated list node
             Struct_14077e410_allocated* allocated = (Struct_14077e410_allocated*)newNode;  // src: GUESS (medium) node pointer, null on failure
             if (newNode) {
-                newNode->unk00 = listHead->unk00;
+                newNode->formId = listHead->formId;
                 newNode->unk08 = 0;
             } else {
                 allocated = 0;
@@ -1666,9 +1666,9 @@ void ProcessLists::InsertAliveActor(int* entryId /* src: GUESS (medium) */) {
             // Splice the new node in right after the inline head.
             allocated->unk08 = (char*)listHead->unk08;
             listHead->unk08 = allocated;
-            listHead->unk00 = *entryId;
+            listHead->formId = *entryId;
         } else {
-            listHead->unk00 = formId;  // head slot is empty: store the id inline
+            listHead->formId = formId;  // head slot is empty: store the id inline
         }
     }
 }
@@ -1783,7 +1783,7 @@ void ProcessLists::RemoveAllCrimesforAnActor(char* owner /* src: GUESS (medium) 
                 TESFaction* obj = (TESFaction*)e->unk60;  // src: GUESS (medium) object at +0x60
                 if (obj && !ProcessLists_IsEnemyFactionofOtherCrime(ProcessLists_pInstance, (char*)obj, (char*)e))
                     TESFaction_SetPCAnEnemy(obj, 0);
-                unsigned linkedHandle = e->unk08;  // src: GUESS (medium) handle at +0x8 (form handle)
+                unsigned linkedHandle = e->linkedHandle;  // src: GUESS (medium) handle at +0x8 (form handle)
                 HandleRef_140782350 ref;  // src: GUESS (medium) resolved form reference
                 ((void (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&linkedHandle, &ref.p);
                 if (ref.p) {
@@ -2049,7 +2049,7 @@ void ProcessLists::InitActorLeveledItems() {
         if (!handleArray)
             continue;
         for (unsigned idx = 0; idx < handleArray->unk10; ++idx) {  // src: GUESS (low)
-            unsigned* handles = (unsigned int*)handleArray->unk00;  // src: GUESS (medium)
+            unsigned* handles = (unsigned int*)handleArray->handles;  // src: GUESS (medium)
             Actor* resolved = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handles[idx], (char**)&resolved);
             Actor* actor = resolved;  // src: GUESS (medium)
@@ -2101,7 +2101,7 @@ void ProcessLists::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                     Crime_SaveGame(node->unk00, buf);
                     ++count;
                 }
-                node = (Struct_140786930_node*)node->unk08;
+                node = (Struct_140786930_node*)node->next;
             } while (node);
         }
         buf->WriteVariableSizedInt(count, slotOff);
@@ -2127,26 +2127,26 @@ void ProcessLists::Revert() {
                     break;
                 Crime_dtor((Tracker*)node);
                 ((void (*)(void* p, unsigned size))operator_delete_sized)((void*)node, 0x78);
-                Struct_140786c50_child* next = (Struct_140786c50_child*)head->unk08;  // src: GUESS (low) next node after unlink
+                Struct_140786c50_child* next = (Struct_140786c50_child*)head->next;  // src: GUESS (low) next node after unlink
                 if (next) {
-                    head->unk08 = next->unk08;
+                    head->next = next->next;
                     head->unk00 = next->unk00;
-                    next->unk08 = 0;
+                    next->next = 0;
                     next->unk00 = 0;
                     ((void (*)(void* p, unsigned size))operator_delete_sized)(next, 0x10);
                 } else {
                     head->unk00 = 0;
                 }
             }
-            long long cur = head->unk08;  // src: GUESS (low) secondary chain walk
+            long long cur = head->next;  // src: GUESS (low) secondary chain walk
             while (cur) {
                 long long* nextPtr = (long long*)(cur + 8);  // src: GUESS (low) link field of cur
                 cur = *nextPtr;
                 *nextPtr = 0;
-                Struct_140786c50_child* child = (Struct_140786c50_child*)head->unk08;  // src: GUESS (low) payload to release
+                Struct_140786c50_child* child = (Struct_140786c50_child*)head->next;  // src: GUESS (low) payload to release
                 if (child)
                     ((void* (*)(char* self, unsigned flags))BSSimpleList_delete_7bfd0)((char*)child, 1);
-                head->unk08 = cur;
+                head->next = cur;
             }
             head->unk00 = 0;
             ((void (*)(void* p, unsigned size))operator_delete_sized)(head, 0x10);

@@ -32,7 +32,7 @@ struct Struct_140b82800_elem {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x13];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk23;                // 23
+    unsigned char elemPrio;                // 23  src: GUESS (low)
     unsigned char _pad_24[0x1C];
 };
 static_assert(sizeof(Struct_140b82800_elem) == 0x40, "Struct_140b82800_elem layout");
@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140b82800_constraint) == 0x20, "Struct_140b82800_con
 namespace {
 // Struct_140b82800_curAtoms: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_curAtoms {
-    unsigned short unk00;  // 00
+    unsigned short atomType;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x16];
     void* unk18;  // 18
 };
@@ -70,7 +70,7 @@ namespace {
 // Struct_140b82800_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_arr {
     char* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short count;               // 08  src: GUESS (low)
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
 };
@@ -81,7 +81,7 @@ namespace {
 // Struct_140b82800_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_c {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int uidA;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b82800_c) == 0x6C, "Struct_140b82800_c layout");
 }
@@ -92,7 +92,7 @@ struct Struct_140b82800_chosenEnt {
     unsigned char _pad_0[0x100];
     unsigned char unk100[0x20];         // 100  src: SHAPE (embedded object: address only)
     unsigned char unk120[0x10];         // 120  src: SHAPE (embedded object: address only)
-    Struct_140b82800_island* unk130;    // 130
+    Struct_140b82800_island* island;    // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b82800_chosenEnt) == 0x138, "Struct_140b82800_chosenEnt layout");
 }
@@ -133,7 +133,7 @@ namespace {
 struct Struct_140b82800_otherEnt {
     unsigned char _pad_0[0x110];
     unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
-    unsigned short unk118;              // 118
+    unsigned short islandIndex;              // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82800_otherEnt) == 0x11A, "Struct_140b82800_otherEnt layout");
 }
@@ -142,7 +142,7 @@ namespace {
 // Struct_140b82800_rtArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82800_rtArr {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int size;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140b82800_rtArr) == 0x10, "Struct_140b82800_rtArr layout");
@@ -239,12 +239,12 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
     entry.idxFlag = isFixedA ? 1 : 0;
 
     Struct_140b82800_chosenEnt* chosenEnt = (Struct_140b82800_chosenEnt*)(&entry.entityA)[entry.idxFlag];
-    Struct_140b82800_island* island = chosenEnt->unk130;
+    Struct_140b82800_island* island = chosenEnt->island;
     *(char**)&constraintInst->owner = (char*)island;
     ++island->unk28;
 
     Struct_140b82800_curAtoms* curAtoms = (Struct_140b82800_curAtoms*)entry.atoms;
-    uint16_t atomType = curAtoms->unk00;
+    uint16_t atomType = curAtoms->atomType;
     entry.flag2B = 1;
     void* tmp50;
     if (atomType == 1) {
@@ -274,10 +274,10 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
         b48 = var48;
     }
 
-    while (curAtoms->unk00 >= 0x1Au) {
+    while (curAtoms->atomType >= 0x1Au) {
         curAtoms = (Struct_140b82800_curAtoms*)curAtoms->unk18;
     }
-    if (curAtoms->unk00 == 0x19) {
+    if (curAtoms->atomType == 0x19) {
         uint8_t mask = ((hkpEntity*)constraintInst->entities[1])->responseModifierFlags | ((hkpEntity*)constraintInst->entities[0])->responseModifierFlags;
         uint32_t idx = (uint8_t)(mask - (mask & b48)) & 7;
         info.v4 += hkpResponseModifier_tableOfAdditionalSchemaSizes[idx];
@@ -314,7 +314,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
         w24 = isl[4];
     isl[4] = w24;
 
-    uint16_t count = arr->unk08;
+    uint16_t count = arr->count;
     if ((int16_t)count > 0) {
         Struct_140b82800_elem* elem = (Struct_140b82800_elem*)arr->unk00;
         int64_t i = 0;
@@ -324,11 +324,11 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
         uintptr_t eA = (uintptr_t)entry.entityA;
         Struct_140b82800_c* c = (Struct_140b82800_c*)entry.constraint;
         do {
-            uint8_t elemPrio = elem->unk23;
+            uint8_t elemPrio = elem->elemPrio;
             if (prio < elemPrio)
                 break;
             if (prio <= elemPrio) {
-                uint32_t uidA = c->unk68;
+                uint32_t uidA = c->uidA;
                 uint32_t uidB = *(uint32_t*)&((Struct_140b82800_elem_b*)(*(char**)elem))->unk68;
                 if (uidA < uidB)
                     break;
@@ -343,7 +343,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
             ++i;
             ++elem;
         } while (i < n);
-        count = arr->unk08;
+        count = arr->count;
     }
 
     int32_t updateStart = 0;
@@ -352,14 +352,14 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
 
     sub_140b83330((char*)arr, (char*)(uintptr_t)(uint32_t)insertIdx, (char*)&entry);
 
-    if (updateStart < arr->unk08) {
+    if (updateStart < arr->count) {
         int64_t off = (int64_t)updateStart << 6;
         do {
             char* elem = arr->unk00 + off;
             ++updateStart;
             off += 0x40;
             ((Struct_140b82800_elem_b*)(*(char**)elem))->unk60 = elem;
-        } while (updateStart < arr->unk08);
+        } while (updateStart < arr->count);
     }
 
     EntryStruct* ePtr = (EntryStruct*)constraintInst->internal;
@@ -373,7 +373,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
         ePtr->runtime = nullptr;
     } else {
         Struct_140b82800_rtArr* rtArr = (Struct_140b82800_rtArr*)&chosenEnt->unk120;
-        int32_t oldSize = rtArr->unk08;
+        int32_t oldSize = rtArr->size;
         char* oldBase = rtArr->unk00;
         int32_t cap = rtArr->unk0C & 0x3FFFFFFF;
         tmp50 = rtArr;
@@ -384,7 +384,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
             rtArr = (Struct_140b82800_rtArr*)tmp50;
         }
         char* newBase = rtArr->unk00;
-        rtArr->unk08 = oldSize + reqSize;
+        rtArr->size = oldSize + reqSize;
         ptrdiff_t delta = newBase - oldBase;
         char* rtPos = newBase;
         int32_t afterIdx = 0;
@@ -406,13 +406,13 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
             } while (rem);
         }
         uint16_t rSize = ePtr->runtimeSize;
-        uint32_t moveBytes = (uint32_t)rtArr->unk08 - rSize - (uint32_t)(uintptr_t)rtPos + *(uint32_t*)rtArr;
+        uint32_t moveBytes = (uint32_t)rtArr->size - rSize - (uint32_t)(uintptr_t)rtPos + *(uint32_t*)rtArr;
         hkString_memMove(rtPos + rSize, rtPos, (char*)(uintptr_t)moveBytes);
 
         int32_t idx = afterIdx + 1;
         delta += ePtr->runtimeSize;
         ePtr->runtime = rtPos;
-        if (idx < arr->unk08) {
+        if (idx < arr->count) {
             int64_t off = (int64_t)idx << 6;
             do {
                 char* base = arr->unk00;
@@ -422,7 +422,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
                 ((Struct_140b82800_base*)((char*)base + off))->unk30 = rt;
                 ++idx;
                 off += 0x40;
-            } while (idx < arr->unk08);
+            } while (idx < arr->count);
         }
     }
 
@@ -431,7 +431,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /*
 
     Struct_140b82800_otherEnt* otherEnt = (Struct_140b82800_otherEnt*)(&ePtr->entityA)[1 - ePtr->idxFlag];
     Struct_140b82800_slaveArr* slaveArr = (Struct_140b82800_slaveArr*)&otherEnt->unk110;
-    ePtr->islandIdx = otherEnt->unk118;
+    ePtr->islandIdx = otherEnt->islandIndex;
     if (slaveArr->unk08 == (slaveArr->unk0C & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)slaveArr, 8);
     }

@@ -11,7 +11,7 @@ struct Struct_1415d0ee0_self {
     unsigned char _pad_30[0x20];
     int unk50;  // 50
     unsigned char _pad_54[0x4];
-    unsigned long long unk58;           // 58
+    unsigned long long limit;           // 58  src: GUESS (low)
     unsigned char unk60;                // 60
     unsigned char _pad_61[0x3];
     unsigned int unk64;  // 64
@@ -24,7 +24,7 @@ extern "C" void* RequestMarketplaceCategoryItems(int, void*, int, unsigned int);
 extern "C" bool sub_1415d0ee0(Struct_1415d0ee0_self* self /* src: GUESS (high) */, unsigned int budget /* src: GUESS (medium) */) {
     if (self->unk60 != 0)
         return self->unk60 == 0;
-    unsigned long long limit = self->unk58;  // src: GUESS (low)
+    unsigned long long limit = self->limit;  // src: GUESS (low)
     if (limit) {
         unsigned long long filled = (self->unk28 - self->unk20) >> 3;  // src: GUESS (medium) 8-byte entries
         if (filled >= limit) {

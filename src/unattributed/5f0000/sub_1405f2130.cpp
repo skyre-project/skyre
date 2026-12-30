@@ -6,7 +6,7 @@ namespace {
 // Struct_1405f2130_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f2130_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f2130_list) == 0x10, "Struct_1405f2130_list layout");
 }
@@ -16,20 +16,20 @@ extern "C" void sub_1405f2130(Struct_1405f2130_list* list /* src: GUESS (medium)
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 extern "C" void sub_1405f2130(Struct_1405f2130_list* list /* src: GUESS (medium) */) throw(...) {
-    Struct_1405f2130_list* node = (Struct_1405f2130_list*)list->unk08;  // src: GUESS (medium)
+    Struct_1405f2130_list* node = (Struct_1405f2130_list*)list->next;  // src: GUESS (medium)
     Opaque_1405f2130_ret* ret = 0;  // src: GUESS (medium)
     if (node) {
         do {
-            ret = (Opaque_1405f2130_ret*)(&node->unk08);
-            node = (Struct_1405f2130_list*)node->unk08;
+            ret = (Opaque_1405f2130_ret*)(&node->next);
+            node = (Struct_1405f2130_list*)node->next;
             *(void**)ret = 0;
-            Struct_1405f2130_list* child = (Struct_1405f2130_list*)list->unk08;  // src: GUESS (medium)
+            Struct_1405f2130_list* child = (Struct_1405f2130_list*)list->next;  // src: GUESS (medium)
             if (child) {
-                CallNoexcept(sub_1405f2130, (Struct_1405f2130_list*)list->unk08);
+                CallNoexcept(sub_1405f2130, (Struct_1405f2130_list*)list->next);
                 // frees the child block (size 0x10)
                 CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
-            list->unk08 = node;
+            list->next = node;
         } while (node);
         list->unk00 = 0;
     } else {

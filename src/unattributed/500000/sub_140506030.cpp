@@ -24,7 +24,7 @@ namespace {
 // Struct_140506030_childBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506030_childBase {
     unsigned char _pad_0[0x118];
-    Struct_140506030_childOwnerArr* unk118;  // 118
+    Struct_140506030_childOwnerArr* childOwnerArr;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506030_childBase) == 0x120, "Struct_140506030_childBase layout");
 }
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140506030_childBase) == 0x120, "Struct_140506030_chi
 namespace {
 // Struct_140506030_childOwnerArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506030_childOwnerArr {
-    void* unk00;  // 00
+    void* childOwner;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506030_childOwnerArr) == 0x8, "Struct_140506030_childOwnerArr layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140506030_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506030_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int rcVal;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x18];
     Struct_140506030_owner* unk28;  // 28
 };
@@ -62,7 +62,7 @@ namespace {
 // Struct_140506030_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506030_owner {
     unsigned char _pad_0[0x8];
-    Struct_140506030_ownerData* unk08;  // 08
+    Struct_140506030_ownerData* ownerData;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506030_owner) == 0x10, "Struct_140506030_owner layout");
 }
@@ -118,22 +118,22 @@ extern "C" long long sub_140506030(Struct_140506030_self* self /* src: GUESS (me
         Struct_140506030_entry* entry = (Struct_140506030_entry*)((char**)self->unk00)[i];  // src: GUESS (medium)
         if (!entry || (char*)entry == g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode)
             continue;
-        if ((((entry->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu)
+        if ((((entry->rcVal) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu)
             continue;
-        _InterlockedIncrement((volatile long*)&entry->unk0C);
+        _InterlockedIncrement((volatile long*)&entry->rcVal);
         unsigned int childIdx = 0;  // src: GUESS (medium)
         Struct_140506030_owner* owner = entry->unk28;  // src: GUESS (medium)
-        if (owner->unk08->unk124) {  // src: GUESS (confidence: low) (read off the code: member Struct_140506030_ownerData (unsigned short member unk124))
+        if (owner->ownerData->unk124) {  // src: GUESS (confidence: low) (read off the code: member Struct_140506030_ownerData (unsigned short member unk124))
             do {
-                Struct_140506030_ownerData* ownerData = owner->unk08;  // src: GUESS (low)
+                Struct_140506030_ownerData* ownerData = owner->ownerData;  // src: GUESS (low)
                 char* childFlagObj;  // src: GUESS (low)
                 if (childIdx >= ownerData->unk124) {
                     childFlagObj = 0;
                 } else {
                     char* child = *(char**)((char*)ownerData->unk118 + 8 * childIdx);  // src: GUESS (low)
                     Struct_140506030_childBase* childBase = (Struct_140506030_childBase*)(*(char* (**)(char*))(*(char**)child + 0x18))(child);  // src: GUESS (low)
-                    Struct_140506030_childOwnerArr* childOwnerArr = childBase->unk118;  // src: GUESS (low)
-                    char* childOwner = (char*)childOwnerArr->unk00;  // src: GUESS (low)
+                    Struct_140506030_childOwnerArr* childOwnerArr = childBase->childOwnerArr;  // src: GUESS (low)
+                    char* childOwner = (char*)childOwnerArr->childOwner;  // src: GUESS (low)
                     childFlagObj = (*(char* (**)(char*))(*(char**)childOwner + 0x58))(childOwner);
                 }
                 Struct_140506030_flagged* flagged = (Struct_140506030_flagged*)(*(char* (**)(char*))(*(char**)childFlagObj + 0x58))(childFlagObj);  // src: GUESS (low)
@@ -141,11 +141,11 @@ extern "C" long long sub_140506030(Struct_140506030_self* self /* src: GUESS (me
                     flagged->unk171 = 0;
                 ++childIdx;
                 owner = entry->unk28;
-            } while (childIdx < owner->unk08->unk124);
+            } while (childIdx < owner->ownerData->unk124);
         }
         Struct_140506030_mgr* mgr = (Struct_140506030_mgr*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium)
-        volatile long* rc = (volatile long*)&entry->unk0C;  // src: GUESS (medium)
-        unsigned int rcVal = entry->unk0C;  // src: GUESS (medium)
+        volatile long* rc = (volatile long*)&entry->rcVal;  // src: GUESS (medium)
+        unsigned int rcVal = entry->rcVal;  // src: GUESS (medium)
         for (;;) {
             unsigned int prevRc;  // src: GUESS (low)
             for (;;) {

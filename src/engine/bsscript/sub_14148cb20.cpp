@@ -19,7 +19,7 @@ namespace {
 // Struct_14148cb20_freeNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148cb20_freeNode_2 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* next;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148cb20_freeNode_2) == 0x28, "Struct_14148cb20_freeNode_2 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_14148cb20_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cb20_homeBucket {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* freeNode;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148cb20_homeBucket) == 0x28, "Struct_14148cb20_homeBucket layout");
 }
@@ -150,16 +150,16 @@ retry:
             nextSaved = (char*)bucket->unk20;
             BSFixedString_ctor_b1040((void**)freeNode, (void* const*)key);
             BSScript_BoundScript_SimpleValue_ctor(((Struct_14148cb20_freeNode_3*)freeNode)->unk08, value);
-            freeNode->unk20 = nextSaved;
+            freeNode->next = nextSaved;
             *(char**)&bucket->unk20 = (char*)freeNode;
         } else {
             // displaced node belongs elsewhere: move it to the free node and take its slot
-            for (walk = (Struct_14148cb20_walk*)homeBucket->unk20; (char*)walk != (char*)bucket; walk = (Struct_14148cb20_walk*)walk->unk20)
+            for (walk = (Struct_14148cb20_walk*)homeBucket->freeNode; (char*)walk != (char*)bucket; walk = (Struct_14148cb20_walk*)walk->unk20)
                 homeBucket = (Struct_14148cb20_homeBucket*)walk;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
             _mm_storeu_si128((__m128i*)((Struct_14148cb20_freeNode_3*)freeNode)->unk10, _mm_loadu_si128((__m128i*)&bucket->unk10));
-            freeNode->unk20 = (char*)bucket->unk20;
-            homeBucket->unk20 = (char*)freeNode;
+            freeNode->next = (char*)bucket->unk20;
+            homeBucket->freeNode = (char*)freeNode;
             headSaved = (char*)map->sentinel;
             BSFixedString_ctor_b1040((void**)bucket, (void* const*)key);
             BSScript_BoundScript_SimpleValue_ctor(&bucket->unk08, value);

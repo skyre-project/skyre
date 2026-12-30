@@ -72,7 +72,7 @@ namespace {
 struct Struct_14161f3b0_target {
     Struct_14161f3b0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
+    float sliderMin;                        // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     float unk14;                        // 14
     unsigned int unk18;                 // 18
@@ -128,7 +128,7 @@ extern "C" void** sub_14161f3b0(Struct_14161f3b0_self* self /* src: GUESS (high)
     if ((char*)vtbl != UI_image3_vftable)
         return (*(void** (**)(void*, void*))(target->unk00)->unk40)(target, sliders);
     // Default vtable: write the slider range fields directly.
-    target->unk0C = sliderMin;
+    target->sliderMin = sliderMin;
     target->unk14 = sliderMin + 70.0f;
     target->unk10 = 0x40A00000u;
     target->unk18 = 0x42960000u;

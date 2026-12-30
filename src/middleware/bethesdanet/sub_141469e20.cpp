@@ -11,7 +11,7 @@ struct Struct_141469e20_v12 {
     unsigned char _pad_1200[0x1022];
     unsigned char unk2222;  // 2222
     unsigned char _pad_2223[0x5D];
-    void* unk2280;  // 2280
+    void* innerSock;  // 2280  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141469e20_v12) == 0x2288, "Struct_141469e20_v12 layout");
 }
@@ -141,7 +141,7 @@ extern "C" void sub_141469e20(unsigned long long* self /* src: GUESS (medium) */
         if (key[2] <= 0) {
             Struct_141469e20_v12* jobState = (Struct_141469e20_v12*)self[8];
             if (!jobState->unk2222) {
-                void* innerSock = jobState->unk2280;
+                void* innerSock = jobState->innerSock;
                 if (innerSock) {
                     (*(void (**)(void*))(*(char**)innerSock + 0x20))(innerSock);
                 }

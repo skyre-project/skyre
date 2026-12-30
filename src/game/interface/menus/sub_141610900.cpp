@@ -9,11 +9,11 @@ struct GFxDrawTextManager;
 namespace {
 // Struct_141610900_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141610900_self {
-    void* unk00;  // 00
+    void* strPtr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;           // 18
     float unk20;                        // 20
-    float unk24;                        // 24
+    float lineTop;                        // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141610900_self) == 0x28, "Struct_141610900_self layout");
 }
@@ -133,13 +133,13 @@ extern "C" void sub_141610900(Struct_141610900_self* self /* src: GUESS (medium)
 
     char* strPtr = (char*)self;  // src: GUESS (medium) (inline or heap string buffer)
     if (self->unk18 >= 0x10) {
-        strPtr = (char*)self->unk00;
+        strPtr = (char*)self->strPtr;
     }
 
     float textSize[2];  // src: GUESS (low) (measured text extents)
     DrawMenuText(textSize, &self->unk20, strPtr, (unsigned int)textX, 0x3C, 0);
 
-    float lineTop = self->unk24;
+    float lineTop = self->lineTop;
     float lineBottom = lineTop + 78.0f;
     float base_x = self->unk20;  // src: GUESS (low) (label origin x)
     float cursorLeft = (float)UI_textField_CursorX(self) + base_x;

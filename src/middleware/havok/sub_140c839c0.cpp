@@ -12,7 +12,7 @@ struct Struct_140c839c0_v7 {
     unsigned short unk08;               // 08
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* mgr;                        // 10  src: GUESS (low)
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x2];
     unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
@@ -31,7 +31,7 @@ extern "C" void* sub_140c839c0(void* bodyA, void** bodyB, void* input, void* mgr
     result->unk0A = 1;
     result->unk18 = 0xFFFF;
     result->unk00 = hkpSphereTriangleAgent_vftable;
-    result->unk10 = mgr;
+    result->mgr = mgr;
     hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)*bodyB + 0x30, &result->unk1C);
     return result;
 }

@@ -9,9 +9,9 @@ namespace {
 // Struct_140a5d8f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5d8f0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elements;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140a5d8f0_self) == 0x20, "Struct_140a5d8f0_self layout");
@@ -19,15 +19,15 @@ static_assert(sizeof(Struct_140a5d8f0_self) == 0x20, "Struct_140a5d8f0_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" long long sub_140a5d8f0(Struct_140a5d8f0_self* self /* src: GUESS (medium) */, int startIdx /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
-    s64 oldCount = self->unk18;  // src: GUESS (medium) [retyped oldCount -> s64: GUESS (confidence: low), read off the code]
-    int* countPtr = (int*)&self->unk18;  // src: GUESS (medium)
-    Opaque_140a5d8f0_elements* elements = (Opaque_140a5d8f0_elements*)self->unk08;  // src: GUESS (medium)
+    s64 oldCount = self->count;  // src: GUESS (medium) [retyped oldCount -> s64: GUESS (confidence: low), read off the code]
+    int* countPtr = (int*)&self->count;  // src: GUESS (medium)
+    Opaque_140a5d8f0_elements* elements = (Opaque_140a5d8f0_elements*)self->elements;  // src: GUESS (medium)
     // Removing the whole array just clears the count; otherwise compact the tail.
     if (removeCount == (int)oldCount) {
         if (elements)
             *countPtr = 0;
     } else {
-        BSTArrayBase_MoveItems(&self->unk18, elements, startIdx, startIdx + removeCount, (int)oldCount - startIdx - removeCount, 8);  // src: GUESS (low)
+        BSTArrayBase_MoveItems(&self->count, elements, startIdx, startIdx + removeCount, (int)oldCount - startIdx - removeCount, 8);  // src: GUESS (low)
         *countPtr -= removeCount;
     }
     return oldCount;  // src: GUESS (low)

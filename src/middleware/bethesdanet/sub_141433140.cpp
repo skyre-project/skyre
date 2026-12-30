@@ -20,8 +20,8 @@ struct Struct_141433140_a1 {
     unsigned char _pad_0[0x11];
     unsigned char unk11;  // 11
     unsigned char _pad_12[0xE];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* firstStep;                        // 20  src: GUESS (low)
+    void* currentStep;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x100];         // 40  src: SHAPE (embedded object: address only)
@@ -129,8 +129,8 @@ extern "C" void sub_141433140(Struct_141433140_a1* self /* src: GUESS (medium) *
 
     ((LockFn)bnet_TaskList_TakeNewTasks_Thunk)(self);
 
-    uintptr_t* firstStep = (uintptr_t*)self->unk20;
-    uintptr_t* currentStep = (uintptr_t*)self->unk28;
+    uintptr_t* firstStep = (uintptr_t*)self->firstStep;
+    uintptr_t* currentStep = (uintptr_t*)self->currentStep;
     uintptr_t* firstSlot = firstStep;
     uintptr_t* lastSlot;
     if (firstStep == currentStep) {

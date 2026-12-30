@@ -87,7 +87,7 @@ namespace {
 struct Struct_1407b73d0_refObj {
     unsigned char _pad_0[0x70];
     unsigned char unk70[0x88];          // 70  src: SHAPE (embedded object: address only)
-    void* unkF8;                        // F8
+    void* ownerLink;                        // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407b73d0_refObj) == 0x100, "Struct_1407b73d0_refObj layout");
 }
@@ -414,8 +414,8 @@ void Crime::ClearActorKnowList() {
             Ref handleRef((char*)ARRAY_ELEMENT(Struct_1407b73d0_unk28_el, self->unk28, index));  // src: GUESS (medium) handle slot
             Struct_1407b73d0_refObj* refObj = (Struct_1407b73d0_refObj*)handleRef.obj;  // src: GUESS (medium) object behind handle
             if (refObj) {
-                AIProcess* ownerLink = (AIProcess*)refObj->unkF8;  // src: GUESS (medium) back-link to owner
-                if (ownerLink && AIProcess_GetCrimeReaction(ownerLink) == (char*)self) AIProcess_SetCrimeReaction(refObj->unkF8, 0);
+                AIProcess* ownerLink = (AIProcess*)refObj->ownerLink;  // src: GUESS (medium) back-link to owner
+                if (ownerLink && AIProcess_GetCrimeReaction(ownerLink) == (char*)self) AIProcess_SetCrimeReaction(refObj->ownerLink, 0);
                 Struct_140339670* chainHead = (Struct_140339670*)ExtraDataList_GetPlayerCrimeList(&refObj->unk70);  // src: GUESS (medium) list head
                 if (chainHead) {
                     Struct_140339670* chainNext = chainHead->unk08;  // src: GUESS (medium) second node

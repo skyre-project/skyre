@@ -23,7 +23,7 @@ struct Struct_140620220_dst {
     unsigned char unk14[0x8];           // 14
     unsigned int unk1C;                 // 1C
     unsigned long long unk20;           // 20
-    unsigned int unk28;                 // 28
+    unsigned int tailValue;                 // 28  src: GUESS (low)
     unsigned char unk2C;                // 2C
     unsigned char _pad_2D[0x3];
 };
@@ -42,7 +42,7 @@ extern "C" unsigned int sub_140620220(Struct_140620220_dst* record /* src: GUESS
     dst->unk1C = *(unsigned int*)srcBytes->unk0B;
     dst->unk20 = *(unsigned long long*)srcBytes->unk0F;
     unsigned int tailValue = *(unsigned int*)srcBytes->unk17;  // src: GUESS (low)
-    dst->unk28 = tailValue;
+    dst->tailValue = tailValue;
     dst->unk2C = 0;
     return tailValue;  // src: GUESS (low)
 }

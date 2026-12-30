@@ -30,7 +30,7 @@ namespace {
 // Struct_1405082e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405082e0_node {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long stripeHead;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405082e0_node) == 0x20, "Struct_1405082e0_node layout");
 }
@@ -57,9 +57,9 @@ extern "C" char sub_1405082e0(char* self) {
         Struct_1405082e0_node* popped = (Struct_1405082e0_node*)(*stripeHead);  // src: GUESS (medium)
         if (popped) {
             node = popped;
-            *stripeHead = popped->unk18;
+            *stripeHead = popped->stripeHead;
             result = 1;
-            popped->unk18 = 0;
+            popped->stripeHead = 0;
             // List became empty: tail pointer must point back at the head slot.
             if (!*stripeHead)
                 *(long long**)&((Struct_1405082e0_self_el*)((Struct_1405082e0_self_h*)self)->unk128)[stripe].unk10[0] = stripeHead;

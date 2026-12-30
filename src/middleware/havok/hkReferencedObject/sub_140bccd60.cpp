@@ -54,7 +54,7 @@ namespace {
 // Struct_140bccd60_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bccd60_out {
     unsigned char _pad_0[0x32];
-    unsigned short unk32;               // 32
+    unsigned short count;               // 32  src: GUESS (low)
     unsigned short unk34;               // 34
     unsigned char _pad_36[0x2];
 };
@@ -80,7 +80,7 @@ extern "C" uint16_t sub_140bccd60(BShkbAnimationGraph* self, float blendWeight /
             count = maxBones;
 
         Struct_140bccd60_out* out = (Struct_140bccd60_out*)(*outPoseRef);
-        out->unk32 = 0;
+        out->count = 0;
 
         hkbGeneratorOutput_Blend(self->generatorOutputs[1], self->generatorOutputs[0], blendWeight, outPoseRef);
 
@@ -96,7 +96,7 @@ extern "C" uint16_t sub_140bccd60(BShkbAnimationGraph* self, float blendWeight /
         uint32_t n = count;
         hkaSkeletonUtils_blendPoses(n, src1, src2, blendWeight, dst);
 
-        out->unk32 = count;
+        out->count = count;
         *(uint32_t*)&((Struct_140bccd60_a3*)(*outPoseRef))->unk38 = 0x3F800000;
 
         Struct_140bccd60_finalBase* finalBase = (Struct_140bccd60_finalBase*)*outPoseRef;

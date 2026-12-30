@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140a7b4c0_a1) == 0x28, "Struct_140a7b4c0_a1 layout")
 namespace {
 // Struct_140a7b4c0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a7b4c0_a2 {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -27,7 +27,7 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 
 extern "C" __int64 sub_140a7b4c0(Struct_140a7b4c0_a1* self, Struct_140a7b4c0_a2* object /* src: GUESS (low) */) {
     if (object->unk18 >= 0x10u)
-        object = (Struct_140a7b4c0_a2*)object->unk00;
+        object = (Struct_140a7b4c0_a2*)object->next;
     self->unk10 = 0;
     unsigned long long index = 0xFFFFFFFFFFFFFFFFull;
     self->unk18 = 0xF;

@@ -41,7 +41,7 @@ namespace {
 // Struct_1410b6990_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b6990_arr {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int want;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_1410b6990_arr) == 0x10, "Struct_1410b6990_arr layout");
@@ -221,7 +221,7 @@ bhkSerializable* bhkBallSocketConstraintChain::GetOrCreateCinfo(bool* created /*
                 r += r;
                 hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, arr, r, 0x10);
             }
-            arr->unk08 = want;
+            arr->want = want;
             if (data->unk38 > 0) {
                 s64 off = 0;  // src: GUESS (medium) byte offset of the copy
                 do {

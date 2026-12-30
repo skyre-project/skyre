@@ -64,7 +64,7 @@ namespace {
 // Struct_140f6dd00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6dd00_self {
     unsigned char _pad_0[0x2A0];
-    void* unk2A0;  // 2A0
+    void* stream;  // 2A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f6dd00_self) == 0x2A8, "Struct_140f6dd00_self layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_140f6dff0_slotFlagPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f6dff0_slotFlagPtr {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int callbackIndex;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x24];
     unsigned int unk34;  // 34
 };
@@ -192,12 +192,12 @@ long long NiEulerRotKey::SaveBinary(void* self__p, void* channels__p) {
     char* streamPos = (char*)&channels->unk20;  // src: GUESS (low)
     long long result;  // src: GUESS (low)
     do {
-        Struct_140f6dd00_stream* stream = (Struct_140f6dd00_stream*)self->unk2A0;  // src: GUESS (medium)
+        Struct_140f6dd00_stream* stream = (Struct_140f6dd00_stream*)self->stream;  // src: GUESS (medium)
         int readSize = 4;  // src: GUESS (medium)
         int bytesRead = ((StreamFn)(stream->unk18))(stream, streamPos - 0xc, 4, &readSize, 1);  // src: GUESS (medium)
         stream->unk08 += bytesRead;
         if (*blockCounts) {
-            Struct_140f6dd00_stream* stream2 = (Struct_140f6dd00_stream*)self->unk2A0;  // src: GUESS (medium)
+            Struct_140f6dd00_stream* stream2 = (Struct_140f6dd00_stream*)self->stream;  // src: GUESS (medium)
             readSize = 4;
             stream2->unk08 += ((StreamFn)(stream2->unk18))(stream2, streamPos, 4, &readSize, 1);
             result = ((long long (*)(char*, unsigned long long, unsigned))((void* const*)NiAnimationKey_ms_saves)[(int)blockCounts[3]])((char*)self, *dataPtrs, *blockCounts);
@@ -277,7 +277,7 @@ bool NiEulerRotKey::Insert(float t /* src: GUESS (low) time or delta passed to s
         unsigned long long slotValue = *(unsigned long long*)slotValuePtr;  // src: GUESS (medium) working copy of slot value
         unsigned slotFlags = *(unsigned*)slotFlagPtr;  // src: GUESS (medium) working copy of slot flags
         if (slotFlags) {
-            int callbackIndex = slotFlagPtr->unk0C;  // src: GUESS (medium) index into callback table
+            int callbackIndex = slotFlagPtr->callbackIndex;  // src: GUESS (medium) index into callback table
             bool (*callback)(float, unsigned long long*, unsigned*) =  // src: GUESS (medium) slot update callback
                 (bool (*)(float, unsigned long long*, unsigned*))NiAnimationKey_ms_inserts[callbackIndex];
             if (callback(t, &slotValue, &slotFlags))

@@ -18,7 +18,7 @@ struct Struct_1404764d0_refMap {
     unsigned char _pad_10[0x8];
     char* unk18;  // 18
     unsigned char _pad_20[0x180];
-    char* unk1A0;  // 1A0
+    char* buckets;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404764d0_refMap) == 0x1A8, "Struct_1404764d0_refMap layout");
 }
@@ -173,7 +173,7 @@ void BGSProcedureKeepAnEyeOnExecState::LoadGame(BGSLoadGameBuffer* stream /* src
             Struct_1404764d0_refMap* refMap = (Struct_1404764d0_refMap*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
             BSCRC32_CRC_8Bytes(&hashKey, scratch[0]);
             resolvedRef = nullptr;
-            char* buckets = refMap->unk1A0;  // src: GUESS (low)
+            char* buckets = refMap->buckets;  // src: GUESS (low)
             if (buckets) {
                 // Bucket walk: match the stored key, then take the entry's handle.
                 Struct_1404764d0_entry* entry = (Struct_1404764d0_entry*)(buckets + 0x18 * ((size_t)(refMap->unk0C - 1) & hashKey));  // src: GUESS (low)
@@ -202,7 +202,7 @@ void BGSProcedureKeepAnEyeOnExecState::LoadGame(BGSLoadGameBuffer* stream /* src
             Struct_1404764d0_refMap* refMap = (Struct_1404764d0_refMap*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
             BSCRC32_CRC_8Bytes(&hashKey, scratch[0]);
             resolvedRef = nullptr;
-            char* buckets = refMap->unk1A0;  // src: GUESS (low)
+            char* buckets = refMap->buckets;  // src: GUESS (low)
             if (buckets) {
                 // Bucket walk: match the stored key, then take the entry's handle.
                 Struct_1404764d0_entry* entry = (Struct_1404764d0_entry*)(buckets + 0x18 * ((size_t)(refMap->unk0C - 1) & hashKey));  // src: GUESS (low)

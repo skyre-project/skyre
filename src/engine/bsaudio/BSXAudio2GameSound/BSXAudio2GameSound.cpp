@@ -149,7 +149,7 @@ namespace {
 // Struct_140cda120_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cda120_entry {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int offset;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cda120_entry) == 0x8, "Struct_140cda120_entry layout");
 }
@@ -213,7 +213,7 @@ namespace {
 struct Struct_140cda2e0_soundGlobals {
     unsigned char _pad_0[0x18];
     double unk18;                       // 18
-    unsigned int unk20;                 // 20
+    unsigned int tailWord;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140cda2e0_soundGlobals) == 0x28, "Struct_140cda2e0_soundGlobals layout");
@@ -973,7 +973,7 @@ unsigned int BSXAudio2GameSound::Update_140cda120() {
                 if (offsetNow < d->sourceBytes) {
                     unsigned short idx = this->packetIndex;  // src: GUESS (high) (packet index)
                     Struct_140cda120_entry* entry = (Struct_140cda120_entry*)*ARRAY_ELEMENT(char*, this->streamPackets, idx);  // src: GUESS (medium) (streamPackets[idx])
-                    entry->unk04 = offsetNow;
+                    entry->offset = offsetNow;
                     if (BSXAudio2DataSrc_StartReadFromStream(this->src, entry)) {
                         unsigned long t = GetTickCount();  // src: GUESS (medium) (new unkAC timestamp)
                         this->flags &= 0xfffffffdu;
@@ -1009,7 +1009,7 @@ long long BSXAudio2GameSound::SetEmitterPositionImpl(float* position /* src: GUE
     if ((this->soundType & 0x400) != 0) {
         Struct_140cda2e0_soundGlobals* soundGlobals = (Struct_140cda2e0_soundGlobals*)BSXAudio2GameSound_pXAudioListener;  // src: GUESS (low)
         *(double*)&((Struct_140cda2e0_this*)this)->unk188 = soundGlobals->unk18;
-        tailWord = soundGlobals->unk20;
+        tailWord = soundGlobals->tailWord;
     } else {
         ((Struct_140cda2e0_this*)this)->unk188 = *(unsigned*)position;
         ((Struct_140cda2e0_this*)this)->unk18C = ((Struct_140cda2e0_position*)position)->unk08;

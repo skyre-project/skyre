@@ -11,7 +11,7 @@ struct Struct_1400016e4_layout {
     unsigned short unkC;                // 0C  row bytes, must equal the computed row size
     unsigned short bitsPerPixel;        // 0E
     unsigned char _pad_10[0x2];
-    unsigned short unk12;  // 12  secondary bits-per-pixel value
+    unsigned short secondary;  // 12  secondary bits-per-pixel value  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1400016e4_layout) == 0x14, "Struct_1400016e4_layout layout");
 }
@@ -21,7 +21,7 @@ extern "C" int sub_1400016e4(const Struct_1400016e4_layout* layout /* src: GUESS
     bool valid = bpp == 0x8 || bpp == 0x10 || bpp == 0x18 || bpp == 0x20;
 
     if (layout->unk0 == 0xFFFE) {
-        const unsigned int secondary = layout->unk12;
+        const unsigned int secondary = layout->secondary;
         if (secondary && secondary != 0x8 && secondary != 0x10 && secondary != 0x14 && secondary != 0x18 && secondary != 0x20)
             valid = false;
         if (secondary > bpp)

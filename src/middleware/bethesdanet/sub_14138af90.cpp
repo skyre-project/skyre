@@ -7,7 +7,7 @@ namespace {
 // Struct_14138af90_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14138af90_b {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long responseCallable;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
     unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
     long long unk78;                    // 78
@@ -65,7 +65,7 @@ extern "C" __int64* sub_14138af90(__int64* out /* src: GUESS (medium) */, __int6
         di = 4;
         responseCallable = 0;
     }
-    b->unk08 = responseCallable;
+    b->responseCallable = responseCallable;
     b->unk10 = responsePair[1];
     responsePair[0] = 0;
     responsePair[1] = 0;

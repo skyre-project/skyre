@@ -54,7 +54,7 @@ namespace {
 // Struct_1408806e0_curState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408806e0_curState {
     unsigned char _pad_0[0x8];
-    Struct_1408806e0_flagObj* unk08;  // 08
+    Struct_1408806e0_flagObj* flagObj;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
     unsigned int unk28;                 // 28
     unsigned int unk2C;                 // 2C
@@ -198,7 +198,7 @@ void CombatBehaviorBash::Enter() {
     if (Actor_CanBash(ptr1)) {
         Struct_1408806e0_curCtx* curCtx = (Struct_1408806e0_curCtx*)*ctxSlot;  // src: GUESS (low)
         Struct_1408806e0_curState* curState = (curCtx->unk158)->unk20;  // src: GUESS (low)
-        Struct_1408806e0_flagObj* flagObj = curState->unk08;  // src: GUESS (low)
+        Struct_1408806e0_flagObj* flagObj = curState->flagObj;  // src: GUESS (low)
         if (flagObj->unk05 != 0) {
             RelPtr128 rel = *(RelPtr128*)&curCtx->unk128;  // src: GUESS (low)
             Struct_1408b7d60* arg = nullptr;  // src: GUESS (low)

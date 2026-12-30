@@ -6,7 +6,7 @@ namespace {
 // Struct_1414bcf20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bcf20_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
@@ -28,7 +28,7 @@ extern "C" void sub_1414bcf20(Opaque_1414bcf20_ctx* ctx /* src: GUESS (low) */, 
         Opaque_1414bcf20_resolved* resolved = (Opaque_1414bcf20_resolved*)*(void**)BSScript_Variable_AsObjectReference(&node->unk28);  // src: GUESS (medium)
         if (resolved)
             BSScript_Object_UnlockForRunning(resolved, apStack);
-        node = (Struct_1414bcf20_node*)node->unk08;
+        node = (Struct_1414bcf20_node*)node->next;
         BSScript_Stack_PopFrame(apStack);  // PopHead on self, once per processed node
     }
 }

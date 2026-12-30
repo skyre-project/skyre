@@ -10,7 +10,7 @@ struct Struct_140cc0a80_p {
     unsigned char _pad_0[0x18];
     unsigned long long pos;           // 18
     void* buffer;                        // 20
-    int unk28;                          // 28
+    int size;                          // 28  src: GUESS (low)
     int unk2C;                          // 2C
     void* reader;                        // 30
 };
@@ -23,7 +23,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140cc0a80(Struct_140cc0a80_p* self, int size) {
     Struct_140cc0a80_p* p = self;
-    int unk28 = p->unk28;
+    int unk28 = p->size;
     int curSize = 0x100;
     char* unk20 = (char*)p->buffer;
     if (size >= 0x100)
@@ -37,14 +37,14 @@ extern "C" int sub_140cc0a80(Struct_140cc0a80_p* self, int size) {
             newCap = doubledCapacity;
         hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&p->buffer, newCap, 1);
     }
-    p->unk28 += curSize + 1;
+    p->size += curSize + 1;
     int newSize = unk28 + (*(int (**)(void*, void*, int))(*(char**)p->reader + 0x20))(
                               p->reader,
                               (char*)p->buffer + s2,
                               curSize);
     (((char*)p->buffer))[(int64_t)newSize] = 0;
     char* newData = (char*)p->buffer;
-    p->unk28 = newSize;
+    p->size = newSize;
     if (newData != unk20)
         *(int64_t*)&p->pos += (int64_t)(newData - unk20);
     return newSize - unk28;

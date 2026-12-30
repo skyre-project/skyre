@@ -92,7 +92,7 @@ struct Struct_140b36280_self {
     unsigned char _pad_1D44[0xC0C];
     char unk2950;  // 2950
     unsigned char _pad_2951[0x17];
-    long long unk2968;                  // 2968
+    long long flagTable;                  // 2968  src: GUESS (low)
     long long unk2970;                  // 2970
     long long unk2978;                  // 2978
     long long unk2980;                  // 2980
@@ -121,7 +121,7 @@ extern "C" void sub_140b36280(Struct_140b36280_self* self /* src: GUESS (medium)
     do {
         s64 rowCounter = 0x20;  // src: GUESS (medium) (32 cells per row)
         do {
-            long long flagTable = self->unk2968;  // src: GUESS (medium) (table of per-cell flags)
+            long long flagTable = self->flagTable;  // src: GUESS (medium) (table of per-cell flags)
             if (flagTable) {
                 // Mark each of the four tables' entries as 100.
                 ((Struct_140b36280_cellByteOffset*)((char*)cellByteOffset + flagTable))->unk02 = 0x64;

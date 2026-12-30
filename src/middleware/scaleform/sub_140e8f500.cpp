@@ -33,7 +33,7 @@ struct Struct_140e8f500_a1 {
     unsigned long long unk258;          // 258
     unsigned char _pad_260[0x10];
     unsigned char unk270[0x28];         // 270  src: SHAPE (embedded object: address only)
-    unsigned int unk298;                // 298
+    unsigned int count;                // 298  src: GUESS (low)
     unsigned char _pad_29C[0x14];
     unsigned char unk2B0[0x8];  // 2B0  src: SHAPE (embedded object: address only)
 };
@@ -75,7 +75,7 @@ struct Struct_140e8f500_v30 {
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int style;                 // 14  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140e8f500_v30) == 0x20, "Struct_140e8f500_v30 layout");
@@ -86,7 +86,7 @@ namespace {
 struct Struct_140e8f500_v8 {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int currentVertex;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     int unk14;                          // 14
@@ -134,9 +134,9 @@ inline void Link(char* a1, char* node, unsigned v) {
 extern "C" long long sub_140e8f500(Struct_140e8f500_a1* self, GTessellator__ScanChainType* chain /* src: GUESS (medium) */, unsigned int targetVertex /* src: GUESS (medium) */) {
     Struct_140e8f500_v30* n0 = (Struct_140e8f500_v30*)(void*)chain->monotone;
     Struct_140e8f500_v8* unk18 = (Struct_140e8f500_v8*)n0->unk18;
-    unsigned int style = n0->unk14;
+    unsigned int style = n0->style;
     n0->unk18 = 0;
-    unsigned int currentVertex = unk18->unk08;
+    unsigned int currentVertex = unk18->currentVertex;
     int unk14 = unk18->unk14;
     unsigned int unk0C = unk18->unk0C;
     unsigned int unk10 = unk18->unk10;
@@ -167,13 +167,13 @@ extern "C" long long sub_140e8f500(Struct_140e8f500_a1* self, GTessellator__Scan
                         ent->unk08 = np;
                         node->unk10 = node->unk0C;
                         node->unk0C = node->unk08;
-                        cnt = self->unk298;
+                        cnt = self->count;
                     }
                 } else {
                     np = PushElem((char*)self, e);
                     node->unk00 = np;
                     *(long long*)&node->unk0C = -1;
-                    cnt = self->unk298;
+                    cnt = self->count;
                 }
                 if (!skip) node->unk08 = cnt - 1;
                 node = (Struct_140e8f500_v30*)(void*)chain->monotone;
@@ -203,7 +203,7 @@ extern "C" long long sub_140e8f500(Struct_140e8f500_a1* self, GTessellator__Scan
                         np = PushElem((char*)self, e);
                         unk08->unk00 = np;
                         *(long long*)&unk08->unk0C = -1;
-                        unk08->unk08 = self->unk298 - 1;
+                        unk08->unk08 = self->count - 1;
                         break;
                     }
                     ent = (Struct_140e8f500_ent*)ElemAt((char*)self, unk08->unk08);
@@ -212,7 +212,7 @@ extern "C" long long sub_140e8f500(Struct_140e8f500_a1* self, GTessellator__Scan
                         ent->unk08 = np;
                         unk08->unk10 = unk08->unk0C;
                         unk08->unk0C = unk08->unk08;
-                        unk08->unk08 = self->unk298 - 1;
+                        unk08->unk08 = self->count - 1;
                     }
                 }
             }

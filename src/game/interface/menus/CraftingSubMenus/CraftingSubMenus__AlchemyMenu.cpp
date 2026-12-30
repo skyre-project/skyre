@@ -59,7 +59,7 @@ namespace {
 struct Struct_1409190e0_p138 {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    char* entryArray;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409190e0_p138) == 0x20, "Struct_1409190e0_p138 layout");
 }
@@ -445,7 +445,7 @@ CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::AlchemyMenu(long l
     Struct_1409190e0_p138* listHolder = (Struct_1409190e0_p138*)&self->potionCreationData;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)listHolder);
     BSTArrayBase_ctor((char*)&listHolder->unk10);
-    listHolder->unk18 = (char*)entryArray;
+    listHolder->entryArray = (char*)entryArray;
 
     this->categories.objectInterface = nullptr;
     this->categories.type = 0;

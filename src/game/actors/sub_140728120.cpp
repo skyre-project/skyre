@@ -22,7 +22,7 @@ struct Struct_140728120_bucket {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140728120_bucket) == 0x18, "Struct_140728120_bucket layout");
@@ -94,7 +94,7 @@ extern "C" void sub_140728120(AIProcess* mgr /* src: GUESS (low) */, BGSPerkEntr
     state = mgr->middleHigh;
     Struct_140728120_bucket* bucket = &((Struct_140728120_bucket*)state->perkData)[bucketIdx];  // src: GUESS (medium) 24-byte bucket record
     unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) insert position, -1 = not found
-    int count = bucket->unk10;  // src: GUESS (medium) element count
+    int count = bucket->count;  // src: GUESS (medium) element count
     if (count) {
         int hi = count - 1;  // src: GUESS (medium) binary-search upper bound
         if (hi < 0) {
@@ -129,7 +129,7 @@ extern "C" void sub_140728120(AIProcess* mgr /* src: GUESS (low) */, BGSPerkEntr
     bool ok;  // src: GUESS (medium) insert success flag
     {
         Functor func(((char*)bucket));  // src: GUESS (low) allocator adaptor for insert
-        ok = BSTArrayBase_InsertUninitialized(&bucket->unk10, &func, bucket->unk00, bucket->unk08, idx, 8);
+        ok = BSTArrayBase_InsertUninitialized(&bucket->count, &func, bucket->unk00, bucket->unk08, idx, 8);
     }
     if (ok) {
         ((char**)(bucket->unk00))[idx] = (char*)entry;

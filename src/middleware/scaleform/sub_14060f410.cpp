@@ -7,7 +7,7 @@ namespace {
 // Struct_14060f410_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14060f410_p {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* waiterCallable;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
 };
 static_assert(sizeof(Struct_14060f410_p) == 0x48, "Struct_14060f410_p layout");
@@ -33,10 +33,10 @@ extern "C" void sub_14060f410() {
         unsigned long long cnt = g_BNetLogin_WaitersSize;
         if (cnt) {
             do {
-                void* waiterCallable = p->unk38;
+                void* waiterCallable = p->waiterCallable;
                 if (waiterCallable) {
                     (*(void (**)(void*, bool))(*(char**)waiterCallable + 0x20))(waiterCallable, waiterCallable != (void*)p);
-                    p->unk38 = 0;
+                    p->waiterCallable = 0;
                 }
                 ++p;
                 --cnt;

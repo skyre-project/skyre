@@ -14,7 +14,7 @@ namespace {
 // Struct_140fe44f0_srcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe44f0_srcObj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int expected;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe44f0_srcObj) == 0x14, "Struct_140fe44f0_srcObj layout");
 }
@@ -55,11 +55,11 @@ extern "C" void** sub_140fe44f0(Struct_140fe44f0_dst* dst /* src: GUESS (medium)
     dst->unk00 = value;
     Struct_140fe44f0_srcObj* srcObj = (Struct_140fe44f0_srcObj*)src->unk00;  // src: GUESS (medium)
     if (srcObj) {
-        long expected = srcObj->unk10;  // src: GUESS (medium)
+        long expected = srcObj->expected;  // src: GUESS (medium)
         long prev;  // src: GUESS (medium)
         do {
             prev = expected;
-            expected = _InterlockedCompareExchange((long*)&srcObj->unk10, expected + 0x1000, expected);
+            expected = _InterlockedCompareExchange((long*)&srcObj->expected, expected + 0x1000, expected);
         } while (expected != prev);
     }
     Struct_140fe44f0_obj* obj = (Struct_140fe44f0_obj*)dst->unk00;  // src: GUESS (medium)

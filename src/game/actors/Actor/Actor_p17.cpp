@@ -263,9 +263,9 @@ namespace {
 // Struct_140675e50_objRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140675e50_objRef {
     unsigned char _pad_0[0x1BA];
-    unsigned short unk1BA;  // 1BA
+    unsigned short maxDist;  // 1BA  src: GUESS (low)
     unsigned char _pad_1BC[0x54];
-    char* unk210;  // 210
+    char* itemForm;  // 210  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140675e50_objRef) == 0x218, "Struct_140675e50_objRef layout");
 }
@@ -857,13 +857,13 @@ char Actor::UpdateSkyCellSkin() {
     if (!cell || !((unsigned char)(cell->formFlags >> 13) & 1))
         goto fail;
     Struct_140675e50_objRef* objRef = (Struct_140675e50_objRef*)self->data.objectReference;  // src: GUESS (medium)
-    TESBoundObject* itemForm = (TESBoundObject*)objRef->unk210;  // src: GUESS (low)
+    TESBoundObject* itemForm = (TESBoundObject*)objRef->itemForm;  // src: GUESS (low)
     if (!itemForm)
         goto fail;
     if (self->IsMountedBy(g_pPlayer))
         goto fail;
     float* worldCamera = (float*)Main_WorldRootCamera();  // src: GUESS (medium)
-    float maxDist = objRef->unk1BA;  // src: GUESS (low)
+    float maxDist = objRef->maxDist;  // src: GUESS (low)
     if (maxDist <= 0.0f)
         goto fail;
     float dy = ((NiAVObject*)worldCamera)->world.translate.y - self->data.location.y;  // src: GUESS (medium)

@@ -7,11 +7,11 @@ namespace {
 // Struct_14107a760_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14107a760_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14107a760_self) == 0x28, "Struct_14107a760_self layout");
 }
@@ -21,9 +21,9 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14107a760(Struct_14107a760_self* self) {
     try {
-        void** entries = (void**)self->unk20;  // src: GUESS (medium)
+        void** entries = (void**)self->entries;  // src: GUESS (medium)
         if (entries) {
-            int count = self->unk04;  // src: GUESS (high) (header comment: count at +4)
+            int count = self->count;  // src: GUESS (high) (header comment: count at +4)
             if (count) {
                 // free each entry's payload, then clear its slot
                 do {
@@ -34,16 +34,16 @@ extern "C" void sub_14107a760(Struct_14107a760_self* self) {
                     }
                     entries += 3;
                 } while (count);
-                entries = (void**)self->unk20;
+                entries = (void**)self->entries;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-            *(unsigned long long*)&self->unk04 = 0;
-            self->unk20 = 0;
+            *(unsigned long long*)&self->count = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
-            *(unsigned long long*)&self->unk04 = 0;
+            *(unsigned long long*)&self->count = 0;
             self->unk0C = 0;
         }
     } catch (...) {

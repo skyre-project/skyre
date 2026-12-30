@@ -20,7 +20,7 @@ struct Opaque_140277bb0_unusedArg;
 namespace {
 // Struct_140391600_countPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140391600_countPtr {
-    char unk00;  // 00
+    char count;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140391600_countPtr) == 0x8, "Struct_140391600_countPtr layout");
@@ -160,14 +160,14 @@ bool BGSIdleMarker::Load(TESFile* mod) {
                         countPtr = (Struct_140391600_countPtr*)&this->idleCount;
                         this->idleCount = (char)uitmpID;
                     }
-                    if (countPtr->unk00) {
+                    if (countPtr->count) {
                         Struct_14014b780* idlesPtr = (Struct_14014b780*)*(unsigned long long*)&this->idles;  // src: GUESS (medium) old idles array
                         if (idlesPtr) {
                             if (MemoryManager_Instance_uiinitFence != 2)
                                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                             MemoryManager_Instance_cbuffer.Deallocate(idlesPtr, false);
                         }
-                        unsigned long long count = (unsigned char)countPtr->unk00;  // src: GUESS (medium) number of idles
+                        unsigned long long count = (unsigned char)countPtr->count;  // src: GUESS (medium) number of idles
                         u64 hi;
                         unsigned long long lo = _umul128(count, 8ull, &hi);
                         u64 allocSize = hi ? ~0ull : lo;  // src: GUESS (medium) byte size of idles array
@@ -175,7 +175,7 @@ bool BGSIdleMarker::Load(TESFile* mod) {
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         Struct_14014b780* newIdles = (Struct_14014b780*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) new idles array
                         *(void**)&this->idles = newIdles;
-                        memset(newIdles, 0, 8ull * (unsigned char)countPtr->unk00);
+                        memset(newIdles, 0, 8ull * (unsigned char)countPtr->count);
                     }
                     *tlsFlag = savedFlag;
                     break;

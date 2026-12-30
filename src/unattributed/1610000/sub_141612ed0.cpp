@@ -16,9 +16,9 @@ namespace {
 struct Struct_141612ed0_record {
     float unk00;                        // 00
     float unk04;                        // 04
-    float unk08;                        // 08
+    float negDelta;                        // 08  src: GUESS (low)
     int unk0C;                          // 0C
-    int unk10;                          // 10
+    int flags;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141612ed0_record) == 0x18, "Struct_141612ed0_record layout");
@@ -43,8 +43,8 @@ extern "C" bool sub_141612ed0(Struct_141612df0* self /* src: GUESS (medium) */, 
         record->unk00 = newX;
         *(unsigned long long*)((Struct_141612ed0_record_2*)record)->unk14 = 0;
         record->unk04 = savedX;
-        record->unk08 = negDelta;
-        record->unk10 = flags;
+        record->negDelta = negDelta;
+        record->flags = flags;
         record->unk0C = 1;
         return true;
     }

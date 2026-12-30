@@ -32,9 +32,9 @@ namespace {
 // Struct_1405c6f60_root3D: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c6f60_root3D {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float posX;                        // A0  src: GUESS (low)
+    float posY;                        // A4  src: GUESS (low)
+    float posZ;                        // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c6f60_root3D) == 0xAC, "Struct_1405c6f60_root3D layout");
 }
@@ -185,9 +185,9 @@ long long GrabActorEffect::Start_1405c6f60() {
         }
         this->grabbedActor = grabHandle;
         ctx = (Opaque_1405c6f60_ctx*)((void* (*)(void*))(*(const Actor_vtbl**)actor)->Get3D2)(actor);
-        float posX = root3D->unkA0;  // src: GUESS (medium)
-        float posY = root3D->unkA4;  // src: GUESS (medium)
-        float posZ = root3D->unkA8;  // src: GUESS (medium)
+        float posX = root3D->posX;  // src: GUESS (medium)
+        float posY = root3D->posY;  // src: GUESS (medium)
+        float posZ = root3D->posZ;  // src: GUESS (medium)
         AIProcess* chainNode = actor->currentProcess;  // src: GUESS (low)
         if (chainNode) {
             f[0] = posX;

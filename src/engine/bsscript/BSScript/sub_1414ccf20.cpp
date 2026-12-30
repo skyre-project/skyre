@@ -32,7 +32,7 @@ struct Struct_1414ccf20_node {
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    void* next;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ccf20_node) == 0x20, "Struct_1414ccf20_node layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1414ccf20_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ccf20_prev {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* sentinel;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ccf20_prev) == 0x20, "Struct_1414ccf20_prev layout");
 }
@@ -53,9 +53,9 @@ struct Struct_1414ccf20_table {
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ccf20_table) == 0x30, "Struct_1414ccf20_table layout");
 }
@@ -70,36 +70,36 @@ extern "C" unsigned char sub_1414ccf20(Struct_1414ccf20_table* self, u64* key_pt
     Struct_1414ccf20_table* table = self;  // src: GUESS (medium) table base
     unsigned hash;  // src: GUESS (medium) CRC32 of key
     BSCRC32_CRC_8Bytes(&hash, *key_ptr);
-    char* buckets = (char*)table->unk28;  // src: GUESS (medium) bucket array
+    char* buckets = (char*)table->buckets;  // src: GUESS (medium) bucket array
     unsigned char found = 0;  // src: GUESS (high) return flag
     if (!buckets)
         return 0;
     unsigned long long bucket_index = (unsigned long long)hash & (unsigned long long)(table->unk0C - 1);  // src: GUESS (medium)
     Struct_1414ccf20_node* node = &((Struct_1414ccf20_node*)buckets)[bucket_index];  // src: GUESS (medium) current node
-    if (!node->unk18)
+    if (!node->next)
         return 0;
     unsigned long long key = *key_ptr;  // src: GUESS (high)
     Struct_1414ccf20_prev* prev = 0;  // src: GUESS (medium) predecessor in chain
     while (node->unk00 != key) {
         prev = (Struct_1414ccf20_prev*)node;
-        node = (Struct_1414ccf20_node*)node->unk18;
-        if ((char*)node == (char*)table->unk18)
+        node = (Struct_1414ccf20_node*)node->next;
+        if ((char*)node == (char*)table->sentinel)
             return found;  // src: GUESS (low)
     }
     BSTSmallSharedArray_assign(out_value, &node->unk08);
-    char* sentinel = (char*)table->unk18;  // src: GUESS (medium) chain end marker
+    char* sentinel = (char*)table->sentinel;  // src: GUESS (medium) chain end marker
     found = 1;
-    Struct_1414ccf20_next* next = (Struct_1414ccf20_next*)node->unk18;  // src: GUESS (medium) successor of node
+    Struct_1414ccf20_next* next = (Struct_1414ccf20_next*)node->next;  // src: GUESS (medium) successor of node
     if ((char*)next == sentinel) {
         if (prev)
-            prev->unk18 = sentinel;
-        node->unk18 = 0;
+            prev->sentinel = sentinel;
+        node->next = 0;
         if (node->unk08 == 1) {
             node->unk10 &= ~1ull;
             BSScript_Object_ReleaseHeld(&node->unk10);
         }
     } else {
-        node->unk18 = 0;
+        node->next = 0;
         if (node->unk08 == 1) {
             node->unk10 &= ~1ull;
             BSScript_Object_ReleaseHeld(&node->unk10);
@@ -111,7 +111,7 @@ extern "C" unsigned char sub_1414ccf20(Struct_1414ccf20_table* self, u64* key_pt
             node->unk00 = 0;
             *(unsigned long long*)&node->unk08 = 0;
             node->unk10 = 0;
-            node->unk18 = 0;
+            node->next = 0;
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }

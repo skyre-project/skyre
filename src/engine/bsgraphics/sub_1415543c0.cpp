@@ -6,7 +6,7 @@ namespace {
 // Struct_1415543c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415543c0_self {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* table;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x2];
     unsigned short unk6A;               // 6A
     unsigned short unk6C;               // 6C
@@ -32,7 +32,7 @@ extern "C" int* sub_1415543c0(Struct_1415543c0_self* self /* src: GUESS (medium)
     node[5] = field5;
     node[0] = field0;
     node[2] = field2;
-    unsigned long long* tbl = (unsigned long long*)self->unk60;  // src: GUESS (medium) pointer table
+    unsigned long long* tbl = (unsigned long long*)self->table;  // src: GUESS (medium) pointer table
     if (idx < self->unk6A) {
         // empty slot: bump the used count
         if (!tbl[idx])

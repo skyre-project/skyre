@@ -43,7 +43,7 @@ namespace {
 // Struct_1402b3ce0_tex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b3ce0_tex {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* pDefTextTexSet;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402b3ce0_tex) == 0x28, "Struct_1402b3ce0_tex layout");
 }
@@ -166,7 +166,7 @@ void TESObjectLAND__LoadedLandData::InitSDM() {
     mem = mmAlloc(0x50);
     Struct_1402b3ce0_tex* tex = (Struct_1402b3ce0_tex*)(mem ? (char*)TESLandTexture_ctor((void**)mem) : 0);  // src: GUESS (low) land-texture object
     pDefText = (char*)tex;
-    tex->unk20 = pDefTextTexSet;
+    tex->pDefTextTexSet = pDefTextTexSet;
     TESForm* info = BGSDefaultObjectManager_func();  // src: GUESS (medium) game-data form, read for a flag
     if ((info->formFlags >> 3) & 1) {
         Struct_1402b3ce0_info2* info2 = (Struct_1402b3ce0_info2*)BGSDefaultObjectManager_func();  // src: GUESS (low) second game-data form

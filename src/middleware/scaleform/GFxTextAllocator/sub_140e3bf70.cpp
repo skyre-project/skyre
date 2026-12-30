@@ -6,7 +6,7 @@ namespace {
 // Struct_140e3bf70_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3bf70_record {
     unsigned char _pad_0[0x40];
-    int unk40;                          // 40
+    int runningId;                          // 40  src: GUESS (low)
     short unk44;                        // 44
     unsigned char _pad_46[0x2];
 };
@@ -28,7 +28,7 @@ extern "C" long long* sub_140e3bf70(StyledTextContextRecord* self) {
         record->unk44 = 0;
         int runningId = self->entryCount;  // src: GUESS (medium)
         self->entryCount = runningId + 1;
-        record->unk40 = runningId;
+        record->runningId = runningId;
         return (long long*)record;  // src: GUESS (low)
     }
     return 0;

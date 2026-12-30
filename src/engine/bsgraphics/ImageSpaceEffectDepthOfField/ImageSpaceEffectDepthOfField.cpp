@@ -33,7 +33,7 @@ namespace {
 // Struct_1415504c0_Entry_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1415504c0_Entry_a2 {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long table;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415504c0_Entry_a2) == 0x30, "Struct_1415504c0_Entry_a2 layout");
 }
@@ -218,7 +218,7 @@ __forceinline void* NewTarget() {
 }
 // entry of a texture-like record from the view table at a2->+0x28, by its number; the record sits 0x90 into the object
 __forceinline long long Entry(Struct_1415504c0_Entry_a2* a2, unsigned index) {
-    long long* tbl = (long long*)a2->unk28;
+    long long* tbl = (long long*)a2->table;
     return tbl[index];
 }
 }

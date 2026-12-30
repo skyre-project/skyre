@@ -22,10 +22,10 @@ struct Struct_1413938b0_system {
     unsigned char _pad_0[0x18];
     unsigned short unk18;               // 18  // src: GUESS (confidence: medium) (receives the id found)
     unsigned short unk1A;               // 1A
-    unsigned short unk1C;               // 1C
+    unsigned short third;               // 1C  src: GUESS (low)
 };
 static_assert(offsetof(Struct_1413938b0_system, unk18) == 0x18, "unk18");
-static_assert(offsetof(Struct_1413938b0_system, unk1C) == 0x1C, "unk1C");
+static_assert(offsetof(Struct_1413938b0_system, third) == 0x1C, "unk1C");
 static_assert(sizeof(Struct_1413938b0_system) == 0x1E, "Struct_1413938b0_system layout");
 
 // Struct_1413938b0_moved: four words moved out of the request (last two cleared); src: SHAPE
@@ -178,7 +178,7 @@ extern "C" void sub_1413938b0(Struct_1413938b0_request* request /* src: GUESS (m
             pending.unk18 = request->pending.unk18;
             request->pending.unk10 = 0;
             request->pending.unk18 = 0;
-            unsigned short third = system->unk1C;
+            unsigned short third = system->third;
             unsigned short second = system->unk1A;
             unsigned short id = system->unk18;
             void* notifier = bnet_Session_GetNotifications(request->session);

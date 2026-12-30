@@ -24,9 +24,9 @@ namespace {
 // Struct_1401823a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401823a0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entries;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned char unk28[0x1];  // 28 only its address is used: extent unknown
 };
@@ -55,12 +55,12 @@ unsigned char ExtraKeywords::RemoveOverride(int formId /* src: GUESS (medium) */
     BSReadWriteLock_LockForWrite(lock);
     LockGuard g = {lock};
     unsigned char result = 0;  // src: GUESS (medium)
-    unsigned int count = self->unk20;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
     int found = 0;  // src: GUESS (medium)
     char* entries = 0;  // src: GUESS (medium)
     if (count) {
-        entries = (char*)self->unk10;
+        entries = (char*)self->entries;
         do {
             if (formId == *(int*)(entries + 12 * idx + 4)) {
                 found = 1;
@@ -82,8 +82,8 @@ unsigned char ExtraKeywords::RemoveOverride(int formId /* src: GUESS (medium) */
             int tailCount = 1;  // src: GUESS (low)
             int tail = count - idx - 1;  // src: GUESS (low)
             if ((unsigned int)tail < 1u) tailCount = tail;
-            BSTArrayBase_MoveItems(&self->unk20, entries, idx, count - tailCount, tailCount, 12);
-            --self->unk20;
+            BSTArrayBase_MoveItems(&self->count, entries, idx, count - tailCount, tailCount, 12);
+            --self->count;
         }
     }
     return result;

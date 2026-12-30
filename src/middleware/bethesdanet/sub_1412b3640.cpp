@@ -5,7 +5,7 @@
 namespace {
 // Struct_1412b3640_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b3640_v4 {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -16,7 +16,7 @@ namespace {
 // Struct_1412b3640_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b3640_v2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* nodeCursor;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412b3640_v2) == 0x10, "Struct_1412b3640_v2 layout");
 }
@@ -35,13 +35,13 @@ extern "C" void operator_delete_sized();  // 1415a743c
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412b3640(void** self) {
     Struct_1412b3640_v2* unk08 = (Struct_1412b3640_v2*)*self;
-    char* nodeCursor = unk08->unk08;
+    char* nodeCursor = unk08->nodeCursor;
     Struct_1412b3640_v4* unk00 = (Struct_1412b3640_v4*)nodeCursor;
     Struct_1412b3640_v5* listHead = (Struct_1412b3640_v5*)*self;
     if (!nodeCursor[0x19]) {
         do {
             std_Tree_Erase_b3bd0(self, unk00->unk10);
-            unk00 = (Struct_1412b3640_v4*)unk00->unk00;
+            unk00 = (Struct_1412b3640_v4*)unk00->next;
             ((void (*)(void*, unsigned))operator_delete_sized)(nodeCursor, 0x30);
             nodeCursor = (char*)unk00;
         } while (!((char*)unk00)[0x19]);

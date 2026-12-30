@@ -8,7 +8,7 @@ namespace {
 // Struct_140bf34e0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf34e0_a4 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int capacity;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140bf34e0_a4) == 0x38, "Struct_140bf34e0_a4 layout");
@@ -36,22 +36,22 @@ extern "C" hkaRagdollInstance* sub_140bf34e0(hkaRagdollInstance* self, char* rig
     self->boneToRigidBodyMap.capacityAndFlags = 0x80000000;
     self->skeleton = 0;
     hkaRagdollInstance_commonInit(self, (PtrArr*)rigidBodies, (PtrArr*)constraints, skeleton);
-    int unk30 = skeleton->unk30;
+    int unk30 = skeleton->capacity;
     int capacity = self->boneToRigidBodyMap.capacityAndFlags & 0x3fffffff;
     if (capacity < unk30) {
         int doubledCapacity = 2 * capacity;
-        int newCapacity = skeleton->unk30;
+        int newCapacity = skeleton->capacity;
         if (unk30 < doubledCapacity)
             newCapacity = doubledCapacity;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->boneToRigidBodyMap, newCapacity, 4);
     }
     self->boneToRigidBodyMap.size = unk30;
-    if (skeleton->unk30 > 0) {
+    if (skeleton->capacity > 0) {
         long long offset = 0;
         do {
             offset += 4;
             *(int*)((char*)self->boneToRigidBodyMap.data + offset - 4) = index++;
-        } while (index < skeleton->unk30);
+        } while (index < skeleton->capacity);
     }
     return self;
 }

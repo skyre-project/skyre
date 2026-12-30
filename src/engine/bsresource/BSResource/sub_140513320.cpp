@@ -14,7 +14,7 @@ namespace {
 // Struct_140513320_outRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140513320_outRef {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* loadRequest;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140513320_outRef) == 0x30, "Struct_140513320_outRef layout");
 }
@@ -80,7 +80,7 @@ extern "C" void sub_140513320(Struct_1405137e0* a1 /* src: GUESS (low) */, Struc
         terrainPiece = (BGSTerrainChunk*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
         if (terrainPiece)
             loadRequest = terrainPiece->Construct((Opaque_140510d90_ownerPtr*)slotEntry->unk00, (NiStream*)request, slotEntry->refCount, slotEntry->unk0C);
-        outRef->unk28 = (char*)loadRequest;
+        outRef->loadRequest = (char*)loadRequest;
         loadRequest->doneLoading = 1;
         BGSTerrainNode* inner = loadRequest->terrainNode;  // src: GUESS (low)
         int hiShort = (short)inner->baseCellY;  // src: GUESS (low)

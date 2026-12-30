@@ -21,7 +21,7 @@ namespace {
 // Struct_14042a910_element: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042a910_element {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
+    long long refObject;                    // 20  src: GUESS (low)
     long long unk28;                    // 28
 };
 static_assert(sizeof(Struct_14042a910_element) == 0x30, "Struct_14042a910_element layout");
@@ -32,7 +32,7 @@ namespace {
 struct Struct_14042a910_refObject {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14042a910_refObject) == 0x18, "Struct_14042a910_refObject layout");
@@ -57,15 +57,15 @@ extern "C" void sub_14042a910(clib::BSTScatterTable* owner /* src: GUESS (medium
                     Struct_14042a910_element* element = (Struct_14042a910_element*)*pairs;  // src: GUESS (medium) stored element pointer
                     if (element) {
                         BSFaceGenDB_TRI_TriData_Release((BSResourceEntryRecord*)element->unk28);
-                        Struct_14042a910_refObject* refObject = (Struct_14042a910_refObject*)element->unk20;  // src: GUESS (medium) refcounted object
+                        Struct_14042a910_refObject* refObject = (Struct_14042a910_refObject*)element->refObject;  // src: GUESS (medium) refcounted object
                         if (refObject) {
-                            long refCount = refObject->unk10;  // src: GUESS (medium) refcount field
+                            long refCount = refObject->refCount;  // src: GUESS (medium) refcount field
                             long expected;  // src: GUESS (low) previous refcount value for CAS
                             long desired;  // src: GUESS (low) decremented refcount value for CAS
                             do {
                                 expected = refCount;
                                 desired = refCount - 0x1000;
-                                refCount = _InterlockedCompareExchange((volatile long*)&refObject->unk10, desired, expected);
+                                refCount = _InterlockedCompareExchange((volatile long*)&refObject->refCount, desired, expected);
                             } while (refCount != expected);
                             // Release the object when the low refcount bits reach zero.
                             if ((desired & 0xFFFFF000) == 0)

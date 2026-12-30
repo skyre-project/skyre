@@ -45,7 +45,7 @@ struct Struct_140de3aa0_obj {
     unsigned char Filter_Flags;  // 68
     unsigned char _pad_69[0x1];
     unsigned short unk6A;               // 6A
-    unsigned short unk6C;               // 6C
+    unsigned short distance;               // 6C  src: GUESS (low)
     unsigned char _pad_6E[0x2];
     unsigned int Filter_Blur_Mode;                 // 70
     float Filter_Blur_BlurX;                        // 74
@@ -53,8 +53,8 @@ struct Struct_140de3aa0_obj {
     unsigned int unk7C;                 // 7C
     float unk80;                        // 80
     float Filter_Blur_Offset_y;                        // 84
-    unsigned int unk88;                 // 88
-    unsigned int unk8C;                 // 8C
+    unsigned int col;                 // 88  src: GUESS (low)
+    unsigned int hcol;                 // 8C  src: GUESS (low)
     float Filter_Blur_Strength;                        // 90
     unsigned char _pad_94[0x4];
 };
@@ -139,7 +139,7 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
     GASValue_SetAsObject((char*)((*(void**)&fnCall->unk08)), (char*)obj);
 
     obj->unk7C = 1;
-    obj->unk6C = 80;
+    obj->distance = 80;
     float rad0 = (float)(int16_t)obj->unk6A * 3.1415927f / 1800.0f;
     float offsetX = crt_cosf(rad0) * 80.0f * 0.050000001f;
     float offsetY = crt_sinf(rad0) * 80.0f * 0.050000001f;
@@ -147,15 +147,15 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
     obj->Filter_Blur_Offset_y = offsetY;
 
     obj->unk6A = 450;
-    float dist0 = (float)(int16_t)obj->unk6C;
+    float dist0 = (float)(int16_t)obj->distance;
     float diagOffsetX = crt_cosf(0.78539813f) * dist0 * 0.050000001f;
     float diagOffsetY = crt_sinf(0.78539813f) * dist0 * 0.050000001f;
     obj->unk80 = diagOffsetX;
     obj->Filter_Blur_Offset_y = diagOffsetY;
 
-    obj->unk88 = 0;
+    obj->col = 0;
     ((Struct_140de3aa0_obj_2*)obj)->unk8B = 0xFF;
-    obj->unk8C = 0xFFFFFF;
+    obj->hcol = 0xFFFFFF;
     obj->Filter_Blur_Mode &= 0xFFFFFAFFu;
     obj->Filter_Flags &= 0x9Fu;
     ((Struct_140de3aa0_obj_2*)obj)->unk8F = 0xFF;
@@ -167,7 +167,7 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
     if (nargs > 0) {
         Val* firstInput = (Val*)GASFnCall_Arg(fnCall, 0);
         int16_t d = 20 * GASValue_ToInt32(firstInput, (char*)fnCall->unk30);
-        obj->unk6C = d;
+        obj->distance = d;
         float df = d;
         float r = (float)(int16_t)obj->unk6A * 3.1415927f / 1800.0f;
         float ca = crt_cosf(r) * df * 0.050000001f;
@@ -179,7 +179,7 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
             Val* secondInput = (Val*)GASFnCall_Arg(fnCall, 1);
             int16_t a = 10 * GASValue_ToInt32(secondInput, (char*)fnCall->unk30);
             obj->unk6A = a;
-            float storedDistance = (float)(int16_t)obj->unk6C;
+            float storedDistance = (float)(int16_t)obj->distance;
             float secondAngle = (float)a * 3.1415927f / 1800.0f;
             float secondOffsetX = crt_cosf(secondAngle) * storedDistance * 0.050000001f;
             float secondOffsetY = crt_sinf(secondAngle) * storedDistance * 0.050000001f;
@@ -190,7 +190,7 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
                 Val* thirdInput = (Val*)GASFnCall_Arg(fnCall, 2);
                 uint32_t col = GASValue_ToUInt32(thirdInput, (char*)fnCall->unk30);
                 uint8_t al = ((Struct_140de3aa0_obj_2*)obj)->unk8B;
-                obj->unk88 = col;
+                obj->col = col;
                 ((Struct_140de3aa0_obj_2*)obj)->unk8B = al;
 
                 if (((*(int*)&fnCall->unk38)) > 3) {
@@ -202,7 +202,7 @@ void GASGradientBevelFilter::Construct_140de3aa0() {
                         Val* fifthInput = (Val*)GASFnCall_Arg(fnCall, 4);
                         uint32_t hcol = GASValue_ToUInt32(fifthInput, (char*)fnCall->unk30);
                         uint8_t hal = ((Struct_140de3aa0_obj_2*)obj)->unk8F;
-                        obj->unk8C = hcol;
+                        obj->hcol = hcol;
                         ((Struct_140de3aa0_obj_2*)obj)->unk8F = hal;
 
                         if (((*(int*)&fnCall->unk38)) > 5) {

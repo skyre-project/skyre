@@ -18,7 +18,7 @@ namespace {
 // Struct_1408f6630_cameraObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f6630_cameraObj {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char allowAutoVanity;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f6630_cameraObj) == 0x161, "Struct_1408f6630_cameraObj layout");
 }
@@ -153,7 +153,7 @@ long long FurnitureCameraState::Begin_1408f6630() {
         this->origSittingHeading = ((Actor*)cached)->GetHeading(0);
     }
     Struct_1408f6630_cameraObj* cameraObj = (Struct_1408f6630_cameraObj*)this->camera;  // src: GUESS (medium) camera pointer from this+0x10
-    this->prevAllowAutoVanity = cameraObj->unk160;
+    this->prevAllowAutoVanity = cameraObj->allowAutoVanity;
     PlayerCamera_SetAllowAutoVanityMode((char*)cameraObj, 0);
     if (cached) {
         ((FnA)Actor_SetLooking)(cached, kFloat_0p2617994);

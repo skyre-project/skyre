@@ -7,7 +7,7 @@ namespace {
 // Struct_14046bd70_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046bd70_target {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int cached;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14046bd70_target) == 0x68, "Struct_14046bd70_target layout");
@@ -21,10 +21,10 @@ extern "C" long long sub_14046bd70(Struct_14046bd70_target* target /* src: GUESS
         unsigned handle;  // src: GUESS (medium) -- out-param filled by CreateRefHandle
         CreateRefHandle(&handle, ref);
         unsigned result = handle;  // src: GUESS (low)
-        target->unk60 = result;
+        target->cached = result;
         return result;
     }
     unsigned cached = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
-    target->unk60 = cached;
+    target->cached = cached;
     return cached;  // src: GUESS (low)
 }

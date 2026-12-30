@@ -46,7 +46,7 @@ namespace {
 // Struct_140c8c2d0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8c2d0_v12 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long firstEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -57,7 +57,7 @@ namespace {
 // Struct_140c8c2d0_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8c2d0_v16 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long secondEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -116,23 +116,23 @@ extern "C" void* sub_140c8c2d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpLinearCast
     hkpIterativeLinearCastAgent_staticLinearCast(bodyA, bodyB, input, &c, &c);
     if (c.flag) {
         Struct_140c8c2d0_v12* firstStream = (Struct_140c8c2d0_v12*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140c8c2d0_v13* firstEntry = (Struct_140c8c2d0_v13*)firstStream->unk08;
+        Struct_140c8c2d0_v13* firstEntry = (Struct_140c8c2d0_v13*)firstStream->firstEntry;
         if ((unsigned long long)firstEntry < firstStream->unk18) {
             firstEntry->unk00 = str_Stchild;
             unsigned long long t = __rdtsc();
             firstEntry->unk08 = t;
-            firstStream->unk08 = (unsigned long long)&firstEntry->unk10;
+            firstStream->firstEntry = (unsigned long long)&firstEntry->unk10;
         }
         hkpSymmetricAgent_staticLinearCast_8bae0(bodyA, bodyB, input, collector, startCollector);
     }
     void* result = TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c2d0_v16* secondStream = (Struct_140c8c2d0_v16*)result;
-    Struct_140c8c2d0_v17* secondEntry = (Struct_140c8c2d0_v17*)secondStream->unk08;
+    Struct_140c8c2d0_v17* secondEntry = (Struct_140c8c2d0_v17*)secondStream->secondEntry;
     if ((unsigned long long)secondEntry < secondStream->unk18) {
         secondEntry->unk00 = str_lt;
         result = (void*)__rdtsc();
         secondEntry->unk08 = (unsigned)(unsigned long long)result;
-        secondStream->unk08 = (unsigned long long)&secondEntry->unk10;
+        secondStream->secondEntry = (unsigned long long)&secondEntry->unk10;
     }
     return result;
 }

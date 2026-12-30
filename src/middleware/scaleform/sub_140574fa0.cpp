@@ -25,9 +25,9 @@ namespace {
 // Struct_140574fa0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140574fa0_v4 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int err;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int eventCode;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140574fa0_v4) == 0x24, "Struct_140574fa0_v4 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 struct Struct_140574fa0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* pendingCallback;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     void* unk50;                        // 50
     unsigned char unk58;                // 58
@@ -115,7 +115,7 @@ struct GFxVal {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140574fa0(Struct_140574fa0_a1* loginMenu /* src: GUESS (low) */, SharedPtrArg event /* src: GUESS (low) */) {
     Struct_140574fa0_v4* eventPayload = (Struct_140574fa0_v4*)event.ptr;
-    unsigned int err = eventPayload->unk18;
+    unsigned int err = eventPayload->err;
     if (err != 0) {
         bool ok = IsLoginError(err);
         unsigned int err2 = ((Struct_140574fa0_ptr*)event.ptr)->unk18;
@@ -125,7 +125,7 @@ extern "C" void sub_140574fa0(Struct_140574fa0_a1* loginMenu /* src: GUESS (low)
             ContentMenu_OnLoginError((char*)loginMenu, err2);
         }
     } else {
-        unsigned int eventCode = eventPayload->unk20;
+        unsigned int eventCode = eventPayload->eventCode;
         bool allFlagsSet = true;
         unsigned int i = 0;
         if (loginMenu->unkC0 > 0) {
@@ -192,7 +192,7 @@ extern "C" void sub_140574fa0(Struct_140574fa0_a1* loginMenu /* src: GUESS (low)
                     nullptr,
                     0,
                     (loginMenu->unk58 & 0x8F) == 8);
-                void* pendingCallback = loginMenu->unk40;
+                void* pendingCallback = loginMenu->pendingCallback;
                 if (pendingCallback) {
                     int callbackArg = 0;
                     (*(void (**)(void*, int*))(*(uintptr_t*)pendingCallback + 0x10))(pendingCallback, &callbackArg);

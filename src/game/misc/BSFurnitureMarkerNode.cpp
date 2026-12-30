@@ -27,7 +27,7 @@ namespace {
 // Struct_140ff13d0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff13d0_head {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff13d0_head) == 0x10, "Struct_140ff13d0_head layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140ff0ec0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff0ec0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
 };
@@ -88,7 +88,7 @@ struct Struct_140ff0ec0_src {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140ff0ec0_src) == 0x30, "Struct_140ff0ec0_src layout");
@@ -270,7 +270,7 @@ BSFurnitureMarkerNode* BSFurnitureMarkerNode::FindBSFurnitureMarkerNode() {
         bool found;  // src: GUESS (medium) set by the list walk below
         if (head) {
             while ((char*)head != BSFurnitureMarkerNode_ms_RTTI) {
-                head = (Struct_140ff13d0_head*)head->unk08;
+                head = (Struct_140ff13d0_head*)head->next;
                 if (!head) goto L6;
             }
             found = true;
@@ -308,9 +308,9 @@ void BSFurnitureMarkerNode::CopyMembers(NiExtraData* self /* src: GUESS (medium)
     SKD_FN(140ff0ec0);
     Struct_140ff0ec0_src* src /* src: GUESS (medium) */ = (Struct_140ff0ec0_src*)this;
     NiExtraData_CopyMembers((NiExtraData*)src, self, cloningProcess);
-    uint32_t count = src->unk28;  // src: GUESS (medium)
+    uint32_t count = src->count;  // src: GUESS (medium)
     Struct_140ff0ec0_arr* arr = (Struct_140ff0ec0_arr*)((Struct_140ff0ec0_self*)self)->unk18;  // src: GUESS (high)
-    uint32_t curCap = arr->unk08;  // src: GUESS (medium)
+    uint32_t curCap = arr->capacity;  // src: GUESS (medium)
     uint32_t reqCap = arr->unk10 + count;  // src: GUESS (medium)
     if (reqCap > curCap) {
         HeapAllocFunctor func(((char*)arr));
@@ -324,7 +324,7 @@ void BSFurnitureMarkerNode::CopyMembers(NiExtraData* self /* src: GUESS (medium)
             uint32_t idx;  // src: GUESS (medium)
             {
                 HeapAllocFunctor func(((char*)arr));
-                idx = BSTArrayBase_AddUninitialized(&arr->unk10, &func, arr->unk08, 0x14);
+                idx = BSTArrayBase_AddUninitialized(&arr->unk10, &func, arr->capacity, 0x14);
             }
             if (idx != 0xFFFFFFFFU) {
                 uint32_t* elemDst = (uint32_t*)(*(char**)arr + (uint64_t)idx * 0x14);  // src: GUESS (medium)

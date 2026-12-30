@@ -26,8 +26,8 @@ namespace {
 struct Struct_140369520_effectRecord {
     Struct_140369520_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long primaryEntry;                    // 20  src: GUESS (low)
+    long long secondaryEntry;                    // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140369520_effectRecord) == 0x30, "Struct_140369520_effectRecord layout");
 }
@@ -56,8 +56,8 @@ extern "C" char sub_140369520(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         // Fall back to the default owner when the target is null.
         effectOwner = (effectOwner == 0) ? (TESObjectREFR*)g_pPlayer : effectOwner;
         {
-            BGSArtObject* primaryEntry = (BGSArtObject*)(peffect->unk20);  // src: GUESS (low)
-            TESEffectShader* secondaryEntry = (TESEffectShader*)peffect->unk28;  // src: GUESS (low) [retyped secondaryEntry -> TESEffectShader: GUESS (confidence: low), read off the code]
+            BGSArtObject* primaryEntry = (BGSArtObject*)(peffect->primaryEntry);  // src: GUESS (low)
+            TESEffectShader* secondaryEntry = (TESEffectShader*)peffect->secondaryEntry;  // src: GUESS (low) [retyped secondaryEntry -> TESEffectShader: GUESS (confidence: low), read off the code]
             if (primaryEntry)
                 ProcessLists_FinishModelEffect(ProcessLists_pInstance, effectOwner, primaryEntry);
             if (secondaryEntry)

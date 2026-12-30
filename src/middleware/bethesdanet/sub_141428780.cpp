@@ -6,8 +6,8 @@
 namespace {
 // Struct_141428780_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141428780_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* otherFirst;                        // 00  src: GUESS (low)
+    void* otherLast;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;           // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
@@ -29,9 +29,9 @@ extern "C" __int64* sub_141428780(__int64* self /* src: GUESS (medium) */, Struc
     FixedVector_clear_2b920(self);
     if (self != (__int64*)other) {
         char* myFirst = (char*)self[0];
-        void** otherLast = (void**)other->unk08;
+        void** otherLast = (void**)other->otherLast;
         void** myLast = (void**)self[1];
-        void** otherFirst = (void**)other->unk00;
+        void** otherFirst = (void**)other->otherFirst;
         uint64_t newSize = ((int64_t)otherLast - (int64_t)otherFirst) >> 4;
         uint64_t oldSize = ((int64_t)myLast - (int64_t)myFirst) >> 4;
         uint64_t oldCap = ((int64_t)self[2] - (int64_t)myFirst) >> 4;
@@ -68,7 +68,7 @@ extern "C" __int64* sub_141428780(__int64* self /* src: GUESS (medium) */, Struc
         }
     }
 
-    if ((long long)other->unk00 == (long long)other->unk08) {
+    if ((long long)other->otherFirst == (long long)other->otherLast) {
         uint64_t idx = 0;
         if (other->unk18 > 0) {
             int64_t diff = (char*)self - (char*)other;

@@ -40,7 +40,7 @@ namespace {
 // Struct_140b0f910_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0f910_node {
     unsigned char _pad_0[0x2B0];
-    void* unk2B0;  // 2B0
+    void* vobj;  // 2B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b0f910_node) == 0x2B8, "Struct_140b0f910_node layout");
 }
@@ -49,8 +49,8 @@ namespace {
 // Struct_140b0f910_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b0f910_container {
     unsigned char _pad_0[0x68];
-    void* unk68;                        // 68
-    int unk70;                          // 70
+    void* entries;                        // 68  src: GUESS (low)
+    int count;                          // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140b0f910_container) == 0x78, "Struct_140b0f910_container layout");
@@ -126,7 +126,7 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* modifier /* src: GUESS
 
         const char* str = (const char*)((uint64_t)modifier->localFrameName._data & ~1ULL);
         if (str && (int)hkString_strLen(str) > 0) {
-            void* vobj = node->unk2B0;
+            void* vobj = node->vobj;
             if (vobj) {
                 FindCtx ctx;
                 hkbClosestLocalFrameCollector_ctor(&ctx, (const char*)((uint64_t)modifier->localFrameName._data & ~1ULL));
@@ -180,12 +180,12 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* modifier /* src: GUESS
             if (!container)
                 return;
 
-            int64_t cnt = container->unk70;
+            int64_t cnt = container->count;
             int32_t targetId = modifier->animationBoneIndex;
             if (cnt <= 0)
                 return;
 
-            MapEntry* entries = (MapEntry*)container->unk68;
+            MapEntry* entries = (MapEntry*)container->entries;
             int32_t idx2 = 0;
             int64_t i = 0;
             int32_t* pId = &entries[0].id;

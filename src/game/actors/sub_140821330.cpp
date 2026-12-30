@@ -18,7 +18,7 @@ struct Struct_140821330_container {
     unsigned char _pad_0[0x8];
     Struct_140821330_unk08_el* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140821330_container) == 0x20, "Struct_140821330_container layout");
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140821330_container) == 0x20, "Struct_140821330_cont
 extern "C" int* sub_140821330(Struct_140821330_container* container /* src: GUESS (medium) */, TESObjectREFR* key /* src: GUESS (medium) */) {
     unsigned keyOut;  // src: GUESS (low)
     int* keyPtr = (int*)((Actor*)key)->GetActorHandle(&keyOut);  // src: GUESS (medium)
-    unsigned count = container->unk18;  // src: GUESS (medium)
+    unsigned count = container->count;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)
     int* match;  // src: GUESS (medium)
     if (!count)

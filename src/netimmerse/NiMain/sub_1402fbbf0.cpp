@@ -9,7 +9,7 @@ struct Struct_1402fbbf0_self {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* buckets;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -28,8 +28,8 @@ extern "C" void sub_1402fbbf0(Struct_1402fbbf0_self* self) {
     if (self->unk08 != 0) {
         unsigned int bucketIndex = 0;  // src: GUESS (medium) loop counter over bucket array
         do {
-            while (((void**)self->unk10)[bucketIndex] != nullptr) {
-                void** buckets = (void**)self->unk10;  // src: GUESS (medium) bucket head array at +0x10
+            while (((void**)self->buckets)[bucketIndex] != nullptr) {
+                void** buckets = (void**)self->buckets;  // src: GUESS (medium) bucket head array at +0x10
                 Struct_1402fbbf0_node* node = (Struct_1402fbbf0_node*)buckets[bucketIndex];  // src: GUESS (medium) popped list node
                 buckets[bucketIndex] = node->unk00;
                 void** vtbl = *(void***)self;  // src: GUESS (high) vtable pointer of self

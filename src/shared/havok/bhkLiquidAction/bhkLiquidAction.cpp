@@ -67,7 +67,7 @@ namespace {
 // Struct_1410bdfe0_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bdfe0_other {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int layer;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410bdfe0_other) == 0x50, "Struct_1410bdfe0_other layout");
 }
@@ -159,7 +159,7 @@ namespace {
 struct Struct_1410bdfe0_e {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bdfe0_e) == 0x18, "Struct_1410bdfe0_e layout");
 }
@@ -172,7 +172,7 @@ struct Struct_1410bdfe0_data {
     void* unk18;                        // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x1C];
-    Struct_1410bdfe0_pts* unk40;  // 40
+    Struct_1410bdfe0_pts* pts;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410bdfe0_data) == 0x48, "Struct_1410bdfe0_data layout");
 }
@@ -428,8 +428,8 @@ namespace {
 // Struct_1410bddf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bddf0_node {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* bucket;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bddf0_node) == 0x18, "Struct_1410bddf0_node layout");
 }
@@ -528,12 +528,12 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
             } else {
                 if ((char*)c->entities[1] != rb || !other)
                     continue;
-                layer = other->unk4C;
+                layer = other->layer;
             }
             layer &= 0x7f;
             if (layer != 1 && layer != 0xd)
                 continue;
-            Struct_1410bdfe0_pts* pts = data->unk40;  // src: GUESS (low)
+            Struct_1410bdfe0_pts* pts = data->pts;  // src: GUESS (low)
             if (!(pts->unk04 > 0))
                 continue;
             int k = data->unk20 - 1;  // src: GUESS (low)
@@ -584,11 +584,11 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
         char* ents = ((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->unk28;  // src: GUESS (low)
         if (ents) {
             Struct_1410bdfe0_e* e = (Struct_1410bdfe0_e*)(ents + (unsigned long long)((((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->unk0C - 1) & hash) * 0x18);  // src: GUESS (low)
-            if (e->unk10) {
+            if (e->next) {
                 for (;;) {
                     if (e->unk00 == key)
                         break;
-                    e = (Struct_1410bdfe0_e*)e->unk10;
+                    e = (Struct_1410bdfe0_e*)e->next;
                     if ((char*)e == ((Struct_1410bdfe0_DAT_1420d2510*)g_bhkLiquidAction_Update_data)->unk18) {
                         e = 0;
                         break;
@@ -803,12 +803,12 @@ unsigned long long* bhkLiquidAction::SetTargetObject(unsigned long long key /* s
     ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hashOut, key);
     if (g_bhkLiquidAction_pScatterEntry_2) {
         node = &((Struct_1410bddf0_node*)g_bhkLiquidAction_pScatterEntry_2)[((unsigned long long)(g_bhkLiquidAction_int - 1) & (unsigned long long)*(unsigned*)&hashOut)];
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != key) {
-                node = (Struct_1410bddf0_node*)node->unk10;
+                node = (Struct_1410bddf0_node*)node->next;
                 if ((void*)node == g_bhkLiquidAction_pScatterEntry) goto miss;
             }
-            bucket = (QW**)node->unk08;
+            bucket = (QW**)node->bucket;
             if (bucket) goto l14;
         }
     }

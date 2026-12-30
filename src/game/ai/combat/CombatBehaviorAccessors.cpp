@@ -19,7 +19,7 @@ namespace {
 // Struct_1408a7e60_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a7e60_threadBlock {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* context;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a7e60_threadBlock) == 0x6A8, "Struct_1408a7e60_threadBlock layout");
 }
@@ -31,7 +31,7 @@ __int64 CombatBehaviorAccessors::GetCombatInventory() {
     SKD_FN(1408a7e60);
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1408a7e60_threadBlock* threadBlock = (Struct_1408a7e60_threadBlock*)tlsSlots[g_tls_index];  // src: GUESS (low)
-    Struct_1408a7e60_ctx* ctx = (Struct_1408a7e60_ctx*)threadBlock->unk6A0;  // src: GUESS (low)
+    Struct_1408a7e60_ctx* ctx = (Struct_1408a7e60_ctx*)threadBlock->context;  // src: GUESS (low)
     __m128i pair = _mm_loadu_si128((const __m128i*)&ctx->unk128);  // src: GUESS (low)
     u64* ptr = (u64*)_mm_cvtsi128_si64(pair);  // src: GUESS (low)
     if (ptr) {

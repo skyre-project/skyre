@@ -17,7 +17,7 @@ namespace {
 // Struct_140e470f0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e470f0_pair {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* valueSlot;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e470f0_pair) == 0x10, "Struct_140e470f0_pair layout");
 }
@@ -59,7 +59,7 @@ L6:;
         // empty slot: fill it directly
         slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;
         slot->unk18 = *(unsigned long long*)pair->unk00;
-        int** valueSlot = (int**)pair->unk08;  // src: GUESS (medium)
+        int** valueSlot = (int**)pair->valueSlot;  // src: GUESS (medium)
         result = *valueSlot;
         if (result) {
             ++*result;
@@ -85,7 +85,7 @@ L6:;
             }
             newSlot->unk20 = (unsigned long long)value;
             slot->unk18 = *(unsigned long long*)pair->unk00;
-            int** valueSlot2 = (int**)pair->unk08;  // src: GUESS (medium)
+            int** valueSlot2 = (int**)pair->valueSlot;  // src: GUESS (medium)
             if (*valueSlot2)
                 ++**valueSlot2;
             unsigned long long oldValue = slot->unk20;  // src: GUESS (medium)
@@ -112,7 +112,7 @@ L6:;
             newSlot->unk20 = (unsigned long long)value;
             *link = probe;
             slot->unk18 = *(unsigned long long*)pair->unk00;
-            int** valueSlot3 = (int**)pair->unk08;  // src: GUESS (medium)
+            int** valueSlot3 = (int**)pair->valueSlot;  // src: GUESS (medium)
             if (*valueSlot3)
                 ++**valueSlot3;
             unsigned long long oldValue = slot->unk20;  // src: GUESS (medium)

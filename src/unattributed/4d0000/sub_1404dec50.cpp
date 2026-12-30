@@ -22,7 +22,7 @@ struct Struct_1404dec50_arr {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404dec50_arr) == 0x14, "Struct_1404dec50_arr layout");
 }
@@ -49,7 +49,7 @@ extern "C" unsigned sub_1404dec50(void** arrayRef /* src: GUESS (medium) */, Str
     {
         Struct_1404dec50_arr* arr = (Struct_1404dec50_arr*)*arrayRef;  // src: GUESS (medium) BSTArray owner
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (high) index of matching entry
-        unsigned entryCount = arr->unk10;  // src: GUESS (high) used-entry count
+        unsigned entryCount = arr->entryCount;  // src: GUESS (high) used-entry count
         unsigned scanIdx = 0;  // src: GUESS (high) scan index
         if (entryCount) {
             do {
@@ -60,7 +60,7 @@ extern "C" unsigned sub_1404dec50(void** arrayRef /* src: GUESS (medium) */, Str
         }
         if (foundIdx == 0xFFFFFFFF) {
             AllocF allocFunctor(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)arr);  // src: GUESS (medium) allocator functor for grow
-            unsigned slotIdx = BSTArrayBase_AddUninitialized(&arr->unk10, &allocFunctor, arr->unk08, 8);  // src: GUESS (medium) index of inserted slot
+            unsigned slotIdx = BSTArrayBase_AddUninitialized(&arr->entryCount, &allocFunctor, arr->unk08, 8);  // src: GUESS (medium) index of inserted slot
             if (slotIdx != 0xFFFFFFFF) {
                 *(char**)(*(char**)arr + 8 * (size_t)slotIdx) = refObj;
                 if (refObj) _InterlockedIncrement((long*)(refObj + 8));

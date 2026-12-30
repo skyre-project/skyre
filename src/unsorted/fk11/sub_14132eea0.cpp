@@ -37,7 +37,7 @@ namespace {
 // Struct_14132eea0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132eea0_inner {
     unsigned char _pad_0[0xE8];
-    void* unkE8;  // E8
+    void* defStr;  // E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132eea0_inner) == 0xF0, "Struct_14132eea0_inner layout");
 }
@@ -47,7 +47,7 @@ namespace {
 struct Struct_14132eea0_a2 {
     Struct_14132eea0_unk00_el* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14132eea0_a2) == 0x18, "Struct_14132eea0_a2 layout");
@@ -158,10 +158,10 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent
             ctx.flagWord = 0x101;
         }
 
-        unsigned int count = request->unk10;
+        unsigned int count = request->count;
         char* cur = count ? (char*)request->unk00 : nullptr;
         while (true) {
-            unsigned int n = request->unk10;
+            unsigned int n = request->count;
             char* end = n ? ((char*)(request->unk00)[(unsigned long long)n].unk00) : nullptr;
             if (cur == end)
                 break;
@@ -233,7 +233,7 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent
         }
 
         Struct_14132eea0_inner* inner = (Struct_14132eea0_inner*)agent->bethesdaPlatform;
-        const char* defStr = (const char*)inner->unkE8;
+        const char* defStr = (const char*)inner->defStr;
         if (!defStr)
             defStr = str_Empty_19;
 

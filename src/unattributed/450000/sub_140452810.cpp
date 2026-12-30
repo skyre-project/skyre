@@ -8,7 +8,7 @@ namespace {
 struct Struct_140452810_recordsA {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140452810_recordsA) == 0x18, "Struct_140452810_recordsA layout");
@@ -32,8 +32,8 @@ struct RelRef {
 }
 
 extern "C" char sub_140452810(Struct_140452810_recordsA* recordsA /* src: GUESS (low) */, Struct_140452810_recordsA* recordsB /* src: GUESS (low) */) {
-    unsigned count = recordsA->unk10;  // src: GUESS (medium)
-    if (recordsB->unk10 != count)
+    unsigned count = recordsA->count;  // src: GUESS (medium)
+    if (recordsB->count != count)
         return 0;
     char ok = 1;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)

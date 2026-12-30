@@ -79,8 +79,8 @@ struct Struct_1401a0450_entry {
     unsigned char _pad_0[0xA0];
     unsigned char unkA0;  // A0
     unsigned char _pad_A1[0x3];
-    short unkA4;                        // A4
-    short unkA6;                        // A6
+    short gridX;                        // A4  src: GUESS (low)
+    short gridY;                        // A6  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a0450_entry) == 0xA8, "Struct_1401a0450_entry layout");
 }
@@ -234,7 +234,7 @@ namespace {
 // Struct_1401a71c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a71c0_self {
     unsigned char _pad_0[0x148];
-    void* unk148;  // 148
+    void* cached;  // 148  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a71c0_self) == 0x150, "Struct_1401a71c0_self layout");
 }
@@ -262,9 +262,9 @@ extern "C" void ExteriorCellLoader_QueueCellLoad_a1b90(char* self, TESForm* cell
 namespace {
 // Struct_1401a9160_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a9160_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* ownerRef;                        // 00  src: GUESS (low)
+    void* arrayData;                        // 08  src: GUESS (low)
+    void* nextNode;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a9160_node) == 0x18, "Struct_1401a9160_node layout");
 }
@@ -299,7 +299,7 @@ struct Struct_1401aa050_childRef {
     unsigned char _pad_0[0xF4];
     char unkF4;  // F4
     unsigned char _pad_F5[0x65];
-    unsigned short unk15A;  // 15A
+    unsigned short count;  // 15A  src: GUESS (low)
     unsigned char _pad_15C[0x4];
 };
 static_assert(sizeof(Struct_1401aa050_childRef) == 0x160, "Struct_1401aa050_childRef layout");
@@ -366,9 +366,9 @@ void TES::InitGridCells(Struct_1401a0450* pos__p, unsigned char flag /* src: GUE
         entry = (Struct_1401a0450_entry*)this->worldSpace;
     }
     if (entry && (entry->unkA0 & 0x40)) {
-        gridX = entry->unkA4;
+        gridX = entry->gridX;
         this->currentGridX = gridX;
-        gridY = entry->unkA6;
+        gridY = entry->gridY;
         this->currentGridY = gridY;
         goto LABEL_12;
     }
@@ -1132,7 +1132,7 @@ void* TES::GetThreadLocalSingleton(void* context__p, TESWorldSpace* cached /* sr
     Opaque_1401a71c0_context* context /* src: GUESS (low) */ = (Opaque_1401a71c0_context*)context__p;
     if (cached)
         return TESWorldSpace_GetMapNameForLocation(cached, context);  // retail tail jmp: rdx = context untouched
-    cached = (TESWorldSpace*)self->unk148;
+    cached = (TESWorldSpace*)self->cached;
     if (cached)
         return TESWorldSpace_GetMapNameForLocation(cached, context);  // retail tail jmp: rdx = context untouched
     // gs:[0x58] is the TLS array; index by the per-module TLS slot to reach this thread's block
@@ -1199,21 +1199,21 @@ long long TES::CleanupTemporaryParticleCache() {
     void** nextNode = 0;  // src: GUESS (medium)
     if (node) {
         do {
-            nextNode = (void**)node->unk10;
-            NiRefObject* ownerRef = (NiRefObject*)node->unk00;  // src: GUESS (medium)
+            nextNode = (void**)node->nextNode;
+            NiRefObject* ownerRef = (NiRefObject*)node->ownerRef;  // src: GUESS (medium)
             if (ownerRef) {
-                node->unk00 = 0;
+                node->ownerRef = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&ownerRef->_refCount, -1) == 1)
                     ownerRef->DeleteThis();
             }
-            char* arrayData = (char*)node->unk08;  // src: GUESS (medium)
+            char* arrayData = (char*)node->arrayData;  // src: GUESS (medium)
             if (arrayData) {
                 char* arrayHeader = arrayData - 8;  // src: GUESS (medium)
                 CRT_EHVectorDestructorIterator(arrayData, 8, *(unsigned long long*)arrayHeader, (void (*)(void*))NiSmartPointerRelease);
                 unsigned long long count = *(unsigned long long*)arrayHeader;  // src: GUESS (medium)
                 operator_delete_array_sized(arrayHeader, 8 + count * 8);
             }
-            NiRefObject* ownerRef2 = (NiRefObject*)node->unk00;  // src: GUESS (medium)
+            NiRefObject* ownerRef2 = (NiRefObject*)node->ownerRef;  // src: GUESS (medium)
             if (ownerRef2 && _InterlockedExchangeAdd((volatile long*)&ownerRef2->_refCount, -1) == 1)
                 ownerRef2->DeleteThis();
             result = ((long long (*)(void*, unsigned long long))&operator_delete_sized)(node, 0x18);
@@ -1242,7 +1242,7 @@ unsigned int TES::RangedNodeVisibilityChangedCB(void* node__p, unsigned char inc
                 // Hidden entries are skipped unless the caller asked for them.
                 if (!includeHidden && (childRef->unkF4 & 1))
                     continue;
-                count = childRef->unk15A;
+                count = childRef->count;
             } else {
                 Opaque_1401aa050_subNode* subNode = (Opaque_1401aa050_subNode*)(*(char* (**)(char*))(*(char**)child + 0x18))(child);  // src: GUESS (medium)
                 count = sub_1401aa050((Struct_1401aa050_node*)subNode, includeHidden);

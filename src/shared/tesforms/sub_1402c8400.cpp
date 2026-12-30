@@ -14,7 +14,7 @@ struct Struct_1402c8400_self {
     unsigned char _pad_0[0x94];
     unsigned int unk94;  // 94
     unsigned char _pad_98[0x18];
-    void* unkB0;  // B0
+    void* scatterTable;  // B0  src: GUESS (low)
     unsigned char _pad_B8[0x68];
     unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
 };
@@ -87,7 +87,7 @@ extern "C" void sub_1402c8400(Struct_1402c8400_self* self /* src: GUESS (medium)
     // scan for the first entry with a non-null next link
     Entry* cursor = nullptr;  // src: GUESS (medium)
     Entry* rangeEnd = nullptr;  // src: GUESS (medium)
-    Entry* scatterTable = (Entry*)self->unkB0;  // src: GUESS (medium)
+    Entry* scatterTable = (Entry*)self->scatterTable;  // src: GUESS (medium)
     if (scatterTable) {
         rangeEnd = scatterTable + self->unk94;
         bool found = false;  // src: GUESS (medium)

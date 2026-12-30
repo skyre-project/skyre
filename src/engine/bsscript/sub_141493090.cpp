@@ -19,9 +19,9 @@ namespace {
 // Struct_141493090_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141493090_node {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int nextHeader;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
     void* unk30;  // 30
 };
@@ -69,10 +69,10 @@ extern "C" unsigned sub_141493090(Struct_141492010* node /* src: GUESS (medium) 
                 Struct_141493090_node* nextNode = (Struct_141493090_node*)node->unk10;  // src: GUESS (medium)
                 long long localIndex = ((char*)matchEntry - (char*)&((unsigned long long*)node->unk30)[(node->unk20 >> 2) & 0x3F]) >> 4;  // src: GUESS (medium)
                 while (nextNode) {
-                    unsigned nextHeader = nextNode->unk20;  // src: GUESS (medium)
+                    unsigned nextHeader = nextNode->nextHeader;  // src: GUESS (medium)
                     if ((nextHeader & 3) != 3)
                         break;
-                    nextNode = (Struct_141493090_node*)nextNode->unk10;
+                    nextNode = (Struct_141493090_node*)nextNode->next;
                     entriesBefore += (nextHeader >> 8) & 0x3FF;
                 }
                 result = entriesBefore + localIndex;

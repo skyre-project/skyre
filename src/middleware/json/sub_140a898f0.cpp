@@ -19,7 +19,7 @@ namespace {
 struct Struct_140a898f0_a1 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
 };
@@ -47,10 +47,10 @@ extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 extern "C" unsigned long long sub_140a898f0(Struct_140a898f0_a1* self /* src: GUESS (high) */, Struct_140a898f0_a2* rec /* src: GUESS (medium) */) {
     Struct_140a898f0_a1* map = self;
     Struct_140a898f0_a2* record = rec;
-    u64 cap = map->unk10;
+    u64 cap = map->capacity;
     if (cap <= (u64)map->unk20 + 1) {
         DequeMapGrow(map, 1);
-        cap = map->unk10;
+        cap = map->capacity;
     }
     map->unk18 &= cap - 1;
     u64 off = 8 * ((cap - 1) & ((u64)map->unk18 + (u64)map->unk20));

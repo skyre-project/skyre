@@ -54,7 +54,7 @@ namespace {
 struct Struct_14045c9f0_freeSlot {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    long long unk10;                    // 10
+    long long nxt;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045c9f0_freeSlot) == 0x18, "Struct_14045c9f0_freeSlot layout");
 }
@@ -126,7 +126,7 @@ extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS
                         BSFixedString_ctor_b1040(freeSlot, key);
                         ret = (long long*)(*value);
                         freeSlot->unk08 = ret;
-                        freeSlot->unk10 = nxt;
+                        freeSlot->nxt = nxt;
                         ((Struct_14045c9f0_slot_b*)slot)->unk10 = (long long)freeSlot;
                     } else {
                         // occupant is displaced: move it to the free slot, then reuse slot for the new key
@@ -140,7 +140,7 @@ extern "C" unsigned long long sub_14045c9f0(Struct_14045c9f0* self /* src: GUESS
                         ((unsigned*)freeSlot)[1] = slotWord;
                         ((unsigned*)freeSlot)[2] = (int)slotPayload;
                         ((unsigned*)freeSlot)[3] = slotExtra;
-                        freeSlot->unk10 = ((Struct_14045c9f0_slot_b*)slot)->unk10;
+                        freeSlot->nxt = ((Struct_14045c9f0_slot_b*)slot)->unk10;
                         ((Struct_14045c9f0_squatterHome*)squatterHome)->unk10 = (long long)freeSlot;
                         long long sentinel = self->unk10;  // src: GUESS (medium) list terminator
                         BSFixedString_ctor_b1040(slot, key);

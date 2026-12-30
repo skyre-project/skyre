@@ -36,12 +36,12 @@ struct Struct_1411b22e0_state {
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x1C];
     void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* refArray;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int refCount;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* holderA;                        // 58  src: GUESS (low)
+    void* holderB;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b22e0_state) == 0x68, "Struct_1411b22e0_state layout");
 }
@@ -93,9 +93,9 @@ void MoviePlaybackEntry::Shutdown() {
                 BSRefCountedObject_DecRefAndFree(BSGraphics_gRenderer, (void*)handle);
         }
         state->unk38 = 0;
-        char** refArray = (char**)state->unk40;  // src: GUESS (medium) refcounted object array
+        char** refArray = (char**)state->refArray;  // src: GUESS (medium) refcounted object array
         if (refArray) {
-            unsigned refCount = state->unk50;  // src: GUESS (medium) element count
+            unsigned refCount = state->refCount;  // src: GUESS (medium) element count
             if (refCount) {
                 unsigned remaining = refCount;  // src: GUESS (high) loop counter
                 do {
@@ -107,22 +107,22 @@ void MoviePlaybackEntry::Shutdown() {
                     --remaining;
                 } while (remaining);
             }
-            BSTArrayHeapAllocator_Deallocate(&state->unk40);
-            state->unk50 = 0;
+            BSTArrayHeapAllocator_Deallocate(&state->refArray);
+            state->refCount = 0;
         }
-        Struct_1411b22e0_holderA* holderA = (Struct_1411b22e0_holderA*)state->unk58;  // src: GUESS (medium) sub-object with 0x68 size
+        Struct_1411b22e0_holderA* holderA = (Struct_1411b22e0_holderA*)state->holderA;  // src: GUESS (medium) sub-object with 0x68 size
         if (holderA) {
             void* inner = holderA->unk08;  // src: GUESS (medium)
             ((void (*)(void*))(*(IUnknown_vtbl**)inner)->Release)(inner);
             operator_delete_sized(holderA, 0x68);
-            state->unk58 = 0;
+            state->holderA = 0;
         }
-        Struct_1411b22e0_holderA* holderB = (Struct_1411b22e0_holderA*)state->unk60;  // src: GUESS (medium) sub-object with 0x80 size
+        Struct_1411b22e0_holderA* holderB = (Struct_1411b22e0_holderA*)state->holderB;  // src: GUESS (medium) sub-object with 0x80 size
         if (holderB) {
             void* inner = holderB->unk08;  // src: GUESS (medium)
             ((void (*)(void*))(*(IUnknown_vtbl**)inner)->Release)(inner);
             operator_delete_sized(holderB, 0x80);
-            state->unk60 = 0;
+            state->holderB = 0;
         }
         // Run the one-time init guard unless it is already complete (value 2).
         if (MemoryManager_Instance_uiinitFence != 2)

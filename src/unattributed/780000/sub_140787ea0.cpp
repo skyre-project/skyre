@@ -29,9 +29,9 @@ namespace {
 // Struct_140787ea0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140787ea0_container {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entryCursor;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140787ea0_container) == 0x20, "Struct_140787ea0_container layout");
@@ -40,9 +40,9 @@ static_assert(sizeof(Struct_140787ea0_container) == 0x20, "Struct_140787ea0_cont
 extern "C" __int64 sub_14078aad0(void* ctx /* src: GUESS (low) */, void* owner /* src: GUESS (low) */, float scale /* src: GUESS (low) */, void* container /* src: GUESS (low) */, char flags /* src: GUESS (low) */);
 
 extern "C" __int64 sub_140787ea0(ProcessLists* ctx /* src: GUESS (low) */, Opaque_140787ea0_owner* owner /* src: GUESS (low) */, float scale /* src: GUESS (low) */, Struct_140787ea0_container* container /* src: GUESS (medium) */, char flags /* src: GUESS (low) */) {
-    char** entryCursor = (char**)container->unk08;  // src: GUESS (medium)
+    char** entryCursor = (char**)container->entryCursor;  // src: GUESS (medium)
     if (entryCursor) {
-        unsigned entryCount = container->unk18;  // src: GUESS (medium)
+        unsigned entryCount = container->entryCount;  // src: GUESS (medium)
         if (entryCount) {
             u64 entriesLeft = entryCount;  // src: GUESS (medium)
             do {
@@ -56,7 +56,7 @@ extern "C" __int64 sub_140787ea0(ProcessLists* ctx /* src: GUESS (low) */, Opaqu
                 --entriesLeft;
             } while (entriesLeft);
         }
-        container->unk18 = 0;
+        container->entryCount = 0;
     }
     Struct_140787ea0_containerRef* containerRef = (Struct_140787ea0_containerRef*)container;  // src: GUESS (low)
     return sub_14078aad0(ctx, owner, scale, &containerRef, flags);

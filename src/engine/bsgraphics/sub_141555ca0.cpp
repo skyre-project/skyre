@@ -23,7 +23,7 @@ struct Struct_141555ca0_item {
     unsigned char _pad_1E[0xA];
     void* unk28;  // 28
     unsigned char _pad_30[0x10];
-    unsigned int unk40;  // 40
+    unsigned int slotIndex;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_141555ca0_item) == 0x48, "Struct_141555ca0_item layout");
@@ -59,7 +59,7 @@ extern "C" void* sub_141555ca0() {
         if (!node)
             return node;
         item = (Struct_141555ca0_item*)*node;
-        slotIndex = item->unk40;
+        slotIndex = item->slotIndex;
         slot = (Ent*)g_BSRenderPass_DrainPendingRenderPtrs_data + slotIndex;
         threadId = GetCurrentThreadId();
         _mm_lfence();

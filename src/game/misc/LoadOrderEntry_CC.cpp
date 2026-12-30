@@ -82,7 +82,7 @@ struct Struct_141620550_str;
 namespace {
 // Struct_141620550_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141620550_str {
-    Struct_141620550_str* unk00;  // 00
+    Struct_141620550_str* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -148,6 +148,6 @@ const char* LoadOrderEntry_CC::GetInnerName() {
     SKD_FN(141620550);
     Struct_141620550_str* str = (Struct_141620550_str*)&this->unk70->unk58;
     if (str->unk18 >= 0x10)
-        str = str->unk00;
+        str = str->next;
     return (char*)str;
 }

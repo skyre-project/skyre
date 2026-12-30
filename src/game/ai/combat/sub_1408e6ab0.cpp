@@ -41,7 +41,7 @@ namespace {
 struct Struct_1408e6ab0_src {
     Struct_1408e6ab0_src_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1408e6ab0_src) == 0x18, "Struct_1408e6ab0_src layout");
@@ -64,7 +64,7 @@ struct Fn {
 }
 
 extern "C" char sub_1408e6ab0(Struct_1408e6ab0_src* src /* src: GUESS (medium) */, clib::BSTArray<void>* dst /* src: GUESS (medium) */) {
-    unsigned count = src->unk10;  // src: GUESS (medium)
+    unsigned count = src->count;  // src: GUESS (medium)
     if (dst->size >= count) {
         unsigned i = 0;  // src: GUESS (medium)
         if (count) {
@@ -78,7 +78,7 @@ extern "C" char sub_1408e6ab0(Struct_1408e6ab0_src* src /* src: GUESS (medium) *
                     dstRec->unk38 = srcRec->unk38;
                     ++srcRec;
                 } while ((char*)srcRec != srcEnd);
-                count = src->unk10;
+                count = src->count;
             }
         }
         BSTArray_SetSize_e8a90(dst, count);
@@ -93,7 +93,7 @@ extern "C" char sub_1408e6ab0(Struct_1408e6ab0_src* src /* src: GUESS (medium) *
     }
     unsigned dstSize = dst->size;  // src: GUESS (medium)
     unsigned j = 0;  // src: GUESS (medium)
-    unsigned srcCount = src->unk10;  // src: GUESS (medium)
+    unsigned srcCount = src->count;  // src: GUESS (medium)
     if (!srcCount)
         return 1;
     char* srcEnd2 = (char*)src->unk00 + ((unsigned long long)srcCount << 6);  // src: GUESS (medium)

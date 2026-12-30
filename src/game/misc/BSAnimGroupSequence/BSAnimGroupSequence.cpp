@@ -58,7 +58,7 @@ namespace {
 // Struct_1402205f0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402205f0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* text;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402205f0_entry) == 0x10, "Struct_1402205f0_entry layout");
 }
@@ -362,7 +362,7 @@ bool BSAnimGroupSequence::PlaySounds(NiControllerSequence* self, TESObjectREFR* 
             Struct_1402205f0_entry* entry = (Struct_1402205f0_entry*)*(char**)&textKeys->keys;  // src: GUESS (medium)
             if ((unsigned)remaining != 0) {
                 do {
-                    Struct_1402205f0_text* text = (Struct_1402205f0_text*)entry->unk08;
+                    Struct_1402205f0_text* text = (Struct_1402205f0_text*)entry->text;
                     if (text) {
                         float time = *(float*)entry;  // src: GUESS (medium)
                         bool fire = false;

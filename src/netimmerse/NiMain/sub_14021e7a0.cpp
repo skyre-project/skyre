@@ -11,7 +11,7 @@ struct Struct_14021e7a0_node {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14021e7a0_node) == 0x128, "Struct_14021e7a0_node layout");
@@ -25,7 +25,7 @@ extern "C" unsigned long long sub_14021e7a0(long long* obj /* src: GUESS (medium
     if (leafResult != nullptr) return DoAdjustSkinComplexion_call(ctx, leafResult);
     Struct_14021e7a0_node* node = (Struct_14021e7a0_node*)((VFq)((long long*)*obj)[3])(obj);  // src: GUESS (medium) (vtable slot 3 returns child node)
     if (node == 0) return 0;
-    unsigned short childCount = node->unk122;  // src: GUESS (medium) (count at +0x122)
+    unsigned short childCount = node->childCount;  // src: GUESS (medium) (count at +0x122)
     unsigned long long lastResult = ret, childOffset = ret, idx = ret;  // src: GUESS (medium) (loop state)
     if (childCount != 0) {
         unsigned nextIdx;  // src: GUESS (medium) (next loop index)

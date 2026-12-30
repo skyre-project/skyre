@@ -47,18 +47,18 @@ namespace {
 // Struct_140e5e100_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5e100_elem {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int fontIndex;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk28;                 // 28
+    unsigned int glyphCount;                 // 28  src: GUESS (low)
     unsigned char unk2C;                // 2C
     unsigned char _pad_2D[0x3];
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
+    unsigned int firstStatistic;                 // 30  src: GUESS (low)
+    unsigned int secondStatistic;                 // 34  src: GUESS (low)
+    unsigned int thirdStatistic;                 // 38  src: GUESS (low)
+    unsigned int fourthStatistic;                 // 3C  src: GUESS (low)
+    unsigned int fifthStatistic;                 // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5e100_elem) == 0x44, "Struct_140e5e100_elem layout");
 }
@@ -492,7 +492,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
                 Struct_140e5e100_elem* elem = (Struct_140e5e100_elem*)((Struct_140e5e100_arr4_el*)(*(uint64_t*)arr4))[offsetIdx].unk00;
                 uint32_t fontIndex;
                 ReadVal(text, fontIndex);
-                elem->unk10 = fontIndex;
+                elem->fontIndex = fontIndex;
 
                 uint32_t nameLength;
                 ReadVal(text, nameLength);
@@ -520,7 +520,7 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
 
                 uint32_t glyphCount;
                 ReadVal(text, glyphCount);
-                elem->unk28 = glyphCount;
+                elem->glyphCount = glyphCount;
 
                 uint8_t wasEmbedded;
                 ReadVal(text, wasEmbedded);
@@ -528,23 +528,23 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
 
                 uint32_t firstStatistic;
                 ReadVal(text, firstStatistic);
-                elem->unk30 = firstStatistic;
+                elem->firstStatistic = firstStatistic;
 
                 uint32_t secondStatistic;
                 ReadVal(text, secondStatistic);
-                elem->unk34 = secondStatistic;
+                elem->secondStatistic = secondStatistic;
 
                 uint32_t thirdStatistic;
                 ReadVal(text, thirdStatistic);
-                elem->unk38 = thirdStatistic;
+                elem->thirdStatistic = thirdStatistic;
 
                 uint32_t fourthStatistic;
                 ReadVal(text, fourthStatistic);
-                elem->unk3C = fourthStatistic;
+                elem->fourthStatistic = fourthStatistic;
 
                 uint32_t fifthStatistic;
                 ReadVal(text, fifthStatistic);
-                elem->unk40 = fifthStatistic;
+                elem->fifthStatistic = fifthStatistic;
 
                 offsetIdx = ++idx;
             } while ((uint64_t)idx < self->unk128);

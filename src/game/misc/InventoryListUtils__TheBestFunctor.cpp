@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140942090_unk00) == 0x10, "Struct_140942090_unk00 la
 namespace {
 // Struct_140942090_bestRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140942090_bestRef {
-    void* unk00;  // 00
+    void* best;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140942090_bestRef) == 0x8, "Struct_140942090_bestRef layout");
 }
@@ -61,8 +61,8 @@ void InventoryListUtils__TheBestFunctor::StoreBest(void* bestRef__p, StandardIte
     int bestSub = 0;  // src: GUESS (medium) (secondary key of best entry)
     int candidateSub = 0;  // src: GUESS (medium) (secondary key of candidate)
 
-    if (bestRef->unk00) {
-        InventoryEntryData* bestEntry = (InventoryEntryData*)*(char***)&((Struct_140942090_unk00*)bestRef->unk00)->unk08;  // src: GUESS (medium) (entry held by best slot)
+    if (bestRef->best) {
+        InventoryEntryData* bestEntry = (InventoryEntryData*)*(char***)&((Struct_140942090_unk00*)bestRef->best)->unk08;  // src: GUESS (medium) (entry held by best slot)
         if (bestEntry) {
             uint8_t formType = bestEntry->object->formType;  // src: GUESS (medium) (form type byte)
             int rounded;  // src: GUESS (medium) (rounded value)
@@ -116,13 +116,13 @@ void InventoryListUtils__TheBestFunctor::StoreBest(void* bestRef__p, StandardIte
     }
 
     bool isBetter = (bestValue < candidateValue) || (bestValue == candidateValue && bestSub < candidateSub);  // src: GUESS (medium) (strict ordering)
-    if ((bestValue == candidateValue && bestSub == candidateSub && bestRef->unk00 && (ItemList_Item_GetFilterFlag(bestRef->unk00) & 0xFFC00) != 0 && (ItemList_Item_GetFilterFlag(candidate) & 0xFFC00) == 0) || isBetter) {
-        Struct_140942090* prevBest = (Struct_140942090*)bestRef->unk00;  // src: GUESS (medium) (entry being replaced)
+    if ((bestValue == candidateValue && bestSub == candidateSub && bestRef->best && (ItemList_Item_GetFilterFlag(bestRef->best) & 0xFFC00) != 0 && (ItemList_Item_GetFilterFlag(candidate) & 0xFFC00) == 0) || isBetter) {
+        Struct_140942090* prevBest = (Struct_140942090*)bestRef->best;  // src: GUESS (medium) (entry being replaced)
         if (prevBest) {
             GFxValue flagValue(false);  // src: GUESS (medium) (bestInClass flag sent to UI)
             char resolve = ((prevBest->unk20 & 0x8F) == 8);  // src: GUESS (low) (flag bits check)
             GFxValue_ObjectInterface_SetMember(prevBest->unk18, prevBest->unk28, "bestInClass", &flagValue, resolve);
         }
-        bestRef->unk00 = candidate;
+        bestRef->best = candidate;
     }
 }

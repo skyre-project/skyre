@@ -26,7 +26,7 @@ struct Struct_14024c340_childHost {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14024c340_childHost) == 0x128, "Struct_14024c340_childHost layout");
@@ -56,7 +56,7 @@ extern "C" void* sub_14024c340(BSFadeNode* self /* src: GUESS (low) */, BSFadeNo
     }
     Struct_14024c340_childHost* childHost = (Struct_14024c340_childHost*)((void* (*)(void*))(*(const BSFadeNode_vtbl**)self)->AsNode)(self);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (childHost != nullptr) {
-        unsigned short childCount = childHost->unk122;  // src: GUESS (medium)
+        unsigned short childCount = childHost->childCount;  // src: GUESS (medium)
         unsigned long long resultAcc = 0;  // src: GUESS (low)
         u64 byteOff = 0;  // src: GUESS (low)
         unsigned int idx = 0;  // src: GUESS (medium)

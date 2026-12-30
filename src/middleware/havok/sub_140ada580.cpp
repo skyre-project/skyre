@@ -201,7 +201,7 @@ namespace {
 // Struct_140ada580_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ada580_v16 {
     unsigned char _pad_0[0x50];
-    Struct_140ada580_v20* unk50;        // 50
+    Struct_140ada580_v20* setup;        // 50  src: GUESS (low)
     Struct_140ada580_v17* unk58;        // 58
     unsigned char _pad_60[0x8];
     Struct_140ada580_v19* unk68;  // 68
@@ -283,7 +283,7 @@ struct Struct_140ada580_v53 {
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
     void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* jobTable;                        // 48  src: GUESS (low)
     void* unk50;                        // 50
     long long unk58;                    // 58
     long long unk60;                    // 60
@@ -382,7 +382,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                 Struct_140ada580_v17* unk58 = scannedCharacter->unk58;
                 bool take = false;
                 if (unk58) {
-                    Struct_140ada580_v18* unk50 = (Struct_140ada580_v18*)scannedCharacter->unk50;
+                    Struct_140ada580_v18* unk50 = (Struct_140ada580_v18*)scannedCharacter->setup;
                     if (unk50->unk20 && unk58->unk12C) {
                         Struct_140ada580_w* w = unk50->unk40;
                         if (w->unk98->unk38 == 0) {
@@ -390,7 +390,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                         } else {
                             Struct_140ada580_v19* unk68 = scannedCharacter->unk68;
                             if (!unk68) {
-                                Struct_140ada580_v20* setup = scannedCharacter->unk50;
+                                Struct_140ada580_v20* setup = scannedCharacter->setup;
                                 unk68 = (Struct_140ada580_v19*)(setup ? setup->unk38 : 0);
                             }
                             if (unk68->unk18) take = true;
@@ -544,7 +544,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                     jobData->unk20 = unk20;
                     *(long long*)&jobData->unk30 = unk20;
                     int unk38 = jobData->unk38;
-                    jobData->unk48 = jobTable;
+                    jobData->jobTable = jobTable;
                     jobData->unk50 = unk50;
                     jobData->unk78 = -1;
                     jobData->unk40 = unk40;

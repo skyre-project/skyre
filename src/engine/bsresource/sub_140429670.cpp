@@ -51,9 +51,9 @@ namespace {
 // Struct_140429670_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140429670_obj {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int refc;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* info;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140429670_obj) == 0x30, "Struct_140429670_obj layout");
 }
@@ -94,9 +94,9 @@ extern "C" long long sub_140429670(Struct_140429670_self* self /* src: GUESS (me
         if (entry && (char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_2bbb0_pEntry) {
             if (((entry->unk0C & 0x70000000u) - 0x30000000u & 0xEFFFFFFFu) == 0) {
                 Struct_140429670_obj* obj = (Struct_140429670_obj*)((char**)self->unk00)[(unsigned long long)idx];  // src: GUESS (medium) entry object
-                _InterlockedIncrement((volatile long*)&obj->unk0C);
+                _InterlockedIncrement((volatile long*)&obj->refc);
                 Struct_1404294b0* buf = (Struct_1404294b0*)(*outBuf);  // src: GUESS (medium) output text buffer
-                Struct_140429670_info* info = (Struct_140429670_info*)obj->unk28;  // src: GUESS (medium) attached info record
+                Struct_140429670_info* info = (Struct_140429670_info*)obj->info;  // src: GUESS (medium) attached info record
                 if (info)
                     _InterlockedIncrement((volatile long*)info);
                 crt_sprintf_s_18990((char*)buf, 0x208u, "\t%3d\t%s\r\n", info->unk00 - 1, (const char*)info->fileName);
@@ -104,16 +104,16 @@ extern "C" long long sub_140429670(Struct_140429670_self* self /* src: GUESS (me
                 BSFaceGenDB_TRI_TriData_Release((BSResourceEntryRecord*)info);
                 if (obj) {
                     Struct_140429670_mgr* mgr = (Struct_140429670_mgr*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (medium) global manager, used as base
-                    unsigned refc = obj->unk0C;  // src: GUESS (medium) object refcount word
+                    unsigned refc = obj->refc;  // src: GUESS (medium) object refcount word
                     unsigned prevRc;  // src: GUESS (medium) value before last CAS
                     do {
                         for (;;) {
                             prevRc = refc;
                             if (refc == 0x30000001u) break;
-                            refc = _InterlockedCompareExchange((volatile long*)&obj->unk0C, refc - 1, refc);
+                            refc = _InterlockedCompareExchange((volatile long*)&obj->refc, refc - 1, refc);
                             if (refc == prevRc) goto next;
                         }
-                        refc = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000L, 0x30000001L);
+                        refc = _InterlockedCompareExchange((volatile long*)&obj->refc, 0x40000000L, 0x30000001L);
                     } while (refc != 0x30000001u);
                     BSResource_EntryQueue_Push_2ee60(&mgr->unk1F8, obj, mgr->unk228 + 1);
                 }

@@ -12,7 +12,7 @@ struct Struct_14105c720_self {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
     unsigned int unk20;                 // 20
-    int unk24;                          // 24
+    int capacityFlags;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105c720_self) == 0x28, "Struct_14105c720_self layout");
 }
@@ -21,7 +21,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" long long sub_14105c720(Struct_14105c720_self* self /* src: GUESS (high) */) {
     self->unk20 = 0;
-    int capacityFlags = self->unk24;  // src: GUESS (medium) low 30 bits hold capacity, sign bit set means not owned
+    int capacityFlags = self->capacityFlags;  // src: GUESS (medium) low 30 bits hold capacity, sign bit set means not owned
     s64 freeStatus;  // src: GUESS (low) return value of the allocator free call
     if (capacityFlags >= 0) {
         unsigned int byteSize = (unsigned int)(capacityFlags & 0x3fffffff) * 8u;  // src: GUESS (medium) 8 bytes per element
@@ -33,6 +33,6 @@ extern "C" long long sub_14105c720(Struct_14105c720_self* self /* src: GUESS (hi
         }
     }
     self->unk18 = 0;
-    self->unk24 = 0x80000000u;
+    self->capacityFlags = 0x80000000u;
     return freeStatus;  // src: GUESS (low)
 }

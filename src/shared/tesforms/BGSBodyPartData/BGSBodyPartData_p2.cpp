@@ -259,7 +259,7 @@ struct Struct_14038bf90_hold {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14038bf90_hold) == 0x128, "Struct_14038bf90_hold layout");
@@ -518,7 +518,7 @@ unsigned char BGSBodyPartData::UpdateDismemberPartitionValues(NiNode* target /* 
                     if (node == ((void*)root) || !first) break;
                     if (node == target) {
                         if (hold) {
-                            unsigned short cnt = hold->unk122;  // src: GUESS (medium)
+                            unsigned short cnt = hold->count;  // src: GUESS (medium)
                             unsigned idx = 0;  // src: GUESS (medium)
                             if (cnt) {
                                 do {
@@ -552,7 +552,7 @@ unsigned char BGSBodyPartData::UpdateDismemberPartitionValues(NiNode* target /* 
                                         }
                                     }
                                     idx += 2;
-                                } while (idx < hold->unk122);
+                                } while (idx < hold->count);
                             }
                         } else {
                             Struct_14038bf90_owner* owner = (Struct_14038bf90_owner*)(char*)holder->AsGeometry();  // src: GUESS (low)

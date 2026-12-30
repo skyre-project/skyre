@@ -106,7 +106,7 @@ namespace {
 // Struct_140c7a920_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7a920_v17 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -191,11 +191,11 @@ extern "C" void** sub_140c7a920(Struct_140c7a920_a1* bodyA, void** bodyB, void**
     f(&unk20, bodyB, input, &c, &c);
     if (c.done) {
         Struct_140c7a920_v17* monitorStream = (Struct_140c7a920_v17*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140c7a920_v18* timerCommand = (Struct_140c7a920_v18*)monitorStream->unk08;
+        Struct_140c7a920_v18* timerCommand = (Struct_140c7a920_v18*)monitorStream->timerCommand;
         if ((unsigned long long)timerCommand < monitorStream->unk18) {
             timerCommand->unk00 = str_Stchild;
             timerCommand->unk08 = __rdtsc();
-            monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+            monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
         }
         char* startDispatcher = (char*)input[0];
         unk20 = unk00->unk30;

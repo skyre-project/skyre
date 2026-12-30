@@ -10,7 +10,7 @@ struct Struct_1411ae690_crcBytes {
     unsigned char unk00;                // 00
     unsigned char unk01;                // 01
     unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char crc;                // 03  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1411ae690_crcBytes) == 0x8, "Struct_1411ae690_crcBytes layout");
@@ -46,7 +46,7 @@ extern "C" void sub_1411ae690(Struct_141196a30* stream /* src: GUESS (medium) */
         crcBytes->unk00 = crc >> 24;
         crcBytes->unk01 = crc >> 16;
         crcBytes->unk02 = crc >> 8;
-        crcBytes->unk03 = crc;
+        crcBytes->crc = crc;
         png_write_data_a1850((char*)stream, &chunkWord, 4);
     }
 }

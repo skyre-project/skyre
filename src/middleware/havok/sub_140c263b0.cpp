@@ -130,7 +130,7 @@ namespace {
 // Struct_140c263b0_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c263b0_s {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;                // 01
+    unsigned char stride;                // 01  src: GUESS (low)
     unsigned short unk02;               // 02
     unsigned short unk04;               // 04
     unsigned short unk06;               // 06
@@ -294,7 +294,7 @@ extern "C" void sub_140c263b0(Struct_140c263b0_info* info, float* results, Struc
             A = (Accum*)&((Struct_140c263b0_a2_el*)accums)[(unsigned long long)s->unk04];
             B = (Accum*)&((Struct_140c263b0_a2_el*)accums)[(unsigned long long)s->unk06];
             out = s->unk08;
-            stride = s->unk01;
+            stride = s->stride;
             hdrProps = *(void**)&s->unk10;
             s = (Struct_140c263b0_s*)((Struct_140c263b0_s_2*)s)->unk20;
             if (!out) {

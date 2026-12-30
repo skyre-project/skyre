@@ -29,7 +29,7 @@ namespace {
 struct Struct_140a31fb0_funcObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    unsigned long long unk28;           // 28
+    unsigned long long keyVal;           // 28  src: GUESS (low)
     void* unk30;                        // 30
     unsigned char _pad_38[0xA];
     unsigned char unk42;  // 42
@@ -78,7 +78,7 @@ extern "C" long long sub_140a31fb0(void** vmArgs /* src: GUESS (high) */) {
         *tagPtr = 0x14;
         unsigned long long keyVal = 0;  // src: GUESS (low) (param key value)
         *(unsigned*)&keyVal = 5;
-        funcObj->unk28 = keyVal;
+        funcObj->keyVal = keyVal;
         Struct_140a31fb0_paramsA* paramsA = (Struct_140a31fb0_paramsA*)funcObj->unk30;  // src: GUESS (low) (parameter block)
         paramsA->unk08 = *(unsigned long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&keyVal, (BSScript__IVirtualMachine*)*vmArgs);
         Struct_140a31fb0_paramsA* paramsB = (Struct_140a31fb0_paramsA*)funcObj->unk30;  // src: GUESS (low) (parameter block)
@@ -86,7 +86,7 @@ extern "C" long long sub_140a31fb0(void** vmArgs /* src: GUESS (high) */) {
         paramsB->unk18 = *(unsigned long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&keyArr[0], (BSScript__IVirtualMachine*)*vmArgs);
         *tagPtr = savedTag;
         funcObj->unk00 = BSScript_Ptr_TESObjectREFR_vftable;
-        funcObj->unk28 = 0;
+        funcObj->keyVal = 0;
         funcObj->unk42 = 1;
     } else {
         funcObj = 0;

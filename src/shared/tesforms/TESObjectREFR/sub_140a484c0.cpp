@@ -21,7 +21,7 @@ namespace {
 struct Struct_140a484c0_functor {
     void* unk00;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int resetFlags;                          // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     int unk14;                          // 14
     void* unk18;                        // 18
@@ -57,7 +57,7 @@ extern "C" bool sub_140a484c0(BSScript__Internal__VirtualMachine* self /* src: G
             handle = BSUntypedPointerHandle_16_10_hNull;
         unsigned* targetHandlePtr = targetRef->GetHandle(&targetHandle);  // src: GUESS (low)
         functor->unk08 = 0;
-        functor->unk0C = resetFlags;
+        functor->resetFlags = resetFlags;
         functor->unk00 = SkyrimScript_ResetFunctor_vftable;
         functor->unk10 = *targetHandlePtr;
         functor->unk14 = handle;

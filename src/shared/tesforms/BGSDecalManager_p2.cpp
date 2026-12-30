@@ -105,7 +105,7 @@ struct Struct_1401ff100_activeHandler {
     unsigned char _pad_8[0x120];
     void* unk128;  // 128
     unsigned char _pad_130[0x8];
-    int unk138;  // 138
+    int count;  // 138  src: GUESS (low)
     unsigned char _pad_13C[0x4];
     char unk140;  // 140
     unsigned char _pad_141[0x7];
@@ -317,7 +317,7 @@ namespace {
 // Struct_1401ff100_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1401ff100_self {
     unsigned char _pad_0[0x14];
-    signed char unk14;  // 14
+    signed char finalize;  // 14  src: GUESS (medium)
     unsigned char _pad_15[0x3];
     unsigned char unk18[0x8];  // 18
 };
@@ -352,7 +352,7 @@ int BGSDecalManager::InitializeNonSkinnedDecal(Struct_1401ff100* obj /* src: GUE
     if (!noRangeCheck && activeHandler) {
         float reach = obj->unkA0;  // src: GUESS (low)
         if (reach > 0.0f) {
-            int count = activeHandler->unk138;  // src: GUESS (medium)
+            int count = activeHandler->count;  // src: GUESS (medium)
             float** cursor = count ? (float**)(&((unsigned long long*)activeHandler->unk128)[(unsigned)(count - 1)]) : 0;  // src: GUESS (medium)
             long long end = count ? (long long)activeHandler->unk128 - 8LL : 0LL;  // src: GUESS (medium)
             if ((long long)cursor != end) {
@@ -384,8 +384,8 @@ L25:
     // high-count entries with a flag set get a marker byte copied from self
     if (((BSTriShape*)obj->unk28)->triangleCount > 0x3E8 && bDecalOcclusionQuery_Decals && obj->unkB6 && !TES_bLoadingMenuOpen) {
         rec->usesOcclusionQuery = 1;
-        rec->finalize = self->unk14;
-        self->unk14 = 0;
+        rec->finalize = self->finalize;
+        self->finalize = 0;
     }
     {
         SpinLock lk(&PendingDecalQueueProtect);  // src: GUESS (low)

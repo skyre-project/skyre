@@ -37,9 +37,9 @@ struct Struct_140f602e0_groupPtr {
     unsigned char unk2D;                // 2D
     unsigned char unk2E;                // 2E
     unsigned char _pad_2F[0x1];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* childSetA;                        // 30  src: GUESS (low)
+    void* childSetB;                        // 38  src: GUESS (low)
+    void* childSetC;                        // 40  src: GUESS (low)
     long long unk48;                    // 48
     int unk50;                          // 50
     unsigned char _pad_54[0x4];
@@ -99,13 +99,13 @@ extern "C" void sub_140f602e0(
         Opaque_140f602e0_s2* childSetC = (Opaque_140f602e0_s2*)childData[2];  // src: GUESS (medium)
         NiEulerRotKey_CleanUp(groupPtr);
         groupPtr->unk14 = cnt0;
-        groupPtr->unk30 = childSetA;
+        groupPtr->childSetA = childSetA;
         groupPtr->unk20 = childTypes[0];
         groupPtr->unk18 = cnt1;
-        groupPtr->unk38 = childSetB;
+        groupPtr->childSetB = childSetB;
         groupPtr->unk24 = childTypes[1];
         groupPtr->unk1C = cnt2;
-        groupPtr->unk40 = childSetC;
+        groupPtr->childSetC = childSetC;
         groupPtr->unk28 = childTypes[2];
         groupPtr->unk48 = 0;
         groupPtr->unk50 = 0;

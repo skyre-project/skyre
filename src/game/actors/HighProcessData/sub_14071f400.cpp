@@ -8,7 +8,7 @@ namespace {
 // Struct_14071f400_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071f400_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ctl;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14071f400_data) == 0x10, "Struct_14071f400_data layout");
 }
@@ -44,7 +44,7 @@ extern "C" void* sub_14071f400(Vec* vec /* src: GUESS (medium) */, Struct_14071f
         if (vec->count == 1) {
             remaining = 1;
             if (data) {
-                Ctl* ctl = (Ctl*)data->unk08;  // src: GUESS (medium) refcounted control block
+                Ctl* ctl = (Ctl*)data->ctl;  // src: GUESS (medium) refcounted control block
                 if (ctl && _InterlockedExchangeAdd(&ctl->rc, -1) == 1)
                     ((NiRefObject*)ctl)->DeleteThis();
                 vec->count = 0;

@@ -46,7 +46,7 @@ namespace {
 // Struct_1403c1e30_defaultNPC: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c1e30_defaultNPC {
     unsigned char _pad_0[0x1C0];
-    void* unk1C0;                       // 1C0
+    void* npcClassForm;                       // 1C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c1e30_defaultNPC) == 0x1C8, "Struct_1403c1e30_defaultNPC layout");
 }
@@ -128,24 +128,24 @@ struct Struct_1403c1e30_templateNPC {
     void* unk158;                       // 158
     unsigned char unk160[0x30];         // 160
     unsigned char unk190[0x10];         // 190
-    unsigned short unk1A0;              // 1A0
+    unsigned short observeCorpseOverRidePackList;              // 1A0  src: GUESS (medium)
     unsigned char unk1A2[0x10];         // 1A2
     unsigned short unk1B2;              // 1B2
     unsigned char _pad_1B4[0x6];
     unsigned short unk1BA;              // 1BA
     unsigned char _pad_1BC[0x4];
-    unsigned long long unk1C0;          // 1C0
+    unsigned long long npcClass;          // 1C0  src: GUESS (medium)
     unsigned char _pad_1C8[0x8];
     unsigned long long unk1D0;          // 1D0
     unsigned char _pad_1D8[0x20];
-    unsigned int unk1F8;                // 1F8
+    unsigned int headRelatedData;                // 1F8  src: GUESS (medium)
     unsigned int unk1FC;                // 1FC
-    void* unk200;                       // 200
+    void* sndArray;                       // 200  src: GUESS (low)
     unsigned char unk208[0x8];          // 208
-    unsigned long long unk210;          // 210
-    unsigned long long unk218;          // 218
-    unsigned long long unk220;          // 220
-    unsigned long long unk228;          // 228
+    unsigned long long fileOffset;          // 210  src: GUESS (medium)
+    unsigned long long race;          // 218  src: GUESS (medium)
+    unsigned long long faceNPC;          // 220  src: GUESS (medium)
+    unsigned long long height;          // 228  src: GUESS (medium)
     unsigned long long unk230;          // 230
     unsigned char _pad_238[0x9];
     unsigned char unk241;               // 241
@@ -404,7 +404,7 @@ unsigned short TESNPC::CopyFromTemplateForms(TESForm* templateForm /* src: GUESS
             ((Struct_1403c1e30_DAT_1431e0458*)TESNPC_pDefaultNPC)->unk158 = TESDataHandler_GetFormOfTypeAtIndex(g_pTESDataHandler, 0x0e, 0);
             TESRace* npcClassForm = (TESRace*)TESDataHandler_GetFormOfTypeAtIndex(g_pTESDataHandler, 0x0a, 0);  // src: GUESS (medium)
             Struct_1403c1e30_defaultNPC* defaultNPC = (Struct_1403c1e30_defaultNPC*)TESNPC_pDefaultNPC;  // src: GUESS (medium)
-            defaultNPC->unk1C0 = npcClassForm;
+            defaultNPC->npcClassForm = npcClassForm;
             ((TESForm*)defaultNPC)->AddChange(0x400);
             templateNPC = (Struct_1403c1e30_templateNPC*)TESNPC_pDefaultNPC;
         }
@@ -416,8 +416,8 @@ unsigned short TESNPC::CopyFromTemplateForms(TESForm* templateForm /* src: GUESS
 
     if (TESActorBaseData_GetTemplateUseFlag((char*)this, 8)) {
         TESContainer_CopyComponent((char*)&this->voiceType, templateNPC ? ((char*)&templateNPC->unk88) : nullptr);
-        *(uint64_t*)&this->originalRace = templateNPC->unk218;
-        *(uint64_t*)&this->faceNPC = templateNPC->unk220;
+        *(uint64_t*)&this->originalRace = templateNPC->race;
+        *(uint64_t*)&this->faceNPC = templateNPC->faceNPC;
         ((Struct_1403c1e30_self*)this)->unk211 = templateNPC->unk241;
     }
 
@@ -442,27 +442,27 @@ unsigned short TESNPC::CopyFromTemplateForms(TESForm* templateForm /* src: GUESS
         if ((char*)prevFormPtr != (char*)newFormPtr && prevFormPtr && prevFormPtr->unk90 == *(void**)&static_cast<BGSSkinForm&>(*this))
             BGSAttackDataForm_SetAttackDataMap((char*)&this->data, newFormPtr->unk90);
 
-        *(uint32_t*)&this->headRelatedData = templateNPC->unk1F8;
+        *(uint32_t*)&this->headRelatedData = templateNPC->headRelatedData;
         ((Struct_1403c1e30_self*)this)->unk1CC = templateNPC->unk1FC;
         *(uint64_t*)&static_cast<TESFullName&>(*this) = templateNPC->unk108;
-        *(uint64_t*)&this->fileOffset = templateNPC->unk210;
+        *(uint64_t*)&this->fileOffset = templateNPC->fileOffset;
         ((Struct_1403c1e30_self*)this)->unk18A = templateNPC->unk1BA;
         sub_1401dd490((char*)this, (char*)(uintptr_t)this->inGameFormFlags);
         BGSDestructibleObjectForm_CopyComponent((char*)&this->aiData.aggroRadius[2], &templateNPC->unkF0);
 
         ArrSlot** sndArray;  // src: GUESS (low)
         if (((templateNPC->unk38 >> 8) & 1) != 0) {
-            if (templateNPC->unk200) {
+            if (templateNPC->sndArray) {
                 char* headData = npc->GetOrCreateFaceGenData();  // src: GUESS (low)
                 if (((templateNPC->unk38 >> 8) & 1) != 0)
-                    CreatureSounds_Copy(headData, (ArrSlot**)templateNPC->unk200);
+                    CreatureSounds_Copy(headData, (ArrSlot**)templateNPC->sndArray);
                 else
                     CreatureSounds_Copy(headData, nullptr);
                 goto LABEL_49;
             }
             sndArray = nullptr;
         } else {
-            sndArray = (ArrSlot**)templateNPC->unk200;
+            sndArray = (ArrSlot**)templateNPC->sndArray;
         }
 
         if (((*(unsigned int*)&this->sourceFiles.array >> 8) & 1) != 0) {
@@ -486,17 +486,17 @@ LABEL_49:
     if (!this->giftFilter) {
         ArrSlot** sndArray2;  // src: GUESS (low)
         if (((templateNPC->unk38 >> 8) & 1) != 0) {
-            if (templateNPC->unk200) {
+            if (templateNPC->sndArray) {
                 char* headData2 = npc->GetOrCreateFaceGenData();  // src: GUESS (low)
                 if (((templateNPC->unk38 >> 8) & 1) != 0)
-                    CreatureSounds_Copy(headData2, (ArrSlot**)templateNPC->unk200);
+                    CreatureSounds_Copy(headData2, (ArrSlot**)templateNPC->sndArray);
                 else
                     CreatureSounds_Copy(headData2, nullptr);
                 goto LABEL_63;
             }
             sndArray2 = nullptr;
         } else {
-            sndArray2 = (ArrSlot**)templateNPC->unk200;
+            sndArray2 = (ArrSlot**)templateNPC->sndArray;
         }
 
         if (((*(unsigned int*)&this->sourceFiles.array >> 8) & 1) != 0) {
@@ -513,7 +513,7 @@ LABEL_63:
     }
 
     if (TESActorBaseData_GetTemplateUseFlag((char*)this, 1)) {
-        *(uint64_t*)&npc->npcClass = templateNPC->unk1C0;
+        *(uint64_t*)&npc->npcClass = templateNPC->npcClass;
         npc->AddChange(0x400);
         TESActorBaseData_SetLevel((char*)this, (char*)(uintptr_t)templateNPC->unk40);
         TESActorBaseData_SetFlagBit((char*)this, 0x80, (templateNPC->unk38 >> 7) & 1, 1);
@@ -525,7 +525,7 @@ LABEL_63:
         sub_1401dd4f0((char*)this, (char*)(uintptr_t)templateNPC->unk4C);
 
         _mm_storeu_si128((__m128i*)&static_cast<BGSOverridePackCollection&>(*this), _mm_loadu_si128((const __m128i*)&templateNPC->unk190));
-        *(uint16_t*)&this->observeCorpseOverRidePackList = templateNPC->unk1A0;
+        *(uint16_t*)&this->observeCorpseOverRidePackList = templateNPC->observeCorpseOverRidePackList;
         _mm_storeu_si128((__m128i*)((Struct_1403c1e30_self*)this)->unk172, _mm_loadu_si128((const __m128i*)&templateNPC->unk1A2));
         ((Struct_1403c1e30_self*)this)->unk182 = templateNPC->unk1B2;
 
@@ -564,7 +564,7 @@ LABEL_63:
     }
 
     if (TESActorBaseData_GetTemplateUseFlag((char*)this, 0x0a)) {
-        *(uint64_t*)&this->height = templateNPC->unk228;
+        *(uint64_t*)&this->height = templateNPC->height;
         BGSOverridePackCollection_CopyComponent((void**)&this->attackDataMap, &templateNPC->unk160);
     }
 

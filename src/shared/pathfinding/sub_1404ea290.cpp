@@ -89,12 +89,12 @@ namespace {
 // Struct_1404ea290_edge: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ea290_edge {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned short unk20;               // 20
+    void* mesh;                        // 18  src: GUESS (low)
+    unsigned short triIndex;               // 20  src: GUESS (low)
     unsigned char _pad_22[0x6];
-    int unk28;  // 28
+    int edgeSlot;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
+    void* targetMesh;                        // 30  src: GUESS (low)
     unsigned short unk38;               // 38
     unsigned char _pad_3A[0x6];
     Struct_1404ea290_edge_unk40* unk40;  // 40
@@ -106,7 +106,7 @@ static_assert(sizeof(Struct_1404ea290_edge) == 0x50, "Struct_1404ea290_edge layo
 namespace {
 // Struct_1404ea290_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ea290_self {
-    void* unk00;  // 00
+    void* meshList;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x110];
     int unk118;  // 118
     unsigned char _pad_11C[0x4];
@@ -114,7 +114,7 @@ struct Struct_1404ea290_self {
     unsigned char _pad_128[0x38];
     unsigned int unk160;  // 160
     unsigned char _pad_164[0x4];
-    unsigned int unk168;                // 168
+    unsigned int reqFlags;                // 168  src: GUESS (low)
     unsigned int unk16C;                // 16C
     unsigned char _pad_170[0x8];
     unsigned long long unk178;  // 178
@@ -136,11 +136,11 @@ struct Array8 {
 
 extern "C" char sub_1404ea290(Struct_1404ea290_self* self /* src: GUESS (medium) */, Struct_1404ea290_edge* edge /* src: GUESS (medium) */, float* costOut /* src: GUESS (medium) */) {
     unsigned int multIdx = 0;  // src: GUESS (low)
-    char* targetMesh = (char*)edge->unk30;  // src: GUESS (medium)
-    if ((char*)edge->unk18 != targetMesh) {
+    char* targetMesh = (char*)edge->targetMesh;  // src: GUESS (medium)
+    if ((char*)edge->mesh != targetMesh) {
         // Edge's second mesh must be present in the search's mesh list.
         unsigned long long meshKey = BSNavmesh_QNavmeshInfo(targetMesh);  // src: GUESS (medium)
-        Array8* meshList = (Array8*)self->unk00;  // src: GUESS (medium)
+        Array8* meshList = (Array8*)self->meshList;  // src: GUESS (medium)
         unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
         unsigned int searchIdx = 0;  // src: GUESS (medium)
         unsigned int listCount = meshList->size;  // src: GUESS (medium)
@@ -162,7 +162,7 @@ extern "C" char sub_1404ea290(Struct_1404ea290_self* self /* src: GUESS (medium)
     if ((flagsNext & self->unk16C) != 0)
         return 0;
 
-    unsigned int reqFlags = self->unk168;  // src: GUESS (medium)
+    unsigned int reqFlags = self->reqFlags;  // src: GUESS (medium)
     if ((flagsNext & reqFlags) != reqFlags)
         return 0;
 
@@ -183,10 +183,10 @@ extern "C" char sub_1404ea290(Struct_1404ea290_self* self /* src: GUESS (medium)
         } while (multIdx < self->unk160);
     }
 
-    long long edgeSlot = edge->unk28;  // src: GUESS (low)
+    long long edgeSlot = edge->edgeSlot;  // src: GUESS (low)
     if ((unsigned int)edgeSlot <= 2) {
-        BSNavmesh* mesh = (BSNavmesh*)edge->unk18;  // src: GUESS (medium)
-        unsigned short triIdx = edge->unk20;  // src: GUESS (medium)
+        BSNavmesh* mesh = (BSNavmesh*)edge->mesh;  // src: GUESS (medium)
+        unsigned short triIdx = edge->triIndex;  // src: GUESS (medium)
         char* tris = (char*)mesh->triangles.data;  // src: GUESS (medium)
         int triFlags = ((Struct_1404ea290_tris_el*)((Struct_1404ea290_tris_h*)tris)->unk0C)[((unsigned long long)triIdx * 2)].unk00;  // src: GUESS (low)
         if (_bittest((const long*)&triFlags, edgeSlot)) {
@@ -206,7 +206,7 @@ extern "C" char sub_1404ea290(Struct_1404ea290_self* self /* src: GUESS (medium)
         // Flag bit 12 requires the extra edge check to pass.
         if (*(char*)&extraInfo->unk08 == 0)
             return 0;
-        if (!BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle((char*)edge->unk30, edge->unk38, (unsigned long long*)extraInfo, costOut))
+        if (!BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle((char*)edge->targetMesh, edge->unk38, (unsigned long long*)extraInfo, costOut))
             return 0;
     }
 

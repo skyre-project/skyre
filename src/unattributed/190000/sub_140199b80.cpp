@@ -8,7 +8,7 @@ namespace {
 // Struct_140199b80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140199b80_self {
     unsigned char _pad_0[0x2A0];
-    void* unk2A0;  // 2A0
+    void* handler;  // 2A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140199b80_self) == 0x2A8, "Struct_140199b80_self layout");
 }
@@ -24,7 +24,7 @@ struct Struct_140199b80_handler {
 static_assert(sizeof(Struct_140199b80_handler) == 0x20, "Struct_140199b80_handler layout");
 }
 extern "C" int sub_140199b80(Struct_140199b80_self* self /* src: GUESS (medium) */, Opaque_140199b80_request* request /* src: GUESS (low) */) {
-    Struct_140199b80_handler* handler = (Struct_140199b80_handler*)self->unk2A0;  // src: GUESS (medium)
+    Struct_140199b80_handler* handler = (Struct_140199b80_handler*)self->handler;  // src: GUESS (medium)
     int count = 4;  // src: GUESS (medium)
     int result = (((int (*)(void*, void*, int, int*, int))handler->unk18))(handler, request, 4, &count, 1);  // src: GUESS (medium)
     handler->unk08 += result;  // running total kept on the handler

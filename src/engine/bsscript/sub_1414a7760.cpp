@@ -43,7 +43,7 @@ struct Struct_1414a7760_freeSlot {
     unsigned char _pad_0[0x8];
     unsigned char unk08;  // 08
     unsigned char _pad_9[0x7];
-    unsigned long long unk10;  // 10
+    unsigned long long nextLink;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a7760_freeSlot) == 0x18, "Struct_1414a7760_freeSlot layout");
 }
@@ -88,7 +88,7 @@ retry:
                 freeIdx = mask & (freeIdx - 1);
                 table->good = freeIdx;
                 Struct_1414a7760_freeSlot* candidate = (Struct_1414a7760_freeSlot*)&((Struct_Holder_cap_el*)entries)[freeIdx];  // src: GUESS (low)
-                if (candidate->unk10) candidate = freeSlot;
+                if (candidate->nextLink) candidate = freeSlot;
                 freeSlot = candidate;
             } while (!freeSlot);
             table->free = freeCnt - 1;
@@ -101,13 +101,13 @@ retry:
             unsigned long long nextLink = homeEntry->unk10;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(freeSlot, key);
             freeSlot->unk08 = value->unk00;
-            freeSlot->unk10 = nextLink;
+            freeSlot->nextLink = nextLink;
             homeEntry->unk10 = (unsigned long long)freeSlot;
         } else {
             for (unsigned long long* walk = (unsigned long long*)((Struct_1414a7760_prev*)prev)->unk10; walk != (unsigned long long*)homeEntry; walk = (unsigned long long*)((Struct_1414a7760_walk*)walk)->unk10) prev = walk;  // src: GUESS (low)
             __m128i moved = _mm_loadu_si128((const __m128i*)homeEntry);  // src: GUESS (low)
             _mm_storeu_si128((__m128i*)freeSlot, moved);
-            freeSlot->unk10 = homeEntry->unk10;
+            freeSlot->nextLink = homeEntry->unk10;
             ((Struct_1414a7760_prev*)prev)->unk10 = (unsigned long long)freeSlot;
             unsigned long long nextLink = (unsigned long long)table->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(homeEntry, key);

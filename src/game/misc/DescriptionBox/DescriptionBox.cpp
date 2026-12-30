@@ -144,7 +144,7 @@ struct Struct_1415e8ed0_c58 {
     float unk0C;                        // 0C
     float unk10;                        // 10
     float unk14;                        // 14
-    float unk18;                        // 18
+    float bot;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x3C];
     Struct_1415e8ed0_begin* unk58;      // 58
     char* unk60;                        // 60
@@ -667,7 +667,7 @@ void DescriptionBox::Update(float dt) {
     if (listBox->unk00 == (void*)vtbl_141b5adc8) {
         listBox->unk10 = top;
         listBox->unk14 = right;
-        listBox->unk18 = bot;
+        listBox->bot = bot;
         listBox->unk0C = 45.0f;
         (*(void (**)(void*, float))(listBox->unk00)->unk18)(listBox, kFloat_1em6_copy2);
     } else {

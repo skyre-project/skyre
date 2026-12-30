@@ -8,7 +8,7 @@ namespace {
 // Struct_1401f2080_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f2080_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* list;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f2080_self) == 0x10, "Struct_1401f2080_self layout");
 }
@@ -17,19 +17,19 @@ namespace {
 // Struct_1401f2080_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f2080_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (low)
     unsigned char _pad_10[0xC];
-    unsigned int unk1C;  // 1C
+    unsigned int count;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f2080_list) == 0x20, "Struct_1401f2080_list layout");
 }
 extern "C" bool sub_1401f2080(Struct_1401f2080_self* self, Opaque_1401f2080_item* item /* src: GUESS (medium) */) {
     bool found = false;  // src: GUESS (medium)
-    Struct_1401f2080_list* list = (Struct_1401f2080_list*)self->unk08;  // src: GUESS (medium)
+    Struct_1401f2080_list* list = (Struct_1401f2080_list*)self->list;  // src: GUESS (medium)
     if (list != 0) {
-        unsigned int count = list->unk1C;  // src: GUESS (medium)
+        unsigned int count = list->count;  // src: GUESS (medium)
         if (count != 0) {
-            void** items = (void**)list->unk08;  // src: GUESS (medium)
+            void** items = (void**)list->items;  // src: GUESS (medium)
             unsigned int index = 0;  // src: GUESS (high)
             do {
                 if (items[index] == item) {

@@ -9,7 +9,7 @@ namespace {
 // Struct_1403d2b80_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d2b80_slot {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int entryData;                 // 04  src: GUESS (low)
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_1403d2b80_slot) == 0x10, "Struct_1403d2b80_slot layout");
@@ -52,7 +52,7 @@ extern "C" long long sub_1403d2b80(BGSSaveGameBuffer* self /* src: GUESS (high) 
             break;
         if (slot) {
             entryKey = *(unsigned*)slot;
-            entryData = slot->unk04;
+            entryData = slot->entryData;
         }
         BGSSaveGameBuffer_SaveFormID_39a80(self, entryKey, 0, hasTable);
         self->SaveDataEndian(&entryData, 4);

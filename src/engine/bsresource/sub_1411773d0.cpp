@@ -22,8 +22,8 @@ namespace {
 // Struct_1411773d0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411773d0_table {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* slots;                        // 40  src: GUESS (low)
+    int capacity;                          // 48  src: GUESS (low)
     int unk4C;                          // 4C
     int unk50;                          // 50
     unsigned char _pad_54[0x8];
@@ -47,9 +47,9 @@ extern "C" void sub_1411773d0(Struct_1411773d0_table* table /* src: GUESS (mediu
         int state = 2;  // src: GUESS (low) -- 2 = not removed, 3 = slot lookup done, 0 = removed
         if (ReturnTrue_76d20(entry, &entry->unk28) &&
             _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
-            int capacity = table->unk48;  // src: GUESS (medium)
+            int capacity = table->capacity;  // src: GUESS (medium)
             state = 3;
-            char* slots = (char*)table->unk40;  // src: GUESS (medium)
+            char* slots = (char*)table->slots;  // src: GUESS (medium)
             int mask = capacity - 1;  // src: GUESS (medium)
             unsigned long long index = (unsigned)mask & entry->unk00;  // src: GUESS (low)
             // linear-congruential probe (5*i+1) until the slot holding entry is found

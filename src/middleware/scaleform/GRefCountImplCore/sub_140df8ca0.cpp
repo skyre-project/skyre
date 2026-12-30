@@ -16,7 +16,7 @@ namespace {
 // Struct_140df8ca0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df8ca0_p {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* imageInfo;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df8ca0_p) == 0x10, "Struct_140df8ca0_p layout");
 }
@@ -42,6 +42,6 @@ extern "C" void* sub_140df8ca0(GFxImageFileResourceCreator* resourceCreator /* s
     (*(void (**)(void*, char*))(*(char**)obj + 8))(obj, (char*)imageInfo);
     Struct_140df8ca0_p* p = (Struct_140df8ca0_p*)resourceCreator;
     p->unk00 = obj;
-    p->unk08 = imageInfo;
+    p->imageInfo = imageInfo;
     return resourceCreator;
 }

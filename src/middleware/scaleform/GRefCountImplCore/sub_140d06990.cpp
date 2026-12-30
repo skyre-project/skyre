@@ -29,7 +29,7 @@ struct Struct_140d06990_v4 {
     void* unk10;                        // 10
     unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
     void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* img;                        // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d06990_v4) == 0x50, "Struct_140d06990_v4 layout");
 }
@@ -56,7 +56,7 @@ extern "C" void* sub_140d06990(GFxResourceLib* self, bool debugFlag /* src: GUES
         weakLibNode->unk00 = GFxResourceWeakLib_vftable;
         GLock_ctor(&weakLibNode->unk18, 0);
         weakLibNode->unk40 = 0;
-        weakLibNode->unk48 = 0;
+        weakLibNode->img = 0;
         weakLibNode->unk10 = self;
         unsigned imageFlags = 0x1004;
         if (((char*)self)[0x20] == 0)
@@ -74,10 +74,10 @@ extern "C" void* sub_140d06990(GFxResourceLib* self, bool debugFlag /* src: GUES
         args.r[4] = 0;
         args.r[5] = 7;
         void* img = GMemory_pGlobalHeap->vtbl->CreateHeap(GMemory_pGlobalHeap, str_ResourceLibImages, &args);
-        void* old = weakLibNode->unk48;
+        void* old = weakLibNode->img;
         if (old)
             (*(void (**)(void*))(*(char**)old + 0x40))(old);
-        weakLibNode->unk48 = img;
+        weakLibNode->img = img;
         self->pWeakLib = (GFxResourceWeakLib*)weakLibNode;
     } else {
         self->pWeakLib = 0;

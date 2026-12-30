@@ -57,7 +57,7 @@ struct Struct_14152aa80_branch {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14152aa80_branch) == 0x128, "Struct_14152aa80_branch layout");
@@ -148,7 +148,7 @@ unsigned int BSEffectShaderProperty::UpdateMaterialDataRecursive(void* src__p) {
     if (!branch)
         return 0;
     unsigned int childIndex = 0;  // src: GUESS (low)
-    unsigned int childCount = branch->unk122;  // src: GUESS (medium)
+    unsigned int childCount = branch->childCount;  // src: GUESS (medium)
     if (childCount) {
         unsigned long long childOffset = 0;
         while (status != 1) {

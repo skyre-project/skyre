@@ -101,9 +101,9 @@ struct Struct_14160fea0_img {
     Struct_14160fea0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
     unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float imgT;                        // 10  src: GUESS (low)
+    float imgR;                        // 14  src: GUESS (low)
+    float imgB;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14160fea0_img) == 0x20, "Struct_14160fea0_img layout");
@@ -401,9 +401,9 @@ set_tex:
     UI_image2_SetTexture(imgWidget, tex);
 
     Struct_14160fea0_img* img = (Struct_14160fea0_img*)dialog->unkB0;
-    float imgY0 = img->unk10;
+    float imgY0 = img->imgT;
     float negImgY0 = -imgY0;
-    float imgH = img->unk18 + negImgY0;
+    float imgH = img->imgB + negImgY0;
     float imgR = baseR - 80.0f;
     float imgTBase = baseB - 260.0f;
     float imgT = (negImgY0 + imgY0) + imgTBase;
@@ -412,9 +412,9 @@ set_tex:
     float imgRect[4] = {80.0f, imgT, imgR, imgB};
     if (img->unk00 == (void*)vtbl_141b5acd8) {
         img->unk0C = 0x42a00000;
-        img->unk10 = imgT;
-        img->unk14 = imgR;
-        img->unk18 = imgB;
+        img->imgT = imgT;
+        img->imgR = imgR;
+        img->imgB = imgB;
     } else {
         (*(void (**)(char*, float*))((char*)(img->unk00)->unk40))((char*)img, imgRect);
     }

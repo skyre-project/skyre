@@ -12,8 +12,8 @@ namespace {
 // Struct_140ef7cf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef7cf0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long matched;                    // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef7cf0_node) == 0x18, "Struct_140ef7cf0_node layout");
 }
@@ -82,13 +82,13 @@ long long NiTimeController::CopyMembers(NiTimeController* dst /* src: GUESS (med
         if (!buckets) goto L6;
         unsigned bucketIndex = hash & (table->capacity - 1);  // this: GUESS (medium)
         Struct_140ef7cf0_node* node = &((Struct_140ef7cf0_node*)buckets)[(unsigned long long)bucketIndex];  // this: GUESS (medium)
-        if (!node->unk10) goto L6;
+        if (!node->next) goto L6;
         while (node->unk00 != key) {
-            node = (Struct_140ef7cf0_node*)node->unk10;
+            node = (Struct_140ef7cf0_node*)node->next;
             if ((char*)node == (char*)table->sentinel) goto L6;
         }
         {
-            NiObject* matched = (NiObject*)node->unk08;  // this: GUESS (medium); src: GUESS (confidence: low) (read off the code: matched -> NiObject)
+            NiObject* matched = (NiObject*)node->matched;  // this: GUESS (medium); src: GUESS (confidence: low) (read off the code: matched -> NiObject)
             long long srcTag = (long long)((NiObject*)this->target)->GetRTTI();  // this: GUESS (low)
             result = (long long)matched->GetRTTI();
             if (srcTag == result)

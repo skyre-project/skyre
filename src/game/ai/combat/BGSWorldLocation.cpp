@@ -46,7 +46,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);
 namespace {
 // Struct_1402a0e50_out3C: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a0e50_out3C {
-    void* unk00;  // 00
+    void* form;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402a0e50_out3C) == 0x8, "Struct_1402a0e50_out3C layout");
 }
@@ -90,7 +90,7 @@ struct Struct_1402a0cf0_owner {
     unsigned char _pad_68[0x8];
     char* unk70;  // 70
     unsigned char _pad_78[0x8];
-    char* unk80;  // 80
+    char* buckets;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402a0cf0_owner) == 0x88, "Struct_1402a0cf0_owner layout");
 }
@@ -99,8 +99,8 @@ namespace {
 struct Struct_1402a0cf0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* match;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a0cf0_node) == 0x18, "Struct_1402a0cf0_node layout");
 }
@@ -173,13 +173,13 @@ bool BGSWorldLocation::GetCellOrWorld(void* out3C__p, void* out47__p) {
     if (form) {
         uint8_t formType = ((Struct_1402a0e50_form*)form)->unk1A;
         if (formType == 0x47) {
-            out47->unk00 = form;
-            out3C->unk00 = nullptr;
+            out47->form = form;
+            out3C->form = nullptr;
             return true;
         }
         if (formType == 0x3C) {
-            out3C->unk00 = form;
-            out47->unk00 = nullptr;
+            out3C->form = form;
+            out47->form = nullptr;
             return true;
         }
     }
@@ -277,16 +277,16 @@ TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
                 LockGuard g((unsigned*)CellMapLock);  // src: GUESS (medium)
                 unsigned hash;
                 BSCRC32_CRC_4Bytes(&hash, cellKey);
-                Struct_1402a0cf0_node* buckets = (Struct_1402a0cf0_node*)owner->unk80;
+                Struct_1402a0cf0_node* buckets = (Struct_1402a0cf0_node*)owner->buckets;
                 if (buckets) {
                     Struct_1402a0cf0_node* node = &buckets[(unsigned long long)(owner->unk64 - 1) & (unsigned long long)hash];
-                    if (node->unk10) {
+                    if (node->next) {
                         do {
                             if (node->unk00 == cellKey) {
-                                match = (TESObjectCELL*)node->unk08;
+                                match = (TESObjectCELL*)node->match;
                                 break;
                             }
-                            node = (Struct_1402a0cf0_node*)node->unk10;
+                            node = (Struct_1402a0cf0_node*)node->next;
                         } while ((char*)node != owner->unk70);
                     }
                 }

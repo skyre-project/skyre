@@ -481,7 +481,7 @@ namespace {
 // Struct_1406ca640_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ca640_n {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ca640_n) == 0x10, "Struct_1406ca640_n layout");
 }
@@ -494,20 +494,20 @@ struct Struct_1406ca640_h {
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
     void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* form;                        // 30  src: GUESS (low)
     void* unk38;                        // 38
     void* unk40;                        // 40
     unsigned char _pad_48[0x8];
-    float unk50;                        // 50
-    float unk54;                        // 54
+    float dmg;                        // 50  src: GUESS (low)
+    float phys;                        // 54  src: GUESS (low)
     float unk58;                        // 58
-    float unk5C;                        // 5C
+    float stag;                        // 5C  src: GUESS (low)
     unsigned char _pad_60[0x8];
     float unk68;  // 68
     unsigned char _pad_6C[0x4];
     float unk70;  // 70
     unsigned char _pad_74[0x4];
-    float unk78;  // 78
+    float push;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
     unsigned int unk80;  // 80
     unsigned char _pad_84[0x4];
@@ -1228,7 +1228,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
         if (this->currentProcess) AIProcess_SetLastHitData(this->currentProcess, arData);
     }
     ActorPtr aggrP(h->unk18);  // src: GUESS (medium) (aggressor handle at hit+0x18)
-    Struct_1406ca640_form* form = (Struct_1406ca640_form*)h->unk30;  // src: GUESS (medium) (source weapon/form at hit+0x30)
+    Struct_1406ca640_form* form = (Struct_1406ca640_form*)h->form;  // src: GUESS (medium) (source weapon/form at hit+0x30)
     if (!(char*)form) form = (Struct_1406ca640_form*)pUnarmed;
     unsigned srcId = *(unsigned*)&form->unk14;  // src: GUESS (medium) (form ID of source)
     char selfHandle[4];  // src: GUESS (low) (scratch buffer for ref lookup)
@@ -1251,9 +1251,9 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
         BSTEventSource_Event_SendEvent_d1330(&hub->unk5D8, &ev);
     }
     bool crit = false;  // src: GUESS (medium) (critical hit result)
-    float dmg = h->unk50;  // src: GUESS (medium) (damage amount)
-    float phys = h->unk54;  // src: GUESS (low) (physical damage)
-    float stag = h->unk5C;  // src: GUESS (low) (stagger value)
+    float dmg = h->dmg;  // src: GUESS (medium) (damage amount)
+    float phys = h->phys;  // src: GUESS (low) (physical damage)
+    float stag = h->stag;  // src: GUESS (low) (stagger value)
     if (aggr && (char*)aggr == ((char*)TESObjectREFR_pPlayerRefr) && !this->IsDead(false) && ((char*)this) != ((char*)TESObjectREFR_pPlayerRefr)) {
         char buf[500];  // src: GUESS (medium) (message buffer)
         memset(buf, 0, 500);
@@ -1261,11 +1261,11 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
             const char* crit0 = sCriticalStrike;  // src: GUESS (low) (critical message prefix)
             crt_sprintf_s_18990(buf, 500, str_SS_copy4, crit0, (const char*)this->GetDisplayFullName());
             SendHUDMessage_ShowHUDMessage(buf, str_UISneakAttack, true);
-            CritEvent ce = {(char*)aggr, h->unk30, false};  // src: GUESS (medium) (critical hit event)
+            CritEvent ce = {(char*)aggr, h->form, false};  // src: GUESS (medium) (critical hit event)
             sub_1406d10f0(CriticalHit_GetEventSource(), &ce);
         }
         if (BIT(h->unk80, 11)) {
-            char* w = (char*)h->unk30;  // src: GUESS (low) (weapon)
+            char* w = (char*)h->form;  // src: GUESS (low) (weapon)
             float xp;  // src: GUESS (low) (sneak XP amount)
             if (w && ((unsigned char)(*(unsigned char*)&((Struct_1406ca640_w*)w)->unk19D - 7) & 0xfd) == 0)
                 xp = fSneakAttackSkillUsageRanged;
@@ -1274,7 +1274,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
             ((void (*)(void*, int, float, void*, int))(*(const PlayerCharacter_vtbl**)g_pPlayer)->UseSkill)(g_pPlayer, 0xf, xp, w, 0);
             crt_sprintf_s_18990(buf, 500, str_SFS, sSuccessfulSneakAttackMain, (double)h->unk70, sSuccessfulSneakAttackEnd);
             SendHUDMessage_ShowHUDMessage(buf, str_UISneakAttack, true);
-            CritEvent ce = {(char*)aggr, h->unk30, true};  // src: GUESS (medium) (sneak event)
+            CritEvent ce = {(char*)aggr, h->form, true};  // src: GUESS (medium) (sneak event)
             sub_1406d10f0(CriticalHit_GetEventSource(), &ce);
         }
     }
@@ -1315,7 +1315,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
                 BGSBodyPartData* stats = (BGSBodyPartData*)Actor_GetBodyPartData(this);  // src: GUESS (low) (actor stats)
                 if (stats) {
                     for (Struct_1406ca640_n* n = (Struct_1406ca640_n*)Explosion_GetAffectedLimbArray(e, this); n;) {  // src: GUESS (low) (iterator node)
-                        void** next = (void**)n->unk08;  // src: GUESS (low) (next node)
+                        void** next = (void**)n->next;  // src: GUESS (low) (next node)
                         if (!next && !n->unk00) break;
                         Struct_14067f1d0* it = (Struct_14067f1d0*)stats->GetBodyPart(*(unsigned*)n->unk00);  // src: GUESS (low) (matching entry)
                         n = (Struct_1406ca640_n*)next;
@@ -1324,7 +1324,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
                             if (av >= 0) {
                                 unsigned char pct = it->unk7E;  // src: GUESS (low) (percentage)
                                 float v = dmg / (AVBase((char*)this, 0x18) * ((float)pct * 0.01f)) * 100.0f;  // src: GUESS (low) (damage by armor percent)
-                                char* w = h->unk30 ? *(char**)&h->unk30 : pUnarmed;  // src: GUESS (low) (weapon)
+                                char* w = h->form ? *(char**)&h->form : pUnarmed;  // src: GUESS (low) (weapon)
                                 BGSEntryPoint_HandleEntryPoint(4, (char*)this, (char*)aggr, w, &v);
                                 this->ModActorValue(2, av, -v, (long long)aggr);
                             }
@@ -1349,7 +1349,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
                                 bool isProj = projectileSource.p && CallSlot<void*>(&TESObjectREFR_vtbl::AsProjectile, projectileSource.p);  // src: GUESS (low) (source is projectile); class: GUESS (confidence: medium) (read, not recorded)
                                 float pos[6];  // src: GUESS (low) (knockback position and direction)
                                 for (int i = 0; i < 6; ++i) pos[i] = arData[i];
-                                Actor_DoWeaponKillForce_cecb0(attacker.p, aggr, h->unk50, 1.0f, &pos[3], &pos[0], isProj, arData);
+                                Actor_DoWeaponKillForce_cecb0(attacker.p, aggr, h->dmg, 1.0f, &pos[3], &pos[0], isProj, arData);
                             }
                         }
                     }
@@ -1371,7 +1371,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
                     if (BIT(f, 15)) {
                         Actor_Recoil(this, true);
                     } else if (h->unk68 > 0.0f) {
-                        char* w = (char*)h->unk30;  // src: GUESS (low) (weapon)
+                        char* w = (char*)h->form;  // src: GUESS (low) (weapon)
                         if ((((char*)this) != ((char*)TESObjectREFR_pPlayerRefr) || !bPlayerAlwaysStaggered_Combat) && !(f & 0x4001) &&
                             (!w || (unsigned)(*(signed char*)&((Struct_1406ca640_w*)w)->unk19D + 1) <= 7)) {
                             if (BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffff) % 100 >= iStaggerAttackChance) goto reacted;
@@ -1410,7 +1410,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
         if (!noReact) {
             if (Actor_GetSpeedMult(this) > 0.0f && !BIT(this->race->data.flags, 10) &&
                 !(src.p && CallSlot<void*>(&TESObjectREFR_vtbl::AsProjectile, src.p))) {  // class: GUESS (confidence: medium) (read, not recorded)
-                float push = h->unk78;  // src: GUESS (low) (knockback strength)
+                float push = h->push;  // src: GUESS (low) (knockback strength)
                 if (!(push > 0.0f)) push = CombatFormulas_GetKnockbackSpeed(&static_cast<ActorValueOwner&>(*this), phys);
                 float* from;  // src: GUESS (low) (knockback origin)
                 float fy, fz;  // src: GUESS (low) (origin y, z)
@@ -1447,7 +1447,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
         unsigned fl = Actor_CalcRestrictions(this, appTimer_2);  // src: GUESS (low) (reaction flags)
         if (aggr && (char*)aggr == ((char*)TESObjectREFR_pPlayerRefr)) fl &= 0xfffffff7;
         if (!(h->unk80 & 0xc000) &&
-            (dmg > 0.0f || (h->unk30 && (char*)h->unk30 != pUnarmed)) && !(fl & 0xe)) {
+            (dmg > 0.0f || (h->form && (char*)h->form != pUnarmed)) && !(fl & 0xe)) {
             if (((char (*)())TaskQueueInterface_ShouldUseTaskQueue)()) {
                 TaskQueueInterface_PostMessage8(TaskQueueInterface_pInstance, this, arData);
             } else {

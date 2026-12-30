@@ -157,7 +157,7 @@ namespace {
 // Struct_1401944d0_modelPath: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401944d0_modelPath {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short length;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401944d0_modelPath) == 0xA, "Struct_1401944d0_modelPath layout");
 }
@@ -257,7 +257,7 @@ namespace {
 // Struct_1401938b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401938b0_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x18];
     void* unk28;  // 28
 };
@@ -657,7 +657,7 @@ void QueuedReference::DoRequestHandles_1401938b0() {
             Struct_1401938b0_slot* slot = (Struct_1401938b0_slot*)&((Struct_QueuedReference_unk60_el*)base)[(unsigned long long)idx];  // src: GUESS (medium) (16-byte entry slot)
             Struct_1401938b0_entry* entry = slot->unk00;  // src: GUESS (medium) (entry record pointer)
             if (entry) {
-                unsigned flags = entry->unk0C;  // src: GUESS (medium) (entry flag word)
+                unsigned flags = entry->flags;  // src: GUESS (medium) (entry flag word)
                 obj = (TESObjectREFR*)out;
                 if ((((flags & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
                     this->PopulateProjectToLoadArray((long long*)obj, (BSFadeNode*)slot->unk00->unk28);
@@ -842,7 +842,7 @@ void QueuedReference::DoOnCollectionFinished(Opaque_140194180_arg2* arg2 /* src:
                                  : ((long long)this + 0x60);  // src: GUESS (low) -- slot table base
             Struct_1401938b0_entry* slot = (Struct_1401938b0_entry*)((Struct_140194180_data_el*)data)[(unsigned long long)idx].unk00;  // src: GUESS (medium) -- active slot entry
             if (slot != 0 &&
-                ((slot->unk0C & 0x70000000) + 0xd0000000 & 0xefffffff) == 0 &&
+                ((slot->flags & 0x70000000) + 0xd0000000 & 0xefffffff) == 0 &&
                 (char)this->QueuedReference::PopulateProjectToLoadArray((long long*)spref, (BSFadeNode*)((Struct_140194180_data*)(((Struct_140194180_data_el_b*)data)[(unsigned long long)idx].unk00))->unk28) != 0 &&
                 this->queuedAnimations == 0) {
                 unsigned long long len;  // src: GUESS (medium) -- length of the name at +0x198
@@ -936,11 +936,11 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
     unsigned pathIdx = 0;  // src: GUESS (medium)
     do {
         unsigned long long len;  // src: GUESS (medium)
-        if (modelPath->unk08 == 0xffff) {
+        if (modelPath->length == 0xffff) {
             len = -1;
             do { ++len; } while (*(char*)(*(long long*)modelPath + len) != 0);
         } else {
-            len = modelPath->unk08;
+            len = modelPath->length;
         }
         if ((int)len == 0) break;
         unsigned char* pathStr = (*(unsigned char**)modelPath != 0) ? *(unsigned char**)modelPath  // src: GUESS (medium)

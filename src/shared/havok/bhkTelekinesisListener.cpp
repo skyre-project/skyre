@@ -18,7 +18,7 @@ namespace {
 // Struct_1405c3280_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c3280_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c3280_cur) == 0x10, "Struct_1405c3280_cur layout");
 }
@@ -89,7 +89,7 @@ void bhkTelekinesisListener::contactPointCallback(void* eventData /* src: GUESS 
                     found = true;
                     break;
                 }
-                cur = (Struct_1405c3280_cur*)cur->unk08;
+                cur = (Struct_1405c3280_cur*)cur->next;
                 if (!cur)
                     break;
             }

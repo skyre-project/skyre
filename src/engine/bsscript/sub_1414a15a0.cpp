@@ -9,7 +9,7 @@ namespace {
 // Struct_1414a15a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a15a0_entry {
     long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414a15a0_entry) == 0x10, "Struct_1414a15a0_entry layout");
@@ -39,6 +39,6 @@ extern "C" unsigned sub_1414a15a0(Struct_1414a15a0_self* self /* src: GUESS (hig
     Struct_1414a15a0_entry* entry = &((Struct_1414a15a0_entry*)base)[(unsigned long long)index];  // src: GUESS (medium) target element
     entry->unk00 = (long long)elem->data;
     elem->data = 0;
-    entry->unk08 = elem->capacity;
+    entry->capacity = elem->capacity;
     return index;  // src: GUESS (low)
 }

@@ -39,9 +39,9 @@ namespace {
 // Struct_1411c5010_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c5010_rec {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short triangle;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    int unk10;  // 10
+    int side;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -132,8 +132,8 @@ extern "C" int sub_1411c5010(_A0x6854232c__SortIntersectingEdgesFunctor* self /*
             return 1;
         Struct_1411c5010_rec* rec = (Struct_1411c5010_rec*)&((Struct_1411c5010_unk08_el*)recHdr->unk08)[index];  // src: GUESS (medium)
         *(void**)rec = candidate;
-        rec->unk08 = triangle;
-        rec->unk10 = side;
+        rec->triangle = triangle;
+        rec->side = side;
         rec->unk20 = cz;
         rec->unk1C = cy;
         rec->unk18 = cx;
@@ -155,8 +155,8 @@ extern "C" int sub_1411c5010(_A0x6854232c__SortIntersectingEdgesFunctor* self /*
     if (recIndex != 0xFFFFFFFFu) {
         Struct_1411c5010_rec* rec = (Struct_1411c5010_rec*)&((Struct_1411c5010_unk08_el*)recHdr->unk08)[recIndex];  // src: GUESS (medium)
         *(void**)rec = candidate;
-        rec->unk08 = triangle;
-        rec->unk10 = side;
+        rec->triangle = triangle;
+        rec->side = side;
         rec->unk20 = cz;
         rec->unk1C = cy;
         rec->unk18 = cx;

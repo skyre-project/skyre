@@ -56,7 +56,7 @@ namespace {
 // Struct_140d4b770_tmp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4b770_tmp {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long characterHandle;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4b770_tmp) == 0xF8, "Struct_140d4b770_tmp layout");
 }
@@ -116,7 +116,7 @@ struct Struct_140d4b770_v5 {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x14];
-    int unk20;  // 20
+    int newCharId;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4b770_v5) == 0x24, "Struct_140d4b770_v5 layout");
 }
@@ -187,7 +187,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             *(void**)&self->pOldChar = oldCharacter;
             if (oldCharacter == nullptr)
                 return 1;
-            self->NewCharId = oldCharacter->unk20;
+            self->NewCharId = oldCharacter->newCharId;
         }
     }
 
@@ -239,7 +239,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
                     characterHandle = GFxASCharacter_CreateCharacterHandle(reloadedOldChar);
                     if (characterHandle == 0) {
                         Struct_140d4b770_tmp* tmp = (Struct_140d4b770_tmp*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)reloadedOldChar)->vf1B)(reloadedOldChar);
-                        characterHandle = tmp->unkF0;
+                        characterHandle = tmp->characterHandle;
                     }
                 }
                 (*(void (**)(char*, long long))(*(char**)newCharacter + 0x50))((char*)newCharacter, characterHandle + 0x10);
@@ -327,7 +327,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
                     characterHandle = GFxASCharacter_CreateCharacterHandle(oldChar);
                     if (characterHandle == 0) {
                         Struct_140d4b770_tmp* tmp = (Struct_140d4b770_tmp*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)oldChar)->vf1B)(oldChar);
-                        characterHandle = tmp->unkF0;
+                        characterHandle = tmp->characterHandle;
                     }
                 }
                 ((void (*)(char*, long long))sprite->vtbl->vfA)((char*)sprite, characterHandle + 0x10);

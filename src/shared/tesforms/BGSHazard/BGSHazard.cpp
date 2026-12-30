@@ -143,7 +143,7 @@ namespace {
 // Struct_1402624a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402624a0_self {
     unsigned char _pad_0[0xA8];
-    void* unkA8;  // A8
+    void* table;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402624a0_self) == 0xB0, "Struct_1402624a0_self layout");
 }
@@ -380,7 +380,7 @@ long long BGSHazard::TestHavokLayer() {
 long long BGSHazard::GetDecalTextureSet(unsigned key /* src: GUESS (low) */) {
     SKD_FN(1402624a0);
     Struct_1402624a0_self* self /* src: GUESS (medium) */ = (Struct_1402624a0_self*)this;
-    BGSImpactDataSet* table = (BGSImpactDataSet*)self->unkA8;  // src: GUESS (medium)
+    BGSImpactDataSet* table = (BGSImpactDataSet*)self->table;  // src: GUESS (medium)
     Struct_140261400* entry;  // src: GUESS (medium)
     if (table && (entry = (Struct_140261400*)table->GetImpactData(key)) != 0)
         return (long long)entry->unk60;

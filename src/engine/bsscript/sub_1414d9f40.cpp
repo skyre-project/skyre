@@ -83,13 +83,13 @@ struct Struct_1414d9f40_a1 {
     unsigned char _pad_7C[0xC];
     void* unk88;  // 88
     unsigned char _pad_90[0x10];
-    void* unkA0;                        // A0
-    unsigned int unkA8;                 // A8
+    void* heap;                        // A0  src: GUESS (medium)
+    unsigned int count;                 // A8  src: GUESS (medium)
     unsigned int unkAC;                 // AC
     unsigned char _pad_B0[0x8];
-    unsigned long long unkB8;           // B8
-    unsigned long long unkC0;           // C0
-    unsigned long long unkC8;           // C8
+    unsigned long long buffer;           // B8  src: GUESS (medium)
+    unsigned long long tcur;           // C0  src: GUESS (low)
+    unsigned long long tend;           // C8  src: GUESS (low)
     unsigned long long unkD0;           // D0
     unsigned long long unkD8;           // D8
     void* unkE0;                        // E0
@@ -384,23 +384,23 @@ extern "C" void sub_1414d9f40(Struct_1414d9f40_a1* outFunc /* src: GUESS (low) *
     BSScript_UnlinkedTypes_InstructionStream_UnpackVariableIndices((char*)&stream, (char*)((Struct_1414d9f40_unlinked_2*)unlinked)->unk30, (char*)varIndexOut, logger, objectName, funcName);
 
     ScrapHeap* th = stream.heap;
-    stream.heap = (ScrapHeap*)outFunc->unkA0;
-    outFunc->unkA0 = th;
+    stream.heap = (ScrapHeap*)outFunc->heap;
+    outFunc->heap = th;
     uint32_t tc = stream.count;
-    stream.count = outFunc->unkA8;
-    outFunc->unkA8 = tc;
+    stream.count = outFunc->count;
+    outFunc->count = tc;
     uint32_t tf = stream.f0C;
     stream.f0C = outFunc->unkAC;
     outFunc->unkAC = tf;
     u64 tb = stream.buf;
-    stream.buf = outFunc->unkB8;
-    outFunc->unkB8 = tb;
+    stream.buf = outFunc->buffer;
+    outFunc->buffer = tb;
     u64 tcur = stream.cur;
-    stream.cur = outFunc->unkC0;
-    outFunc->unkC0 = tcur;
+    stream.cur = outFunc->tcur;
+    outFunc->tcur = tcur;
     u64 tend = stream.end;
-    stream.end = outFunc->unkC8;
-    outFunc->unkC8 = tend;
+    stream.end = outFunc->tend;
+    outFunc->tend = tend;
     u64 tlh = stream.listHead;
     stream.listHead = outFunc->unkD0;
     outFunc->unkD0 = tlh;

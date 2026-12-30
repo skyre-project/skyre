@@ -17,7 +17,7 @@ namespace {
 // Struct_140f7ef20_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f7ef20_owner {
     unsigned char _pad_0[0x134];
-    float unk134;  // 134
+    float outTime;  // 134  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f7ef20_owner) == 0x138, "Struct_140f7ef20_owner layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140f7f040_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7f040_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7f040_rtti) == 0x10, "Struct_140f7f040_rtti layout");
 }
@@ -216,7 +216,7 @@ L13: {
     {
         Struct_140f7ef20_owner* owner = 0;  // src: GUESS (medium)
         if (found) owner = (Struct_140f7ef20_owner*)targetObj;
-        owner->unk134 = outTime;
+        owner->outTime = outTime;
         return (char)(unsigned long long)owner;
     }
 }
@@ -232,7 +232,7 @@ char NiLightDimmerController::InterpTargetIsCorrectType(void* pkTarget /* name s
         return 0;
     // walk the RTTI parent chain (+0x8) looking for the expected type
     while ((char*)rtti != NiLight_ms_RTTI) {
-        rtti = (Struct_140f7f040_rtti*)rtti->unk08;
+        rtti = (Struct_140f7f040_rtti*)rtti->next;
         if (!rtti)
             return 0;
     }

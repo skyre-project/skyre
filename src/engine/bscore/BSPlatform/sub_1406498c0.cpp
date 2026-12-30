@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_1406498c0_rec) == 0x2A8, "Struct_1406498c0_rec layou
 namespace {
 // Struct_1406498c0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406498c0_list {
-    void* unk00;  // 00
+    void* recordBegin;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int recordCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406498c0_list) == 0x18, "Struct_1406498c0_list layout");
@@ -79,9 +79,9 @@ extern "C" void sub_1406498c0(Struct_140648d70* self /* src: GUESS (medium) */, 
         return;
     }
     self->unkD4 = 0;
-    unsigned int recordCount = list->unk10;  // src: GUESS (medium)
+    unsigned int recordCount = list->recordCount;  // src: GUESS (medium)
     if (recordCount) {
-        Struct_1406498c0_recordBegin* recordBegin = (Struct_1406498c0_recordBegin*)list->unk00;  // src: GUESS (medium)
+        Struct_1406498c0_recordBegin* recordBegin = (Struct_1406498c0_recordBegin*)list->recordBegin;  // src: GUESS (medium)
         char* recordEnd = (char*)((Struct_1406498c0_recordBegin_el*)recordBegin)[recordCount].unk00;  // src: GUESS (medium)
         if ((char*)recordBegin != recordEnd) {
             Struct_1406498c0_rec* rec = (Struct_1406498c0_rec*)&recordBegin->unk105;  // src: GUESS (medium)

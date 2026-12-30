@@ -11,7 +11,7 @@ struct Struct_140447bb0_owner {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* bucketTable;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140447bb0_owner) == 0x1A8, "Struct_140447bb0_owner layout");
 }
@@ -21,7 +21,7 @@ namespace {
 struct Struct_140447bb0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140447bb0_node) == 0x18, "Struct_140447bb0_node layout");
 }
@@ -44,13 +44,13 @@ extern "C" IAIWorldLocation* /* src: FO4_PDB */ sub_140447bb0(BGSLoadGameBuffer*
         Struct_140447bb0_owner* owner = (Struct_140447bb0_owner*)BSTSingletonImplicit_QInstance(source);  // src: GUESS (medium) object owning the bucket table
         unsigned hashLow;  // src: GUESS (medium) 32-bit hash of the key
         BSCRC32_CRC_8Bytes(&hashLow, keyGuard.v);
-        char* bucketTable = (char*)owner->unk1A0;  // src: GUESS (medium) bucket array base
+        char* bucketTable = (char*)owner->bucketTable;  // src: GUESS (medium) bucket array base
         if (bucketTable) {
             unsigned long long bucketIdx = (owner->unk0C - 1u) & hashLow;  // src: GUESS (medium) masked bucket index
             Struct_140447bb0_node* node = (Struct_140447bb0_node*)(bucketTable + bucketIdx * 24);  // src: GUESS (medium) current bucket node
-            if (node->unk10) {
+            if (node->next) {
                 while (node->unk00 != keyGuard.v) {
-                    node = (Struct_140447bb0_node*)node->unk10;
+                    node = (Struct_140447bb0_node*)node->next;
                     if ((unsigned long long*)node == (unsigned long long*)owner->unk18)
                         goto done;
                 }

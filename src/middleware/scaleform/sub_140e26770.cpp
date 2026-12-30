@@ -10,7 +10,7 @@ namespace {
 // Struct_140e26770_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e26770_v3 {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int freeBytes;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e26770_v3) == 0x10, "Struct_140e26770_v3 layout");
@@ -30,7 +30,7 @@ extern "C" unsigned __int64 sub_140e26770(GFxPathAllocator* self, unsigned int s
         GMemoryHeap* mm = GMemory_pGlobalHeap;
         lastPage = (Struct_140e26770_v3*)mm->vtbl->AllocAutoHeap_E(mm, self, freeBytes + 0x10, 0);
         lastPage->unk00 = 0;
-        lastPage->unk08 = freeBytes;
+        lastPage->freeBytes = freeBytes;
         char* cur = (char*)self->pLastPage;
         if (cur) {
             *(char**)cur = (char*)lastPage;
@@ -41,7 +41,7 @@ extern "C" unsigned __int64 sub_140e26770(GFxPathAllocator* self, unsigned int s
         if (zf)
             *(void**)&self->pFirstPage = lastPage;
     }
-    unsigned __int64 result = (unsigned __int64)lastPage->unk08 - (unsigned __int64)(unsigned int)freeBytes + (unsigned __int64)lastPage + 0xC;
+    unsigned __int64 result = (unsigned __int64)lastPage->freeBytes - (unsigned __int64)(unsigned int)freeBytes + (unsigned __int64)lastPage + 0xC;
     self->FreeBytes = freeBytes - curSizeInNewPage;
     return result;
 }

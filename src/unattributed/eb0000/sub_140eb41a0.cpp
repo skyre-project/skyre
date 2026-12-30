@@ -9,7 +9,7 @@ namespace {
 // Struct_140eb41a0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eb41a0_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb41a0_list) == 0x10, "Struct_140eb41a0_list layout");
 }
@@ -17,23 +17,23 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void* sub_140eb41a0(Struct_140eb41a0_list* list /* src: GUESS (medium) */, void* (*callback)(void*, void*)/* src: GUESS (medium) */, Opaque_140eb41a0_context* context /* src: GUESS (low) */);
 
 extern "C" void* sub_140eb41a0(Struct_140eb41a0_list* list /* src: GUESS (medium) */, void* (*callback)(void*, void*)/* src: GUESS (medium) */, Opaque_140eb41a0_context* context /* src: GUESS (low) */) {
-    Struct_140eb41a0_list* node = (Struct_140eb41a0_list*)list->unk08;  // src: GUESS (medium)
+    Struct_140eb41a0_list* node = (Struct_140eb41a0_list*)list->next;  // src: GUESS (medium)
     Opaque_140eb41a0_ret* ret;  // src: GUESS (low)
     if (node) {
         do {
-            ret = (Opaque_140eb41a0_ret*)(&node->unk08);
-            node = (Struct_140eb41a0_list*)node->unk08;
+            ret = (Opaque_140eb41a0_ret*)(&node->next);
+            node = (Struct_140eb41a0_list*)node->next;
             *(void**)ret = 0;
             if (callback) {
-                ret = (Opaque_140eb41a0_ret*)(callback(list->unk08, context));
+                ret = (Opaque_140eb41a0_ret*)(callback(list->next, context));
             } else {
-                Struct_140eb41a0_list* head = (Struct_140eb41a0_list*)list->unk08;  // src: GUESS (low)
+                Struct_140eb41a0_list* head = (Struct_140eb41a0_list*)list->next;  // src: GUESS (low)
                 if (head) {
                     sub_140eb41a0(head, 0, 0);
                     ret = (Opaque_140eb41a0_ret*)(((void* (*)(void*, int))operator_delete_sized)(head, 0x10));
                 }
             }
-            list->unk08 = node;
+            list->next = node;
         } while (node);
         list->unk00 = 0;
     } else {

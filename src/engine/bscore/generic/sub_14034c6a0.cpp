@@ -9,7 +9,7 @@ namespace {
 // Struct_14034c6a0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14034c6a0_child {
     void* unk00;                        // 00
-    Struct_14034c6a0_child* unk08;      // 08
+    Struct_14034c6a0_child* next;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034c6a0_child) == 0x10, "Struct_14034c6a0_child layout");
 }
@@ -31,8 +31,8 @@ extern "C" void* sub_14034c6a0(Struct_14034c6a0_list* list /* src: GUESS (medium
         Struct_14034c6a0_child* node = (Struct_14034c6a0_child*)list->unk08;  // src: GUESS (medium)
         if (node) {
             do {
-                ret = &node->unk08;
-                node = node->unk08;
+                ret = &node->next;
+                node = node->next;
                 *(void**)ret = 0;
                 if (fn) {
                     // callback receives the unlinked head and the caller's argument

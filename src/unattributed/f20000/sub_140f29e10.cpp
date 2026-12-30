@@ -8,15 +8,15 @@ struct Struct_140f29e10_self {
     unsigned char _pad_0[0x98];
     float unk98;                        // 98
     float unk9C;                        // 9C
-    float unkA0;                        // A0
+    float deltaB;                        // A0  src: GUESS (low)
     unsigned char _pad_A4[0x18];
     float unkBC;                        // BC
     float unkC0;                        // C0
-    float unkC4;                        // C4
+    float deltaC;                        // C4  src: GUESS (low)
     unsigned char _pad_C8[0x64];
     float unk12C;                       // 12C
     float unk130;                       // 130
-    float unk134;                       // 134
+    float deltaA;                       // 134  src: GUESS (low)
     unsigned char _pad_138[0x90];
     float unk1C8;  // 1C8
     unsigned char _pad_1CC[0x4C];
@@ -26,7 +26,7 @@ struct Struct_140f29e10_self {
     unsigned char unk234[0xC];          // 234  src: SHAPE (embedded object: address only)
     unsigned char unk240[0xC];          // 240  src: SHAPE (embedded object: address only)
     float unk24C;                       // 24C
-    float unk250;                       // 250
+    float hitT;                       // 250  src: GUESS (low)
     unsigned char _pad_254[0x4];
 };
 static_assert(sizeof(Struct_140f29e10_self) == 0x258, "Struct_140f29e10_self layout");
@@ -51,9 +51,9 @@ extern "C" bool sub_140f29e10(Struct_140f29e10_self* self /* src: GUESS (medium)
     float deltaB = self->unk9C - self->unk98;  // src: GUESS (medium)
     float deltaC = self->unkC0 - self->unkBC;  // src: GUESS (medium)
 
-    self->unk134 = deltaA;
-    self->unkA0 = deltaB;
-    self->unkC4 = deltaC;
+    self->deltaA = deltaA;
+    self->deltaB = deltaB;
+    self->deltaC = deltaC;
 
     float nearA = -deltaA;  // src: GUESS (low)
 
@@ -105,8 +105,8 @@ extern "C" bool sub_140f29e10(Struct_140f29e10_self* self /* src: GUESS (medium)
         if ((deltaC * self->unk24C) + minB > nearA)
             return false;
         float hitT = (nearA - minB) / deltaC;  // src: GUESS (medium)
-        if (hitT > self->unk250) {
-            self->unk250 = hitT;
+        if (hitT > self->hitT) {
+            self->hitT = hitT;
             self->unk218 = 0x10;
             (*(Float3*)&self->unk21C) = projA;
             (*(Int3*)&self->unk234) = axisA;
@@ -118,8 +118,8 @@ extern "C" bool sub_140f29e10(Struct_140f29e10_self* self /* src: GUESS (medium)
         if ((deltaC * self->unk24C) + hiB < loA)
             return false;
         float hitT = (loA - hiB) / deltaC;  // src: GUESS (medium)
-        if (hitT > self->unk250) {
-            self->unk250 = hitT;
+        if (hitT > self->hitT) {
+            self->hitT = hitT;
             self->unk218 = 0x10;
             (*(Float3*)&self->unk21C) = projA;
             (*(Int3*)&self->unk234) = axisA;

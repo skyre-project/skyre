@@ -10,7 +10,7 @@ namespace {
 // Struct_140e47850_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e47850_elem {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* elemRef;                        // 18  src: GUESS (low)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e47850_elem) == 0x28, "Struct_140e47850_elem layout");
@@ -65,7 +65,7 @@ extern "C" void sub_140e47850(GFxStyledText* self /* src: GUESS (high) */) {
             Struct_140e47850_elem* elem = (Struct_140e47850_elem*)*elemPtr;  // src: GUESS (medium)
             if (elem) {
                 DestroyEntryArray(&elem->unk20);
-                int* elemRef = (int*)elem->unk18;  // src: GUESS (medium)
+                int* elemRef = (int*)elem->elemRef;  // src: GUESS (medium)
                 if (elemRef) {
                     if ((*elemRef)-- == 1) {
                         GFxTextParagraphFormat_FreeTabStops(elemRef);

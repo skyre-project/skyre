@@ -11,7 +11,7 @@ struct Struct_1415c51c0_newSlotObj {
     unsigned char _pad_0[0x68];
     unsigned int unk68;                 // 68
     unsigned int unk6C;                 // 6C
-    float unk70;                        // 70
+    float scale;                        // 70  src: GUESS (low)
     unsigned int unk74;                 // 74
     unsigned int unk78;                 // 78
     unsigned char unk7C[0x8];           // 7C
@@ -27,7 +27,7 @@ struct Struct_1415c51c0_oldSlotObj {
     unsigned char _pad_0[0x68];
     unsigned int unk68;                 // 68
     unsigned char unk6C[0x4];           // 6C
-    float unk70;                        // 70
+    float scale;                        // 70  src: GUESS (low)
     unsigned int unk74;                 // 74
     unsigned int unk78;                 // 78
     unsigned char unk7C[0x8];           // 7C
@@ -69,7 +69,7 @@ extern "C" char sub_1415c51c0(DetailsPageSlot* self /* src: GUESS (medium) */, u
     unsigned slotIndex = self->slotIndex;  // src: GUESS (medium) current slot; reused as return flag
     if (newSlot != slotIndex && self->flags > 0) {
         Struct_1415c51c0_oldSlotObj* oldSlotObj = (Struct_1415c51c0_oldSlotObj*)((char**)self->owner)[(unsigned long long)slotIndex];  // src: GUESS (medium)
-        float oldScale = oldSlotObj->unk70;  // src: GUESS (medium)
+        float oldScale = oldSlotObj->scale;  // src: GUESS (medium)
         oldSlotObj->unk84 = 0;
         if (oldScale != 0.0f) {
             oldSlotObj->unk68 = 0x3E800000;
@@ -81,12 +81,12 @@ extern "C" char sub_1415c51c0(DetailsPageSlot* self /* src: GUESS (medium) */, u
         char* slotArr = (char*)self->owner;  // src: GUESS (medium)
         self->slotIndex = newSlot;
         Struct_1415c51c0_newSlotObj* newSlotObj = (Struct_1415c51c0_newSlotObj*)*(char**)(slotArr + 8 * (unsigned long long)newSlot);  // src: GUESS (medium)
-        float newScale = newSlotObj->unk70;  // src: GUESS (medium)
+        float newScale = newSlotObj->scale;  // src: GUESS (medium)
         newSlotObj->unk84 = 1;
         if (newScale != 1.0f) {
             newSlotObj->unk68 = 0x3E800000;
             newSlotObj->unk6C = 0x3E800000;
-            newSlotObj->unk70 = 1.0f;
+            newSlotObj->scale = 1.0f;
             newSlotObj->unk74 = 1;
             (*(unsigned long long*)&newSlotObj->unk7C) = 0;
             newSlotObj->unk78 = 0x3E19999A;

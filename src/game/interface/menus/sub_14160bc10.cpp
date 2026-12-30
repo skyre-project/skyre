@@ -40,7 +40,7 @@ struct Struct_14160bc10_src {
     int unk00;                          // 00
     float unk04;                        // 04
     float unk08;                        // 08
-    float unk0C;                        // 0C
+    float headerW;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14160bc10_src) == 0x10, "Struct_14160bc10_src layout");
 }
@@ -49,10 +49,10 @@ namespace {
 // Struct_14160bc10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160bc10_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    int headerX;                          // 04  src: GUESS (low)
+    float headerY;                        // 08  src: GUESS (low)
+    float headerZ;                        // 0C  src: GUESS (low)
+    float headerW;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x14];
     void* unk28;                        // 28
     unsigned long long unk30;           // 30
@@ -67,21 +67,21 @@ extern "C" char* DAT_14369ade0;
 extern "C" unsigned long long sub_14160bc10(Struct_14160bc10_self* self /* src: GUESS (medium) */, Struct_14160bc10_src* src /* src: GUESS (medium) */) {
     unsigned long long count;  // src: GUESS (medium) child count from list span
     u64 index = 0;  // src: GUESS (high) loop index over children
-    float headerW = src->unk0C;  // src: GUESS (medium) fourth header float
+    float headerW = src->headerW;  // src: GUESS (medium) fourth header float
     int srcField8 = *(int*)&src->unk08;  // src: GUESS (low) unused copy
     (void)srcField8;
-    self->unk04 = src->unk00;
-    self->unk08 = src->unk04;
-    self->unk0C = src->unk08;
-    self->unk10 = headerW;
+    self->headerX = src->unk00;
+    self->headerY = src->unk04;
+    self->headerZ = src->unk08;
+    self->headerW = headerW;
     Struct_14160bc10_childList* childList = (Struct_14160bc10_childList*)self->unk28;  // src: GUESS (medium) children begin
     count = (self->unk30 - (unsigned long long)childList) >> 3;
     if (count) {
         do {
             Struct_14160bc10_child* child = childList->unk00;  // src: GUESS (medium) child object
-            int headerX = self->unk04;  // src: GUESS (medium) copied header dword
-            float headerY = self->unk08;  // src: GUESS (medium) copied header float
-            float headerZ = self->unk0C;  // src: GUESS (medium) copied header float
+            int headerX = self->headerX;  // src: GUESS (medium) copied header dword
+            float headerY = self->headerY;  // src: GUESS (medium) copied header float
+            float headerZ = self->headerZ;  // src: GUESS (medium) copied header float
             float span = child->unk14 - child->unk0C;  // src: GUESS (medium) child extent
             float childSpan;  // src: GUESS (medium) span returned by helper
             if (child->unkE0) {

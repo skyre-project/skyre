@@ -22,11 +22,11 @@ namespace {
 struct Struct_1405f95e0_request {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
+    void* defaultName;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f95e0_request) == 0x28, "Struct_1405f95e0_request layout");
 }
@@ -42,7 +42,7 @@ struct Struct_1405f95e0_response {
     unsigned long long unk18;           // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int responseType;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     int unk30;                          // 30
     int unk34;                          // 34
@@ -94,8 +94,8 @@ extern "C" void sub_1405f95e0(Struct_1405f95e0_queue* queue /* src: GUESS (mediu
                               Opaque_1405f95e0_payload* payload /* src: GUESS (low) */) {
     const char* defaultName = str_Empty_19;  // src: GUESS (low)
     const char* name = str_Empty_19;  // src: GUESS (medium)
-    if (request->unk08)
-        name = (char*)request->unk08;
+    if (request->name)
+        name = (char*)request->name;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1405f95e0_response* response = (Struct_1405f95e0_response*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2F0ULL, 0, false);  // src: GUESS (medium)
@@ -107,7 +107,7 @@ extern "C" void sub_1405f95e0(Struct_1405f95e0_queue* queue /* src: GUESS (mediu
         response->unk18 = 0;
         response->unk20 = 0;
         BSString_Set_0d710(&response->unk18, name, 0);
-        response->unk28 = responseType;
+        response->responseType = responseType;
         response->unk38 = 0;
         response->unk40 = 0;
         BSPlatform_BSUserContent_ctor_84ba0(&response->unk48, payload);
@@ -118,8 +118,8 @@ extern "C" void sub_1405f95e0(Struct_1405f95e0_queue* queue /* src: GUESS (mediu
     char* responseBody = (char*)&response->unk10;  // src: GUESS (low)
     response->unk30 = request->unk18;
     response->unk34 = request->unk1C;
-    if (request->unk20)
-        defaultName = (char*)request->unk20;
+    if (request->defaultName)
+        defaultName = (char*)request->defaultName;
     BSString_Set_0d710(&response->unk38, defaultName, 0);
     Pair pair;  // src: GUESS (medium) (a/b pair handed to the queue)
     pair.a = 0;

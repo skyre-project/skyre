@@ -11,8 +11,8 @@ namespace {
 struct Struct_14158f5b0_table {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    char* unk10;                        // 10
-    char* unk18;                        // 18
+    char* entries;                        // 10  src: GUESS (low)
+    char* flagBytes;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14158f5b0_table) == 0x20, "Struct_14158f5b0_table layout");
 }
@@ -47,10 +47,10 @@ extern "C" __int64 sub_14158f5b0(Struct_14158f5b0_table* table /* src: GUESS (me
     rec1[0] = rec12b[0];
     rec1[1] = rec12b[1];
     rec1[2] = rec12b[2];
-    char* entries = table->unk10;  // src: GUESS (medium)
+    char* entries = table->entries;  // src: GUESS (medium)
     *(__m128*)(entries + 0x10 * (*(unsigned int*)table)) = *entry16;
     *(__m128*)(entries + 0x10 * (*(unsigned int*)table + 1)) = *entry16;
-    char* flagBytes = table->unk18;  // src: GUESS (medium)
+    char* flagBytes = table->flagBytes;  // src: GUESS (medium)
     *(char*)(flagBytes + *(unsigned int*)table) = 1;
     *(char*)(flagBytes + *(unsigned int*)table + 1) = 0;
     *(unsigned int*)table += 2;

@@ -18,7 +18,7 @@ struct Struct_140663730_self {
     unsigned char _pad_2C[0x4];
     void* unk30;  // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
     char unk50;                         // 50
@@ -87,13 +87,13 @@ extern "C" void sub_140663730(Struct_140663730_self* self /* src: GUESS (medium)
         BSTArray_void_push_back_da3e0(target, &key);
 
     // Second array: erase the entry at pos by shifting the tail down.
-    unsigned count = self->unk40;  // src: GUESS (medium)
+    unsigned count = self->count;  // src: GUESS (medium)
     unsigned pos = findPtr((void**)self->unk30, count, key);  // src: GUESS (medium)
     if (pos != 0xFFFFFFFF) {
         unsigned tail = count - pos - 1;  // src: GUESS (medium)
         unsigned moveCount = 1;  // src: GUESS (medium)
         if (tail < moveCount) moveCount = tail;
-        BSTArrayBase_MoveItems(&self->unk40, self->unk30, pos, count - moveCount, moveCount, 8);
-        --*(int*)&self->unk40;
+        BSTArrayBase_MoveItems(&self->count, self->unk30, pos, count - moveCount, moveCount, 8);
+        --*(int*)&self->count;
     }
 }

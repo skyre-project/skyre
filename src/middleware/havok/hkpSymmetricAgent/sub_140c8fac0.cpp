@@ -12,7 +12,7 @@ struct Struct_140c8fac0_self {
     unsigned char _pad_A[0xE];
     void* unk18;                        // 18
     int unk20;                          // 20
-    int unk24;                          // 24
+    int capacity;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8fac0_self) == 0x28, "Struct_140c8fac0_self layout");
 }
@@ -25,7 +25,7 @@ extern "C" unsigned int DAT_14325a844;
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140c8fac0(Struct_140c8fac0_self* a1, char deleteFlags /* src: GUESS (high) */) {
     Struct_140c8fac0_self* self = a1;
-    int capacity = self->unk24;
+    int capacity = self->capacity;
     self->unk20 = 0;
     if (capacity >= 0) {
         hkMemoryAllocator* g = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -33,7 +33,7 @@ extern "C" void* sub_140c8fac0(Struct_140c8fac0_self* a1, char deleteFlags /* sr
         g->bufFree(self->unk18, n);
     }
     self->unk18 = 0;
-    self->unk24 = 0x80000000u;
+    self->capacity = 0x80000000u;
     self->unk00 = hkBaseObject_vftable;
     if ((deleteFlags & 1) == 0)
         return self;

@@ -90,7 +90,7 @@ namespace {
 // Struct_140bf9980_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf9980_v14 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int entryCount;                 // 08  src: GUESS (low)
     int unk0C;                          // 0C
     unsigned char _pad_10[0x4];
     int unk14;  // 14
@@ -131,13 +131,13 @@ extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned ch
                 if (jobStatus[0]) {
                     hkQueue_hkJobQueue_JobQueueEntry_enqueue(queueEntry, jobScratch);
                 } else {
-                    unsigned int entryCount = queueEntry->unk08;
+                    unsigned int entryCount = queueEntry->entryCount;
                     if (queueEntry->unk14 >= (int)entryCount) {
                         unsigned int cap = entryCount ? 2 * entryCount : 8;
                         hkQueue_hkJobQueue_JobQueueEntry_setCapacity(queueEntry, cap);
                     }
                     if (!queueEntry->unk0C)
-                        queueEntry->unk0C = queueEntry->unk08;
+                        queueEntry->unk0C = queueEntry->entryCount;
                     --queueEntry->unk0C;
                     char* p = (char*)&((Struct_140bf9980_unk00_el*)queueEntry->unk00)[(long long)queueEntry->unk0C];
                     const char* s = jobScratch;

@@ -248,7 +248,7 @@ namespace {
 // Struct_140432ca0_attachedCtrl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140432ca0_attachedCtrl {
     unsigned char _pad_0[0x78];
-    Struct_140432ca0_texOwner* unk78;  // 78
+    Struct_140432ca0_texOwner* texOwner;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140432ca0_attachedCtrl) == 0x80, "Struct_140432ca0_attachedCtrl layout");
 }
@@ -264,7 +264,7 @@ namespace {
 // Struct_140432ca0_raceForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140432ca0_raceForm {
     unsigned char _pad_0[0x438];
-    char* unk438;  // 438
+    char* altRace;  // 438  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140432ca0_raceForm) == 0x440, "Struct_140432ca0_raceForm layout");
 }
@@ -272,7 +272,7 @@ namespace {
 // Struct_140432ca0_texOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140432ca0_texOwner {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* tex;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140432ca0_texOwner) == 0x50, "Struct_140432ca0_texOwner layout");
 }
@@ -889,7 +889,7 @@ void BSFaceGenManager::PrepareHeadPart(NiNode* parent /* src: GUESS (medium) */,
                     TESModel* texSlot = (TESModel*)&headPart->morphs;  // src: GUESS (low)
                     if (bUseRaceMorph_FaceGen != 0 && texSlot != nullptr && (unsigned int)BSFixedString_length((char* const*)&texSlot->model)) {
                         Struct_140432ca0_raceForm* raceForm = (Struct_140432ca0_raceForm*)*(char**)&npc->race;  // src: GUESS (low)
-                        char* altRace = raceForm->unk438;  // src: GUESS (low)
+                        char* altRace = raceForm->altRace;  // src: GUESS (low)
                         if (altRace) {
                             raceForm = (Struct_140432ca0_raceForm*)altRace;
                         }
@@ -919,11 +919,11 @@ void BSFaceGenManager::PrepareHeadPart(NiNode* parent /* src: GUESS (medium) */,
                                                 TES_CreateTextureImage(g_tes, *texHandle, (void**)&texRef.p, nullptr, 0);
                                                 RefObj_140432ca0* newTex = texRef.p;  // src: GUESS (low)
                                                 if (newTex) {
-                                                    Struct_140432ca0_texOwner* texOwner = attachedCtrl->unk78;  // src: GUESS (low)
-                                                    RefObj_140432ca0* oldTex = (RefObj_140432ca0*)texOwner->unk48;  // src: GUESS (low)
+                                                    Struct_140432ca0_texOwner* texOwner = attachedCtrl->texOwner;  // src: GUESS (low)
+                                                    RefObj_140432ca0* oldTex = (RefObj_140432ca0*)texOwner->tex;  // src: GUESS (low)
                                                     if (oldTex != newTex) {
                                                         _InterlockedIncrement(&newTex->refCount);
-                                                        texOwner->unk48 = newTex;
+                                                        texOwner->tex = newTex;
                                                         if (oldTex) {
                                                             if (_InterlockedExchangeAdd(&oldTex->refCount, -1) == 1) {
                                                                 ((NiRefObject*)oldTex)->DeleteThis();

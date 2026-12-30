@@ -27,7 +27,7 @@ namespace {
 // Struct_140766860_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766860_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140766860_prev) == 0x18, "Struct_140766860_prev layout");
 }
@@ -53,7 +53,7 @@ namespace {
 struct Struct_140766860_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    Struct_140766860_node* unk10;       // 10
+    Struct_140766860_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140766860_node) == 0x18, "Struct_140766860_node layout");
 }
@@ -100,7 +100,7 @@ extern "C" char sub_140766860(clib::BSTScatterTableBody* table /* src: GUESS (me
                 node->unk08 = *(unsigned long long*)value;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)table->sentinel);
         freeSlots = table->free;
         freeNode = 0;
@@ -129,11 +129,11 @@ extern "C" char sub_140766860(clib::BSTScatterTableBody* table /* src: GUESS (me
             bucket->unk10 = freeNode;
         } else {
             // Colliding entry is foreign to this bucket: move it out and take the bucket head.
-            for (cursor = (Struct_140766860_cursor*)prev->unk10; (char*)cursor != (char*)bucket; cursor = (Struct_140766860_cursor*)cursor->unk10)
+            for (cursor = (Struct_140766860_cursor*)prev->freeNode; (char*)cursor != (char*)bucket; cursor = (Struct_140766860_cursor*)cursor->unk10)
                 prev = (Struct_140766860_prev*)cursor;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
             freeNode->unk10 = bucket->unk10;
-            prev->unk10 = (char*)freeNode;
+            prev->freeNode = (char*)freeNode;
             head = (char*)table->sentinel;
             bucket->unk00 = *key;
             bucket->unk08 = value[0];

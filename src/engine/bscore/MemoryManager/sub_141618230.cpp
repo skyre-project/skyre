@@ -9,7 +9,7 @@ struct MarketplaceContent;
 namespace {
 // Struct_141618230_nameSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141618230_nameSrc {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141618230_nameSrc) == 0x8, "Struct_141618230_nameSrc layout");
 }
@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_141618230_nameSrc) == 0x8, "Struct_141618230_nameSrc
 namespace {
 // Struct_141618230_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141618230_srcEntry {
-    void* unk00;  // 00
+    void* keyText;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x60];
-    void* unk80;  // 80
+    void* entryKey;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x59];
     char unkE1;  // E1
     unsigned char _pad_E2[0x6];
@@ -67,7 +67,7 @@ extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* 
     BSStr& tmpName = tmpNameStorage.a;  // src: GUESS (medium)
 
     if (nameSrc) {
-        nameStr = (char*)nameSrc->unk00;
+        nameStr = (char*)nameSrc->name;
         nameCStr = str_Empty_19;
         entryIndex = 0;
         tmpName.data = 0;
@@ -86,8 +86,8 @@ extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* 
                 while (1) {
                     entryKey = str_Empty_19;
                     tableKey = str_Empty_19;
-                    if (srcEntry->unk80)
-                        entryKey = (const char*)srcEntry->unk80;
+                    if (srcEntry->entryKey)
+                        entryKey = (const char*)srcEntry->entryKey;
                     storedKey = *(long long*)(scanOffset + tableBegin + 0x80);
                     if (storedKey)
                         tableKey = (const char*)storedKey;
@@ -103,7 +103,7 @@ extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* 
                 // found: copy the name into the existing slot and refresh its flag
                 keyText = (char*)srcEntry;
                 if (srcEntry->unk18 >= 0x10u)
-                    keyText = (char*)srcEntry->unk00;
+                    keyText = (char*)srcEntry->keyText;
                 keyLength = 0xFFFFFFFFFFFFFFFFull;
                 entryByteOffset = 0x170LL * entryIndex;
                 do {

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_141100150_a1) == 0x1C8, "Struct_141100150_a1 layout"
 namespace {
 // Struct_141100150_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141100150_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     int unk40;                          // 40
     int unk44;                          // 44
@@ -110,7 +110,7 @@ extern "C" bool sub_141100150(__m128* hull /* src: GUESS (medium) */, __m128* po
                 if (val > 0) {
                     return false;
                 }
-                node = (Struct_141100150_node*)node->unk00;
+                node = (Struct_141100150_node*)node->next;
             } while (node);
         }
         return true;

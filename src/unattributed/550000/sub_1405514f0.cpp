@@ -5,7 +5,7 @@ namespace {
 struct Struct_1405514f0_rec {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* buffer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x40];
     unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
 };
@@ -17,9 +17,9 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 // Clears record state at +0x50 (when non-empty) and calls sub_140ce0ca0(this+0x50).
 extern "C" void sub_1405514f0(Struct_1405514f0_rec* rec /* src: GUESS (medium) */) {
     try {
-        char* buf = (char*)&rec->unk08;  // src: GUESS (low)
+        char* buf = (char*)&rec->buffer;  // src: GUESS (low)
         if (rec->unk00 >= 0)
-            buf = rec->unk08;
+            buf = rec->buffer;
         char* state;  // src: GUESS (medium)
         if (buf) {
             // Releases the owned buffer (ReleaseOwnedBuffer) before clearing state.

@@ -12,7 +12,7 @@ struct Struct_1403f6d60_alloc {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long entryData;                    // 18  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0xC];
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
@@ -29,7 +29,7 @@ struct Struct_1403f6d60_result {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* targets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f6d60_result) == 0x18, "Struct_1403f6d60_result layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_1403f6d00_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f6d00_node) == 0x18, "Struct_1403f6d00_node layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_1403f6f90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f6f90_node {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f6f90_node) == 0x18, "Struct_1403f6f90_node layout");
 }
@@ -87,7 +87,7 @@ void** ZoneEntry::Destruct() {
     Struct_1403f6d00_node* node = (Struct_1403f6d00_node*)((void**)this)[5];  // src: GUESS (medium) list head at +0x28
     if (node) {
         do {
-            char* next = (char*)node->unk10;  // src: GUESS (medium) next link at +0x10
+            char* next = (char*)node->next;  // src: GUESS (medium) next link at +0x10
             ((PolymorphicObject*)node)->DeletingDtor(1);
             node = (Struct_1403f6d00_node*)next;
         } while (node);
@@ -118,7 +118,7 @@ void* ZoneEntry::FindOrAddEntry(int* key /* src: GUESS (medium) */, long long en
     if (alloc) {
         alloc->unk20 = *key;
         alloc->unk00 = TargetEntry_vftable;
-        alloc->unk18 = entryData;
+        alloc->entryData = entryData;
         alloc->unk08 = 0;
         alloc->unk10 = 0;
         _mm_storeu_ps((float*)&alloc->unk30, _mm_setzero_ps());
@@ -129,7 +129,7 @@ void* ZoneEntry::FindOrAddEntry(int* key /* src: GUESS (medium) */, long long en
     }
     result->unk08 |= flagBits;
     // push new entry onto the head of the list
-    result->unk10 = (char*)this->targets;
+    result->targets = (char*)this->targets;
     *(char**)&this->targets = (char*)result;
     return result;
 }
@@ -142,7 +142,7 @@ ZoneEntry* ZoneEntry::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
     Struct_1403f6d00_node* node = (Struct_1403f6d00_node*)this->targets;  // src: GUESS (medium)
     if (node) {
         do {
-            next = (char*)node->unk10;
+            next = (char*)node->next;
             ((PolymorphicObject*)node)->DeletingDtor(1);
             node = (Struct_1403f6d00_node*)next;
         } while (next);
@@ -177,7 +177,7 @@ void ZoneEntry::EmptyList() {
     if (node) {
         Opaque_1403f6f90_next* next;  // src: GUESS (medium)
         do {
-            next = (Opaque_1403f6f90_next*)node->unk10;
+            next = (Opaque_1403f6f90_next*)node->next;
             ((PolymorphicObject*)node)->DeletingDtor(1);
             node = (Struct_1403f6f90_node*)next;
         } while (next);

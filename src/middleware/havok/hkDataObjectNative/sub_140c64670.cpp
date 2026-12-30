@@ -26,7 +26,7 @@ struct Struct_140c64670_self {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* world;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c64670_self) == 0x28, "Struct_140c64670_self layout");
 }
@@ -42,6 +42,6 @@ extern "C" void* sub_140c64670(Struct_140c64670_self* self, Struct_140c64670_a2*
         v = (*(char* (**)(void*, void*))(*(char**)o + 0x20))(o, h->unk00);
     }
     sub_140ab0590((char*)((void**)self + 2), (char*)h->unk00, v);
-    self->unk20 = world;
+    self->world = world;
     return self;
 }

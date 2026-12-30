@@ -61,7 +61,7 @@ struct Struct_141172780_self {
     char unk00;  // 00
     unsigned char _pad_1[0xFF];
     void* unk100;                       // 100
-    void* unk108;                       // 108
+    void* stream;                       // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141172780_self) == 0x110, "Struct_141172780_self layout");
 }
@@ -96,7 +96,7 @@ LABEL_7:
     for (;;) {
         char* cursor = (char*)self->unk100;  // src: GUESS (medium)
         if (!*cursor) {
-            BSStreamParserData* stream = (BSStreamParserData*)self->unk108;  // src: GUESS (medium) [retyped stream -> BSStreamParserData: GUESS (confidence: medium), read off the code]
+            BSStreamParserData* stream = (BSStreamParserData*)self->stream;  // src: GUESS (medium) [retyped stream -> BSStreamParserData: GUESS (confidence: medium), read off the code]
             unsigned readCap = 1;  // src: GUESS (low)
             Struct_141172780_reader* reader = (Struct_141172780_reader*)stream->GetStream();  // src: GUESS (medium)
             Struct_141172780_reader* readerRef = reader;  // src: GUESS (medium)

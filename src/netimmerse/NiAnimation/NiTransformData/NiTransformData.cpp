@@ -17,7 +17,7 @@ namespace {
 // Struct_140f707d0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f707d0_ctx {
     unsigned char _pad_0[0x2A0];
-    void* unk2A0;  // 2A0
+    void* writer;  // 2A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f707d0_ctx) == 0x2A8, "Struct_140f707d0_ctx layout");
 }
@@ -62,13 +62,13 @@ long long NiTransformData::SaveBinary(void* context /* src: GUESS (low) save con
 
     NiObject_SaveBinary();
 
-    writer = (Struct_140f707d0_writer*)ctx->unk2A0;
+    writer = (Struct_140f707d0_writer*)ctx->writer;
     val = this->numRotKeys;
     valSize = 4;
     writer->unk08 += (int)((WriteFn)writer->unk18)(writer, &val, 4, &valSize, 1);
 
     if (this->numRotKeys) {
-        writer = (Struct_140f707d0_writer*)ctx->unk2A0;
+        writer = (Struct_140f707d0_writer*)ctx->writer;
         valSize = 4;
         writer->unk08 += (int)((WriteFn)writer->unk18)(writer, &this->rotType, 4, &valSize, 1);
         {
@@ -78,13 +78,13 @@ long long NiTransformData::SaveBinary(void* context /* src: GUESS (low) save con
         }
     }
 
-    writer = (Struct_140f707d0_writer*)ctx->unk2A0;
+    writer = (Struct_140f707d0_writer*)ctx->writer;
     val = this->numPosKeys;
     valSize = 4;
     writer->unk08 += (int)((WriteFn)writer->unk18)(writer, &val, 4, &valSize, 1);
 
     if (this->numPosKeys) {
-        writer = (Struct_140f707d0_writer*)ctx->unk2A0;
+        writer = (Struct_140f707d0_writer*)ctx->writer;
         valSize = 4;
         writer->unk08 += (int)((WriteFn)writer->unk18)(writer, &this->posType, 4, &valSize, 1);
         {
@@ -94,14 +94,14 @@ long long NiTransformData::SaveBinary(void* context /* src: GUESS (low) save con
         }
     }
 
-    writer = (Struct_140f707d0_writer*)ctx->unk2A0;
+    writer = (Struct_140f707d0_writer*)ctx->writer;
     val = this->numScaleKeys;
     valSize = 4;
     ret = ((WriteFn)writer->unk18)(writer, &val, 4, &valSize, 1);
     writer->unk08 += (int)ret;
 
     if (this->numScaleKeys) {
-        writer = (Struct_140f707d0_writer*)ctx->unk2A0;
+        writer = (Struct_140f707d0_writer*)ctx->writer;
         valSize = 4;
         writer->unk08 += (int)((WriteFn)writer->unk18)(writer, &this->scaleType, 4, &valSize, 1);
         {

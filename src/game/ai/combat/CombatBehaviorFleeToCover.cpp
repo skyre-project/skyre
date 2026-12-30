@@ -48,7 +48,7 @@ namespace {
 struct Struct_1408a01f0_mem60 {
     unsigned char _pad_0[0x38];
     unsigned long long unk38;           // 38
-    void* unk40;                        // 40
+    void* searchRef;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a01f0_mem60) == 0x48, "Struct_1408a01f0_mem60 layout");
 }
@@ -65,11 +65,11 @@ namespace {
 // Struct_1408a01f0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408a01f0_ctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleVal;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* ptrVal;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a01f0_ctx) == 0xD8, "Struct_1408a01f0_ctx layout");
 }
@@ -287,10 +287,10 @@ void CombatBehaviorFleeToCover::Enter() {
     unsigned handleVal;
     char* ptrVal;
     if (ctx->unkC8 != 0) {
-        ptrVal = (char*)ctx->unkD0;
+        ptrVal = (char*)ctx->ptrVal;
         handleVal = 0;
     } else {
-        handleVal = ctx->unk28;
+        handleVal = ctx->handleVal;
         ptrVal = nullptr;
     }
 
@@ -358,10 +358,10 @@ void CombatBehaviorFleeToCover::Enter() {
         __m128i vecCopy = _mm_loadu_si128(&u25.vec);  // src: GUESS (confidence: low)
         CombatPath_ctor(mem60, targetPtr);
         mem60->unk38 = 0;
-        mem60->unk40 = searchRef;
+        mem60->searchRef = searchRef;
         if (searchRef)
             _InterlockedIncrement(&searchRef->refCount);
-        mem60->unk40 = searchRef;
+        mem60->searchRef = searchRef;
         _mm_storeu_si128((__m128i*)((Struct_1408a01f0_mem60_2*)mem60)->unk48, vecCopy);
         *(void***)mem60 = vtbl_14195e308;
     } else {

@@ -7,21 +7,21 @@ namespace {
 // Struct_140c23b50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c23b50_a2 {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float invStep;                        // 20  src: GUESS (low)
+    float tau;                        // 24  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* bodyA;                        // 30  src: GUESS (low)
+    void* bodyB;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c23b50_a2) == 0x40, "Struct_140c23b50_a2 layout");
 }
 
 extern "C" __m128* sub_140c23b50(__m128* input /* src: GUESS (medium) */, Struct_140c23b50_a2* ctx /* src: GUESS (medium) */, __m128** outCursor /* src: GUESS (medium) */) {
-    __m128* bodyB = (__m128*)ctx->unk38;
-    __m128* bodyA = (__m128*)ctx->unk30;
+    __m128* bodyB = (__m128*)ctx->bodyB;
+    __m128* bodyA = (__m128*)ctx->bodyA;
     __m128* out = *outCursor;
-    float tau = ctx->unk24;
-    float invStep = ctx->unk20;
+    float tau = ctx->tau;
+    float invStep = ctx->invStep;
 
     *out = input[2];
     __m128 dir = input[2];
@@ -77,7 +77,7 @@ extern "C" __m128* sub_140c23b50(__m128* input /* src: GUESS (medium) */, Struct
     float lim0 = ((float*)&input[3])[0];
     float lim1 = ((float*)&input[3])[1];
     float* dst = (float*)*outCursor;
-    float negInvStep = -ctx->unk20;
+    float negInvStep = -ctx->invStep;
     __m128* next = (__m128*)(dst + 16);
     *outCursor = next;
     dst[12] = lim0 * negInvStep;

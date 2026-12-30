@@ -35,7 +35,7 @@ namespace {
 struct Struct_141157f20_v4 {
     unsigned char _pad_0[0x608];
     void* unk608;                       // 608
-    void* unk610;                       // 610
+    void* nextLink;                       // 610  src: GUESS (low)
     int unk618;                         // 618
     unsigned char _pad_61C[0x4];
 };
@@ -56,12 +56,12 @@ extern "C" void sub_141157f20(Obj_sub_141157f20* self, Struct_141157f20_a2* item
         Struct_141157f20_v4* unk20 = (Struct_141157f20_v4*)item->unk20;
         if (--unk20->unk618 == 0) {
             Struct_141157f20_r8* r8 = (Struct_141157f20_r8*)unk20->unk608;
-            void* unk610 = unk20->unk610;
+            void* unk610 = unk20->nextLink;
             if (r8)
                 r8->unk610 = unk610;
             else
                 self->__vftable = unk610;
-            Struct_141157f20_v8* nextLink = (Struct_141157f20_v8*)unk20->unk610;
+            Struct_141157f20_v8* nextLink = (Struct_141157f20_v8*)unk20->nextLink;
             if (nextLink)
                 nextLink->unk608 = unk20->unk608;
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(unk20, 0x620);

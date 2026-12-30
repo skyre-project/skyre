@@ -31,10 +31,10 @@ struct Struct_140c23e50_ctx {
     float unk04;  // 04
     unsigned char _pad_8[0x18];
     float unk20;                        // 20
-    float unk24;                        // 24
+    float scale;                        // 24  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* bodyA;                        // 30  src: GUESS (low)
+    void* bodyB;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c23e50_ctx) == 0x40, "Struct_140c23e50_ctx layout");
 }
@@ -54,10 +54,10 @@ static_assert(sizeof(Struct_140c23e50_r) == 0x48, "Struct_140c23e50_r layout");
 extern "C" float DAT_141829400;  // FLT_EPSILON
 
 extern "C" char* sub_140c23e50(const __m128* in, Struct_140c23e50_ctx* ctx, char** out) {
-    const __m128* bodyB = (const __m128*)ctx->unk38;
-    const __m128* bodyA = (const __m128*)ctx->unk30;
+    const __m128* bodyB = (const __m128*)ctx->bodyB;
+    const __m128* bodyA = (const __m128*)ctx->bodyA;
     __m128* row = (__m128*)*out;
-    float scale = ctx->unk24;
+    float scale = ctx->scale;
 
     row[0] = in[1];
     __m128 n = in[1];

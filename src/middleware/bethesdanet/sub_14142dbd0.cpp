@@ -18,7 +18,7 @@ namespace {
 // Struct_14142dbd0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14142dbd0_node {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
+    unsigned long long count;           // 30  src: GUESS (low)
     char* unk38;                        // 38
 };
 static_assert(sizeof(Struct_14142dbd0_node) == 0x40, "Struct_14142dbd0_node layout");
@@ -52,7 +52,7 @@ extern "C" int sub_14142dbd0(char* root /* src: GUESS (medium) */, char* path /*
     Struct_14142dbd0_node* node = (Struct_14142dbd0_node*)nodePtr;
     long long first = out[0];
     Struct_14142dbd0_cur* cur = (Struct_14142dbd0_cur*)node->unk38;
-    unsigned long long count = node->unk30;
+    unsigned long long count = node->count;
 
     unsigned long long cap = (first == out[1]) ? 4ULL : (unsigned long long)((out[2] - first) >> 4);
     if (count > cap && count > (unsigned long long)((out[2] - first) >> 4)) {
@@ -62,7 +62,7 @@ extern "C" int sub_14142dbd0(char* root /* src: GUESS (medium) */, char* path /*
         node = (Struct_14142dbd0_node*)nodePtr;
     }
 
-    if ((char*)cur == node->unk38 + 0x48ULL * node->unk30)
+    if ((char*)cur == node->unk38 + 0x48ULL * node->count)
         return err;
 
     while (*(int*)cur == 3) {
@@ -144,7 +144,7 @@ extern "C" int sub_14142dbd0(char* root /* src: GUESS (medium) */, char* path /*
 
         node = (Struct_14142dbd0_node*)nodePtr;
         ++cur;
-        if ((char*)cur == node->unk38 + 0x48ULL * node->unk30)
+        if ((char*)cur == node->unk38 + 0x48ULL * node->count)
             return err;
     }
 

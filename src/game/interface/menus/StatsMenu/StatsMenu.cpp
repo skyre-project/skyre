@@ -324,9 +324,9 @@ namespace {
 // Struct_14097eef0_targetArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14097eef0_targetArr {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14097eef0_targetArr) == 0x18, "Struct_14097eef0_targetArr layout");
@@ -2723,15 +2723,15 @@ void StatsMenu::AddConstellationStage() {
             sub_140981530((char*)avInfoNode, vis.pad);
 
             Struct_14097eef0_targetArr* targetArr = (Struct_14097eef0_targetArr*)&this->statsNodes;  // src: GUESS (medium) (array at +0x2C0)
-            unsigned int curSize = targetArr->unk10;
+            unsigned int curSize = targetArr->size;
             unsigned int addCount = vis.arr.size;
             unsigned int reqCap = curSize + addCount;
-            unsigned int curCap = targetArr->unk08;
+            unsigned int curCap = targetArr->capacity;
 
             bool ok = true;
             if (curCap < reqCap) {
                 ReserveFunctor rf(((char*)targetArr));
-                if (!BSTArrayBase_SetAllocSize(&targetArr->unk10, (void***)&rf, curCap, reqCap, 8)) {
+                if (!BSTArrayBase_SetAllocSize(&targetArr->size, (void***)&rf, curCap, reqCap, 8)) {
                     ok = false;
                 }
             }
@@ -2744,7 +2744,7 @@ void StatsMenu::AddConstellationStage() {
                         unsigned int idx;
                         {
                             GrowFunctor gf(((char*)targetArr));
-                            idx = BSTArrayBase_AddUninitialized(&targetArr->unk10, &gf, targetArr->unk08, 8);
+                            idx = BSTArrayBase_AddUninitialized(&targetArr->size, &gf, targetArr->capacity, 8);
                         }
                         if (idx != 0xFFFFFFFF) {
                             char** dst = (char**)targetArr->unk00;

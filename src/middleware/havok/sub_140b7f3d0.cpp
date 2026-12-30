@@ -9,7 +9,7 @@ struct Struct_140b7f3d0_a1 {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* world;                        // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
@@ -30,6 +30,6 @@ extern "C" char* sub_140b7f3d0(Struct_140b7f3d0_a1* list /* src: GUESS (high) */
     list->unk28 = 0;
     list->unk30 = 0;
     list->unk34 = 0x80000000u;
-    list->unk10 = world;
+    list->world = world;
     return (char*)list;
 }

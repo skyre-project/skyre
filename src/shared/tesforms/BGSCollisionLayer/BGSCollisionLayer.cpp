@@ -29,7 +29,7 @@ struct Struct_14031a830_arr {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14031a830_arr) == 0x18, "Struct_14031a830_arr layout");
@@ -302,10 +302,10 @@ void BGSCollisionLayer::InitItemImpl() {
 
     {
         FunctorGuard fg(&vtbl_1417efb40, &scrap.arr);
-        BSTArrayBase_InitialReserve(&scrap.arr.size, (void***)&fg.f, arr->unk10, 8);
+        BSTArrayBase_InitialReserve(&scrap.arr.size, (void***)&fg.f, arr->count, 8);
     }
 
-    unsigned int count = arr->unk10;
+    unsigned int count = arr->count;
     if (count) {
         uint64_t* cur = (uint64_t*)arr->unk00;
         uint64_t* end = cur + count;
@@ -324,7 +324,7 @@ void BGSCollisionLayer::InitItemImpl() {
 
     if (arr->unk00) {
         BSTArrayHeapAllocator_Deallocate((void**)arr);
-        arr->unk10 = 0;
+        arr->count = 0;
     }
 
     for (unsigned int i = 0; i < scrap.arr.size; ++i) {
@@ -336,7 +336,7 @@ void BGSCollisionLayer::InitItemImpl() {
             unsigned int idx;
             {
                 FunctorGuard fg(&vtbl_1417e16e8, (char*)arr);
-                idx = BSTArrayBase_AddUninitialized(&arr->unk10, &fg.f, arr->unk08, 8);
+                idx = BSTArrayBase_AddUninitialized(&arr->count, &fg.f, arr->unk08, 8);
             }
             ((char**)arr->unk00)[idx] = (char*)form;
         }

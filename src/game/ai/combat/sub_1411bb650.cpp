@@ -65,7 +65,7 @@ struct Struct_1411bb650_items {
     unsigned char _pad_0[0x8];
     Struct_1411bb650_unk08_el* unk08;  // 08
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411bb650_items) == 0x20, "Struct_1411bb650_items layout");
@@ -168,7 +168,7 @@ extern "C" bool sub_1411bb650(Pathing* self /* src: GUESS (low) */, Struct_1411b
         VolumePtr vol(new VolumeObj((char*)srcRef->ptr));  // src: GUESS (medium)
         BSPathingLOSGridMap_SetLOSMapFromSeenTriangles((char*)srcRef->ptr, (void**)&vol.p);
 
-        int count = items->unk18;  // src: GUESS (medium)
+        int count = items->count;  // src: GUESS (medium)
         int i = 0;  // src: GUESS (high)
         if (count > 0) {
             if (weights) {

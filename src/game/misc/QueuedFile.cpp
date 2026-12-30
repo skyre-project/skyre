@@ -60,7 +60,7 @@ struct Struct_140fc7a10_child {
     unsigned char _pad_C[0x4];
     struct QueuedFile* unk10;  // 10  inline slot or pointer to the slot array (sign of unk08)
     unsigned char _pad_18[0x20];
-    unsigned int unk38;  // 38
+    unsigned int count;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140fc7a10_child) == 0x40, "Struct_140fc7a10_child layout");
@@ -145,7 +145,7 @@ void** QueuedFile::Destruct() {
 unsigned QueuedFile::GetChildCount() {
     SKD_FN(140fc7a10);
     Struct_140fc7a10_child* child = (Struct_140fc7a10_child*)*(char**)&this->children;  // src: GUESS (medium) pointer at +0x28, type unknown
-    if (child) return child->unk38;
+    if (child) return child->count;
     return 0;
 }
 
@@ -162,7 +162,7 @@ void QueuedFile::Requeue(unsigned int newPriority /* src: GUESS (medium) */) {
     SKD_FN(140fc7c10);
     Struct_140fc7a10_child* children = (Struct_140fc7a10_child*)*(char**)&this->children;  // src: GUESS (medium)
     if (children) {
-        unsigned int cnt = children->unk38;  // src: GUESS (medium)
+        unsigned int cnt = children->count;  // src: GUESS (medium)
         if (cnt) {
             size_t off = 0;  // src: GUESS (medium)
             do {

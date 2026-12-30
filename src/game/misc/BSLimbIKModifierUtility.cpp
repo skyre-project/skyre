@@ -53,7 +53,7 @@ namespace {
 // Struct_1405527d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405527d0_owner {
     unsigned char _pad_0[0x30];
-    Struct_1405527d0_ownerNode* unk30;  // 30
+    Struct_1405527d0_ownerNode* ownerNode;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405527d0_owner) == 0x38, "Struct_1405527d0_owner layout");
 }
@@ -134,7 +134,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
     }
     Struct_1405527d0_owner* owner = (Struct_1405527d0_owner*)((Struct_1405527d0_actorHandle*)(*actorHandle))->unk58;  // src: GUESS (low)
     if (owner) {
-        Struct_1405527d0_ownerNode* ownerNode = owner->unk30;  // src: GUESS (low)
+        Struct_1405527d0_ownerNode* ownerNode = owner->ownerNode;  // src: GUESS (low)
         if (ownerNode) {
             Actor* candidate = (Actor*)ownerNode->unk210;  // src: GUESS (low)
             if (candidate) {

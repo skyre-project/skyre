@@ -37,7 +37,7 @@ namespace {
 // Struct_140b86d30_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b86d30_v10 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -70,7 +70,7 @@ namespace {
 // Struct_140b86d30_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b86d30_r {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -95,7 +95,7 @@ extern "C" void* sub_140b86d30(hkpSimpleConstraintContactMgr* self, long long en
         if ((unsigned long long)unk08 < Value->unk18) {
             unk08->unk00 = str_TtSetMassChang;
             unsigned long long timeStamp = __rdtsc();
-            unk08->unk08 = timeStamp;
+            unk08->timeStamp = timeStamp;
             Value->unk08 = (unsigned long long)&unk08->unk10;
         }
         Struct_140b86d30_v12* modifierAtom = (Struct_140b86d30_v12*)hkpConstraintInstance_FindModifierAtom(instance, 0x1B);
@@ -130,12 +130,12 @@ extern "C" void* sub_140b86d30(hkpSimpleConstraintContactMgr* self, long long en
         }
         Struct_140b86d30_r* r = (Struct_140b86d30_r*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b86d30_r* monitorStream = r;
-        Struct_140b86d30_v18* timerCommand = (Struct_140b86d30_v18*)r->unk08;
+        Struct_140b86d30_v18* timerCommand = (Struct_140b86d30_v18*)r->timerCommand;
         if ((unsigned long long)timerCommand < r->unk18) {
             timerCommand->unk00 = str_Et;
             result = (void*)__rdtsc();
             timerCommand->unk08 = (unsigned int)(unsigned long long)result;
-            monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+            monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
         }
     }
     return result;

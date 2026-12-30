@@ -11,7 +11,7 @@ namespace {
 // Struct_140cfccf0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cfccf0_self {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long pheap;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cfccf0_self) == 0x10, "Struct_140cfccf0_self layout");
 }
@@ -60,6 +60,6 @@ extern "C" long long* sub_140cfccf0(Struct_140cfccf0_self* self /* src: GUESS (m
     crt_memcpy((char*)buffer + len2 + len1 + 0xC, pdata3, srcLen);
     // Store the buffer pointer with bit 1 set as a tag.
     self->unk00 = buffer | 2;
-    self->unk08 = pheap;
+    self->pheap = pheap;
     return (long long*)self;  // src: GUESS (low)
 }

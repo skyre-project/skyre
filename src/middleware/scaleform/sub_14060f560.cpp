@@ -29,7 +29,7 @@ namespace {
 // Struct_14060f560_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14060f560_self {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* ownCallable;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14060f560_self) == 0x40, "Struct_14060f560_self layout");
 }
@@ -62,24 +62,24 @@ struct LockGuard {
 extern "C" void sub_14060f560(Struct_14060f560_self* callback /* src: GUESS (medium) */, void* waiterTag /* src: GUESS (low) */) {
     Struct_14060f560_self* self = callback;
     if (!((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
-        char* unk38 = (char*)self->unk38;
+        char* unk38 = (char*)self->ownCallable;
         if (unk38) {
             unsigned n = 0x30;
             void* p = waiterTag;
             (*(void (**)(void*, void*, void*))(*(char**)unk38 + 0x10))(unk38, &p, &n);
-            unk38 = (char*)self->unk38;
+            unk38 = (char*)self->ownCallable;
         }
         if (unk38) {
             void* d = callback;
             *(unsigned char*)&d = unk38 != (char*)callback;
             (*(void (**)(void*, void*))(*(char**)unk38 + 0x20))(unk38, d);
-            self->unk38 = nullptr;
+            self->ownCallable = nullptr;
         }
     } else {
         char* unk38;
         {
             LockGuard g(g_BNetLogin_Lock);
-            unk38 = (char*)self->unk38;
+            unk38 = (char*)self->ownCallable;
             if ((unsigned char)g_BNetLogin_bDone != 1) {
                 void* fn[2];
                 char firstCopy[56];
@@ -135,12 +135,12 @@ extern "C" void sub_14060f560(Struct_14060f560_self* callback /* src: GUESS (med
                 }
             }
         }
-        char* ownCallable = (char*)self->unk38;
+        char* ownCallable = (char*)self->ownCallable;
         if (ownCallable) {
             void* d = callback;
             *(unsigned char*)&d = ownCallable != (char*)callback;
             (*(void (**)(void*, void*))(*(char**)ownCallable + 0x20))(ownCallable, d);
-            self->unk38 = nullptr;
+            self->ownCallable = nullptr;
         }
     }
 }

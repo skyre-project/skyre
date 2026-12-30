@@ -41,7 +41,7 @@ namespace {
 // Struct_140dfc3a0_np: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dfc3a0_np {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];  // 0C
+    unsigned char name[0x8];  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dfc3a0_np) == 0x14, "Struct_140dfc3a0_np layout");
 }
@@ -94,7 +94,7 @@ extern "C" void sub_140dfc3a0(GFxFontManager* self, Struct_140d4fb80* task /* sr
             Struct_140dfc3a0_o* o = (Struct_140dfc3a0_o*)((Struct_140dfc3a0_unk30*)task->unk30)->unk18;  // src: GUESS (low)
             name = ((const char* (*)(void*))(*(const FontFace_vtbl**)o)->GetName)(o);  // class: GUESS (confidence: low) (placeholder: class not known)
         } else {
-            name = (const char*)np->unk0C;
+            name = (const char*)np->name;
         }
         unsigned long long prevIdx = 0xffffffffffffffffULL;  // src: GUESS (medium)
         unsigned taskFlags = task->unk10;  // src: GUESS (low)

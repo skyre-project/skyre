@@ -76,7 +76,7 @@ namespace {
 // Struct_14066bfc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14066bfc0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vobj;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14066bfc0_self) == 0x18, "Struct_14066bfc0_self layout");
 }
@@ -229,7 +229,7 @@ void TaskQueueInterface::TryQueueTask(ShaderReferenceEffect* arg /* src: GUESS (
         bool ok;  // src: GUESS (medium) (virtual op success flag)
         {
             LockGuard g(&g_TaskQueueInterface_RunQueuedTasks_data);  // src: GUESS (high) (RAII guard over the global lock)
-            VObj* vobj = (VObj*)self->unk10;  // src: GUESS (medium) (object held at self+0x10)
+            VObj* vobj = (VObj*)self->vobj;  // src: GUESS (medium) (object held at self+0x10)
             ok = ((BSTMessageQueue*)vobj)->Push((void*)arg);
         }
         if (ok)

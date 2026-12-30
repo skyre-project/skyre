@@ -10,7 +10,7 @@ namespace {
 // Struct_140c6dc30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c6dc30_self {
     unsigned char _pad_0[0xB8];
-    void* unkB8;                        // B8
+    void* cont;                        // B8  src: GUESS (low)
     unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
     unsigned char unkD0[0x10];          // D0  src: SHAPE (embedded object: address only)
     int unkE0;                          // E0
@@ -50,7 +50,7 @@ extern "C" void* Reader_getString(void* self, void* range);  // 140c6e3f0
 extern "C" void* sub_140c6dc30(Struct_140c6dc30_self* parser /* src: GUESS (medium) */, hkStreamReader* sr /* src: FO4_PDB */ /* name src: FO4_PDB */, hkDataWorld* cont /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     Struct_140c6dc30_self* self = parser;
     hkXmlStreamParser_ctor((hkXmlStreamParser*)parser, sr);
-    self->unkB8 = cont;
+    self->cont = cont;
 
     ArrData* A = (ArrData*)&self->unkC0;
     A->cap = 0x80000000;

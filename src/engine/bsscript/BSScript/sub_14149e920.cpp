@@ -42,7 +42,7 @@ namespace {
 struct Struct_14149e920_out {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned unk18;  // 18
 };
@@ -117,13 +117,13 @@ extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */,
         void* allocCtx[2];  // src: GUESS (medium)
         allocCtx[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         allocCtx[1] = out;
-        unsigned newIdx = BSTArrayBase_AddUninitialized(sizePtr, allocCtx, out->unk10, 8);  // src: GUESS (medium)
+        unsigned newIdx = BSTArrayBase_AddUninitialized(sizePtr, allocCtx, out->capacity, 8);  // src: GUESS (medium)
         allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         if (newIdx != 0xFFFFFFFFu)
             BSFixedString_ctor_b1040(&((unsigned long long*)out->unk08)[newIdx], g_strEmptyStack_2);
         return;
     }
-    unsigned capacity = out->unk10;  // src: GUESS (high)
+    unsigned capacity = out->capacity;  // src: GUESS (high)
     unsigned required = frameCount + *sizePtr;  // src: GUESS (medium)
     if (required > capacity) {
         void* allocCtx[2];  // src: GUESS (medium)
@@ -202,7 +202,7 @@ extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */,
         void* allocCtx[2];  // src: GUESS (medium)
         allocCtx[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         allocCtx[1] = out;
-        unsigned newIdx = BSTArrayBase_AddUninitialized(sizePtr, allocCtx, out->unk10, 8);  // src: GUESS (medium)
+        unsigned newIdx = BSTArrayBase_AddUninitialized(sizePtr, allocCtx, out->capacity, 8);  // src: GUESS (medium)
         allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         BSFixedString_ctor_b1090(&((unsigned long long*)out->unk08)[newIdx], made);
         BSFixedString_Release(&tmp);

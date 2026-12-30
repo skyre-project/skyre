@@ -25,7 +25,7 @@ namespace {
 // Struct_1408ec000_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ec000_owner {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long ref;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ec000_owner) == 0x120, "Struct_1408ec000_owner layout");
 }
@@ -96,7 +96,7 @@ void* CombatPathT_Hover_None::LoadGame_1408ebf80(BGSLoadGameBuffer* r /* src: GU
 unsigned int CombatPathT_Hover_None::SubmitPathRequest_1408ec000() {
     SKD_FN(1408ec000);
     Struct_1408ec000_owner* owner = (Struct_1408ec000_owner*)*(long long*)&this->request;  // src: GUESS (medium)
-    BSPathingRequest* ref = (BSPathingRequest*)owner->unk118;  // src: GUESS (medium)
+    BSPathingRequest* ref = (BSPathingRequest*)owner->ref;  // src: GUESS (medium)
     if (ref)
         _InterlockedIncrement((volatile long*)((long long)ref + 8));
     RefRelease_1408ec000 guard((long long)ref);  // src: GUESS (medium) holds the ref until return

@@ -6,7 +6,7 @@ namespace {
 struct Struct_14156a7d0_stream {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    unsigned int readOffset;                 // 28  src: GUESS (low)
     unsigned int unk2C;                 // 2C
 };
 static_assert(sizeof(Struct_14156a7d0_stream) == 0x30, "Struct_14156a7d0_stream layout");
@@ -17,13 +17,13 @@ extern "C" void SwapEndianFieldRecords(void* p, unsigned int total, void* sizes,
 extern "C" __int64 sub_14156a7d0(Struct_14156a7d0_stream* stream /* src: GUESS (medium) */, void* dst /* src: GUESS (medium) */, unsigned want /* src: GUESS (medium) */, unsigned* sizes /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */) {
     if (!want)
         return 0;
-    unsigned readOffset = stream->unk28;  // src: GUESS (medium)
+    unsigned readOffset = stream->readOffset;  // src: GUESS (medium)
     unsigned avail = stream->unk2C - readOffset;  // src: GUESS (medium)
     unsigned bytesToCopy = want;  // src: GUESS (medium)
     if (want > avail)
         bytesToCopy = avail;  // clamp to what remains in the buffer
     crt_memcpy(dst, (char*)stream->unk20 + readOffset, bytesToCopy);  // src: GUESS (low)
-    stream->unk28 += bytesToCopy;
+    stream->readOffset += bytesToCopy;
     SwapEndianFieldRecords(dst, want, sizes, count);
     return bytesToCopy;  // src: GUESS (low)
 }

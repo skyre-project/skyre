@@ -41,7 +41,7 @@ struct Struct_141143cd0_n {
     char* unk18;                        // 18
     char* unk20;                        // 20
     unsigned char _pad_28[0x40];
-    int unk68;  // 68
+    int index;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_141143cd0_n) == 0x70, "Struct_141143cd0_n layout");
@@ -109,7 +109,7 @@ extern "C" void sub_141143cd0(Struct_141140bb0* mesh /* src: GUESS (medium) */, 
                 pad = _mm_shuffle_ps(_mm_set_ss(r), _mm_set_ss(r), 0);
             }
             box[1] = _mm_add_ps(box[1], pad);
-            n->unk68 = idx;
+            n->index = idx;
             box[0] = _mm_sub_ps(lo, pad);
             ++idx;
             if (boxes.size == (int)(boxes.cap & 0x3FFFFFFF))
@@ -125,15 +125,15 @@ extern "C" void sub_141143cd0(Struct_141140bb0* mesh /* src: GUESS (medium) */, 
             ((char**)nodes.data)[nodes.size] = (char*)n;
             ++nodes.size;
         } else {
-            n->unk68 = 0x7FFFFFFF;
+            n->index = 0x7FFFFFFF;
         }
     }
     Arr remap = {0, 0, 0x80000000u};
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_build(((Struct_141143cd0_a1*)mesh)->unk50, boxes.data, nodes.data, boxes.size, &remap);
     for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->unk30; n; n = (Struct_141143cd0_n*)*(char**)n) {
-        int v = n->unk68;
+        int v = n->index;
         if (v != 0x7FFFFFFF)
-            n->unk68 = ((int*)remap.data)[v];
+            n->index = ((int*)remap.data)[v];
     }
     remap.size = 0;
     if ((int)remap.cap >= 0)

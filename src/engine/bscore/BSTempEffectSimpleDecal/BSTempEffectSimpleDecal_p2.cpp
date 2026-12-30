@@ -45,7 +45,7 @@ namespace {
 // Struct_1404b10e0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b10e0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1404b10e0_rtti* unk08;  // 08
+    Struct_1404b10e0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b10e0_rtti) == 0x10, "Struct_1404b10e0_rtti layout");
 }
@@ -115,7 +115,7 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(NiAVObject* target /* src: GUESS (
                 goto fail;
             if ((char*)rtti == BSTriShape_ms_RTTI)
                 break;
-            rtti = rtti->unk08;
+            rtti = rtti->next;
         }
     }
     if (*(uint8_t*)&this->preprocessed == 0) {

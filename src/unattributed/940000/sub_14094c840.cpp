@@ -7,7 +7,7 @@ namespace {
 struct Struct_14094c840_array {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14094c840_array) == 0x18, "Struct_14094c840_array layout");
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_14094c840_array) == 0x18, "Struct_14094c840_array la
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" bool sub_14094c840(Struct_14094c840_array* array /* src: GUESS (medium) */, s64* value /* src: GUESS (medium) */) {
-    unsigned count = array->unk10;  // src: GUESS (medium)
-    unsigned* countPtr = &array->unk10;  // src: GUESS (medium)
+    unsigned count = array->count;  // src: GUESS (medium)
+    unsigned* countPtr = &array->count;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (medium)
     unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
     if (count) {

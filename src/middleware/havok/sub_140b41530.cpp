@@ -64,7 +64,7 @@ namespace {
 // Struct_140b41530_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b41530_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -130,12 +130,12 @@ extern "C" unsigned long long* sub_140b41530(hkpMoppBvTreeShape* self, long long
 
     Struct_140b41530_result* result = (Struct_140b41530_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b41530_result* monitorStream = result;
-    Struct_140b41530_v18* monitorEntry = (Struct_140b41530_v18*)result->unk08;
+    Struct_140b41530_v18* monitorEntry = (Struct_140b41530_v18*)result->monitorEntry;
     if ((unsigned long long)monitorEntry < result->unk18) {
         monitorEntry->unk00 = str_Et;
         result = (Struct_140b41530_result*)__rdtsc();
         monitorEntry->unk08 = (unsigned)(unsigned long long)result;
-        monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return (unsigned long long*)result;
 }

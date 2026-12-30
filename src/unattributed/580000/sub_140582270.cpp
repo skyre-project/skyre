@@ -6,8 +6,8 @@ struct Opaque_140582270_handleB;
 namespace {
 // Struct_140582270_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140582270_base {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* handleA;                        // 00  src: GUESS (low)
+    void* handleB;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     void* unk18;                        // 18
     unsigned short unk20;               // 20
@@ -23,23 +23,23 @@ extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" void sub_140582270(Struct_140582270_base* self /* src: GUESS (medium) */) {
     Struct_140582270_base* base = self;  // src: GUESS (medium)
     try {
-        Opaque_140582270_handleA* handleA = (Opaque_140582270_handleA*)(base->unk00);  // src: GUESS (medium)
+        Opaque_140582270_handleA* handleA = (Opaque_140582270_handleA*)(base->handleA);  // src: GUESS (medium)
         if (handleA)
             RefCountImpl_Release(handleA);
-        base->unk00 = 0;
-        Opaque_140582270_handleB* handleB = (Opaque_140582270_handleB*)(base->unk08);  // src: GUESS (medium)
+        base->handleA = 0;
+        Opaque_140582270_handleB* handleB = (Opaque_140582270_handleB*)(base->handleB);  // src: GUESS (medium)
         if (handleB)
             GRefCountNTSImpl_Release(handleB);
-        base->unk08 = 0;
+        base->handleB = 0;
         base->unk10 = 0;
         base->unk18 = 0;
         base->unk20 = 0;
         base->unk22 = 1;  // flag byte is set to 1, not cleared
         base->unk24 = 0;
-        handleB = (Opaque_140582270_handleB*)(base->unk08);
+        handleB = (Opaque_140582270_handleB*)(base->handleB);
         if (handleB)
             GRefCountNTSImpl_Release(handleB);
-        handleA = (Opaque_140582270_handleA*)(base->unk00);
+        handleA = (Opaque_140582270_handleA*)(base->handleA);
         if (handleA)
             RefCountImpl_Release(handleA);
     } catch (...) {

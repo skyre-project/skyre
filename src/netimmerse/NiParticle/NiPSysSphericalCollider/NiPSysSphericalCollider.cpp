@@ -79,7 +79,7 @@ namespace {
 struct Struct_140fbad70_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    Struct_140fbad70_node* unk10;       // 10
+    Struct_140fbad70_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fbad70_node) == 0x18, "Struct_140fbad70_node layout");
 }
@@ -465,9 +465,9 @@ unsigned long long NiPSysSphericalCollider::ProcessClone(char* kCloning /* name 
     if (buckets) {
         unsigned bucketMask = table->capacity - 1;  // src: GUESS (medium) (bucket count - 1)
         Struct_140fbad70_node* node = &((Struct_140fbad70_node*)buckets)[hash & bucketMask];  // src: GUESS (medium) (hash chain node)
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = node->unk10;
+                node = node->next;
                 if ((unsigned long long*)node == (unsigned long long*)table->sentinel)
                     goto LABEL_7;
             }
@@ -484,9 +484,9 @@ LABEL_7:
             unsigned bucketMask = table->capacity - 1;  // src: GUESS (medium) (bucket count - 1)
             node2 = &((Struct_140fbad70_node*)buckets2)[hash & bucketMask];
         }
-        if (node2 && node2->unk10) {
+        if (node2 && node2->next) {
             while (node2->unk00 != key2) {
-                node2 = node2->unk10;
+                node2 = node2->next;
                 if ((unsigned long long*)node2 == (unsigned long long*)table->sentinel)
                     goto LABEL_12;
             }

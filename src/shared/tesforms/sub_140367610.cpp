@@ -18,7 +18,7 @@ namespace {
 // Struct_140367610_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140367610_item {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* body;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140367610_item) == 0x20, "Struct_140367610_item layout");
 }
@@ -147,7 +147,7 @@ extern "C" bool sub_140367610(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
                     Struct_140367610_item* item = (Struct_140367610_item*)arr.m_data[i];
                     if (item) {
                         // Body pointer lives at +0x18 of each collected item
-                        bhkRigidBody* body = (bhkRigidBody*)item->unk18;
+                        bhkRigidBody* body = (bhkRigidBody*)item->body;
                         if (body) {
                             float scaledMagnitude = TESHavokUtilities_ScaleGameplayImpulseForce(impulseMagnitude, body, false);  // src: GUESS (medium)
                             dir.x = (dx * scaledMagnitude) * impulseScale;

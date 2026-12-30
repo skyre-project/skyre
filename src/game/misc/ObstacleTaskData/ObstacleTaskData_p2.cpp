@@ -102,7 +102,7 @@ namespace {
 // Struct_1404d6370_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d6370_entry {
     Struct_1404d6370_unk00* unk00;      // 00
-    unsigned int unk08;                 // 08
+    unsigned int type;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404d6370_entry) == 0x10, "Struct_1404d6370_entry layout");
@@ -225,7 +225,7 @@ long long ObstacleTaskData::PrintDebugText(unsigned int channel /* src: GUESS (l
         printer, channel, 1, "Navmesh %08x:", navmeshId);
     for (i = 0; i < this->operations.size; i++) {
         Struct_1404d6370_entry* entry = (Struct_1404d6370_entry*)((char*)(*(void**)&this->operations) + 0x18 * i);  // src: GUESS (medium)
-        unsigned int type = entry->unk08;  // src: GUESS (medium)
+        unsigned int type = entry->type;  // src: GUESS (medium)
         // each record type selects one of the obstacle/door format strings
         switch (type) {
         case 0x10:

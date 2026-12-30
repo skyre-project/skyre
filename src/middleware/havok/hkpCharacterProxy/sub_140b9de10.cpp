@@ -19,7 +19,7 @@ namespace {
 struct Struct_140b9de10_a1 {
     unsigned char _pad_0[0x20];
     char* manifold;                        // 20
-    int unk28;                          // 28
+    int numItems;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x34];
     unsigned char velocity[0x30];          // 60  src: SHAPE (embedded object: address only)
     unsigned char up[0x24];          // 90  src: SHAPE (embedded object: address only)
@@ -57,7 +57,7 @@ namespace {
 // Struct_140b9de10_tlsProf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b9de10_tlsProf {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long profCur;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -68,7 +68,7 @@ namespace {
 // Struct_140b9de10_tlsProfEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b9de10_tlsProfEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long profCurEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -139,14 +139,14 @@ extern "C" unsigned long DAT_14325a8e0;
 
 extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) */, __m128* startPos /* src: GUESS (medium) */, __m128* contactOut /* src: GUESS (medium) */) {
     Struct_140b9de10_tlsProf* tlsProf = (Struct_140b9de10_tlsProf*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b9de10_profCur* profCur = (Struct_140b9de10_profCur*)tlsProf->unk08;
+    Struct_140b9de10_profCur* profCur = (Struct_140b9de10_profCur*)tlsProf->profCur;
     if ((uint64_t)profCur < tlsProf->unk18) {
         profCur->unk00 = str_TtcheckSupport;
         profCur->unk08 = __rdtsc();
-        tlsProf->unk08 = (uint64_t)&profCur->unk10;
+        tlsProf->profCur = (uint64_t)&profCur->unk10;
     }
 
-    int initCap1 = proxy->unk28 + 10 + proxy->userPlanes;
+    int initCap1 = proxy->numItems + 10 + proxy->userPlanes;
     ArrData arr1;
     arr1.data = nullptr;
     arr1.size = 0;
@@ -168,7 +168,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
         arr1.data = nullptr;
     }
 
-    int count0 = proxy->unk28;
+    int count0 = proxy->numItems;
     unsigned int capFlags1 = (unsigned int)initCap1 | 0x80000000u;
     arr1.capAndFlags = capFlags1;
     arr1.localMem = arr1.data;
@@ -185,7 +185,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
                 0.0f);
             addMaxSlopePlane(proxy->maxSlopeCosine, (__m128*)&proxy->up, i, (__int64*)&arr1);
             ++i;
-        } while (i < proxy->unk28);
+        } while (i < proxy->numItems);
         capFlags1 = arr1.capAndFlags;
         count0 = arr1.size;
     }
@@ -247,7 +247,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
     __m128 sumPos = _mm_add_ps(*startPos, *(__m128*)&proxy->velocity);
     __m128 row90 = *(__m128*)&proxy->up;
     simIn.data1 = arr1.data;
-    unsigned int numItems = proxy->unk28;
+    unsigned int numItems = proxy->numItems;
     simOut.data2 = data2;
     simIn.v1 = sumPos;
     __m128 b8 = _mm_load_ss((float*)&proxy->unkB8);
@@ -340,11 +340,11 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
     }
 
     Struct_140b9de10_tlsProfEnd* tlsProfEnd = (Struct_140b9de10_tlsProfEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b9de10_profCurEnd* profCurEnd = (Struct_140b9de10_profCurEnd*)tlsProfEnd->unk08;
+    Struct_140b9de10_profCurEnd* profCurEnd = (Struct_140b9de10_profCurEnd*)tlsProfEnd->profCurEnd;
     if ((uint64_t)profCurEnd < tlsProfEnd->unk18) {
         profCurEnd->unk00 = str_Et;
         profCurEnd->unk08 = __rdtsc();
-        tlsProfEnd->unk08 = (uint64_t)&profCurEnd->unk10;
+        tlsProfEnd->profCurEnd = (uint64_t)&profCurEnd->unk10;
     }
 
     int sz2 = arr2.size;

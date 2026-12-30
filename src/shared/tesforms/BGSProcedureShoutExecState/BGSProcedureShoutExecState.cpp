@@ -63,7 +63,7 @@ struct Struct_140484e30_procMgr {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* bucketTable;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140484e30_procMgr) == 0x1A8, "Struct_140484e30_procMgr layout");
 }
@@ -237,7 +237,7 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         Struct_140484e30_procMgr* procMgr = (Struct_140484e30_procMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) BGSProcedureManager singleton
         unsigned keyHash;  // src: GUESS (high) hash of editorKey for table lookup
         BSCRC32_CRC_8Bytes(&keyHash, editorKey.data);
-        ScatterEntry* bucketTable = (ScatterEntry*)procMgr->unk1A0;  // src: GUESS (medium) scatter table base
+        ScatterEntry* bucketTable = (ScatterEntry*)procMgr->bucketTable;  // src: GUESS (medium) scatter table base
         if (bucketTable) {
             ScatterEntry* entry = bucketTable + (keyHash & (procMgr->unk0C - 1));  // src: GUESS (high) bucket slot
             if (entry->next) {

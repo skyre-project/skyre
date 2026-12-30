@@ -198,11 +198,11 @@ namespace {
 // Struct_14087e8b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14087e8b0_node {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* handlePtr;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14087e8b0_node) == 0xD8, "Struct_14087e8b0_node layout");
 }
@@ -365,10 +365,10 @@ void CombatBehaviorDodgeThreat::Exit() {
             uint32_t handleId;  // src: GUESS (low)
             Actor* handlePtr;  // src: GUESS (low) [retyped handlePtr -> Actor: GUESS (confidence: medium), read off the code]
             if (node->unkC8 != 0) {
-                handlePtr = (Actor*)node->unkD0;
+                handlePtr = (Actor*)node->handlePtr;
                 handleId = 0;
             } else {
-                handleId = node->unk28;
+                handleId = node->handleId;
                 handlePtr = nullptr;
             }
             struct {

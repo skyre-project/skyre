@@ -33,7 +33,7 @@ namespace {
 // Struct_1409b4c20_slotOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b4c20_slotOwner {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* ref;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4c20_slotOwner) == 0x20, "Struct_1409b4c20_slotOwner layout");
 }
@@ -98,11 +98,11 @@ extern "C" unsigned sub_1409b4c20(clib::SkyrimScript__FragmentSystem* self /* sr
             newRef = nullptr;
         }
         Struct_1409b4c20_slotOwner* slotOwner = (Struct_1409b4c20_slotOwner*)pending[0];  // src: GUESS (medium)
-        volatile Struct_1409b4c20_oldRef* oldRef = (Struct_1409b4c20_oldRef*)slotOwner->unk18;  // src: GUESS (medium)
+        volatile Struct_1409b4c20_oldRef* oldRef = (Struct_1409b4c20_oldRef*)slotOwner->ref;  // src: GUESS (medium)
         if (newRef != &oldRef->unk00) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)newRef);
-            *(volatile int**)&slotOwner->unk18 = newRef;
+            *(volatile int**)&slotOwner->ref = newRef;
             if (oldRef) {
                 if (_InterlockedExchangeAdd((volatile long*)oldRef, -1) == 1) {  // last reference dropped
                     BSFixedString_Release((void**)&oldRef->unk10);

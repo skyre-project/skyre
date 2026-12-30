@@ -150,9 +150,9 @@ namespace {
 // Struct_14044a3c0_held: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14044a3c0_held {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long spellLink;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
-    unsigned long long unk38;  // 38
+    unsigned long long keywordLink;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14044a3c0_held) == 0x40, "Struct_14044a3c0_held layout");
 }
@@ -486,7 +486,7 @@ void BGSAttackDataMap::InitItem(TESForm* loadFile /* src: GUESS (medium) */) {
     while (entry != End((char*)this)) {
         Struct_14044a3c0_held* held = (Struct_14044a3c0_held*)Acquire((Struct_14044a060_Acquire_entry*)entry);  // src: GUESS (medium)
         Advance(entry, (char*)entryEnd);
-        unsigned long long spellLink = held->unk20;  // src: GUESS (medium)
+        unsigned long long spellLink = held->spellLink;  // src: GUESS (medium)
         if (spellLink) {
             unsigned id = spellLink;
             if (id && loadFile) {
@@ -495,9 +495,9 @@ void BGSAttackDataMap::InitItem(TESForm* loadFile /* src: GUESS (medium) */) {
                 void* f = TESForm_GetFormByNumericID(id);
                 spellLink = (unsigned long long)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420dba18, 0);
             }
-            held->unk20 = spellLink;
+            held->spellLink = spellLink;
         }
-        unsigned long long keywordLink = held->unk38;  // src: GUESS (medium)
+        unsigned long long keywordLink = held->keywordLink;  // src: GUESS (medium)
         if (keywordLink) {
             unsigned id = keywordLink;
             if (id && loadFile) {
@@ -506,7 +506,7 @@ void BGSAttackDataMap::InitItem(TESForm* loadFile /* src: GUESS (medium) */) {
                 void* f = TESForm_GetFormByNumericID(id);
                 keywordLink = (unsigned long long)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de438, 0);
             }
-            held->unk38 = keywordLink;
+            held->keywordLink = keywordLink;
         }
         Release((char*)held);
     }

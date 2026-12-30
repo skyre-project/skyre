@@ -8,7 +8,7 @@ namespace {
 // Struct_140251130_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140251130_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
 };
@@ -27,30 +27,30 @@ extern "C" char sub_140251130(Struct_140251130_list* list /* src: GUESS (medium)
         if (target) {
             if ((*(unsigned (**)(void*))(*(char**)target + 0x18))(target) == (unsigned)aRemove) break;
         }
-        node = (Struct_140251130_list*)node->unk08;
+        node = (Struct_140251130_list*)node->next;
     }
     if (!target) return 0;
-    Struct_140251130_list* next = (Struct_140251130_list*)list->unk08;  // src: GUESS (medium)
+    Struct_140251130_list* next = (Struct_140251130_list*)list->next;  // src: GUESS (medium)
     if (next || list->unk00) {
         Struct_140251130_list* cur = list;  // src: GUESS (medium)
         Struct_140251130_list* prev = list;  // src: GUESS (medium)
         while (cur->unk00 != target) {
             prev = cur;
-            cur = (Struct_140251130_list*)cur->unk08;
+            cur = (Struct_140251130_list*)cur->next;
             if (!cur) goto LABEL_19;
         }
         if (cur != list) {
-            prev->unk08 = cur->unk08;
-            cur->unk08 = 0;
+            prev->next = cur->next;
+            cur->next = 0;
             // DrainList_1402515a0 (sub_1402515a0) is called here to detach the node before it is freed
             DrainList((void**)cur, 0, 0);
             operator_delete_sized(cur, 0x10);
             goto LABEL_19;
         }
         if (next) {
-            list->unk08 = next->unk08;
+            list->next = next->next;
             list->unk00 = next->unk00;
-            next->unk08 = 0;
+            next->next = 0;
             DrainList((void**)next, 0, 0);
             operator_delete_sized(next, 0x10);
             goto LABEL_19;

@@ -5,9 +5,9 @@
 namespace {
 // Struct_1407660d0_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407660d0_array {
-    long long unk00;  // 00
+    long long elements;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407660d0_array) == 0x18, "Struct_1407660d0_array layout");
@@ -16,15 +16,15 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 // Array header: data pointer at +0, element count at +0x10. Container layout is not in the shown headers.
 extern "C" bool sub_1407660d0(Struct_1407660d0_array* array /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) {
-    unsigned count = array->unk10;  // src: GUESS (high)
-    unsigned* countField = &array->unk10;  // src: GUESS (high)
+    unsigned count = array->count;  // src: GUESS (high)
+    unsigned* countField = &array->count;  // src: GUESS (high)
     unsigned scanIdx = 0;  // src: GUESS (low)
     unsigned matchIdx = 0xFFFFFFFFu;  // sentinel: not found (src: GUESS (low))
     if (count) {
         while (matchIdx == 0xFFFFFFFFu) {
             matchIdx = scanIdx;
             unsigned curIdx = scanIdx++;  // src: GUESS (medium)
-            if (((unsigned long long*)array->unk00)[curIdx] != *key)
+            if (((unsigned long long*)array->elements)[curIdx] != *key)
                 matchIdx = 0xFFFFFFFFu;
             if (scanIdx >= count) {
                 if (matchIdx == 0xFFFFFFFFu)
@@ -32,7 +32,7 @@ extern "C" bool sub_1407660d0(Struct_1407660d0_array* array /* src: GUESS (mediu
                 break;
             }
         }
-        long long elements = array->unk00;  // src: GUESS (medium)
+        long long elements = array->elements;  // src: GUESS (medium)
         if (count == 1) {
             if (elements)
                 *countField = 0;

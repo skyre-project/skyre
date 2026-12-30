@@ -70,7 +70,7 @@ namespace {
 // Struct_1403b3710_entryList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b3710_entryList {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* nextNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b3710_entryList) == 0x10, "Struct_1403b3710_entryList layout");
 }
@@ -150,7 +150,7 @@ struct Opaque_1403b4d50_newNode;
 namespace {
 // Struct_1403b4d50_appendLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b4d50_appendLink {
-    long long unk00;                    // 00
+    long long linkNode;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_1403b4d50_appendLink) == 0x10, "Struct_1403b4d50_appendLink layout");
@@ -317,7 +317,7 @@ void TESFaction::Destruct_1403b3710() {
     // +0xE0 list head: pairs of (entry, next) pointers
     Struct_1403b3710_entryList* entryList = (Struct_1403b3710_entryList*)((void**)this + 0x1C);  // src: GUESS (medium)
     for (;;) {
-        Struct_1403b3710_entryList* nextNode = (Struct_1403b3710_entryList*)entryList->unk08;  // src: GUESS (medium)
+        Struct_1403b3710_entryList* nextNode = (Struct_1403b3710_entryList*)entryList->nextNode;  // src: GUESS (medium)
         if (!nextNode && !entryList->unk00)
             break;
         Struct_1403b3710_entry* entry = (Struct_1403b3710_entry*)entryList->unk00;  // src: GUESS (medium)
@@ -326,12 +326,12 @@ void TESFaction::Destruct_1403b3710() {
             BSFixedString_Release((clib::BSFixedString*)(&entry->unk08));
             BSFixedString_Release((clib::BSFixedString*)entry);
             operator_delete_sized(entry, 0x20);
-            nextNode = (Struct_1403b3710_entryList*)entryList->unk08;
+            nextNode = (Struct_1403b3710_entryList*)entryList->nextNode;
         }
         if (nextNode) {
-            entryList->unk08 = nextNode->unk08;
+            entryList->nextNode = nextNode->nextNode;
             entryList->unk00 = nextNode->unk00;
-            nextNode->unk08 = 0;
+            nextNode->nextNode = 0;
             BSSimpleList_RANK_DATA_dtor(nextNode);
             ((void (*)(void*))operator_delete_sized)(nextNode);
         } else {
@@ -632,7 +632,7 @@ unsigned int TESFaction::AddRankData() {
         goto LABEL_21;
     do {
         next = cur->unk08;
-        if (!next && !cur->unk00)
+        if (!next && !cur->linkNode)
             break;
         ++linkCount;
         prevLink = cur;
@@ -641,13 +641,13 @@ unsigned int TESFaction::AddRankData() {
     if (!prevLink) {
     LABEL_21:
         if (newNode) {
-            if (listHead->unk00) {
+            if (listHead->linkNode) {
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                 long long* linkNode = (long long*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (0x10 link node)
                 long long* linkResult = linkNode;  // src: GUESS (low) (link node or null)
                 if (linkNode) {
-                    *linkNode = listHead->unk00;
+                    *linkNode = listHead->linkNode;
                     linkNode[1] = 0;
                 } else {
                     linkResult = 0;
@@ -655,13 +655,13 @@ unsigned int TESFaction::AddRankData() {
                 linkResult[1] = listHead->unk08;
                 listHead->unk08 = (long long)linkResult;
             }
-            listHead->unk00 = (long long)newNode;
+            listHead->linkNode = (long long)newNode;
         }
     } else if (newNode) {
         Struct_1403b4d50_appendLink* walker;  // src: GUESS (medium) (walks to chain tail)
         for (walker = (Struct_1403b4d50_appendLink*)prevLink->unk08; walker; walker = (Struct_1403b4d50_appendLink*)walker->unk08)
             prevLink = walker;
-        if (prevLink->unk00) {
+        if (prevLink->linkNode) {
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             long long* appendLink = (long long*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (0x10 link node)
@@ -673,7 +673,7 @@ unsigned int TESFaction::AddRankData() {
                 prevLink->unk08 = 0;
             }
         } else {
-            prevLink->unk00 = (long long)newNode;
+            prevLink->linkNode = (long long)newNode;
         }
     }
     return linkCount;  // src: GUESS (low)

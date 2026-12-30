@@ -6,7 +6,7 @@ namespace {
 // Struct_140e34580_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e34580_base {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long mask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e34580_base) == 0x10, "Struct_140e34580_base layout");
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140e34580_key) == 0x18, "Struct_140e34580_key layout
 namespace {
 // Struct_140e34580_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e34580_e {
-    long long unk00;                    // 00
+    long long index;                    // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -40,11 +40,11 @@ long long GFxTextStyleManager::GFxTextStyleManager_StringIntHashMap_FindIndex(vo
     Struct_140e34580_key* key /* src: GUESS (medium) */ = (Struct_140e34580_key*)key__p;
     Struct_140e34580_base* base = (Struct_140e34580_base*)*((char**)self);  // src: GUESS (high)
     if (!base) return -1;
-    unsigned long long mask = base->unk08;  // src: GUESS (high)
+    unsigned long long mask = base->mask;  // src: GUESS (high)
     unsigned long long h = key->unk10 & mask;  // src: GUESS (high)
     long long idx = h;  // src: GUESS (medium)
     Struct_140e34580_e* e = (Struct_140e34580_e*)(&((unsigned long long*)base)[h * 5 + 2]);  // src: GUESS (medium)
-    if (e->unk00 == -2) return -1;
+    if (e->index == -2) return -1;
     if ((e->unk18 & mask) != h) return -1;
     for (;;) {
         if ((e->unk18 & mask) == h && e->unk08 == key->unk00) {
@@ -62,7 +62,7 @@ long long GFxTextStyleManager::GFxTextStyleManager_StringIntHashMap_FindIndex(vo
             }
             if (!d) return idx;
         }
-        idx = e->unk00;
+        idx = e->index;
         if (idx == -1) return -1;
         e = (Struct_140e34580_e*)(&((unsigned long long*)base)[((unsigned long long)idx * 5 + 2)]);
     }

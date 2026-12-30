@@ -11,7 +11,7 @@ namespace {
 // Struct_14148bb00_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148bb00_sub {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* intValue;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148bb00_sub) == 0x18, "Struct_14148bb00_sub layout");
 }
@@ -67,8 +67,8 @@ extern "C" void sub_14148bb00(Struct_14148b8f0* serializer /* src: GUESS (medium
         if (*((char*)&((BSStorage*)s)->useStreamBuffer) && (*(void**)&((BSStorage*)s)->streamBuffer)) {
             if (!BSStorage_PrepareStreamBuffer(s, 4)) {
                 Struct_14148bb00_sub* sub = (Struct_14148bb00_sub*)*(char**)&(*(void**)&((BSStorage*)s)->streamBuffer);
-                *(unsigned int*)sub->unk10 = curIntValue;
-                *(char**)&sub->unk10 += 4;
+                *(unsigned int*)sub->intValue = curIntValue;
+                *(char**)&sub->intValue += 4;
             }
         } else {
             (*(void (**)(Stream*, unsigned long long, const void*))(*(char**)s + 0x28))(s, 4, (const void*)&curIntValue);
@@ -86,9 +86,9 @@ extern "C" void sub_14148bb00(Struct_14148b8f0* serializer /* src: GUESS (medium
         if (*((char*)&((BSStorage*)s)->useStreamBuffer) && (*(void**)&((BSStorage*)s)->streamBuffer)) {
             if (!BSStorage_PrepareStreamBuffer(s, 4)) {
                 Struct_14148bb00_sub* sub = (Struct_14148bb00_sub*)*(char**)&(*(void**)&((BSStorage*)s)->streamBuffer);
-                float* ptr = (float*)sub->unk10;
+                float* ptr = (float*)sub->intValue;
                 *ptr = savedFloatValue;
-                sub->unk10 = ptr + 1;
+                sub->intValue = ptr + 1;
             }
         } else {
             (*(void (**)(Stream*, unsigned long long, const void*))(*(char**)s + 0x28))(s, 4, (const void*)&savedFloatValue);

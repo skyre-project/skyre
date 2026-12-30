@@ -55,7 +55,7 @@ struct Struct_1401b6ea0_handler {
     unsigned char interiorCells[0x8];          // D08  src: SHAPE (embedded object: address only)
     long long unkD10;                   // D10
     unsigned char _pad_D18[0x2];
-    short unkD1A;                       // D1A
+    short ringCount;                       // D1A  src: GUESS (low)
     short unkD1C;                       // D1C
     unsigned char _pad_D1E[0xA];
     long long unkD28;  // D28
@@ -78,7 +78,7 @@ namespace {
 // Struct_1401b6ea0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b6ea0_node {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int slotIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1401b6ea0_node) == 0x70, "Struct_1401b6ea0_node layout");
@@ -501,7 +501,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
                 if (cell->unk128 != 0)
                     TESWorldSpace_ReleaseCell(cell->unk128, cell);
             } else {
-                ushort ringCount = handler->unkD1A;  // src: GUESS (medium) -- ring entry count
+                ushort ringCount = handler->ringCount;  // src: GUESS (medium) -- ring entry count
                 ulonglong i = 0;  // src: GUESS (medium) -- ring scan index
                 if (ringCount != 0) {
                     do {
@@ -511,7 +511,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
                                 if (cur != 0)
                                     handler->unkD1C = handler->unkD1C - 1;
                             } else {
-                                handler->unkD1A = (short)i + 1;
+                                handler->ringCount = (short)i + 1;
                             }
                             ((long long*)handler->unkD10)[i] = 0;
                             NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact(&handler->interiorCells);
@@ -545,7 +545,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
         Struct_1401b6ea0_node* node = (Struct_1401b6ea0_node*)FormCast(pKill, desc_1420df600);  // src: GUESS (medium) -- addon node
         if (node != 0) {
             TagScope inner(0x65);  // src: GUESS (high) -- addon slot tag scope
-            uint slotIndex = node->unk68;  // src: GUESS (medium) -- index into the +0xd28 table
+            uint slotIndex = node->slotIndex;  // src: GUESS (medium) -- index into the +0xd28 table
             if (slotIndex < *(ushort*)&handler->unkD32) {
                 long long old = ((long long*)handler->unkD28)[(ulonglong)slotIndex];  // src: GUESS (medium) -- previous slot value
                 ((long long*)handler->unkD28)[(ulonglong)slotIndex] = 0;

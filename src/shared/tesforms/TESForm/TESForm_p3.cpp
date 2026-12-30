@@ -97,9 +97,9 @@ static_assert(sizeof(Struct_1401e51a0_nn) == 0x8, "Struct_1401e51a0_nn layout");
 namespace {
 // Struct_1401e51a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401e51a0_node {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* clone;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401e51a0_node) == 0x18, "Struct_1401e51a0_node layout");
 }
@@ -623,10 +623,10 @@ TESForm* TESForm::CreateDuplicateForm_1401e51a0(void* unused__p, void* map__p) {
         Struct_1401e51a0_node* node = (Struct_1401e51a0_node*)*(void***)((char*)map->unk10 + off);  // src: GUESS (medium)
         while (node) {
             if (((EqFn)vt->unk10)(map, this, node->unk08)) {
-                node->unk10 = clone;
+                node->clone = clone;
                 return clone;
             }
-            node = (Struct_1401e51a0_node*)node->unk00;
+            node = (Struct_1401e51a0_node*)node->next;
         }
         Struct_1401e51a0_nn* nn = (Struct_1401e51a0_nn*)((AllocFn)vt->unk28)(map);  // src: GUESS (medium)
         ((SetNodeFn)vt->unk18)(map, nn, this, clone);

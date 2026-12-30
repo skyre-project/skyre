@@ -14,7 +14,7 @@ struct Struct_141299ec0_a1 {
     unsigned char unk128[0x68];         // 128  src: SHAPE (embedded object: address only)
     unsigned char unk190;               // 190
     unsigned char _pad_191[0x7];
-    void* unk198;                       // 198
+    void* bufferPtr;                       // 198  src: GUESS (low)
     void* unk1A0;                       // 1A0
     void* unk1A8;                       // 1A8
     unsigned char _pad_1B0[0x28];
@@ -34,13 +34,13 @@ extern "C" void sub_141299ec0(Struct_141299ec0_a1* self /* src: GUESS (medium) *
     if (self->unk1E4)
         self->unk1E4 = 0;
     if (self->unk1D8) {
-        void* bufferPtr = self->unk198;
+        void* bufferPtr = self->bufferPtr;
         if (bufferPtr) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
                     ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(bufferPtr);
             }
-            self->unk198 = 0;
+            self->bufferPtr = 0;
             self->unk1A0 = 0;
             self->unk1A8 = 0;
         }

@@ -18,7 +18,7 @@ namespace {
 struct Struct_141395c10_self {
     unsigned char _pad_0[0x20];
     char* unk20;                        // 20
-    void* unk28;                        // 28
+    void* rep;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141395c10_self) == 0x30, "Struct_141395c10_self layout");
 }
@@ -67,10 +67,10 @@ struct SRWSharedGuard {
 
 extern "C" void** sub_141395c10(Struct_141395c10_self* self, void** out) {
     crt_Lock_shared_ptr_spin_lock();
-    RefBlock* rep = (RefBlock*)self->unk28;
+    RefBlock* rep = (RefBlock*)self->rep;
     if (rep) {
         _InterlockedIncrement(&rep->uses);
-        rep = (RefBlock*)self->unk28;
+        rep = (RefBlock*)self->rep;
     }
     Struct_141395c10_ptr* ptr = (Struct_141395c10_ptr*)self->unk20;
     SharedGuard sg{(char*)ptr, rep};

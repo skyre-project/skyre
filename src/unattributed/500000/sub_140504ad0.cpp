@@ -10,7 +10,7 @@ namespace {
 // Struct_140504ad0_registry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140504ad0_registry {
     unsigned char _pad_0[0x230];
-    long long unk230;  // 230
+    long long scopeValue;  // 230  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140504ad0_registry) == 0x238, "Struct_140504ad0_registry layout");
 }
@@ -112,6 +112,6 @@ extern "C" long long sub_140504ad0() {
         BSResource_EntryDB_BGSBtoDB_DB_pInstance = g_BSResource_EntryDB_BGSBtoDB_DBTraits;
         registry = (Struct_140504ad0_registry*)(long long*)g_BSResource_EntryDB_BGSBtoDB_DBTraits;
     }
-    registry->unk230 = scopeValue;
+    registry->scopeValue = scopeValue;
     return BSResource_RegisterDBForExtension(g_InitGlobalRegistry_int, BSResource_EntryDB_BGSBtoDB_DB_pInstance);
 }

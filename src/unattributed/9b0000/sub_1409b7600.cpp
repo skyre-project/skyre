@@ -24,7 +24,7 @@ struct Struct_1409b7600_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409b7600_node* unk10;       // 10
+    Struct_1409b7600_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b7600_node) == 0x18, "Struct_1409b7600_node layout");
 }
@@ -43,10 +43,10 @@ extern "C" bool sub_1409b7600(clib::BSTScatterTable* table /* src: GUESS (medium
     // bucket count is a power of two, so the mask selects the bucket index
     unsigned long long idx = (unsigned long long)hash & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
     Struct_1409b7600_node* node = &((Struct_1409b7600_node*)buckets)[idx];  // src: GUESS (medium)
-    if (node->unk10 == nullptr)
+    if (node->next == nullptr)
         return false;
     while (node->unk00 != *key) {
-        node = node->unk10;
+        node = node->next;
         if ((char*)node == (char*)table->sentinel)
             return false;
     }

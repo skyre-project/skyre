@@ -6,9 +6,9 @@ namespace {
 // Struct_140b29ef0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b29ef0_self {
     unsigned char _pad_0[0x7C];
-    float unk7C;                        // 7C
+    float capacity;                        // 7C  src: GUESS (low)
     float unk80;                        // 80
-    float unk84;                        // 84
+    float outB;                        // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b29ef0_self) == 0x88, "Struct_140b29ef0_self layout");
 }
@@ -20,7 +20,7 @@ void hkbGeneratorTransitionEffectUtils::getCappedBlendInAndBlendOutDuration(void
     SKD_FN(140b29ef0);
     const Struct_140b29ef0_self* self = (const Struct_140b29ef0_self*)self__p;
     float a = self->unk80;
-    float cap = self->unk7C;
+    float cap = self->capacity;
     float sum = a + *(const float*)((const char*)self + 0x84);
     if (sum > cap) {
         float scaled = (cap / sum) * a;
@@ -28,6 +28,6 @@ void hkbGeneratorTransitionEffectUtils::getCappedBlendInAndBlendOutDuration(void
         *outB = *(const float*)((const char*)self + 0x7c) - scaled;
     } else {
         *outA = a;
-        *outB = self->unk84;
+        *outB = self->outB;
     }
 }

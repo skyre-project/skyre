@@ -23,7 +23,7 @@ struct Struct_1411f6820_self {
     unsigned char _pad_10A8[0x8];
     void* unk10B0;  // 10B0
     unsigned char _pad_10B8[0x8];
-    void* unk10C0;  // 10C0
+    void* table;  // 10C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f6820_self) == 0x10C8, "Struct_1411f6820_self layout");
 }
@@ -33,7 +33,7 @@ namespace {
 struct Struct_1411f6820_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f6820_node) == 0x18, "Struct_1411f6820_node layout");
 }
@@ -72,12 +72,12 @@ extern "C" unsigned long long sub_1411f6820(Struct_1411f6820_self* self /* src: 
     unsigned long long key = *keyPtr;  // src: GUESS (high) lookup key
     unsigned idx;  // src: GUESS (medium) hash of key
     BSCRC32_CRC_8Bytes(&idx, key);  // CRC32Calculator::SizeOf64 hashes the key
-    char* table = (char*)self->unk10C0;  // src: GUESS (medium) bucket array
+    char* table = (char*)self->table;  // src: GUESS (medium) bucket array
     if (table) {
         unsigned long long mask = self->unk10A4 - 1;  // src: GUESS (medium) bucket count - 1
         mask &= (unsigned long long)idx;
         Struct_1411f6820_node* node = (Struct_1411f6820_node*)(table + mask * 0x18);  // src: GUESS (medium) 0x18-byte bucket node
-        bool atEnd = node->unk10 == 0;  // src: GUESS (low) chain link is null
+        bool atEnd = node->next == 0;  // src: GUESS (low) chain link is null
         while (!atEnd) {
             if (node->unk00 == key) {
                 char* entry = (char*)node->unk08;  // src: GUESS (medium) stored object pointer
@@ -89,7 +89,7 @@ extern "C" unsigned long long sub_1411f6820(Struct_1411f6820_self* self /* src: 
                 }
                 break;
             }
-            node = (Struct_1411f6820_node*)node->unk10;
+            node = (Struct_1411f6820_node*)node->next;
             atEnd = ((char*)node == (char*)self->unk10B0);  // src: GUESS (low) sentinel end of chain
         }
     }

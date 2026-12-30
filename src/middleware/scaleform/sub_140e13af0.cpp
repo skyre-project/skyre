@@ -9,7 +9,7 @@ namespace {
 // Struct_140e13af0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e13af0_v2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e13af0_v2) == 0x10, "Struct_140e13af0_v2 layout");
 }
@@ -35,7 +35,7 @@ extern "C" long long sub_140e13af0(char** self) {
         Struct_140e13af0_v2* unk28 = (Struct_140e13af0_v2*)object->unk28;
         while (unk28) {
             char* waitImpl = (char*)unk28;
-            unk28 = (Struct_140e13af0_v2*)unk28->unk08;
+            unk28 = (Struct_140e13af0_v2*)unk28->next;
             CloseHandle(*(HANDLE*)waitImpl);
             GMemoryHeap* mm = GMemory_pGlobalHeap;
             mm->vtbl->Free(mm, waitImpl);

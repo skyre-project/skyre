@@ -29,7 +29,7 @@ namespace {
 struct Struct_14058b0d0_node {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
     char* unk40;  // 40
 };
@@ -44,7 +44,7 @@ struct Struct_14058b0d0_up;
 namespace {
 // Struct_14058b0d0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058b0d0_child {
-    Struct_14058b0d0_child* unk00;  // 00
+    Struct_14058b0d0_child* leftmost;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x11];
     char unk19;  // 19
     unsigned char _pad_1A[0x6];
@@ -83,7 +83,7 @@ extern "C" void sub_14058b0d0() {
             ((PolymorphicObject*)owned)->DeletingDtor(1);
             head = (Struct_14058b0d0_head*)g_pNode;  // head may be changed by the destructor
         }
-        Struct_14058b0d0_child* child = (Struct_14058b0d0_child*)node->unk10;  // src: GUESS (medium) right child
+        Struct_14058b0d0_child* child = (Struct_14058b0d0_child*)node->next;  // src: GUESS (medium) right child
         if (child->unk19) {
             Struct_14058b0d0_up* up = (Struct_14058b0d0_up*)node->unk08;  // src: GUESS (medium) walks up toward the root
             for (; !up->unk19; up = up->unk08) {
@@ -93,9 +93,9 @@ extern "C" void sub_14058b0d0() {
             }
             node = (Struct_14058b0d0_node*)up;
         } else {
-            node = (Struct_14058b0d0_node*)node->unk10;
-            Struct_14058b0d0_child* leftmost = child->unk00;  // src: GUESS (low) descends left subtree
-            for (; !leftmost->unk19; leftmost = leftmost->unk00)
+            node = (Struct_14058b0d0_node*)node->next;
+            Struct_14058b0d0_child* leftmost = child->leftmost;  // src: GUESS (low) descends left subtree
+            for (; !leftmost->unk19; leftmost = leftmost->leftmost)
                 node = (Struct_14058b0d0_node*)leftmost;
         }
     }

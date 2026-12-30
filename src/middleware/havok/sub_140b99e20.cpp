@@ -46,7 +46,7 @@ namespace {
 // Struct_140b99e20_motion: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b99e20_motion {
     unsigned char _pad_0[0xDC];
-    float unkDC;  // DC
+    float invMass;  // DC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b99e20_motion) == 0xE0, "Struct_140b99e20_motion layout");
 }
@@ -84,7 +84,7 @@ extern "C" void sub_140b99e20(hkpMouseSpringAction* self, hkStepInfo* stepInfo) 
         motion = (Struct_140b99e20_motion*)hkpRigidBody_getStoredDynamicMotion(body);
     else
         motion = (Struct_140b99e20_motion*)&body->motion;
-    float invMass = motion->unkDC;
+    float invMass = motion->invMass;
 
     arm = _mm_sub_ps(pRb, *(__m128*)(*(unsigned char(*)[112])((Struct_140b99e20_body_2*)body)->unk1C0));
     hkMatrix3_setCrossSkewSymmetric(rHat, &arm);

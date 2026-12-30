@@ -97,7 +97,7 @@ namespace {
 // Struct_140488150_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140488150_inner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* innerObj;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140488150_inner) == 0x10, "Struct_140488150_inner layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_1404882b0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404882b0_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    unsigned int unk2A08;  // 2A08
+    unsigned int counter;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1404882b0_tlsBlock) == 0x2A10, "Struct_1404882b0_tlsBlock layout");
@@ -201,15 +201,15 @@ char BGSProcedureTravel::InitExecState(void* arContext /* name src: FO4_PDB */) 
 void BGSProcedureTravel::InitActorLocation(Struct_140488150* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(140488150);
     Struct_140488150_inner* inner = (Struct_140488150_inner*)arContext->execState;  // src: GUESS (medium)
-    IAIWorldLocation* innerObj = (IAIWorldLocation*)inner->unk08;  // src: GUESS (medium) [retyped innerObj -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
+    IAIWorldLocation* innerObj = (IAIWorldLocation*)inner->innerObj;  // src: GUESS (medium) [retyped innerObj -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
     if (!innerObj || !innerObj->IsValid())
         ((void (*)(void*, void*))(*(const BGSProcedureTravel_vtbl**)this)->InitExecState)(this, arContext);
-    IAIWorldLocation* innerObj2 = (IAIWorldLocation*)inner->unk08;  // src: GUESS (medium) [retyped innerObj2 -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
+    IAIWorldLocation* innerObj2 = (IAIWorldLocation*)inner->innerObj;  // src: GUESS (medium) [retyped innerObj2 -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
     if (innerObj2) {
         if (innerObj2->IsValid()) {
             // Assigns the inner object into the output (ClonedPointer_Assign).
-            arVisitor->SetInitialLocation((char*)inner->unk08);
-            IAIWorldLocation* obj = (IAIWorldLocation*)inner->unk08;  // src: GUESS (medium)
+            arVisitor->SetInitialLocation((char*)inner->innerObj);
+            IAIWorldLocation* obj = (IAIWorldLocation*)inner->innerObj;  // src: GUESS (medium)
             // Flag the output when the object is not in the state checked by slot 0x80, or its value at slot 0x50 exceeds the threshold.
             if (!obj->IsSpherical() ||
                 ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)obj)->GetRadius)(obj) > *(float*)fAIRandomizeInitialLocationMinRadius)
@@ -266,7 +266,7 @@ long long BGSProcedureTravel::InitSDM() {
         BSFixedString_Release((clib::BSFixedString*)&travelName);
         unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
         Struct_1404882b0_tlsBlock* tlsBlock = (Struct_1404882b0_tlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-        unsigned int counter = tlsBlock->unk2A08;  // src: GUESS (medium)
+        unsigned int counter = tlsBlock->counter;  // src: GUESS (medium)
         // Per-thread counter gates the one-time registration below.
         if (BGSProcedureTravel_InitSDM_guard > (int)counter) {
             crt_Init_thread_header(&BGSProcedureTravel_InitSDM_guard);

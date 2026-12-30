@@ -40,7 +40,7 @@ namespace {
 // Struct_140cf8350_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf8350_obj {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* srv;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf8350_obj) == 0x60, "Struct_140cf8350_obj layout");
 }
@@ -59,7 +59,7 @@ extern "C" bool sub_140cf8350(Struct_140cf5a40* self, Struct_1401bb0c0* slot2, v
         if (!owner || !(target = (void**)&owner->unk98)) return false;
     }
     Struct_140cf8350_obj* obj = (Struct_140cf8350_obj*)self->unk00;
-    void** srv = (void**)obj->unk58;
+    void** srv = (void**)obj->srv;
     Struct_140cf8350_ctx* ctx = (Struct_140cf8350_ctx*)((char* (*)(void*))(*(void***)srv)[0xe0 / 8])(srv);
     char scratch[32];
     scratch[0] = 0;

@@ -6,7 +6,7 @@
 namespace {
 // Struct_1416083b0_selectedText: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416083b0_selectedText {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -39,7 +39,7 @@ extern "C" float sub_1416083b0(Struct_1416083b0_self* self /* src: GUESS (medium
     if (!((char*)self)[0xe0])
         selectedText = (Struct_1416083b0_selectedText*)&self->unk58;
     if (selectedText->unk18 >= 0x10)  // long-string form: data pointer at +0
-        selectedText = (Struct_1416083b0_selectedText*)selectedText->unk00;
+        selectedText = (Struct_1416083b0_selectedText*)selectedText->next;
     float measured[2];  // sub_141182970 writes two floats (src: GUESS (low))
     float& textWidth = measured[0];  // src: GUESS (medium)
     MeasureTextExtent(g_pGFxDrawTextManager, measured, selectedText, span, &self->unk98);  // src: GUESS (low)

@@ -152,7 +152,7 @@ static_assert(sizeof(Struct_1402b2650_owner) == 0x48, "Struct_1402b2650_owner la
 namespace {
 // Struct_1402b2650_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402b2650_child {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xDC];
     float unkE4;                        // E4
     float unkE8;                        // E8
@@ -193,7 +193,7 @@ static_assert(sizeof(Struct_1402b27e0_self) == 0x48, "Struct_1402b27e0_self layo
 namespace {
 // Struct_1402b27e0_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402b27e0_child {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xDC];
     float unkE4;                        // E4
     float unkE8;                        // E8
@@ -774,7 +774,7 @@ void TESObjectLAND::VisitChildrenInBounds(float* bounds /* src: GUESS (medium) *
         *(unsigned int*)&entryBox[3] = entry->unkF0;
         if (NiBound_TestIntersect(0.0f, queryBox, (const NiPoint3*)NiPoint3_ZERO, (const NiBound*)entryBox, (const NiPoint3*)NiPoint3_ZERO) && (((Struct_1402b2650_owner*)this)->unk28 & 8)) {
             Struct_1402b2650_child* child = (Struct_1402b2650_child*)*(char**)(*(char**)((char*)((Struct_1402b2650_owner*)this)->loadedData + slotOff) + 0x118);  // src: GUESS (medium)
-            child = (Struct_1402b2650_child*)child->unk00;
+            child = (Struct_1402b2650_child*)child->next;
             float childBox[4];  // src: GUESS (medium)
             childBox[0] = child->unkE4;
             childBox[1] = child->unkE8;
@@ -808,7 +808,7 @@ void TESObjectLAND::RunGeometryEnum(void* A__p, void (*callback)(void*, void*) /
         if (NiBound_TestIntersect(0.0f, A, (const NiPoint3*)NiPoint3_ZERO, (const NiBound*)boxB, (const NiPoint3*)NiPoint3_ZERO) && (((Struct_1402b27e0_self*)this)->unk28 & 8)) {
             // first child of the entry, reached through +0x118
             Struct_1402b27e0_child* child = (Struct_1402b27e0_child*)*(char**)(*(char**)((char*)((Struct_1402b27e0_self*)this)->loadedData + off) + 0x118);  // src: GUESS (medium)
-            child = (Struct_1402b27e0_child*)child->unk00;
+            child = (Struct_1402b27e0_child*)child->next;
             float boxChild[4];  // src: GUESS (medium)
             boxChild[0] = child->unkE4;
             boxChild[1] = child->unkE8;

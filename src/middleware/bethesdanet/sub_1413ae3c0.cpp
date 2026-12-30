@@ -57,7 +57,7 @@ typedef void* (*ResultDeleter)(void* result);  // src: GUESS (confidence: medium
 struct Struct_1413ae3c0_pending {
     unsigned char _pad_0[0x80];
     void* unk80;                        // 80  // src: GUESS (confidence: medium) (result object)
-    ResultDeleter unk88;                // 88  // src: GUESS (confidence: medium) (its deleter)
+    ResultDeleter deleter;                // 88  // src: GUESS (confidence: medium) (its deleter); name src: GUESS (low)
     unsigned long long unk90;           // 90  // src: GUESS (confidence: medium) (result code)
     unsigned char _pad_98[0x430];
     unsigned char unk4C8;  // 4C8 // src: GUESS (confidence: low) (done flag)
@@ -203,8 +203,8 @@ extern "C" Struct_1413ae3c0_out* sub_1413ae3c0(Struct_1413ae3c0_self* self /* sr
 
     self->unk23028->unk90 = resultCode;
     Struct_1413ae3c0_pending* pending = self->unk23028;
-    ResultDeleter oldDeleter = pending->unk88;
-    pending->unk88 = bnet_Account_DeleteAccountInfoResponse_adba0;
+    ResultDeleter oldDeleter = pending->deleter;
+    pending->deleter = bnet_Account_DeleteAccountInfoResponse_adba0;
     void* oldResult = pending->unk80;
     pending->unk80 = result;
     if (oldDeleter)

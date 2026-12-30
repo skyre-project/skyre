@@ -34,11 +34,11 @@ struct Struct_141470200_a1 {
     unsigned char unk148[0x28];         // 148  src: SHAPE (embedded object: address only)
     long long unk170;                   // 170
     long long unk178;                   // 178
-    long long unk180;                   // 180
+    long long context;                   // 180  src: GUESS (low)
     long long unk188;                   // 188
     char unk190;                        // 190
     unsigned char _pad_191[0x3];
-    int unk194;                         // 194
+    int flags;                         // 194  src: GUESS (low)
     char unk198;                        // 198
     unsigned char _pad_199[0x7];
     long long unk1A0;  // 1A0
@@ -187,10 +187,10 @@ extern "C" char* sub_141470200(Struct_141470200_a1* self /* src: GUESS (low) */,
     pairRef[1] = 0;
 
     long long mgr = *(long long*)(bnet_GetGlobalContext() + 0x1A70);
-    self->unk180 = mgr ? mgr + 8 : 0;
+    self->context = mgr ? mgr + 8 : 0;
     self->unk188 = *(long long*)(bnet_GetGlobalContext() + 0x1A70) + 0x6B0;
     self->unk190 = 0;
-    self->unk194 = flags;
+    self->flags = flags;
     self->unk198 = 0;
     long long freq = crt_Query_perf_frequency();
     long long counter = crt_Query_perf_counter();
@@ -198,7 +198,7 @@ extern "C" char* sub_141470200(Struct_141470200_a1* self /* src: GUESS (low) */,
     ((Struct_141470200_unk170*)self->unk170)->unk78 = self->unk128;
 
     long long topicId = 0;
-    long long ctx = self->unk180;
+    long long ctx = self->context;
     void* mem = g_bnet_ModDetails_dtor_pItem(0x368);
     void* task;
     {

@@ -46,7 +46,7 @@ struct Struct_140a0b670_self {
     void* unk00;                        // 00
     unsigned char _pad_8[0x20];
     void* _retType;                        // 28
-    char* unk30;                        // 30
+    char* ownerObj;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a0b670_self) == 0x38, "Struct_140a0b670_self layout");
 }
@@ -79,7 +79,7 @@ struct Struct_140a298f0_base {
     char* unk00;                        // 00
     unsigned char _pad_8[0x20];
     unsigned long long _retType;           // 28
-    char* unk30;                        // 30
+    char* list;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a298f0_base) == 0x38, "Struct_140a298f0_base layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_140a29990_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a29990_slot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long zeroed;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a29990_slot) == 0x10, "Struct_140a29990_slot layout");
 }
@@ -330,7 +330,7 @@ NativeFunction1* NativeFunction1::Construct_140a0b670(const char* name /* src: G
   this->stub = target;
   TagScope tag(0x14);  // src: GUESS (medium) scoped alloc tag for the ctor body
   self->_retType = 0;
-  Struct_140a0b670* ownerObj = (Struct_140a0b670*)self->unk30;  // src: GUESS (low) object at +0x30
+  Struct_140a0b670* ownerObj = (Struct_140a0b670*)self->ownerObj;  // src: GUESS (low) object at +0x30
   ownerObj->second = *(void**)BSScript_TypeTraits_Actor_QTypeInfo((long long*)&slotArg, (BSScript__IVirtualMachine*)*(void**)slotArg);
   return (NativeFunction1*)self;
 }
@@ -548,7 +548,7 @@ void* NativeFunction1::Construct_140a298f0(const char* name /* src: GUESS (mediu
     *tagSlot = 0x14;
     base->_retType = val;
     MK(tagTemp, 2);
-    Struct_140a0b670* list = (Struct_140a0b670*)base->unk30;  // src: GUESS (low) sub-object pointer
+    Struct_140a0b670* list = (Struct_140a0b670*)base->list;  // src: GUESS (low) sub-object pointer
     val = tagTemp;
     *(unsigned long long*)&list->second = val;
     *tagSlot = savedTag;
@@ -572,7 +572,7 @@ NativeFunction1* NativeFunction1::Construct_140a29990(const char* name /* src: G
     u64 zeroed = 0;  // src: GUESS (low) 8-byte value written as {2, 0}
     *(int*)&zeroed = 2;
     Struct_140a29990_slot* slot = (Struct_140a29990_slot*)(*(void**)&self->_descTable);  // src: GUESS (low) inner pointer field
-    slot->unk08 = zeroed;
+    slot->zeroed = zeroed;
     *state = savedState;
     return obj;  // src: GUESS (low)
 }

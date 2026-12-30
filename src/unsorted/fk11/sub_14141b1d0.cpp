@@ -76,7 +76,7 @@ namespace {
 // Struct_14141b1d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14141b1d0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long ownerBlock;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
 };
@@ -88,7 +88,7 @@ namespace {
 struct Struct_14141b1d0_a2 {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* del;                        // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
@@ -110,7 +110,7 @@ struct Struct_14141b1d0_v4 {
     unsigned char _pad_0[0x78];
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
-    unsigned long long unk88;           // 88
+    unsigned long long del;           // 88  src: GUESS (low)
     unsigned long long unk90;           // 90
     unsigned int unk98;                 // 98
     unsigned int unk9C;                 // 9C
@@ -152,15 +152,15 @@ extern "C" void sub_14141b1d0(Struct_14141b1d0_a1* a1, Struct_14141b1d0_a2* requ
     Struct_14141b1d0_v4* target = (Struct_14141b1d0_v4*)a1->unk10;
     target->unk78 = request->unk00;
 
-    uint64_t oldDel = target->unk88;
-    target->unk88 = (uint64_t)request->unk10;
-    *(uint64_t*)&request->unk10 = oldDel;
+    uint64_t oldDel = target->del;
+    target->del = (uint64_t)request->del;
+    *(uint64_t*)&request->del = oldDel;
 
     uint64_t oldPtr = target->unk80;
     target->unk80 = request->unk08;
     request->unk08 = oldPtr;
 
-    void (*fn)(uint64_t) = (void (*)(uint64_t))request->unk10;
+    void (*fn)(uint64_t) = (void (*)(uint64_t))request->del;
     if (fn)
         fn(oldPtr);
 
@@ -193,7 +193,7 @@ extern "C" void sub_14141b1d0(Struct_14141b1d0_a1* a1, Struct_14141b1d0_a2* requ
     a1->unk10 = 0;
     a1->unk18 = 0;
 
-    Struct_14141b1d0_v10* ownerBlock = (Struct_14141b1d0_v10*)a1->unk08;
+    Struct_14141b1d0_v10* ownerBlock = (Struct_14141b1d0_v10*)a1->ownerBlock;
     if (ownerBlock) {
         char* lockA = (char*)((Struct_14141b1d0_v10_2*)ownerBlock)->unk10;
         bnet_CriticalSection_Lock(lockA);

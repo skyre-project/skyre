@@ -17,7 +17,7 @@ namespace {
 // Struct_14080ed10_info: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14080ed10_info {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long locationSpace;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080ed10_info) == 0x18, "Struct_14080ed10_info layout");
 }
@@ -111,7 +111,7 @@ struct Struct_14080f690_a3 {
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long locationSpace;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080f690_a3) == 0x18, "Struct_14080f690_a3 layout");
 }
@@ -149,7 +149,7 @@ CombatAreaReference* CombatAreaReference::Construct_14080ed10(Opaque_14080ed10_o
     *(unsigned int*)&self->location.x = ((unsigned*)info)[0];
     *(unsigned int*)&self->location.y = ((unsigned*)info)[1];
     *(unsigned int*)&self->location.z = ((unsigned*)info)[2];
-    this->locationSpace = info->unk10;
+    this->locationSpace = info->locationSpace;
     this->combatAreaStandardRadius = scale;
     *(void**)self = CombatAreaReference_vftable;
     *(unsigned long long*)&self->refHandle = 0;
@@ -178,7 +178,7 @@ void CombatAreaReference::RefreshCachedReference() {
                         *(unsigned int*)&this->location.x = ((unsigned*)r)[0];
                         *(unsigned int*)&this->location.y = ((unsigned*)r)[1];
                         *(unsigned int*)&this->location.z = ((unsigned*)r)[2];
-                        this->locationSpace = r->unk10;
+                        this->locationSpace = r->locationSpace;
                     }
                 } else {
                     this->isEnabled = 0;
@@ -283,7 +283,7 @@ CombatAreaHoldPosition* CombatAreaReference::Construct_14080f690(CombatControlle
     *(uint32_t*)&self->location.x = spec->unk00;
     *(uint32_t*)&self->location.y = spec->unk04;
     *(uint32_t*)&self->location.z = spec->unk08;
-    self->locationSpace = spec->unk10;
+    self->locationSpace = spec->locationSpace;
     _ReadWriteBarrier();
 
     (*(void**)self) = vtbl_141944860;

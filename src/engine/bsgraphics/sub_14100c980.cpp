@@ -37,7 +37,7 @@ namespace {
 struct Struct_14100c980_entry {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100c980_entry) == 0x18, "Struct_14100c980_entry layout");
 }
@@ -148,10 +148,10 @@ extern "C" void sub_14100c980(__int64 bufferAllocator /* src: GUESS (low) */, co
     char* table = g_BSGraphics_Renderer_pScatterEntry_2;  // src: GUESS (medium) layout cache buckets
     if (table) {
         Struct_14100c980_entry* entry = &((Struct_14100c980_entry*)table)[(hash & (g_BSGraphics_Renderer_int_5 - 1))];  // src: GUESS (medium) bucket entry
-        if (entry->unk10) {
+        if (entry->next) {
             Opaque_14100c980_sentinel* sentinel = (Opaque_14100c980_sentinel*)g_BSGraphics_Renderer_pScatterEntry;  // src: GUESS (medium) end-of-chain marker
             while (entry->unk00 != key) {
-                entry = (Struct_14100c980_entry*)entry->unk10;
+                entry = (Struct_14100c980_entry*)entry->next;
                 if ((void*)entry == sentinel)
                     goto insert_entry;
             }

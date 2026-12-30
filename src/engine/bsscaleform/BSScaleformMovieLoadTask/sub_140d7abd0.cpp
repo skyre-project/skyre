@@ -28,7 +28,7 @@ namespace {
 // Struct_140d7abd0_dstNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7abd0_dstNode {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long probe;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
 };
@@ -63,7 +63,7 @@ L6:
         Struct_140d7abd0_dstNode* node = (Struct_140d7abd0_dstNode*)((Struct_140d7abd0_tbl_el*)tbl)[bucket].unk00;  // src: GUESS (medium)
         if (key == 0xFFFFFFFFFFFFFFFEULL) {
             // empty bucket: claim it directly
-            node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            node->probe = 0xFFFFFFFFFFFFFFFFULL;
             slot = GString_ctor_fc640((GString*)&node->unk20, valueSrc);  // src: GUESS (low)
             node->unk18 = bucket;
         } else {
@@ -79,22 +79,22 @@ L6:
             homeBucket = node->unk18;
             if (homeBucket == bucket) {
                 // occupant belongs to its home bucket: move the new key to the free slot
-                dstNode->unk10 = key;
+                dstNode->probe = key;
                 dstNode->unk18 = node->unk18;
                 GString_ctor_fc640((GString*)&dstNode->unk20, &node->unk20);
                 GString_assign_fd1f0(&node->unk20, valueSrc);
-                node->unk10 = probe;
+                node->probe = probe;
             } else {
                 // occupant is displaced: relink its predecessor chain to the moved node
                 prev = &((unsigned long long*)tbl)[3 * homeBucket + 2];
                 while (*prev != bucket)
                     prev = &((unsigned long long*)tbl)[3 * *prev + 2];
-                dstNode->unk10 = key;
+                dstNode->probe = key;
                 dstNode->unk18 = node->unk18;
                 GString_ctor_fc640((GString*)&dstNode->unk20, &node->unk20);
                 *prev = probe;
                 GString_assign_fd1f0(&node->unk20, valueSrc);
-                node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+                node->probe = 0xFFFFFFFFFFFFFFFFULL;
             }
             node->unk18 = bucket;
         }

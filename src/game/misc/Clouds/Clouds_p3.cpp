@@ -40,7 +40,7 @@ namespace {
 // Struct_14040cc30_assignTex_dstBlock: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14040cc30_assignTex_dstBlock {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* tex;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14040cc30_assignTex_dstBlock) == 0xA0, "Struct_14040cc30_assignTex_dstBlock layout");
 }
@@ -110,7 +110,7 @@ namespace {
 // Struct_14040cce0_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14040cce0_sub {
     unsigned char _pad_0[0xA0];
-    void* unkA0;  // A0
+    void* subRef;  // A0  src: GUESS (low)
     unsigned char _pad_A8[0x10];
     unsigned int unkB8;  // B8
     unsigned char _pad_BC[0x4];
@@ -137,10 +137,10 @@ struct Str {
 };
 
 inline void assignTex(Struct_14040cc30_assignTex_dstBlock* dstBlock, char* tex) {
-    char* old = dstBlock->unk98;
+    char* old = dstBlock->tex;
     if (old == tex) return;
     if (tex) _InterlockedIncrement((volatile long*)&((NiRefObject*)tex)->_refCount);
-    dstBlock->unk98 = tex;
+    dstBlock->tex = tex;
     if (old && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)old)->_refCount, -1) == 1)
         ((NiRefObject*)old)->DeleteThis();
 }
@@ -217,9 +217,9 @@ void Clouds::ClearTransTextures() {
             }
             if (slot[-0x40] != 0) {
                 Struct_14040cce0_sub* sub = (Struct_14040cce0_sub*)((Struct_14040cce0_x40*)(slot[-0x40]))->unk128;  // src: GUESS (low)
-                Struct_14040cce0_subRef* subRef = (Struct_14040cce0_subRef*)sub->unkA0;  // src: GUESS (low)
+                Struct_14040cce0_subRef* subRef = (Struct_14040cce0_subRef*)sub->subRef;  // src: GUESS (low)
                 if (subRef != 0) {
-                    sub->unkA0 = 0;
+                    sub->subRef = 0;
                     volatile long* subCount = (volatile long*)&subRef->unk08;  // src: GUESS (low)
                     long subOld = _InterlockedExchangeAdd(subCount, -1);  // src: GUESS (low)
                     if ((int)subOld == 1) {

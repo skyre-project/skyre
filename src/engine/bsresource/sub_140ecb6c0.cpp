@@ -56,7 +56,7 @@ namespace {
 // Struct_140ecb6c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecb6c0_node {
     unsigned char _pad_0[0x3FC];
-    int unk3FC;  // 3FC
+    int count;  // 3FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ecb6c0_node) == 0x400, "Struct_140ecb6c0_node layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140ecb6c0_tree: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecb6c0_tree {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int treeDepth;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ecb6c0_tree) == 0x20, "Struct_140ecb6c0_tree layout");
 }
@@ -92,8 +92,8 @@ struct Struct_140ecb6c0_iter_a {
 extern "C" unsigned int sub_140ecb6c0(Struct_140ecb6c0_tree* tree /* src: GUESS (medium) */,
                                       Struct_140ecb6c0_iter* iter /* src: GUESS (medium) */,
                                       u64* outValue /* src: GUESS (medium) */) {
-    u64 leafSlot = *(u32*)&((Struct_140ecb6c0_iter_a*)iter)->unk80[(u32)((u32)tree->unk1C - 1)];  // src: GUESS (medium)
-    Struct_140ecb6c0_leafNode* leafNode = (Struct_140ecb6c0_leafNode*)((Struct_140ecb6c0_iter_el*)iter)[(u32)((u32)tree->unk1C - 1)].unk00;  // src: GUESS (medium)
+    u64 leafSlot = *(u32*)&((Struct_140ecb6c0_iter_a*)iter)->unk80[(u32)((u32)tree->treeDepth - 1)];  // src: GUESS (medium)
+    Struct_140ecb6c0_leafNode* leafNode = (Struct_140ecb6c0_leafNode*)((Struct_140ecb6c0_iter_el*)iter)[(u32)((u32)tree->treeDepth - 1)].unk00;  // src: GUESS (medium)
     unsigned char produced = 0;  // src: GUESS (medium)
     if ((u32)leafSlot < ((u32)leafNode->unk3FC & 0x7FFFFFFFu)) {
         *outValue = ((u64*)leafNode)[leafSlot];
@@ -104,7 +104,7 @@ extern "C" unsigned int sub_140ecb6c0(Struct_140ecb6c0_tree* tree /* src: GUESS 
         ++*(u32*)&((Struct_140ecb6c0_iter_a*)iter)->unk80[(u32)((u32)iter->unkA0 - 1)];
         return (unsigned char)(produced);
     } else {
-        if ((u32)tree->unk1C > 1u) {
+        if ((u32)tree->treeDepth > 1u) {
             u64 depth = (u32)((u32)iter->unkA0 - 2);  // src: GUESS (medium)
             do {
                 Struct_140ecb6c0_node* node;  // src: GUESS (medium)
@@ -114,7 +114,7 @@ extern "C" unsigned int sub_140ecb6c0(Struct_140ecb6c0_tree* tree /* src: GUESS 
                     nextSlot = (u32)(*(u32*)&((Struct_140ecb6c0_iter_a*)iter)->unk80[depth] + 1);
                     level = (u32)depth;
                     node = (Struct_140ecb6c0_node*)((Struct_140ecb6c0_iter_el*)iter)[(u32)depth].unk00;
-                    int count = node->unk3FC;  // src: GUESS (medium)
+                    int count = node->count;  // src: GUESS (medium)
                     if ((u32)nextSlot <= (u32)count) {
                         if (count < 0) node = 0;
                         break;
@@ -132,10 +132,10 @@ extern "C" unsigned int sub_140ecb6c0(Struct_140ecb6c0_tree* tree /* src: GUESS 
                     *stackEntry = (u64)node;
                     ((Struct_140ecb6c0_unk258*)stackEntry)->unk08 = (u64)entryPtr->unk258;
                     nextSlot = 0;
-                    if (node->unk3FC < 0) node = 0;
+                    if (node->count < 0) node = 0;
                 } while (node);
                 *(u32*)&((Struct_140ecb6c0_iter_a*)iter)->unk80[depth] = 0;
-                u32 treeDepth = tree->unk1C;  // src: GUESS (medium)
+                u32 treeDepth = tree->treeDepth;  // src: GUESS (medium)
                 u32 slotVal;  // src: GUESS (medium)
                 Struct_140ecb6c0_leaf* leaf;  // src: GUESS (medium)
                 u64 leafSlot2;  // src: GUESS (medium)

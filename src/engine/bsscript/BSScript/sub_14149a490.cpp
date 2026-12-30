@@ -30,7 +30,7 @@ struct Struct_14149a490_self {
     unsigned char _pad_64[0x10];
     unsigned int unk74;  // 74
     unsigned char _pad_78[0x18];
-    void* unk90;  // 90
+    void* entries;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14149a490_self) == 0x98, "Struct_14149a490_self layout");
 }
@@ -42,14 +42,14 @@ extern "C" unsigned int sub_14149a490(Struct_14149a490_self* obj /* src: GUESS (
     Struct_14149a490_self* self = obj;
     Struct_14149a490_owner* guard;  // src: GUESS (high) BSAutoLock guard
     BSAutoLock_BSSpinLock_ctor(&guard, &self->unk60);
-    char* entries = (char*)self->unk90;  // src: GUESS (medium) array base
+    char* entries = (char*)self->entries;  // src: GUESS (medium) array base
     unsigned int total = 0;  // src: GUESS (medium) accumulated size
     Struct_14149a490_cur* cur = 0;  // src: GUESS (medium) current entry
     char* end = 0;  // src: GUESS (medium) array end
     char* stop;  // src: GUESS (medium) one past last entry
     if (entries) {
         bool found = false;  // src: GUESS (medium) first used entry seen
-        cur = (Struct_14149a490_cur*)self->unk90;
+        cur = (Struct_14149a490_cur*)self->entries;
         end = entries + 0x18 * self->unk74;
         do {
             if ((char*)cur >= end)

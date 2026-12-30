@@ -50,7 +50,7 @@ struct Struct_14061a590_self {
     int unkA8;                          // A8
     int unkAC;                          // AC
     unsigned char _pad_B0[0x10];
-    void* unkC0;  // C0
+    void* slotTable;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061a590_self) == 0xC8, "Struct_14061a590_self layout");
 }
@@ -65,7 +65,7 @@ extern "C" char DAT_143223e18[];
 void BGSSaveLoadGame::PerformQueuedInitPackageLocations() {
     SKD_FN(14061a590);
     Struct_14061a590_self* self /* src: GUESS (high) */ = (Struct_14061a590_self*)this;
-    Struct_14061a590_slotTable* slotTable = (Struct_14061a590_slotTable*)self->unkC0;  // src: GUESS (medium) (slot table base at +0xC0)
+    Struct_14061a590_slotTable* slotTable = (Struct_14061a590_slotTable*)self->slotTable;  // src: GUESS (medium) (slot table base at +0xC0)
     if (slotTable) {
         int remaining = self->unkA4;  // src: GUESS (medium) (entry count at +0xA4)
         if (remaining) {

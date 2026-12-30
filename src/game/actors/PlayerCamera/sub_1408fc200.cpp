@@ -16,7 +16,7 @@ namespace {
 // Struct_1408fc200_smallArr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408fc200_smallArr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* dataPtr;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408fc200_smallArr) == 0x10, "Struct_1408fc200_smallArr layout");
 }
@@ -42,9 +42,9 @@ extern "C" unsigned sub_1408fc200(Struct_1408fc200_smallArr* smallArr /* src: GU
         char* dataPtr;  // src: GUESS (low)
         // heap-vs-inline storage: sign bit of the header word selects the inline buffer
         if ((int)*(unsigned*)smallArr < 0)
-            dataPtr = (char*)&smallArr->unk08;
+            dataPtr = (char*)&smallArr->dataPtr;
         else
-            dataPtr = smallArr->unk08;  // src: GUESS (low)
+            dataPtr = smallArr->dataPtr;  // src: GUESS (low)
         *(char**)(dataPtr + (unsigned long long)slotIndex * 8) = (char*)item;
         if (item != 0) _InterlockedIncrement((long*)&item->unk08);
     }

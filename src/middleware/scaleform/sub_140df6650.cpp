@@ -29,7 +29,7 @@ namespace {
 struct Struct_140df6650_n {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* loaderTask;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df6650_n) == 0x18, "Struct_140df6650_n layout");
 }
@@ -52,7 +52,7 @@ extern "C" void sub_140df6650(GFxLoaderImpl* loader /* src: GUESS (medium) */, G
     Struct_140df6650_n* node = (Struct_140df6650_n*)((void* (*)(void*, unsigned int, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(obj, 0x18, 0);
     Struct_140df6650_n* n = node;
     if (node)
-        node->unk10 = loaderTask;
+        node->loaderTask = loaderTask;
     else
         n = nullptr;
     void* head = (self->LoadProcesses);

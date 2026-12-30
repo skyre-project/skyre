@@ -13,7 +13,7 @@ namespace {
 struct Struct_140522960_boxArray {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140522960_boxArray) == 0x18, "Struct_140522960_boxArray layout");
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140522960_boxArray) == 0x18, "Struct_140522960_boxAr
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" long long sub_140522960(Struct_140522960_boxArray* boxArray /* src: GUESS (low) */, float** mergedBox /* src: GUESS (medium) */) {
-    int count = boxArray->unk10;  // src: GUESS (medium) element count at +0x10
+    int count = boxArray->count;  // src: GUESS (medium) element count at +0x10
     float* cur;  // src: GUESS (medium) current box, scanned backward
     if (count)
         cur = (float*)&((Struct_140522960_unk00_el*)boxArray->unk00)[(unsigned)(count - 1)];
@@ -34,7 +34,7 @@ extern "C" long long sub_140522960(Struct_140522960_boxArray* boxArray /* src: G
             break;
         float* target = *mergedBox;  // src: GUESS (medium) box being grown
         if (cur == target || target[0] > cur[2] || cur[0] > target[2] || cur[3] < target[1] || cur[1] > target[3]) {
-            count = boxArray->unk10;
+            count = boxArray->count;
             cur -= 4;
         } else {
             // overlap: grow target to cover cur, then erase cur
@@ -43,17 +43,17 @@ extern "C" long long sub_140522960(Struct_140522960_boxArray* boxArray /* src: G
             target[2] = cur[2] > target[2] ? cur[2] : target[2];
             target[3] = cur[3] > target[3] ? cur[3] : target[3];
             char* data = (char*)boxArray->unk00;  // src: GUESS (medium) element storage
-            int oldCount = boxArray->unk10;  // src: GUESS (medium) count before erase
+            int oldCount = boxArray->count;  // src: GUESS (medium) count before erase
             long long idx = ((char*)cur - data) >> 4;  // src: GUESS (medium) index of cur
             if (oldCount == 1) {
                 count = 1;
                 if (data) {
-                    boxArray->unk10 = 0;
+                    boxArray->count = 0;
                     count = 0;
                 }
             } else {
-                BSTArrayBase_MoveItems(&boxArray->unk10, data, idx, (int)idx + 1, oldCount - (int)idx - 1, 0x10);
-                count = --boxArray->unk10;
+                BSTArrayBase_MoveItems(&boxArray->count, data, idx, (int)idx + 1, oldCount - (int)idx - 1, 0x10);
+                count = --boxArray->count;
             }
             if (count) {
                 char* next = (char*)&((Struct_140522960_unk00_el*)boxArray->unk00)[(unsigned)idx];  // src: GUESS (medium) element after erased one

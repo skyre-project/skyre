@@ -47,7 +47,7 @@ struct Struct_141589f40_node {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141589f40_node) == 0x18, "Struct_141589f40_node layout");
 }
@@ -87,7 +87,7 @@ restart:
                 node->unk08 = *value;
                 return 1;
             }
-            node = (Struct_141589f40_node*)node->unk10;
+            node = (Struct_141589f40_node*)node->next;
         } while ((char*)node != (char*)self->sentinel);
         freeCount = self->free;
         key = nullptr;

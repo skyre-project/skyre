@@ -36,7 +36,7 @@ namespace {
 struct Struct_14066cfa0_table {
     unsigned char _pad_0[0x70];
     Struct_14066cfa0_unk70* unk70;      // 70
-    void* unk78;                        // 78
+    void* items;                        // 78  src: GUESS (low)
     unsigned int unk80;                 // 80
     unsigned char _pad_84[0x4];
 };
@@ -67,7 +67,7 @@ extern "C" BSEventNotifyControl sub_14066cfa0(_A0x76ca921f__ActorKillToMiscStatH
         self->hasCountedKill = 0;
         if (table->unk80 != 0) {
             do {
-                TESForm** items = (TESForm**)table->unk78;  // src: GUESS (medium) entry array
+                TESForm** items = (TESForm**)table->items;  // src: GUESS (medium) entry array
                 TESForm* item = items[idx];  // src: GUESS (medium) current entry
                 TESForm* formA = BGSDefaultObjectManager_GetDefaultObject(0x9D);  // src: GUESS (low) reference form A
                 TESForm* formB = BGSDefaultObjectManager_GetDefaultObject(0xDA);  // src: GUESS (low) reference form B

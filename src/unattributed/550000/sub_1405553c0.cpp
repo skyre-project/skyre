@@ -31,7 +31,7 @@ struct Struct_1405553c0_owner {
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4C];
     unsigned char unkA0[0x10];          // A0
-    unsigned int unkB0;                 // B0
+    unsigned int index;                 // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_1405553c0_owner) == 0xB8, "Struct_1405553c0_owner layout");
@@ -96,7 +96,7 @@ extern "C" unsigned char sub_1405553c0(void* provider /* src: GUESS (low) (vcall
         Struct_1405553c0_owner* owner = (Struct_1405553c0_owner*)target;  // src: GUESS (low) (object whose lock and entry array are used)
         TagScope tag;  // src: GUESS (medium) (RAII TLS tag scope around callee)
         LockGuard g((char*)&owner->unkA0);  // src: GUESS (medium) (RAII lock guard on owner lock)
-        unsigned index = owner->unkB0;  // src: GUESS (medium) (entry index, compared against count)
+        unsigned index = owner->index;  // src: GUESS (medium) (entry index, compared against count)
         if (index < owner->unk50) {
             char* entries = (owner->unk40 >= 0) ? (char*)owner->unk48 : (char*)&owner->unk48;  // src: GUESS (medium) (inline or heap entry array)
             BShkbAnimationGraph* entry = (BShkbAnimationGraph*)*(void**)(entries + 8 * index);  // src: GUESS (medium) (selected entry)

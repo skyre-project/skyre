@@ -62,8 +62,8 @@ namespace {
 // Struct_1404e7920_v40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e7920_v40 {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    unsigned long long unk58;           // 58
+    void* queueSlot;                        // 50  src: GUESS (low)
+    unsigned long long queueNext;           // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e7920_v40) == 0x60, "Struct_1404e7920_v40 layout");
 }
@@ -73,7 +73,7 @@ namespace {
 struct Struct_1404e7920_v16 {
     void* unk00;  // 00
     unsigned char _pad_8[0x90];
-    void* unk98;  // 98
+    void* avoidNodes;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x30];
     unsigned int unkD0;  // D0
     unsigned char _pad_D4[0x4];
@@ -97,8 +97,8 @@ namespace {
 // Struct_1404e7920_v32: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e7920_v32 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long openNode;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e7920_v32) == 0x18, "Struct_1404e7920_v32 layout");
 }
@@ -106,8 +106,8 @@ static_assert(sizeof(Struct_1404e7920_v32) == 0x18, "Struct_1404e7920_v32 layout
 namespace {
 // Struct_1404e7920_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e7920_query {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navMesh;                        // 00  src: GUESS (low)
+    unsigned short triIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
@@ -127,12 +127,12 @@ struct Struct_1404e7920_self {
     unsigned char _pad_50[0x8];
     void* unk58;  // 58
     unsigned char _pad_60[0x8];
-    unsigned long long unk68;  // 68
+    unsigned long long bucketTable;  // 68  src: GUESS (low)
     unsigned char unk70[0x8];  // +70
     unsigned char unk78[0xA0];  // +78
-    unsigned long long unk118;          // 118
+    unsigned long long queueNode;          // 118  src: GUESS (low)
     unsigned long long unk120;          // 120
-    unsigned long long unk128;          // 128
+    unsigned long long openNode;          // 128  src: GUESS (low)
     unsigned char _pad_130[0x28];
     unsigned char unk158;  // 158
     unsigned char _pad_159[0x7];
@@ -150,7 +150,7 @@ struct Struct_1404e7920_self {
     float distanceUpperBound;  // 1B0  // src: FO4_PDB (confidence: medium) (NavMeshSearchClosePoint::fDistanceUpperBound)
     unsigned char _pad_1B4[0x4];
     void* unk1B8;                       // 1B8
-    unsigned char unk1C0;               // 1C0
+    unsigned char isFlagged;               // 1C0  src: GUESS (low)
     unsigned char _pad_1C1[0x7];
 };
 static_assert(sizeof(Struct_1404e7920_self) == 0x1C8, "Struct_1404e7920_self layout");
@@ -160,15 +160,15 @@ namespace {
 // Struct_1404e7920_v34: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e7920_v34 {
     float unk00;                        // 00
-    float unk04;                        // 04
-    unsigned long long unk08;           // 08
-    unsigned short unk10;               // 10
+    float preferredCost;                        // 04  src: GUESS (low)
+    unsigned long long navMesh;           // 08  src: GUESS (low)
+    unsigned short nodeRef;               // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float centroidX;                        // 18  src: GUESS (low)
+    float centroidY;                        // 1C  src: GUESS (low)
+    float centroidZ;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x1C];
-    unsigned long long unk40;           // 40
+    unsigned long long navKey;           // 40  src: GUESS (low)
     unsigned long long unk48;           // 48
     void* unk50;                        // 50
     unsigned long long unk58;           // 58
@@ -282,8 +282,8 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
                 ((PolymorphicObject*)prevObj)->DeletingDtor(1);
             }
         }
-        self->unk168 = (int64_t)query->unk00;
-        self->unk170 = query->unk08;
+        self->unk168 = (int64_t)query->navMesh;
+        self->unk170 = query->triIndex;
         self->unk178 = query->unk10;
         self->unk17C = query->unk14;
         self->unk180 = query->unk18;
@@ -308,7 +308,7 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         *(uint32_t*)&self->distanceUpperBound = 0;
 
         Struct_1404e7920_v16* requestState = (Struct_1404e7920_v16*)self->currentRequest;
-        Opaque_1404e7920_v17* avoidNodes = (Opaque_1404e7920_v17*)requestState->unk98;
+        Opaque_1404e7920_v17* avoidNodes = (Opaque_1404e7920_v17*)requestState->avoidNodes;
         float upperBound = 0.0f;
         if (avoidNodes) {
             upperBound = BSPathingAvoidNodeArray_ComputeCenter((long long*)avoidNodes, pt, centerPos);
@@ -316,8 +316,8 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
             requestState = (Struct_1404e7920_v16*)self->currentRequest;
         }
 
-        BSNavmesh* navMesh = (BSNavmesh*)query->unk00;  // src: GUESS (confidence: medium) (read off the code: vcall BSNavmesh)
-        uint16_t triIdx = query->unk08;
+        BSNavmesh* navMesh = (BSNavmesh*)query->navMesh;  // src: GUESS (confidence: medium) (read off the code: vcall BSNavmesh)
+        uint16_t triIdx = query->triIndex;
         int64_t nodeRef = triIdx;
         struct RefPair {
             int64_t* mesh;
@@ -340,7 +340,7 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
 
         bool isFlagged = ((requestState->unkD0 >> 5) & 1) != 0 ||
                    (triangle != nullptr && ((((uint32_t*)triangle)[3] >> 9) & 1) != 0);
-        self->unk1C0 = isFlagged;
+        self->isFlagged = isFlagged;
 
         float dx = centroidX - centerPos[0];
         float dy = centroidY - centerPos[1];
@@ -358,15 +358,15 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         unsigned hashVal = 0;
         BSCRC32_CRC_8Bytes(&hashVal, navKey);  // CRC32Calculator::SizeOf64 (hash of mesh/tri key)
 
-        int64_t bucketTable = self->unk68;
+        int64_t bucketTable = self->bucketTable;
         Struct_1404e7920_v34* openNode = 0;
         int insertState = 0;
         if (bucketTable) {
             Struct_1404e7920_v32* bucketEntry = &((Struct_1404e7920_v32*)bucketTable)[(hashVal & (uint32_t)(self->unk4C - 1))];
-            if ((int64_t)bucketEntry->unk10 != 0) {
+            if ((int64_t)bucketEntry->next != 0) {
                 do {
                     if ((uint64_t)bucketEntry->unk00 == navKey) {
-                        openNode = (Struct_1404e7920_v34*)bucketEntry->unk08;
+                        openNode = (Struct_1404e7920_v34*)bucketEntry->openNode;
                         nodeRef = (int64_t)openNode;
                         if (openNode->unk00 > 0.0f) {
                             int64_t* prevLinkPtr = (int64_t*)openNode->unk50;
@@ -386,38 +386,38 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
                         }
                         goto found_node;
                     }
-                    bucketEntry = (Struct_1404e7920_v32*)bucketEntry->unk10;
+                    bucketEntry = (Struct_1404e7920_v32*)bucketEntry->next;
                 } while ((int64_t*)bucketEntry != (int64_t*)self->unk58);
             }
         }
 
         openNode = (Struct_1404e7920_v34*)PagePool_Allocate((char*)&self->unk08[0]);
-        *(uint32_t*)&openNode->unk04 = 0;
-        openNode->unk08 = (int64_t)navMesh;
-        openNode->unk10 = nodeRef;
-        openNode->unk18 = centroidX;
-        openNode->unk1C = centroidY;
-        openNode->unk20 = centroidZ;
+        *(uint32_t*)&openNode->preferredCost = 0;
+        openNode->navMesh = (int64_t)navMesh;
+        openNode->nodeRef = nodeRef;
+        openNode->centroidX = centroidX;
+        openNode->centroidY = centroidY;
+        openNode->centroidZ = centroidZ;
         openNode->unk48 = 0;
         openNode->unk50 = 0;
         openNode->unk58 = 0;
         nodeRef = (int64_t)openNode;
-        openNode->unk40 = navKey;
+        openNode->navKey = navKey;
         *(uint32_t*)openNode = 0;
         BSTScatterTable_InsertOrAssign_e8cf0((unsigned long long)&self->unk48[0], &keySlot, &nodeRef);
         insertState = 0;
 
     found_node:
         if (insertState == 0) {
-            openNode->unk04 = preferredCost;
+            openNode->preferredCost = preferredCost;
             CombatNavmeshSearchT_InsertNodeIntoBucket((void*)&self->unk70[0], openNode);
         } else if (insertState != 1) {
             openNode = 0;
             nodeRef = 0;
         }
 
-        if (!self->unk128) {
-            self->unk128 = (int64_t)openNode;
+        if (!self->openNode) {
+            self->openNode = (int64_t)openNode;
         }
 
         Guard64 g64;
@@ -442,20 +442,20 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         }
         queueNode = (Struct_1404e7920_v40*)*queueSlot;
         {
-            Struct_1404e7920_v40* queueNext = (Struct_1404e7920_v40*)queueNode->unk58;
+            Struct_1404e7920_v40* queueNext = (Struct_1404e7920_v40*)queueNode->queueNext;
             if (queueNext) {
-                queueNext->unk50 = queueSlot;
+                queueNext->queueSlot = queueSlot;
                 *queueSlot = ((Struct_1404e7920_v42*)(*queueSlot))->unk58;
             } else {
                 *queueSlot = 0;
             }
-            queueNode->unk50 = 0;
-            queueNode->unk58 = 0;
+            queueNode->queueSlot = 0;
+            queueNode->queueNext = 0;
         }
 
     queue_done:
         self->unk120 = (int64_t)queueNode;
-        self->unk118 = (int64_t)queueNode;
+        self->queueNode = (int64_t)queueNode;
         int spinCount = 0;
         bool searchDone;
         do {
@@ -469,7 +469,7 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         } while (!searchDone);
 
         NavMeshSearchNode* resultNode = (NavMeshSearchNode*)self->unk120;
-        if (resultNode || (resultNode = (NavMeshSearchNode*)self->unk118) != 0) {
+        if (resultNode || (resultNode = (NavMeshSearchNode*)self->queueNode) != 0) {
             CombatNavmeshSearchT_FlattenHitList((int64_t)self, (int64_t)resultNode, outResult, extra);
         }
         self->unk1B8 = 0;

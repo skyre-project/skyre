@@ -12,8 +12,8 @@ namespace {
 // Struct_140664eb0_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140664eb0_cache {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    unsigned int unk48;                 // 48
+    void* table;                        // 40  src: GUESS (low)
+    unsigned int capacity;                 // 48  src: GUESS (low)
     unsigned int unk4C;                 // 4C
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x8];
@@ -79,11 +79,11 @@ extern "C" void sub_140664eb0(Struct_140664eb0_cache* cache /* src: GUESS (mediu
     int state = 2;  // src: GUESS (medium)
     if (sub_140fd5dd0(node, &node->unk28) &&
         _InterlockedCompareExchange((VL*)&node->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
-        unsigned cap = cache->unk48;  // src: GUESS (medium)
+        unsigned cap = cache->capacity;  // src: GUESS (medium)
         unsigned mask = cap - 1;  // src: GUESS (medium)
         unsigned h = node->unk00 & mask;  // src: GUESS (medium)
         state = 3;
-        long long* tbl = (long long*)cache->unk40;  // src: GUESS (medium)
+        long long* tbl = (long long*)cache->table;  // src: GUESS (medium)
         // Probe sequence: h = (5*h + 1) & mask, bounded by the table size
         while (tbl[h] != (long long)node) {
             h = mask & (5 * h + 1);

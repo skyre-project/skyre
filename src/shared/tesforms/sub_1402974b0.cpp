@@ -26,7 +26,7 @@ namespace {
 struct Struct_1402974b0_key {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* keyRef;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     unsigned unk18;                     // 18
     unsigned char _pad_1C[0x4];
@@ -55,7 +55,7 @@ struct RefHold {
 }
 
 extern "C" bool sub_1402974b0(Struct_1402974b0_ref* ref /* src: GUESS (medium) */, Struct_1402974b0_key* key /* src: GUESS (medium) */) {
-    char* keyRef = (char*)key->unk08;  // src: GUESS (medium) (cached ref in key record)
+    char* keyRef = (char*)key->keyRef;  // src: GUESS (medium) (cached ref in key record)
     if (keyRef) {
         if ((char*)ref->unk00 != keyRef)
             return 0;

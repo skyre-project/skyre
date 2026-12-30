@@ -24,9 +24,9 @@ struct Struct_140e33b60_unk00 {
 namespace {
 // Struct_140e32ce0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e32ce0_result {
-    void* unk00;                        // 00
+    void* table;                        // 00  src: GUESS (low)
     long long unk08;                    // 08
-    int unk10;                          // 10
+    int index;                          // 10  src: GUESS (low)
     int unk14;                          // 14
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x7];
@@ -38,7 +38,7 @@ namespace {
 struct Struct_140e32ce0_entry {
     int unk00;  // 00
     unsigned char _pad_4[0xC];
-    int unk10;  // 10
+    int entryStart;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2];
     unsigned short unk16;               // 16
     int unk18;                          // 18
@@ -55,9 +55,9 @@ namespace {
 namespace {
 // Struct_140e32e40_resultRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e32e40_resultRecord {
-    long long unk00;                    // 00
+    long long recordArray;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    unsigned int index;                 // 10  src: GUESS (low)
     unsigned int unk14;                 // 14
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x7];
@@ -80,7 +80,7 @@ namespace {
 struct Struct_140e33470_item {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    int unk10;  // 10
+    int itemBase;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2];
     unsigned short unk16;               // 16
     int unk18;                          // 18
@@ -110,12 +110,12 @@ struct Struct_140e33b60_node {
     unsigned char _pad_8[0x4];
     int unk0C;                          // 0C
     int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
+    int intPosA;                          // 14  src: GUESS (low)
+    int intPosB;                          // 18  src: GUESS (low)
     unsigned char unk1C;                // 1C
     unsigned char unk1D;                // 1D
     unsigned char _pad_1E[0x8];
-    unsigned short unk26;               // 26
+    unsigned short scaledSizeC;               // 26  src: GUESS (low)
     unsigned short unk28;               // 28
     unsigned char _pad_2A[0x6];
 };
@@ -156,7 +156,7 @@ namespace {
 struct Struct_140e33360_block {
     unsigned char _pad_0[0x1A];
     short unk1A;                        // 1A
-    char unk1C;                         // 1C
+    char countA;                         // 1C  src: GUESS (low)
     char unk1D;                         // 1D
     unsigned char _pad_1E[0x8];
     unsigned char unk26[0x2];  // 26  src: SHAPE (embedded object: address only)
@@ -200,7 +200,7 @@ void* Scaleform__Render__Text__LineBuffer::FindLineAtYOffset(void* result__p, fl
     while (remaining > 0) {
         mid = (remaining >> 1) + lo;
         entry = (Struct_140e32ce0_entry*)((char**)table->linesData)[mid];
-        entryStart = entry->unk10;
+        entryStart = entry->entryStart;
         if (keyTime >= entryStart && (entry->unk00 >= 0
                                           ? (startOffset = entry->unk18, endOffset = entry->unk28)
                                           : (startOffset = entry->unk16, endOffset = entry->unk1D),
@@ -216,21 +216,21 @@ void* Scaleform__Render__Text__LineBuffer::FindLineAtYOffset(void* result__p, fl
     if (lo != table->linesSize)
         index = (unsigned int)lo;
     lastEntry = (Struct_140e32ce0_entry*)((char**)table->linesData)[index];
-    if (keyTime >= (float)lastEntry->unk10 && (lastEntry->unk00 >= 0
+    if (keyTime >= (float)lastEntry->entryStart && (lastEntry->unk00 >= 0
                                                    ? (lastStart = lastEntry->unk18, lastDuration = lastEntry->unk28)
                                                    : (lastStart = lastEntry->unk16, lastDuration = lastEntry->unk1D),
-                                               (float)(lastStart + lastEntry->unk10 + lastDuration) > keyTime)) {
+                                               (float)(lastStart + lastEntry->entryStart + lastDuration) > keyTime)) {
         unsigned char flag = (table->geomFlags & 4) != 0;  // src: GUESS (low) flag bit 4 of +0x88
-        result->unk00 = table;
+        result->table = table;
         result->unk18 = flag;
-        result->unk10 = index;
+        result->index = index;
         result->unk14 = 0;
         result->unk08 = 0;
         return result;
     } else {
     LABEL_20:
-        result->unk00 = 0;
-        *(long long*)&result->unk10 = 0;
+        result->table = 0;
+        *(long long*)&result->index = 0;
         result->unk18 = 0;
         result->unk08 = 0;
         return result;
@@ -308,16 +308,16 @@ __int64 Scaleform__Render__Text__LineBuffer::FindLineByTextPos(void* resultRecor
         foundSpan = foundRec[8];
     if (key <= (unsigned int)(foundSpan + foundStart)) {
         flag = ((recordArray->unk88) >> 2) & 1;
-        resultRecord->unk00 = (__int64)recordArray;
+        resultRecord->recordArray = (__int64)recordArray;
         resultRecord->unk18 = flag;
-        resultRecord->unk10 = index;
+        resultRecord->index = index;
         resultRecord->unk14 = 0;
         resultRecord->unk08 = 0;
         return (__int64)resultRecord;  // src: GUESS (low)
     } else {
     LABEL_29:
-        resultRecord->unk00 = 0;
-        *(__int64*)&resultRecord->unk10 = 0;
+        resultRecord->recordArray = 0;
+        *(__int64*)&resultRecord->index = 0;
         resultRecord->unk18 = 0;
         resultRecord->unk08 = 0;
         return (__int64)resultRecord;  // src: GUESS (low)
@@ -333,11 +333,11 @@ bool Scaleform__Render__Text__LineBuffer::IsLineVisible(unsigned int index /* sr
     unsigned int currentIndex = self->unk28;  // src: GUESS (medium)
 
     if (index == currentIndex) {
-        return (self->unk38 - (self->unk30) + 20.0f) >= ((float)item->unk10 + threshold);
+        return (self->unk38 - (self->unk30) + 20.0f) >= ((float)item->itemBase + threshold);
     }
 
     if (index > currentIndex) {
-        int itemBase = item->unk10;  // src: GUESS (medium)
+        int itemBase = item->itemBase;  // src: GUESS (medium)
         unsigned char useShortExtra = item->unk00 >> 31;  // src: GUESS (low)
         int extraValue = useShortExtra ? (int)item->unk16 : item->unk18;  // src: GUESS (low)
         if ((self->unk38 - (self->unk30) + 20.0f) >= ((float)(itemBase + extraValue) + threshold)) {
@@ -429,12 +429,12 @@ bool Scaleform__Render__Text__LineBuffer::Scale(float scaleFactor /* name src: F
                                            : (int32_t)(int16_t)node->unk28;  // src: GUESS (low)
         float scaledWidthA = (float)widthA * scaleFactor;  // src: GUESS (low)
 
-        int32_t posA = (node->unk00 < 0) ? (int32_t)*(uint16_t*)&node->unk14  // src: GUESS (low)
-                                         : node->unk14;  // src: GUESS (low)
+        int32_t posA = (node->unk00 < 0) ? (int32_t)*(uint16_t*)&node->intPosA  // src: GUESS (low)
+                                         : node->intPosA;  // src: GUESS (low)
         float scaledPosA = (float)posA * scaleFactor;  // src: GUESS (low)
 
         int32_t posB = (node->unk00 < 0) ? (int32_t)((Struct_140e33b60_unk00*)node)->unk16  // src: GUESS (low)
-                                         : node->unk18;  // src: GUESS (low)
+                                         : node->intPosB;  // src: GUESS (low)
         float fPosB = posB;  // src: GUESS (low)
         int32_t intWidthA = scaledWidthA;  // src: GUESS (low)
         float scaledPosB = fPosB * scaleFactor;  // src: GUESS (low)
@@ -447,21 +447,21 @@ bool Scaleform__Render__Text__LineBuffer::Scale(float scaleFactor /* name src: F
         int32_t intPosB = scaledPosB;  // src: GUESS (low)
         int32_t intPosA = scaledPosA;  // src: GUESS (low)
         if ((uint8_t)isCompact) {
-            *(uint16_t*)&node->unk14 = intPosA;
+            *(uint16_t*)&node->intPosA = intPosA;
             ((Struct_140e33b60_unk00*)node)->unk16 = intPosB;
         } else {
-            node->unk14 = intPosA;
-            node->unk18 = intPosB;
+            node->intPosA = intPosA;
+            node->intPosB = intPosB;
         }
 
         uint32_t isCompact2 = (uint32_t)node->unk00 >> 31;  // src: GUESS (low)
         uint16_t sizeC = (node->unk00 < 0) ? ((Struct_140e33b60_unk00*)node)->unk1A  // src: GUESS (low)
-                                           : node->unk26;  // src: GUESS (low)
+                                           : node->scaledSizeC;  // src: GUESS (low)
         int32_t scaledSizeC = (float)sizeC * scaleFactor;  // src: GUESS (low)
         if (node->unk00 < 0)
             *(uint16_t*)((uintptr_t)node + 0x1A) = scaledSizeC;
         else
-            node->unk26 = scaledSizeC;
+            node->scaledSizeC = scaledSizeC;
 
         node->unk0C = (float)node->unk0C * scaleFactor;
         node->unk10 = (float)node->unk10 * scaleFactor;
@@ -577,7 +577,7 @@ unsigned* Scaleform__Render__Text__LineBuffer::InsertNewLine_33360(unsigned idx 
     blockSize = blockSize & 0xfffffff;
     if (kind == 0) {
         *(unsigned*)block = blockSize | 0xc0000000;
-        block->unk1C = 0;
+        block->countA = 0;
         block->unk1A = 0;
         block->unk1D = 0;
         ((unsigned*)block)[5] = 0;
@@ -593,7 +593,7 @@ unsigned* Scaleform__Render__Text__LineBuffer::InsertNewLine_33360(unsigned idx 
     ((unsigned*)block)[3] = 0;
     ((unsigned*)block)[4] = 0;
     if ((int)*(unsigned*)block < 0)
-        block->unk1C = countA;
+        block->countA = countA;
     else
         ((unsigned*)block)[1] = countA;  // src: GUESS (low)
     ((void (*)(Struct_140e339a0*, unsigned long long))GArrayData_Resize_33ae0)(arr, (long long)arr->unk08 + 1);

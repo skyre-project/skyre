@@ -38,9 +38,9 @@ namespace {
 // Struct_1403312e0_actorBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403312e0_actorBase {
     unsigned char _pad_0[0x70];
-    Struct_1403312e0_unk70_el* unk70;  // 70
+    Struct_1403312e0_unk70_el* factionIt;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x8];
-    int unk80;  // 80
+    int factionCount;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1403312e0_actorBase) == 0x88, "Struct_1403312e0_actorBase layout");
@@ -69,17 +69,17 @@ extern "C" char sub_1403312e0(TESObjectREFR* subject /* src: GUESS (medium) */, 
                 TESBoundObject* playerBase = player->data.objectReference;  // src: GUESS (medium) player base form
                 if (playerBase) {
                     unsigned long long* factionIt;  // src: GUESS (medium) walks the faction list entries
-                    if (actorBase->unk80)
-                        factionIt = (unsigned long long*)actorBase->unk70;
+                    if (actorBase->factionCount)
+                        factionIt = (unsigned long long*)actorBase->factionIt;
                     else
                         factionIt = 0;
                     for (;;) {
                         score = *outValue;
                         bool changed = false;  // src: GUESS (medium) set when the iterator has not reached the end
                         if (*outValue != kDouble_1) {
-                            unsigned long long factionCount = (unsigned int)actorBase->unk80;  // src: GUESS (low) entry count
+                            unsigned long long factionCount = (unsigned int)actorBase->factionCount;  // src: GUESS (low) entry count
                             flags |= 1;
-                            unsigned long long* factionEnd = factionCount ? (unsigned long long*)(actorBase->unk70)[factionCount].unk00 : 0;  // src: GUESS (low) end of faction list
+                            unsigned long long* factionEnd = factionCount ? (unsigned long long*)(actorBase->factionIt)[factionCount].unk00 : 0;  // src: GUESS (low) end of faction list
                             if (factionIt != factionEnd)
                                 changed = true;
                         }

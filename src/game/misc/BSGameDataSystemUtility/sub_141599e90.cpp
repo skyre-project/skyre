@@ -8,7 +8,7 @@ namespace {
 struct Struct_141599e90_holder {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141599e90_holder) == 0x18, "Struct_141599e90_holder layout");
@@ -21,7 +21,7 @@ extern "C" void sub_141599e90(BSGameDataSystemUtility* self /* src: GUESS (high)
     Struct_141599e90_holder* holder = (Struct_141599e90_holder*)&self->installedDlcIds;  // src: GUESS (medium)
     char* entry = (char*)holder->unk00;  // src: GUESS (medium)
     if (entry) {
-        unsigned int count = holder->unk10;  // src: GUESS (medium)
+        unsigned int count = holder->count;  // src: GUESS (medium)
         if (count) {
             s64 remaining = count;  // src: GUESS (medium)
             do {
@@ -31,6 +31,6 @@ extern "C" void sub_141599e90(BSGameDataSystemUtility* self /* src: GUESS (high)
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(holder);
-        holder->unk10 = 0;
+        holder->count = 0;
     }
 }

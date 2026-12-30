@@ -73,7 +73,7 @@ struct Struct_140475820_mgr {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* table;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140475820_mgr) == 0x1A8, "Struct_140475820_mgr layout");
 }
@@ -82,8 +82,8 @@ namespace {
 // Struct_140475820_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140475820_entry {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* ref;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140475820_entry) == 0x18, "Struct_140475820_entry layout");
 }
@@ -197,16 +197,16 @@ void BGSProcedureHoverExecState::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (
         void* component = 0;  // src: GUESS (medium) (result cached into this->unk08)
         Struct_140475820_mgr* mgr = (Struct_140475820_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) (global manager, offsets unknown)
         BSCRC32_CRC_8Bytes(&hash, keyStr[0]);
-        char* table = (char*)mgr->unk1A0;  // src: GUESS (low) (hash table base)
+        char* table = (char*)mgr->table;  // src: GUESS (low) (hash table base)
         if (table) {
             Struct_140475820_entry* entry = (Struct_140475820_entry*)(table + 0x18 * ((unsigned long long)hash & (unsigned)(mgr->unk0C - 1)));  // src: GUESS (low) (bucket entry)
-            if (entry->unk10) {
+            if (entry->next) {
                 while (entry->unk00 != keyStr[0]) {
-                    entry = (Struct_140475820_entry*)entry->unk10;
+                    entry = (Struct_140475820_entry*)entry->next;
                     if ((char*)entry == (char*)mgr->unk18)
                         goto label9;
                 }
-                char* ref = (char*)entry->unk08;  // src: GUESS (low) (refcounted entry value)
+                char* ref = (char*)entry->ref;  // src: GUESS (low) (refcounted entry value)
                 if (ref)
                     component = (*(void* (**)(void*))(*(char**)ref + 8))(ref);
             }

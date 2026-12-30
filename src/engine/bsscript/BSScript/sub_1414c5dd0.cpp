@@ -9,7 +9,7 @@ namespace {
 // Struct_1414c5dd0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c5dd0_bucket {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long ref;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_1414c5dd0_bucket) == 0x18, "Struct_1414c5dd0_bucket layout");
@@ -42,10 +42,10 @@ restart:
         do {
             if (node->unk00 == *key) {
                 volatile int* newRef = *value;  // src: GUESS (medium)
-                volatile int* oldRef = (volatile int*)node->unk08;  // src: GUESS (medium)
+                volatile int* oldRef = (volatile int*)node->ref;  // src: GUESS (medium)
                 if (*value != oldRef) {
                     if (newRef) _InterlockedIncrement((volatile long*)newRef);
-                    node->unk08 = (unsigned long long)newRef;
+                    node->ref = (unsigned long long)newRef;
                     // Last reference dropped: release the old object through the pool.
                     if (oldRef && !_InterlockedDecrement((volatile long*)oldRef)) {
                         BSScript_Array_dtor((void*)oldRef);
@@ -82,7 +82,7 @@ restart:
         if ((unsigned long long*)bucket == prev) {
             unsigned long long next = bucket->unk10;  // src: GUESS (medium)
             freeNode->unk00 = *key;
-            freeNode->unk08 = (unsigned long long)*value;
+            freeNode->ref = (unsigned long long)*value;
             if (*value) _InterlockedIncrement((volatile long*)*value);
             freeNode->unk10 = next;
             bucket->unk10 = (unsigned long long)freeNode;
@@ -97,14 +97,14 @@ restart:
             prev[2] = (unsigned long long)freeNode;
             unsigned long long head = (unsigned long long)self->sentinel;  // src: GUESS (medium)
             bucket->unk00 = *key;
-            bucket->unk08 = (unsigned long long)*value;
+            bucket->ref = (unsigned long long)*value;
             if (*value) _InterlockedIncrement((volatile long*)*value);
             bucket->unk10 = head;
         }
     } else {
         unsigned long long head = (unsigned long long)self->sentinel;  // src: GUESS (medium)
         bucket->unk00 = *key;
-        bucket->unk08 = (unsigned long long)*value;
+        bucket->ref = (unsigned long long)*value;
         if (*value) _InterlockedIncrement((volatile long*)*value);
         bucket->unk10 = head;
         --*(int*)&self->free;

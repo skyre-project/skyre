@@ -48,7 +48,7 @@ namespace {
 // Struct_1408be2a0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408be2a0_a3 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* arrData;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408be2a0_a3) == 0x10, "Struct_1408be2a0_a3 layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_1408be2a0_curInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408be2a0_curInfo {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short tri;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     float unk10;                        // 10
     float unk14;                        // 14
@@ -94,8 +94,8 @@ namespace {
 // Struct_1408be2a0_prevNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408be2a0_prevNode {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
+    void* mesh;                        // 08  src: GUESS (low)
+    unsigned short tri;               // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1408be2a0_prevNode) == 0x18, "Struct_1408be2a0_prevNode layout");
@@ -109,7 +109,7 @@ namespace {
 struct Struct_1408be2a0_entry {
     unsigned long long unk00;           // 00
     Struct_1408be2a0_node* unk08;       // 08
-    Struct_1408be2a0_entry* unk10;      // 10
+    Struct_1408be2a0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408be2a0_entry) == 0x18, "Struct_1408be2a0_entry layout");
 }
@@ -117,24 +117,24 @@ static_assert(sizeof(Struct_1408be2a0_entry) == 0x18, "Struct_1408be2a0_entry la
 namespace {
 // Struct_1408be2a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408be2a0_node {
-    float unk00;                        // 00
+    float totalCost;                        // 00  src: GUESS (low)
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
+    void* mesh;                        // 08  src: GUESS (medium)
+    unsigned short tri;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
     float unk18;                        // 18
     float unk1C;                        // 1C
     float unk20;                        // 20
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
-    unsigned short unk30;               // 30
+    void* fromMesh;                        // 28  src: GUESS (medium)
+    unsigned short fromTri;               // 30  src: GUESS (medium)
     unsigned char _pad_32[0x6];
-    unsigned int unk38;  // 38
+    unsigned int fromEdge;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     unsigned long long unk40;           // 40
     unsigned long long unk48;           // 48
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* link;                        // 50  src: GUESS (medium)
+    void* nextPtr;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408be2a0_node) == 0x60, "Struct_1408be2a0_node layout");
 }
@@ -229,8 +229,8 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* search /* src: GUESS (low) *
     uint32_t prevTri;
     void* prevMesh;
     if (prevNode) {
-        prevTri = prevNode->unk10;
-        prevMesh = prevNode->unk08;
+        prevTri = prevNode->tri;
+        prevMesh = prevNode->mesh;
     } else {
         prevMesh = nullptr;
         prevTri = 0xFFFF;
@@ -245,7 +245,7 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* search /* src: GUESS (low) *
     for (uint32_t i = 0; i < 3; ++i) {
         EdgeRef curEdge;
         curEdge.mesh = *(void**)curInfo;
-        curEdge.tri = curInfo->unk08;
+        curEdge.tri = curInfo->tri;
         curEdge.edge = i;
 
         EdgeRef adjEdge;
@@ -372,27 +372,27 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* search /* src: GUESS (low) *
         if (table) {
             uint32_t mask = search->nodeMapCapacity - 1;
             Struct_1408be2a0_entry* entry = (Struct_1408be2a0_entry*)(table + 0x18ULL * (hashVal & mask));
-            if (entry->unk10 != 0) {
+            if (entry->next != 0) {
                 while (true) {
                     if (entry->unk00 == key) {
                         node = entry->unk08;
-                        if (node->unk00 > totalCost) {
-                            uint64_t* prevPtr = (uint64_t*)node->unk50;
+                        if (node->totalCost > totalCost) {
+                            uint64_t* prevPtr = (uint64_t*)node->link;
                             if (prevPtr)
-                                *prevPtr = (uint64_t)node->unk58;
-                            NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->unk58;
+                                *prevPtr = (uint64_t)node->nextPtr;
+                            NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->nextPtr;
                             if (nextPtr)
-                                nextPtr->prevLink = (uint64_t)node->unk50;
-                            node->unk50 = 0;
-                            node->unk58 = 0;
-                            node->unk00 = totalCost;
+                                nextPtr->prevLink = (uint64_t)node->link;
+                            node->link = 0;
+                            node->nextPtr = 0;
+                            node->totalCost = totalCost;
                             state = 1;
                         } else {
                             state = 2;
                         }
                         break;
                     }
-                    entry = entry->unk10;
+                    entry = entry->next;
                     if ((uint64_t*)entry == ((uint64_t*)search->nodeMapSentinel))
                         break;
                 }
@@ -405,33 +405,33 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* search /* src: GUESS (low) *
             *(uint64_t*)&node->unk18 = 0;
             *(uint32_t*)&node->unk20 = 0;
             node->unk48 = 0;
-            node->unk50 = 0;
-            node->unk58 = 0;
+            node->link = 0;
+            node->nextPtr = 0;
             NavSearchNodePage* nodeLocal = (NavSearchNodePage*)node;
             node->unk40 = key;
-            node->unk00 = totalCost;
+            node->totalCost = totalCost;
             BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1408be2a0_a1*)search)->unk48, &keyLocal, (long long*)&nodeLocal);
             state = 0;
         }
 
         unsigned allocIdx;
         if (state == 0) {
-            node->unk08 = rec->mesh;
-            node->unk10 = rec->tri;
+            node->mesh = rec->mesh;
+            node->tri = rec->tri;
             node->unk18 = rec->x;
             node->unk1C = rec->y;
             node->unk20 = rec->z;
             node->unk04 = 0;
-            node->unk28 = rec->fromMesh;
-            node->unk30 = rec->fromTri;
-            node->unk38 = rec->fromEdge;
+            node->fromMesh = rec->fromMesh;
+            node->fromTri = rec->fromTri;
+            node->fromEdge = rec->fromEdge;
 
             IAllocatorFunctor func(((unsigned int*)outQueue));
             allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)outQueue + 8, &func, *(unsigned int*)outQueue & 0x7FFFFFFFu, 8);
         } else if (state == 1) {
-            node->unk28 = rec->fromMesh;
-            node->unk30 = rec->fromTri;
-            node->unk38 = rec->fromEdge;
+            node->fromMesh = rec->fromMesh;
+            node->fromTri = rec->fromTri;
+            node->fromEdge = rec->fromEdge;
             node->unk18 = rec->x;
             node->unk1C = rec->y;
             node->unk20 = rec->z;
@@ -443,9 +443,9 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* search /* src: GUESS (low) *
         }
 
         if (allocIdx != 0xFFFFFFFFu) {
-            char** arrData = (char**)&outQueue->unk08;
+            char** arrData = (char**)&outQueue->arrData;
             if ((*(unsigned int*)outQueue & 0x80000000u) == 0)
-                arrData = (char**)outQueue->unk08;
+                arrData = (char**)outQueue->arrData;
             arrData[allocIdx] = (char*)node;
         }
     }

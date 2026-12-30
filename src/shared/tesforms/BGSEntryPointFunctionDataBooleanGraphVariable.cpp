@@ -66,7 +66,7 @@ struct Struct_14038e660_list {
     unsigned char _pad_8[0x38];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* items;                        // 48  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
@@ -134,9 +134,9 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
             Struct_14038e660_guard* guard = 0;  // src: GUESS (medium)
             BSAutoLock_BSSpinLock_ctor((void**)&guard, &list->unkA0);  // BSAutoLock<BSSpinLock>
             for (unsigned idx = 0; idx < list->unk50; ++idx) {
-                char* items = (char*)&list->unk48;  // src: GUESS (low)
+                char* items = (char*)&list->items;  // src: GUESS (low)
                 if (list->unk40 >= 0)
-                    items = (char*)list->unk48;
+                    items = (char*)list->items;
                 Opaque_14038e660_entry* entry = (Opaque_14038e660_entry*)((void**)items)[idx];  // src: GUESS (low)
                 if (entry)
                     BGSEntryPoint_HandleEntryPoint(entryId, (Obj*)target, (void*)entry);

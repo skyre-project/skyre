@@ -21,11 +21,11 @@ struct Struct_140b1d620_a2 {
     unsigned char _pad_4C[0x4];
     int unk50;                          // 50
     int unk54;                          // 54
-    int unk58;                          // 58
-    int unk5C;                          // 5C
-    int unk60;                          // 60
-    unsigned char unk64;                // 64
-    unsigned char unk65;                // 65
+    int userControlledTimeFraction;                          // 58  src: GUESS (medium)
+    int bufferSize;                          // 5C  src: GUESS (medium)
+    int echoBufferSize;                          // 60  src: GUESS (medium)
+    unsigned char atEnd;                // 64  src: GUESS (medium)
+    unsigned char ignoreStartTime;                // 65  src: GUESS (medium)
     unsigned char unk66;                // 66
     unsigned char _pad_67[0x1];
 };
@@ -63,11 +63,11 @@ extern "C" unsigned int sub_140b1d620(hkbClipGenerator* self, Struct_140b1d620_a
     }
     *(int*)&self->localTime = internalStateIn->unk50;
     *(int*)&self->time = internalStateIn->unk54;
-    *(int*)&self->previousUserControlledTimeFraction = internalStateIn->unk58;
-    self->bufferSize = internalStateIn->unk5C;
-    self->echoBufferSize = internalStateIn->unk60;
-    *(unsigned char*)&self->atEnd = internalStateIn->unk64;
-    *(unsigned char*)&self->ignoreStartTime = internalStateIn->unk65;
+    *(int*)&self->previousUserControlledTimeFraction = internalStateIn->userControlledTimeFraction;
+    self->bufferSize = internalStateIn->bufferSize;
+    self->echoBufferSize = internalStateIn->echoBufferSize;
+    *(unsigned char*)&self->atEnd = internalStateIn->atEnd;
+    *(unsigned char*)&self->ignoreStartTime = internalStateIn->ignoreStartTime;
     unsigned char result = internalStateIn->unk66;
     *(unsigned char*)&self->pingPongBackward = result;
     return (unsigned int)(unsigned char)(result);

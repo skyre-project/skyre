@@ -23,7 +23,7 @@ struct Struct_1415ed460_self {
     unsigned char _pad_178[0xB0];
     char* unk228;  // 228
     unsigned char _pad_230[0xE0];
-    unsigned int unk310;  // 310
+    unsigned int tableIndex;  // 310  src: GUESS (low)
     unsigned char _pad_314[0x4];
     float unk318;  // 318
     unsigned char _pad_31C[0x8];
@@ -47,9 +47,9 @@ namespace {
 // Struct_1415ed460_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415ed460_entry {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    void* unk10;                        // 10
+    float rangeMin;                        // 08  src: GUESS (low)
+    float rangeMax;                        // 0C  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ed460_entry) == 0x18, "Struct_1415ed460_entry layout");
 }
@@ -77,7 +77,7 @@ extern "C" bool sub_1415ed460(Struct_1415ed460_self* self /* src: GUESS (medium)
     (*(void (**)(void*))(*(char**)subA + 0x10))(subA);
     (*(void (**)(void*))(*(char**)subA + 0x10))(subA);
 
-    unsigned int tableIndex = self->unk310;  // src: GUESS (medium) index into global table
+    unsigned int tableIndex = self->tableIndex;  // src: GUESS (medium) index into global table
     unsigned int tableCount = g_MemoryManager_Shutdown_bb9b0_count;  // src: GUESS (medium) table size
     // out-of-range index wraps into the table
     if (tableIndex >= tableCount)
@@ -87,11 +87,11 @@ extern "C" bool sub_1415ed460(Struct_1415ed460_self* self /* src: GUESS (medium)
     Struct_1415ed460_ctrl* ctrl = (Struct_1415ed460_ctrl*)&self->unkB8;  // src: GUESS (low) controller subobject at +0xb8
     float rangeMax = kFloat_50;  // src: GUESS (low) float range end
     Struct_1415ed460_entry* entry = (Struct_1415ed460_entry*)g_MemoryManager_Shutdown_bb9b0_pSlot18[tableIndex];  // src: GUESS (low) table entry
-    entry = (Struct_1415ed460_entry*)entry->unk10;
+    entry = (Struct_1415ed460_entry*)entry->next;
     ctrl->unkB0 = entry;
     if (entry) {
-        rangeMax = entry->unk0C;
-        rangeMin = entry->unk08;
+        rangeMax = entry->rangeMax;
+        rangeMin = entry->rangeMin;
     }
 
     V12 range;  // src: GUESS (medium) range pair passed to controller

@@ -95,7 +95,7 @@ namespace {
 // Struct_140e29810_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e29810_parent {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* file;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x11];
     unsigned char unk29;  // 29
     unsigned char _pad_2A[0x6];
@@ -115,7 +115,7 @@ struct Struct_140e29810_self {
     unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
     unsigned char unk38;                // 38
     unsigned char _pad_39[0x7];
-    void* unk40;  // 40
+    void* buffer;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e29810_self) == 0x48, "Struct_140e29810_self layout");
 }
@@ -217,7 +217,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
         scale = 0.05f;
         self->unk38 |= 2;
     }
-    void* file = parent->unk10;
+    void* file = parent->file;
     void* heap38 = ((Struct_140e29810_unk38*)ctx->unk38)->unk38;
     void* handle = GFxStream_GetPLog((char*)parent);
     alignas(16) char strm[0x270];  // nested GFx stream over the copied records (one stack object)
@@ -406,7 +406,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
         if (total > 6) GFxPathAllocator_ReallocLastBlock(heap, (long long)buf, total, 6);
     }
 
-    self->unk40 = buf;
+    self->buffer = buf;
     ctx->unk3E8 = nullptr;
     unsigned char fl = self->unk38 & 0xfe;
     self->unk38 = fl;

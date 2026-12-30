@@ -56,7 +56,7 @@ namespace {
 // Struct_140b994e0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b994e0_v8 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -78,7 +78,7 @@ namespace {
 // Struct_140b994e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b994e0_a2 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int pointCount;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140b994e0_a2) == 0x10, "Struct_140b994e0_a2 layout");
@@ -88,7 +88,7 @@ namespace {
 // Struct_140b994e0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b994e0_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -105,7 +105,7 @@ extern "C" void* sub_140b994e0(ahkpCharacterRigidBody* self, Struct_140b994e0_a2
     if ((unsigned long long)unk08 < Value->unk18) {
         unk08->unk00 = "TtgetGround";
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
     long long offset = 0;
@@ -113,7 +113,7 @@ extern "C" void* sub_140b994e0(ahkpCharacterRigidBody* self, Struct_140b994e0_a2
     surfaceInfo[1] = _mm_setzero_ps();
     *(int*)&((Struct_140b994e0_a4*)surfaceInfo)->unk30 = 0;
     *((char*)((Struct_140b994e0_a4*)surfaceInfo)->unk34) = 0;
-    int pointCount = contactPoints->unk08;
+    int pointCount = contactPoints->pointCount;
     long long remaining = pointCount;
     if (pointCount > 0) {
         do {
@@ -166,12 +166,12 @@ extern "C" void* sub_140b994e0(ahkpCharacterRigidBody* self, Struct_140b994e0_a2
     else
         *(int*)&((Struct_140b994e0_a4*)surfaceInfo)->unk30 = 0x3C23D70A;
     Struct_140b994e0_result* result = (Struct_140b994e0_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b994e0_v31* timerCommand = (Struct_140b994e0_v31*)result->unk08;
+    Struct_140b994e0_v31* timerCommand = (Struct_140b994e0_v31*)result->timerCommand;
     if ((unsigned long long)timerCommand < result->unk18) {
         timerCommand->unk00 = str_Et;
         unsigned long long t = __rdtsc();
         timerCommand->unk08 = t;
-        result->unk08 = (unsigned long long)&timerCommand->unk10;
+        result->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     return result;
 }

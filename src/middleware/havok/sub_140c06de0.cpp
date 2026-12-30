@@ -38,7 +38,7 @@ namespace {
 struct Struct_140c06de0_a1 {
     unsigned char _pad_0[0x2];
     unsigned char unk02[0x12];          // 02  src: SHAPE (embedded object: address only)
-    int unk14;                          // 14
+    int capFlags;                          // 14  src: GUESS (low)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c06de0_a1) == 0x20, "Struct_140c06de0_a1 layout");
@@ -83,7 +83,7 @@ extern "C" void sub_140c06de0(Struct_140c06de0_a1* track /* src: GUESS (low) */,
         ((hkMemoryAllocator*)alloc)->blockFree((void*)blk, 0x3c0);
         *(unsigned short*)track = 0x3c0;
     }
-    int capFlags = track->unk14;
+    int capFlags = track->capFlags;
     if (capFlags >= 0) {
         unsigned int x = *arrSize + 3;
         x |= x >> 16;

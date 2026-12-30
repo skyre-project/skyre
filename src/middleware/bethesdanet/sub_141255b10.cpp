@@ -15,7 +15,7 @@ namespace {
 // Struct_141255b10_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141255b10_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141255b10_a3) == 0x40, "Struct_141255b10_a3 layout");
 }
@@ -33,7 +33,7 @@ extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsign
             typedef long long v12_ff_t;
             v12_ff_t& callbackResult = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
             callbackResult = 0;
-            void** unk38 = (void**)copy->unk38;
+            void** unk38 = (void**)copy->function;
             if (unk38) {
                 callbackResult = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
                 p = bethesdaPlatform->unkC8;
@@ -41,10 +41,10 @@ extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsign
             result = sub_1412be910(p, flags, buffer);
         }
     }
-    void* function = copy->unk38;
+    void* function = copy->function;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (void*)copy);
-        copy->unk38 = 0;
+        copy->function = 0;
     }
     return result;
 }

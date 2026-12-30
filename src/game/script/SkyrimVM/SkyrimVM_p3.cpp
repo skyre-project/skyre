@@ -87,7 +87,7 @@ namespace {
 struct Struct_1409d92a0_entry {
     unsigned char _pad_0[0x8];
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int timeoutMs;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409d92a0_entry) == 0x10, "Struct_1409d92a0_entry layout");
 }
@@ -312,8 +312,8 @@ struct Struct_1409d92a0_newEntry {
     char unk04;                         // 04
     unsigned char _pad_5[0x3];
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int timeoutMs;                 // 0C  src: GUESS (low)
+    void* sink;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409d92a0_newEntry) == 0x18, "Struct_1409d92a0_newEntry layout");
 }
@@ -576,7 +576,7 @@ namespace {
 // Struct_1409da3a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409da3a0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409da3a0_node) == 0x10, "Struct_1409da3a0_node layout");
 }
@@ -880,7 +880,7 @@ namespace {
 // Struct_1409e1720_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e1720_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e1720_form) == 0x1B, "Struct_1409e1720_form layout");
 }
@@ -1636,7 +1636,7 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
             _InterlockedIncrement((volatile long*)found);
             entryOwned = found;
         }
-        entry->unk0C = timeoutMs;
+        entry->timeoutMs = timeoutMs;
         entry->unk08 = timeoutMs + SkyrimVM_GetTimeOutsideMenus(this);
         unsigned int n = this->queuedOnUpdateEvents.size;  // src: GUESS (medium) -- reread count
         for (unsigned int i = 0; i < n; ++i) {
@@ -1659,8 +1659,8 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
             newEntry->unk00 = 0;
             newEntry->unk04 = flag;
             newEntry->unk08 = timeoutMs + timeBase;
-            newEntry->unk0C = timeoutMs;
-            newEntry->unk10 = sink;
+            newEntry->timeoutMs = timeoutMs;
+            newEntry->sink = sink;
             _InterlockedIncrement((volatile long*)newEntry);
             entry = (Struct_1409d92a0_entry*)newEntry;
             entryOwned = newEntry;
@@ -1865,9 +1865,9 @@ void SkyrimVM::RegisterStatsEvent(long long handle /* src: GUESS (medium) */) {
     if (entries) {
         unsigned mask = this->registeredStatsEvents.capacity - 1;  // src: GUESS (medium)
         Struct_1409da3a0_node* node = (Struct_1409da3a0_node*)(entries + 2ULL * (hash & mask));  // src: GUESS (medium)
-        if (node->unk08) {
+        if (node->next) {
             while (node->unk00 != handle) {
-                node = (Struct_1409da3a0_node*)node->unk08;
+                node = (Struct_1409da3a0_node*)node->next;
                 if ((long long*)node == (long long*)this->registeredStatsEvents.sentinel)
                     goto insert_item;
             }
@@ -2264,7 +2264,7 @@ void SkyrimVM::DispatchVampirismStateChanged(void* form__p, bool isVampire /* sr
     TagScope_1409e1720 tag(0x14);  // src: GUESS (low) scoped TLS alloc tag for the event dispatch
 
     void* policy = &this->handlePolicy;  // src: GUESS (medium) handlePolicy sub-object
-    unsigned char formType = form->unk1A;  // src: GUESS (medium) form type byte
+    unsigned char formType = form->formType;  // src: GUESS (medium) form type byte
     void* handle = (*(void* (**)(void*, unsigned int, void*))(*(char**)policy + 0x20))(policy, formType, form);  // src: GUESS (medium) VMHandle from policy
 
     BSScript__IVirtualMachine* vm = this->impl;  // src: GUESS (high) debugInterface at 0x210

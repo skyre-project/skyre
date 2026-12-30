@@ -11,7 +11,7 @@ namespace {
 struct Struct_141196530_node {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141196530_node) == 0x18, "Struct_141196530_node layout");
 }
@@ -26,10 +26,10 @@ extern "C" unsigned char sub_141196530(clib::BSTScatterTable* self /* src: GUESS
     if (buckets) {
         // Bucket index = hash & (bucketCount - 1); bucket slots are 0x18 bytes each.
         Struct_141196530_node* node = &((Struct_141196530_node*)buckets)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             // Node layout: [0] key, [1] value, [2] next pointer in the chain.
             while (node->unk00 != *key) {
-                node = (Struct_141196530_node*)node->unk10;
+                node = (Struct_141196530_node*)node->next;
                 // Reached the table's end sentinel without a match.
                 if ((unsigned long long*)node == (unsigned long long*)self->sentinel)
                     return 0;

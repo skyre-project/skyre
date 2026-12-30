@@ -69,7 +69,7 @@ namespace {
 struct Struct_141613eb0_target {
     Struct_141613eb0_unk00* unk00;  // 00
     unsigned char _pad_8[0x48];
-    int unk50;  // 50
+    int targetType;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_141613eb0_target) == 0x58, "Struct_141613eb0_target layout");
@@ -82,7 +82,7 @@ struct Struct_1416141c0_anim {
     float unk04;                        // 04
     float unk08;                        // 08
     int unk0C;                          // 0C
-    float unk10;                        // 10
+    float dur;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1416141c0_anim) == 0x18, "Struct_1416141c0_anim layout");
@@ -373,7 +373,7 @@ unsigned long long SearchResultsPage::ProcessMenuEvent(unsigned int* event /* sr
         if (!*(void**)event)
             return ret;  // src: GUESS (low)
         Struct_141613eb0_target* target = (Struct_141613eb0_target*)*(char**)(*(char**)event + 0x30);  // src: GUESS (low) object at +0x30 of event payload
-        int targetType = target->unk50;  // src: GUESS (low) type tag compared to 8 / 9
+        int targetType = target->targetType;  // src: GUESS (low) type tag compared to 8 / 9
         void* payload;  // src: GUESS (low) result of the per-type lookup
         if (targetType == 8) {
             payload = (*(void* (**)(void*))(target->unk00)->unkE0)(target);
@@ -553,7 +553,7 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
             anim->unk00 = start;
             anim->unk04 = cur;
             anim->unk08 = target;
-            anim->unk10 = dur;
+            anim->dur = dur;
             anim->unk0C = 1;
             *(uint64_t*)((Struct_1416141c0_anim_2*)anim)->unk14 = 0;
         } else {

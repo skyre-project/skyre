@@ -54,7 +54,7 @@ struct Struct_140a0beb0_self {
     char* unk00;                        // 00
     unsigned char _pad_8[0x20];
     unsigned long long _retType;           // 28
-    char* unk30;                        // 30
+    char* entries;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a0beb0_self) == 0x38, "Struct_140a0beb0_self layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_1409fdbf0_slotA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409fdbf0_slotA {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* tagLo;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     long long unk18;                    // 18
 };
@@ -205,7 +205,7 @@ NativeFunction2* NativeFunction2::Construct_1409fdbf0(const char* name /* src: G
             (*(unsigned long long*)&self->_retType) = 0;
             s64* vmCopy = vm;  // src: GUESS (low)
             Struct_1409fdbf0_slotA* slotA = (Struct_1409fdbf0_slotA*)(*(char**)&self->_descTable);  // src: GUESS (low)
-            *(long long*)&slotA->unk08 = *BSScript_TypeTraits_Actor_QTypeInfo(&vm, *vm);
+            *(long long*)&slotA->tagLo = *BSScript_TypeTraits_Actor_QTypeInfo(&vm, *vm);
             Struct_1409fdbf0_slotA* slotB = (Struct_1409fdbf0_slotA*)(*(char**)&self->_descTable);  // src: GUESS (low)
             slotB->unk18 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo((long long*)&vm, (BSScript__IVirtualMachine*)*vmCopy);
         } catch (...) { core1_tlsAllocTag = savedTag; throw; }
@@ -231,11 +231,11 @@ NativeFunction2* NativeFunction2::Construct_140a0beb0(const char* name /* src: G
     unsigned savedTag = *tlsSlot;  // src: GUESS (low) restored at end
     *tlsSlot = 0x14;
     self->_retType = 0;
-    Struct_1409fdbf0_slotA* entries = (Struct_1409fdbf0_slotA*)self->unk30;  // src: GUESS (low)
+    Struct_1409fdbf0_slotA* entries = (Struct_1409fdbf0_slotA*)self->entries;  // src: GUESS (low)
     MK(variantTemp, 4);
     tagHi = variantTemp;
-    *(unsigned long long*)&entries->unk08 = tagLo;
-    ((Struct_140a0beb0_unk30*)self->unk30)->unk18 = tagHi;
+    *(unsigned long long*)&entries->tagLo = tagLo;
+    ((Struct_140a0beb0_unk30*)self->entries)->unk18 = tagHi;
     *tlsSlot = savedTag;
     return (NativeFunction2*)self;
 }
@@ -253,7 +253,7 @@ NativeFunction2* NativeFunction2::Construct_140a0bf60(const char* name /* src: G
   TagScope tag(0x14); // src: GUESS (low) TLS alloc-tag scope
   self->_retType = 0;
   Struct_1409fdbf0_slotA* dst = (Struct_1409fdbf0_slotA*)self->unk30; // src: GUESS (medium) default-slot table
-  dst->unk08 = *BSScript_TypeTraits_SpellItem_QTypeInfo((void**)&slotArg, *(void**)slotArg);
+  dst->tagLo = *BSScript_TypeTraits_SpellItem_QTypeInfo((void**)&slotArg, *(void**)slotArg);
   Slot s; // src: GUESS (medium) default-slot value
   s.q = 0;
   *(volatile unsigned*)&s = 3;
@@ -340,7 +340,7 @@ NativeFunction2* NativeFunction2::Construct_TESFaction(const char* name /* src: 
         try {
             (*(unsigned long long*)&self->_retType) = 0;
             Struct_1409fdbf0_slotA* paramSlot /* src: GUESS (low) */ = (Struct_1409fdbf0_slotA*)(*(char**)&self->_descTable);
-            *(long long*)&paramSlot->unk08 = *BSScript_TypeTraits_TESFaction_QTypeInfo((__int64 *)&typeRef, (BSScript__IVirtualMachine*)*typeRef);
+            *(long long*)&paramSlot->tagLo = *BSScript_TypeTraits_TESFaction_QTypeInfo((__int64 *)&typeRef, (BSScript__IVirtualMachine*)*typeRef);
             unsigned long long paramTag /* src: GUESS (medium) */ = 0;
             *(unsigned*)&paramTag = 3;
             ((Struct_140a0beb0_unk30*)(*(char**)&self->_descTable))->unk18 = paramTag;

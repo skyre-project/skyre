@@ -8,7 +8,7 @@ namespace {
 // Struct_140bfa030_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bfa030_self {
     long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bfa030_self) == 0x10, "Struct_140bfa030_self layout");
@@ -18,7 +18,7 @@ extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140bfa030(Struct_140bfa030_self* self) {
-    unsigned int count = self->unk08;
+    unsigned int count = self->count;
     if (count) {
         long long rbx = self->unk00;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

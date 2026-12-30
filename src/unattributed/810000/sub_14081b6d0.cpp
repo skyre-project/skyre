@@ -17,7 +17,7 @@ struct Struct_14081b6d0_recordList {
     unsigned char _pad_0[0x20];
     void* memberArray;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int recordCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14081b6d0_recordList) == 0x38, "Struct_14081b6d0_recordList layout");
@@ -39,7 +39,7 @@ extern "C" long long sub_14081b6d0(Struct_14081b6d0_recordList* recordList /* sr
                                    Opaque_14081b6d0_center* center /* src: GUESS (medium) */,
                                    float radius /* src: GUESS (medium) */,
                                    char* excluded /* src: GUESS (medium) */) {
-    unsigned recordCount = recordList->unk30;  // src: GUESS (medium)
+    unsigned recordCount = recordList->recordCount;  // src: GUESS (medium)
     int index = 0;  // src: GUESS (high)
     if (!recordCount)
         return 0;

@@ -12,7 +12,7 @@ struct Struct_1405f7950_entry {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
     char* unk10;                        // 10
-    char* unk18;                        // 18
+    char* nextEntry;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f7950_entry) == 0x20, "Struct_1405f7950_entry layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1405f7950_prevEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f7950_prevEntry {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* nextEntry;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f7950_prevEntry) == 0x20, "Struct_1405f7950_prevEntry layout");
 }
@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_1405f7950_nextNode) == 0x50, "Struct_1405f7950_nextN
 namespace {
 // Struct_1405f7950_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f7950_table {
-    void* unk00;  // 00
+    void* nextNode;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x28];          // 10
     int unk38;                          // 38
@@ -69,11 +69,11 @@ struct Struct_1405f7950_node {
     unsigned char _pad_10[0x8];
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
+    void* defaultStr;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     long long unk30;  // 30
     unsigned char _pad_38[0x10];
-    void* unk48;  // 48
+    void* nextNode;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f7950_node) == 0x50, "Struct_1405f7950_node layout");
 }
@@ -98,18 +98,18 @@ extern "C" bool sub_1405f7950(Struct_1405f7950_table* table /* src: GUESS (low) 
     CSGuard g = {cs};  // src: GUESS (low)
     bool found = false;  // src: GUESS (medium)
     Struct_1405f7950_node* prevNode = 0;  // src: GUESS (medium)
-    Struct_1405f7950_node* node = (Struct_1405f7950_node*)table->unk00;  // src: GUESS (medium)
+    Struct_1405f7950_node* node = (Struct_1405f7950_node*)table->nextNode;  // src: GUESS (medium)
     // first list: walk until the node whose key matches
     while (node && node->unk30 != key) {
         prevNode = node;
-        node = (Struct_1405f7950_node*)node->unk48;
+        node = (Struct_1405f7950_node*)node->nextNode;
     }
     if (node) {
-        Struct_1405f7950_nextNode* nextNode = (Struct_1405f7950_nextNode*)node->unk48;  // src: GUESS (medium)
+        Struct_1405f7950_nextNode* nextNode = (Struct_1405f7950_nextNode*)node->nextNode;  // src: GUESS (medium)
         if (prevNode)
-            prevNode->unk48 = nextNode;
+            prevNode->nextNode = nextNode;
         else
-            table->unk00 = nextNode;
+            table->nextNode = nextNode;
         out[0] = node->unk00;
         const char* defaultStr = str_Empty_19;  // src: GUESS (low)
         const char* srcStr = defaultStr;  // src: GUESS (low)
@@ -117,7 +117,7 @@ extern "C" bool sub_1405f7950(Struct_1405f7950_table* table /* src: GUESS (low) 
         BSString_Set_0d710(out + 2, srcStr, 0);
         out[6] = node->unk18;
         out[7] = node->unk1C;
-        if (node->unk20) defaultStr = (char*)node->unk20;
+        if (node->defaultStr) defaultStr = (char*)node->defaultStr;
         BSString_Set_0d710(out + 8, defaultStr, 0);
         found = true;
         BNETRequester_DeleteRequest(node, 1);
@@ -129,12 +129,12 @@ extern "C" bool sub_1405f7950(Struct_1405f7950_table* table /* src: GUESS (low) 
         if (entry) {
             while (entry->unk00 != key) {
                 prevEntry = (Struct_1405f7950_prevEntry*)entry;
-                entry = (Struct_1405f7950_entry*)entry->unk18;
+                entry = (Struct_1405f7950_entry*)entry->nextEntry;
                 if (!entry) return found;
             }
-            char* nextEntry = entry->unk18;  // src: GUESS (medium)
+            char* nextEntry = entry->nextEntry;  // src: GUESS (medium)
             if (prevEntry)
-                prevEntry->unk18 = nextEntry;
+                prevEntry->nextEntry = nextEntry;
             else
                 *(char**)&self_->heaps = nextEntry;
             NiRefObject* payload = (NiRefObject*)entry->unk10;  // src: GUESS (medium)

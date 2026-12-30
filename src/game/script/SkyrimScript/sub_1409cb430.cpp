@@ -23,7 +23,7 @@ struct Struct_1409cb430_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409cb430_bucket* unk10;     // 10
+    Struct_1409cb430_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cb430_bucket) == 0x18, "Struct_1409cb430_bucket layout");
 }
@@ -41,10 +41,10 @@ extern "C" bool sub_1409cb430(clib::BSTScatterTable* self, unsigned* key /* src:
     if (table) {
         unsigned long long index = hash & (unsigned long long)(unsigned)(self->capacity - 1);  // src: GUESS (medium) (power-of-two mask)
         Struct_1409cb430_bucket* bucket = &((Struct_1409cb430_bucket*)table)[index];  // src: GUESS (medium) (0x18-byte bucket)
-        if (bucket->unk10 != nullptr) {
+        if (bucket->next != nullptr) {
             Struct_1409cb430_bucket* node = bucket;  // src: GUESS (medium) (chain walk starts at bucket head)
             while (node->unk00 != *key) {
-                node = node->unk10;
+                node = node->next;
                 if ((char*)node == (char*)self->sentinel)
                     return 0;  // chain ended without a match
             }

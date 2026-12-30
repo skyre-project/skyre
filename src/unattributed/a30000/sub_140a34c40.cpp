@@ -13,7 +13,7 @@ namespace {
 struct Struct_140a34c40_functor {
     void* unk00;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int param;                          // 0C  src: GUESS (low)
     int unk10;                          // 10
     unsigned char unk14;                // 14
     unsigned char _pad_15[0x3];
@@ -52,7 +52,7 @@ extern "C" unsigned int sub_140a34c40(BSScript__Internal__VirtualMachine* self /
     if (functor) {
         int sourceField = source->formID;  // src: GUESS (low)
         functor->unk08 = 0;
-        functor->unk0C = param;
+        functor->param = param;
         functor->unk00 = SkyrimScript_SendPlayerToJailFunctor_vftable;
         functor->unk10 = sourceField;
         functor->unk14 = 0;

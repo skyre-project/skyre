@@ -64,9 +64,9 @@ namespace {
 // Struct_1406e0420_activeInst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e0420_activeInst {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int modifiedPackageFlag;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned short unk28;  // 28
+    unsigned short modifiedInterruptFlag;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_1406e0420_activeInst) == 0x30, "Struct_1406e0420_activeInst layout");
@@ -142,7 +142,7 @@ struct Struct_1406e0680_child {
     unsigned char _pad_8[0xC];
     unsigned int unk14;  // 14
     unsigned char _pad_18[0xC];
-    char unk24;  // 24
+    char flagByte;  // 24  src: GUESS (low)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_1406e0680_child) == 0x28, "Struct_1406e0680_child layout");
@@ -272,8 +272,8 @@ void ActorPackage::InitFromPackage(TESPackage* instance /* src: GUESS (medium) *
             CreateRefHandle(&handle, ref);
         self->target = handle;
         Struct_1406e0420_activeInst* activeInst = (Struct_1406e0420_activeInst*)self->package;  // src: GUESS (medium)
-        self->modifiedPackageFlag = activeInst->unk20;
-        self->modifiedInterruptFlag = activeInst->unk28;
+        self->modifiedPackageFlag = activeInst->modifiedPackageFlag;
+        self->modifiedInterruptFlag = activeInst->modifiedInterruptFlag;
     }
 }
 
@@ -289,7 +289,7 @@ long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (mediu
     if (owner) {
         if (TESDataHandler_IsFormIDCreated((TESDataHandler*)g_pTESDataHandler, (char*)(unsigned long long)owner->unk14)) {
             Struct_1406e0680_child* child = (Struct_1406e0680_child*)record->package;  // src: GUESS (medium)
-            char flagByte = child->unk24;  // src: GUESS (low)
+            char flagByte = child->flagByte;  // src: GUESS (low)
             bool accepted = ((TESPackage*)child)->IsPackageOwner(version);  // src: GUESS (low)
             char flagValue = flagByte;  // src: GUESS (low)
             if (!accepted) flagValue = 0xFF;  // 0xFF marks "not accepted"

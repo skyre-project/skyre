@@ -30,9 +30,9 @@ struct Struct_140a6b9c0_item {
     unsigned char _pad_0[0x48];
     unsigned int unk48;                 // 48
     unsigned int unk4C;                 // 4C
-    void* unk50;                        // 50
+    void* name;                        // 50  src: GUESS (low)
     unsigned char _pad_58[0x8];
-    void* unk60;  // 60
+    void* description;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a6b9c0_item) == 0x68, "Struct_140a6b9c0_item layout");
 }
@@ -131,13 +131,13 @@ extern "C" void sub_140a6b9c0(Struct_140a67fa0* self /* src: GUESS (medium) */) 
             copy.f4 = item->unk4C;
             copy.s1.data = 0;
             copy.s1.len = 0;
-            const char* name = (const char*)item->unk50;  // src: GUESS (low)
+            const char* name = (const char*)item->name;  // src: GUESS (low)
             if (!name) name = &str_Empty_19;
             BSString_Set_0d710(&copy.s1, name, 0);
 
             copy.s2.data = 0;
             copy.s2.len = 0;
-            const char* desc = (const char*)item->unk60;  // src: GUESS (low)
+            const char* desc = (const char*)item->description;  // src: GUESS (low)
             if (!desc) desc = &str_Empty_19;
             BSString_Set_0d710(&copy.s2, desc, 0);
 

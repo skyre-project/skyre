@@ -17,7 +17,7 @@ struct Struct_141110690_a1 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    int unk10;                          // 10
+    int count;                          // 10  src: GUESS (medium)
     int unk14;                          // 14
 };
 static_assert(sizeof(Struct_141110690_a1) == 0x18, "Struct_141110690_a1 layout");
@@ -47,7 +47,7 @@ extern "C" void* sub_141110690(Struct_141110690_a1* dest /* src: GUESS (medium) 
     Struct_141110690_a2* a2 = source;
     a1->unk00 = a2->unk00;
     int srcCount = a2->unk10;
-    int dstCount = a1->unk10;
+    int dstCount = a1->count;
     int copyCount = srcCount;
     if (srcCount > dstCount)
         copyCount = dstCount;
@@ -104,6 +104,6 @@ extern "C" void* sub_141110690(Struct_141110690_a1* dest /* src: GUESS (medium) 
             --cnt2;
         } while (cnt2);
     }
-    a1->unk10 = srcCount;
+    a1->count = srcCount;
     return dest;
 }

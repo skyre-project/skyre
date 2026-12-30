@@ -107,7 +107,7 @@ namespace {
 // Struct_140eb2cd0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb2cd0_entry {
     Struct_140eb2cd0_entry* unk00;      // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -149,9 +149,9 @@ namespace {
 // Struct_140f1abe0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1abe0_slot {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x2];
-    unsigned short unk12;               // 12
+    unsigned short count;               // 12  src: GUESS (low)
     unsigned short unk14;               // 14
     unsigned char _pad_16[0x2];
 };
@@ -293,20 +293,20 @@ unsigned long BSStringPool::FindOrInsertEntry(void* outEntry__p, const wchar_t* 
     BSAutoLock_BSSpinLock_ctor(guard.v, table + 8 * (hash & 0x1F) + 0x80000);
     Struct_140eb2cd0_entry* node;  // src: GUESS (medium)
     for (node = (Struct_140eb2cd0_entry*)*((void***)BucketTable::GetSingleton() + hash); node; node = node->unk00) {
-        if ((node->unk08 & 0x8000) != 0 &&
+        if ((node->refCount & 0x8000) != 0 &&
             _wcsicmp((const wchar_t*)&node->unk18, name) == 0)
             break;
     }
     Struct_140eb2cd0_entry* entry = node;  // src: GUESS (medium)
     if (entry) {
-        int refCount = entry->unk08;  // src: GUESS (medium)
+        int refCount = entry->refCount;  // src: GUESS (medium)
         int expected;  // src: GUESS (low)
         do {
             expected = refCount;
             // saturated count: do not bump further
             if ((refCount & 0x7FFF) >= 0x7FFF)
                 break;
-            refCount = _InterlockedCompareExchange((volatile long*)&entry->unk08, refCount + 1, refCount);
+            refCount = _InterlockedCompareExchange((volatile long*)&entry->refCount, refCount + 1, refCount);
         } while (refCount != expected);
     } else {
         BSStringPool_CreateEntry_b27d0(&entry, name, bucket, flags, 2 * flags + 2, 1);
@@ -345,9 +345,9 @@ void BSStringPool::RemoveUnreferencedString(char* stringTable /* src: GUESS (med
 
     unsigned idx = 0;  // src: GUESS (medium)
     Struct_140f1abe0_slot* slot = (Struct_140f1abe0_slot*)(stringTable + (u64)bucket * 0x18);  // src: GUESS (medium)
-    uint16_t count = slot->unk12;  // src: GUESS (medium)
+    uint16_t count = slot->count;  // src: GUESS (medium)
     if (count != 0) {
-        char** entries = (char**)slot->unk08;  // src: GUESS (medium)
+        char** entries = (char**)slot->entries;  // src: GUESS (medium)
         while (entries[idx] != str) {
             if (++idx >= count)
                 goto dec_and_leave;
@@ -356,13 +356,13 @@ void BSStringPool::RemoveUnreferencedString(char* stringTable /* src: GUESS (med
         char* hdr = cur - 0x10;  // src: GUESS (medium)
         if (!cur || *(uint32_t*)hdr == 0) {
             crt_NiFree(hdr);
-            uint16_t count2 = slot->unk12;  // src: GUESS (medium)
-            char** entries2 = (char**)slot->unk08;  // src: GUESS (medium)
+            uint16_t count2 = slot->count;  // src: GUESS (medium)
+            char** entries2 = (char**)slot->entries;  // src: GUESS (medium)
             if (idx < count2) {
                 if (entries2[idx] != nullptr)
                     slot->unk14 += 0xFFFF;  // src: GUESS (low)
             } else {
-                slot->unk12 = idx + 1;
+                slot->count = idx + 1;
             }
             entries2[idx] = nullptr;
         } else {

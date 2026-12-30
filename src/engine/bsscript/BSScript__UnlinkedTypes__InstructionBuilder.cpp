@@ -76,9 +76,9 @@ namespace {
 struct Struct_1414d92b0_block {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned int blockUsed;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414d92b0_block) == 0x20, "Struct_1414d92b0_block layout");
 }
@@ -94,7 +94,7 @@ static_assert(sizeof(Struct_1414d8f30_owner) == 0x30, "Struct_1414d8f30_owner la
 namespace {
 // Struct_1414d8f30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d8f30_self {
-    void* unk00;                        // 00
+    void* pool;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     bool unk0C;                         // 0C
     unsigned char _pad_D[0x3];
@@ -191,7 +191,7 @@ void BSScript__UnlinkedTypes__InstructionBuilder::RevertAllArguments() {
                 ((Struct_1414d92b0_unk00*)cursor->builder)->unk38 = (char*)block;
                 pendingLeft = cursor->unk10;
             }
-            unsigned blockUsed = block->unk10;  // src: GUESS (medium)
+            unsigned blockUsed = block->blockUsed;  // src: GUESS (medium)
             unsigned long long* keepBlock = (unsigned long long*)block;  // src: GUESS (medium)
             unsigned take = blockUsed;  // src: GUESS (medium)
             if (pendingLeft < blockUsed) {
@@ -199,8 +199,8 @@ void BSScript__UnlinkedTypes__InstructionBuilder::RevertAllArguments() {
                 take = pendingLeft;
             }
             dropBlock = keepBlock;
-            block->unk10 = blockUsed - take;
-            char* entries = (char*)block->unk18;  // src: GUESS (medium)
+            block->blockUsed = blockUsed - take;
+            char* entries = (char*)block->entries;  // src: GUESS (medium)
             cursor->unk10 -= take;
             pendingLeft = cursor->unk10;
             unsigned* entry = (unsigned*)(entries + 0xCull * (blockUsed - 1));  // src: GUESS (low)
@@ -223,7 +223,7 @@ char* BSScript__UnlinkedTypes__InstructionBuilder::InstructionBuilder(void* owne
     SKD_FN(1414d8f30);
     Struct_1414d8f30_self* self = (Struct_1414d8f30_self*)this;
     Struct_1414d8f30_owner* owner /* src: GUESS (low) */ = (Struct_1414d8f30_owner*)owner__p;
-    self->unk00 = owner;
+    self->pool = owner;
     self->unk08 = id;
     self->unk0C = allowMatch && id == 0x17;
     self->unk10 = 0;
@@ -231,7 +231,7 @@ char* BSScript__UnlinkedTypes__InstructionBuilder::InstructionBuilder(void* owne
     self->unk20 = true;
     BSTArrayHeapAllocator_ctor(&self->unk28);
     BSTArrayBase_ctor(&self->unk38);
-    Struct_1414d8f30_owner* pool = (Struct_1414d8f30_owner*)self->unk00;  // src: GUESS (low)
+    Struct_1414d8f30_owner* pool = (Struct_1414d8f30_owner*)self->pool;  // src: GUESS (low)
     // bump the owner's pool counter by one 12-byte slot, and link this record to the previous head
     self->unk18 = pool->unk28;
     *(unsigned long long*)&pool->unk28 += 12;

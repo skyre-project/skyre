@@ -165,7 +165,7 @@ namespace {
 // Struct_140815db0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140815db0_refObj {
     unsigned char _pad_0[0x94];
-    int unk94;  // 94
+    int stamp;  // 94  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140815db0_refObj) == 0x98, "Struct_140815db0_refObj layout");
 }
@@ -391,7 +391,7 @@ float* CombatCoverUtilities::GetDynamicCoverUpdateTimeStamp(float* out /* src: G
     bool found = sub_1411e6810(owner, id, &refObj);  // src: GUESS (low)
     RefGuard g = {(void*)refObj};
     if (found) {
-        int stamp = refObj->unk94;  // src: GUESS (low)
+        int stamp = refObj->stamp;  // src: GUESS (low)
         if (stamp) {
             float elapsed = (float)(long long)(appTimer - stamp);  // src: GUESS (low)
             *out = AITimer_fTimer - elapsed * kFloat_0p001;

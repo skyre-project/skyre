@@ -12,7 +12,7 @@ struct Struct_140804630_childList {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140804630_childList) == 0x128, "Struct_140804630_childList layout");
@@ -30,7 +30,7 @@ extern "C" unsigned long long sub_140804630(BSFadeNode* node /* src: GUESS (medi
 
     Struct_140804630_childList* childList = (Struct_140804630_childList*)(long long)node->AsNode();  // src: GUESS (medium)
     if (childList != 0) {
-        unsigned short childCount = childList->unk122;  // src: GUESS (medium)
+        unsigned short childCount = childList->childCount;  // src: GUESS (medium)
         u64 loopState = result;  // src: GUESS (low)
         if (childCount != 0) {
             unsigned int idx = 0;  // src: GUESS (medium)

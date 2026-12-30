@@ -31,7 +31,7 @@ namespace {
 // Struct_141379bd0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141379bd0_p {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* resultObject;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141379bd0_p) == 0xA0, "Struct_141379bd0_p layout");
 }
@@ -154,7 +154,7 @@ extern "C" void** sub_141379bd0(void** self /* src: GUESS (medium) */, void** ou
         (*(void (**)(void**, void**, void*))(*(char**)self + 0x20))(self, out, resultObject);
     } else {
         Struct_141379bd0_p* p = (Struct_141379bd0_p*)self[0x43fa];
-        p->unk98 = resultObject;
+        p->resultObject = resultObject;
         void* answerOperation = self[0x43fa];
         self[0x43fa] = nullptr;
         out[0] = answerOperation;

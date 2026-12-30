@@ -5,7 +5,7 @@ namespace {
 // Struct_141610e50_destStr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141610e50_destStr {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long length;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
     int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -56,7 +56,7 @@ extern "C" u64 sub_141610e50(Struct_141610e50_destStr* dest /* src: GUESS (mediu
     Struct_141610e50_srcStr* srcStr = src;  // src: GUESS (medium)
     TailGuard g = {(char*)srcStr};
     u64 appendedLen;  // src: GUESS (medium)
-    u64 destLen = destStr->unk10;  // src: GUESS (medium)
+    u64 destLen = destStr->length;  // src: GUESS (medium)
     u64 srcLen = srcStr->unk10;  // src: GUESS (medium)
     appendedLen = srcLen + destLen;
     if (srcLen + destLen < 0x32 && srcLen) {

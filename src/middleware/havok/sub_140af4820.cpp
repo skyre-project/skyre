@@ -58,7 +58,7 @@ namespace {
 // Struct_140af4820_r10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af4820_r10 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* transList;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af4820_r10) == 0x58, "Struct_140af4820_r10 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 struct Struct_140af4820_a1 {
     unsigned char _pad_0[0x90];
     void* states;                        // 90
-    int unk98;                          // 98
+    int count;                          // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
     void* wildcardTransitions;                        // A0
     void* stateIdToIndexMap;                        // A8
@@ -131,16 +131,16 @@ extern "C" void sub_140af4820(Struct_140af4820_a1* self /* src: GUESS (medium) *
         }
     }
 
-    long long cnt = self->unk98;
+    long long cnt = self->count;
     for (long long i = 0; i < cnt; ++i) {
         Struct_140af4820_r10* r10 = (Struct_140af4820_r10*)((char**)self->states)[i];
-        Struct_140af4820_p50* transList = (Struct_140af4820_p50*)r10->unk50;
+        Struct_140af4820_p50* transList = (Struct_140af4820_p50*)r10->transList;
         int c = transList ? transList->unk18 : 0;
         long long m = c;
         if (c > 0) {
             long long o = 0;
             do {
-                char* q = ((Struct_140af4820_unk50*)r10->unk50)->unk10;
+                char* q = ((Struct_140af4820_unk50*)r10->transList)->unk10;
                 int v = ((Struct_140af4820_q*)((char*)q + o))->unk34;
                 if (v == oldId) {
                     ((Struct_140af4820_q*)((char*)q + o))->unk34 = key;

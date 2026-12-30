@@ -18,7 +18,7 @@ namespace {
 // Struct_1402dfef0_soundData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402dfef0_soundData {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float fSubtitleSpeechDelay;  // 1C  src: GUESS (low)
     unsigned char _pad_20[0x8];
     int unk28;                          // 28
     char unk2C;                         // 2C
@@ -96,7 +96,7 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
                     TESObjectREFR* refObj = formObj->AsReference2();  // src: GUESS (low) reference of form
                     if (refObj != nullptr) {
                         Struct_1402dfef0_soundData* soundData = (Struct_1402dfef0_soundData*)ExtraDataList_GetExtraDataByType((void*)((long long)refObj + 0x70));  // src: GUESS (low) sound data
-                        if (soundData != 0) soundData->unk1C = fSubtitleSpeechDelay;
+                        if (soundData != 0) soundData->fSubtitleSpeechDelay = fSubtitleSpeechDelay;
                     }
                 }
             } else {
@@ -124,7 +124,7 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
                 BSSoundHandle_Play(soundHandle);
                 Struct_1402dfef0_soundData* soundData = (Struct_1402dfef0_soundData*)ExtraDataList_GetExtraDataByType((long long*)self + 0xe);  // src: GUESS (low) sound data of entry
                 if (soundData != 0) {
-                    *(unsigned*)&soundData->unk1C = 0xbf800000u;
+                    *(unsigned*)&soundData->fSubtitleSpeechDelay = 0xbf800000u;
                     soundData->unk28 = soundHandle[0];
                     soundData->unk2C = ((Struct_1402dfef0_soundHandle*)soundHandle)->unk04;
                     soundData->unk30 = soundHandle[2];

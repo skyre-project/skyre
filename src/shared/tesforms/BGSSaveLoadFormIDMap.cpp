@@ -98,7 +98,7 @@ namespace {
 struct Struct_140614e70_node {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140614e70_node) == 0x10, "Struct_140614e70_node layout");
 }
@@ -111,7 +111,7 @@ struct Struct_140614e70_self {
     unsigned char _pad_40[0x8];
     void* unk48;  // 48
     unsigned char _pad_50[0x8];
-    unsigned long long unk58;           // 58
+    unsigned long long buckets;           // 58  src: GUESS (low)
     int nextIndex;                          // 60
     unsigned char _pad_64[0x4];
 };
@@ -231,12 +231,12 @@ long long BGSSaveLoadFormIDMap::Save(NiBinaryStream* out /* src: GUESS (low) */)
             value = index;
         } else {
             BSCRC32_CRC_4Bytes(&hash, index);
-            unsigned long long buckets = self->unk58;  // src: GUESS (medium) bucket array base
+            unsigned long long buckets = self->buckets;  // src: GUESS (medium) bucket array base
             Struct_140614e70_node* node;  // src: GUESS (medium) current entry in bucket chain
             if (buckets && (node = (Struct_140614e70_node*)(buckets + 0x10 * (hash & (unsigned)(self->unk3C - 1))),
-                            *(unsigned long long*)&node->unk08)) {
+                            *(unsigned long long*)&node->next)) {
                 while (node->unk00 != index) {
-                    node = (Struct_140614e70_node*)node->unk08;
+                    node = (Struct_140614e70_node*)node->next;
                     if ((char*)node == (char*)self->unk48)
                         goto LABEL_8;
                 }

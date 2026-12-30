@@ -27,7 +27,7 @@ struct Struct_1405f8e60_response {
     void* unk18;                        // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int requestType;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     int unk30;                          // 30
     int unk34;                          // 34
@@ -88,7 +88,7 @@ extern "C" void sub_1405f8e60(Struct_1405f8e60_self* self /* src: GUESS (medium)
         request->unk18 = 0;
         request->unk20 = 0;
         BSString_Set_0d710(&request->unk18, name, 0);
-        response->unk28 = requestType;
+        response->requestType = requestType;
         response->unk38 = 0;
         response->unk40 = 0;
         BSTArray_BSString_ctor(&response->unk48, srcRef);

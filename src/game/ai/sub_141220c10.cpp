@@ -9,7 +9,7 @@ struct Struct_141220c10_self {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0xC8];
-    void* unkD8;  // D8
+    void* entries;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141220c10_self) == 0xE0, "Struct_141220c10_self layout");
 }
@@ -30,7 +30,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void sub_141220c10(Struct_141220c10_self* owner /* src: GUESS (medium) (object whose entry array is released) */) {
     Struct_141220c10_self* self = owner;  // src: GUESS (high) (the object the function works on)
     try {
-        char* entries = (char*)self->unkD8;  // src: GUESS (medium) (array base at +0xd8)
+        char* entries = (char*)self->entries;  // src: GUESS (medium) (array base at +0xd8)
         if (entries) {
             unsigned remaining = self->unk04;  // src: GUESS (medium) (entry count at +0x4)
             if (remaining) {
@@ -47,7 +47,7 @@ extern "C" void sub_141220c10(Struct_141220c10_self* owner /* src: GUESS (medium
                 } while (remaining);
             }
             *(long long*)&self->unk04 = 0;
-            self->unkD8 = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
             *(long long*)&self->unk04 = 0;

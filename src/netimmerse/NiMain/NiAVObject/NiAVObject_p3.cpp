@@ -16,7 +16,7 @@ namespace {
 // Struct_141054aa0_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141054aa0_n {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141054aa0_n) == 0x10, "Struct_141054aa0_n layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_141054aa0_l6: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141054aa0_l6 {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int tagWord;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141054aa0_l6) == 0x50, "Struct_141054aa0_l6 layout");
 }
@@ -78,7 +78,7 @@ unsigned long long NiAVObject::SetCollisionLayerRecursive(unsigned int* flagWord
                 found = true;
                 break;
             }
-            n = (Struct_141054aa0_n*)n->unk08;
+            n = (Struct_141054aa0_n*)n->next;
         }
         bhkCollisionObject* sel = (bhkCollisionObject*)(found ? head : 0);  // src: GUESS (low)
         if (sel != 0) {
@@ -86,7 +86,7 @@ unsigned long long NiAVObject::SetCollisionLayerRecursive(unsigned int* flagWord
             if (lk != 0) {
                 Struct_141054aa0_l6* payloadRecord = (Struct_141054aa0_l6*)lk->referencedObject;  // hkReferencedObject payload
                 unsigned int tagWord = 0;  // src: GUESS (low)
-                if (payloadRecord != 0 && (char*)payloadRecord != (char*)-0x20) tagWord = payloadRecord->unk4C;
+                if (payloadRecord != 0 && (char*)payloadRecord != (char*)-0x20) tagWord = payloadRecord->tagWord;
                 unsigned int callerFlags = *flagWord;  // src: GUESS (low)
                 HavokCollidableRecord* record = bhkWorldObject_GetCollidable((bhkWorldObject*)lk);  // src: GUESS (low)
                 if (record != 0) record->collisionFilterInfo = (((callerFlags ^ tagWord) & 0x7f) ^ tagWord);

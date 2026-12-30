@@ -47,7 +47,7 @@ struct Struct_140156060_self {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
-    float unk10;  // 10
+    float scale;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140156060_self) == 0x14, "Struct_140156060_self layout");
 }
@@ -125,7 +125,7 @@ void ContainerItemExtra::AddToExtraDataList(ExtraDataList* a, TESBoundObject* b)
             }
         }
         if (b != nullptr && (b->formType == 0x1A || b->formType == 0x29)) {
-            float scale = self->unk10;  // src: GUESS (medium) scale value at +0x10
+            float scale = self->scale;  // src: GUESS (medium) scale value at +0x10
             bool nearOne;  // src: GUESS (medium) true when scale is within 1.0 +/- 0.0001
             if (scale > 1.0f)
                 nearOne = scale < 1.0001f;

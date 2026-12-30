@@ -9,11 +9,11 @@ namespace {
 // Struct_141446f80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141446f80_a1 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* context;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x14];
     unsigned char unk5C;  // 5C
     unsigned char _pad_5D[0x17];
-    unsigned int unk74;  // 74
+    unsigned int err;  // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141446f80_a1) == 0x78, "Struct_141446f80_a1 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_141446f80_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141446f80_a2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int err;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141446f80_a2) == 0xC, "Struct_141446f80_a2 layout");
 }
@@ -69,7 +69,7 @@ struct ScopedBuf {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141446f80(Struct_141446f80_a1* request /* src: GUESS (medium) */, Struct_141446f80_a2* asyncResult /* src: GUESS (low) */) {
     if (((uint64_t*)asyncResult)[0] == 5) {
-        uint32_t errorCode = asyncResult->unk08 - 0x2EE4u;
+        uint32_t errorCode = asyncResult->err - 0x2EE4u;
         int retryMask = 0x16000801;
         if (errorCode <= 0x1Cu && _bittest((const long*)&retryMask, errorCode) && request->unk5C == 0) {
             void* retry = Request_Retry((char*)request);
@@ -82,7 +82,7 @@ extern "C" void sub_141446f80(Struct_141446f80_a1* request /* src: GUESS (medium
 
     ScopedBuf msg;
     Str urlStr;
-    Str* urlText = bnet_Request_GetUrlText(request->unk40, &urlStr);
+    Str* urlText = bnet_Request_GetUrlText(request->context, &urlStr);
     const wchar_t* urlPtr = (const wchar_t*)urlText->p0;
     int64_t diff = (char*)urlText->p2 - (char*)urlText->p0;
     if ((diff >> 1) == 0) {
@@ -118,12 +118,12 @@ extern "C" void sub_141446f80(Struct_141446f80_a1* request /* src: GUESS (medium
     if (msg.p2 != msg.p0) {
         msgPtr = (char*)msg.p0;
     }
-    char* ctx = request->unk40;
+    char* ctx = request->context;
     (*(void (**)(char*, char*))(*(uint64_t*)ctx + 0x30))(ctx, msgPtr);
 
-    uint32_t err = asyncResult->unk08;
-    if (request->unk74 == 0 && err != 0) {
-        request->unk74 = err;
+    uint32_t err = asyncResult->err;
+    if (request->err == 0 && err != 0) {
+        request->err = err;
         bnet_WinHttpDownloadRequest_CloseRequestHandle(request);
     }
 }

@@ -21,8 +21,8 @@ struct Struct_140eb5ec0_hashPrefix {
     unsigned char unk00;                // 00
     unsigned char unk01;                // 01
     unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
-    unsigned int unk04;                 // 04
+    unsigned char prefixClass;                // 03  src: GUESS (low)
+    unsigned int prefixWord;                 // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb5ec0_hashPrefix) == 0x8, "Struct_140eb5ec0_hashPrefix layout");
 }
@@ -154,9 +154,9 @@ extern "C" uint64_t** sub_140eb5ec0(
                 int32_t flags = entry->dc;  // src: GUESS (medium)
                 uint8_t archBit = (self->archiveFlags >> 3) & 1;  // src: GUESS (low)
                 if (((uint32_t)flags >> 31) == archBit && (flags & 0x7FFFFFFF) != 0) {
-                    uint8_t prefixClass = hashPrefix->unk03;  // src: GUESS (medium)
+                    uint8_t prefixClass = hashPrefix->prefixClass;  // src: GUESS (medium)
                     if ((prefixClass & 0x7F) != 0x2A) {
-                        uint32_t prefixWord = hashPrefix->unk04;  // src: GUESS (low)
+                        uint32_t prefixWord = hashPrefix->prefixWord;  // src: GUESS (low)
                         if (prefixWord < entry->d4)
                             break;
                         if (prefixWord > entry->d4 || (const uint8_t)hashPrefix->unk02 != entry->b2)

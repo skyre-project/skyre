@@ -8,7 +8,7 @@
 namespace {
 // Struct_1404294b0_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404294b0_outSlot {
-    void* unk00;  // 00
+    void* outBuffer;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404294b0_outSlot) == 0x8, "Struct_1404294b0_outSlot layout");
 }
@@ -107,7 +107,7 @@ extern "C" void sub_1404294b0(Table* table /* src: GUESS (medium) */, Struct_140
             uint32_t stateBits = ((uint32_t)entry->state & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
             if ((stateBits & 0xEFFFFFFFu) == 0) {
                 NodePtr nodeRef(table->entries[index]);  // src: GUESS (medium)
-                Struct_1404294b0* outBuf = (Struct_1404294b0*)outSlot->unk00;  // src: GUESS (medium)
+                Struct_1404294b0* outBuf = (Struct_1404294b0*)outSlot->outBuffer;  // src: GUESS (medium)
                 InnerPtr innerRef(nodeRef.p->inner);  // src: GUESS (medium)
                 const char* name = innerRef.p->name;  // src: GUESS (high)
                 int refCount = innerRef.p->rc - 1;  // src: GUESS (medium)

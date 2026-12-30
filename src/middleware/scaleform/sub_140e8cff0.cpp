@@ -7,7 +7,7 @@ namespace {
 // Struct_140e8cff0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8cff0_a1 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long count;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
     long long unk18;                    // 18
 };
@@ -18,20 +18,20 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e8cff0(Struct_140e8cff0_a1* self) {
     Struct_140e8cff0_a1* pageList = self;
-    long long cnt = pageList->unk08;
+    long long cnt = pageList->count;
     if (cnt) {
         void** pagePtr = (void**)pageList->unk18 + (cnt - 1);
         do {
-            --pageList->unk08;
+            --pageList->count;
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *pagePtr);
             pagePtr--;
-        } while (pageList->unk08);
+        } while (pageList->count);
         void* d = (void*)pageList->unk18;
-        pageList->unk08 = -1;
+        pageList->count = -1;
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, d);
     }
     pageList->unk10 = 0;
-    pageList->unk08 = 0;
+    pageList->count = 0;
     pageList->unk00 = 0;
     pageList->unk18 = 0;
     return 0;

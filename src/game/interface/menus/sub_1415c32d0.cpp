@@ -12,7 +12,7 @@ namespace {
 struct Struct_1415c32d0_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x24];
-    long long unk28;                    // 28
+    long long layoutObj;                    // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_1415c32d0_entry) == 0x38, "Struct_1415c32d0_entry layout");
@@ -44,7 +44,7 @@ struct Struct_1415c32d0_widget {
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x94];
-    long long unkB0;  // B0
+    long long layoutObj;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c32d0_widget) == 0xB8, "Struct_1415c32d0_widget layout");
 }
@@ -57,14 +57,14 @@ extern "C" void sub_1415c32d0(Likes* self) {
     Struct_1415c32d0_entry* entry = (Struct_1415c32d0_entry*)g_pPictureRecord;  // src: GUESS (medium) (list cursor walking the tagged chain)
     while (entry != nullptr) {
         if (entry->unk00 == 0x12) {
-            layoutObj = (Struct_1415c32d0_layoutObj*)entry->unk28;
+            layoutObj = (Struct_1415c32d0_layoutObj*)entry->layoutObj;
             break;
         }
         entry = (Struct_1415c32d0_entry*)entry->unk30;
     }
     Struct_1415c32d0_widget* widget = (Struct_1415c32d0_widget*)self->unk58;  // src: GUESS (medium) (image widget owned by self)
     float rect[4] = {0.0f, 0.0f, 50.0f, 50.0f};  // src: GUESS (medium) (left, top, right, bottom)
-    widget->unkB0 = (long long)layoutObj;
+    widget->layoutObj = (long long)layoutObj;
     if (layoutObj != 0) {
         rect[3] = layoutObj->unk0C;
         rect[2] = layoutObj->unk08;

@@ -13,7 +13,7 @@ namespace {
 struct Struct_1404641e0_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    Struct_1404641e0_node* unk10;       // 10
+    Struct_1404641e0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404641e0_node) == 0x18, "Struct_1404641e0_node layout");
 }
@@ -44,7 +44,7 @@ extern "C" long long sub_1404641e0(void) {
                     }
                     return result;
                 }
-                node = node->unk10;
+                node = node->next;
             } while ((char*)node != (char*)owner->unk18);
         }
     }

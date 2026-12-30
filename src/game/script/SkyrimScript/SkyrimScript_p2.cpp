@@ -183,7 +183,7 @@ namespace {
 // Struct_1409d1ad0_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d1ad0_object {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409d1ad0_object) == 0x18, "Struct_1409d1ad0_object layout");
 }
@@ -402,7 +402,7 @@ bool SkyrimScript::SaveObjectReferenceHandle(BSMemStorage* self /* src: GUESS (l
     Ref guard;  // src: GUESS (high)
     guard.p = (char*)object;
     if (object)
-        formId = object->unk14;
+        formId = object->formId;
     Tag key;  // src: GUESS (medium)
     key.w = 0;
     key.b = 0;

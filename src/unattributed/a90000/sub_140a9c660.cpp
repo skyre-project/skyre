@@ -8,10 +8,10 @@
 namespace {
 // Struct_140a9c660_desc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a9c660_desc {
-    long long unk00;                    // 00
+    long long tree;                    // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long stat;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a9c660_desc) == 0x18, "Struct_140a9c660_desc layout");
 }
@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_140a9c660_desc) == 0x18, "Struct_140a9c660_desc layo
 namespace {
 // Struct_140a9c660_stat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a9c660_stat {
-    long long unk00;  // 00
+    long long stree;  // 00  src: GUESS (low)
     unsigned char _pad_8[0xC];
-    int unk14;  // 14
+    int elems;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a9c660_stat) == 0x18, "Struct_140a9c660_stat layout");
 }
@@ -35,10 +35,10 @@ struct CT {
 };
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a9c660(Struct_140a97980* s /* src: GUESS (high) */, Struct_140a9c660_desc* desc /* src: GUESS (high) */) {
-    Struct_140a9c660_stat* stat = (Struct_140a9c660_stat*)desc->unk10;  // src: GUESS (medium) static tree descriptor
-    CT* tree = (CT*)desc->unk00;  // src: GUESS (medium) tree frequency/code array
-    CT* stree = (CT*)stat->unk00;  // src: GUESS (medium) static tree array
-    int elems = stat->unk14;  // src: GUESS (medium) number of elements
+    Struct_140a9c660_stat* stat = (Struct_140a9c660_stat*)desc->stat;  // src: GUESS (medium) static tree descriptor
+    CT* tree = (CT*)desc->tree;  // src: GUESS (medium) tree frequency/code array
+    CT* stree = (CT*)stat->stree;  // src: GUESS (medium) static tree array
+    int elems = stat->elems;  // src: GUESS (medium) number of elements
     int max_code = -1;  // src: GUESS (medium) largest symbol index with non-zero frequency
     int n = 0;
     s->unk149C = 0;

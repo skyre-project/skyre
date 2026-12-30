@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140238070_child) == 0x10, "Struct_140238070_child la
 namespace {
 // Struct_140238070_outerHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140238070_outerHead {
-    void* unk00;  // 00
+    void* outerNode;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140238070_outerHead) == 0x8, "Struct_140238070_outerHead layout");
 }
@@ -42,7 +42,7 @@ extern "C" void ExtraDataList_dtor_57470(void* o);  // 140157470
 extern "C" void operator_delete_sized(void* o, unsigned long long sz);  // 1415a743c
 
 extern "C" void sub_140238070(Struct_140238070_outerHead* outerHead /* src: GUESS (medium) */) {
-    Struct_140238070_childHead* outerNode = (Struct_140238070_childHead*)outerHead->unk00;  // src: GUESS (medium) (walks the outer list from its head)
+    Struct_140238070_childHead* outerNode = (Struct_140238070_childHead*)outerHead->outerNode;  // src: GUESS (medium) (walks the outer list from its head)
     while (true) {
         if (outerNode == nullptr) {
             return;

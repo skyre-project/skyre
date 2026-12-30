@@ -33,7 +33,7 @@ namespace {
 // Struct_140fe3940_instance: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fe3940_instance {
     unsigned char _pad_0[0x50];
-    signed char unk50;  // 50
+    signed char instanceHit;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe3940_instance) == 0x51, "Struct_140fe3940_instance layout");
 }
@@ -351,7 +351,7 @@ struct Struct_140fe3b80_ptrArray {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fe3b80_ptrArray) == 0x18, "Struct_140fe3b80_ptrArray layout");
@@ -766,7 +766,7 @@ void* BSMultiStreamInstanceTriShape::OnVisible(NiCullingProcess* proc, unsigned 
             Struct_140fe3940_instance* instance = (Struct_140fe3940_instance*)((char*)this->instanceGroups.items[groupIndex]);  // src: GUESS (medium)
             if (instance) {
                 unsigned char instanceHit = ((BSMultiBoundShape*)instance)->WithinFrustum(blk);  // src: GUESS (medium)
-                instance->unk50 = instanceHit;
+                instance->instanceHit = instanceHit;
                 hits += instanceHit;
                 ((Struct_140fe3940_blk*)blk)->unk60 = savedDword;
             }
@@ -922,7 +922,7 @@ unsigned BSMultiStreamInstanceTriShape::ProcessGroupAttachQueue() {
         Struct_140fe3b80_obj* obj = (Struct_140fe3b80_obj*)rec->unk00;  // src: GUESS (medium) registration target object
         Struct_140fe3b80_ptrArray* ptrArray = (Struct_140fe3b80_ptrArray*)&obj->unk160;  // src: GUESS (medium) pointer array header inside obj
         unsigned slot = 0xFFFFFFFFu;  // src: GUESS (medium) free slot index, -1 if none
-        unsigned size = ptrArray->unk10;  // src: GUESS (medium) element count of the array
+        unsigned size = ptrArray->size;  // src: GUESS (medium) element count of the array
         unsigned j = 0;  // src: GUESS (low) scan index
         if (size) {
             do {
@@ -940,7 +940,7 @@ unsigned BSMultiStreamInstanceTriShape::ProcessGroupAttachQueue() {
             IAllocatorFunctor_140fe3b80 f;  // src: GUESS (medium) allocator for growing the array
             f.vtbl = ((void**)vtbl_1417e16e8);
             f.alloc = ptrArray;
-            slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&ptrArray->unk10, &f, ptrArray->unk08, 8);
+            slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&ptrArray->size, &f, ptrArray->unk08, 8);
             if (slot != 0xFFFFFFFFu)
                 (*(void***)ptrArray)[slot] = rec->unk08;
         }

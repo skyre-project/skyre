@@ -28,7 +28,7 @@ namespace {
 // Struct_1408e3530_edgeBMesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e3530_edgeBMesh {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     void* unk28;  // 28
 };
@@ -50,10 +50,10 @@ struct Struct_1408e3530_ctxObj;
 namespace {
 // Struct_1408e3530_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e3530_ctx {
-    Struct_1408e3530_ctxObj* unk00;     // 00
-    void* unk08;                        // 08
+    Struct_1408e3530_ctxObj* ctxObj;     // 00  src: GUESS (low)
+    void* userData;                        // 08  src: GUESS (low)
     Struct_1408e3530_ctx_unk10* unk10;  // 10
-    void* unk18;                        // 18
+    void* startTri;                        // 18  src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
 };
@@ -67,9 +67,9 @@ struct Struct_1408e3530_ctxObj {
     unsigned char _pad_8[0x44];
     unsigned int unk4C;  // 4C
     unsigned char _pad_50[0x8];
-    void* unk58;  // 58
+    void* sentinel;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x8];
-    void* unk68;  // 68
+    void* buckets;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408e3530_ctxObj) == 0x70, "Struct_1408e3530_ctxObj layout");
 }
@@ -128,7 +128,7 @@ extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) *
     BSNavmesh_GetEdgeVertices_df7f0((char*)edgeA->mesh, edgeA->tri, (*(uint32_t*)&edgeA->x), &edgeStart, &edgeEnd);
 
     float defX = NiPoint3_ZERO;  // src: GUESS (low)
-    TriData* startTri = (TriData*)ctx->unk18;  // src: GUESS (medium)
+    TriData* startTri = (TriData*)ctx->startTri;  // src: GUESS (medium)
     float defY = g_HighProcessData_ctor_float;  // src: GUESS (low)
     Struct_1408e3530_edgeBMesh* edgeBMesh = edgeB->mesh;  // src: GUESS (medium)
     uint16_t edgeBTri = edgeB->tri;  // src: GUESS (medium)
@@ -147,7 +147,7 @@ extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) *
     } else {
         float oneThird = kFloat_0p333333;  // src: GUESS (medium)
         uint16_t* triPtr = (uint16_t*)&((Struct_1408e3530_unk28_el*)edgeBMesh->unk28)[(size_t)edgeBTri];  // src: GUESS (medium)
-        float* verts = (float*)edgeBMesh->unk10;  // src: GUESS (medium)
+        float* verts = (float*)edgeBMesh->verts;  // src: GUESS (medium)
         size_t firstVertex = 3 * (size_t)triPtr[0];  // src: GUESS (medium)
         size_t secondVertex = 3 * (size_t)triPtr[1];  // src: GUESS (medium)
         size_t thirdVertex = 3 * (size_t)triPtr[2];  // src: GUESS (medium)
@@ -169,8 +169,8 @@ extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) *
         crossPoint.x = x;
     }
 
-    Struct_1408e3530_ctxObj* ctxObj = ctx->unk00;  // src: GUESS (medium)
-    Opaque_1408e3530_userData* userData = (Opaque_1408e3530_userData*)ctx->unk08;  // src: GUESS (medium)
+    Struct_1408e3530_ctxObj* ctxObj = ctx->ctxObj;  // src: GUESS (medium)
+    Opaque_1408e3530_userData* userData = (Opaque_1408e3530_userData*)ctx->userData;  // src: GUESS (medium)
     localTri.mesh = edgeB->mesh;
     localTri.tri = edgeB->tri;
     crossPoint.z = z;
@@ -186,11 +186,11 @@ extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) *
         uint32_t meshId = ((VFunc08)(*(const BSNavmesh_vtbl**)localTri.mesh)->QNavmeshID)(localTri.mesh);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
         uint64_t key = (uint64_t)(meshId << 16) | (uint64_t)localTri.tri;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key);
-        Bucket* buckets = (Bucket*)ctxObj->unk68;  // src: GUESS (medium)
+        Bucket* buckets = (Bucket*)ctxObj->buckets;  // src: GUESS (medium)
         if (buckets) {
             Bucket* bucket = &buckets[hash & (ctxObj->unk4C - 1)];  // src: GUESS (medium)
             if (bucket->next != (Bucket*)found) {
-                Bucket* sentinel = (Bucket*)ctxObj->unk58;  // src: GUESS (medium)
+                Bucket* sentinel = (Bucket*)ctxObj->sentinel;  // src: GUESS (medium)
                 while (bucket->key != key) {
                     bucket = bucket->next;
                     if (bucket == sentinel)
@@ -202,7 +202,7 @@ extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) *
     }
 
 done:
-    ctx->unk08 = found;
+    ctx->userData = found;
     ctx->unk20 = (*(uint32_t*)&edgeB->x);  // retail +0x278 mov eax,[r15+0x10]
     return 1;
 }

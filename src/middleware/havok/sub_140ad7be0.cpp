@@ -8,8 +8,8 @@ namespace {
 // Struct_140ad7be0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad7be0_a2 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long eventPayload;                    // 08  src: GUESS (low)
+    long long eventSender;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad7be0_a2) == 0x18, "Struct_140ad7be0_a2 layout");
 }
@@ -46,8 +46,8 @@ extern "C" __int64 sub_140ad7be0(hkbCharacter* self, Struct_140ad7be0_a2* object
         hkbContext_ctor(contextStorage, (char*)self, variableIdMap, eventIdMap, 0);
         hkbBehaviorGraph* unk58 = (hkbBehaviorGraph*)((void*)self->behaviorGraph);
         eventId = *(int*)object;
-        eventPayload = object->unk08;
-        eventSender = object->unk10;
+        eventPayload = object->eventPayload;
+        eventSender = object->eventSender;
         return ((__int64 (*)(hkbBehaviorGraph*, void*, void*))(*(const hkbBehaviorGraph_vtbl**)unk58)->handleEvent)(unk58, contextStorage, &eventId);
     }
     return (__int64)result;

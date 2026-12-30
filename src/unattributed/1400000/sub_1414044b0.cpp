@@ -8,13 +8,13 @@ struct Struct_1414044b0_self {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long count;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414044b0_self) == 0x20, "Struct_1414044b0_self layout");
 }
 
 extern "C" uint64_t* sub_1414044b0(Struct_1414044b0_self* self /* src: GUESS (medium) */) {
-    uint64_t count = self->unk18;  // src: GUESS (medium)
+    uint64_t count = self->count;  // src: GUESS (medium)
     uint64_t* begin = (uint64_t*)self->unk00;  // src: GUESS (medium)
     // Heap-allocated when begin != end; otherwise the storage is inline after the header.
     if (begin != (uint64_t*)self->unk08)

@@ -46,7 +46,7 @@ namespace {
 // Struct_1410d6810_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d6810_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long agent;                    // 08  src: GUESS (low)
     signed char unk10;                  // 10
     unsigned char _pad_11[0x7];
     unsigned long long unk18;           // 18
@@ -59,7 +59,7 @@ namespace {
 // Struct_1410d6810_world: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d6810_world {
     unsigned char _pad_0[0xD8];
-    unsigned long long unkD8;  // D8
+    unsigned long long filter;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d6810_world) == 0xE0, "Struct_1410d6810_world layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_1410d6810_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d6810_cur {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -97,7 +97,7 @@ namespace {
 // Struct_1410d6810_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d6810_cur2 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -153,7 +153,7 @@ namespace {
 // Struct_1410d6810_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d6810_list {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1410d6810_list) == 0x10, "Struct_1410d6810_list layout");
@@ -242,7 +242,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = "TtRecollide PSI";
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
@@ -275,7 +275,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
         do {
             Struct_1410d6810_island* island = (Struct_1410d6810_island*)((Struct_1410d6810_unk00_el*)map->unk00)[curIdx].unk08;
             Struct_1410d6810_list* list = (Struct_1410d6810_list*)hkpLinkedCollidable_GetCollisionEntriesAddress_03970((char*)&island->unk20);
-            int64_t count = list->unk08;
+            int64_t count = list->count;
             if (count > 0) {
                 int64_t offset = 0;
                 do {
@@ -284,7 +284,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
                         int64_t typeOff = (int64_t)entry->unk10 << 6;
                         Struct_1410d6810_world* world = (Struct_1410d6810_world*)sim->world;
                         bool zeroTime = (island->unk1CC == 0.0f);
-                        uint64_t filter = world->unkD8;
+                        uint64_t filter = world->filter;
                         if (*(uint32_t*)&((Struct_1410d6810_typeOff*)((char*)typeOff + filter))->unk2760 == 0 ||
                             (*(uint8_t*)&((Struct_1410d6810_typeOff*)((char*)typeOff + filter))->unk2764 != 0 && zeroTime)) {
                             uint64_t val = island->unk130;
@@ -347,11 +347,11 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
             buf.unk3090 = 0;
             int64_t typeOff = (int64_t)entry->unk10 << 6;
             input->createPredictiveAgents = *(uint32_t*)&((Struct_1410d6810_typeOff_b*)((char*)typeOff + base))->unk2760;
-            hkAgentNnMachine_ProcessAgent((__m128*)entry, (__int64)input, (__int64)&buf, entry->unk08);
+            hkAgentNnMachine_ProcessAgent((__m128*)entry, (__int64)input, (__int64)&buf, entry->agent);
             if (hkOutOfMemoryState == 1)
                 break;
             if (buf.cur != buf.storage) {
-                uint64_t agent = entry->unk08;
+                uint64_t agent = entry->agent;
                 (*(void(__fastcall**)(uint64_t, uint64_t, uint64_t, __int64, CdBodyPairBuffer*))(*(uint64_t*)agent + 0x30))(
                     agent,
                     entry->unk18,
@@ -377,7 +377,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium
     if ((uint64_t)cur2 < tls2->unk18) {
         cur2->unk00 = str_Et;
         uint64_t tsc = __rdtsc();
-        cur2->unk08 = tsc;
+        cur2->tsc = tsc;
         tls2->unk08 = (uint64_t)&cur2->unk10;
     }
 

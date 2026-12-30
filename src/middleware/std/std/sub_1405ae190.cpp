@@ -6,7 +6,7 @@ namespace {
 struct Struct_1405ae190_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
-    long long unk40;                    // 40
+    long long ref;                    // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ae190_self) == 0x48, "Struct_1405ae190_self layout");
 }
@@ -15,10 +15,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1405ae190(Struct_1405ae190_self* self, unsigned char flag) {
     long long result = 0;
-    long long heldRef = self->unk40;
+    long long heldRef = self->ref;
     if (heldRef) {
         result = (*(long long (**)(void*, char))(*(char**)heldRef + 0x20))((void*)heldRef, heldRef != (long long)&self->unk08);
-        self->unk40 = 0;
+        self->ref = 0;
     }
     if (flag)
         return ((long long (*)(void*, int))operator_delete_sized)(self, 0x50);

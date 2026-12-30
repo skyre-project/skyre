@@ -31,7 +31,7 @@ namespace {
 struct Struct_140b02660_v9 {
     unsigned char _pad_0[0x30];
     void* unk30;                        // 30
-    int unk38;                          // 38
+    int trimmedCount;                          // 38  src: GUESS (low)
     int unk3C;                          // 3C
 };
 static_assert(sizeof(Struct_140b02660_v9) == 0x40, "Struct_140b02660_v9 layout");
@@ -70,7 +70,7 @@ extern "C" long long sub_140b02660(Struct_140b02660_a1* self, int generatorIndex
         generatorChild->unk38 = boneWeightArray;
     }
     Struct_140b02660_v9* weightArray = (Struct_140b02660_v9*)generatorChild->unk38;
-    if (weightArray->unk38 <= boneIndex) {
+    if (weightArray->trimmedCount <= boneIndex) {
         int capacity = weightArray->unk3C & 0x3FFFFFFF;
         int unk38 = boneIndex + 1;
         if (capacity < unk38) {
@@ -80,19 +80,19 @@ extern "C" long long sub_140b02660(Struct_140b02660_a1* self, int generatorIndex
                 reserveCount = doubledCapacity;
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&weightArray->unk30, reserveCount, 4);
         }
-        int addedCount = unk38 - weightArray->unk38;
-        int* cursor = (int*)(&((float*)weightArray->unk30)[weightArray->unk38]);
+        int addedCount = unk38 - weightArray->trimmedCount;
+        int* cursor = (int*)(&((float*)weightArray->unk30)[weightArray->trimmedCount]);
         if (addedCount > 0) {
             for (long long i = addedCount; i; --i)
                 *cursor++ = 0x3F800000;
         }
-        weightArray->unk38 = unk38;
+        weightArray->trimmedCount = unk38;
     }
     float m = boneWeight > 0.0f ? boneWeight : 0.0f;
     m = m < kFloat_1_copy10 ? m : kFloat_1_copy10;
     ((float*)weightArray->unk30)[(long long)boneIndex] = m;
 
-    int remaining = weightArray->unk38 - 1;
+    int remaining = weightArray->trimmedCount - 1;
     if (remaining >= 0) {
         long long lastIndex = remaining;
         float* lastWeight = (float*)(weightArray->unk30) + remaining;
@@ -113,6 +113,6 @@ extern "C" long long sub_140b02660(Struct_140b02660_a1* self, int generatorIndex
             trimReserve = doubledCapacity;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&weightArray->unk30, trimReserve, 4);
     }
-    weightArray->unk38 = trimmedCount;
+    weightArray->trimmedCount = trimmedCount;
     return result;
 }

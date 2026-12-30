@@ -9,11 +9,11 @@ struct Struct_140f2aac0_a1 {
     unsigned char _pad_0[0xB0];
     float unkB0;                        // B0
     float unkB4;                        // B4
-    float unkB8;                        // B8
+    float deltaPos;                        // B8  src: GUESS (low)
     unsigned char _pad_BC[0x18];
     float unkD4;                        // D4
     float unkD8;                        // D8
-    float unkDC;                        // DC
+    float deltaVel;                        // DC  src: GUESS (low)
     unsigned char _pad_E0[0x54];
     float unk134;  // 134
     unsigned char _pad_138[0x98];
@@ -45,8 +45,8 @@ extern "C" bool sub_140f2aac0(Struct_140f2aac0_a1* object /* src: GUESS (low) */
     float unk134 = object->unk134;
     float deltaPos = object->unkB4 - object->unkB0;
     float deltaVel = object->unkD8 - object->unkD4;
-    object->unkB8 = deltaPos;
-    object->unkDC = deltaVel;
+    object->deltaPos = deltaPos;
+    object->deltaVel = deltaVel;
 
     Vec3f fA;
     Vec3f fB;

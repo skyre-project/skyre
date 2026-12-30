@@ -35,7 +35,7 @@ struct Struct_14124ebe0_self {
     unsigned char _pad_0[0x28];
     void* unk28;  // 28
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int edgeCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
     Struct_14124ebe0_self_unk40* unk40;  // 40
 };
@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_14124ebe0_self) == 0x48, "Struct_14124ebe0_self layo
 }
 
 extern "C" void sub_14124ebe0(Struct_14124ebe0_self* self /* src: GUESS (medium) navmesh object */) {
-    unsigned int edgeCount = self->unk38;  // src: GUESS (medium) edge count
+    unsigned int edgeCount = self->edgeCount;  // src: GUESS (medium) edge count
     for (unsigned int edgeIndex = 0; edgeIndex < edgeCount; ++edgeIndex) {
         uint16_t* edgeRecord = ((uint16_t**)self->unk28)[(size_t)edgeIndex];  // src: GUESS (medium) edge record
         uint16_t triangleIndexA = edgeRecord[8];  // src: GUESS (medium) triangle index A
@@ -71,6 +71,6 @@ extern "C" void sub_14124ebe0(Struct_14124ebe0_self* self /* src: GUESS (medium)
                 *(uint16_t*)((char*)triangleB + (size_t)edgeSlotB * 2 + 6) = triangleIndexAReloaded;
             }
         }
-        edgeCount = self->unk38;  // re-read each iteration, as the original does
+        edgeCount = self->edgeCount;  // re-read each iteration, as the original does
     }
 }

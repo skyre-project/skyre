@@ -6,7 +6,7 @@
 namespace {
 // Struct_1405105f0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405105f0_slot {
-    void* unk00;  // 00
+    void* chunk;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405105f0_slot) == 0x8, "Struct_1405105f0_slot layout");
 }
@@ -18,11 +18,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);
 void BGSBtrDB__DBTraits::Destroy(void* slot__p) {
     SKD_FN(1405105f0);
     Struct_1405105f0_slot* slot /* src: GUESS (high) */ = (Struct_1405105f0_slot*)slot__p;
-    BGSTerrainChunk* chunk = (BGSTerrainChunk*)(slot->unk00);  // src: GUESS (medium)
+    BGSTerrainChunk* chunk = (BGSTerrainChunk*)(slot->chunk);  // src: GUESS (medium)
     if (chunk) {
         // sub_1405110c0 is BGSTerrainChunk::Dtor (known name, comment only)
         chunk->Dtor();
         operator_delete_sized(chunk, 0x28);
     }
-    slot->unk00 = 0;
+    slot->chunk = 0;
 }

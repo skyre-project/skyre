@@ -9,7 +9,7 @@ struct Struct_140eba2c0_rItem;
 namespace {
 // Struct_140eba2c0_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eba2c0_slotPtr {
-    Struct_140eba2c0_rItem* unk00;  // 00
+    Struct_140eba2c0_rItem* rItem;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eba2c0_slotPtr) == 0x8, "Struct_140eba2c0_slotPtr layout");
 }
@@ -45,7 +45,7 @@ extern "C" void sub_140eba2c0(char* array /* src: GUESS (medium) */, int lo /* s
                 }
                 if (left != rIdx32) {
                     ++left;
-                    *(unsigned long long**)&slotPtr->unk00 = rItem;
+                    *(unsigned long long**)&slotPtr->rItem = rItem;
                     ++slot;
                 }
                 pivotKey = *pivot;

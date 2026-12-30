@@ -14,8 +14,8 @@ namespace {
 // Struct_1411a01a0_png: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a01a0_png {
     unsigned char _pad_0[0x148];
-    unsigned char unk148;               // 148
-    unsigned char unk149;               // 149
+    unsigned char bitDepth;               // 148  src: GUESS (medium)
+    unsigned char channels;               // 149  src: GUESS (medium)
     unsigned char _pad_14A[0x6];
     unsigned int unk150;                // 150
     unsigned int unk154;                // 154
@@ -23,13 +23,13 @@ struct Struct_1411a01a0_png {
     unsigned short unk24A;  // 24A
     unsigned char _pad_24C[0x1C];
     unsigned char unk268[0x8];          // 268
-    unsigned short unk270;              // 270
+    unsigned short backgroundGray;              // 270  src: GUESS (medium)
     unsigned char _pad_272[0x22];
-    unsigned int unk294;  // 294
+    unsigned int gamma;  // 294  src: GUESS (medium)
     unsigned char _pad_298[0xF8];
     void* unk390;  // 390
     unsigned char _pad_398[0x7C];
-    unsigned int unk414;  // 414
+    unsigned int intGamma;  // 414  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a01a0_png) == 0x418, "Struct_1411a01a0_png layout");
 }
@@ -57,11 +57,11 @@ extern "C" void sub_1411a01a0(Struct_1411a01a0_png* png /* src: GUESS (high) png
         info->colorType &= 0xfb;
         info->numTrans = 0;
         memcpy(&info->background, &png->unk268, 8);
-        info->backgroundGray = png->unk270;
+        info->backgroundGray = png->backgroundGray;
     }
     if ((u32)png->unk154 & 0x2000) {  // PNG_GAMMA
-        info->gamma = png->unk294;
-        info->intGamma = png->unk414;
+        info->gamma = png->gamma;
+        info->intGamma = png->intGamma;
     }
     if (((u32)png->unk154 & 0x400) && (u8)info->bitDepth == 0x10)  // PNG_16_TO_8
         info->bitDepth = 8;
@@ -94,10 +94,10 @@ extern "C" void sub_1411a01a0(Struct_1411a01a0_png* png /* src: GUESS (high) png
             info->colorType = ct | 4;
     }
     if ((u32)png->unk154 & 0x100000) {  // PNG_USER_TRANSFORM
-        if ((u8)info->bitDepth < (u8)png->unk148)
-            info->bitDepth = png->unk148;
-        if ((u8)info->channels < (u8)png->unk149)
-            info->channels = png->unk149;
+        if ((u8)info->bitDepth < (u8)png->bitDepth)
+            info->bitDepth = png->bitDepth;
+        if ((u8)info->channels < (u8)png->channels)
+            info->channels = png->channels;
     }
     u8 pd = (u8)info->channels * (u8)info->bitDepth;  // src: GUESS (high) pixel depth
     info->pixelDepth = pd;

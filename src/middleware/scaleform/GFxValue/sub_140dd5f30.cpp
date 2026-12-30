@@ -43,7 +43,7 @@ namespace {
 // Struct_140dd5f30_pq: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd5f30_pq {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* ref;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140dd5f30_pq) == 0x18, "Struct_140dd5f30_pq layout");
@@ -54,7 +54,7 @@ namespace {
 struct Struct_140dd5f30_v5 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* ref;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd5f30_v5) == 0x10, "Struct_140dd5f30_v5 layout");
 }
@@ -71,7 +71,7 @@ extern "C" long long sub_140dd5f30(Struct_140dd5f30_a1* controlArgs /* src: GUES
         long long* slotRef = (long long*)((Struct_140dd5f30_obj_el*)obj)[((unsigned long long)obj->unk2B4C + 0x7b)].unk00;
         Struct_140dd5f30_v5* childRecord = (Struct_140dd5f30_v5*)*slotRef;
         if (childRecord) {
-            int* candidateRef = (int*)childRecord->unk08;
+            int* candidateRef = (int*)childRecord->ref;
             if (candidateRef) {
                 ++candidateRef[2];
                 ++candidateRef[2];
@@ -81,21 +81,21 @@ extern "C" long long sub_140dd5f30(Struct_140dd5f30_a1* controlArgs /* src: GUES
                     if ((*(unsigned char (**)(void*))(*(char**)candidateRef + 0x328))(candidateRef)) {
                         Struct_140dd5f30_pq* q = (Struct_140dd5f30_pq*)controlArgs->unk18;
                         ++candidateRef[2];
-                        void* old = q->unk08;
+                        void* old = q->ref;
                         if (old) GRefCountNTSImpl_Release(old);
-                        q->unk08 = candidateRef;
+                        q->ref = candidateRef;
                         void** o = (void**)controlArgs->unk18->unk08;
                         long long a = (*(long long (**)(void*))((char*)*o + 0x308))(o);
                         long long b = (*(long long (**)(void*))((char*)*o + 0x300))(o);
                         (*(void (**)(void*, void*, long long, long long, long long))((char*)*o + 0x320))(o, str_Empty_15, b, a, -1);
                         Struct_140dd5f30_pq* pq = (Struct_140dd5f30_pq*)controlArgs->unk18;
-                        void* o2 = pq->unk08;
+                        void* o2 = pq->ref;
                         *(long long*)&pq->unk10 = (*(long long (**)(void*))(*(char**)o2 + 0x300))(o2);
                         pq = (Struct_140dd5f30_pq*)controlArgs->unk18;
-                        o2 = pq->unk08;
+                        o2 = pq->ref;
                         (*(void (**)(void*, void*, void*))(*(char**)o2 + 0x2f0))(o2, pq->unk10, pq->unk10);
                         pq = (Struct_140dd5f30_pq*)controlArgs->unk18;
-                        (*(void (**)(void*))(*(char**)(pq->unk08) + 0x330))(pq->unk08);
+                        (*(void (**)(void*))(*(char**)(pq->ref) + 0x330))(pq->ref);
                     }
                     GRefCountNTSImpl_Release(candidateRef);
                 }

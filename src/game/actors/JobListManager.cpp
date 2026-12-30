@@ -78,7 +78,7 @@ namespace {
 // Struct_1406e59c0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e59c0_tlsBlock {
     unsigned char _pad_0[0x688];
-    int unk688;  // 688
+    int tlsBit;  // 688  src: GUESS (medium)
     unsigned char _pad_68C[0x4];
 };
 static_assert(sizeof(Struct_1406e59c0_tlsBlock) == 0x690, "Struct_1406e59c0_tlsBlock layout");
@@ -390,18 +390,18 @@ long long JobListManager::Garbage() {
     SKD_FN(1406e59c0);
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB thread-local storage array
     Struct_1406e59c0_tlsBlock* tlsBlock = (Struct_1406e59c0_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) per-thread block for this module
-    int tlsBit = tlsBlock->unk688;  // src: GUESS (medium) cached per-thread bit mask
+    int tlsBit = tlsBlock->tlsBit;  // src: GUESS (medium) cached per-thread bit mask
     unsigned char wasSet;  // src: GUESS (medium) whether our bit was already in the global mask
     long expected;  // src: GUESS (high) CAS comparand, reloaded each attempt
     // Allocate a bit index once per thread and cache it in the TLS block.
     if (tlsBit == 0) {
         tlsBit = 1 << (int)_InterlockedIncrement(&g_JobListManager_data);
-        tlsBlock->unk688 = tlsBit;
+        tlsBlock->tlsBit = tlsBit;
     }
     wasSet = (g_JobListManager_index & tlsBit) != 0;
     if (tlsBit == 0) {
         tlsBit = 1 << (int)_InterlockedIncrement(&g_JobListManager_data);
-        tlsBlock->unk688 = tlsBit;
+        tlsBlock->tlsBit = tlsBit;
     }
     // Atomically OR our bit into the global mask.
     do {

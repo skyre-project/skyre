@@ -9,7 +9,7 @@ struct Struct_14012e670_self {
     char* unk00;                        // 00
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14012e670_self) == 0x20, "Struct_14012e670_self layout");
 }
@@ -19,7 +19,7 @@ extern "C" void* crt_memmove(void*, const void*, uint64_t);  // 1415a97f2
 
 extern "C" void* sub_14012e670(Struct_14012e670_self* self, uint64_t* out, uint64_t from /* src: GUESS (medium) */, uint64_t a4) {
     char* p = (char*)self;
-    uint64_t cap = self->unk18;
+    uint64_t cap = self->capacity;
     if (cap >= 0x10)
         p = self->unk00;
     uint64_t size = self->unk10;
@@ -36,7 +36,7 @@ extern "C" void* sub_14012e670(Struct_14012e670_self* self, uint64_t* out, uint6
     self->unk10 = nsz;
     crt_memmove(q + off, q + off + n, nsz - off + 1);
     char* r = (char*)self;
-    if (self->unk18 >= 0x10)
+    if (self->capacity >= 0x10)
         r = self->unk00;
     *out = (uint64_t)(r + off);
     return out;

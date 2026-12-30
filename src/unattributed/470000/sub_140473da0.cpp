@@ -7,8 +7,8 @@ namespace {
 // Struct_140473da0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140473da0_node {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* handler;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140473da0_node) == 0x18, "Struct_140473da0_node layout");
 }
@@ -29,14 +29,14 @@ extern "C" long long sub_140473da0(void) {
         unsigned long long bucketIndex = hash & (unsigned)(manager->unk0C - 1);  // src: GUESS (medium)
         result = 3 * bucketIndex;
         Struct_140473da0_node* node = (Struct_140473da0_node*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             result = BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName;
             while (node->unk00 != BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName) {
-                node = (Struct_140473da0_node*)node->unk10;
+                node = (Struct_140473da0_node*)node->next;
                 if ((char*)node == (char*)manager->unk18)
                     return result;
             }
-            char* handler = (char*)node->unk08;  // src: GUESS (low)
+            char* handler = (char*)node->handler;  // src: GUESS (low)
             if (handler) {
                 result = (*(long long (**)(char*))(*(void***)handler + 1))(handler);
                 if (result)

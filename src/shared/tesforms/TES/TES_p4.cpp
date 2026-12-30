@@ -55,7 +55,7 @@ namespace {
 // Struct_1401a4cc0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a4cc0_node {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a4cc0_node) == 0xF8, "Struct_1401a4cc0_node layout");
 }
@@ -80,7 +80,7 @@ struct Struct_1401a4cc0_child {
     unsigned char _pad_0[0x10];
     char* unk10;  // 10
     unsigned char _pad_18[0xDC];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a4cc0_child) == 0xF8, "Struct_1401a4cc0_child layout");
 }
@@ -89,7 +89,7 @@ namespace {
 // Struct_1401a49f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a49f0_node {
     unsigned char _pad_0[0x8];
-    Struct_1401a49f0_node* unk08;  // 08
+    Struct_1401a49f0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a49f0_node) == 0x10, "Struct_1401a49f0_node layout");
 }
@@ -98,7 +98,7 @@ struct ProcessLists;
 namespace {
 // Struct_1401a47e0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a47e0_slot {
-    void* unk00;  // 00
+    void* hit;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a47e0_slot) == 0x8, "Struct_1401a47e0_slot layout");
 }
@@ -114,7 +114,7 @@ struct Struct_1401a2100_ref {
     unsigned char _pad_0[0x40];
     unsigned char unk40;  // 40
     unsigned char _pad_41[0xE7];
-    long long unk128;  // 128
+    long long refCell;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a2100_ref) == 0x130, "Struct_1401a2100_ref layout");
 }
@@ -307,8 +307,8 @@ namespace {
 // Struct_1401a9080_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a9080_entry {
     long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long slots;                    // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a9080_entry) == 0x18, "Struct_1401a9080_entry layout");
 }
@@ -334,7 +334,7 @@ namespace {
 // Struct_1401a9f10_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a9f10_it {
     unsigned char _pad_0[0x8];
-    Struct_1401a9f10_it* unk08;  // 08
+    Struct_1401a9f10_it* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a9f10_it) == 0x10, "Struct_1401a9f10_it layout");
 }
@@ -342,7 +342,7 @@ namespace {
 // Struct_1401a9f10_room: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a9f10_room {
     unsigned char _pad_0[0x128];
-    Struct_1401a9f10_roomData* unk128;  // 128
+    Struct_1401a9f10_roomData* roomData;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a9f10_room) == 0x130, "Struct_1401a9f10_room layout");
 }
@@ -350,7 +350,7 @@ namespace {
 // Struct_1401a9f10_roomData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a9f10_roomData {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* list;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a9f10_roomData) == 0x20, "Struct_1401a9f10_roomData layout");
 }
@@ -462,7 +462,7 @@ bool TES::IsCellInLoadedArea(void* ref__p, char outer /* src: GUESS (medium) */)
         if (this->interiorCell != 0) return (char*)ref == (char*)this->interiorCell;
         long long refCell;  // src: GUESS (low) (ref+0x128 pointer, zeroed when flag bit 0x40 set)
         if ((ref->unk40 & 1) == 0)
-            refCell = ref->unk128;
+            refCell = ref->refCell;
         else
             refCell = 0;  // src: GUESS (low)
         if ((long long)this->worldSpace == refCell) {
@@ -888,7 +888,7 @@ long long TES::RemoveAllGrass() {
                     // Cell already present in the grid buffer: use it directly.
                     if ((int)cellOffsetX < uGridsToLoad_General && (int)cellOffsetY < uGridsToLoad_General && (int)cellOffsetX >= 0 && (int)cellOffsetY >= 0) {
                         Struct_1401a47e0_slot* slot = (Struct_1401a47e0_slot*)GridCellArray_Get((char*)this->gridCells, (char*)cellOffsetX, (char*)cellOffsetY);  // src: GUESS (medium)
-                        hit = (TESObjectCELL*)slot->unk00;
+                        hit = (TESObjectCELL*)slot->hit;
                         if (hit)
                             goto LABEL_11;
                     }
@@ -922,7 +922,7 @@ unsigned int TES::GetDeadCount(TESNPC* key /* src: GUESS (medium) */) {
                 break;
             if (item->unk00 == (void*)key)
                 return item->unk08;
-            node = node->unk08;
+            node = node->next;
         } while (node);
     }
     return 0;
@@ -965,13 +965,13 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                     char** arr = ((char**)nodeContainer->children.data);
                     Struct_1401a4cc0_node* node = (Struct_1401a4cc0_node*)arr[category];
                     if (node) {
-                        unsigned int flags = node->unkF4;
+                        unsigned int flags = node->flags;
                         if (enable) {
                             flags &= ~1u;
                         } else {
                             flags |= 1u;
                         }
-                        node->unkF4 = flags;
+                        node->flags = flags;
                     }
                 }
             }
@@ -1005,13 +1005,13 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                         char** arr = ((char**)nodeContainer->children.data);
                         Struct_1401a4cc0_node* node = (Struct_1401a4cc0_node*)arr[category];
                         if (node) {
-                            unsigned int flags = node->unkF4;
+                            unsigned int flags = node->flags;
                             if (enable) {
                                 flags &= ~1u;
                             } else {
                                 flags |= 1u;
                             }
-                            node->unkF4 = flags;
+                            node->flags = flags;
                         }
                     }
                     TESObjectCELL_CullChildrenOfMultibounds(cell, !enable, category);
@@ -1039,13 +1039,13 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                                     char* name2 = *strPtr;
                                     ReleaseFixedString(tempStr);
                                     if (name1 != name2) {
-                                        unsigned int flags = child->unkF4;
+                                        unsigned int flags = child->flags;
                                         if (enable) {
                                             flags &= ~1u;
                                         } else {
                                             flags |= 1u;
                                         }
-                                        child->unkF4 = flags;
+                                        child->flags = flags;
                                     }
                                 }
                             }
@@ -1078,11 +1078,11 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                         char** nodeArr = ((char**)nodeContainer->children.data);
                         Struct_1401a4cc0_node* node = (Struct_1401a4cc0_node*)nodeArr[category];
                         if (node) {
-                            unsigned int flags = node->unkF4;
+                            unsigned int flags = node->flags;
                             if (enable) {
-                                node->unkF4 = flags & ~1u;
+                                node->flags = flags & ~1u;
                             } else {
-                                node->unkF4 = flags | 1u;
+                                node->flags = flags | 1u;
                             }
                         }
                     }
@@ -1110,13 +1110,13 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                                     char* name2 = *strPtr;
                                     ReleaseFixedString(tempStr);
                                     if (name1 != name2) {
-                                        unsigned int flags = child->unkF4;
+                                        unsigned int flags = child->flags;
                                         if (enable) {
                                             flags &= ~1u;
                                         } else {
                                             flags |= 1u;
                                         }
-                                        child->unkF4 = flags;
+                                        child->flags = flags;
                                     }
                                 }
                             }
@@ -1149,11 +1149,11 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                             char** nodeArr = ((char**)nodeContainer->children.data);
                             Struct_1401a4cc0_node* node = (Struct_1401a4cc0_node*)nodeArr[category];
                             if (node) {
-                                unsigned int flags = node->unkF4;
+                                unsigned int flags = node->flags;
                                 if (enable) {
-                                    node->unkF4 = flags & ~1u;
+                                    node->flags = flags & ~1u;
                                 } else {
-                                    node->unkF4 = flags | 1u;
+                                    node->flags = flags | 1u;
                                 }
                             }
                         }
@@ -1181,13 +1181,13 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                                         char* name2 = *strPtr;
                                         ReleaseFixedString(tempStr);
                                         if (name1 != name2) {
-                                            unsigned int flags = child->unkF4;
+                                            unsigned int flags = child->flags;
                                             if (enable) {
                                                 flags &= ~1u;
                                             } else {
                                                 flags |= 1u;
                                             }
-                                            child->unkF4 = flags;
+                                            child->flags = flags;
                                         }
                                     }
                                 }
@@ -1559,9 +1559,9 @@ int TES::GetUnusedCachedParticleObject(BSFadeNode* key /* src: GUESS (medium) */
     for (;;) {
         if (entry == 0) return 0;
         if (entry->unk00 == (long long)key) break;
-        entry = (Struct_1401a9080_entry*)entry->unk10;
+        entry = (Struct_1401a9080_entry*)entry->next;
     }
-    long long* slots = (long long*)entry->unk08;  // src: GUESS (medium) array of 3 slots
+    long long* slots = (long long*)entry->slots;  // src: GUESS (medium) array of 3 slots
     long long* slotPtr = slots;  // src: GUESS (low) iterator over slots
     if (slotPtr != 0) {
         do {
@@ -1637,14 +1637,14 @@ int TES::AddMultiBoundsToDebugLines(void* ctx__p) {
         Struct_1401a9f10_room* room /* src: GUESS (medium) */ = (Struct_1401a9f10_room*)((void**)roomArray)[roomIndex];
         if (room) {
             result = crt_sprintf_s_18990(Buffer, 0xFF, "Room : %p", (void*)room);
-            Struct_1401a9f10_roomData* roomData /* src: GUESS (low) */ = room->unk128;
-            void* list /* src: GUESS (low) */ = roomData->unk18;
+            Struct_1401a9f10_roomData* roomData /* src: GUESS (low) */ = room->roomData;
+            void* list /* src: GUESS (low) */ = roomData->list;
             if (list) {
                 Struct_1401a9f10_it* it /* src: GUESS (low) */ = (Struct_1401a9f10_it*)(*(void* (**)(void*))(*(char**)list + 0x10))(list);
                 if (it) {
                     // Walk the list looking for the marker object; format the room name if found.
                     while (it != (void*)BSMultiBoundAABB_ms_RTTI) {
-                        it = it->unk08;
+                        it = it->next;
                         if (!it)
                             goto next;
                     }

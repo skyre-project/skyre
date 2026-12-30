@@ -20,7 +20,7 @@ namespace {
 // Struct_140f7c9f0_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7c9f0_iter {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7c9f0_iter) == 0x10, "Struct_140f7c9f0_iter layout");
 }
@@ -246,7 +246,7 @@ void NiFloatsExtraDataController::SynchronizePoseInterpolator(NiInterpolator* li
         char found;  // src: GUESS (medium)
         if (iter) {
             while ((char*)iter != NiFloatInterpolator_ms_RTTI) {
-                iter = (Struct_140f7c9f0_iter*)iter->unk08;
+                iter = (Struct_140f7c9f0_iter*)iter->next;
                 if (!iter)
                     goto L6;
             }

@@ -25,7 +25,7 @@ namespace {
 // Struct_140225c60_secondList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140225c60_secondList {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* tagBytes;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140225c60_secondList) == 0x18, "Struct_140225c60_secondList layout");
 }
@@ -98,7 +98,7 @@ LABEL_7:
         if ((ret & 2) != 0) {
             secondList = container->unk10;
             if (secondList) {
-                tagBytes = secondList->unk10;
+                tagBytes = secondList->tagBytes;
                 if (tagBytes) {
                     tagIndex = 0;
                     while (1) {

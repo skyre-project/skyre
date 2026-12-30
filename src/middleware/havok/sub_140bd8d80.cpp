@@ -26,7 +26,7 @@ namespace {
 struct Struct_140bd8d80_a1 {
     void* unk00;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 0C  src: GUESS (low)
     void* unk10;                        // 10
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
@@ -102,7 +102,7 @@ extern "C" long long sub_140bd8d80(Struct_140bd8d80_a1* self) {
     }
     self->unk08 = 0;
     long long result = (long long)tls;
-    int cap = self->unk0C;
+    int cap = self->capacity;
     if (cap >= 0) {
         result = ((long long (*)(hkMemoryAllocator*, void*, int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk00, 8 * (cap & 0x3FFFFFFF));
     }

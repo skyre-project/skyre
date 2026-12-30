@@ -98,8 +98,8 @@ namespace {
 // Struct_1401696d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401696d0_node {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long valueA;                    // 10  src: GUESS (low)
+    long long valueB;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401696d0_node) == 0x20, "Struct_1401696d0_node layout");
 // Struct_140171180_extraData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -468,8 +468,8 @@ void ExtraDataList::SetLeveledCreature(TESNPC* valueA /* src: GUESS (medium) */,
                 node = 0;
             this->Add((BSExtraData*)node);
         }
-        node->unk10 = (long long)valueA;
-        node->unk18 = (long long)valueB;
+        node->valueA = (long long)valueA;
+        node->valueB = (long long)valueB;
     }
 }
 // sub_140169940  name: ExtraDataList::SetSceneExtra  // src: LE_MAP (?SetSceneExtra@ExtraDataList@@QAEXPAVBGSScene@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

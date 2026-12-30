@@ -35,7 +35,7 @@ namespace {
 struct Struct_1410db270_v23 {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int fbc;                 // 0C  src: GUESS (medium)
     float unk10;                        // 10
     unsigned char _pad_14[0x4];
     unsigned long long unk18;           // 18
@@ -199,7 +199,7 @@ extern "C" void sub_1410db270(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     Struct_1410db270_v23* collInput = (Struct_1410db270_v23*)(void*)v22->collisionInput;
     ctx.fb0 = collInput->unk00;
     ctx.fb8 = collInput->unk08;
-    ctx.fbc = collInput->unk0C;
+    ctx.fbc = collInput->fbc;
     ctx.fc0 = collInput->unk10;
     ctx.fc8 = collInput->unk18;
     ctx.fd0 = collInput->unk20;

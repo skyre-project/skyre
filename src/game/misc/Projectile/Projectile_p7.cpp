@@ -51,7 +51,7 @@ namespace {
 // Struct_1407fc080_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407fc080_n {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fc080_n) == 0x10, "Struct_1407fc080_n layout");
 }
@@ -126,7 +126,7 @@ namespace {
 // Struct_1407ff6a0_objRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ff6a0_objRef {
     unsigned char _pad_0[0xEC];
-    float unkEC;  // EC
+    float radius;  // EC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ff6a0_objRef) == 0xF0, "Struct_1407ff6a0_objRef layout");
 }
@@ -182,7 +182,7 @@ Struct_1407f1040* Projectile::GetImpactData(Actor* targetActor /* src: GUESS (me
     Opaque_1407fc080_res* res = 0;  // src: GUESS (high) matched list node
     Struct_1407fc080_n* n = (Struct_1407fc080_n*)&this->impacts;  // src: GUESS (high) list cursor
     while (n != 0) {
-        char** next = (char**)n->unk08;  // src: GUESS (high) next link
+        char** next = (char**)n->next;  // src: GUESS (high) next link
         if (next == 0 && n->unk00 == nullptr) break;
         Struct_1407fc080_val* val = (Struct_1407fc080_val*)n->unk00;  // src: GUESS (high) current node
         RefGuard g(0);
@@ -258,7 +258,7 @@ void* Projectile::GetCollisionShape_1407ff6a0() {
     SKD_FN(1407ff6a0);
     Struct_1407ff6a0_objRef* objRef = (Struct_1407ff6a0_objRef*)this->data.objectReference;  // src: GUESS (medium)
     // radius is compared against three fixed values before the cache is consulted
-    float radius = objRef->unkEC;  // src: GUESS (low)
+    float radius = objRef->radius;  // src: GUESS (low)
     if (radius == fMostCommonProjectileCollisionRadius1_Combat)
         return g_Projectile_ShutdownSharedReferences_ptr;
     if (radius == fMostCommonProjectileCollisionRadius2_Combat)

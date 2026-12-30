@@ -15,7 +15,7 @@ namespace {
 // Struct_1409212b0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409212b0_v17 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0x125];
     unsigned char unk140[0x5D];         // 140  src: SHAPE (embedded object: address only)
     unsigned char unk19D;               // 19D
@@ -42,7 +42,7 @@ namespace {
 struct Struct_1409212b0_v23 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0xA8];
-    void* unkB0;  // B0
+    void* baseEnch;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409212b0_v23) == 0xB8, "Struct_1409212b0_v23 layout");
 }
@@ -50,10 +50,10 @@ static_assert(sizeof(Struct_1409212b0_v23) == 0xB8, "Struct_1409212b0_v23 layout
 namespace {
 // Struct_1409212b0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409212b0_v4 {
-    void* unk00;                        // 00
+    void* arrData;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409212b0_v4) == 0x18, "Struct_1409212b0_v4 layout");
@@ -168,9 +168,9 @@ struct GFxVal {
 extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */, bool refreshFlag /* src: GUESS (medium) */) {
     CraftingSubMenus__EnchantConstructMenu* enchantConstructMenu = self;
     Struct_1409212b0_v4* listEntries = (Struct_1409212b0_v4*)&self->listEntries;
-    ItemChangeEntry** unk00 = (ItemChangeEntry**)listEntries->unk00;
+    ItemChangeEntry** unk00 = (ItemChangeEntry**)listEntries->arrData;
     if (unk00) {
-        unsigned int unk10 = listEntries->unk10;
+        unsigned int unk10 = listEntries->entryCount;
         if (unk10) {
             uintptr_t remaining = unk10;
             do {
@@ -183,7 +183,7 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(listEntries);
-        listEntries->unk10 = 0;
+        listEntries->entryCount = 0;
     }
 
     EnchantConstructSelections_Clear((__int64*)&enchantConstructMenu->selected);
@@ -214,7 +214,7 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
             }
 
             {
-                unsigned char formType = object->unk1A;
+                unsigned char formType = object->formType;
                 int entryKind;
                 if (formType == 0x1A) {
                     if (keyword && ((BGSKeywordForm*)&object->unk1D8)->HasKeyword((BGSKeyword*)keyword))
@@ -245,7 +245,7 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
                     if (TESForm_IsCreated(enchantment)) {
                         isUnlearnable = false;
                     } else {
-                        char* baseEnch = (char*)enchantment->unkB0;
+                        char* baseEnch = (char*)enchantment->baseEnch;
                         if (baseEnch)
                             enchantment = (Struct_1409212b0_v23*)baseEnch;
                         isUnlearnable = (*(unsigned char (**)(void*))((uintptr_t)enchantment->unk00 + 0xB8))(enchantment) == 0;
@@ -260,14 +260,14 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
                 unsigned int idx;
                 {
                     AllocFunctor func(((char*)listEntries));
-                    idx = BSTArrayBase_AddUninitialized(&listEntries->unk10, &func, listEntries->unk08, 8);
+                    idx = BSTArrayBase_AddUninitialized(&listEntries->entryCount, &func, listEntries->unk08, 8);
                 }
                 if (idx != 0xFFFFFFFF) {
-                    ItemChangeEntry** arrData = (ItemChangeEntry**)listEntries->unk00;
+                    ItemChangeEntry** arrData = (ItemChangeEntry**)listEntries->arrData;
                     arrData[idx] = newEntry;
                     if (newEntry)
                         _InterlockedIncrement(&newEntry->refCount);
-                    ((char**)listEntries->unk00)[idx][0x11] = isUnlearnable;
+                    ((char**)listEntries->arrData)[idx][0x11] = isUnlearnable;
                 }
                 goto next_iter;
             }
@@ -299,7 +299,7 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
             }
         }
 
-        unsigned int unk10 = listEntries->unk10;
+        unsigned int unk10 = listEntries->entryCount;
         if (unk10 > 1) {
             BSTArray_QuickSort_Qword(listEntries, (void*)&EnchantConstructItem_Compare, 0, unk10 - 1);
         }
@@ -315,10 +315,10 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
             GFxValue_ObjectInterface_GetMember(enchantConstructMenu->itemList.objectInterface, (void*)enchantConstructMenu->itemList.value, "entryList", &enchantConstructMenu->entryList, maskedBits == 8);
             GFxValue_ObjectInterface_SetArraySize((long long)enchantConstructMenu->entryList.objectInterface, enchantConstructMenu->entryList.value, 0);
 
-            void** srcCursor = listEntries->unk10 ? (void**)listEntries->unk00 : nullptr;
+            void** srcCursor = listEntries->entryCount ? (void**)listEntries->arrData : nullptr;
             while (true) {
-                unsigned int entryCount = listEntries->unk10;
-                void** entriesEnd = entryCount ? ((void**)listEntries->unk00 + entryCount) : nullptr;
+                unsigned int entryCount = listEntries->entryCount;
+                void** entriesEnd = entryCount ? ((void**)listEntries->arrData + entryCount) : nullptr;
                 if (srcCursor == entriesEnd)
                     break;
                 {

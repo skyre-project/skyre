@@ -18,7 +18,7 @@ struct Struct_141258ce0_a1 {
     unsigned char _pad_25[0x3];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;  // 30
+    unsigned long long count;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x100];
     unsigned int unk138;  // 138
     unsigned char _pad_13C[0x4];
@@ -189,12 +189,12 @@ extern "C" void* sub_141258ce0(Struct_141258ce0_a1* dest /* src: GUESS (medium) 
     dest->unk28 = other->unk28;
 
     const uint64_t* srcArr = (const uint64_t*)&other->unk30;
-    dest->unk30 = 0;
+    dest->count = 0;
     uint64_t idx = 0;
     uint64_t count = *srcArr;
     if (count) {
         const uint64_t* p = srcArr + 1;
-        ptrdiff_t diff = (char*)&dest->unk30 - (const char*)srcArr;
+        ptrdiff_t diff = (char*)&dest->count - (const char*)srcArr;
         do {
             *(uint64_t*)((char*)p + diff) = *p;
             ++idx;
@@ -202,7 +202,7 @@ extern "C" void* sub_141258ce0(Struct_141258ce0_a1* dest /* src: GUESS (medium) 
             count = *srcArr;
         } while (idx < count);
     }
-    dest->unk30 = count;
+    dest->count = count;
 
     dest->unk138 = other->unk138;
     dest->unk140 = other->unk140;

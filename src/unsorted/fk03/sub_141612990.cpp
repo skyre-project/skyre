@@ -9,7 +9,7 @@ struct Struct_141612990_self {
     void* unk58;                        // 58
     void* unk60;                        // 60
     unsigned char _pad_68[0x8];
-    int unk70;  // 70
+    int index;  // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_141612990_self) == 0x78, "Struct_141612990_self layout");
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141612990_self) == 0x78, "Struct_141612990_self layo
 extern "C" void* sub_141612990(Struct_141612990_self* self) {
     void** begin = (void**)self->unk58;
     void** end = (void**)self->unk60;
-    intptr_t idx = self->unk70;
+    intptr_t idx = self->index;
     if ((uintptr_t)idx >= (uintptr_t)(end - begin) || (int)idx < 0)
         return 0;
     void* elem = begin[idx];

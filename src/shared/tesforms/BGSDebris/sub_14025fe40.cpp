@@ -8,7 +8,7 @@ namespace {
 // Struct_14025fe40_nextInList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025fe40_nextInList {
     void* unk00;                         // 00
-    Struct_14025fe40_nextInList* unk08;  // 08
+    Struct_14025fe40_nextInList* nextInList;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14025fe40_nextInList) == 0x10, "Struct_14025fe40_nextInList layout");
 }
@@ -30,8 +30,8 @@ extern "C" void sub_14025fe40(Struct_14025fe40_listOwner* listOwner /* src: GUES
     Struct_14025fe40_nextInList* node = (Struct_14025fe40_nextInList*)listOwner->unk08;  // src: GUESS (medium)
     if (node) {
         do {
-            Struct_14025fe40_nextInList* nextInList = node->unk08;  // src: GUESS (high)
-            node->unk08 = 0;  // unlink before clearing the child
+            Struct_14025fe40_nextInList* nextInList = node->nextInList;  // src: GUESS (high)
+            node->nextInList = 0;  // unlink before clearing the child
             Struct_14025fe40_nextInList* ownerHeadNode = (Struct_14025fe40_nextInList*)listOwner->unk08;  // src: GUESS (medium)
             if (ownerHeadNode) {
                 CallNoexcept(sub_14025fe40, (Struct_14025fe40_listOwner*)ownerHeadNode);

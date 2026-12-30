@@ -17,7 +17,7 @@ struct Struct_1405846e0_node {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    long long unk40;                    // 40
+    long long next;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405846e0_node) == 0x48, "Struct_1405846e0_node layout");
 }
@@ -39,11 +39,11 @@ extern "C" long long sub_1405846e0(Struct_1405846e0_node* node /* src: GUESS (me
         }
         // Node is the list head, or has a predecessor to relink around.
         if (next == *head) {
-            next = node->unk40;
+            next = node->next;
             *head = next;
         } else if (prev) {
-            next = node->unk40;
-            prev->unk40 = next;
+            next = node->next;
+            prev->next = next;
         }
         if (node) {
             BSTArray_dtor_85690(&node->unk28);

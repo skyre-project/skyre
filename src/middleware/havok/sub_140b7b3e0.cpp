@@ -33,7 +33,7 @@ namespace {
 // Struct_140b7b3e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7b3e0_a2 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* rightRec;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b7b3e0_a2) == 0x10, "Struct_140b7b3e0_a2 layout");
 }
@@ -55,11 +55,11 @@ extern "C" __int64 sub_140b7b3e0(hkpPhantomBroadPhaseListener* a1 /* src: LE_MAP
     if (((char*)rcx)[4] == 2) {
         Struct_140b7b3e0_rax* rax = (Struct_140b7b3e0_rax*)((char*)rcx + rcx->unk05);
         char* obj = (char*)rax + rax->unk20;
-        Struct_140b7b3e0_r8* r8 = (Struct_140b7b3e0_r8*)pairIn->unk08;
+        Struct_140b7b3e0_r8* r8 = (Struct_140b7b3e0_r8*)pairIn->rightRec;
         char* arg = (char*)r8 + r8->unk05;
         result = (*(__int64 (**)(void*, void*))(*(char**)obj + 0x50))(obj, arg);
     }
-    Struct_140b7b3e0_v5* rightRec = (Struct_140b7b3e0_v5*)pairIn->unk08;
+    Struct_140b7b3e0_v5* rightRec = (Struct_140b7b3e0_v5*)pairIn->rightRec;
     if (rightRec->unk04 == 2) {
         Struct_140b7b3e0_rax* rax = (Struct_140b7b3e0_rax*)((char*)rightRec + rightRec->unk05);
         char* obj = (char*)rax + rax->unk20;

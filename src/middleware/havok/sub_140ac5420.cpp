@@ -7,7 +7,7 @@ namespace {
 struct Struct_140ac5420_p {
     long long unk00;                    // 00
     unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    int hashMask;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac5420_p) == 0x10, "Struct_140ac5420_p layout");
 }
@@ -15,10 +15,10 @@ extern "C" void hkMapBase_resizeTable_c5af0(void* self, unsigned int newcap);  /
 
 extern "C" long long sub_140ac5420(Struct_140ac5420_p* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (low) */, long long payload /* src: GUESS (high) */) {
     Struct_140ac5420_p* p = self;
-    int unk0C = p->unk0C;
+    int unk0C = p->hashMask;
     if (2 * (int)(p->unk08 & 0x7fffffffu) > unk0C)
         hkMapBase_resizeTable_c5af0(self, 2 * unk0C + 2);
-    unsigned int hashMask = p->unk0C;
+    unsigned int hashMask = p->hashMask;
     long long* unk00 = (long long*)self->unk00;
     unsigned int slotIndex = hashMask & (0x9E3779B1u * (unsigned int)(key >> 4));
     if (unk00[2 * slotIndex] != -1LL) {

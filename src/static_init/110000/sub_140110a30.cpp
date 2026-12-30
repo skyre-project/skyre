@@ -28,7 +28,7 @@ struct Struct_140110a30_node {
     char unk20;                         // 20
     unsigned char _pad_21[0xF];
     long long unk30;  // 30
-    long long unk38;  // 38
+    long long capacity;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140110a30_node) == 0x40, "Struct_140110a30_node layout");
 }
@@ -43,7 +43,7 @@ extern "C" void sub_140110a30(void* root, Struct_140110a30_node* node) {
       return;
     }
     sub_140110a30(&g_pNode_2, (Struct_140110a30_node*)((long long*)node->unk10));
-    unsigned long long cap = (unsigned long long)node->unk38;
+    unsigned long long cap = (unsigned long long)node->capacity;
     Struct_140110a30_next* next = (Struct_140110a30_next*)((long long*)node)[0];
     if (cap > 0xf) {
       long long buf = *(long long*)&node->unk20;
@@ -59,7 +59,7 @@ extern "C" void sub_140110a30(void* root, Struct_140110a30_node* node) {
       operator_delete_sized((void*)base, sz);
     }
     node->unk30 = 0;
-    node->unk38 = 0xf;
+    node->capacity = 0xf;
     node->unk20 = 0;
     operator_delete_sized(node, 0x48);
     nil = *(char*)&next->unk19;

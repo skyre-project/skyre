@@ -10,7 +10,7 @@ namespace {
 // Struct_140f61890_keyBytes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f61890_keyBytes {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float firstValue;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f61890_keyBytes) == 0x8, "Struct_140f61890_keyBytes layout");
 }
@@ -33,7 +33,7 @@ void NiFloatInterpolator::Collapse() {
         this->floatValue = *(float*)kFloat_NegMax_copy5;
         return;
     }
-    float firstValue = keyBytes->unk04;  // src: GUESS (medium) value of first key
+    float firstValue = keyBytes->firstValue;  // src: GUESS (medium) value of first key
     if (count != 1) {
         // type/flags check on the key data before scanning for a constant track
         if (((curData->type - 1) & 0xFFFFFFFBu) != 0)

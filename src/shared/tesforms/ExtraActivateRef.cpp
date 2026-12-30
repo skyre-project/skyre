@@ -24,15 +24,15 @@ namespace {
 // Struct_140182fb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140182fb0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140182fb0_node) == 0x10, "Struct_140182fb0_node layout");
 }
 namespace {
 // Struct_140183090_rhsNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140183090_rhsNode {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long rhsEntry;                    // 00  src: GUESS (low)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140183090_rhsNode) == 0x10, "Struct_140183090_rhsNode layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140182e10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140182e10_entry {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long nextEntry;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140182e10_entry) == 0x10, "Struct_140182e10_entry layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_140183020_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140183020_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140183020_node) == 0x10, "Struct_140183020_node layout");
 }
@@ -114,9 +114,9 @@ int* ExtraActivateRef::GetData(TESObjectREFR* apRef /* name src: FO4_PDB */) {
         int recordId[2];  // src: GUESS (medium) -- id filled in by sub_1402f60c0
         apRef->GetHandle((unsigned*)recordId);
         Struct_140182fb0_node* node = (Struct_140182fb0_node*)((Struct_140182fb0_self*)self)->unk10;  // src: GUESS (medium) -- list head node
-        while (node && (node->unk08 != 0 || node->unk00 != 0)) {
+        while (node && (node->next != 0 || node->unk00 != 0)) {
             int* record = (int*)node->unk00;  // src: GUESS (medium) -- record pointer from node
-            node = (Struct_140182fb0_node*)node->unk08;
+            node = (Struct_140182fb0_node*)node->next;
             if (*record == recordId[0]) return record;
         }
     }
@@ -142,9 +142,9 @@ unsigned long long ExtraActivateRef::IsNotEqual_140183090(BSExtraData* rhs) {
                 unsigned char differs = 0;  // src: GUESS (medium)
                 Struct_140183090_rhsNode* selfNode = (Struct_140183090_rhsNode*)selfHead;  // src: GUESS (medium)
                 do {
-                    if (selfNode == 0 || ((selfNode->unk08 == 0 && selfNode->unk00 == 0)) || differs != 0)
+                    if (selfNode == 0 || ((selfNode->next == 0 && selfNode->rhsEntry == 0)) || differs != 0)
                         return differs;
-                    s64* selfEntry = (s64*)selfNode->unk00;  // src: GUESS (medium)
+                    s64* selfEntry = (s64*)selfNode->rhsEntry;  // src: GUESS (medium)
                     TESObjectREFR* handle = 0;  // src: GUESS (medium) [retyped handle -> TESObjectREFR: GUESS (confidence: low), read off the code]
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((long long)selfEntry, (long long*)&handle);
                     if (handle == 0) {
@@ -155,18 +155,18 @@ unsigned long long ExtraActivateRef::IsNotEqual_140183090(BSExtraData* rhs) {
                         Struct_140183090_rhsNode* rhsNode = (Struct_140183090_rhsNode*)((long long)rhs + 0x10);  // src: GUESS (medium)
                         s64* rhsEntry;  // src: GUESS (medium)
                         do {
-                            if (rhsNode == 0 || ((long long*)rhsNode->unk08 == 0 && rhsNode->unk00 == 0)) {
+                            if (rhsNode == 0 || ((long long*)rhsNode->next == 0 && rhsNode->rhsEntry == 0)) {
                                 differs = 1;
                                 goto releaseHandle;
                             }
-                            rhsEntry = (s64*)rhsNode->unk00;
-                            rhsNode = (Struct_140183090_rhsNode*)rhsNode->unk08;
+                            rhsEntry = (s64*)rhsNode->rhsEntry;
+                            rhsNode = (Struct_140183090_rhsNode*)rhsNode->next;
                         } while ((int)(*rhsEntry) != handleId[0]);
                         if (rhsEntry == 0 || *rhsEntry != *selfEntry) {
                             differs = 1;
                             goto releaseHandle;
                         }
-                        selfNode = (Struct_140183090_rhsNode*)selfNode->unk08;
+                        selfNode = (Struct_140183090_rhsNode*)selfNode->next;
                     }
                 releaseHandle:
                     // release the handle taken from sub_14017ed00 before the next iteration or exit
@@ -191,9 +191,9 @@ void ExtraActivateRef::Copy(long long* srcExtra /* src: GUESS (medium) */) {
     if (lhsType == rhsType) {
         ((void (*)(void*))FreeActivateList)(&dst->unk10);
         Struct_140182e10_entry* entry = (Struct_140182e10_entry*)(srcExtra + 2);  // src: GUESS (medium)
-        while (entry != 0 && ((long long*)entry->unk08 != 0 || entry->unk00 != 0)) {
+        while (entry != 0 && ((long long*)entry->nextEntry != 0 || entry->unk00 != 0)) {
             s64* srcRec = (s64*)entry->unk00;  // src: GUESS (medium)
-            Opaque_140182e10_nextEntry* nextEntry = (Opaque_140182e10_nextEntry*)entry->unk08;  // src: GUESS (medium)
+            Opaque_140182e10_nextEntry* nextEntry = (Opaque_140182e10_nextEntry*)entry->nextEntry;  // src: GUESS (medium)
             int* newRec = (int*)MMAlloc(8);  // src: GUESS (medium)
             if (newRec != 0) {
                 newRec[0] = 0;
@@ -234,7 +234,7 @@ unsigned* ExtraActivateRef::GetData_140183020(TESObjectREFR* ref /* src: GUESS (
     if (!node)
         return 0;
     do {
-        next = (Struct_140183020_node*)node->unk08;
+        next = (Struct_140183020_node*)node->next;
         if (!next && !node->unk00)
             break;
         if (*(unsigned*)node->unk00 == handle)

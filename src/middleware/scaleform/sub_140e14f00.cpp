@@ -17,7 +17,7 @@ namespace {
 // Struct_140e14f00_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e14f00_a2 {
     unsigned char _pad_0[0x20];
-    Struct_140e14f00_a2_unk20* unk20;  // 20
+    Struct_140e14f00_a2_unk20* waitTarget;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e14f00_a2) == 0x28, "Struct_140e14f00_a2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140e14f00_lc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e14f00_lc {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* next;                        // 28  src: GUESS (medium)
     void* unk30;                        // 30
     void* unk38;                        // 38
 };
@@ -74,14 +74,14 @@ extern "C" char sub_140e14f00(LPCRITICAL_SECTION lpCriticalSection, Struct_140e1
     Struct_140e14f00_obj* waitTarget;
 
     r = 0;
-    releaseCount = waiter->unk20->unk0C;
+    releaseCount = waiter->waitTarget->unk0C;
     if (!(unsigned)releaseCount)
         return 0;
     lc = (Struct_140e14f00_lc*)lpCriticalSection;
     EnterCriticalSection(lpCriticalSection);
-    di = (Node*)lc->unk28;
+    di = (Node*)lc->next;
     if (di) {
-        lc->unk28 = di->next;
+        lc->next = di->next;
     } else {
         GMemoryHeap* mm = GMemory_pGlobalHeap;
         di = (Node*)mm->vtbl->Alloc_A(mm, 0x18, 0);
@@ -102,14 +102,14 @@ extern "C" char sub_140e14f00(LPCRITICAL_SECTION lpCriticalSection, Struct_140e1
     lc->unk38 = di;
     LeaveCriticalSection(lpCriticalSection);
 
-    obj = (Struct_140e14f00_obj*)waiter->unk20;
+    obj = (Struct_140e14f00_obj*)waiter->waitTarget;
     obj->unk0C = 0;
     if (obj->unk08 == 0) {
         ReleaseSemaphore((HANDLE)obj->unk00, 1, nullptr);
     } else {
         remaining = releaseCount;
         do {
-            ReleaseMutex(*(HANDLE*)(waiter->unk20));
+            ReleaseMutex(*(HANDLE*)(waiter->waitTarget));
             --remaining;
         } while (remaining);
     }
@@ -143,14 +143,14 @@ extern "C" char sub_140e14f00(LPCRITICAL_SECTION lpCriticalSection, Struct_140e1
     }
 LABEL_28:
     ResetEvent(di->ev);
-    di->next = (Node*)lc->unk28;
+    di->next = (Node*)lc->next;
     di->flink = 0;
-    lc->unk28 = di;
+    lc->next = di;
     LeaveCriticalSection(lpCriticalSection);
 
     pendingWaits = releaseCount;
     do {
-        waitTarget = (Struct_140e14f00_obj*)waiter->unk20;
+        waitTarget = (Struct_140e14f00_obj*)waiter->waitTarget;
         if (!WaitForSingleObject((HANDLE)waitTarget->unk00, 0xFFFFFFFFu))
             ++waitTarget->unk0C;
         --pendingWaits;

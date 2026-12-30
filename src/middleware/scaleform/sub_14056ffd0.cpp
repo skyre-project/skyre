@@ -21,7 +21,7 @@ namespace {
 // Struct_14056ffd0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14056ffd0_v4 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14056ffd0_v4) == 0x40, "Struct_14056ffd0_v4 layout");
 }
@@ -78,10 +78,10 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
             }
         }
         if (newFunction != buffer) {
-            unk38 = unk08->unk38;
+            unk38 = unk08->function;
             if (unk38 != (char*)unk08) {
                 clonedFunction = unk38;
-                unk08->unk38 = newFunction;
+                unk08->function = newFunction;
                 goto LABEL_15;
             }
         }

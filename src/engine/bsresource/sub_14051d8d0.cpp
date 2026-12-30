@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14051d8d0_left) == 0x20, "Struct_14051d8d0_left layo
 namespace {
 // Struct_14051d8d0_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051d8d0_listHead {
-    void* unk00;  // 00
+    void* merged;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051d8d0_listHead) == 0x8, "Struct_14051d8d0_listHead layout");
 }
@@ -66,8 +66,8 @@ extern "C" char** sub_14051d8d0(Struct_14051d8d0_unusedArg* unusedArg /* src: GU
     unsigned rightRemaining;  // src: GUESS (medium)
     unsigned probe;  // src: GUESS (medium)
 
-    if (!listHead->unk00) return (char**)&unusedArg;
-    left = (Struct_14051d8d0_left*)listHead->unk00;
+    if (!listHead->merged) return (char**)&unusedArg;
+    left = (Struct_14051d8d0_left*)listHead->merged;
     width = 1;
     for (;;) {
         merges = 0;
@@ -118,6 +118,6 @@ extern "C" char** sub_14051d8d0(Struct_14051d8d0_unusedArg* unusedArg /* src: GU
         }
         break;
     }
-    listHead->unk00 = merged;
+    listHead->merged = merged;
     return (char**)merged;
 }

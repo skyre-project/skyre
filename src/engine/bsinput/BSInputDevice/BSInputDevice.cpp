@@ -24,7 +24,7 @@ namespace {
 // Struct_140d6f410_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6f410_slot {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float accum;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d6f410_slot) == 0x10, "Struct_140d6f410_slot layout");
@@ -45,7 +45,7 @@ struct Struct_140d6ee20_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     Struct_140d6ee20_node_unk08* unk08;  // 08
-    void* unk10;                         // 10
+    void* next;                         // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6ee20_node) == 0x18, "Struct_140d6ee20_node layout");
 }
@@ -56,7 +56,7 @@ struct Struct_140d6eeb0_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6eeb0_node) == 0x18, "Struct_140d6eeb0_node layout");
 }
@@ -187,10 +187,10 @@ bool BSInputDevice::GetButtonNameFromID(int32_t buttonID__p /* src: GUESS (high)
     // Chained buckets: each 0x18-byte node is {key, value, next}; walk until the sentinel.
     unsigned long long bucket = hash & (this->deviceButtons.capacity - 1);  // src: GUESS (medium) bucket index
     Struct_140d6ee20_node* node = &((Struct_140d6ee20_node*)entries)[bucket];  // src: GUESS (medium) first node in bucket
-    if (!node->unk10)
+    if (!node->next)
         return 0;
     while (node->unk00 != buttonID) {
-        node = (Struct_140d6ee20_node*)node->unk10;
+        node = (Struct_140d6ee20_node*)node->next;
         if ((char*)node == (char*)this->deviceButtons.sentinel)
             return 0;
     }
@@ -208,10 +208,10 @@ unsigned int BSInputDevice::GetMappingKey(unsigned long long* arButtonName /* na
     if (buckets) {
         unsigned long long idx = hash & (unsigned long long)(this->buttonNameIDMap.capacity - 1);  // src: GUESS (medium)
         Struct_140d6eeb0_node* node = (Struct_140d6eeb0_node*)&((Struct_140d6eeb0_unk10_el*)buckets)[(idx * 3)];  // src: GUESS (medium)  // 24-byte bucket entries
-        if (node->unk10) {
+        if (node->next) {
             unsigned long long key = *arButtonName;  // src: GUESS (medium)
             while (node->unk00 != key) {
-                node = (Struct_140d6eeb0_node*)node->unk10;
+                node = (Struct_140d6eeb0_node*)node->next;
                 if ((char*)node == (char*)this->buttonNameIDMap.sentinel)
                     return 0xFFFFFFFF;
             }
@@ -234,10 +234,10 @@ bool BSInputDevice::GetKeyCodeFromID(int32_t key__p /* src: GUESS (high) */, voi
         return 0;
     unsigned long long idx = (unsigned long long)(this->deviceButtons.capacity - 1) & (unsigned long long)h;  // src: GUESS (medium) (bucket index)
     Struct_140d6ee20_node* e = &((Struct_140d6ee20_node*)t)[idx];  // src: GUESS (medium) (current bucket node)
-    if (!e->unk10)
+    if (!e->next)
         return 0;
     while (e->unk00 != key) {
-        e = (Struct_140d6ee20_node*)e->unk10;
+        e = (Struct_140d6ee20_node*)e->next;
         if ((char*)e == (char*)this->deviceButtons.sentinel)
             return 0;
     }
@@ -302,21 +302,21 @@ void BSInputDevice::SetButtonState(unsigned long long key, float step, bool setM
     if (tbl) {
         unsigned long long bucket = hash & (this->deviceButtons.capacity - 1);  // src: GUESS (medium)
         Struct_140d6ee20_node* node = &((Struct_140d6ee20_node*)tbl)[bucket];  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned)key) {
-                node = (Struct_140d6ee20_node*)node->unk10;
+                node = (Struct_140d6ee20_node*)node->next;
                 if ((char*)node == (char*)this->deviceButtons.sentinel)
                     goto done;
             }
             {
                 Struct_140d6f410_slot* slot = (Struct_140d6f410_slot*)node->unk08;  // src: GUESS (low)
                 if (setMode) {
-                    accum = slot->unk08;
+                    accum = slot->accum;
                     if (val) {
                         accum = accum + step;
-                        slot->unk08 = accum;
+                        slot->accum = accum;
                     } else {
-                        *(unsigned int*)&slot->unk08 = 0;
+                        *(unsigned int*)&slot->accum = 0;
                     }
                 }
             }

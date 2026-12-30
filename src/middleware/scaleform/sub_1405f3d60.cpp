@@ -14,7 +14,7 @@ static_assert(sizeof(QueueNode) == 0x18, "QueueNode layout");
 // Struct_1405f3d60_queue: the object at DAT_1432049c0 as this function uses it; src: SHAPE (unk<offset>)
 struct Struct_1405f3d60_queue {
     unsigned char _pad_0[0x48];
-    QueueNode* unk48;                   // 48  the first entry
+    QueueNode* next;                   // 48  the first entry  src: GUESS (medium)
     CRITICAL_SECTION unk50;             // 50  guards the queue
 };
 static_assert(offsetof(Struct_1405f3d60_queue, unk50) == 0x50, "Struct_1405f3d60_queue layout");
@@ -26,9 +26,9 @@ extern "C" msvc::SharedPointer* sub_1405f3d60(Struct_1405f3d60_queue* queue /* s
     EnterCriticalSection(&queue->unk50);
     out->object = nullptr;
     out->count = nullptr;
-    QueueNode* const node = queue->unk48;
+    QueueNode* const node = queue->next;
     if (node) {
-        queue->unk48 = node->next;
+        queue->next = node->next;
         // *out = node->value
         if (node->value.count)
             _InterlockedIncrement(&node->value.count->uses);

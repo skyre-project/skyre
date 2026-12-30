@@ -192,7 +192,7 @@ namespace {
 // Struct_141005390_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141005390_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* existing;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141005390_self) == 0x18, "Struct_141005390_self layout");
 }
@@ -262,7 +262,7 @@ BSNiNode* BSNiNode::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
 int BSNiNode::SetNewName(void* self__p, const char* suffix /* src: GUESS (medium) */) {
     SKD_FN(141005390);
     Struct_141005390_self* self /* src: GUESS (medium) */ = (Struct_141005390_self*)self__p;
-    const char* existing = (const char*)self->unk10;  // src: GUESS (medium) string stored at +0x10
+    const char* existing = (const char*)self->existing;  // src: GUESS (medium) string stored at +0x10
     unsigned long long suffixLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (high) strlen(suffix) counter
     unsigned long long existingLen;  // src: GUESS (high) strlen(existing) counter
     if (existing) {

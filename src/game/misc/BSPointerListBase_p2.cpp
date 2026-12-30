@@ -11,7 +11,7 @@ struct Struct_1404aad90_current;
 namespace {
 // Struct_1404aad90_current: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404aad90_current {
-    Struct_1404aad90_current* unk00;  // 00
+    Struct_1404aad90_current* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404aad90_current) == 0x8, "Struct_1404aad90_current layout");
 }
@@ -29,7 +29,7 @@ void** BSPointerListBase::Destruct_1404aad90() {
         Struct_1404aad90_current* node = (Struct_1404aad90_current*)*(char**)&this->head;  // src: GUESS (medium) head of node chain
         while (node) {
             Struct_1404aad90_current* current = node;  // src: GUESS (medium) node being freed this iteration
-            node = node->unk00;
+            node = node->next;
             (*(void (**)(char*, char*))(*(char**)this + 0x10))((char*)this, (char*)current);
         }
         // reset list fields after all nodes are freed

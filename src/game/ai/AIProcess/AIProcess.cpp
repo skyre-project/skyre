@@ -164,7 +164,7 @@ namespace {
 // Struct_1406f00a0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f00a0_cur {
     unsigned char _pad_0[0x80];
-    long long unk80;                    // 80
+    long long nextNode;                    // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f00a0_cur) == 0x88, "Struct_1406f00a0_cur layout");
 }
@@ -268,7 +268,7 @@ namespace {
 // Struct_1406f00a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f00a0_node {
     unsigned char _pad_0[0x80];
-    long long unk80;                    // 80
+    long long listIt;                    // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f00a0_node) == 0x88, "Struct_1406f00a0_node layout");
 }
@@ -309,10 +309,10 @@ namespace {
 // Struct_14072d690_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14072d690_v6 {
     unsigned char _pad_0[0xE0];
-    float unkE0;                        // E0
+    float warnTimer;                        // E0  src: GUESS (medium)
     int unkE4;                          // E4
     void* unkE8;                        // E8
-    int unkF0;                          // F0
+    int crimeIndex;                          // F0  src: GUESS (low)
     int unkF4;                          // F4
 };
 static_assert(sizeof(Struct_14072d690_v6) == 0xF8, "Struct_14072d690_v6 layout");
@@ -769,7 +769,7 @@ namespace {
 // Struct_140701e60_boxShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140701e60_boxShape {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* shape;                        // 10  src: GUESS (medium)
     long long unk18;                    // 18
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
@@ -1117,8 +1117,8 @@ void AIProcess::Destruct() {
       BSModelDB_ReleaseEntry(*(void**)*(long long*)&this->unk0B8.unk28);
       *(long long*)&this->unk0B8.unk28 = *(long long*)&this->unk0B8.unk28 + 8;
       cur = (Struct_1406f00a0_cur*)*listHead;
-      if ((unsigned long long)&cur->unk80 <= (unsigned long long)*(long long*)&this->unk0B8.unk28) {
-        long long nextNode = cur->unk80;  // src: GUESS (low)
+      if ((unsigned long long)&cur->nextNode <= (unsigned long long)*(long long*)&this->unk0B8.unk28) {
+        long long nextNode = cur->nextNode;  // src: GUESS (low)
         if ((long long)cur == *(long long*)&this->unk0B8.unk10) {
           this->unk0B8.unk20 = 0; *(long long*)&this->unk0B8.unk28 = 0;
           *(long long*)&this->unk0B8.unk08 = (long long)listHead; this->unk0B8.unk10 = 0;
@@ -1136,7 +1136,7 @@ void AIProcess::Destruct() {
   }
   // Unlink every remaining node in the list.
   while (cur != 0) {
-    long long nextNode = cur->unk80;  // src: GUESS (low)
+    long long nextNode = cur->nextNode;  // src: GUESS (low)
     if ((long long)cur == *(long long*)&this->unk0B8.unk10) {
       this->unk0B8.unk20 = 0; *(long long*)&this->unk0B8.unk28 = 0;
       *(long long*)&this->unk0B8.unk08 = (long long)listHead; this->unk0B8.unk10 = 0;
@@ -1155,7 +1155,7 @@ void AIProcess::Destruct() {
   long long listIt = *(long long*)&this->unk0B8.unk18;  // src: GUESS (low)
   while (listIt != 0) {
     Struct_1406f00a0_node* node = (Struct_1406f00a0_node*)*(long long*)&this->unk0B8.unk18;  // src: GUESS (low)
-    listIt = node->unk80;
+    listIt = node->listIt;
     Free_e3eb0(listHead, (long long)node);   // was passing 0: node never released
     *(long long*)&this->unk0B8.unk18 = listIt;
   }
@@ -2149,9 +2149,9 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* subject /* src: GUESS (medium) *
         int trespassLimit;
         if (TESForm_TestFormFlags_bf6b0((char*)subject->parentCell) ||
             (trespassLimit = trespassPkg->unkF4) == 0 ||
-            (trespassPkg->unkE4 > trespassLimit && trespassPkg->unkE0 <= 0.0f)) {
+            (trespassPkg->unkE4 > trespassLimit && trespassPkg->warnTimer <= 0.0f)) {
             subject->ForceDetectEvent(targetActor);
-            int crimeIndex = trespassPkg->unkF0;
+            int crimeIndex = trespassPkg->crimeIndex;
             if (crimeIndex > -1) {
                 Struct_14072d690* crimeEntry = (Struct_14072d690*)ProcessLists_GetCrimeinGlobalCrimeList_82700(ProcessLists_pInstance, 2, crimeIndex);
                 if (!crimeEntry || crimeEntry->unk4C == 0)
@@ -2159,19 +2159,19 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* subject /* src: GUESS (medium) *
             } else {
                 targetActor->TrespassAlarm(subject, (char*)trespassPkg->unkE8, crimeIndex);
             }
-            trespassPkg->unkE0 = fAITrespassWarningTimer + trespassPkg->unkE0;
+            trespassPkg->warnTimer = fAITrespassWarningTimer + trespassPkg->warnTimer;
             return;
         }
 
-        float warnTimer = trespassPkg->unkE0;
+        float warnTimer = trespassPkg->warnTimer;
         if (warnTimer <= 0.0f) {
             this->AddToProcedureIndexRunning(subject, 1);
             return;
         }
         float newWarnTimer = warnTimer - appTimer_2;
-        trespassPkg->unkE0 = newWarnTimer;
+        trespassPkg->warnTimer = newWarnTimer;
         if (newWarnTimer > fAITrespassWarningTimer)
-            *(int*)&trespassPkg->unkE0 = 0;
+            *(int*)&trespassPkg->warnTimer = 0;
         if (((targetActor->boolFlags >> 12) & 1) == 0) {
             this->AddToProcedureIndexRunning(targetActor, 2);
             return;
@@ -2445,7 +2445,7 @@ void AIProcess::SetupPhantom(Actor* actor) {
     phantomInfo.rot[5] = 1.0f;
     phantomInfo.rot[10] = 1.0f;
     phantomInfo.filter = collisionFilter;
-    phantomInfo.shape = boxShape->unk10;
+    phantomInfo.shape = boxShape->shape;
     phantomInfo.pos[0] = actor->data.location.x * posScale;
     phantomInfo.pos[1] = actor->data.location.y * posScale;
     phantomInfo.pos[2] = actor->data.location.z * posScale;

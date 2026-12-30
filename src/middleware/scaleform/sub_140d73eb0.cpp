@@ -17,7 +17,7 @@ namespace {
 // Struct_140d73eb0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d73eb0_a2 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long length;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d73eb0_a2) == 0x10, "Struct_140d73eb0_a2 layout");
 }
@@ -33,7 +33,7 @@ inline void Tail(unsigned* fl, unsigned long long* span, unsigned v) {
 
 extern "C" void sub_140d73eb0(Struct_140d73eb0_a1* flagsFmt /* src: GUESS (medium) */, Struct_140d73eb0_a2* str /* src: GUESS (low) */) {
     unsigned* fl = (unsigned*)flagsFmt;
-    unsigned long long len = str->unk08;
+    unsigned long long len = str->length;
     if (!len) return;
     char* p = (char*)str->unk00;
     if (!p) return;
@@ -52,10 +52,10 @@ extern "C" void sub_140d73eb0(Struct_140d73eb0_a1* flagsFmt /* src: GUESS (mediu
         goto advance;
     case '.': {
         *fl &= 0xFFFFFFE0u;
-        unsigned long long n = str->unk08;
+        unsigned long long n = str->length;
         unsigned long long d = n != 0;
         str->unk00 += d;
-        str->unk08 = n - d;
+        str->length = n - d;
         Tail(fl, (unsigned long long*)str, *fl & 0x1F);
         return;
     }
@@ -63,12 +63,12 @@ extern "C" void sub_140d73eb0(Struct_140d73eb0_a1* flagsFmt /* src: GUESS (mediu
         flagsFmt->unk04 &= 0xB0;
         flagsFmt->unk04 |= 0x30;
     advance: {
-        unsigned long long n = str->unk08;
+        unsigned long long n = str->length;
         unsigned long long d = n != 0;
         str->unk00 += d;
         n -= d;
         unsigned long long span[2];
-        str->unk08 = n;
+        str->length = n;
         span[1] = n;
         span[0] = str->unk00;
         sub_140d73eb0(flagsFmt, (Struct_140d73eb0_a2*)span);

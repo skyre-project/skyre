@@ -174,7 +174,7 @@ namespace {
 // Struct_1412ae420_sentinel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ae420_sentinel {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* pending;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412ae420_sentinel) == 0x40, "Struct_1412ae420_sentinel layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_1412ae460_sub48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ae460_sub48 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* pending;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412ae460_sub48) == 0x40, "Struct_1412ae460_sub48 layout");
 }
@@ -228,7 +228,7 @@ namespace {
 // Struct_1412ebd80_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ebd80_subobj {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* handler;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412ebd80_subobj) == 0x40, "Struct_1412ebd80_subobj layout");
 }
@@ -273,7 +273,7 @@ namespace {
 // Struct_141338ea0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141338ea0_inner {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* handler;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141338ea0_inner) == 0x40, "Struct_141338ea0_inner layout");
 }
@@ -566,11 +566,11 @@ long long BSAsyncRequest::sub_1412ae420() {
     SKD_FN(1412ae420);
     long long ret = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (high) returned to caller
     Struct_1412ae420_sentinel* sentinel = (Struct_1412ae420_sentinel*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium) list head that obj is compared against
-    void* pending = sentinel->unk38;  // src: GUESS (low) object stored at +0x80 of this
+    void* pending = sentinel->pending;  // src: GUESS (low) object stored at +0x80 of this
     if (pending) {
         bool notSentinel = (char*)pending != (char*)sentinel;  // src: GUESS (medium) passed as flag to vcall
         ret = (*(long long (**)(void*, bool))(*(char**)pending + 0x20))(pending, notSentinel);
-        sentinel->unk38 = 0;
+        sentinel->pending = 0;
     }
     return ret;  // src: GUESS (low)
 }
@@ -581,11 +581,11 @@ long long BSAsyncRequest::sub_1412ae460() {
     SKD_FN(1412ae460);
     long long ret = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium)
     Struct_1412ae460_sub48* sub48 = (Struct_1412ae460_sub48*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
-    void* pending = sub48->unk38;  // src: GUESS (medium)
+    void* pending = sub48->pending;  // src: GUESS (medium)
     if (pending) {
         bool notSelf = pending != (void*)sub48;  // src: GUESS (low)
         ret = (*(long long (**)(void*, bool))(*(char**)pending + 0x20))(pending, notSelf);
-        sub48->unk38 = 0;
+        sub48->pending = 0;
     }
     return ret;  // src: GUESS (low)
 }
@@ -658,12 +658,12 @@ long long BSAsyncRequest::Shutdown() {
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_Void(int flags /* src: GUESS (low) */) {
     SKD_FN(1412ebd80);
     Struct_1412ebd80_subobj* subobj = (Struct_1412ebd80_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
-    void* handler = subobj->unk38;  // src: GUESS (medium)
+    void* handler = subobj->handler;  // src: GUESS (medium)
     unsigned char flag = flags;  // src: GUESS (medium)
     if (handler) {
         // Virtual slot 0x20: the bool says whether handler is not the embedded subobject.
         (*(void (**)(void*, bool))(*(char**)handler + 0x20))(handler, handler != (void*)subobj);
-        subobj->unk38 = 0;
+        subobj->handler = 0;
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();  // src: GUESS (low)
     if (flag & 1)
@@ -764,11 +764,11 @@ void BSAsyncRequest::ReleaseOwnedHandler_141338ea0() {
     SKD_FN(141338ea0);
     bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);
     Struct_141338ea0_inner* inner = (Struct_141338ea0_inner*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low)
-    void* handler = inner->unk38;  // src: GUESS (low)
+    void* handler = inner->handler;  // src: GUESS (low)
     if (handler) {
         // the flag tells the handler whether it is the embedded (inline) instance
         (*(void (**)(void*, bool))(*(char**)handler + 0x20))(handler, handler != (void*)inner);
-        inner->unk38 = 0;  // clear the slot so the handler is not released twice
+        inner->handler = 0;  // clear the slot so the handler is not released twice
     }
 }
 

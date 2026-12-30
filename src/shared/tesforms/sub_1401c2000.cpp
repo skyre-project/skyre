@@ -13,7 +13,7 @@ namespace {
 // Struct_1401c2000_condItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c2000_condItem {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int condType;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401c2000_condItem) == 0x10, "Struct_1401c2000_condItem layout");
 }
@@ -40,7 +40,7 @@ extern "C" bool sub_1401c2000(s64 ctx /* src: GUESS (low) */, TESFile* form /* s
     if (!condItem)
         return true;
 
-    unsigned int condType = condItem->unk0C;  // src: GUESS (medium)
+    unsigned int condType = condItem->condType;  // src: GUESS (medium)
     if (condType < 4)
         return true;
 

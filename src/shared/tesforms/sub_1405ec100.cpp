@@ -30,7 +30,7 @@ namespace {
 struct Struct_1405ec100_formList {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* matchNode;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ec100_formList) == 0x18, "Struct_1405ec100_formList layout");
 }
@@ -46,7 +46,7 @@ extern "C" void sub_1405ec100(Struct_1405ec100_formList* formList /* src: GUESS 
         }
     }
     saveBuf->WriteVariableSizedInt(savedCount, countOffset);
-    Struct_1405ec100_matchNode* matchNode = (Struct_1405ec100_matchNode*)formList->unk10;  // src: GUESS (medium)
+    Struct_1405ec100_matchNode* matchNode = (Struct_1405ec100_matchNode*)formList->matchNode;  // src: GUESS (medium)
     unsigned short formIndex;  // src: GUESS (medium)
     if (matchNode) {
         Struct_1405ec100_nextNode* nextNode;  // src: GUESS (medium)

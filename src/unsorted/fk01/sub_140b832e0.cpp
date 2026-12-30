@@ -18,9 +18,9 @@ namespace {
 // Struct_140b832e0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b832e0_cur {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;  // 12
+    unsigned short index;  // 12  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b832e0_cur) == 0x20, "Struct_140b832e0_cur layout");
 }
@@ -39,8 +39,8 @@ extern "C" void sub_140b832e0(hkpConstraintInstance* self, hkpSimpleContactConst
         }
         return;
     }
-    for (Struct_140b832e0_next* next = (Struct_140b832e0_next*)cur->unk18; (char*)next != (char*)oldNode; next = (Struct_140b832e0_next*)next->unk18)
+    for (Struct_140b832e0_next* next = (Struct_140b832e0_next*)cur->next; (char*)next != (char*)oldNode; next = (Struct_140b832e0_next*)next->unk18)
         cur = (Struct_140b832e0_cur*)next;
-    cur->unk18 = newNode;
-    cur->unk12 = idx;
+    cur->next = newNode;
+    cur->index = idx;
 }

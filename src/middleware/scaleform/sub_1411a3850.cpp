@@ -17,7 +17,7 @@ struct Struct_1411a3850_info {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0xE];
-    short unk1A;  // 1A
+    short count;  // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x3C];
     void* unk58;                        // 58
     double unk60;                       // 60
@@ -54,6 +54,6 @@ extern "C" void sub_1411a3850(Struct_1411a3850_png* png, Struct_1411a3850_info* 
             if (num == 0) num = 1;
         }
         info->unk08 = info->unk08 | 0x10;
-        info->unk1A = num;
+        info->count = num;
     }
 }

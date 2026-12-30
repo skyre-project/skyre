@@ -23,9 +23,9 @@ struct Opaque_1415d26a0_primary;
 namespace {
 // Struct_1415d26a0_names: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415d26a0_names {
-    void* unk00;  // 00
+    void* primary;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x78];
-    void* unk80;  // 80
+    void* fallback;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d26a0_names) == 0x88, "Struct_1415d26a0_names layout");
 }
@@ -49,7 +49,7 @@ extern "C" void sub_1415d26a0(int mode /* src: GUESS (low) */, char**** ctx /* s
         if (mode == 5) {
             // Mode 5 replaces the context's name table with a freshly resolved entry.
             BSStr nameBuf = {0, 0};  // src: GUESS (low)
-            char* primary = (char*)names->unk00;  // src: GUESS (medium)
+            char* primary = (char*)names->primary;  // src: GUESS (medium)
             Opaque_1415d26a0_primary* resolved = (Opaque_1415d26a0_primary*)(primary ? primary : str_Empty_19);  // src: GUESS (medium)
             BSString_Set_0d710(&nameBuf, (char*)resolved, 0);  // src: GUESS (low)
             names = (Struct_1415d26a0_names*)FindMarketplaceItem_e2cc0(&nameBuf);  // src: GUESS (low)
@@ -60,7 +60,7 @@ extern "C" void sub_1415d26a0(int mode /* src: GUESS (low) */, char**** ctx /* s
             ((void (*)(void*, unsigned))(*(OfflineLoadOrder_vtbl**)obj)->vf12)(obj, flags);
         } else {
             BSStr nameBuf2 = {0, 0};  // src: GUESS (low)
-            char* fallback = (char*)names->unk80;  // src: GUESS (medium)
+            char* fallback = (char*)names->fallback;  // src: GUESS (medium)
             Opaque_1415d26a0_fallback* fallbackResolved = (Opaque_1415d26a0_fallback*)(fallback ? fallback : str_Empty_19);  // src: GUESS (medium)
             BSString_Set_0d710(&nameBuf2, (char*)fallbackResolved, 0);  // src: GUESS (low)
             BSStr nameBuf = {0, 0};  // src: GUESS (low)

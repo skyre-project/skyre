@@ -7,7 +7,7 @@ namespace {
 // Struct_140bd9630_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd9630_obj {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short slotId;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140bd9630_obj) == 0x10, "Struct_140bd9630_obj layout");
@@ -17,7 +17,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" long long sub_140bd9630(Struct_140bd9630_obj* obj /* src: GUESS (low) */, unsigned int fallbackIdx /* src: GUESS (low) */) {
     try {
-        unsigned short slotId = obj->unk08;  // src: GUESS (medium) u16 at +0x8
+        unsigned short slotId = obj->slotId;  // src: GUESS (medium) u16 at +0x8
         unsigned int slotIdWide = slotId;  // src: GUESS (low) zero-extended copy
         // per-thread context object is stored at +0x58 of the TLS value
         void* dispatcher = *(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)

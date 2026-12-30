@@ -76,7 +76,7 @@ struct Struct_140e6ed20_a3 {
     long long unk00;                    // 00
     long long unk08;                    // 08
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long cache;                    // 18  src: GUESS (low)
     unsigned char _pad_20[0xFC0];
     long long unkFE0;  // FE0
 };
@@ -128,7 +128,7 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
     bool fresh = false;
     if (!pkg) {
         fresh = true;
-    } else if ((long long*)pkg->unk18 != (long long*)cache) {
+    } else if ((long long*)pkg->cache != (long long*)cache) {
         Struct_140e6f050* old = (Struct_140e6f050*)pkg->unk10;
         if (old) GFxBatchPackageData_delete(old, 1);
         fresh = true;
@@ -156,7 +156,7 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
                 cache->unk68 = used + 1;
             }
         }
-        pkg->unk18 = (long long)cache;
+        pkg->cache = (long long)cache;
         pkg->unk10 = (long long)NewPayload((char*)a2);
         Struct_140e708c0* head = (Struct_140e708c0*)((long long*)cache + 0x10);
         pkg->unk00 = head->unk00;

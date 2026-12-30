@@ -28,8 +28,8 @@ struct Opaque_14047fff0_oldRef;
 namespace {
 // Struct_14047fff0_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047fff0_ent {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int entHandle;                          // 00  src: GUESS (low)
+    int entType;                          // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14047fff0_ent) == 0x8, "Struct_14047fff0_ent layout");
 }
@@ -160,7 +160,7 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
         this->procedure = -1;
     } else {
         Struct_14047fff0_ent* ent /* src: GUESS (medium) */ = (Struct_14047fff0_ent*)&((Struct_BGSProcedureSandboxExecState_potentialTargets_el*)(*(void**)&this->potentialTargets))[(unsigned)pick];
-        int entType /* src: GUESS (medium) */ = ent->unk04;
+        int entType /* src: GUESS (medium) */ = ent->entType;
         char* candidate /* src: GUESS (medium) */ = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)ent, &candidate);
         char* curRef /* src: GUESS (medium) */ = 0;
@@ -194,8 +194,8 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
             unsigned char spotFlag /* src: GUESS (medium) */ = this->currentTargetMarker;
             if (curRef)
                 TESObjectREFR_SetMarkerReserved((long long*)curRef, spotFlag, actor, 0, 0);
-            int entHandle /* src: GUESS (medium) */ = ent->unk00;
-            this->SetProcedureAndTarget(pkgRefHolder, ent->unk04, &entHandle);
+            int entHandle /* src: GUESS (medium) */ = ent->entHandle;
+            this->SetProcedureAndTarget(pkgRefHolder, ent->entType, &entHandle);
             bump((char*)&this->procedureWeight);
             bump((char*)&this->eatWeight);
             bump((char*)&this->stayWeight);

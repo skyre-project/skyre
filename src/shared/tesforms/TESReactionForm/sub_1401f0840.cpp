@@ -10,7 +10,7 @@ namespace {
 // Struct_1401f0840_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f0840_child {
     void* unk00;                        // 00
-    Struct_1401f0840_child* unk08;      // 08
+    Struct_1401f0840_child* nextChild;      // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f0840_child) == 0x10, "Struct_1401f0840_child layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1401f0840_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f0840_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* nextChild;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f0840_self) == 0x10, "Struct_1401f0840_self layout");
 }
@@ -31,18 +31,18 @@ extern "C" void sub_1401f0840(Struct_1401f0840_child* node /* src: GUESS (medium
 
 extern "C" void sub_1401f0840(Struct_1401f0840_child* node /* src: GUESS (medium) */) throw(...) {
     Struct_1401f0840_self* self = (Struct_1401f0840_self*)node;  // src: GUESS (medium)
-    Struct_1401f0840_child* child = (Struct_1401f0840_child*)self->unk08;  // src: GUESS (medium)
+    Struct_1401f0840_child* child = (Struct_1401f0840_child*)self->nextChild;  // src: GUESS (medium)
     if (child) {
         do {
-            Struct_1401f0840_child* nextChild = child->unk08;  // src: GUESS (medium)
-            child->unk08 = 0;
-            Struct_1401f0840_child* head = (Struct_1401f0840_child*)self->unk08;  // src: GUESS (medium)
+            Struct_1401f0840_child* nextChild = child->nextChild;  // src: GUESS (medium)
+            child->nextChild = 0;
+            Struct_1401f0840_child* head = (Struct_1401f0840_child*)self->nextChild;  // src: GUESS (medium)
             if (head) {
                 CallNoexcept(sub_1401f0840, head);
                 // Frees the detached node; size 16 passed to the deallocator.
                 CallNoexcept(operator_delete_sized, (void*)(head), 0x10);
             }
-            self->unk08 = nextChild;
+            self->nextChild = nextChild;
             child = nextChild;
         } while (child);
         self->unk00 = 0;

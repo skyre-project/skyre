@@ -19,7 +19,7 @@ struct Struct_1414ca280_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
+    unsigned long long taggedPtr;           // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_1414ca280_node) == 0x20, "Struct_1414ca280_node layout");
@@ -61,11 +61,11 @@ extern "C" int sub_1414ca280(clib::BSTScatterTable* self /* src: GUESS (medium) 
                 ((Struct_1414ca280_variable*)slot)->unk08 &= ~1ULL;
                 BSScript_Object_ReleaseHeld((unsigned long long*)slot + 1);
             }
-            ((Struct_1414ca280_variable*)slot)->unk08 = node->unk10;
+            ((Struct_1414ca280_variable*)slot)->unk08 = node->taggedPtr;
             goto LABEL_19;
         }
         if (oldTag == 1) {
-            taggedPtr = node->unk10;
+            taggedPtr = node->taggedPtr;
             ((Struct_1414ca280_variable*)slot)->unk08 &= ~1ULL;
             oldPtr = ((Struct_1414ca280_variable*)slot)->unk08;
             newPtr = taggedPtr & 0xFFFFFFFFFFFFFFFEULL;
@@ -79,11 +79,11 @@ extern "C" int sub_1414ca280(clib::BSTScatterTable* self /* src: GUESS (medium) 
                 goto LABEL_19;
             }
         } else {
-            maskedPtr = node->unk10 & 0xFFFFFFFFFFFFFFFEULL;
+            maskedPtr = node->taggedPtr & 0xFFFFFFFFFFFFFFFEULL;
             ((Struct_1414ca280_variable*)slot)->unk08 = maskedPtr;
             if (maskedPtr)
                 BSScript_Object_IncRef((BSScript__Object*)maskedPtr);
-            taggedPtr = node->unk10;
+            taggedPtr = node->taggedPtr;
         }
         ((Struct_1414ca280_variable*)slot)->unk08 = taggedPtr;
     LABEL_19:

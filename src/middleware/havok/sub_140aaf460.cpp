@@ -11,7 +11,7 @@ namespace {
 // Struct_140aaf460_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aaf460_a2 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int offset;                          // 08  src: GUESS (medium)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140aaf460_a2) == 0x10, "Struct_140aaf460_a2 layout");
@@ -37,9 +37,9 @@ extern "C" hkArrayStreamWriter* sub_140aaf460(hkArrayStreamWriter* self, Struct_
     *(int*)&self->memSizeAndFlags = 0x1FFFF;
     *(void**)self = hkArrayStreamWriter_vftable;
     self->arr = array;
-    self->offset = array->unk08;
+    self->offset = array->offset;
     self->ownerShip = ownership;
-    int needed = array->unk08 + 1;
+    int needed = array->offset + 1;
     int arrayCapacity = array->unk0C & 0x3FFFFFFF;
     if (arrayCapacity < needed) {
         int doubledCapacity = 2 * arrayCapacity;

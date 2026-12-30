@@ -12,7 +12,7 @@ namespace {
 // Struct_140351da0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140351da0_record {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int fieldValue;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140351da0_record) == 0x18, "Struct_140351da0_record layout");
 }
@@ -38,7 +38,7 @@ extern "C" char sub_140351da0(SCRIPT_PARAMETER* self /* src: GUESS (medium) (fir
     handleState = 0;
     int count = 0;  // src: GUESS (low) (out count, tested > 0)
     if (Script_ParseParameters((char*)self, (char*)data, off, target, (long long)otherRef, (char*)script, (long long)ctx, &record, &count)) {
-        unsigned fieldValue = record->unk14;  // src: GUESS (low)
+        unsigned fieldValue = record->fieldValue;  // src: GUESS (low)
         unsigned flags = (count > 0) ? 0x1a : 0x12;  // src: GUESS (low)
         BSAudio* audioManager = (BSAudio*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) (returned by BSAudioManager::GetSingleton)
         BSAudioManager_GetSoundHandleByNumericID(audioManager, &soundHandle, fieldValue, flags);

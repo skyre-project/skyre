@@ -192,7 +192,7 @@ struct CombatBehaviorThread;
 namespace {
 // Struct_140871c90_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140871c90_slot {
-    void* unk00;  // 00
+    void* resolvedRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140871c90_slot) == 0x8, "Struct_140871c90_slot layout");
 }
@@ -200,7 +200,7 @@ namespace {
 // Struct_140871c90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140871c90_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* resolvedRef;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140871c90_entry) == 0x10, "Struct_140871c90_entry layout");
 }
@@ -459,7 +459,7 @@ void CombatBehaviorResource::LoadGame(BGSLoadGameBuffer* stream) {
         unsigned elemFormId = 0;  // src: GUESS (medium)
         stream->LoadDataEndian(&elemFormId, 4u);
         void* resolvedRef = CombatBehaviorController_GetThread(this->controller, elemFormId);  // src: GUESS (medium)
-        slot->unk00 = resolvedRef;
+        slot->resolvedRef = resolvedRef;
         if (!resolvedRef) {
             unsigned curCount = this->interruptedThreadStack.size;  // src: GUESS (medium)
             char* arr = (char*)this->interruptedThreadStack.data;  // src: GUESS (medium)
@@ -487,7 +487,7 @@ void CombatBehaviorResource::LoadGame(BGSLoadGameBuffer* stream) {
         unsigned elemFormId = 0;  // src: GUESS (medium)
         stream->LoadDataEndian(&elemFormId, 4u);
         void* resolvedRef = CombatBehaviorController_GetThread(this->controller, elemFormId);  // src: GUESS (medium)
-        entry->unk08 = resolvedRef;
+        entry->resolvedRef = resolvedRef;
         if (!resolvedRef) {
             unsigned curCount = this->threadArray.size;  // src: GUESS (medium)
             char* arr = (char*)this->threadArray.data;  // src: GUESS (medium)

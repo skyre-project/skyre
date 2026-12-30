@@ -4,7 +4,7 @@
 namespace {
 // Struct_141402130_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141402130_self {
-    char* unk00;                        // 00
+    char* buffer;                        // 00  src: GUESS (low)
     char* unk08;                        // 08
     long long unk10;                    // 10
 };
@@ -15,7 +15,7 @@ extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
 extern "C" long long sub_141402130(Struct_141402130_self* self, char* buf, long long n1, long long n2) {
-    char* p = self->unk00;
+    char* p = self->buffer;
     if (p) {
         char* end = self->unk08;
         if (p != end) {
@@ -24,12 +24,12 @@ extern "C" long long sub_141402130(Struct_141402130_self* self, char* buf, long 
                     Entry_dtor_6e8c0(p);
                 p += 0x108;
             } while (p != end);
-            p = self->unk00;
+            p = self->buffer;
         }
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
     }
-    self->unk00 = buf;
+    self->buffer = buf;
     self->unk08 = buf + 0x108 * n1;
     long long result = (long long)buf + 0x108 * n2;
     self->unk10 = result;

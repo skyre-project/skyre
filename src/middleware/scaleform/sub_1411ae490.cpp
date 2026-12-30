@@ -22,7 +22,7 @@ struct Struct_1411ae490_self {
     unsigned int unk1D4;                // 1D4
     unsigned int unk1D8;                // 1D8
     unsigned int unk1DC;                // 1DC
-    unsigned int unk1E0;                // 1E0
+    unsigned int colCount;                // 1E0  src: GUESS (low)
     unsigned char _pad_1E4[0xC];
     unsigned int unk1F0;  // 1F0
     unsigned char _pad_1F4[0x4];
@@ -59,7 +59,7 @@ extern "C" long long sub_1411ae490(Struct_1411ae490_self* self) {
                 unsigned long long idx = passIndex;
                 unsigned int unk1D8 = self->unk1D8;
                 unsigned int colCount = (kInt32_8[idx] - kInt32_0_copy2[idx] + self->unk1D4 - 1) / kInt32_8[idx];
-                self->unk1E0 = colCount;
+                self->colCount = colCount;
                 unsigned int passWidth = colCount;
                 unsigned int r = (unk1D8 - kInt32_0_copy3[idx] + kInt32_8_copy2[idx] - 1) / kInt32_8_copy2[idx];
                 self->unk1DC = r;

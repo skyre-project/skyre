@@ -31,7 +31,7 @@ namespace {
 // Struct_140b6d0a0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b6d0a0_v7 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -69,11 +69,11 @@ extern "C" long long sub_140b6d0a0(hkpSimulation* self) {
         }
         hkpWorldCallbackUtil_firePostSimulationCallback(self->world);
         Struct_140b6d0a0_v7* monitorStream = (Struct_140b6d0a0_v7*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b6d0a0_v8* monitorEntry = (Struct_140b6d0a0_v8*)monitorStream->unk08;
+        Struct_140b6d0a0_v8* monitorEntry = (Struct_140b6d0a0_v8*)monitorStream->monitorEntry;
         if ((unsigned long long)monitorEntry < monitorStream->unk18) {
             monitorEntry->unk00 = str_Et;
             monitorEntry->unk08 = __rdtsc();
-            monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+            monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
         }
     }
     self->previousStepResult = 0;

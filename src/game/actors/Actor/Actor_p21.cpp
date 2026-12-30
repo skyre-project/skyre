@@ -21,7 +21,7 @@ struct Struct_1406c7cb0_owner {
     unsigned char _pad_0[0x40];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* entryBase;                        // 48  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
@@ -119,8 +119,8 @@ unsigned long long Actor::ProcessEntryIndices(unsigned idx) {
             char* entryBase;  // src: GUESS (medium) (base of owner's entry array)
             for (unsigned i = 0; i < owner->unk50; visitOk = RagdollSystemUtils_HasRagdollFunctor_call(&visitFlag, (char*)&((Struct_1406b7c40_a1_el*)entryBase)[i++])) {
                 if (!visitOk) break;
-                entryBase = (char*)&owner->unk48;
-                if (owner->unk40 >= 0) entryBase = (char*)owner->unk48;
+                entryBase = (char*)&owner->entryBase;
+                if (owner->unk40 >= 0) entryBase = (char*)owner->entryBase;
             }
         }
     }

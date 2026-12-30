@@ -279,7 +279,7 @@ struct Struct_14024bbe0_self {
     unsigned char _pad_48[0xD0];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14024bbe0_self) == 0x128, "Struct_14024bbe0_self layout");
@@ -314,14 +314,14 @@ namespace {
 struct Struct_14024bdd0_node {
     long long unk00;  // 00
     unsigned char _pad_8[0x38];
-    long long unk40;  // 40
+    long long ownerRef;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x24];
     unsigned int unk6C;                 // 6C
     long long unk70;                    // 70
     unsigned char _pad_78[0xA0];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14024bdd0_node) == 0x128, "Struct_14024bdd0_node layout");
@@ -382,15 +382,15 @@ namespace {
 struct Struct_14024bfb0_node {
     Struct_14024bfb0_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;                        // 40
+    void* collisionObj;                        // 40  src: GUESS (low)
     unsigned char unk48[0x24];          // 48  src: SHAPE (embedded object: address only)
     float unk6C;                        // 6C
     float unk70;                        // 70
     float unk74;                        // 74
     unsigned char _pad_78[0xA0];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14024bfb0_node) == 0x128, "Struct_14024bfb0_node layout");
@@ -742,7 +742,7 @@ unsigned char RagDollData::CountRagDollBones(void* self__p) {
                 count = 1;
             }
         }
-        unsigned short childCount = self->unk122;  // src: GUESS (medium)
+        unsigned short childCount = self->childCount;  // src: GUESS (medium)
         if ((unsigned short)0 < childCount) {
             s64 byteOff = 0;  // src: GUESS (medium) [retyped byteOff -> s64: GUESS (confidence: low), read off the code]
             u64 remaining = childCount;  // src: GUESS (medium)
@@ -767,7 +767,7 @@ unsigned char RagDollData::UpdateRagDollDataFromNode(void* node__p, unsigned* in
     unsigned char result = 1;  // src: GUESS (medium)
     if (node != 0 && *index < (unsigned)ctx->boneCount) {
         u64 childOffset = 0;  // src: GUESS (medium)
-        s64* ownerRef = (s64*)node->unk40;  // src: GUESS (low)
+        s64* ownerRef = (s64*)node->ownerRef;  // src: GUESS (low)
         Struct_14024bdd0_baseForm* baseForm;  // src: GUESS (low)
         if (ownerRef != 0 && (baseForm = (Struct_14024bdd0_baseForm*)((VFq)((long long*)(*ownerRef))[0x12])(ownerRef)) != 0 &&
             ((VFc)((long long*)baseForm->unk00)[0x30])(baseForm) != 0) {
@@ -797,7 +797,7 @@ unsigned char RagDollData::UpdateRagDollDataFromNode(void* node__p, unsigned* in
             NiMatrix3_ToEulerAnglesXYZ((long long*)node + 9, (void*)(entries + 0x10 + offset), (void*)(entries + 0x14 + offset), (void*)(entries + 0x18 + offset));
             *index = *index + 1;
         }
-        unsigned short childCount = node->unk122;  // src: GUESS (medium)
+        unsigned short childCount = node->childCount;  // src: GUESS (medium)
         unsigned long long childPtrOff = childOffset;  // src: GUESS (low)
         unsigned long long childIdx = childOffset;  // src: GUESS (low)
         if (childCount != 0) {
@@ -831,7 +831,7 @@ bool RagDollData::UpdateNodeFromRagDollData(BSFadeNode* nodeObj /* src: GUESS (m
     }
 
     Struct_14024bfb0_node* node = (Struct_14024bfb0_node*)nodeObj;  // src: GUESS (medium)
-    NiCollisionObject* collisionObj = (NiCollisionObject*)node->unk40;  // src: GUESS (medium)
+    NiCollisionObject* collisionObj = (NiCollisionObject*)node->collisionObj;  // src: GUESS (medium)
     bhkSPCollisionObject* bhkObj = nullptr;  // src: GUESS (medium) [retyped bhkObj -> bhkSPCollisionObject: GUESS (confidence: medium), read off the code]
     bool savedBit7 = true;  // src: GUESS (low)
 
@@ -890,11 +890,11 @@ bool RagDollData::UpdateNodeFromRagDollData(BSFadeNode* nodeObj /* src: GUESS (m
         *(uint16_t*)&bhkObj->flags = flags;
     }
 
-    uint32_t count = node->unk122;  // src: GUESS (medium) (child count)
+    uint32_t count = node->count;  // src: GUESS (medium) (child count)
     uint32_t i = 0;  // src: GUESS (high) (loop index)
-    if (node->unk122) {
+    if (node->count) {
         do {
-            void** children = (void**)node->unk118;  // src: GUESS (medium)
+            void** children = (void**)node->children;  // src: GUESS (medium)
             NiObject* child = (NiObject*)children[i];  // src: GUESS (medium)
             if (child) {
                 BSFadeNode* childNode = (BSFadeNode*)child->AsNode();  // src: GUESS (medium)

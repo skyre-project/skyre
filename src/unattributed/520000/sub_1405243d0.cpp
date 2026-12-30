@@ -22,11 +22,11 @@ namespace {
 // Struct_1405243d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405243d0_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    long long unk20;  // 20
+    long long elems;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405243d0_self) == 0x28, "Struct_1405243d0_self layout");
 }
@@ -34,10 +34,10 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_245d0(void*, void*);  // 1405245d0
 extern "C" void sub_1405243d0(Struct_1405243d0_self* self) noexcept {
-    Struct_1405243d0_elems* elems = (Struct_1405243d0_elems*)self->unk20;  // src: GUESS (medium) element storage pointer
+    Struct_1405243d0_elems* elems = (Struct_1405243d0_elems*)self->elems;  // src: GUESS (medium) element storage pointer
     s64 zero = 0;  // src: GUESS (high) constant zero used to clear fields
     if (elems != 0) {
-        int count = self->unk04;  // src: GUESS (medium) element count
+        int count = self->count;  // src: GUESS (medium) element count
         if (count != 0) {
             do {
                 count = count - 1;
@@ -48,16 +48,16 @@ extern "C" void sub_1405243d0(Struct_1405243d0_self* self) noexcept {
                 }
                 elems = (Struct_1405243d0_elems*)(&elems->unk18);
             } while (count != 0);
-            elems = (Struct_1405243d0_elems*)self->unk20;
+            elems = (Struct_1405243d0_elems*)self->elems;
         }
         // free the storage through the memory manager
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(elems, 0);
-        *(long long*)&self->unk04 = zero;
-        self->unk20 = zero;
+        *(long long*)&self->count = zero;
+        self->elems = zero;
         self->unk0C = zero;
         return;
     }
-    *(long long*)&self->unk04 = zero;
+    *(long long*)&self->count = zero;
     self->unk0C = zero;
 }

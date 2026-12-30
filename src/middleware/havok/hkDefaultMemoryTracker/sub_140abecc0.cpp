@@ -9,9 +9,9 @@ namespace {
 // Struct_140abecc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abecc0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* allocInfo;                        // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
-    int unk18;                          // 18
+    int allocFlags;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140abecc0_node) == 0x20, "Struct_140abecc0_node layout");
@@ -37,9 +37,9 @@ extern "C" hkDefaultMemoryTracker__ClassAlloc* sub_140abecc0(hkDefaultMemoryTrac
             node = (Struct_140abecc0_node*)hkFreeList_addSpace(&self->classAllocFreeList);
         }
     }
-    node->unk18 = allocFlags;
+    node->allocFlags = allocFlags;
     node->unk00 = allocAddr;
-    node->unk08 = allocInfo;
+    node->allocInfo = allocInfo;
     node->unk10 = key;
     hkMapBase_insert_a6a60(&self->classAllocMap, hkDefaultMemoryTrackerAllocator_s_allocator, key, (unsigned long long)node);
     if (self->trackingEnabled)

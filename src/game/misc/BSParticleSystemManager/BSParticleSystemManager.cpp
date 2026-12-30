@@ -142,7 +142,7 @@ struct Struct_140ff0110_record {
     void* unk20;                        // 20
     int unk28;                          // 28
     int unk2C;                          // 2C
-    char unk30;                         // 30
+    char flags;                         // 30  src: GUESS (low)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_140ff0110_record) == 0x38, "Struct_140ff0110_record layout");
@@ -507,7 +507,7 @@ namespace {
 // Struct_140ff0530_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff0530_cursor {
     unsigned char _pad_0[0x8];
-    Struct_140ff0530_cursor* unk08;  // 08
+    Struct_140ff0530_cursor* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff0530_cursor) == 0x10, "Struct_140ff0530_cursor layout");
 }
@@ -519,7 +519,7 @@ struct Struct_140ff0530_children {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140ff0530_children) == 0x128, "Struct_140ff0530_children layout");
@@ -531,7 +531,7 @@ struct Struct_140ff0530_chain {
     unsigned char _pad_8[0x38];
     void* unk40;  // 40
     unsigned char _pad_48[0x10];
-    void* unk58;  // 58
+    void* subNode;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x30];
     void* unk90;  // 90
 };
@@ -584,7 +584,7 @@ struct Struct_140ff0440_child_list_owner {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140ff0440_child_list_owner) == 0x128, "Struct_140ff0440_child_list_owner layout");
@@ -919,7 +919,7 @@ __int64 BSParticleSystemManager::QueueMPS(Struct_140ff0110* ownedPtr /* src: GUE
             _InterlockedIncrement((volatile long*)&((NiRefObject*)refObj)->_refCount);
         record->unk28 = arg5;
         record->unk2C = arg4;
-        record->unk30 = flags;
+        record->flags = flags;
     } else {
         record = 0;
     }
@@ -1179,13 +1179,13 @@ char BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* target /* src: GUE
                         chain = (Struct_140ff0530_chain*)chain->unk40;
                         if (!chain) return 0;
                     }
-                    char* subNode = (char*)chain->unk58;  // src: GUESS (low)
+                    char* subNode = (char*)chain->subNode;  // src: GUESS (low)
                     if (!target || chain->unk90 == target) {
                         if (subNode) {
                             Struct_140ff0530_cursor* cursor = (Struct_140ff0530_cursor*)(*(void* (**)(void*))(*(char**)subNode + 0x10))(subNode);  // src: GUESS (low)
                             if (cursor) {
                                 while ((char*)cursor != (char*)NiPSysVolumeEmitter_ms_RTTI) {
-                                    cursor = cursor->unk08;
+                                    cursor = cursor->next;
                                     if (!cursor) return 0;
                                 }
                                 return 1;
@@ -1200,7 +1200,7 @@ char BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* target /* src: GUE
     // Non-gated path: recurse into every child; any false child fails the whole subtree.
     Struct_140ff0530_children* children = (Struct_140ff0530_children*)((void* (*)(void*))(*(const NiAVObject_vtbl**)obj)->AsNode)(obj);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (children) {
-        unsigned childCount = children->unk122;  // src: GUESS (medium)
+        unsigned childCount = children->childCount;  // src: GUESS (medium)
         unsigned idx = 0;  // src: GUESS (medium)
         if (childCount) {
             for (size_t offset = 0;; offset += 8) {
@@ -1247,7 +1247,7 @@ char BSParticleSystemManager::ReplaceEmitterRecurse(NiParticleSystem* self /* sr
         Struct_140ff0440_child_list_owner* child_list_owner = subtree;  // src: GUESS (low)
         if (!subtree)
             return 1;
-        unsigned childCount = subtree->unk122;  // src: GUESS (medium)
+        unsigned childCount = subtree->childCount;  // src: GUESS (medium)
         unsigned index = 0;  // src: GUESS (medium)
         if (childCount == 0)
             return 1;

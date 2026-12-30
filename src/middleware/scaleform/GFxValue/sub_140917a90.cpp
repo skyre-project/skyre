@@ -20,7 +20,7 @@ struct Struct_140917a90_a2 {
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* flt;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140917a90_a2) == 0x20, "Struct_140917a90_a2 layout");
 }
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140917a90_a2) == 0x20, "Struct_140917a90_a2 layout")
 namespace {
 // Struct_140917a90_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140917a90_e {
-    void* unk00;                        // 00
+    void* fullName;                        // 00  src: GUESS (low)
     int unk08;                          // 08
     int unk0C;                          // 0C
 };
@@ -38,9 +38,9 @@ static_assert(sizeof(Struct_140917a90_e) == 0x10, "Struct_140917a90_e layout");
 namespace {
 // Struct_140917a90_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140917a90_p {
-    int unk00;  // 00
+    int requiredCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* requiredForm;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140917a90_p) == 0x10, "Struct_140917a90_p layout");
 }
@@ -70,11 +70,11 @@ extern "C" int sub_140917a90(BGSConstructibleObject* recipe /* src: GUESS (mediu
     for (unsigned i = 0; i < recipe->requiredItems.numContainerObjects; ++i) {
         char** arr = (char**)recipe->requiredItems.containerObjects;
         Struct_140917a90_p* p = (Struct_140917a90_p*)arr[i];
-        int requiredCount = p->unk00;
-        char* requiredForm = (char*)p->unk08;
+        int requiredCount = p->requiredCount;
+        char* requiredForm = (char*)p->requiredForm;
         QIF f;
         int filterResult;
-        char* flt = (char*)results->unk18;
+        char* flt = (char*)results->flt;
         if (flt)
             filterResult = sub_140239600(flt, requiredForm, (char*)&f);  // retail r8 = &f (the QIF temp)
         else
@@ -87,7 +87,7 @@ extern "C" int sub_140917a90(BGSConstructibleObject* recipe /* src: GUESS (mediu
         af.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
         if (v13 != 0xFFFFFFFFu) {
             Struct_140917a90_e* e = &((Struct_140917a90_e*)results->unk00)[v13];
-            e->unk00 = fullName;
+            e->fullName = fullName;
             int t = 0;
             if (filterResult >= 0) t = filterResult;
             e->unk08 = t;

@@ -25,8 +25,8 @@ namespace {
 // Struct_14038d550_form: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14038d550_form {
     Struct_14038d550_unk00* unk00;      // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float avId;                        // 08  src: GUESS (low)
+    float scale;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14038d550_form) == 0x10, "Struct_14038d550_form layout");
 }
@@ -51,10 +51,10 @@ extern "C" void sub_14038d550(Struct_14038d550_actorRef* actorRef /* src: GUESS 
     if (actorRef && actorRef->unk1A == 0x3E)
         actor = (char*)actorRef;
 
-    float scale = form->unk0C;  // src: GUESS (medium)
+    float scale = form->scale;  // src: GUESS (medium)
     if (actor) {
         char* avOwner = actor + 0xB8;  // src: GUESS (medium)
-        int64_t avId = form->unk08;  // src: GUESS (low)
+        int64_t avId = form->avId;  // src: GUESS (low)
         float avValue = (*(float (**)(char*, int64_t))(*(char**)avOwner + 8))(avOwner, avId);  // src: GUESS (low)
         *outValue = (avValue * scale) + *outValue;
     }

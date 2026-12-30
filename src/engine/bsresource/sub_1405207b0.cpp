@@ -27,9 +27,9 @@ namespace {
 // Struct_1405207b0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405207b0_slot {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int slotState;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    long long unk20;  // 20
+    long long currentObj;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405207b0_slot) == 0x28, "Struct_1405207b0_slot layout");
 }
@@ -72,7 +72,7 @@ extern "C" int sub_1405207b0(Struct_1405207b0_manager* manager /* src: GUESS (me
     long long currentObj;  // src: GUESS (medium)
     s64 prevHeld;  // src: GUESS (medium)
     bool swapOk;  // src: GUESS (medium)
-    slotState = slot->unk0C;
+    slotState = slot->slotState;
     heldObj = 0;
     spinCount = 0;
     outResult->unk00 = 0;
@@ -81,8 +81,8 @@ extern "C" int sub_1405207b0(Struct_1405207b0_manager* manager /* src: GUESS (me
             stateBits = slotState & 0x70000000;
             if (slotState != 1)
                 break;
-            loadedObj = slot->unk20;
-            currentObj = _InterlockedCompareExchange64(&slot->unk20, loadedObj, loadedObj);
+            loadedObj = slot->currentObj;
+            currentObj = _InterlockedCompareExchange64(&slot->currentObj, loadedObj, loadedObj);
             if (currentObj != heldObj) {
                 prevHeld = heldObj;
                 Acq(currentObj);
@@ -90,14 +90,14 @@ extern "C" int sub_1405207b0(Struct_1405207b0_manager* manager /* src: GUESS (me
                 Rel(prevHeld);
             }
             if (heldObj == loadedObj) {
-                currentObj = slot->unk20;
+                currentObj = slot->currentObj;
                 if (loadedObj != currentObj) {
                     Acq(currentObj);
                     Rel(loadedObj);
                 }
             }
             if (heldObj) {
-                prevSlotState = _InterlockedCompareExchange((volatile long*)&slot->unk0C, 0x20000001, 1);
+                prevSlotState = _InterlockedCompareExchange((volatile long*)&slot->slotState, 0x20000001, 1);
                 swapOk = (prevSlotState == 1);
             LABEL_54:
                 slotState = prevSlotState;
@@ -109,7 +109,7 @@ extern "C" int sub_1405207b0(Struct_1405207b0_manager* manager /* src: GUESS (me
             } else {
                 if (!manager->unk2B0)
                     return 1;
-                slotState = _InterlockedCompareExchange((volatile long*)&slot->unk0C, 0x10000001, 1);
+                slotState = _InterlockedCompareExchange((volatile long*)&slot->slotState, 0x10000001, 1);
                 if (slotState == 1) {
                     outResult->unk00 = 1;
                     return 6;
@@ -124,11 +124,11 @@ extern "C" int sub_1405207b0(Struct_1405207b0_manager* manager /* src: GUESS (me
             ++spinCount;
             Sleep(0);
         }
-        slotState = slot->unk0C;
+        slotState = slot->slotState;
     }
     if (stateBits == 0x50000000) {
-        loadedObj2 = slot->unk20;
-        currentObj = _InterlockedCompareExchange64(&slot->unk20, loadedObj2, loadedObj2);
+        loadedObj2 = slot->currentObj;
+        currentObj = _InterlockedCompareExchange64(&slot->currentObj, loadedObj2, loadedObj2);
         if (currentObj != heldObj) {
             prevHeld = heldObj;
             Acq(currentObj);
@@ -136,7 +136,7 @@ extern "C" int sub_1405207b0(Struct_1405207b0_manager* manager /* src: GUESS (me
             Rel(prevHeld);
         }
         if (heldObj == loadedObj2) {
-            currentObj = slot->unk20;
+            currentObj = slot->currentObj;
             if (loadedObj2 != currentObj) {
                 Acq(currentObj);
                 Rel(loadedObj2);
@@ -144,7 +144,7 @@ extern "C" int sub_1405207b0(Struct_1405207b0_manager* manager /* src: GUESS (me
         }
         if (!heldObj)
             return 1;
-        prevSlotState = _InterlockedCompareExchange((volatile long*)&slot->unk0C, (slotState & 0x7FFFFFF) | 0x20000000, slotState);
+        prevSlotState = _InterlockedCompareExchange((volatile long*)&slot->slotState, (slotState & 0x7FFFFFF) | 0x20000000, slotState);
         swapOk = (prevSlotState == slotState);
         goto LABEL_54;
     }

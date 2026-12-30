@@ -270,7 +270,7 @@ namespace {
 // Struct_1402e19a0_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e19a0_curNode {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e19a0_curNode) == 0x10, "Struct_1402e19a0_curNode layout");
 }
@@ -328,7 +328,7 @@ namespace {
 // Struct_14022b060_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022b060_child {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* baseForm;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14022b060_child) == 0x10, "Struct_14022b060_child layout");
 }
@@ -359,7 +359,7 @@ struct Struct_1402e19a0_bone {
     float unk04;                        // 04
     float unk08;                        // 08
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* rigid;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e19a0_bone) == 0x20, "Struct_1402e19a0_bone layout");
 }
@@ -368,7 +368,7 @@ namespace {
 // Struct_1402e19a0_collisionRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e19a0_collisionRef {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* hkObj;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e19a0_collisionRef) == 0x48, "Struct_1402e19a0_collisionRef layout");
 }
@@ -627,7 +627,7 @@ struct Struct_1402e19a0_handleObj2 {
     unsigned char _pad_8[0x38];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* listBase;                        // 48  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
@@ -903,8 +903,8 @@ extern "C" char TESObjectCELL_AddReference_d7730(TESObjectCELL* p, int* v, int z
 namespace {
 // Struct_1402f4290_outVec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f4290_outVec {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float normX;                        // 00  src: GUESS (low)
+    float normY;                        // 04  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -1171,7 +1171,7 @@ bool TESObjectREFR::InitInventoryIfRequired(bool keep /* src: GUESS (medium) */)
             for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high)
                 Struct_14022b060_child* child = (Struct_14022b060_child*)entries[i];  // src: GUESS (medium)
                 if (child) {
-                    TESForm* baseForm = (TESForm*)child->unk08;  // src: GUESS (medium)
+                    TESForm* baseForm = (TESForm*)child->baseForm;  // src: GUESS (medium)
                     if (baseForm && baseForm->formType == 0x35) {
                         qualifies = true;
                         i = count;
@@ -1509,9 +1509,9 @@ after_v8_570:
             do {
                 if (walkStatus != 1)
                     break;
-                char* listBase = (char*)&handleObj->unk48;  // src: GUESS (low)
+                char* listBase = (char*)&handleObj->listBase;  // src: GUESS (low)
                 if (handleObj->unk40 >= 0)
-                    listBase = (char*)handleObj->unk48;
+                    listBase = (char*)handleObj->listBase;
                 walkStatus = AnimationSystemUtils_SyncFromTargetFunctor_call(&syncStatus, &((long long*)listBase)[boneIdx]);
                 ++boneIdx;
             } while (boneIdx < handleObj->unk50);
@@ -1551,9 +1551,9 @@ release_52:
             do {
                 if (walkStatus2 != 1)
                     break;
-                char* listBase2 = (char*)&handleObj2->unk48;  // src: GUESS (low)
+                char* listBase2 = (char*)&handleObj2->listBase;  // src: GUESS (low)
                 if (handleObj2->unk40 >= 0)
-                    listBase2 = (char*)handleObj2->unk48;
+                    listBase2 = (char*)handleObj2->listBase;
                 walkStatus2 = RagdollSystemUtils_ResetRagdollFunctor_call(&resetStatus, &((long long*)listBase2)[boneIdx]);
                 ++boneIdx;
             } while (boneIdx < handleObj2->unk50);
@@ -1594,9 +1594,9 @@ release_53:
                 do {
                     if (walkStatus3 != 1)
                         break;
-                    char* listBase3 = (char*)&handleObj3->unk48;  // src: GUESS (low)
+                    char* listBase3 = (char*)&handleObj3->listBase;  // src: GUESS (low)
                     if (handleObj3->unk40 >= 0)
-                        listBase3 = (char*)handleObj3->unk48;
+                        listBase3 = (char*)handleObj3->listBase;
                     walkStatus3 = RagdollSystemUtils_SetRagdollGraphSyncFunctor_call((unsigned char*)&bone16, &((void***)listBase3)[boneIdx]);
                     ++boneIdx;
                 } while (boneIdx < handleObj3->unk50);
@@ -1628,7 +1628,7 @@ release_53:
         float scale = kFloat_0p0142875;
         do {
             Struct_1402e19a0_bone* bone = (Struct_1402e19a0_bone*)&((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx];  // src: GUESS (medium)
-            bhkRigidBody* rigid = (bhkRigidBody*)bone->unk18;  // src: GUESS (medium)
+            bhkRigidBody* rigid = (bhkRigidBody*)bone->rigid;  // src: GUESS (medium)
             if (rigid) {
                 float impulse[4];  // src: GUESS (medium)
                 impulse[0] = bone->unk00 * scale;
@@ -1648,7 +1648,7 @@ release_53:
 
             Struct_1402e19a0_collisionRef* collisionRef = (Struct_1402e19a0_collisionRef*)((Struct_1402e19a0_data_el*)vec.alloc.data)[boneIdx].unk20;  // src: GUESS (low)
             if (collisionRef) {
-                long long* hkObj = (long long*)collisionRef->unk40;  // src: GUESS (low)
+                long long* hkObj = (long long*)collisionRef->hkObj;  // src: GUESS (low)
                 if (hkObj) {
                     Struct_1402e19a0_curNode* curNode = (Struct_1402e19a0_curNode*)((NiObject*)hkObj)->GetRTTI();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                     bool found = false;  // src: GUESS (low)
@@ -1657,7 +1657,7 @@ release_53:
                             found = true;
                             break;
                         }
-                        curNode = (Struct_1402e19a0_curNode*)curNode->unk08;
+                        curNode = (Struct_1402e19a0_curNode*)curNode->next;
                     }
                     long long* target = found ? hkObj : nullptr;  // src: GUESS (low)
                     if (target)
@@ -2204,8 +2204,8 @@ void* TESObjectREFR::GetDeltaForAngle(void* outVec__p, float offset /* src: GUES
         normY = y * (1.0f / len);
         normX = x * (1.0f / len);
     }
-    outVec->unk00 = normX;
-    outVec->unk04 = normY;
+    outVec->normX = normX;
+    outVec->normY = normY;
     outVec->unk08 = 0;
     return outVec;  // src: GUESS (low)
 }

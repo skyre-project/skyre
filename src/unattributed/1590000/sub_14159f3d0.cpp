@@ -6,7 +6,7 @@
 namespace {
 // Struct_14159f3d0_statsOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14159f3d0_statsOut {
-    void* unk00;  // 00
+    void* userStats;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14159f3d0_statsOut) == 0x8, "Struct_14159f3d0_statsOut layout");
 }
@@ -21,6 +21,6 @@ extern "C" char DAT_141b52f08[];
 extern "C" void* sub_14159f3d0(Struct_14159f3d0_statsOut* statsOut /* src: GUESS (medium) */) {
     unsigned int hSteamUser = SteamAPI_GetHSteamUser();  // src: GUESS (high)
     Opaque_14159f3d0_userStats* userStats = (Opaque_14159f3d0_userStats*)SteamInternal_FindOrCreateUserInterface(hSteamUser, str_STEAMUSERSTATSINTERFACEVERSION012);  // src: GUESS (medium)
-    statsOut->unk00 = userStats;
+    statsOut->userStats = userStats;
     return userStats;  // src: GUESS (low)
 }

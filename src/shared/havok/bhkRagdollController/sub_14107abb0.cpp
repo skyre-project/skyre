@@ -8,7 +8,7 @@
 namespace {
 // Struct_14107abb0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14107abb0_block {
-    void* unk00;                        // 00
+    void* blockStart;                        // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -33,7 +33,7 @@ extern "C" void hkLifoAllocator_slowBlockFree(void* tlsAllocator /* src: GUESS (
 
 // Pops the block off the thread's LIFO allocator if it is the most recent allocation; otherwise falls back.
 extern "C" void sub_14107abb0(Struct_14107abb0_block* block /* src: GUESS (medium) */) noexcept {
-    char* blockStart = (char*)block->unk00;  // src: GUESS (medium)
+    char* blockStart = (char*)block->blockStart;  // src: GUESS (medium)
     int blockSize = ((block->unk08 << 4) + 0x7F) & 0xFFFFFF80;  // src: GUESS (low)
     hkMemoryRouter* tlsAlloc = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     int alignedSize = (blockSize + 0xF) & 0xFFFFFFF0;  // src: GUESS (low)

@@ -126,7 +126,7 @@ namespace {
 // Struct_140d28220_v48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d28220_v48 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int functionRefCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d28220_v48) == 0x14, "Struct_140d28220_v48 layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_140d28220_v50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d28220_v50 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int prototypeRefCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d28220_v50) == 0x14, "Struct_140d28220_v50 layout");
 }
@@ -203,11 +203,11 @@ namespace {
 // Struct_140d28220_v39: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d28220_v39 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int objectRefCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
     unsigned long long unk20;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* protoHolder;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d28220_v39) == 0x38, "Struct_140d28220_v39 layout");
 }
@@ -387,10 +387,10 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                             if (unk30) {
                                 Struct_140d28220_v39* unk10 = unk30->unk10;
                                 if (unk10) {
-                                    int newRefCount = unk10->unk10 + 1;
+                                    int newRefCount = unk10->objectRefCount + 1;
                                     buffer[0] = 0;
                                     argRec.f28 = 0;
-                                    unk10->unk10 = newRefCount & 0x8FFFFFFF;
+                                    unk10->objectRefCount = newRefCount & 0x8FFFFFFF;
                                     argRec.f0 = (char*)*contextRef + 0x1F8;
                                     argRec.f8 = buffer;
                                     argRec.f10 = params->pWithStack;
@@ -402,7 +402,7 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                                     char* alloc = ((Struct_140d28220_v19*)(*contextRef))->unk520;
                                     GVClass_141a288b0* object = (GVClass_141a288b0*)(*(char*(__fastcall**)(char*, uint64_t, uint64_t))(*(uint64_t*)alloc + 0x50))(alloc, 0x98, 0);
                                     if (object) {
-                                        Struct_140d17660* protoHolder = (Struct_140d17660*)unk10->unk30;
+                                        Struct_140d17660* protoHolder = (Struct_140d17660*)unk10->protoHolder;
                                         long long unk78 = GASValue_ToObjectInterface((char*)buffer, (long long)self);
                                         GASObject_ctor_10ed0((char*)object, protoHolder->unk08);
                                         *(void**)object = vtbl_141a288b0;
@@ -438,9 +438,9 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                                     if ((scratchVal.c & 2) == 0) {
                                         Struct_140d28220_v48* releasedFunction = (Struct_140d28220_v48*)scratchVal.a;
                                         if (releasedFunction) {
-                                            int functionRefCount = releasedFunction->unk10;
+                                            int functionRefCount = releasedFunction->functionRefCount;
                                             if ((functionRefCount & 0x3FFFFFF) != 0) {
-                                                releasedFunction->unk10 = functionRefCount - 1;
+                                                releasedFunction->functionRefCount = functionRefCount - 1;
                                                 GRefCountBaseGC_323_ReleaseInternal((char*)releasedFunction);
                                             }
                                         }
@@ -449,18 +449,18 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                                     if ((scratchVal.c & 1) == 0) {
                                         Struct_140d28220_v50* prevProto = scratchVal.b;
                                         if (prevProto) {
-                                            int prototypeRefCount = prevProto->unk10;
+                                            int prototypeRefCount = prevProto->prototypeRefCount;
                                             if ((prototypeRefCount & 0x3FFFFFF) != 0) {
-                                                prevProto->unk10 = prototypeRefCount - 1;
+                                                prevProto->prototypeRefCount = prototypeRefCount - 1;
                                                 GRefCountBaseGC_323_ReleaseInternal((char*)prevProto);
                                             }
                                         }
                                     }
                                     scratchVal.b = 0;
                                     GASValue_dtor((char*)buffer);
-                                    int objectRefCount = unk10->unk10;
+                                    int objectRefCount = unk10->objectRefCount;
                                     if ((objectRefCount & 0x3FFFFFF) != 0) {
-                                        unk10->unk10 = objectRefCount - 1;
+                                        unk10->objectRefCount = objectRefCount - 1;
                                         GRefCountBaseGC_323_ReleaseInternal((char*)unk10);
                                     }
                                     if (object) {

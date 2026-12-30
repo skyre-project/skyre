@@ -20,7 +20,7 @@ namespace {
 // Struct_1405537e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405537e0_entry {
     unsigned char _pad_0[0x108];
-    void* unk108;  // 108
+    void* name;  // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405537e0_entry) == 0x110, "Struct_1405537e0_entry layout");
 }
@@ -117,7 +117,7 @@ bool IAnimationGraphManagerHolder::CreateAnimationGraphManager_1405537e0(void* s
         obj.p = nullptr;
         Struct_1405537e0_entry* entry = (Struct_1405537e0_entry*)&((Struct_1405537e0_entries_el*)src->entries)[(unsigned long long)i];  // src: GUESS (high)
         if (CallSlot<bool>(&IAnimationGraphManagerHolder_vtbl::ConstructAnimationGraph, ((Loader*)this), &obj)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            const char* name = (const char*)entry->unk108;  // src: GUESS (medium) -- entry name
+            const char* name = (const char*)entry->name;  // src: GUESS (medium) -- entry name
             const char* entryName = str_Empty_19;  // src: GUESS (medium) -- "" fallback
             if (name) entryName = name;
             if (BShkbAnimationGraph_InitImpl(obj.p, entryName, CallSlot<bool>(&IAnimationGraphManagerHolder_vtbl::LoadGraphAnimationsOnInit, ((Loader*)this)))) {  // class: GUESS (confidence: medium) (read, not recorded)

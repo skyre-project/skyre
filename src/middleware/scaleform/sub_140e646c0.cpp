@@ -166,7 +166,7 @@ struct Struct_140e646c0_ctx {
     unsigned char _pad_138[0x1D8];
     unsigned int unk310;  // 310
     unsigned char _pad_314[0x14];
-    void* unk328;  // 328
+    void* table;  // 328  src: GUESS (low)
     unsigned char _pad_330[0x78];
     unsigned int unk3A8;  // 3A8
     unsigned char _pad_3AC[0x14];
@@ -190,7 +190,7 @@ namespace {
 // Struct_140e646c0_o60: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e646c0_o60 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int stride;                 // 04  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140e646c0_o60) == 0x10, "Struct_140e646c0_o60 layout");
@@ -223,9 +223,9 @@ static_assert(sizeof(Struct_140e646c0_v54) == 0x20, "Struct_140e646c0_v54 layout
 namespace {
 // Struct_140e646c0_v55: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e646c0_v55 {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    void* batchData;                        // 00  src: GUESS (low)
+    unsigned long long batchCount;           // 08  src: GUESS (medium)
+    unsigned long long batchCapacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e646c0_v55) == 0x18, "Struct_140e646c0_v55 layout");
 }
@@ -413,13 +413,13 @@ L44:
             unsigned long long j = 0;
             unsigned long long n = esi;
             do {
-                char* tbl = (char*)ctx->unk328;
+                char* tbl = (char*)ctx->table;
                 unsigned int r9 = (unsigned int)j & 0x3ff;
                 float fx = meshSet->ScaleMultiplier;
                 char* r8 = ((char**)tbl)[(j >> 10)];
                 Struct_140e646c0_o60* o60 = (Struct_140e646c0_o60*)(*(char**)&meshSet->Vertices_pVertexDesc);
                 float fy = fx * ((Struct_140e26380_unk70_el*)r8)[r9].unk04;
-                unsigned int stride = o60->unk04;
+                unsigned int stride = o60->stride;
                 char* obj = (char*)o60->unk08;
                 fx = fx * ((Struct_140e26380_unk70_el*)r8)[r9].unk00;
                 unsigned int mul = stride * ebp;
@@ -575,8 +575,8 @@ L71: {
     }
     // LABEL_98: append the batch descriptor to the array at meshSet+0x80
     Struct_140e646c0_v55* batchList = (Struct_140e646c0_v55*)&meshSet->Shapes;
-    unsigned long long oldBatchCount = batchList->unk08;
-    unsigned long long batchCapacity = batchList->unk10;
+    unsigned long long oldBatchCount = batchList->batchCount;
+    unsigned long long batchCapacity = batchList->batchCapacity;
     unsigned long long newBatchCount = oldBatchCount + 1;
     if (newBatchCount >= oldBatchCount) {
         if (newBatchCount >= batchCapacity)
@@ -584,8 +584,8 @@ L71: {
     } else if (newBatchCount < (batchCapacity >> 1)) {
         GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve_67c30(batchList, batchList, newBatchCount);
     }
-    char* batchData = (char*)batchList->unk00;
-    batchList->unk08 = newBatchCount;
+    char* batchData = (char*)batchList->batchData;
+    batchList->batchCount = newBatchCount;
     *(V63*)(batchData + 0x14 * newBatchCount - 0x14) = batchDesc;
     *(unsigned int*)(batchData + 0x14 * newBatchCount - 4) = 0xffffffffu;
     void* mgr = GMemory_pGlobalHeap;

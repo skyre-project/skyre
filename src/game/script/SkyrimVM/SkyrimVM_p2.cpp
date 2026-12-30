@@ -86,7 +86,7 @@ struct Struct_1409dc4a0_vmBase {
     unsigned char _pad_0[0x1A8];
     void* unk1A8;  // 1A8
     unsigned char _pad_1B0[0x120];
-    unsigned char unk2D0[0x8];  // 2D0
+    unsigned char policy[0x8];  // 2D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409dc4a0_vmBase) == 0x2D8, "Struct_1409dc4a0_vmBase layout");
 }
@@ -143,7 +143,7 @@ namespace {
 struct Struct_1409d7080_cbData {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
+    void* payloadCb;                        // 18  src: GUESS (low)
     long long unk20;                    // 20
 };
 static_assert(sizeof(Struct_1409d7080_cbData) == 0x28, "Struct_1409d7080_cbData layout");
@@ -828,7 +828,7 @@ namespace {
 // Struct_1409e0990_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e0990_self {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* vmRef;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e0990_self) == 0x98, "Struct_1409e0990_self layout");
 }
@@ -962,14 +962,14 @@ bool SkyrimVM::SaveStackCallback(void* stream__p, void** callbackSlot /* src: GU
             BSScript__IVMSaveLoadInterface* ctx = (BSScript__IVMSaveLoadInterface*)((SkyrimVM*)((char*)this - 0x8))->saveLoadInterface;  // src: GUESS (medium) (context passed to save helper)
             long long* varPtr = &cbData->unk20;  // src: GUESS (medium) (optional variant payload)
             uint8_t flags;  // src: GUESS (medium) (bit 0: has payload, bit 1: has variant)
-            if (cbData->unk18) {
+            if (cbData->payloadCb) {
                 flags = (*varPtr != 0) ? 3 : 1;
             } else {
                 flags = (*varPtr != 0) ? 2 : 0;
             }
             res = WriteByte(stream, flags);
             if (res) {
-                REFREventCallbacks__IEventCallback* payloadCb = (REFREventCallbacks__IEventCallback*)cbData->unk18;  // src: GUESS (medium) (nested save callback)
+                REFREventCallbacks__IEventCallback* payloadCb = (REFREventCallbacks__IEventCallback*)cbData->payloadCb;  // src: GUESS (medium) (nested save callback)
                 if (payloadCb) {
                     res = payloadCb->Save(stream);
                 }
@@ -1036,7 +1036,7 @@ __int64 SkyrimVM::ProcessEvent(TESEquipEvent* evt__p) {
     TESForm* obj1 = TESForm_GetFormByNumericID(evt->originalRefr);
     char* targetObj = obj1 ? (char*)obj1->AsReference2() : nullptr;  // src: GUESS (medium)
 
-    char* policy = (char*)vmBase->unk2D0;  // src: GUESS (medium)
+    char* policy = (char*)vmBase->policy;  // src: GUESS (medium)
     void* handle1 = (void*)((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(evt->actor->formType, (void*)evt->actor);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
 
     TESForm* obj2 = TESForm_GetFormByNumericID(evt->baseObject);
@@ -1080,7 +1080,7 @@ __int64 SkyrimVM::ProcessEvent(TESEquipEvent* evt__p) {
         }
 
         if (targetObj) {
-            char* policy2 = (char*)vmBase->unk2D0;  // src: GUESS (medium)
+            char* policy2 = (char*)vmBase->policy;  // src: GUESS (medium)
             void* handle2 = (void*)((BSScript__IObjectHandlePolicy*)policy2)->GetHandleForObject(((Struct_1409dc4a0_targetObj*)targetObj)->unk1A, (void*)targetObj);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
             if (uid) {
                 void* relayVm = vmBase->unk1A8;  // src: GUESS (medium)
@@ -1573,11 +1573,11 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409e0990(void* ev__p) {
 
     TagScope_1409e0990 tag(0x14);
 
-    void* vmRef = self->unk90;
+    void* vmRef = self->vmRef;
     void* policy = (*(void* (**)(void*))(*(char**)vmRef + 0x168))(vmRef);
     void* handle = (*(void* (**)(void*, uint32_t))(*(char**)policy + 0x20))(policy, (*(unsigned char**)&g_pPlayer)[0x1a]);
 
-    void* vm = self->unk90;
+    void* vm = self->vmRef;
     AmiiboTouchArguments args(ev, vm);
 
     (*(void (**)(void*, void*, char**, AmiiboTouchArguments*))(*(char**)vm + 0x120))(

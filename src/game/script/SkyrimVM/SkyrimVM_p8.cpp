@@ -24,7 +24,7 @@ namespace {
 // Struct_1409e7bb0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e7bb0_cur {
     void* unk00;                        // 00
-    char* unk08;                        // 08
+    char* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e7bb0_cur) == 0x10, "Struct_1409e7bb0_cur layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1409e7bb0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e7bb0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e7bb0_node) == 0x10, "Struct_1409e7bb0_node layout");
 }
@@ -537,7 +537,7 @@ bool SkyrimVM::sub_1409e7bb0(void* stream__p, BSTCommonLLMessageQueue* list /* s
     _mm_mfence();
     Struct_1409e7bb0_node* node = (Struct_1409e7bb0_node*)list->head;  // src: GUESS (medium)
     for (; node; ++nodeCount)
-        node = (Struct_1409e7bb0_node*)node->unk08;
+        node = (Struct_1409e7bb0_node*)node->next;
     _mm_mfence();
     _InterlockedCompareExchange((volatile long*)&list->lock, 0, 1);
     unsigned int count = nodeCount;  // src: GUESS (medium)
@@ -567,7 +567,7 @@ bool SkyrimVM::sub_1409e7bb0(void* stream__p, BSTCommonLLMessageQueue* list /* s
     if (cur) {
         success = true;
         while (((SkyrimScript__DelayFunctor*)cur->unk00)->SaveImpl(stream)) {
-            cur = (Struct_1409e7bb0_cur*)cur->unk08;
+            cur = (Struct_1409e7bb0_cur*)cur->next;
             if (!cur)
                 goto done;
         }

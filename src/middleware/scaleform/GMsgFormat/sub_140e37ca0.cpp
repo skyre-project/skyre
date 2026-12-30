@@ -6,7 +6,7 @@
 namespace {
 // Struct_140e37ca0_pool: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e37ca0_pool {
-    void* unk00;  // 00
+    void* allocator;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x208];
     unsigned long long unk210;  // 210
 };
@@ -24,7 +24,7 @@ extern "C" int sub_140e37ca0(Struct_140e37ca0* self, unsigned int* valuePtr /* s
         do {
             char* record;  // src: GUESS (medium) (0x60-byte allocation result)
             if (pool->unk210 < 0x60u) {
-                void* allocator = pool->unk00;  // src: GUESS (medium) (vtable-allocator object)
+                void* allocator = pool->allocator;  // src: GUESS (medium) (vtable-allocator object)
                 if (!allocator)
                     allocator = GMemory_pGlobalHeap;
                 record = (char*)(*(void* (**)(void*, unsigned int, unsigned int))(*(char**)allocator + 0x48))(allocator, 0x60, 8);

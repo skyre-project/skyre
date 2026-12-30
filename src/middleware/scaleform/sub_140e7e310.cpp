@@ -26,7 +26,7 @@ namespace {
 // Struct_140e7e310_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e7e310_found {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int offset;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e7e310_found) == 0x10, "Struct_140e7e310_found layout");
 }
@@ -290,7 +290,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
                                         if ((uint64_t)pos < b->size) {
                                             b->size = pos;
                                         }
-                                        GFxPathDataEncoder_GArrayPagedLH_POD_WriteUInt30(streamPtr, (found->unk0C * 2) | 1);
+                                        GFxPathDataEncoder_GArrayPagedLH_POD_WriteUInt30(streamPtr, (found->offset * 2) | 1);
                                         goto next_contour;
                                     }
                                 }
@@ -370,7 +370,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
                                     if ((uint64_t)startPos < b->size) {
                                         b->size = startPos;
                                     }
-                                    rec.offset = found->unk0C;
+                                    rec.offset = found->offset;
                                     goto finish;
                                 }
                             }

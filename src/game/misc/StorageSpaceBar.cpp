@@ -46,7 +46,7 @@ struct Struct_1415f2ee0_rectA {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
-    float unk14;                        // 14
+    float barWidth;                        // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -194,7 +194,7 @@ long long StorageSpaceBar::Update(float dt) {
     ev.c = barWidth;
     ev.d = kFloat_140;
     if (rectA->unk00 == (void*)UI_image3_vftable) {
-        rectA->unk14 = barWidth;
+        rectA->barWidth = barWidth;
         rectA->unk0C = 0u;
         rectA->unk10 = 0x42a00000u;
         rectA->unk18 = 0x430c0000u;

@@ -8,7 +8,7 @@ namespace {
 // Struct_140d405a0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d405a0_v5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d405a0_v5) == 0x10, "Struct_140d405a0_v5 layout");
@@ -30,9 +30,9 @@ extern "C" void** sub_140d405a0(void** pointer /* src: GUESS (low) */, void** ou
     if (object) {
         Struct_140d405a0_v5* unk08 = (Struct_140d405a0_v5*)object->unk08;
         if (unk08) {
-            int newRefCount = unk08->unk08 + 1;
+            int newRefCount = unk08->refCount + 1;
             *out = unk08;
-            unk08->unk08 = newRefCount;
+            unk08->refCount = newRefCount;
             return out;
         }
         if (--object->unk00 == 0) {

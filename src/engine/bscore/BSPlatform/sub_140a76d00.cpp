@@ -12,7 +12,7 @@ struct Struct_140a76d00_entry {
     unsigned char _pad_0[0x48];
     unsigned int unk48;  // 48
     unsigned char _pad_4C[0x4];
-    void* unk50;  // 50
+    void* entryName;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a76d00_entry) == 0x58, "Struct_140a76d00_entry layout");
 }
@@ -37,8 +37,8 @@ extern "C" Struct_140a68fd0* sub_140a76d00(Struct_140a76d00_key* key /* src: GUE
             const char* entryName = str_Empty_19;  // src: GUESS (medium) (default empty name)
             const char* keyName = str_Empty_19;  // src: GUESS (medium) (default empty name)
             Struct_140a76d00_entry* entry = (Struct_140a76d00_entry*)((long long*)entries->data)[(unsigned long long)idx];  // src: GUESS (medium) (current entry pointer)
-            if (entry->unk50)
-                entryName = (const char*)entry->unk50;
+            if (entry->entryName)
+                entryName = (const char*)entry->entryName;
             long long keyNamePtr = (long long)key->unk08;  // src: GUESS (medium) (key name pointer)
             if (keyNamePtr)
                 keyName = (const char*)key->unk08;

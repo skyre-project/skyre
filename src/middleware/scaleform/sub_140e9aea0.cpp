@@ -43,7 +43,7 @@ struct Struct_140e9aea0_p {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;  // 08
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* chunks;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9aea0_p) == 0x20, "Struct_140e9aea0_p layout");
 }
@@ -51,7 +51,7 @@ extern "C" void GArrayPagedBase_allocatePage_9ae00(void* a, unsigned long long b
 
 extern "C" unsigned int sub_140e9aea0(unsigned int* object /* src: GUESS (low) */, unsigned int vertex /* src: GUESS (low) */, unsigned int next /* src: GUESS (low) */, unsigned int afterNext /* src: GUESS (low) */) {
     Struct_140e9aea0_p* p = (Struct_140e9aea0_p*)object;
-    char** chunks = (char**)p->unk18;
+    char** chunks = (char**)p->chunks;
     char* vertexPage = chunks[vertex >> 8];
     unsigned int vertexFlags = *(unsigned int*)(vertexPage + 12 * (unsigned long long)(unsigned char)vertex + 8);
     if ((int)vertexFlags >= 0)
@@ -95,7 +95,7 @@ extern "C" unsigned int sub_140e9aea0(unsigned int* object /* src: GUESS (low) *
         vertexCount = *(unsigned long long*)object;
     }
     unsigned long long wordOffset = 3 * (unsigned long long)(unsigned char)vertexCount;
-    char* newVertexPage = ((char**)p->unk18)[pageIndex];
+    char* newVertexPage = ((char**)p->chunks)[pageIndex];
     ((Struct_140e9aea0_newVertexPage*)(&((unsigned int*)newVertexPage)[wordOffset]))->unk00 = vertexPosition;
     ((Struct_140e9aea0_newVertexPage*)(&((unsigned int*)newVertexPage)[wordOffset]))->unk08 = newFlags;
     ++*(unsigned long long*)object;

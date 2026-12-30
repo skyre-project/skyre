@@ -15,7 +15,7 @@ namespace {
 // Struct_140c41140_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c41140_p {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* constraintData;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c41140_p) == 0x20, "Struct_140c41140_p layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140c41140(Struct_140c41140_a1* pairs /* src: GUESS (medium) 
         long long r14 = 0;
         do {
             Struct_140c41140_p* p = (Struct_140c41140_p*)*(char**)((char*)*(char**)pairs + r14);
-            Struct_140c41140_v7* constraintData = (Struct_140c41140_v7*)p->unk18;
+            Struct_140c41140_v7* constraintData = (Struct_140c41140_v7*)p->constraintData;
             int r = ((hkpConstraintData*)constraintData)->getType();
             if (r == 2) {
                 constraintData->unkEC = ((int*)(*indexBuf))[ebx];

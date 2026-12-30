@@ -35,8 +35,8 @@ namespace {
 // Struct_140c89840_shapeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c89840_shapeA {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* rays;                        // 20  src: GUESS (low)
+    int numRays;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     float unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -115,12 +115,12 @@ extern "C" void sub_140c89840(hkpMultiRayConvexAgent* agent /* src: GUESS (low) 
     __m128 transform[4];
     hkTransform_setMulInverseMul_a4460(transform, (const __m128*)bodyB->motion, (const __m128*)bodyA->motion);
 
-    int64_t numRays = shapeA->unk28;
+    int64_t numRays = shapeA->numRays;
     RayCastInput rayIn;
     rayIn.enableInsideHits = 0;
     rayIn.filterInfo = 0;
 
-    __m128* rays = (__m128*)shapeA->unk20;
+    __m128* rays = (__m128*)shapeA->rays;
     int64_t idx = 0;
     if (numRays > 0) {
         __m128** outPtr = outPtrs;

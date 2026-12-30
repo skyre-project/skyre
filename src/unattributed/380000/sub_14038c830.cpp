@@ -7,7 +7,7 @@ struct Struct_14038c830_self {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
+    long long bucketHead;                    // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -20,10 +20,10 @@ extern "C" long long sub_14038c830(Struct_14038c830_self* self /* src: GUESS (hi
     long long result;  // src: GUESS (medium)
     if (self->unk08) {
         do {
-            for (result = self->unk10;
+            for (result = self->bucketHead;
                  *(long long*)(result + (size_t)bucketIndex * 8);
-                 result = self->unk10) {
-                char* bucketHead = (char*)self->unk10;  // src: GUESS (medium)
+                 result = self->bucketHead) {
+                char* bucketHead = (char*)self->bucketHead;  // src: GUESS (medium)
                 s64* node = *(long long**)(bucketHead + (size_t)bucketIndex * 8);  // src: GUESS (medium)
                 *(long long*)(bucketHead + (size_t)bucketIndex * 8) = *node;
                 (*(void (**)(char*, long long*))(*(char**)self + 0x20))((char*)self, node);

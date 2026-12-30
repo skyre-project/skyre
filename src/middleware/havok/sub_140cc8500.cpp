@@ -9,7 +9,7 @@ namespace {
 // Struct_140cc8500_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc8500_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* mate;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc8500_cur) == 0x10, "Struct_140cc8500_cur layout");
 }
@@ -20,7 +20,7 @@ struct Struct_140cc8500_a1 {
     unsigned char _pad_0[0x8];
     int unk08;                          // 08
     int unk0C;                          // 0C
-    int unk10;                          // 10
+    int next;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x3C];
     unsigned char unk50[0xD90];         // 50  src: SHAPE (embedded object: address only)
     unsigned char unkDE0[0x394];        // DE0  src: SHAPE (embedded object: address only)
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140cc8500_g) == 0x48, "Struct_140cc8500_g layout");
 namespace {
 // Struct_140cc8500_edge: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc8500_edge {
-    void* unk00;                        // 00
+    void* vertA;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -53,15 +53,15 @@ namespace {
 // Struct_140cc8500_f: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc8500_f {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* vertB;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* edge;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* vertA;                        // 30  src: GUESS (low)
     void* unk38;                        // 38
     unsigned char _pad_40[0x8];
     void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* added;                        // 50  src: GUESS (low)
     void* unk58;                        // 58
     void* unk60;                        // 60
     void* unk68;                        // 68
@@ -119,7 +119,7 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
         } while (cnt != 0);
     }
     if (cnt > 0) {
-        int next = polytope->unk10;
+        int next = polytope->next;
         int64_t* dst = &buf[got];
         unsigned c = cnt;
         do {
@@ -127,7 +127,7 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
             ++next;
             *dst++ = node + (int64_t)polytope;
         } while (--c);
-        polytope->unk10 = next;
+        polytope->next = next;
     }
     Struct_140cc8500_cur* cur = (Struct_140cc8500_cur*)startEdge;
     if ((int)n > 0) {
@@ -138,20 +138,20 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
             Struct_140cc8500_f* f = (Struct_140cc8500_f*)buf[i];
             Struct_140cc8500_g* g = (Struct_140cc8500_g*)((nxt >= (int)n) ? (char*)first : (char*)buf[i + 1]);
             f->unk28 = f;
-            f->unk18 = &f->unk30;
-            f->unk38 = &f->unk50;
-            f->unk58 = &f->unk10;
+            f->unk18 = &f->vertA;
+            f->unk38 = &f->added;
+            f->unk58 = &f->vertB;
             f->unk48 = f;
             f->unk68 = f;
             Struct_140cc8500_edge* edge = (Struct_140cc8500_edge*)cur;
-            char* vertA = (char*)edge->unk00;
+            char* vertA = (char*)edge->vertA;
             char* vertB = *(char**)edge->unk08;
-            f->unk30 = vertA;
-            f->unk50 = added;
-            f->unk10 = vertB;
-            edge->unk10 = &f->unk10;
-            f->unk20 = edge;
-            g->unk40 = (char*)&f->unk50;
+            f->vertA = vertA;
+            f->added = added;
+            f->vertB = vertB;
+            edge->unk10 = &f->vertB;
+            f->edge = edge;
+            g->unk40 = (char*)&f->added;
             f->unk60 = &g->unk30;
             __m128 startPt = *(__m128*)vertA;
             __m128 endPt = *(__m128*)vertB;
@@ -174,7 +174,7 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
             __m128 pd = _mm_mul_ps(endPt, nrm);
             f->unk70 = sum3(pd);
             *(__m128*)f = nrm;
-            char* mate = cur->unk08;
+            char* mate = cur->mate;
             Struct_140cc8500_mhalf* mhalf = (Struct_140cc8500_mhalf*)*(char**)mate;
             cur = (Struct_140cc8500_cur*)mhalf->unk30;
             mhalf->unk30 = 0;
@@ -184,13 +184,13 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
     }
 cleanup: {
     int k = 0;
-    if (polytope->unk10 > 0) {
+    if (polytope->next > 0) {
         int* p = (int*)&polytope->unk1174;
         do {
             *p = 0;
             p += 0x20;
             ++k;
-        } while (k < polytope->unk10);
+        } while (k < polytope->next);
     }
     k = 0;
     if (polytope->unk08 > 0) {

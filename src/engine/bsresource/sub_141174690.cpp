@@ -26,7 +26,7 @@ namespace {
 // Struct_141174690_buckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141174690_buckets {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int bucketIndex;  // C0  src: GUESS (low)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_141174690_buckets) == 0xC8, "Struct_141174690_buckets layout");
@@ -80,11 +80,11 @@ __forceinline bool PopAllFromBucket(BucketQueue* bucket, QueueNode*& outHead /* 
 }  // namespace
 
 extern "C" void sub_141174690(Struct_141174690_buckets* buckets /* src: GUESS (medium) */, DispatcherCtx* ctx /* src: GUESS (medium) */) {
-    _m_prefetchw(&buckets->unkC0);
+    _m_prefetchw(&buckets->bucketIndex);
     uint32_t bucketIdx;  // src: GUESS (medium) round-robin index, wraps at 8
     do {
-        bucketIdx = buckets->unkC0;
-    } while (bucketIdx != (uint32_t)_InterlockedCompareExchange((volatile long*)&buckets->unkC0, (bucketIdx + 1) & 7, bucketIdx));
+        bucketIdx = buckets->bucketIndex;
+    } while (bucketIdx != (uint32_t)_InterlockedCompareExchange((volatile long*)&buckets->bucketIndex, (bucketIdx + 1) & 7, bucketIdx));
 
     QueueNode* list = nullptr;  // src: GUESS (medium) merged list being sorted
     QueueNode** tail = nullptr;  // src: GUESS (medium) tail of the first popped batch

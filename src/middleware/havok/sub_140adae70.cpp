@@ -19,7 +19,7 @@ namespace {
 // Struct_140adae70_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140adae70_v8 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -45,7 +45,7 @@ struct Struct_140adae70_a3 {
     unsigned char _pad_38[0x20];
     long long unk58;  // 58
     unsigned char _pad_60[0x20];
-    long long unk80;  // 80
+    long long eventQueue;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140adae70_a3) == 0x88, "Struct_140adae70_a3 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140adae70_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140adae70_v15 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -76,11 +76,11 @@ extern "C" void* sub_140adae70(float deltaTime, long long context, Struct_140ada
     if ((unsigned long long)unk08 < Value->unk18) {
         unk08->unk00 = str_TthkbWorldUpdateCharacter;
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
     char* unk58 = (char*)character->unk58;
-    char* eventQueue = (char*)character->unk80;
+    char* eventQueue = (char*)character->eventQueue;
     if (world)
         hkbWorld_notifyListenersOfEvents(world, character, eventQueue, false);
     hkbBehaviorGraph_handleEvents((long long)unk58, context, (long long*)eventQueue);
@@ -94,12 +94,12 @@ extern "C" void* sub_140adae70(float deltaTime, long long context, Struct_140ada
         hkbRagdollDriver_preGenerate(unk30);
     Struct_140adae70_v15* monitorStream = (Struct_140adae70_v15*)TlsGetValue(hkMonitorStream_m_instance);
     void* result = monitorStream;
-    Struct_140adae70_v16* monitorEntry = (Struct_140adae70_v16*)monitorStream->unk08;
+    Struct_140adae70_v16* monitorEntry = (Struct_140adae70_v16*)monitorStream->monitorEntry;
     if ((unsigned long long)monitorEntry < monitorStream->unk18) {
         monitorEntry->unk00 = str_Et;
         result = (void*)__rdtsc();
         monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
-        monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return result;
 }

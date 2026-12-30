@@ -8,17 +8,17 @@ namespace {
 struct Struct_140e9acc0_a1 {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    unsigned long long capacity;           // 10  src: GUESS (low)
+    void* pageArray;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9acc0_a1) == 0x20, "Struct_140e9acc0_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e9acc0(Struct_140e9acc0_a1* container /* src: GUESS (medium) */, unsigned long long page /* src: GUESS (medium) */) {
-    unsigned long long cap = container->unk10;
+    unsigned long long cap = container->capacity;
     if (page >= cap) {
-        void* p = container->unk18;
+        void* p = container->pageArray;
         GMemoryHeap* mm = GMemory_pGlobalHeap;
         long long pageArray;
         if (p) {
@@ -27,13 +27,13 @@ extern "C" long long sub_140e9acc0(Struct_140e9acc0_a1* container /* src: GUESS 
             int statId = 0x88;
             pageArray = (long long)mm->vtbl->AllocAutoHeap_E(mm, container, 0x200, &statId);
         }
-        *(long long*)&container->unk18 = pageArray;
-        container->unk10 += 0x40;
+        *(long long*)&container->pageArray = pageArray;
+        container->capacity += 0x40;
     }
     int statId = 0x88;
     GMemoryHeap* mm2 = GMemory_pGlobalHeap;
     long long result = (long long)mm2->vtbl->AllocAutoHeap_E(mm2, container, 0x3C00, &statId);
-    ((long long*)container->unk18)[page] = result;
+    ((long long*)container->pageArray)[page] = result;
     ++container->unk08;
     return result;
 }

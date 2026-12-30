@@ -26,7 +26,7 @@ namespace {
 // Struct_1409cb6b0_tableHeader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cb6b0_tableHeader {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int slotEntryCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cb6b0_tableHeader) == 0x14, "Struct_1409cb6b0_tableHeader layout");
 }
@@ -36,7 +36,7 @@ namespace {
 struct Struct_1409cb6b0_entryPtr {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* notifyTarget;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cb6b0_entryPtr) == 0x10, "Struct_1409cb6b0_entryPtr layout");
 }
@@ -50,7 +50,7 @@ struct Struct_1409cb6b0_node {
     unsigned int unk00;                 // 00
     char unk04;                         // 04
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cb6b0_node) == 0x10, "Struct_1409cb6b0_node layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_1409cb6b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409cb6b0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* slotEntries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0xC];
@@ -68,8 +68,8 @@ struct Struct_1409cb6b0_self {
     unsigned char _pad_30[0x8];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* bucketArray;                        // 48  src: GUESS (low)
+    unsigned int count;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1409cb6b0_self) == 0x58, "Struct_1409cb6b0_self layout");
@@ -92,40 +92,40 @@ extern "C" long long sub_1409cb6b0(Struct_1409cb6b0_self* self /* src: GUESS (me
     Variant notifyArgs;  // src: GUESS (medium) -- argument block for the per-entry notify call
     long long prevCount = 0;  // src: GUESS (medium) -- count before decrement, returned
     BSCRC32_CRC_4Bytes(&hash, key);
-    char* bucketArray = (char*)self->unk48;  // src: GUESS (medium) -- bucket array
+    char* bucketArray = (char*)self->bucketArray;  // src: GUESS (medium) -- bucket array
     if (bucketArray) {
         Struct_1409cb6b0_node* node = &((Struct_1409cb6b0_node*)bucketArray)[(hash & (unsigned long long)(self->unk2C - 1))];
-        bool atEnd = node->unk08 == nullptr;  // src: GUESS (low) -- chain end flag
+        bool atEnd = node->next == nullptr;  // src: GUESS (low) -- chain end flag
         for (; !atEnd; atEnd = ((char*)node == (char*)self->unk38)) {
             if (node->unk00 == keyValue) {
                 if (!node->unk04) {
                     eraseNeeded = 1;
                     BSTScatterTable_Insert_c5ad0(&self->unk28, &keyCopy, &eraseNeeded, (void**)&eraseOut);
-                    prevCount = self->unk50;
+                    prevCount = self->count;
                     if ((unsigned)prevCount) {
                         prevCount = (unsigned)(prevCount - 1);
-                        self->unk50 = prevCount;
+                        self->count = prevCount;
                     }
                 }
                 break;
             }
-            node = (Struct_1409cb6b0_node*)node->unk08;
+            node = (Struct_1409cb6b0_node*)node->next;
         }
     }
-    if (!self->unk50) {
+    if (!self->count) {
         // Notify every remaining entry, then release the table.
         for (unsigned int index = 0; index < self->unk18; ++index) {
-            Struct_1409cb6b0_entryPtr* entryPtr = &((Struct_1409cb6b0_entryPtr*)self->unk08)[index];  // src: GUESS (medium)
-            BSScript__IVirtualMachine* notifyTarget = (BSScript__IVirtualMachine*)entryPtr->unk08;  // src: GUESS (medium) -- object with virtual notify
+            Struct_1409cb6b0_entryPtr* entryPtr = &((Struct_1409cb6b0_entryPtr*)self->slotEntries)[index];  // src: GUESS (medium)
+            BSScript__IVirtualMachine* notifyTarget = (BSScript__IVirtualMachine*)entryPtr->notifyTarget;  // src: GUESS (medium) -- object with virtual notify
             notifyArgs.w[0] = 5;
             notifyArgs.w[1] = 1;
             notifyTarget->ReturnFromLatent(entryPtr->unk00, &notifyArgs);
             BSScript_Variable_Cleanup(&notifyArgs);
         }
-        Struct_1409cb6b0_tableHeader* tableHeader = (Struct_1409cb6b0_tableHeader*)&self->unk08;  // src: GUESS (medium) -- table header
-        Struct_1409cb6b0_slotEntries* slotEntries = (Struct_1409cb6b0_slotEntries*)self->unk08;  // src: GUESS (medium) -- slot array
+        Struct_1409cb6b0_tableHeader* tableHeader = (Struct_1409cb6b0_tableHeader*)&self->slotEntries;  // src: GUESS (medium) -- table header
+        Struct_1409cb6b0_slotEntries* slotEntries = (Struct_1409cb6b0_slotEntries*)self->slotEntries;  // src: GUESS (medium) -- slot array
         if (slotEntries) {
-            unsigned int slotEntryCount = tableHeader->unk10;  // src: GUESS (medium)
+            unsigned int slotEntryCount = tableHeader->slotEntryCount;  // src: GUESS (medium)
             if (slotEntryCount) {
                 char* slotCursor = (char*)&slotEntries->unk08;  // src: GUESS (medium)
                 unsigned int slotsLeft = slotEntryCount;  // src: GUESS (medium)
@@ -140,7 +140,7 @@ extern "C" long long sub_1409cb6b0(Struct_1409cb6b0_self* self /* src: GUESS (me
                 } while (slotsLeft);
             }
             BSTArrayHeapAllocator_Deallocate((void**)tableHeader);
-            tableHeader->unk10 = 0;
+            tableHeader->slotEntryCount = 0;
         }
     }
     return prevCount;  // src: GUESS (low)

@@ -51,7 +51,7 @@ namespace {
 // Struct_140f5e300_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5e300_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140f5e300_rtti* unk08;  // 08
+    Struct_140f5e300_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5e300_rtti) == 0x10, "Struct_140f5e300_rtti layout");
 }
@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140f5e300_rtti) == 0x10, "Struct_140f5e300_rtti layo
 namespace {
 // Struct_140f5e550_entryBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5e550_entryBlock {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f5e550_entryBlock) == 0x10, "Struct_140f5e550_entryBlock layout");
@@ -76,7 +76,7 @@ namespace {
 // Struct_140f5de40_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5de40_t {
     unsigned char _pad_0[0x10];
-    Struct_140f5de40_entryName* unk10;  // 10
+    Struct_140f5de40_entryName* entryName;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f5de40_t) == 0x18, "Struct_140f5de40_t layout");
 }
@@ -109,7 +109,7 @@ namespace {
 struct Struct_140f5e350_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    Struct_140f5e350_node* unk10;       // 10
+    Struct_140f5e350_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5e350_node) == 0x18, "Struct_140f5e350_node layout");
 }
@@ -397,7 +397,7 @@ unsigned short NiMultiTargetTransformController::GetInterpolatorIndex(const char
     for (;;) {
         Struct_140f5de40_t* t = (Struct_140f5de40_t*)targetTable[index];  // src: GUESS (low)
         if (t) {
-            entryName = (unsigned char*)t->unk10;
+            entryName = (unsigned char*)t->entryName;
             offset = pcID - (char*)entryName;
             do {
                 cur = entryName[offset];
@@ -508,7 +508,7 @@ bool NiMultiTargetTransformController::TargetIsRequiredType() {
     if (!rtti)
         return 0;
     while ((char*)rtti != NiAVObject_ms_RTTI) {
-        rtti = rtti->unk08;  // src: GUESS (low) (parent RTTI pointer at +8)
+        rtti = rtti->next;  // src: GUESS (low) (parent RTTI pointer at +8)
         if (!rtti)
             return 0;
     }
@@ -530,9 +530,9 @@ long long NiMultiTargetTransformController::ProcessClone(NiCloningProcess* kClon
     unsigned long long buckets = (unsigned long long)cloneMap->cloneMap.entries;  // src: GUESS (medium) (clone map bucket array)
     if (buckets) {
         Struct_140f5e350_node* node = &((Struct_140f5e350_node*)buckets)[(hash1 & (unsigned)(cloneMap->cloneMap.capacity - 1))];
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = node->unk10;
+                node = node->next;
                 if ((unsigned long long*)node == (unsigned long long*)cloneMap->cloneMap.sentinel)
                     goto LABEL_7;
             }
@@ -552,9 +552,9 @@ LABEL_7:
             unsigned long long buckets2 = (unsigned long long)cloneMap->cloneMap.entries;
             if (buckets2) {
                 Struct_140f5e350_node* node2 = &((Struct_140f5e350_node*)buckets2)[(hash2 & (unsigned)(cloneMap->cloneMap.capacity - 1))];
-                if (node2->unk10) {
+                if (node2->next) {
                     while (node2->unk00 != srcObj) {
-                        node2 = node2->unk10;
+                        node2 = node2->next;
                         if ((unsigned long long*)node2 == (unsigned long long*)cloneMap->cloneMap.sentinel)
                             goto LABEL_15;
                     }
@@ -591,7 +591,7 @@ void NiMultiTargetTransformController::AllocateStorage(unsigned short numInterps
         unsigned long long byteOffset = 0;  // src: GUESS (medium)
         NiBlendTransformInterpolator* entries;  // src: GUESS (medium)
         if (entryBlock) {
-            entryBlock->unk00 = count;
+            entryBlock->count = count;
             entries = (NiBlendTransformInterpolator*)&entryBlock->unk08;
             EHVectorConstructorIterator(entries, 0x48, count, NiBlendTransformInterpolator_ctor_67ea0, NiBlendInterpolator_dtor_5e730);
         } else {

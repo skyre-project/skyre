@@ -20,7 +20,7 @@ struct Struct_140c22d10_a1 {
     unsigned char _pad_3[0x1];
     unsigned char unk04;  // 04
     unsigned char _pad_5[0x3];
-    float unk08;                        // 08
+    float limit;                        // 08  src: GUESS (low)
     float unk0C;                        // 0C
 };
 static_assert(sizeof(Struct_140c22d10_a1) == 0x10, "Struct_140c22d10_a1 layout");
@@ -112,7 +112,7 @@ extern "C" __m128* sub_140c22d10(
         __m128 nrA = _mm_mul_ps(_mm_sub_ps(_mm_add_ps(rA, rA), _mm_mul_ps(_mm_mul_ps(rA, pA), rA)), _mm_shuffle_ps(bA3, bA3, 0xFF));
         __m128 nrB = _mm_mul_ps(_mm_sub_ps(_mm_add_ps(rB, rB), _mm_mul_ps(_mm_mul_ps(rB, pB), rB)), _mm_shuffle_ps(bB3, bB3, 0xFF));
 
-        __m128 c8 = _mm_set_ss(config->unk08);
+        __m128 c8 = _mm_set_ss(config->limit);
         c8 = _mm_shuffle_ps(c8, c8, 0);
 
         __m128 f50 = _mm_set_ss(jacobian[5].m128_f32[0] * jacobian[0].m128_f32[2]);
@@ -171,7 +171,7 @@ extern "C" __m128* sub_140c22d10(
         __m128 colA1 = _mm_shuffle_ps(_mm_movehl_ps(colA0, a45_lo), dirB, 0xD4);
 
         __m128* out = *outCursor;
-        float limit = config->unk08;
+        float limit = config->limit;
 
         __m128 scale = _mm_set_ss(str_Empty_11[idx4] / jacobian[2].m128_f32[0]);
         scale = _mm_shuffle_ps(scale, scale, 0);

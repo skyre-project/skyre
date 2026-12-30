@@ -62,7 +62,7 @@ namespace {
 // Struct_140ffe540_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ffe540_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140ffe540_rtti* unk08;  // 08
+    Struct_140ffe540_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ffe540_rtti) == 0x10, "Struct_140ffe540_rtti layout");
 }
@@ -75,7 +75,7 @@ namespace {
 struct Struct_140ffd9f0_entry {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ffd9f0_entry) == 0x18, "Struct_140ffd9f0_entry layout");
 }
@@ -916,7 +916,7 @@ __int64 BSProceduralLightningController::ProcessClone(NiCloningProcess* arClonin
     if (bucketTable) {
         result = 3LL * (key & (unsigned)(arCloning->cloneMap.capacity - 1));
         Struct_140ffd9f0_entry* entry = ARRAY_ELEMENT(Struct_140ffd9f0_entry, bucketTable, (key & (unsigned)(arCloning->cloneMap.capacity - 1)));  // src: GUESS (medium) bucket entry
-        for (bool atEnd = entry->unk10 == 0; !atEnd; atEnd = ((char*)entry == (char*)arCloning->cloneMap.sentinel)) {  // src: GUESS (low) chain end flag
+        for (bool atEnd = entry->next == 0; !atEnd; atEnd = ((char*)entry == (char*)arCloning->cloneMap.sentinel)) {  // src: GUESS (low) chain end flag
             if ((char*)entry->unk00 == (char*)this) {
                 BSProceduralLightningController* node = (BSProceduralLightningController*)entry->unk08;  // src: GUESS (medium) matched node
                 if (node) {
@@ -957,7 +957,7 @@ __int64 BSProceduralLightningController::ProcessClone(NiCloningProcess* arClonin
                 }
                 return result;
             }
-            entry = (Struct_140ffd9f0_entry*)entry->unk10;
+            entry = (Struct_140ffd9f0_entry*)entry->next;
         }
     }
     result = 0;
@@ -992,7 +992,7 @@ bool BSProceduralLightningController::InterpolatorIsCorrectType(NiInterpolator* 
         return 0;
     // walk the RTTI parent chain looking for the target type
     while ((char*)rtti != NiFloatInterpolator_ms_RTTI) {
-        rtti = rtti->unk08;
+        rtti = rtti->next;
         if (!rtti)
             return 0;
     }

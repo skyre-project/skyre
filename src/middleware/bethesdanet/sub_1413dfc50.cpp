@@ -21,7 +21,7 @@ struct Struct_1413dfc50_self {
     void* unk240;                       // 240
     unsigned char _pad_248[0x400];
     unsigned char unk648[0x17E0];       // 648  src: SHAPE (embedded object: address only)
-    void* unk1E28;                      // 1E28
+    void* text;                      // 1E28  src: GUESS (low)
     void* context;                      // 1E30
 };
 static_assert(sizeof(Struct_1413dfc50_self) == 0x1E38, "Struct_1413dfc50_self layout");
@@ -44,7 +44,7 @@ extern "C" void* sub_1413dfc50(Struct_1413dfc50_self* self, void* vt, unsigned i
     self->unk238 = 0;
     self->unk240 = 0;
     bnet_JsonDocument_ctor(&self->unk648, text, length, seed);
-    self->unk1E28 = text;
+    self->text = text;
     self->context = length;
     bnet_HttpResponse_SetStatusClass(self, a3);
     bnet_HttpResponse_ParseHeaders(self, a4);

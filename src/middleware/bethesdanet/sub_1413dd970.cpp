@@ -8,8 +8,8 @@ namespace {
 // Struct_1413dd970_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413dd970_a1 {
     unsigned char _pad_0[0x38];
-    long long unk38;                    // 38
-    unsigned long long unk40;           // 40
+    long long buffer;                    // 38  src: GUESS (low)
+    unsigned long long byteCount;           // 40  src: GUESS (low)
     unsigned long long unk48;           // 48
     unsigned char _pad_50[0x8];
     unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
@@ -58,8 +58,8 @@ extern "C" long long sub_1413dd970(Struct_1413dd970_a1* self /* src: GUESS (medi
                 bnet_ReportLog_bdk_network_f81e0(0, str_WritingChunkWritingOfBytesRemaining, secondName, byteCount, unk48);
             }
         }
-        self->unk38 = buffer;
-        self->unk40 = byteCount;
+        self->buffer = buffer;
+        self->byteCount = byteCount;
         result = (*(long long (**)(void*))(*(char**)request + 0x50))(request);
     }
     return result;

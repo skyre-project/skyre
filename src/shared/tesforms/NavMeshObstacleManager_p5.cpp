@@ -30,7 +30,7 @@ namespace {
 // Struct_1404d08b0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d08b0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1404d08b0_rtti* unk08;  // 08
+    Struct_1404d08b0_rtti* next;  // 08  src: GUESS (medium)
 };
 }
 extern "C" char DAT_143337690[];
@@ -54,7 +54,7 @@ char NavMeshObstacleManager::FindFirstObstacleFor3D(NiAVObject* self_1404d08b0, 
         char found = 0;  // src: GUESS (medium) RTTI match flag
         if (rtti) {
             while ((char*)rtti != fBS2HkScaleSC) {
-                rtti = rtti->unk08;
+                rtti = rtti->next;
                 if (!rtti)
                     goto LABEL_5;
             }

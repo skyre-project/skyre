@@ -16,7 +16,7 @@ struct MemoryManager;
 namespace {
 // Struct_140f88980_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f88980_mem {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f88980_mem) == 0x10, "Struct_140f88980_mem layout");
@@ -59,7 +59,7 @@ void NiTextKeyExtraData::CopyMembers(NiTextKeyExtraData* dst /* src: GUESS (medi
         unsigned i = 0;  // src: GUESS (medium)
         char* elems;  // src: GUESS (medium)
         if (mem) {
-            mem->unk00 = count;
+            mem->count = count;
             elems = (char*)&mem->unk08;
             EHVectorConstructorIterator(elems, 0x10, count, sub_140f88f40, (void(__cdecl*)(void*))BSFixedString_Release_AtOffset_0x8);
         } else {

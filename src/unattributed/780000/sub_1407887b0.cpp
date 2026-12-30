@@ -32,7 +32,7 @@ namespace {
 struct Struct_1407887b0_handle {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    float unk10;                        // 10
+    float scale;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407887b0_handle) == 0x18, "Struct_1407887b0_handle layout");
@@ -50,14 +50,14 @@ extern "C" void* sub_1407887b0(Struct_1407887b0_handle* handle /* src: GUESS (me
             _InterlockedIncrement((volatile long*)((Struct_1407887b0_obj*)obj)->unk28);
         handle->unk00 = obj;
         handle->unk08 = tag;
-        handle->unk10 = scale;
+        handle->scale = scale;
         if (scale == 0.0f) {
             // scale 0 means "use the global default"
-            handle->unk10 = appTimer_2;
+            handle->scale = appTimer_2;
             VATS* ctx = (VATS*)VATS_pInstance;  // src: GUESS (low)
             if (ctx->mode == 4 && obj == (void*)ctx->target) {
                 float scaled = ctx->GetTargetUpdateMult();  // src: GUESS (low)
-                handle->unk10 = scaled * handle->unk10;
+                handle->scale = scaled * handle->scale;
             }
         }
         return handle;  // src: GUESS (low)

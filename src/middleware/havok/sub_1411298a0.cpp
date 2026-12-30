@@ -54,7 +54,7 @@ namespace {
 // Struct_1411298a0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411298a0_a3 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411298a0_a3) == 0x10, "Struct_1411298a0_a3 layout");
@@ -85,7 +85,7 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
     char errBuf[512];
 
     Struct_1411298a0* cfg = (Struct_1411298a0*)splitter->unk10;
-    if (extents->unk08 == 1) {
+    if (extents->count == 1) {
         if (cfg->unk14 != 0 && splitter->unk38 == 0) {
             void* cb = splitter->unk48;
             (*(void(__fastcall**)(void*, void*, char*, int))(*(char**)cb + 0x28))(
@@ -101,7 +101,7 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
     }
 
     Struct_1411297d0* node = (Struct_1411297d0*)hkpMoppDefaultSplitter_newInternalNode((char*)splitter);
-    node->unk90 = extents->unk08;
+    node->unk90 = extents->count;
     node->unk00 = parentNode;
     if (parentNode) {
         if (sideFlag == 0)
@@ -130,9 +130,9 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
         void* evaluator = splitter->unk50;
         char* nodeSlot = (char*)&((unsigned long long*)node)[axis + 2];
         (*(void(__fastcall**)(void*, char*, intptr_t, void*, int, char*, char*))(*(char**)evaluator + 0x30))(
-            evaluator, (char*)plane, axis, extents->unk00, extents->unk08, nodeSlot, nodeSlot + 4);
+            evaluator, (char*)plane, axis, extents->unk00, extents->count, nodeSlot, nodeSlot + 4);
 
-        int count = extents->unk08;
+        int count = extents->count;
         if (count > 1)
             hkAlgorithm_quickSortRecursive_2a7b0(extents->unk00, 0, count - 1, flagZero);
 
@@ -158,7 +158,7 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
         char* plane = (char*)&((Struct_1411298a0_a2_el*)splitter->unk68)[axis];
         char* nodeSlot = (char*)&((Struct_1411298a0_a4_el*)(((Struct_1411298a0_node*)node)->unk10))[axis];
         (*(void(__fastcall**)(void*, char*, intptr_t, void*, int, char*, char*))(*(char**)evaluator + 0x38))(
-            evaluator, plane, axis, extents->unk00, extents->unk08, nodeSlot, nodeSlot + 4);
+            evaluator, plane, axis, extents->unk00, extents->count, nodeSlot, nodeSlot + 4);
     }
 
     i = 3;
@@ -172,9 +172,9 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
 
             void* evaluator = splitter->unk50;
             (*(void(__fastcall**)(void*, char*, intptr_t, void*, int, char**, char*))(*(char**)evaluator + 0x30))(
-                evaluator, (char*)plane, (unsigned int)i, extents->unk00, extents->unk08, &v31_ptr, (char*)&v31_ptr + 4);
+                evaluator, (char*)plane, (unsigned int)i, extents->unk00, extents->count, &v31_ptr, (char*)&v31_ptr + 4);
 
-            int count = extents->unk08;
+            int count = extents->count;
             if (count > 1)
                 hkAlgorithm_quickSortRecursive_2a7b0(extents->unk00, 0, count - 1, flagThree);
 
@@ -194,7 +194,7 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
         if (lastPlane != (char*)chosenPlane) {
             void* evaluator = splitter->unk50;
             (*(void(__fastcall**)(void*, char*, uintptr_t, void*, int, char**, int*))(*(char**)evaluator + 0x30))(
-                evaluator, (char*)chosenPlane, chosenPlane->unk14, extents->unk00, extents->unk08, &lastPlane, &i);
+                evaluator, (char*)chosenPlane, chosenPlane->unk14, extents->unk00, extents->count, &lastPlane, &i);
         }
     }
 

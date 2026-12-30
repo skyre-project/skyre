@@ -42,7 +42,7 @@ struct Struct_140506700_ctxData;
 namespace {
 // Struct_140506700_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506700_ctx {
-    Struct_140506700_ctxData* unk00;  // 00
+    Struct_140506700_ctxData* ctxData;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506700_ctx) == 0x8, "Struct_140506700_ctx layout");
 }
@@ -144,7 +144,7 @@ extern "C" long long sub_140506700(Struct_140506700_list* list /* src: GUESS (me
             obj = (Struct_140506700_obj*)((char**)list->unk00)[i];
             // Pin the entry's refcount while it is being processed.
             _InterlockedIncrement((volatile long*)&obj->unk0C);
-            ctxData = (void**)ctx->unk00;
+            ctxData = (void**)ctx->ctxData;
             pair = (Struct_140506700_pair*)obj->unk28;
             if (pair) {
                 node = (Struct_140506700_node*)pair->unk08;

@@ -6,7 +6,7 @@ namespace {
 struct Struct_1403e0560_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int elemCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403e0560_obj) == 0x18, "Struct_1403e0560_obj layout");
@@ -15,14 +15,14 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" long long sub_1403e0560(Struct_1403e0560_obj* self, int startIdx /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
     Struct_1403e0560_obj* obj = self;  // src: GUESS (medium)
-    unsigned elemCount = obj->unk10;  // src: GUESS (medium)
+    unsigned elemCount = obj->elemCount;  // src: GUESS (medium)
     char* base = (char*)obj->unk00;  // src: GUESS (medium)
     if ((int)elemCount == removeCount) {
         if (base)
-            obj->unk10 = 0;
+            obj->elemCount = 0;
         return elemCount;  // src: GUESS (low)
     }
     // Move the tail after the removed range down over it.
-    BSTArrayBase_MoveItems(&obj->unk10, base, startIdx, startIdx + removeCount, (int)elemCount - startIdx - removeCount, 8);  // src: GUESS (low)
-    *(int*)&obj->unk10 -= removeCount;
+    BSTArrayBase_MoveItems(&obj->elemCount, base, startIdx, startIdx + removeCount, (int)elemCount - startIdx - removeCount, 8);  // src: GUESS (low)
+    *(int*)&obj->elemCount -= removeCount;
 }

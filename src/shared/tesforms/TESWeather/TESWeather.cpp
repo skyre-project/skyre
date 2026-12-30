@@ -108,7 +108,7 @@ namespace {
 // Struct_140308290_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140308290_listHead {
     void* unk00;                        // 00
-    Struct_140308290_listHead* unk08;   // 08
+    Struct_140308290_listHead* next;   // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140308290_listHead) == 0x10, "Struct_140308290_listHead layout");
 }
@@ -667,7 +667,7 @@ bool TESWeather::Load(TESFile* mod) {
                         ((TESForm*)newEntry)->AddCompileIndex(mod);
                         if (newEntry) {
                             Struct_140308290_listHead* listHead = (Struct_140308290_listHead*)&this->sounds;  // src: GUESS (medium) head of intrusive list
-                            for (void** i = (void**)listHead->unk08; i; i = (void**)i[1])
+                            for (void** i = (void**)listHead->next; i; i = (void**)i[1])
                                 listHead = (Struct_140308290_listHead*)i;
                             if (listHead->unk00) {
                                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -675,10 +675,10 @@ bool TESWeather::Load(TESFile* mod) {
                                 Struct_140308290_listHead* node = (Struct_140308290_listHead*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list link
                                 if (node) {
                                     node->unk00 = newEntry;
-                                    node->unk08 = 0;
-                                    listHead->unk08 = node;
+                                    node->next = 0;
+                                    listHead->next = node;
                                 } else {
-                                    listHead->unk08 = 0;
+                                    listHead->next = 0;
                                 }
                             } else {
                                 listHead->unk00 = newEntry;
@@ -955,7 +955,7 @@ void TESWeather::ClearData() {
             if (!node->unk00)
                 break;
             operator_delete_sized(node->unk00, 8);
-            node = node->unk08;
+            node = node->next;
         } while (node);
     }
     Struct_140309420_pending* pending = (Struct_140309420_pending*)this->sounds.unk08;  // src: GUESS (medium) pending node pool head

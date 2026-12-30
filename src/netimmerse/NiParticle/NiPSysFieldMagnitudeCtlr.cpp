@@ -34,7 +34,7 @@ namespace {
 // Struct_140fafe20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fafe20_entry {
     unsigned char _pad_0[0x8];
-    Struct_140fafe20_entry* unk08;  // 08
+    Struct_140fafe20_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fafe20_entry) == 0x10, "Struct_140fafe20_entry layout");
 }
@@ -49,9 +49,9 @@ struct Struct_140fafe20_match;
 namespace {
 // Struct_140fafe20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fafe20_node {
-    Struct_140fafe20_node* unk00;  // 00
+    Struct_140fafe20_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140fafe20_match* unk10;  // 10
+    Struct_140fafe20_match* match;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fafe20_node) == 0x18, "Struct_140fafe20_node layout");
 }
@@ -149,8 +149,8 @@ bool NiPSysFieldMagnitudeCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /* src
         return 0;
     Struct_140fafe20_match* match;  // src: GUESS (medium) node whose key equals this->unk50
     for (;;) {
-        match = node->unk10;
-        node = node->unk00;
+        match = node->match;
+        node = node->next;
         if (match && match->unk10 == *(void**)&this->modifierName)
             break;
         if (!node)
@@ -159,7 +159,7 @@ bool NiPSysFieldMagnitudeCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /* src
     Struct_140fafe20_entry* entry = (Struct_140fafe20_entry*)(*(void* (**)(void*))(match->unk00)->unk10)(match);  // src: GUESS (medium) vcall returns list head
     if (entry) {
         while ((char*)entry != NiPSysFieldModifier_ms_RTTI) {
-            entry = entry->unk08;
+            entry = entry->next;
             if (!entry)
                 return 0;
         }

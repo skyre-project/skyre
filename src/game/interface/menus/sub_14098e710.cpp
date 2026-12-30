@@ -12,7 +12,7 @@ namespace {
 // Struct_14098e710_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098e710_record {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int recordType;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14098e710_record) == 0x14, "Struct_14098e710_record layout");
 }
@@ -43,7 +43,7 @@ extern "C" long long sub_14098e710(int recordType /* src: GUESS (low) */) {
         // Scoped TLS flag: restored when TagScope goes out of scope.
         TagScope tag((int*)(tlsBase + 0x768), 0x46);
         Struct_14098e710_record* record /* src: GUESS (medium) */ = (Struct_14098e710_record*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->kinectStateData);
-        record->unk10 = recordType;
+        record->recordType = recordType;
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->kinectMenu, 0, (IUIMessageData*)record);
     }
     return ret;  // src: GUESS (low)

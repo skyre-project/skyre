@@ -33,7 +33,7 @@ namespace {
 // Struct_1401998c0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401998c0_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long queued;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401998c0_entry) == 0x10, "Struct_1401998c0_entry layout");
 }
@@ -99,14 +99,14 @@ extern "C" unsigned long long sub_1401998c0(clib::BSTScatterTableBody* queue /* 
         if (ref != 0)
             owner = (unsigned int*)ref->parentCell;
         if (owner != 0) {
-            unsigned curLod = ((Struct_1401998c0_unk08*)entry->unk08)->unk10;  // src: GUESS (medium)
+            unsigned curLod = ((Struct_1401998c0_unk08*)entry->queued)->unk10;  // src: GUESS (medium)
             unsigned wantedLod;  // src: GUESS (medium)
             if (owner == (unsigned*)activeWorldCell->unk00 && TESObjectREFR_Is3DCritical((TESObjectREFR*)ref) != 0)
                 wantedLod = 0;
             else
                 wantedLod = g_tes->GetCellPriority((TESObjectCELL*)owner, 0);
             if ((curLod >> 0x10 & 0xff) != wantedLod) {
-                QueuedCharacter* queued = (QueuedCharacter*)entry->unk08;  // src: GUESS (medium) [retyped vcall QueuedCharacter: GUESS (confidence: medium), read off the code]
+                QueuedCharacter* queued = (QueuedCharacter*)entry->queued;  // src: GUESS (medium) [retyped vcall QueuedCharacter: GUESS (confidence: medium), read off the code]
                 queued->Requeue(wantedLod);
             }
         }

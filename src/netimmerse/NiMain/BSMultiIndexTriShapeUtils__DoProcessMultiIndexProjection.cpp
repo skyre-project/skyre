@@ -12,9 +12,9 @@ struct Struct_141534b80_cam {
     unsigned char _pad_0[0x7C];
     float unk7C;  // 7C
     unsigned char _pad_80[0x20];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float camOffsetX;                        // A0  src: GUESS (low)
+    float camOffsetY;                        // A4  src: GUESS (low)
+    float camOffsetZ;                        // A8  src: GUESS (low)
     float unkAC;                        // AC
 };
 static_assert(sizeof(Struct_141534b80_cam) == 0xB0, "Struct_141534b80_cam layout");
@@ -36,9 +36,9 @@ long long BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection::sub_141534b8
             Struct_141534b80_cam* cam = (Struct_141534b80_cam*)this->root;  // src: GUESS (medium)
             float* c = &cam->unk7C;  // src: GUESS (medium)
             float inv = 1.0f / cam->unkAC;  // src: GUESS (medium)
-            float camOffsetX = cam->unkA0;  // src: GUESS (low)
-            float camOffsetY = cam->unkA4;  // src: GUESS (low)
-            float camOffsetZ = cam->unkA8;  // src: GUESS (low)
+            float camOffsetX = cam->camOffsetX;  // src: GUESS (low)
+            float camOffsetY = cam->camOffsetY;  // src: GUESS (low)
+            float camOffsetZ = cam->camOffsetZ;  // src: GUESS (low)
             float B[13];  // src: GUESS (medium)
             // inverse transform: transposed rotation, -(R^T t)/s, 1/s
             B[0] = c[0];

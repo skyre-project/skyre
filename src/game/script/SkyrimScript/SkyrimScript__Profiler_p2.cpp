@@ -275,8 +275,8 @@ namespace {
 struct Struct_1409c3640_entry {
     unsigned int unk00;                 // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* job;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3640_entry) == 0x18, "Struct_1409c3640_entry layout");
 }
@@ -343,7 +343,7 @@ namespace {
 struct Struct_1409c3b60_node {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3b60_node) == 0x18, "Struct_1409c3b60_node layout");
 }
@@ -389,7 +389,7 @@ namespace {
 struct Struct_1409c3e40_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3e40_node) == 0x18, "Struct_1409c3e40_node layout");
 }
@@ -855,10 +855,10 @@ unsigned long SkyrimScript__Profiler::UnregisterStackForProfile(unsigned int key
     char* buckets = (char*)self->unk38;  // src: GUESS (medium)
     if (buckets) {
         Struct_1409c3640_entry* entry = (Struct_1409c3640_entry*)(buckets + 0x18ULL * (bucketHash & (unsigned)((int)self->unk1C - 1)));  // src: GUESS (medium)
-        bool hasNext = entry->unk10 != nullptr;  // src: GUESS (medium)
+        bool hasNext = entry->next != nullptr;  // src: GUESS (medium)
         while (hasNext) {
             if (entry->unk00 == key) {
-                Struct_140ff9de0* job = (Struct_140ff9de0*)entry->unk08;  // src: GUESS (medium)
+                Struct_140ff9de0* job = (Struct_140ff9de0*)entry->job;  // src: GUESS (medium)
                 if (job) {
                     // Log elapsed time since start, then mark job DONE.
                     long long elapsed = BSTimer_GetHighPrecisionTime(&self->unkA0[0], 0) - (long long)self->unkA8;  // src: GUESS (medium)
@@ -873,7 +873,7 @@ unsigned long SkyrimScript__Profiler::UnregisterStackForProfile(unsigned int key
                 result = BSTHashMap_Erase_c6040(&self->unk10[0], &keyCopy);  // src: GUESS (low)
                 break;
             }
-            entry = (Struct_1409c3640_entry*)entry->unk10;
+            entry = (Struct_1409c3640_entry*)entry->next;
             hasNext = (char*)entry != (char*)self->unk28;
         }
     }
@@ -996,14 +996,14 @@ void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: G
   char* entries = (char*)((Struct_1409c33f0*)this)->unk98; // src: GUESS (low)
   if (entries) {
     Struct_1409c3b60_node* node = (Struct_1409c3b60_node*)(entries + 0x18LL * (hash & (((Struct_1409c33f0*)this)->unk7C - 1))); // src: GUESS (low)
-    bool atEnd = node->unk10 == 0; // src: GUESS (low)
+    bool atEnd = node->next == 0; // src: GUESS (low)
     while (!atEnd) {
       if (node->unk00 == handle) {
         if (node->unk08)
           return;
         break;
       }
-      node = (Struct_1409c3b60_node*)node->unk10;
+      node = (Struct_1409c3b60_node*)node->next;
       atEnd = (long long*)node == (long long*)((Struct_1409c33f0*)this)->unk88;
     }
   }
@@ -1067,7 +1067,7 @@ unsigned long SkyrimScript__Profiler::UnregisterObjectForProfile(unsigned long l
   if (table) {
     unsigned mask = this->objectLogs.capacity - 1;  // src: GUESS (medium) -- bucket count minus one
     Struct_1409c3e40_node* node = &((Struct_1409c3e40_node*)table)[(unsigned long long)(hash & mask)];  // src: GUESS (medium) -- bucket node
-    if (node->unk10 != 0) {
+    if (node->next != 0) {
       do {
         if (node->unk00 == key) {
           Struct_140ff9de0* value = (Struct_140ff9de0*)node->unk08;  // src: GUESS (medium) -- stored object
@@ -1078,7 +1078,7 @@ unsigned long SkyrimScript__Profiler::UnregisterObjectForProfile(unsigned long l
           returnValue = BSTHashMap_Remove_c6150(&this->objectLogs, &keyCopy);  // src: GUESS (low)
           break;
         }
-        node = (Struct_1409c3e40_node*)node->unk10;
+        node = (Struct_1409c3e40_node*)node->next;
       } while ((unsigned long long*)node != *(unsigned long long**)((char*)this + offsetof(SkyrimScript__Profiler, objectLogs.sentinel)));
     }
   }

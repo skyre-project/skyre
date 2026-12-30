@@ -31,11 +31,11 @@ namespace {
 struct Struct_140a70130_srcRec {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x18];          // 28
-    void* unk40;                        // 40
+    void* name;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     void* unk50;  // 50
     unsigned char _pad_58[0x8];
-    unsigned int unk60;  // 60
+    unsigned int count;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
     void* unk68;                        // 68
     void* unk70;                        // 70
@@ -74,8 +74,8 @@ extern "C" void sub_140a70130(u64* recArray /* src: GUESS (medium) */, unsigned 
             *(unsigned __int64*)&((Struct_140a70130_dstSub_b*)dstSub)[-1].unk00 = 0;
             ((Struct_140a70130_dstSub_b*)dstSub)[-1].unk08 = 0;
             const char* nameStr = str_Empty_19;  // src: GUESS (medium)
-            if (srcRec->unk40)
-                nameStr = (char*)srcRec->unk40;
+            if (srcRec->name)
+                nameStr = (char*)srcRec->name;
             BSString_Set_0d710((char*)dstSub - 0x20, nameStr, 0);
             char* subField = (char*)dstSub - 0x10;  // src: GUESS (medium)
             BSTArrayHeapAllocator_ctor(subField);
@@ -83,9 +83,9 @@ extern "C" void sub_140a70130(u64* recArray /* src: GUESS (medium) */, unsigned 
             void** ctx[2];  // src: GUESS (medium)
             ctx[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             ctx[1] = (void**)subField;
-            BSTArrayBase_InitialReserve(dstSub, ctx, srcRec->unk60, 8);
+            BSTArrayBase_InitialReserve(dstSub, ctx, srcRec->count, 8);
             ctx[0] = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
-            unsigned int srcCount = srcRec->unk60;  // src: GUESS (medium)
+            unsigned int srcCount = srcRec->count;  // src: GUESS (medium)
             if (srcCount) {
                 void** cur = (void**)srcRec->unk50;  // src: GUESS (medium)
                 void** end = cur + srcCount;  // src: GUESS (medium)

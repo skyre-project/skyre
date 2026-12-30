@@ -57,7 +57,7 @@ struct Struct_1405554f0_table {
     unsigned char _pad_0[0x40];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    char* unk48;                        // 48
+    char* entries;                        // 48  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4C];
     unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
@@ -113,7 +113,7 @@ struct Struct_140553430_holder {
     unsigned char _pad_54[0x4C];
     unsigned long unkA0;  // A0
     unsigned char _pad_A4[0xC];
-    unsigned int unkB0;  // B0
+    unsigned int index;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_140553430_holder) == 0xB8, "Struct_140553430_holder layout");
@@ -132,7 +132,7 @@ struct Struct_1405543f0_obj {
     unsigned char _pad_54[0x4C];
     unsigned long unkA0;  // A0
     unsigned char _pad_A4[0xC];
-    unsigned int unkB0;  // B0
+    unsigned int childIndex;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_1405543f0_obj) == 0xB8, "Struct_1405543f0_obj layout");
@@ -149,7 +149,7 @@ struct Struct_140554520_container {
     unsigned char _pad_54[0x4C];
     unsigned long unkA0;  // A0
     unsigned char _pad_A4[0xC];
-    unsigned int unkB0;  // B0
+    unsigned int index;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_140554520_container) == 0xB8, "Struct_140554520_container layout");
@@ -473,7 +473,7 @@ namespace {
 // Struct_1405542a0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405542a0_holder {
     unsigned char _pad_0[0x108];
-    void* unk108;  // 108
+    void* nameOverride;  // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405542a0_holder) == 0x110, "Struct_1405542a0_holder layout");
 }
@@ -499,7 +499,7 @@ struct Struct_140555030_obj {
     unsigned char _pad_54[0x4C];
     unsigned long unkA0;  // A0
     unsigned char _pad_A4[0xC];
-    unsigned int unkB0;  // B0
+    unsigned int index;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_140555030_obj) == 0xB8, "Struct_140555030_obj layout");
@@ -678,7 +678,7 @@ unsigned char IAnimationGraphManagerHolder::GetGraphVariableNiPoint3(void* varia
         {
             LockGuard guard;  // src: GUESS (medium)
             BSAutoLock_BSSpinLock_ctor((void**)&guard, &holder->unkA0);
-            unsigned index = holder->unkB0;  // src: GUESS (medium)
+            unsigned index = holder->index;  // src: GUESS (medium)
             if (index < holder->unk50) {
                 Opaque_140553430_arrayBase* arrayBase = (Opaque_140553430_arrayBase*)(holder->unk40 >= 0 ? (char*)holder->unk48 : (char*)&holder->unk48);  // src: GUESS (low)
                 BShkbAnimationGraph* entry = (BShkbAnimationGraph*)(((void**)arrayBase)[index]);  // src: GUESS (low)
@@ -802,7 +802,7 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl3(void* graphVari
         *threadTag = 0x3a;
         {
             ScopeGuard scope((volatile unsigned long*)&obj->unkA0);  // src: GUESS (medium) (holds the lock until the block ends)
-            unsigned int childIndex = obj->unkB0;  // src: GUESS (medium)
+            unsigned int childIndex = obj->childIndex;  // src: GUESS (medium)
             if (childIndex < obj->unk50) {
                 Opaque_1405543f0_childArray* childArray = (Opaque_1405543f0_childArray*)(obj->unk40 >= 0 ? (char*)obj->unk48 : (char*)&obj->unk48);  // src: GUESS (medium)
                 BShkbAnimationGraph* child = (BShkbAnimationGraph*)(((void**)childArray)[childIndex]);  // src: GUESS (medium)
@@ -832,7 +832,7 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl2(long long* key 
         int prevTlsState = *tlsState;  // src: GUESS (medium)
         *tlsState = 0x3A;
         BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, &container->unkA0);
-        unsigned index = container->unkB0;  // src: GUESS (medium)
+        unsigned index = container->index;  // src: GUESS (medium)
         if (index < container->unk50) {
             // A negative flag at +0x40 means the items are stored inline at +0x48.
             Opaque_140554520_items* items = (Opaque_140554520_items*)(container->unk40 >= 0 ? (char*)container->unk48 : (char*)&container->unk48);  // src: GUESS (low)
@@ -875,7 +875,7 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl1(long long* key 
         // tag the TLS slot while the item is visited; restored before return
         *tlsSlot = 0x3A;
         BSAutoLock_BSSpinLock_ctor((void**)&guard, &container->unkA0);
-        unsigned index = container->unkB0;  // src: GUESS (medium)
+        unsigned index = container->index;  // src: GUESS (medium)
         if (index < container->unk50) {
             Opaque_140554650_items* items = (Opaque_140554650_items*)(container->unk40 >= 0 ? (char*)container->unk48 : (char*)&container->unk48);  // src: GUESS (low)
             BShkbAnimationGraph* item = (BShkbAnimationGraph*)(((void**)items)[index]);  // src: GUESS (medium)
@@ -922,9 +922,9 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableIntLocked(void* cons
         BSAutoLock_BSSpinLock_ctor(autoLock, (volatile unsigned long*)&table->unkA0);
         unsigned int idx;  // src: GUESS (high)
         for (idx = 0; idx < table->unk50; ++idx) {
-            char* entries = (char*)&table->unk48;  // src: GUESS (medium)
+            char* entries = (char*)&table->entries;  // src: GUESS (medium)
             if (table->unk40 >= 0)
-                entries = table->unk48;
+                entries = table->entries;
             BShkbAnimationGraph* entry = (BShkbAnimationGraph*)(((char**)entries)[idx]);  // src: GUESS (medium)
             if (entry) {
                 bool wasSet;  // src: GUESS (medium)
@@ -1147,7 +1147,7 @@ char IAnimationGraphManagerHolder::CreateAnimationGraph(void* holder__p, s64* ke
     void* self /* src: GUESS (high) */ = (void*)this;
     Struct_1405542a0_holder* holder /* src: GUESS (low) */ = (Struct_1405542a0_holder*)holder__p;
     if (((IAnimationGraphManagerHolder*)self)->ConstructAnimationGraph((void*)key)) {
-        const char* nameOverride = (const char*)holder->unk108;  // src: GUESS (medium)
+        const char* nameOverride = (const char*)holder->nameOverride;  // src: GUESS (medium)
         BShkbAnimationGraph* keyValue = (BShkbAnimationGraph*)*key;  // src: GUESS (medium) [retyped keyValue -> BShkbAnimationGraph: GUESS (confidence: low), read off the code]
         const char* name = str_Empty_19;  // src: GUESS (medium)
         if (nameOverride)
@@ -1174,7 +1174,7 @@ bool IAnimationGraphManagerHolder::GetGraphVariableInt(Struct_140bca010* key /* 
         *tlsSlot = 0x3A;
         void* lockGuard[1];  // src: GUESS (medium)
         ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(lockGuard, &obj->unkA0);
-        unsigned index = obj->unkB0;  // src: GUESS (medium)
+        unsigned index = obj->index;  // src: GUESS (medium)
         if (index < obj->unk50) {
             Opaque_140555030_entries* entries = (Opaque_140555030_entries*)((obj->unk40 >= 0) ? (char*)obj->unk48 : (char*)&obj->unk48);  // src: GUESS (medium)
             BShkbAnimationGraph* entry = (BShkbAnimationGraph*)(((void**)entries)[index]);  // src: GUESS (medium)

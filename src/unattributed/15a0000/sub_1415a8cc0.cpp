@@ -16,7 +16,7 @@ struct Struct_1415a8cc0_record {
     unsigned char _pad_4[0x14];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int ehMagic;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1415a8cc0_record) == 0x28, "Struct_1415a8cc0_record layout");
@@ -29,7 +29,7 @@ extern "C" int sub_1415a8cc0(Struct_1415a8cc0_pPtrs* pPtrs /* name src: FO4_PDB 
     // 0xE06D7363 is the MSVC C++ exception code ("msc" + 0xE0).
     if (record->unk00 == 0xE06D7363u && record->unk18 == 4) {
         // ExceptionInformation[0] holds the EH magic value (offset 0x20 in the record).
-        unsigned ehMagic = record->unk20;  // src: GUESS (medium)
+        unsigned ehMagic = record->ehMagic;  // src: GUESS (medium)
         if (ehMagic - 0x19930520u <= 2u || ehMagic == 0x1994000u)
             crt_terminate();
     }

@@ -6,7 +6,7 @@ namespace {
 // Struct_1411a2ed0_png: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a2ed0_png {
     unsigned char _pad_0[0x3A0];
-    void* unk3A0;  // 3A0
+    void* buffer;  // 3A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a2ed0_png) == 0x3A8, "Struct_1411a2ed0_png layout");
 }
@@ -19,7 +19,7 @@ extern "C" void sub_1411a2ed0(Struct_1411a2ed0_png* png, PngInfo* info, unsigned
         if ((unsigned short)((short)info->numPalette - 1U) <= 0xff) {
             png_free_data(png, info, 8, 0);
             void* buf = png_malloc_warn(png, 0x200);
-            png->unk3A0 = buf;
+            png->buffer = buf;
             if (buf != 0) {
                 unsigned long long off = 0;
                 unsigned long long i = off;
@@ -27,12 +27,12 @@ extern "C" void sub_1411a2ed0(Struct_1411a2ed0_png* png, PngInfo* info, unsigned
                     unsigned n;
                     do {
                         n = (int)i + 1;
-                        *(short*)(off + (long long)png->unk3A0) = *(short*)(off + (char*)hist);
+                        *(short*)(off + (long long)png->buffer) = *(short*)(off + (char*)hist);
                         off = off + 2;
                         i = n;
                     } while ((int)n < (int)(unsigned)info->numPalette);
                 }
-                void* h = png->unk3A0;
+                void* h = png->buffer;
                 info->valid = info->valid | 0x40;
                 info->freeMe = info->freeMe | 8;
                 info->unk90 = h;

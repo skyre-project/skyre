@@ -33,7 +33,7 @@ namespace {
 // Struct_140b7dbe0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7dbe0_a3 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long entity;                    // 10  src: GUESS (low)
     long long unk18;                    // 18
     unsigned char _pad_20[0x1B];
     char unk3B;  // 3B
@@ -71,7 +71,7 @@ extern "C" bool* sub_140b7dbe0(hkpSimpleConstraintContactMgr* self, bool* out /*
     Frame f;
     f.v14 = toiEvent->unk18;
     f.tag = 2;
-    f.v13 = toiEvent->unk10;
+    f.v13 = toiEvent->entity;
     f.v15 = (__int64)self;
     f.v16 = 0;
     f.v17 = (__int64)toiEvent + 0x70;
@@ -84,7 +84,7 @@ extern "C" bool* sub_140b7dbe0(hkpSimpleConstraintContactMgr* self, bool* out /*
     f.v24 = 0;
     f.v25 = 0;
     hkpWorldCallbackUtil_fireContactPointCallback(((Struct_140b7dbe0_v13*)f.v13)->unk10, &f);
-    Struct_140b7dbe0_v8* entity = (Struct_140b7dbe0_v8*)toiEvent->unk10;
+    Struct_140b7dbe0_v8* entity = (Struct_140b7dbe0_v8*)toiEvent->entity;
     f.tag = 0;
     if (entity->unk298)
         hkpEntityCallbackUtil_fireContactPointCallbackInternal((void*)entity, &f);

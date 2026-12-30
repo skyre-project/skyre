@@ -19,7 +19,7 @@ namespace {
 struct Struct_14060ffb0_singleton {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x18];          // 08
-    void* unk20;                        // 20
+    void* poolBlock;                        // 20  src: GUESS (low)
     unsigned short unk28;               // 28
     unsigned short unk2A;               // 2A
     unsigned char _pad_2C[0x3C];
@@ -60,17 +60,17 @@ extern "C" char* sub_14060ffb0(Struct_14060ffb0_singleton* singleton /* src: GUE
         Struct_14060ffb0_self* self = (Struct_14060ffb0_self*)&singleton->unk08;  // src: GUESS (medium) sub-object at +0x8
         BSTArrayHeapAllocator_ctor(self);
         BSTArrayBase_ctor(&self->unk10);
-        singleton->unk20 = 0;
+        singleton->poolBlock = 0;
         *(unsigned int*)&singleton->unk28 = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14060ffb0_singleton)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         char* poolBlock = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);  // src: GUESS (medium) allocation from pool
-        singleton->unk20 = poolBlock;
+        singleton->poolBlock = poolBlock;
         singleton->unk2A = poolBlock != 0;
         if (poolBlock) {
             if (poolBlock != str_Empty_19)
                 crt_memcpy_s_0c240(poolBlock, 1, str_Empty_19, 0);
-            *(char*)singleton->unk20 = 0;
+            *(char*)singleton->poolBlock = 0;
             singleton->unk28 = 0;
         } else {
             singleton->unk28 = 0;

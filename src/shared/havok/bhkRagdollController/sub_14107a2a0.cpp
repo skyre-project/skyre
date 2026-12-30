@@ -12,7 +12,7 @@ struct Struct_14107a2a0_node {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14107a2a0_node) == 0x128, "Struct_14107a2a0_node layout");
@@ -31,7 +31,7 @@ extern "C" int sub_14107a2a0(bhkRagdollController* obj /* src: GUESS (medium) */
     Struct_14107a2a0_node* node = (Struct_14107a2a0_node*)(*(void* (**)(void*))(*(char**)obj + 0x18))(obj);  // src: GUESS (medium)
     if (!node)
         return status;  // src: GUESS (low)
-    unsigned int childCount = node->unk122;  // src: GUESS (medium)
+    unsigned int childCount = node->childCount;  // src: GUESS (medium)
     if (childCount) {
         size_t tableOff = 0;  // src: GUESS (high)
         for (;;) {

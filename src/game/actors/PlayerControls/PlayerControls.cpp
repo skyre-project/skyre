@@ -387,7 +387,7 @@ namespace {
 struct Struct_1407b0010_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entryNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407b0010_entry) == 0x10, "Struct_1407b0010_entry layout");
 }
@@ -1278,7 +1278,7 @@ bool PlayerControls::ShouldProcessPlayerInput() {
             return false;
         if ((entry->unk00 ^ playerFlags) & 0x3f00000)
             return false;
-        Struct_1407b0010_entryNode* entryNode = (Struct_1407b0010_entryNode*)entry->unk08;  // src: GUESS (low)
+        Struct_1407b0010_entryNode* entryNode = (Struct_1407b0010_entryNode*)entry->entryNode;  // src: GUESS (low)
         if ((entryNode->unk08 >> 0xb) != slotIndex)
             return false;
     }

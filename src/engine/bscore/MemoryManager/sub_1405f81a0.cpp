@@ -26,7 +26,7 @@ struct Struct_1405f81a0_block {
     void* unk18;                        // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int flags;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     int unk30;                          // 30
     int unk34;                          // 34
@@ -83,7 +83,7 @@ extern "C" void sub_1405f81a0(Struct_1405f81a0_self* self /* src: GUESS (medium)
         block->unk18 = 0;
         block->unk20 = 0;
         BSString_Set_0d710(&block->unk18, name, 0);
-        block->unk28 = flags;
+        block->flags = flags;
         block->unk38 = 0;
         block->unk40 = 0;
     } else {

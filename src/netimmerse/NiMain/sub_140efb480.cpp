@@ -13,7 +13,7 @@ struct Opaque_140efb480_mem;
 namespace {
 // Struct_140efb480_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140efb480_self {
-    void* unk00;  // 00
+    void* mem;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140efb480_self) == 0x8, "Struct_140efb480_self layout");
 }
@@ -23,6 +23,6 @@ extern "C" void* sub_140efb480(Struct_140efb480_self* self, unsigned count /* sr
     unsigned byteSize = count * 0xc;  // 12-byte elements // src: GUESS (high)
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_140efb480_mem* mem = (Opaque_140efb480_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, align, true);  // src: GUESS (medium)
-    self->unk00 = mem;
+    self->mem = mem;
     return self;
 }

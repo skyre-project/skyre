@@ -163,11 +163,11 @@ namespace {
 // Struct_14047ae70_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14047ae70_node {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float rot;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x8];
     float unk54;  // 54
     unsigned char _pad_58[0x2B];
-    unsigned char unk83;  // 83
+    unsigned char flags;  // 83  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14047ae70_node) == 0x84, "Struct_14047ae70_node layout");
 }
@@ -305,7 +305,7 @@ struct Struct_140479550_v4 {
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
     unsigned char unk28[0x18];          // 28
-    void* unk40;                        // 40
+    void* targetHolder;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0xA];
     unsigned char unk52;  // 52
     unsigned char _pad_53[0x5];
@@ -607,7 +607,7 @@ namespace {
 // Struct_14047ac50_auxData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047ac50_auxData {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* stateNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14047ac50_auxData) == 0x18, "Struct_14047ac50_auxData layout");
 }
@@ -1090,7 +1090,7 @@ unsigned char BGSProcedurePatrol::InitActorAnimPose(Struct_140479550* context /*
                         if (stateCreator)
                             newState = (long long)stateCreator->CreateImpl();
                         *(long long*)&patrolState->unk20 = newState;
-                        Opaque_140479550_v21* targetHolder = (Opaque_140479550_v21*)patrolState->unk40;
+                        Opaque_140479550_v21* targetHolder = (Opaque_140479550_v21*)patrolState->targetHolder;
                         PackageTarget_SetTargType((unsigned char*)targetHolder, 0);
                         PackageTarget_SetTargReference((char*)targetHolder, patrolTarget);
                         bool canSleep = TESFurniture_CanSleepOn(furniture);
@@ -1318,18 +1318,18 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
             float mult = fIdleMarkerAngleTolerance;  // src: GUESS (low)
             float rot = refr->data.angle.z;  // src: GUESS (low)
             Struct_14047ae70_node* node = (Struct_14047ae70_node*)*nodeSlot;  // src: GUESS (low)
-            uint8_t newFlags = (node->unk83 & 0xF7) | 4;  // src: GUESS (low)
+            uint8_t newFlags = (node->flags & 0xF7) | 4;  // src: GUESS (low)
             node->unk54 = mult * kFloat_0p01745329;
-            node->unk48 = rot;
-            node->unk83 = newFlags;
+            node->rot = rot;
+            node->flags = newFlags;
         } else if ((char*)cell == (char*)pXMarkerHeading) {
             float mult = fHeadingMarkerAngleTolerance;  // src: GUESS (low)
             float rot = ((Struct_14047ae70_p_2*)ref1.p)->unk50;  // src: GUESS (low)
             Struct_14047ae70_node* node = (Struct_14047ae70_node*)*nodeSlot;  // src: GUESS (low)
-            uint8_t newFlags = (node->unk83 & 0xF7) | 4;  // src: GUESS (low)
+            uint8_t newFlags = (node->flags & 0xF7) | 4;  // src: GUESS (low)
             node->unk54 = mult * kFloat_0p01745329;
-            node->unk48 = rot;
-            node->unk83 = newFlags;
+            node->rot = rot;
+            node->flags = newFlags;
         }
 
         {
@@ -1842,7 +1842,7 @@ char BGSProcedurePatrol::ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */
     SKD_FN(14047ac50);
     Struct_14047ac50_auxData* auxData = (Struct_14047ac50_auxData*)ctx->execState;  // src: GUESS (low)
     Actor* refData = (Actor*)(ctx->params->processingActor);  // src: GUESS (medium)
-    PatrolActorPackageData* stateNode = (PatrolActorPackageData*)auxData->unk10;  // src: GUESS (medium)
+    PatrolActorPackageData* stateNode = (PatrolActorPackageData*)auxData->stateNode;  // src: GUESS (medium)
     // no state node: release ctx and bail out
     if (!stateNode) {
         BGSProcessContext_SetNodeFailed((char*)ctx);

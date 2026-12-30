@@ -29,7 +29,7 @@ struct Struct_140efede0_src {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x2];
-    unsigned short unk12;  // 12
+    unsigned short count;  // 12  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140efede0_src) == 0x18, "Struct_140efede0_src layout");
@@ -345,10 +345,10 @@ __int64 NiBound::ComputeMinimalBound(void* src__p) {
     s64 count = srcData[3];  // src: GUESS (low) [retyped count -> s64: GUESS (confidence: low), read off the code]
     *(unsigned int*)&dst->radius = count;
     // Copy the first header, then call the helper for each remaining entry.
-    if (src->unk12 > 1u) {
+    if (src->count > 1u) {
         do {
             dst->Merge((float*)((void**)src->unk08)[(size_t)index]);
-            count = src->unk12;
+            count = src->count;
             ++index;
         } while (index < (unsigned int)count);
     }

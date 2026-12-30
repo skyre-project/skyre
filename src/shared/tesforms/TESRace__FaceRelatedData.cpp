@@ -117,7 +117,7 @@ namespace {
 // Struct_1403e9a90_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e9a90_p {
     unsigned char _pad_0[0x68];
-    signed char unk68;  // 68
+    signed char flags;  // 68  src: GUESS (low)
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_1403e9a90_p) == 0x70, "Struct_1403e9a90_p layout");
@@ -189,7 +189,7 @@ namespace {
 // Struct_1403ea280_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ea280_elem {
     unsigned char _pad_0[0x68];
-    unsigned char unk68;  // 68
+    unsigned char flags;  // 68  src: GUESS (low)
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_1403ea280_elem) == 0x70, "Struct_1403ea280_elem layout");
@@ -284,7 +284,7 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                     Struct_1403e9a90_p* p = (Struct_1403e9a90_p*)*(char**)(femaleFlag->data + offset);
                     valid = (p != nullptr);
                     if (p) {
-                        int flags = p->unk68;
+                        int flags = p->flags;
                         if (((unsigned char)(flags >> 3) & 1) != 0) {
                             valid = false;
                         } else {
@@ -484,7 +484,7 @@ void TESRace__FaceRelatedData::ValidateData(void* /*unused*/, int mode /* src: G
             bool ok = (elem != nullptr);  // src: GUESS (medium)
             if (elem) {
                 // Flag bit 3 always removes; bit 2 (or bit 1 when mode is set) must be set to keep.
-                int flags = (int8_t)elem->unk68;  // src: GUESS (medium)
+                int flags = (int8_t)elem->flags;  // src: GUESS (medium)
                 if (((uint8_t)(flags >> 3) & 1) != 0)
                     goto remove_elem;
                 uint8_t bit = flags >> 2;  // src: GUESS (medium)

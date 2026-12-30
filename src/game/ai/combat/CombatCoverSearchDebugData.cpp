@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140815e50_entry_2) == 0x20, "Struct_140815e50_entry_
 namespace {
 // Struct_140815e50_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140815e50_first {
-    unsigned int unk00;  // 00
+    unsigned int typeId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140815e50_first) == 0x8, "Struct_140815e50_first layout");
@@ -112,7 +112,7 @@ void CombatCoverSearchDebugData::Save(BGSSaveGameBuffer* buf /* src: GUESS (medi
             unsigned typeId = 0;  // src: GUESS (low) value read from first pointer
             Struct_140815e50_first* first = (Struct_140815e50_first*)entry->unk00;  // src: GUESS (low) sub-object pointer
             if (first)
-                typeId = first->unk00;
+                typeId = first->typeId;
             (*(void (**)(void*, unsigned))(*(char**)g.v + 0x58))(g.v, typeId);
             (*(void (**)(void*, unsigned))(*(char**)g.v + 0x30))(g.v, entry->unk08);
             (*(void (**)(void*, unsigned))(*(char**)g.v + 0x28))(g.v, entry->unk10);

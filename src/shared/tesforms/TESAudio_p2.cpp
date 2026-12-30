@@ -42,7 +42,7 @@ namespace {
 struct Struct_1405e9cd0_entries {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* dataBase;  // 08  src: GUESS (low)
 };
 }
 extern "C" void sub_140737630(char* a, char* b);
@@ -83,9 +83,9 @@ void TESAudio::SaveGame(BGSSaveGameBuffer* self, __int64 a2, __int64 a3, __int64
         size_t offset = 0;  // src: GUESS (medium) byte offset into the entry storage
         size_t remaining = count;  // src: GUESS (medium) entries left to write
         do {
-            char* dataBase = (char*)&entries->unk08;  // src: GUESS (low) entry storage base
+            char* dataBase = (char*)&entries->dataBase;  // src: GUESS (low) entry storage base
             if (entries->unk00 >= 0) {
-                dataBase = (char*)entries->unk08;
+                dataBase = (char*)entries->dataBase;
             }
             self->WriteTag3(*(unsigned long long*)(dataBase + offset));
             offset += 8;

@@ -76,8 +76,8 @@ namespace {
 struct Struct_140c251e0_s {
     float unk00;                        // 00
     unsigned int unk04;                 // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float timeStep;                        // 08  src: GUESS (low)
+    float damping;                        // 0C  src: GUESS (low)
     unsigned char _pad_10[0x50];
     unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
 };
@@ -102,8 +102,8 @@ extern "C" void sub_140c251e0(int n, float timeStep /* src: GUESS (low) */, floa
     const float eps = kFloat_1p192093em7;
     Struct_140c251e0_s* s = (Struct_140c251e0_s*)*outCursor;
     s->unk00 = s->unk00 + eps;
-    s->unk08 = timeStep;
-    s->unk0C = damping;
+    s->timeStep = timeStep;
+    s->damping = damping;
     unsigned n16 = (unsigned short)n;
     *(unsigned char*)s = 0x1f;
     s->unk04 = (0x134 * n16 + 0x33) & 0xfffffff0;

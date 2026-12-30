@@ -10,7 +10,7 @@
 namespace {
 // Struct_140c9d9f0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c9d9f0_out {
-    unsigned int unk00;  // 00
+    unsigned int off;  // 00  src: GUESS (low)
     unsigned char _pad_4[0xC];
     unsigned char unk10[0x1F0];         // 10  src: SHAPE (embedded object: address only)
     unsigned char unk200[0x8];          // 200  src: SHAPE (embedded object: address only)
@@ -156,7 +156,7 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* blockArr /* src: GUESS (low) */, cons
             spill = false;
         }
         // finalize the output block
-        out->unk00 = off;
+        out->off = off;
         if (idx69 >= dataIdx) {
             int sz = blockArr->size;
             int ebx = sz + 1;
@@ -194,7 +194,7 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* blockArr /* src: GUESS (low) */, cons
     } else {
         newOff = (int)(w - (char*)out) - 0x10;
     }
-    out->unk00 = newOff;
+    out->off = newOff;
     int ebx = doneCnt + 1;
     growIfNeeded(blockArr, ebx);
     blockArr->size = ebx;

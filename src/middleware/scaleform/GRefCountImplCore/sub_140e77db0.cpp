@@ -21,9 +21,9 @@ struct Struct_140e77db0_self {
     unsigned char _pad_C[0x4];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* prenderer;                        // 18  src: GUESS (low)
     int unk20;                          // 20
-    int unk24;                          // 24
+    int rendererFlags;                          // 24  src: GUESS (low)
     unsigned long long unk28;           // 28
     int unk30;                          // 30
     unsigned char _pad_34[0x4];
@@ -43,17 +43,17 @@ extern "C" void* sub_140e77db0(Struct_140e77db0_self* rendererState /* src: GUES
     self->unk00 = DAT_141a3fed0;
     self->unk10 = 1;
     self->unk08 = 1;
-    self->unk18 = 0;
+    self->prenderer = 0;
     self->unk20 = 0x3F800000;
-    self->unk24 = rendererFlags;
+    self->rendererFlags = rendererFlags;
     self->unk28 = 0x3F99999AULL;
     self->unk30 = 0;
     if (prenderer)
         RefCountImpl_AddRef(prenderer);
-    void* old = self->unk18;
+    void* old = self->prenderer;
     if (old)
         RefCountImpl_Release(old);
-    self->unk18 = prenderer;
+    self->prenderer = prenderer;
     if (prenderer) {
         (*(void (**)(void*, unsigned int*))(*(char**)prenderer + 8))(prenderer, renderCaps);
         ((Struct_140e77db0_self_2*)self)->unk2C = renderCaps[0];

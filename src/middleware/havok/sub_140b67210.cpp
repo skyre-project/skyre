@@ -50,13 +50,13 @@ namespace {
 // Struct_140b67210_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b67210_e {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* shape;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x48];
     unsigned short unk70;               // 70
     unsigned short unk72;               // 72
     unsigned char _pad_74[0x4];
     void* unk78;                        // 78
-    void* unk80;                        // 80
+    void* dkeys;                        // 80  src: GUESS (low)
     unsigned char _pad_88[0x128];
     unsigned char unk1B0[0x10];         // 1B0  src: SHAPE (embedded object: address only)
     unsigned char unk1C0[0x4C];         // 1C0  src: SHAPE (embedded object: address only)
@@ -209,7 +209,7 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
     unsigned char halfLo = *(unsigned char*)&half;
     for (long long n = 0; n < count; ++n) {
         Struct_140b67210_e* e = (Struct_140b67210_e*)ents[n];
-        Struct_140b67210_shape* shape = (Struct_140b67210_shape*)e->unk20;
+        Struct_140b67210_shape* shape = (Struct_140b67210_shape*)e->shape;
         alignas(16) __m128 aabb[2];
         if (shape->unk18 == 0x11 || e->unk72 == 0) {
             ((GetAabb)((void**)shape->unk00)[0x38 / 8])((char*)shape, ((Struct_140b67210_e_2*)e)->unk170, half, aabb);
@@ -326,7 +326,7 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
                 C[1] = 0;
             }
             int* dst = (int*)e->unk78;
-            unsigned* dkeys = (unsigned int*)e->unk80;
+            unsigned* dkeys = (unsigned int*)e->dkeys;
             if (kids > 0) {
                 const int* ord = C + 1;
                 for (unsigned long long i = (unsigned)kids; i; --i) {

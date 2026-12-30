@@ -34,7 +34,7 @@ namespace {
 // Struct_1411f1c00_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f1c00_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f1c00_prev) == 0x18, "Struct_1411f1c00_prev layout");
 }
@@ -64,7 +64,7 @@ struct Struct_1411f1c00_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_1411f1c00_node* unk10;  // 10
+    Struct_1411f1c00_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f1c00_node) == 0x18, "Struct_1411f1c00_node layout");
 }
@@ -108,7 +108,7 @@ retry:
                 node->unk08 = *value;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->sentinel);
         freeCount = self->free;
         freeSlot = 0;
@@ -135,11 +135,11 @@ retry:
             *(unsigned long long*)&freeSlot->unk10 = tmpNext;
             bucket->unk10 = freeSlot;
         } else {
-            for (it = (Struct_1411f1c00_it*)prev->unk10; (char*)it != (char*)bucket; it = (Struct_1411f1c00_it*)it->unk10)
+            for (it = (Struct_1411f1c00_it*)prev->freeSlot; (char*)it != (char*)bucket; it = (Struct_1411f1c00_it*)it->unk10)
                 prev = (Struct_1411f1c00_prev*)it;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)bucket));
             freeSlot->unk10 = bucket->unk10;
-            prev->unk10 = (char*)freeSlot;
+            prev->freeSlot = (char*)freeSlot;
             oldHead = (char*)self->sentinel;
             bucket->unk00 = *key;
             bucket->unk08 = *value;

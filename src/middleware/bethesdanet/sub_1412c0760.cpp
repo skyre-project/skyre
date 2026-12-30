@@ -34,7 +34,7 @@ namespace {
 // Struct_1412c0760_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c0760_v15 {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;           // 58
+    unsigned long long removeRequestId;           // 58  src: GUESS (low)
     unsigned long long unk60;           // 60
     unsigned int unk68;                 // 68
     unsigned char _pad_6C[0x4];
@@ -153,7 +153,7 @@ extern "C" uint64_t* sub_1412c0760(Struct_1412c0760_a1* self /* src: GUESS (medi
             if (removeSlotIndex != 0xFFFFFFFFu) {
                 ((uint64_t*)(reloadedQuery->unk60))[removeSlotIndex] = removeRequestId;
             }
-            reloadedQuery->unk58 = removeRequestId;
+            reloadedQuery->removeRequestId = removeRequestId;
 
             ++index;
         } while (index < self->unk18);

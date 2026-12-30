@@ -14,7 +14,7 @@ namespace {
 struct Struct_140f98d00_newNode {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long ref;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f98d00_newNode) == 0x18, "Struct_140f98d00_newNode layout");
 }
@@ -28,7 +28,7 @@ struct Struct_140f98d00_dst {
     float unk118;                       // 118
     unsigned int unk11C;                // 11C
     unsigned char _pad_120[0x38];
-    void* unk158;  // 158
+    void* ref;  // 158  src: GUESS (low)
     unsigned char _pad_160[0x8];
     unsigned long long unk168;          // 168
     void* unk170;                       // 170
@@ -36,8 +36,8 @@ struct Struct_140f98d00_dst {
     unsigned char _pad_17C[0x10];
     int unk18C;  // 18C
     unsigned char _pad_190[0x1];
-    unsigned char unk191;               // 191
-    unsigned char unk192;               // 192
+    unsigned char dynamicBounds;               // 191  src: GUESS (medium)
+    unsigned char isWorldspace;               // 192  src: GUESS (medium)
     unsigned char _pad_193[0x5];
 };
 static_assert(sizeof(Struct_140f98d00_dst) == 0x198, "Struct_140f98d00_dst layout");
@@ -76,7 +76,7 @@ extern "C" char DAT_14331c460[];
 
 extern "C" __int64 sub_140f98d00(NiParticleSystem* src /* src: GUESS (high) */, Struct_140f98d00_dst* dst /* src: GUESS (high) */, NiCloningProcess* cloneContext /* src: GUESS (low) */) {
     NiParticles_CopyMembers(src, dst, cloneContext);
-    dst->unk192 = src->isWorldspace;
+    dst->isWorldspace = src->isWorldspace;
     if (src->isWorldspace)
         NiTransform_MakeIdentity(&src->world);
 
@@ -96,15 +96,15 @@ extern "C" __int64 sub_140f98d00(NiParticleSystem* src /* src: GUESS (high) */, 
         if (newNode) {
             newNode->unk00 = 0;
             newNode->unk08 = 0;
-            newNode->unk10 = 0;
+            newNode->ref = 0;
         } else {
             newNode = nullptr;
         }
-        NiRefObject* oldRef = (NiRefObject*)newNode->unk10;  // src: GUESS (medium)
+        NiRefObject* oldRef = (NiRefObject*)newNode->ref;  // src: GUESS (medium)
         if (oldRef != (NiRefObject*)newRefObj) {
             if (newRefObj)
                 _InterlockedIncrement((volatile long*)&newRefObj->_refCount);
-            newNode->unk10 = (unsigned long long)newRefObj;
+            newNode->ref = (unsigned long long)newRefObj;
             if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                 oldRef->DeleteThis();
         }
@@ -122,21 +122,21 @@ extern "C" __int64 sub_140f98d00(NiParticleSystem* src /* src: GUESS (high) */, 
     }
 
     dst->unk18C = *(int*)&src->lastUpdate;
-    dst->unk191 = src->dynamicBounds;
+    dst->dynamicBounds = src->dynamicBounds;
 
     // Replace the object at +0x158 with a fresh reference from the source.
     NiParticlesData* srcRef = src->particleData;  // src: GUESS (medium)
     NiObject* newObj = srcRef->CreateClone(cloneContext);  // src: GUESS (medium)
-    NiRefObject* dstOld = (NiRefObject*)dst->unk158;  // src: GUESS (medium)
+    NiRefObject* dstOld = (NiRefObject*)dst->ref;  // src: GUESS (medium)
     if ((char*)dstOld != (char*)newObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);
-        dst->unk158 = newObj;
+        dst->ref = newObj;
         if (dstOld && _InterlockedExchangeAdd((volatile long*)&dstOld->_refCount, -1) == 1)
             dstOld->DeleteThis();
     }
 
-    char* dstRef = (char*)dst->unk158;  // src: GUESS (medium)
+    char* dstRef = (char*)dst->ref;  // src: GUESS (medium)
     __int64 result = ((long long (*)(void*, int))(*(const NiParticlesData_vtbl**)dstRef)->SetActiveVertexCount)(dstRef, 0);  // src: GUESS (medium)
 
     if (src->dynamicBounds) {

@@ -7,7 +7,7 @@ namespace {
 // Struct_140d9d340_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9d340_self {
     unsigned char _pad_0[0x160];
-    unsigned short unk160;  // 160
+    unsigned short flags;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d9d340_self) == 0x162, "Struct_140d9d340_self layout");
 }
@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_140d9d340_self) == 0x162, "Struct_140d9d340_self lay
 // Opaque_140d9d340_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d9d340_arg;
 extern "C" void sub_140d9d340(Struct_140d9d340_self* self, Opaque_140d9d340_arg* arg /* src: GUESS (low) */, bool on /* src: GUESS (medium) (flag value passed in) */) {
-    unsigned short flags = self->unk160;  // src: GUESS (medium) (u16 flags at +0x160)
+    unsigned short flags = self->flags;  // src: GUESS (medium) (u16 flags at +0x160)
     bool wasSet = ((flags >> 1) & 1) != 0;  // src: GUESS (high) (bit 1 of flags)
     if (on && !wasSet)
-        self->unk160 = flags | 2;
+        self->flags = flags | 2;
     else if (!on && wasSet)
-        self->unk160 = flags & 0xfffd;
+        self->flags = flags & 0xfffd;
     // Vfunc 0x3a8 is called unconditionally; the final `true` argument is passed as-is.
     (*(void (**)(char*, void*, bool, bool))(*(char**)self + 0x3a8))((char*)self, arg, on, true);
 }

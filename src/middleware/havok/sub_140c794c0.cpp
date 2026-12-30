@@ -69,7 +69,7 @@ namespace {
 // Struct_140c794c0_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c794c0_v35 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radiusB;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c794c0_v35) == 0x24, "Struct_140c794c0_v35 layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140c794c0_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c794c0_v36 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radiusA;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c794c0_v36) == 0x24, "Struct_140c794c0_v36 layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_140c794c0_tls1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c794c0_tls1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long startRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -113,7 +113,7 @@ namespace {
 // Struct_140c794c0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c794c0_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long endRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -178,11 +178,11 @@ struct alignas(16) BigBuf {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     Struct_140c794c0_tls1* tls1 = (Struct_140c794c0_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c794c0_p1* startRec = (Struct_140c794c0_p1*)tls1->unk08;
+    Struct_140c794c0_p1* startRec = (Struct_140c794c0_p1*)tls1->startRec;
     if ((uint64_t)startRec < tls1->unk18) {
         startRec->unk00 = str_TtGsk;
         startRec->unk08 = __rdtsc();
-        tls1->unk08 = (uint64_t)&startRec->unk10;
+        tls1->startRec = (uint64_t)&startRec->unk10;
     }
 
     Buf32 b40;
@@ -313,8 +313,8 @@ extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* b
             Struct_140c794c0_v35* shapeBRec = (Struct_140c794c0_v35*)bodyB->shape;
             Struct_140c794c0_v36* shapeARec = (Struct_140c794c0_v36*)bodyA->shape;
             float v76 = input->tolerance;
-            float radiusA = shapeARec->unk20;
-            float radiusB = shapeBRec->unk20;
+            float radiusA = shapeARec->radiusA;
+            float radiusB = shapeBRec->radiusB;
             uint8_t cachedCountA = agent[4].m128_u8[2];
 
             big.f32[70] = v76;
@@ -390,10 +390,10 @@ extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* b
 
 epilogue:
     Struct_140c794c0_tls2* tls2 = (Struct_140c794c0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c794c0_p2* endRec = (Struct_140c794c0_p2*)tls2->unk08;
+    Struct_140c794c0_p2* endRec = (Struct_140c794c0_p2*)tls2->endRec;
     if ((uint64_t)endRec < tls2->unk18) {
         endRec->unk00 = str_Et;
         endRec->unk08 = __rdtsc();
-        tls2->unk08 = (uint64_t)&endRec->unk10;
+        tls2->endRec = (uint64_t)&endRec->unk10;
     }
 }

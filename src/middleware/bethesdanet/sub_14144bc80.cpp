@@ -7,10 +7,10 @@
 namespace {
 // Struct_14144bc80_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14144bc80_a2 {
-    long long unk00;                    // 00
+    long long converted;                    // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
+    unsigned long long seed;           // 10  src: GUESS (low)
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x7];
     unsigned int unk20;                 // 20
@@ -148,10 +148,10 @@ extern "C" void sub_14144bc80(const char* json /* src: GUESS (low) */, Struct_14
     }
 
     long long converted = (long long)((int)val * mult) * 0x861C46800LL;
-    out->unk00 = converted;
+    out->converted = converted;
     if (converted < 0) {
         *error = 0x1000000010000ULL;
-        FixedText512_Format(buf, "ConvertVelocityLimitData: \"duration\" conversion to duration had invalid value %lld", out->unk00);
+        FixedText512_Format(buf, "ConvertVelocityLimitData: \"duration\" conversion to duration had invalid value %lld", out->converted);
         log_err_arg(buf);
         return;
     }
@@ -182,7 +182,7 @@ extern "C" void sub_14144bc80(const char* json /* src: GUESS (low) */, Struct_14
     unsigned long long seed = 0;
     if (ReadJsonTime(ctx3, "seed_time", &seed, 1, 1)) {
         bool was_zero = out->unk18 == 0;
-        out->unk10 = seed;
+        out->seed = seed;
         if (was_zero)
             out->unk18 = 1;
     }

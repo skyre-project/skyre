@@ -106,9 +106,9 @@ struct Struct_14046acf0_scatterTable {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* entries;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14046acf0_scatterTable) == 0x1A8, "Struct_14046acf0_scatterTable layout");
 }
@@ -469,16 +469,16 @@ struct Struct_14046c5d0_v58 {
     unsigned char _pad_44[0x3E];
     char unk82;  // 82
     unsigned char _pad_83[0x9];
-    float unk8C;  // 8C
+    float maxDistance;  // 8C  src: GUESS (low)
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* avoidArray;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x1A];
     unsigned short unkBA;  // BA
     unsigned char _pad_BC[0x14];
     unsigned int unkD0;  // D0
     unsigned char _pad_D4[0x24];
-    void* unkF8;                        // F8
-    float unk100;                       // 100
+    void* moveParams;                        // F8  src: GUESS (low)
+    float moveSpeed;                       // 100  src: GUESS (low)
     unsigned char _pad_104[0x4];
 };
 static_assert(sizeof(Struct_14046c5d0_v58) == 0x108, "Struct_14046c5d0_v58 layout");
@@ -670,12 +670,12 @@ void BGSProcedureFleeExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
         Struct_14046acf0_scatterTable* scatterTable = (Struct_14046acf0_scatterTable*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, fs.data);
-        ScatterEntry* entries = (ScatterEntry*)scatterTable->unk1A0;  // src: GUESS (medium)
+        ScatterEntry* entries = (ScatterEntry*)scatterTable->entries;  // src: GUESS (medium)
         if (entries) {
             unsigned mask = scatterTable->unk0C - 1;  // src: GUESS (medium)
             ScatterEntry* e = &entries[hash & mask];  // src: GUESS (medium)
             if (e->next) {
-                ScatterEntry* sentinel = (ScatterEntry*)scatterTable->unk18;  // src: GUESS (medium)
+                ScatterEntry* sentinel = (ScatterEntry*)scatterTable->sentinel;  // src: GUESS (medium)
                 while (e->key != fs.data) {
                     e = e->next;
                     if (e == sentinel)
@@ -1443,21 +1443,21 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         float maxDistance = ((Struct_14046c5d0_moveCtx*)this)->unk30;
         if (maxDistance <= 0.0f)
             maxDistance = kFloat_Max;
-        request->unk8C = maxDistance;
+        request->maxDistance = maxDistance;
 
         int* avoidArray = BGSProcedureFleeExecState_CreateAvoidNodeArray((char*)((Struct_14046c5d0_moveCtx*)this));
         if (avoidArray)
             _InterlockedIncrement((volatile long*)avoidArray + 6);
-        int* oldAvoidArray = (int*)request->unk98;
+        int* oldAvoidArray = (int*)request->avoidArray;
         if (oldAvoidArray != avoidArray) {
             if (avoidArray)
                 _InterlockedIncrement((volatile long*)avoidArray + 6);
-            request->unk98 = avoidArray;
+            request->avoidArray = avoidArray;
             ReleaseObj18(oldAvoidArray);
         }
         ReleaseObj18(avoidArray);
 
-        request->unk100 = moveSpeed;
+        request->moveSpeed = moveSpeed;
         request->unk40 = actor->GetHeading(false);
         request->unk3B = 1;
         request->unkBA |= 1u;
@@ -1465,11 +1465,11 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
 
         MoveParams* moveParams = nullptr;
         actor->MakeMovementParametersRun((Opaque_1406a6750_outParams__p*)&moveParams);
-        MoveParams* oldMoveParams = (MoveParams*)request->unkF8;
+        MoveParams* oldMoveParams = (MoveParams*)request->moveParams;
         if (moveParams != oldMoveParams) {
             if (moveParams)
                 _InterlockedIncrement((volatile long*)((Struct_14046c5d0_v63*)moveParams)->unk08);
-            request->unkF8 = moveParams;
+            request->moveParams = moveParams;
             ReleaseObj08(oldMoveParams);
         }
 

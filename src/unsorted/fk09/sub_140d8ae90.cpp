@@ -27,7 +27,7 @@ struct Opaque_140d8ae90_mgr;
 namespace {
 // Struct_140d8ae90_a1_val1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8ae90_a1_val1 {
-    unsigned char unk00;  // 00
+    unsigned char typeTag;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140d8ae90_a1_val1) == 0x8, "Struct_140d8ae90_a1_val1 layout");
@@ -37,7 +37,7 @@ namespace {
 // Struct_140d8ae90_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8ae90_val {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* audio;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8ae90_val) == 0x18, "Struct_140d8ae90_val layout");
 }
@@ -48,7 +48,7 @@ struct Struct_140d8ae90_obj {
     unsigned char _pad_0[0x20];
     unsigned long long unk20;  // 20
     unsigned char _pad_28[0x40];
-    void* unk68;  // 68
+    void* netStream;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8ae90_obj) == 0x70, "Struct_140d8ae90_obj layout");
 }
@@ -60,7 +60,7 @@ struct Struct_140d8ae90_sprite {
     unsigned char _pad_8[0x110];
     void* unk118;  // 118
     unsigned char _pad_120[0x98];
-    void* unk1B8;  // 1B8
+    void* pTable;  // 1B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8ae90_sprite) == 0x1C0, "Struct_140d8ae90_sprite layout");
 }
@@ -130,11 +130,11 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
     Obj* strObj = nullptr;
     GASValue_ToStringImpl(firstSlot, (long long*)&strObj, ctx, -1, 0);
 
-    HashTable** pTable = (HashTable**)sprite->unk1B8;
+    HashTable** pTable = (HashTable**)sprite->pTable;
     if (pTable) {
         void* key1 = nullptr;
         GString_ctor_fc860(&key1, strObj->str);
-        pTable = (HashTable**)sprite->unk1B8;
+        pTable = (HashTable**)sprite->pTable;
         HashTable* tbl = *pTable;
         uintptr_t foundEntry = 0;
 
@@ -186,7 +186,7 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
             Struct_140d8ae90_val* val = (Struct_140d8ae90_val*)*valPtr;
             if (((*(int*)&call->unk38)) >= 2) {
                 Struct_140d8ae90_a1_val1* a1_val1 = (Struct_140d8ae90_a1_val1*)GASFnCall_Arg(call, 1);
-                unsigned char typeTag = a1_val1->unk00;
+                unsigned char typeTag = a1_val1->typeTag;
                 bool isNullOrFalse = false;
                 if (typeTag == 1) {
                     isNullOrFalse = true;
@@ -201,10 +201,10 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
                     if (mgr) {
                         GFxTextDocView_ImageSubstitutor_RemoveImageDesc((long long*)mgr, (long long)val);
                         *(uint8_t*)((uintptr_t)sprite->unk118 + 0x1C8) |= 2;
-                        if (sprite->unk1B8) {
+                        if (sprite->pTable) {
                             void* key2 = nullptr;
                             GString_ctor_fc860(&key2, strObj->str);
-                            HashTable** pTable2 = (HashTable**)sprite->unk1B8;
+                            HashTable** pTable2 = (HashTable**)sprite->pTable;
                             if (*pTable2) {
                                 uintptr_t removeKeyBase = (uintptr_t)key2 & ~(uintptr_t)3;
                                 uint64_t removeHash = GString_BernsteinHashFunctionCIS((const uint8_t*)(removeKeyBase + 0xC), *(uint64_t*)removeKeyBase & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
@@ -268,17 +268,17 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
                     if (obj) {
                         int objType = (*(int (**)(char*))((uintptr_t)obj->unk20 + 0x10))((char*)&obj->unk20);
                         if (objType == 0x1A) {
-                            char* netStream = (char*)obj->unk68;
+                            char* netStream = (char*)obj->netStream;
                             void* heap = *(void**)(*(uintptr_t*)((uintptr_t)call->unk30 + 0xF0) + 0x520);
                             Opaque_140d8ae90_mem* mem = (Opaque_140d8ae90_mem*)(*(void* (**)(void*, size_t, size_t))(*(uintptr_t*)heap + 0x50))(heap, 0xD0, 0);
                             char* audio = mem ? GFxShapeWithStyles_ctor_249e0(mem, 0x1FF0) : nullptr;
                             GFxShapeWithStyles_SetToImage(audio, netStream, 1);
                             if (audio)
                                 GFxResource_AddRef_26370(audio);
-                            void* oldAudio = val->unk10;
+                            void* oldAudio = val->audio;
                             if (oldAudio)
                                 GFxResource_Release_2b2b0(oldAudio);
-                            val->unk10 = audio;
+                            val->audio = audio;
                             Struct_140d8ae90_root* root = (Struct_140d8ae90_root*)(*(char* (**)(char*))((uintptr_t)sprite->unk00 + 0xA8))((char*)sprite);
                             if (root)
                                 root->unk25E0 |= 0x400;

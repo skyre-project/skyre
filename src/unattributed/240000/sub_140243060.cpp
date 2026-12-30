@@ -24,7 +24,7 @@ namespace {
 // Struct_140243060_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140243060_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* slots;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
     unsigned char _pad_20[0x18];
     void* unk38;  // 38
@@ -37,7 +37,7 @@ extern "C" int DAT_14369ac98;
 // MemoryManager::Deallocate is sub_140cde6a0; the guard is initialised on first use.
 extern "C" void sub_140243060(Struct_140243060_self* self /* src: GUESS (medium) */) {
     try {
-        Struct_140243060_ptrAt10* slots = (Struct_140243060_ptrAt10*)self->unk10;  // src: GUESS (medium)
+        Struct_140243060_ptrAt10* slots = (Struct_140243060_ptrAt10*)self->slots;  // src: GUESS (medium)
         Opaque_140243060_first* first;  // src: GUESS (low)
         if (slots)
             first = (Opaque_140243060_first*)slots->unk00;
@@ -47,7 +47,7 @@ extern "C" void sub_140243060(Struct_140243060_self* self /* src: GUESS (medium)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(first, false);
 
-        Struct_140243060_ptrAt10* ptrAt10 = (Struct_140243060_ptrAt10*)self->unk10;  // src: GUESS (low)
+        Struct_140243060_ptrAt10* ptrAt10 = (Struct_140243060_ptrAt10*)self->slots;  // src: GUESS (low)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(ptrAt10, false);

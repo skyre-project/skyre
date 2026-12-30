@@ -35,7 +35,7 @@ namespace {
 // Struct_14080f270_posData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14080f270_posData {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* locationSpace;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080f270_posData) == 0x18, "Struct_14080f270_posData layout");
 }
@@ -164,7 +164,7 @@ void CombatAreaStandard::UpdateWatchedPosition() {
             *(unsigned int*)&this->location.x = ((unsigned*)posData)[0];
             *(unsigned int*)&this->location.y = *(unsigned*)&((clib::NiPoint3*)posData)->y;
             unsigned posZ = *(unsigned*)&((clib::NiPoint3*)posData)->z;  // src: GUESS (medium)
-            *(void**)&this->locationSpace = posData->unk10;
+            *(void**)&this->locationSpace = posData->locationSpace;
             *(unsigned int*)&this->location.z = posZ;
         }
         this->combatAreaStandardRadius = held >= fCombatAreaStandardAttackedTime ? fCombatAreaStandardRadius : fCombatAreaStandardAttackedRadius;

@@ -34,7 +34,7 @@ struct Struct_140ce9830_bucket {
     unsigned int unk1C;                 // 1C
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
+    void* heap;                        // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
     int unk34;                          // 34
 };
@@ -47,7 +47,7 @@ struct Struct_140ce9830_page {
     Struct_140ce9830_unk00* unk00;      // 00
     Struct_140ce9830_nx* unk08;         // 08
     unsigned char _pad_10[0x8];
-    unsigned short unk18;               // 18
+    unsigned short capacity;               // 18  src: GUESS (low)
     unsigned short unk1A;               // 1A
     unsigned char _pad_1C[0x4];
 };
@@ -57,7 +57,7 @@ extern "C" bool BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(void* pool /* sr
 extern "C" void BSSmallBlockAllocator_FreeBlockPage(BSSmallBlockAllocator* heap /* src: GUESS (medium) */, void* page /* src: GUESS (medium) */, void* chunk /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */);  // 140ceafb0
 
 extern "C" void sub_140ce9830(Struct_140ce9830_bucket* bucket /* src: GUESS (medium) */, Opaque_140ce9830_block* block /* src: GUESS (medium) */) {
-    BSSmallBlockAllocator* heap = (BSSmallBlockAllocator*)bucket->unk28;  // src: GUESS (medium)
+    BSSmallBlockAllocator* heap = (BSSmallBlockAllocator*)bucket->heap;  // src: GUESS (medium)
     unsigned long long base = (unsigned long long)heap->allocBase;  // src: GUESS (medium)
     unsigned long long chunk = base + (((unsigned long long)block - base) & 0xFFFFFFFFFFE00000ull);  // src: GUESS (medium)
     Struct_140ce9830_page* page = (Struct_140ce9830_page*)(chunk + 0x20 * (((long long)((long long)block - (long long)chunk) >> 13) + 0xFF00));  // src: GUESS (medium)
@@ -76,7 +76,7 @@ extern "C" void sub_140ce9830(Struct_140ce9830_bucket* bucket /* src: GUESS (med
             if ((char*)page == (char*)bucket->unk10) bucket->unk10 = 0;
             int n = page->unk1A;  // src: GUESS (low)
             *(int*)&bucket->unk18 -= n;
-            int cap = page->unk18;  // src: GUESS (low)
+            int cap = page->capacity;  // src: GUESS (low)
             bucket->unk20 -= 0x2000;
             *(int*)&bucket->unk1C += n - cap;
             page->unk08 = 0;

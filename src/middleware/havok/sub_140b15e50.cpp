@@ -16,9 +16,9 @@ namespace {
 struct Struct_140b15e50_result {
     Struct_140b15e50_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* driverRef;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b15e50_result) == 0x38, "Struct_140b15e50_result layout");
 }
@@ -28,11 +28,11 @@ extern "C" void* hkbRagdollDriver_mapRagdollPoseToHighRes_Default(void* a, void*
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b15e50(hkbExtractRagdollPoseModifier* modifier /* src: GUESS (high) */, char* context /* name src: FO4_PDB */, long long inOut /* name src: FO4_PDB */) {
     Struct_140b15e50_result* result = (Struct_140b15e50_result*)*(char**)context;
-    void* driverRef = result->unk30;
+    void* driverRef = result->driverRef;
     if (driverRef) {
         result = (Struct_140b15e50_result*)hkbRagdollDriver_getRagdoll((char*)driverRef);
         if (result) {
-            result = (Struct_140b15e50_result*)result->unk10;
+            result = (Struct_140b15e50_result*)result->next;
             if (result->unk00) {
                 if (result->unk00->unk10) {
                     bool flag = (char)modifier->enableComputeWorldFromModel != 0;

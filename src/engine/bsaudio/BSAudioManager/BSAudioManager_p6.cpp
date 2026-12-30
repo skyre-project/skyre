@@ -326,7 +326,7 @@ namespace {
 struct Struct_1405232d0_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int itemCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405232d0_obj) == 0x18, "Struct_1405232d0_obj layout");
@@ -1159,7 +1159,7 @@ void BSAudioManager::ShutdownGlobalEntries() {
                     if (*entry) {
                         Struct_1405232d0_obj* obj = (Struct_1405232d0_obj*)RECORD_OF(HashTableSlot, next, entry)->value;  // src: GUESS (medium)
                         if (obj) {
-                            unsigned itemCount = obj->unk10;  // src: GUESS (medium)
+                            unsigned itemCount = obj->itemCount;  // src: GUESS (medium)
                             unsigned* cursor = nullptr;  // src: GUESS (low)
                             unsigned* end;  // src: GUESS (low)
                             if (itemCount) {
@@ -1178,9 +1178,9 @@ void BSAudioManager::ShutdownGlobalEntries() {
                             }
                             if (obj->unk00) {
                                 BSTArrayHeapAllocator_Deallocate(obj);
-                                obj->unk10 = 0;
+                                obj->itemCount = 0;
                             }
-                            BSTArrayBase_dtor_e0ca0(&obj->unk10);
+                            BSTArrayBase_dtor_e0ca0(&obj->itemCount);
                             BSTArrayHeapAllocator_dtor(obj);
                             operator_delete_sized(obj, 0x18);
                         }

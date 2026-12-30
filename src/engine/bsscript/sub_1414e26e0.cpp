@@ -77,7 +77,7 @@ namespace {
 struct Struct_1414e26e0_freeNode {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414e26e0_freeNode) == 0x18, "Struct_1414e26e0_freeNode layout");
 }
@@ -172,14 +172,14 @@ extern "C" char sub_1414e26e0(clib::BSTScatterTableBody* self /* src: GUESS (med
             freeNode->unk08 = (unsigned long long)value->unk00;
             if (value->unk00)
                 _InterlockedIncrement((volatile long*)&value->unk00->unk08);
-            freeNode->unk10 = nextSaved;
+            freeNode->next = nextSaved;
             bucket->unk10 = (unsigned long long)freeNode;
         } else {
             // bucket head is foreign: move it out to the free node, then take its slot
             for (walk = (unsigned long long*)((Struct_1414e26e0_homeBucket*)homeBucket)->unk10; walk != (unsigned long long*)bucket; walk = (unsigned long long*)((Struct_1414e26e0_walk*)walk)->unk10)
                 homeBucket = walk;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-            freeNode->unk10 = bucket->unk10;
+            freeNode->next = bucket->unk10;
             ((Struct_1414e26e0_homeBucket*)homeBucket)->unk10 = (unsigned long long)freeNode;
             headSaved = (unsigned long long)self->sentinel;
             BSFixedString_ctor_b1040((void**)bucket, (void* const*)key);

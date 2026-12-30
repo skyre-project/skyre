@@ -40,8 +40,8 @@ namespace {
 // Struct_1415fff20_tex: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fff20_tex {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float texW;                        // 08  src: GUESS (low)
+    float texH;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415fff20_tex) == 0x10, "Struct_1415fff20_tex layout");
 }
@@ -369,8 +369,8 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
         elem78 = this->unk78;
         *(void**)&elem78->unkB0 = tex;
         if (tex) {
-            texH = tex->unk0C;
-            texW = tex->unk08;
+            texH = tex->texH;
+            texW = tex->texW;
         }
     } else {
         UIImageTextureSlot* tex = RecordCache_GetTexture(((Struct_1415fff20_unkA0*)this->unkA0)->unk100);

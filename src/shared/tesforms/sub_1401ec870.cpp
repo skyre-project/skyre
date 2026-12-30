@@ -8,7 +8,7 @@ namespace {
 // Struct_1401ec870_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ec870_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -19,7 +19,7 @@ extern "C" void TESModelTextureSwap_InitItem(TESModelTextureSwap*, void*);  // 1
 extern "C" void sub_1401ec870(Struct_1401ec870_self* self, BGSHeadPart* headPart /* src: GUESS (low) */) {
     // count at +0x18, entry array pointer at +8
     if (self->unk18 != 0) {
-        char* entries = (char*)self->unk08;  // src: GUESS (medium)
+        char* entries = (char*)self->entries;  // src: GUESS (medium)
         s64 byteOffset = 0;  // src: GUESS (high)
         unsigned long long remaining = self->unk18;  // src: GUESS (medium)
         do {

@@ -18,7 +18,7 @@ namespace {
 // Struct_14157b3f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157b3f0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157b3f0_node) == 0x10, "Struct_14157b3f0_node layout");
 }
@@ -161,7 +161,7 @@ char BSLightingShaderPropertyUShortController::InterpTargetIsCorrectType(void* o
     Struct_14157b3f0_node* node = (Struct_14157b3f0_node*)((char* (*)(void*))(*(NiBinaryStream_vtbl**)obj)->seek)(obj);  // src: GUESS (medium) first node from obj's slot 2 call
     if (!node) return 0;
     while ((char*)node != BSLightingShaderProperty_ms_RTTI) {
-        node = (Struct_14157b3f0_node*)node->unk08;  // next link is at +8
+        node = (Struct_14157b3f0_node*)node->next;  // next link is at +8
         if (!node) return 0;
     }
     return 1;

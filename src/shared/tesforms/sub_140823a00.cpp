@@ -6,7 +6,7 @@ namespace {
 // Struct_140823a00_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140823a00_cursor {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int valueBuffer;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
 };
@@ -54,7 +54,7 @@ extern "C" unsigned long long sub_140823a00(clib::BSTScatterTable* table /* src:
             break;
         if (cursor) {
             key = *(unsigned long long*)cursor;
-            *(unsigned*)&valueBuf = cursor->unk08;
+            *(unsigned*)&valueBuf = cursor->valueBuffer;
         }
         buf->WriteTag3(key);
         buf->SaveDataEndian(&valueBuf, 4u);

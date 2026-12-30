@@ -42,7 +42,7 @@ struct Struct_1409eb710_self {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* backing;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409eb710_self) == 0x28, "Struct_1409eb710_self layout");
 }
@@ -54,7 +54,7 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" __int64 sub_1409eb710(Struct_1409eb710_self* self, __int64 (*releaseEntry)(__int64, __int64) /* src: GUESS (medium) */, bool freeBacking /* src: GUESS (medium) */) {
     __int64 result = 0;  // src: GUESS (medium) (return value, last release result)
-    Struct_1409eb710_entry* entry = (Struct_1409eb710_entry*)self->unk20;  // src: GUESS (medium)
+    Struct_1409eb710_entry* entry = (Struct_1409eb710_entry*)self->backing;  // src: GUESS (medium)
     if (entry) {
         int count = self->unk04;  // src: GUESS (medium)
         if (count) {
@@ -79,14 +79,14 @@ extern "C" __int64 sub_1409eb710(Struct_1409eb710_self* self, __int64 (*releaseE
             count = self->unk04;
         }
         if (freeBacking) {
-            Struct_1409eb710_backing* backing = (Struct_1409eb710_backing*)self->unk20;  // src: GUESS (medium)
+            Struct_1409eb710_backing* backing = (Struct_1409eb710_backing*)self->backing;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // MemoryManager::Deallocate of the entry block (sub_140cde6a0)
             MemoryManager_Instance_cbuffer.Deallocate(backing, false);
             self->unk04 = 0;
             count = 0;
-            self->unk20 = 0;
+            self->backing = 0;
         }
         self->unk08 = count;
         self->unk0C = count;

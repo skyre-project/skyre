@@ -8,7 +8,7 @@ namespace {
 struct Struct_1403937d0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403937d0_node) == 0x18, "Struct_1403937d0_node layout");
 }
@@ -24,9 +24,9 @@ extern "C" BGSMovementType* sub_1403937d0(unsigned long long* key /* src: GUESS 
     if (g_BGSMovementType_ptr_2) {
         // 0x18-byte buckets; the bucket count is a power of two, so the mask is count - 1
         Struct_1403937d0_node* node = &((Struct_1403937d0_node*)g_BGSMovementType_ptr_2)[(hash & (g_BGSMovementType_int - 1))];  // src: GUESS (high) (bucket chain walker)
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != *key) {
-                node = (Struct_1403937d0_node*)node->unk10;
+                node = (Struct_1403937d0_node*)node->next;
                 if ((void*)node == g_BGSMovementType_ptr) return nullptr;
             }
             return (BGSMovementType*)(node->unk08);

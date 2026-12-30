@@ -71,11 +71,11 @@ namespace {
 // Struct_1409014e0_menu: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409014e0_menu {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* listObj;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x28];
     unsigned char unk60[0x38];          // 60  src: SHAPE (embedded object: address only)
     int unk98;                          // 98
-    int unk9C;                          // 9C
+    int maxGold;                          // 9C  src: GUESS (low)
     unsigned char _pad_A0[0x4];
     char unkA4;  // A4
     unsigned char _pad_A5[0x3];
@@ -155,7 +155,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
     Struct_1409014e0_menu* menu = (Struct_1409014e0_menu*)self->_handler;
     InventoryEntryData* entry = nullptr;
     if (menu) {
-        Struct_1409014e0_item* item = (Struct_1409014e0_item*)ItemList_GetSelectedItem((char*)menu->unk30);
+        Struct_1409014e0_item* item = (Struct_1409014e0_item*)ItemList_GetSelectedItem((char*)menu->listObj);
         if (item) {
             entry = (InventoryEntryData*)*(char***)&item->unk08;
         }
@@ -199,7 +199,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
             char* player3 = g_pPlayer;
             (*(void (**)(char*, char*, bool, void*))(*(char**)player3 + 0x518))(player3, (char*)entry->object, true, nullptr);
             if (menu->unkA4 == 0) {
-                __int64 item = ItemList_GetSelectedItem((char*)menu->unk30);
+                __int64 item = ItemList_GetSelectedItem((char*)menu->listObj);
                 ItemList_FillItemReference(&menu->unk60, (void*)item);
             }
             char* mgr = TimesBartered_QEventSource();
@@ -225,14 +225,14 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
         void* goldForm = TESForm_GetFormByNumericID(0xF);
         TempEntry tempEntry(goldForm, 0);
         if (TESObjectREFR_GetInventoryChanges(target)) {
-            int maxGold = menu->unk9C;
+            int maxGold = menu->maxGold;
             if (cost < maxGold) {
                 maxGold = cost;
             }
             TESDataHandler_RemoveItemBarterContainer(g_pTESDataHandler, (undefined8*)&tempEntry, maxGold, (undefined8)merchant);
         }
         if (menu->unkA4 == 0) {
-            __int64 item = ItemList_GetSelectedItem((char*)menu->unk30);
+            __int64 item = ItemList_GetSelectedItem((char*)menu->listObj);
             ItemList_FillItemReference(&menu->unk60, (void*)item);
         }
         __int64 eventPayload;
@@ -241,7 +241,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
     }
 
     char* playerEnd = g_pPlayer;
-    Struct_1409014e0_listObj* listObj = (Struct_1409014e0_listObj*)menu->unk30;
+    Struct_1409014e0_listObj* listObj = (Struct_1409014e0_listObj*)menu->listObj;
     {
         TagScope tag(0x46);
         listObj->unk50 = 1;

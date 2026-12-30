@@ -9,14 +9,14 @@ struct Struct_141117ba0_a1 {
     unsigned char unk01;                // 01
     unsigned char unk02;                // 02
     unsigned char unk03;                // 03
-    unsigned char unk04;                // 04
+    unsigned char packedValue;                // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
 };
 static_assert(sizeof(Struct_141117ba0_a1) == 0x8, "Struct_141117ba0_a1 layout");
 }
 
 extern "C" void sub_141117ba0(Struct_141117ba0_a1* object /* src: GUESS (low) */, uint32_t packedValue /* src: GUESS (medium) */) {
-    object->unk04 = (uint8_t)packedValue;
+    object->packedValue = (uint8_t)packedValue;
     object->unk01 = (uint8_t)(packedValue >> 24);
     object->unk02 = (uint8_t)(packedValue >> 16);
     object->unk03 = (uint8_t)(packedValue >> 8);

@@ -18,7 +18,7 @@ namespace {
 struct Struct_1408c6500_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x160];
-    char* unk168;  // 168
+    char* helper;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x70];
     int unk1E0;  // 1E0
     unsigned char _pad_1E4[0x4];
@@ -66,7 +66,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
         self->unk228 = 0;
         self->unk22B = 0;
         self->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicySearchWander_CombatPat_vftable;
-        CombatPathingRequestGeneric* helper = (CombatPathingRequestGeneric*)self->unk168;  // src: GUESS (low) (sub-object at +0x168) [retyped helper -> CombatPathingRequestGeneric: GUESS (confidence: medium), read off the code]
+        CombatPathingRequestGeneric* helper = (CombatPathingRequestGeneric*)self->helper;  // src: GUESS (low) (sub-object at +0x168) [retyped helper -> CombatPathingRequestGeneric: GUESS (confidence: medium), read off the code]
         // Virtual call at slot 7; a false result marks state 2.
         if (!helper->SetupSearch((CombatNavmeshSearch*)self))
             self->unk1E0 = 2;

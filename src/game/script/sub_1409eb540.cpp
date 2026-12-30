@@ -48,10 +48,10 @@ namespace {
 // Struct_1409eb540_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409eb540_holder {
     unsigned char _pad_0[0x14];
-    int unk14;                          // 14
+    int innerRemaining;                          // 14  src: GUESS (low)
     long long unk18;                    // 18
     unsigned char _pad_20[0x10];
-    void* unk30;  // 30
+    void* innerEntry;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409eb540_holder) == 0x38, "Struct_1409eb540_holder layout");
 }
@@ -64,7 +64,7 @@ struct Struct_1409eb540_self {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* arrayBase;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409eb540_self) == 0x28, "Struct_1409eb540_self layout");
 }
@@ -79,7 +79,7 @@ extern "C" void BSTScatterTable_Clear_ec8a0(void* p);  // 1409ec8a0
 // live entry's refcounted payload; frees the array itself when freeArray is set.
 extern "C" __int64 sub_1409eb540(Struct_1409eb540_self* self, void (*releaseEntry)(void*, void*) /* src: GUESS (medium) */, bool freeArray /* src: GUESS (medium) */) {
     s64 returnValue = freeArray;  // src: GUESS (medium)
-    Struct_1409eb540_entry* entry = (Struct_1409eb540_entry*)self->unk20;  // src: GUESS (medium)
+    Struct_1409eb540_entry* entry = (Struct_1409eb540_entry*)self->arrayBase;  // src: GUESS (medium)
     if (entry) {
         int remaining = self->unk04;  // src: GUESS (medium)
         if (remaining) {
@@ -91,9 +91,9 @@ extern "C" __int64 sub_1409eb540(Struct_1409eb540_self* self, void (*releaseEntr
                     Struct_1409eb540_holder* holder = (Struct_1409eb540_holder*)entry->unk08;  // src: GUESS (medium)
                     if (holder) {
                         if (_InterlockedExchangeAdd((volatile long*)holder, -1) == 1) {
-                            Struct_1409eb540_innerEntry* innerEntry = (Struct_1409eb540_innerEntry*)holder->unk30;  // src: GUESS (medium)
+                            Struct_1409eb540_innerEntry* innerEntry = (Struct_1409eb540_innerEntry*)holder->innerEntry;  // src: GUESS (medium)
                             if (innerEntry) {
-                                int innerRemaining = holder->unk14;  // src: GUESS (medium)
+                                int innerRemaining = holder->innerRemaining;  // src: GUESS (medium)
                                 if (innerRemaining) {
                                     do {
                                         --innerRemaining;
@@ -111,15 +111,15 @@ extern "C" __int64 sub_1409eb540(Struct_1409eb540_self* self, void (*releaseEntr
                                         }
                                         ++innerEntry;
                                     } while (innerRemaining);
-                                    innerEntry = (Struct_1409eb540_innerEntry*)holder->unk30;
+                                    innerEntry = (Struct_1409eb540_innerEntry*)holder->innerEntry;
                                 }
                                 // MemoryManager::Deallocate; OneTimeInit guards first use of the manager
                                 if (MemoryManager_Instance_uiinitFence != 2)
                                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                                 MemoryManager_Instance_cbuffer.Deallocate(innerEntry, 0);
-                                holder->unk30 = 0;
+                                holder->innerEntry = 0;
                             }
-                            holder->unk14 = 0;
+                            holder->innerRemaining = 0;
                             holder->unk18 = 0;
                             operator_delete_sized(holder, 0x38);
                         }
@@ -130,13 +130,13 @@ extern "C" __int64 sub_1409eb540(Struct_1409eb540_self* self, void (*releaseEntr
             remaining = self->unk04;
         }
         if (freeArray) {
-            Struct_1409eb540_arrayBase* arrayBase = (Struct_1409eb540_arrayBase*)self->unk20;  // src: GUESS (medium)
+            Struct_1409eb540_arrayBase* arrayBase = (Struct_1409eb540_arrayBase*)self->arrayBase;  // src: GUESS (medium)
             // MemoryManager::Deallocate for the array itself
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arrayBase, 0);
             self->unk04 = 0;
-            self->unk20 = 0;
+            self->arrayBase = 0;
             remaining = 0;
         }
         self->unk08 = remaining;

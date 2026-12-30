@@ -7,7 +7,7 @@ namespace {
 struct Struct_1413dd6b0_a1 {
     unsigned char _pad_0[0x150];
     long long unk150;                   // 150
-    long long unk158;                   // 158
+    long long controlBlock;                   // 158  src: GUESS (low)
     unsigned char _pad_160[0x30];
     long long unk190;  // 190
     unsigned char _pad_198[0x8];
@@ -42,8 +42,8 @@ extern "C" void* sub_1413dd6b0(Struct_1413dd6b0_a1* self /* src: GUESS (medium) 
         controlBlock = object[1];
     }
     self->unk150 = *object;
-    volatile long* unk158 = (volatile long*)self->unk158;
-    self->unk158 = controlBlock;
+    volatile long* unk158 = (volatile long*)self->controlBlock;
+    self->controlBlock = controlBlock;
     if (unk158 && _InterlockedExchangeAdd(unk158 + 3, -1) == 1)
         (*(void (**)(void*))(*(char**)unk158 + 8))((void*)unk158);
     return object;

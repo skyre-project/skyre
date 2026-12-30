@@ -172,7 +172,7 @@ struct Struct_1401952c0_threadMem {
     unsigned char _pad_0[0x68];
     unsigned int unk68;  // 68
     unsigned char _pad_6C[0x4];
-    long long unk70;  // 70
+    long long threadPool;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401952c0_threadMem) == 0x78, "Struct_1401952c0_threadMem layout");
 }
@@ -269,8 +269,8 @@ namespace {
 struct Struct_140195c90_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* existing;                        // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140195c90_entry) == 0x18, "Struct_140195c90_entry layout");
 }
@@ -594,8 +594,8 @@ static_assert(sizeof(Struct_140195980_src) == 0x2774, "Struct_140195980_src layo
 struct Struct_140195980_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* hitColl;                        // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140195980_entry) == 0x18, "Struct_140195980_entry layout");
 }
@@ -740,7 +740,7 @@ long long ModelLoader::Construct_1401952c0() {
         long long poolObj = (long long)MMAlloc(0x18);
         SynchronizedPriorityQueue* threadPool = 0;  // src: GUESS (low)
         if (poolObj != 0) threadPool = SynchronizedPriorityQueue_NiPointer_IOTask_ctor(poolObj, 6, 10, 8);
-        threadMem->unk70 = (long long)threadPool;
+        threadMem->threadPool = (long long)threadPool;
         *tlsTagPtr = innerTag;
         threadObj = (long long*)threadMem;
     }
@@ -863,10 +863,10 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
     bool found = false;  // src: GUESS (medium)
     if (((Struct_140195980*)this)->unk30 != nullptr) {
         Struct_140195c90_entry* entry = &((Struct_140195c90_entry*)((Struct_140195980*)this)->unk30)[(unsigned long long)(((int)((Struct_140195980*)this)->unk14 - 1U) & hashBuf[0])];  // src: GUESS (low)  // src: GUESS (medium)
-        if (entry->unk10 != 0) {
+        if (entry->next != 0) {
             do {
                 if (entry->unk00 == keyBuf[0]) {
-                    long long* existing = (long long*)entry->unk08;  // src: GUESS (medium)
+                    long long* existing = (long long*)entry->existing;  // src: GUESS (medium)
                     if (existing != 0) {
                         _InterlockedExchangeAdd((long*)&((QueuedReference*)existing)->refCount, 1);
                         model = existing;
@@ -877,7 +877,7 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
                     found = true;
                     break;
                 }
-                entry = (Struct_140195c90_entry*)entry->unk10;
+                entry = (Struct_140195c90_entry*)entry->next;
             } while (&entry->unk00 != ((Struct_140195c90_a0*)((Struct_140195980*)this))->unk20);
         }
     }
@@ -1629,10 +1629,10 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
         if (mgr->unk90 != nullptr) {
             Struct_140195980_entry* entry = (Struct_140195980_entry*)((long long)mgr->unk90 +  // src: GUESS (low)
                                                                       (unsigned long long)(((int)mgr->unk74 - 1U) & hashKey[0]) * 0x18);  // src: GUESS (medium)
-            bool atEnd = (entry->unk10 == 0);  // src: GUESS (medium)
+            bool atEnd = (entry->next == 0);  // src: GUESS (medium)
             while (!atEnd) {
                 if (entry->unk00 == modelKey[0]) {
-                    QueuedFile* hitColl = (QueuedFile*)entry->unk08;  // src: GUESS (medium)
+                    QueuedFile* hitColl = (QueuedFile*)entry->hitColl;  // src: GUESS (medium)
                     if (hitColl != 0) {
                         _InterlockedExchangeAdd((long*)&hitColl->refCount, 1);
                         coll = hitColl;
@@ -1641,7 +1641,7 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
                     hit = true;
                     break;
                 }
-                entry = (Struct_140195980_entry*)entry->unk10;
+                entry = (Struct_140195980_entry*)entry->next;
                 atEnd = (&entry->unk00 == (int*)mgr->unk80);
             }
         }

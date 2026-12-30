@@ -85,7 +85,7 @@ namespace {
 // Struct_14052cfd0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14052cfd0_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* entryObj;                        // 10  src: GUESS (low)
     float unk18;                        // 18
     unsigned char _pad_1C[0x4];
 };
@@ -471,7 +471,7 @@ char* TESWaterSystem::FindWaterDisplacement(float z /* src: GUESS (low) */, char
         return 0;
     for (;;) {
         Struct_14052cfd0_entry* entry = (Struct_14052cfd0_entry*)*(char**)((char*)this->waterDisplacement.data + index * 8);  // src: GUESS (medium)
-        char* entryObj = (char*)entry->unk10;  // src: GUESS (medium)
+        char* entryObj = (char*)entry->entryObj;  // src: GUESS (medium)
         if (entryObj == target) {
             bool sameKind = TESWaterForm_TestFlags_07010(entryObj);  // src: GUESS (medium)
             if (sameKind == TESWaterForm_TestFlags_07010(target)) {

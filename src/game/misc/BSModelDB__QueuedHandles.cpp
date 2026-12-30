@@ -24,7 +24,7 @@ namespace {
 // Struct_140fc9cb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc9cb0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc9cb0_node) == 0x10, "Struct_140fc9cb0_node layout");
 }
@@ -88,7 +88,7 @@ void BSModelDB__QueuedHandles::AddRequestList(void* arModelList__p, const char* 
                 }
                 BSModelDB_QueuedHandles_AddRequest(context, str, arArgs);
             }
-            node = (Struct_140fc9cb0_node*)node->unk08;
+            node = (Struct_140fc9cb0_node*)node->next;
         } while (node);
     }
 }

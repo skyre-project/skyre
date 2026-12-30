@@ -11,8 +11,8 @@ namespace {
 struct Struct_140e22ec0_a1 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    void* unk30;                        // 30
-    unsigned char unk38;                // 38
+    void* mesh;                        // 30  src: GUESS (low)
+    unsigned char flags;                // 38  src: GUESS (low)
     unsigned char _pad_39[0x1F];
     unsigned long long unk58;           // 58
     unsigned long long unk60;           // 60
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140e22ec0_a1) == 0x70, "Struct_140e22ec0_a1 layout")
 namespace {
 // Struct_140e22ec0_page: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e22ec0_page {
-    unsigned long long unk00;           // 00
+    unsigned long long next;           // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -48,7 +48,7 @@ struct Struct_140e22ec0_a3 {
     float unk20;                        // 20
     unsigned char unk24;                // 24
     unsigned char _pad_25[0x7];
-    unsigned int unk2C;  // 2C
+    unsigned int configFlags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e22ec0_a3) == 0x30, "Struct_140e22ec0_a3 layout");
 }
@@ -93,13 +93,13 @@ struct PathIter {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */, float masterScale /* src: GUESS (low) */, Struct_140e22ec0_a3* config /* src: GUESS (low) */, float maxStrokeExtent /* src: GUESS (low) */) {
-    if (shape->unk30 != nullptr)
+    if (shape->mesh != nullptr)
         return;
 
     bool flag = true;
     if ((config->unk24 & 0x10) != 0) {
-        uint32_t configFlags = config->unk2C;
-        if ((configFlags & 0x100) != 0 && (((configFlags >> 9) & 1) != 0 || (shape->unk38 & 1) == 0))
+        uint32_t configFlags = config->configFlags;
+        if ((configFlags & 0x100) != 0 && (((configFlags >> 9) & 1) != 0 || (shape->flags & 1) == 0))
             flag = false;
     }
 
@@ -121,15 +121,15 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */,
         mesh = (char*)GFxMeshSet_ctor(mesh, invScale, tol, flag, 0);
 
     char* tessInner = (char*)&tess->unk10;
-    shape->unk30 = mesh;
+    shape->mesh = mesh;
     GCompoundShape_ctor(tessInner);
     GCompoundShape_SetCurveTolerance(tessInner, tol);
 
-    tess->unk78 = (shape->unk38 >> 3) & 1;
-    uint8_t flags = shape->unk38;
+    tess->unk78 = (shape->flags >> 3) & 1;
+    uint8_t flags = shape->flags;
     if ((flags & 0x10) != 0) {
-        ComputeQuantizationScale(shape->unk30, &shape->unk08, maxStrokeExtent);
-        flags = shape->unk38;
+        ComputeQuantizationScale(shape->mesh, &shape->unk08, maxStrokeExtent);
+        flags = shape->flags;
     }
 
     uint64_t w0 = shape->unk58;
@@ -162,7 +162,7 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */,
                 p = it.cur;
             } else {
                 GCompoundShape_PerceiveCoherence(tessInner, tol * mulFactor);
-                GFxMeshSet_AddTessellatedShape((char*)shape->unk30, tessInner, res, outVal, nullptr, (char*)config);
+                GFxMeshSet_AddTessellatedShape((char*)shape->mesh, tessInner, res, outVal, nullptr, (char*)config);
                 GCompoundShape_ctor(tessInner);
                 if (idx >= cnt)
                     break;
@@ -179,7 +179,7 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */,
                 Struct_140e22ec0_page* page = (Struct_140e22ec0_page*)(it.base - (uint16_t)it.off);
                 it.idx = idx;
                 if ((int64_t)((uint64_t)p - (uint64_t)page - 0xc) >= (int64_t)page->unk08) {
-                    uint64_t next = page->unk00;
+                    uint64_t next = page->next;
                     if (next != 0) {
                         p = (uint8_t*)(next + 0xc);
                         it.cur = p;
@@ -195,6 +195,6 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */,
     }
 
     GCompoundShape_PerceiveCoherence(tessInner, tol * mulFactor);
-    GFxMeshSet_AddTessellatedShape((char*)shape->unk30, tessInner, res, outVal, nullptr, (char*)config);
+    GFxMeshSet_AddTessellatedShape((char*)shape->mesh, tessInner, res, outVal, nullptr, (char*)config);
     GRefCountNTSImpl_Release(info.obj);
 }

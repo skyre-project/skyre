@@ -29,7 +29,7 @@ namespace {
 // Struct_141054670_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141054670_entry {
     unsigned char _pad_0[0x8];
-    Struct_141054670_entry* unk08;  // 08
+    Struct_141054670_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141054670_entry) == 0x10, "Struct_141054670_entry layout");
 }
@@ -75,7 +75,7 @@ extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src
                 found = true;
                 break;
             }
-            entry = entry->unk08;
+            entry = entry->next;
         }
         bhkCollisionObject* matched = (bhkCollisionObject*)(found ? list_head : 0);  // src: GUESS (medium) matched list entry
         if (matched != 0) {

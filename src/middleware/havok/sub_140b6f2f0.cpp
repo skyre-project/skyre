@@ -29,8 +29,8 @@ struct Struct_140b6f2f0_a2 {
     float unk00;                        // 00
     float unk04;                        // 04
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* entA;                        // 10  src: GUESS (low)
+    void* entB;                        // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
     unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
     unsigned char unk38;                // 38
@@ -85,8 +85,8 @@ struct OutArray {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* contact /* src: GUESS (medium) */, float timeStep /* src: GUESS (medium) */, OutArray* outList /* src: GUESS (medium) */) {
     uint8_t idx0 = contact->unk38;
-    Struct_140b6f2f0_entA* entA = (Struct_140b6f2f0_entA*)contact->unk10;
-    Struct_140b6f2f0_entB* entB = (Struct_140b6f2f0_entB*)contact->unk18;
+    Struct_140b6f2f0_entA* entA = (Struct_140b6f2f0_entA*)contact->entA;
+    Struct_140b6f2f0_entB* entB = (Struct_140b6f2f0_entB*)contact->entB;
 
     QueryParams params;
     PairUnion pair;

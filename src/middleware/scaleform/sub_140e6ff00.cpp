@@ -19,7 +19,7 @@ namespace {
 // Struct_140e6ff00_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6ff00_v1 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* next;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140e6ff00_v1) == 0x18, "Struct_140e6ff00_v1 layout");
@@ -66,7 +66,7 @@ extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* cache /* src: GUESS (m
             mm_free(entry);
         }
         listNode->unk10 = 0;
-        listNode = (Struct_140e6ff00_v1*)listNode->unk08;
+        listNode = (Struct_140e6ff00_v1*)listNode->next;
     }
     __int64 result = GFxGlyphRasterCache_releaseAllTextures(&cache->unk90);
     char* renderer = (char*)(void*)cache->pRenderer;

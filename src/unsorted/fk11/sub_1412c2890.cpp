@@ -16,7 +16,7 @@ namespace {
 struct Struct_1412c2890_self {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* rep;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412c2890_self) == 0x18, "Struct_1412c2890_self layout");
 }
@@ -27,11 +27,11 @@ extern "C" void* sub_1412c2890(Struct_1412c2890_self* self, void** dst) {
     dst[0] = vtbl_141adec18;
     dst[1] = 0;
     dst[2] = 0;
-    Struct_1412c2890_rep* rep = (Struct_1412c2890_rep*)self->unk10;
+    Struct_1412c2890_rep* rep = (Struct_1412c2890_rep*)self->rep;
     if (rep) {
         _InterlockedIncrement((volatile long*)&rep->unk08);
     }
     dst[1] = self->unk08;
-    dst[2] = self->unk10;
+    dst[2] = self->rep;
     return dst;
 }

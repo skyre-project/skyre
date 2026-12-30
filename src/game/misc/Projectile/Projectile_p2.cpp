@@ -65,7 +65,7 @@ namespace {
 // Struct_1407ff590_filterPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ff590_filterPtr {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int collisionBits;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ff590_filterPtr) == 0x50, "Struct_1407ff590_filterPtr layout");
 }
@@ -431,7 +431,7 @@ unsigned Projectile::GetCollisionGroup() {
                 if (world) {
                     Struct_1407ff590_filterPtr* filterPtr = (Struct_1407ff590_filterPtr*)*(char**)&world->referencedObject;  // src: GUESS (low)
                     if (filterPtr && (char*)filterPtr != (char*)0xFFFFFFFFFFFFFFE0ULL)
-                        collisionBits = filterPtr->unk4C;
+                        collisionBits = filterPtr->collisionBits;
                     group = collisionBits >> 16;
                 LABEL_14:
                     if (group)

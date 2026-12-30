@@ -47,7 +47,7 @@ struct Struct_140a74180_stream {
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x60];
-    long long unk78;  // 78
+    long long codecvtFacet;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x1];
     unsigned char unk81;  // 81
     unsigned char _pad_82[0xA];
@@ -132,16 +132,16 @@ extern "C" __int64 sub_140a74180(Struct_140a74180_stream* stream /* src: GUESS (
     sub_10000000000000159(&stream->unk10);
     stream->unk90 = 0;
     *(long long*)((Struct_140a74180_stream_2*)stream)->unk84 = g_std_basic_ifstream_char_ctor_qword;
-    stream->unk78 = 0;
+    stream->codecvtFacet = 0;
     void* fileHandle = std_Fiopen(name, mode | 1, prot);  // src: GUESS (medium) fopen-style open result
     if (fileHandle) {
         basic_filebuf_ctor(&stream->unk10, fileHandle, 1);
         Opaque_140a74180_loc* loc = (Opaque_140a74180_loc*)(sub_10000000000000153(&stream->unk10, &locale));  // src: GUESS (medium) locale from getloc
         Opaque_140a74180_codecvtFacet* codecvtFacet = (Opaque_140a74180_codecvtFacet*)std_use_facet_std_codecvt_char_char_int(loc);  // src: GUESS (medium) codecvt facet from locale
         if (sub_1000000000000014e(codecvtFacet)) {
-            stream->unk78 = 0;
+            stream->codecvtFacet = 0;
         } else {
-            *(void**)&stream->unk78 = codecvtFacet;
+            *(void**)&stream->codecvtFacet = codecvtFacet;
             sub_10000000000000159(&stream->unk10);
         }
         if (locale.impl) {  // ~locale: releases its reference

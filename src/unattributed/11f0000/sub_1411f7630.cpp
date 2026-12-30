@@ -27,7 +27,7 @@ namespace {
 struct Struct_1411f7630_base {
     Struct_1411f7630_base_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411f7630_base) == 0x18, "Struct_1411f7630_base layout");
@@ -40,7 +40,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void sub_1411f7630(Struct_1411f7630_base* refArray /* src: GUESS (medium) */) {
     Struct_1411f7630_base* base = refArray;  // src: GUESS (medium)
     if (refArray->unk00) {
-        unsigned entryCount = base->unk10;  // src: GUESS (medium) entry count
+        unsigned entryCount = base->entryCount;  // src: GUESS (medium) entry count
         if (entryCount) {
             char* entrySlot = (char*)&refArray->unk00->unk08;  // src: GUESS (medium) first entry slot
             unsigned remaining = entryCount;  // src: GUESS (high) loop counter
@@ -54,8 +54,8 @@ extern "C" void sub_1411f7630(Struct_1411f7630_base* refArray /* src: GUESS (med
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(refArray);
-        base->unk10 = 0;
+        base->entryCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&base->unk10);
+    BSTArrayBase_dtor_e0ca0(&base->entryCount);
     BSTArrayHeapAllocator_dtor(refArray);
 }

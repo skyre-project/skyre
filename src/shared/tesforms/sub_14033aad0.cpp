@@ -34,7 +34,7 @@ struct Struct_14033aad0_threadData {
     unsigned char _pad_0[0x600];
     char unk600;  // 600
     unsigned char _pad_601[0x1F];
-    void* unk620;  // 620
+    void* questObj;  // 620  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14033aad0_threadData) == 0x628, "Struct_14033aad0_threadData layout");
 }
@@ -74,7 +74,7 @@ extern "C" bool sub_14033aad0(TESObjectREFR* self /* src: GUESS (medium) */, uns
     aliasRefHolder.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&globalHandle, &aliasRefHolder.p);
     Struct_14033aad0_threadData* threadData = (Struct_14033aad0_threadData*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TESQuest* questObj = (TESQuest*)threadData->unk620;  // src: GUESS (low)
+    TESQuest* questObj = (TESQuest*)threadData->questObj;  // src: GUESS (low)
     if (questObj) {
         // Resolve the alias handle, then swap the held ref if the quest now points elsewhere.
         questObj->GetAliasedRef(refHandle, aliasId);

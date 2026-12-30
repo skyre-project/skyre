@@ -18,7 +18,7 @@ struct Struct_1415b9020_state {
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
     unsigned long long unk48;           // 48
-    unsigned int unk50;                 // 50
+    unsigned int bufferedLength;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1415b9020_state) == 0x58, "Struct_1415b9020_state layout");
@@ -38,18 +38,18 @@ extern "C" long long sub_1415b9020(Struct_1415b9020_state* state /* src: GUESS (
     const unsigned char* inputEnd = input + length;  // src: GUESS (high)
     unsigned int length32 = length;  // src: GUESS (high)
     // state+0x50: number of bytes buffered in the 32-byte tail buffer at state+0x30
-    unsigned long long bufferedLen = state->unk50;  // src: GUESS (high)
+    unsigned long long bufferedLen = state->bufferedLength;  // src: GUESS (high)
     const unsigned char* cur = input;  // src: GUESS (high)
     if (bufferedLen + length >= 0x20) {
         if ((unsigned int)bufferedLen) {
             // complete the buffered block first
             memcpy((char*)state + bufferedLen + 0x30, input, (unsigned int)(0x20 - bufferedLen));
-            unsigned int fill = 0x20 - state->unk50;  // src: GUESS (medium)
+            unsigned int fill = 0x20 - state->bufferedLength;  // src: GUESS (medium)
             state->unk10 = xxh_round(state->unk10, state->unk30);
             state->unk18 = xxh_round(state->unk18, state->unk38);
             state->unk20 = xxh_round(state->unk20, state->unk40);
             state->unk28 = xxh_round(state->unk28, state->unk48);
-            state->unk50 = 0;
+            state->bufferedLength = 0;
             cur += fill;
         }
         if ((unsigned long long)(cur + 0x20) <= (unsigned long long)inputEnd) {
@@ -75,13 +75,13 @@ extern "C" long long sub_1415b9020(Struct_1415b9020_state* state /* src: GUESS (
         // stash the remaining tail (< 32 bytes) for the next call
         if (cur < inputEnd) {
             memcpy(&state->unk30, cur, inputEnd - cur);
-            state->unk50 = inputEnd - cur;
+            state->bufferedLength = inputEnd - cur;
         }
         return 0;
     } else {
         // not enough for a full block: just append to the buffer
         memcpy((char*)state + bufferedLen + 0x30, input, length);
-        state->unk50 += length32;
+        state->bufferedLength += length32;
         return 0;
     }
 }

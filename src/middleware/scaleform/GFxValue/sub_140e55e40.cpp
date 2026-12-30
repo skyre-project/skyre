@@ -15,7 +15,7 @@ namespace {
 // Struct_140e55e40_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e55e40_v4 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCountBits;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140e55e40_v4) == 0x18, "Struct_140e55e40_v4 layout");
@@ -35,7 +35,7 @@ namespace {
 struct Struct_140e55e40_a1 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* thisObject;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
     Struct_140e55e40_a1_unk30* unk30;  // 30
 };
@@ -48,14 +48,14 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e55e40(Struct_140e55e40_a1* object /* src: GUESS (low) */) {
     Struct_140e55e40_v4* styleSheetObject;
-    char* unk10 = (char*)object->unk10;
-    if (unk10 && (*(unsigned (**)(char*))(*(char**)unk10 + 0x10))(unk10) == 0x1f && !(*(unsigned char (**)(char*))(*(char**)(object->unk10) + 0x80))((char*)object->unk10)) {
-        char* thisObject = (char*)object->unk10;
+    char* unk10 = (char*)object->thisObject;
+    if (unk10 && (*(unsigned (**)(char*))(*(char**)unk10 + 0x10))(unk10) == 0x1f && !(*(unsigned char (**)(char*))(*(char**)(object->thisObject) + 0x80))((char*)object->thisObject)) {
+        char* thisObject = (char*)object->thisObject;
         styleSheetObject = (Struct_140e55e40_v4*)(thisObject - 0x20);
         if (!thisObject)
             styleSheetObject = 0;
         if (styleSheetObject)
-            styleSheetObject->unk10 = (styleSheetObject->unk10 + 1) & 0x8fffffffu;
+            styleSheetObject->refCountBits = (styleSheetObject->refCountBits + 1) & 0x8fffffffu;
     } else {
         char* unk520 = object->unk30->unkF0->unk520;
         char* allocMem = (*(char* (**)(char*, int, int))(*(char**)unk520 + 0x50))(unk520, 0x88, 0);
@@ -66,9 +66,9 @@ extern "C" void sub_140e55e40(Struct_140e55e40_a1* object /* src: GUESS (low) */
     }
     GASValue_SetAsObject((char*)object->unk08, (char*)styleSheetObject);
     if (styleSheetObject) {
-        unsigned refCountBits = styleSheetObject->unk10;
+        unsigned refCountBits = styleSheetObject->refCountBits;
         if (refCountBits & 0x3ffffffu) {
-            styleSheetObject->unk10 = refCountBits - 1;
+            styleSheetObject->refCountBits = refCountBits - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)styleSheetObject);
         }
     }

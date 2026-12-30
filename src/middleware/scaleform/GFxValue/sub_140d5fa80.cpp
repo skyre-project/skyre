@@ -60,7 +60,7 @@ struct Struct_140d5fa80_colorsObj {
     Struct_140d5fa80_unk20* unk20;  // 20
     unsigned char _pad_28[0x48];
     long long unk70;                    // 70
-    int unk78;                          // 78
+    int count;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140d5fa80_colorsObj) == 0x80, "Struct_140d5fa80_colorsObj layout");
@@ -70,8 +70,8 @@ namespace {
 // Struct_140d5fa80_gradData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5fa80_gradData {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    float unk20;                        // 20
+    char* records;                        // 18  src: GUESS (low)
+    float focalRatio;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140d5fa80_gradData) == 0x28, "Struct_140d5fa80_gradData layout");
@@ -149,7 +149,7 @@ extern "C" void sub_140d5fa80(GASFnCall* call /* src: GUESS (low) */, char* fill
                 if (alphasObj && (*(GetTypeFn*)(alphasObj->unk20)->unk10)((long long)&alphasObj->unk20) == 7 && call->NArgs > 3) {
                     Struct_140d5fa80_alphasObj* ratiosObj = (Struct_140d5fa80_alphasObj*)GASValue_ToObject(GASFnCall_Arg(call, 3), (long long*)call->Env);
                     if (ratiosObj && (*(GetTypeFn*)(ratiosObj->unk20)->unk10)((long long)&ratiosObj->unk20) == 7 && call->NArgs > 4) {
-                        int count = colorsObj->unk78;
+                        int count = colorsObj->count;
                         if (count > 0 && count == alphasObj->unk78 && count == ratiosObj->unk78) {
                             float mat[6];
                             float tmpMat[6];
@@ -278,10 +278,10 @@ extern "C" void sub_140d5fa80(GASFnCall* call /* src: GUESS (low) */, char* fill
                             GMemoryHeap* heap = GMemory_pGlobalHeap;
                             __int64 mem = (*(AllocFn*)(*(long long*)heap + 0x50))(heap, 0x28, 0);
                             if (mem) {
-                                Struct_140d5fa80_gradData* gradData = (Struct_140d5fa80_gradData*)GGradientData_ctor(mem, gradType, *(unsigned short*)&colorsObj->unk78, linearRGB);
+                                Struct_140d5fa80_gradData* gradData = (Struct_140d5fa80_gradData*)GGradientData_ctor(mem, gradType, *(unsigned short*)&colorsObj->count, linearRGB);
                                 if (gradData) {
-                                    gradData->unk20 = focalRatio;
-                                    if (colorsObj->unk78 > 0) {
+                                    gradData->focalRatio = focalRatio;
+                                    if (colorsObj->count > 0) {
                                         unsigned int i = 0;
                                         size_t off = 0;
                                         do {
@@ -295,12 +295,12 @@ extern "C" void sub_140d5fa80(GASFnCall* call /* src: GUESS (low) */, char* fill
                                             if (ratio > 255.0f) ratio = 255.0f;
                                             if (ratio < 0.0f) ratio = 0.0f;
 
-                                            char* records = gradData->unk18;
+                                            char* records = gradData->records;
                                             off += 8;
                                             size_t idx = i++;
                                             records[idx * 8] = (char)(int)ratio;
                                             ((Struct_140d5fa80_records_el*)records)[idx].unk04 = (col & 0xFFFFFFu) | ((unsigned int)(int64_t)alphaScaled << 24);
-                                        } while ((int)i < colorsObj->unk78);
+                                        } while ((int)i < colorsObj->count);
                                     }
                                     GFxFillStyle_SetGradientFill(fillStyle, gradType, gradData, (unsigned int*)mat);
                                     RefCountImpl_Release((RefObj*)gradData);

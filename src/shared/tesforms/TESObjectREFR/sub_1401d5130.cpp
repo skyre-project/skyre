@@ -62,8 +62,8 @@ namespace {
 // Struct_1401d5130_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d5130_node {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int refHandle;                 // 08  src: GUESS (low)
+    unsigned int amount;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d5130_node) == 0x10, "Struct_1401d5130_node layout");
 }
@@ -82,9 +82,9 @@ namespace {
 // Struct_1401d5130_handleMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d5130_handleMap {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* bucketArr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d5130_handleMap) == 0x18, "Struct_1401d5130_handleMap layout");
 }
@@ -158,9 +158,9 @@ inline void ensureMap() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1401d5130() {
     Struct_1401d5130_handleMap* handleMap = (Struct_1401d5130_handleMap*)Destructible_QDestructibleObjects();  // src: GUESS (medium)
-    unsigned bucketCount = handleMap->unk08;  // src: GUESS (medium)
+    unsigned bucketCount = handleMap->bucketCount;  // src: GUESS (medium)
     if (!bucketCount) return;
-    char** bucketArr = (char**)handleMap->unk10;  // src: GUESS (medium)
+    char** bucketArr = (char**)handleMap->bucketArr;  // src: GUESS (medium)
     Struct_1401d5130_node* node = 0;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (high)
     for (; i < bucketCount; ++i) {
@@ -170,8 +170,8 @@ extern "C" void sub_1401d5130() {
     if (!node) return;
     do {
         ensureMap();
-        unsigned refHandle = node->unk08;  // src: GUESS (medium)
-        unsigned amount = node->unk0C;  // src: GUESS (medium)
+        unsigned refHandle = node->refHandle;  // src: GUESS (medium)
+        unsigned amount = node->amount;  // src: GUESS (medium)
         node = (Struct_1401d5130_node*)*(char**)node;
         if (!node) {
             // chain exhausted: advance to the next non-empty bucket

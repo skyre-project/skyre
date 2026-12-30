@@ -102,7 +102,7 @@ struct Struct_14110ba80_a1 {
     unsigned char _pad_13A[0x6];
     unsigned long long unk140;  // 140
     unsigned char _pad_148[0x8];
-    unsigned long long unk150;  // 150
+    unsigned long long mgr;  // 150  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14110ba80_a1) == 0x158, "Struct_14110ba80_a1 layout");
 }
@@ -325,7 +325,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
         Struct_14110ba80_a1* threadContext = sectorHeader;
         do {
             int64_t unk10 = (int8_t)havokNarrowPhaseJob->unk10;
-            Struct_14110ba80_v26* unk150 = (Struct_14110ba80_v26*)threadContext->unk150;
+            Struct_14110ba80_v26* unk150 = (Struct_14110ba80_v26*)threadContext->mgr;
             uint64_t unk18 = (unsigned long long)havokNarrowPhaseJob->bodyA;
             uint64_t unk20 = (unsigned long long)havokNarrowPhaseJob->unk20;
             bool is_f = (oldJob->unk00 == 0xF);
@@ -489,7 +489,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                         obj, (uint64_t)havokNarrowPhaseJob->bodyA, (uint64_t)havokNarrowPhaseJob->unk20, &f.v83, &f.v107_0);
                 }
                 if (*(float*)&f.v109_u != max_val) {
-                    Struct_14110ba80_mgr* mgr = (Struct_14110ba80_mgr*)sectorHeader->unk150;
+                    Struct_14110ba80_mgr* mgr = (Struct_14110ba80_mgr*)sectorHeader->mgr;
                     hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock((char*)mgr, (char*)&f.v107_0, havokNarrowPhaseJob, (LPCRITICAL_SECTION)&mgr->unk140);
                 }
                 if (f.v102 != 0) {

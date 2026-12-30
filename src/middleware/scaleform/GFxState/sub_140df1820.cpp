@@ -25,7 +25,7 @@ namespace {
 // Struct_140df1820_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df1820_v4 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* cacheQueue;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df1820_v4) == 0x10, "Struct_140df1820_v4 layout");
 }
@@ -39,10 +39,10 @@ extern "C" unsigned int sub_140df1820(GFxMeshCache* self) {
             Struct_140df1820_v4* cacheQueue = (Struct_140df1820_v4*)&self->CacheQueue;
             do {
                 Struct_140df1820_v4* unk68 = (Struct_140df1820_v4*)self->unk68;
-                ((Struct_140df1820_unk00*)unk68->unk00)->unk08 = (char*)unk68->unk08;
-                *(char**)unk68->unk08 = (char*)unk68->unk00;
+                ((Struct_140df1820_unk00*)unk68->unk00)->unk08 = (char*)unk68->cacheQueue;
+                *(char**)unk68->cacheQueue = (char*)unk68->unk00;
                 unk68->unk00 = cacheQueue->unk00;
-                unk68->unk08 = cacheQueue;
+                unk68->cacheQueue = cacheQueue;
                 ((Struct_140df1820_unk00*)cacheQueue->unk00)->unk08 = (char*)unk68;
                 cacheQueue->unk00 = unk68;
             } while ((char*)self->unk68 != (char*)&self->FrameQueue);

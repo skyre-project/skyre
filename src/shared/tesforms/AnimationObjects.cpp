@@ -82,7 +82,7 @@ namespace {
 // Struct_1407d7dc0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d7dc0_slot {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* entryObj;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407d7dc0_slot) == 0x20, "Struct_1407d7dc0_slot layout");
 }
@@ -400,7 +400,7 @@ struct Struct_1407d84f0_self {
     unsigned char _pad_0[0x8];
     Struct_1407d84f0_unk08_el* animObject;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -474,13 +474,13 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
                 entryObj = 0;
             }
             Struct_1407d7dc0_slot* slot = (Struct_1407d7dc0_slot*)&((Struct_1407d7dc0_arr_el*)(*(char**)arr))[(unsigned long long)idx];  // src: GUESS (medium) -- element receiving the object
-            Struct_1407d7dc0_old* old = (Struct_1407d7dc0_old*)slot->unk18;  // src: GUESS (medium) -- previously stored object
+            Struct_1407d7dc0_old* old = (Struct_1407d7dc0_old*)slot->entryObj;  // src: GUESS (medium) -- previously stored object
             if ((char*)old != (char*)entryObj) {
                 if (entryObj) {
                     _InterlockedIncrement((volatile long*)&entryObj->unk08);
                     entryObj = (Struct_1407d7dc0_entryObj*)held;
                 }
-                slot->unk18 = entryObj;
+                slot->entryObj = entryObj;
                 if (old) {
                     if (_InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
                         ((PolymorphicObject*)old)->DeletingDtor(1);
@@ -747,7 +747,7 @@ bool AnimationObjects::GetUsingAnimationObject(unsigned int* key /* src: GUESS (
     while (_InterlockedCompareExchange(lock, 1, 0))
         Sleep(0);
     _mm_mfence();
-    unsigned int count = self->unk18;  // src: GUESS (medium) record count at +0x18
+    unsigned int count = self->count;  // src: GUESS (medium) record count at +0x18
     for (unsigned long long recordIndex = 0; (unsigned int)recordIndex < count; recordIndex = (unsigned int)(recordIndex + 1))  // src: GUESS (high) loop index over records
     {
         if (found)

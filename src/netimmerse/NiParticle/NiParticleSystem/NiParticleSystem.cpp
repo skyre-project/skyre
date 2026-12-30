@@ -38,7 +38,7 @@ struct NiObject;
 namespace {
 // Struct_140f98fe0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f98fe0_node {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -107,9 +107,9 @@ static_assert(sizeof(Struct_140f99390_otherItem) == 0x18, "Struct_140f99390_othe
 namespace {
 // Struct_140f99390_otherNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f99390_otherNode {
-    Struct_140f99390_otherNode* unk00;  // 00
+    Struct_140f99390_otherNode* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140f99390_otherItem* unk10;  // 10
+    Struct_140f99390_otherItem* otherItem;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f99390_otherNode) == 0x18, "Struct_140f99390_otherNode layout");
 }
@@ -155,7 +155,7 @@ namespace {
 // Struct_140f99510_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f99510_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140f99510_rtti* unk08;  // 08
+    Struct_140f99510_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f99510_rtti) == 0x10, "Struct_140f99510_rtti layout");
 }
@@ -265,7 +265,7 @@ namespace {
 struct Struct_140f99bf0_bucketEntry {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f99bf0_bucketEntry) == 0x18, "Struct_140f99bf0_bucketEntry layout");
 }
@@ -294,7 +294,7 @@ namespace {
 // Struct_140f99d30_ctrlRtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f99d30_ctrlRtti {
     unsigned char _pad_0[0x8];
-    Struct_140f99d30_ctrlRtti* unk08;  // 08
+    Struct_140f99d30_ctrlRtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f99d30_ctrlRtti) == 0x10, "Struct_140f99d30_ctrlRtti layout");
 }
@@ -302,7 +302,7 @@ namespace {
 // Struct_140f99d30_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f99d30_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140f99d30_rtti* unk08;  // 08
+    Struct_140f99d30_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f99d30_rtti) == 0x10, "Struct_140f99d30_rtti layout");
 }
@@ -328,7 +328,7 @@ namespace {
 // Struct_140f99e30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f99e30_obj {
     unsigned char _pad_0[0x8];
-    Struct_140f99e30_obj* unk08;  // 08
+    Struct_140f99e30_obj* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f99e30_obj) == 0x10, "Struct_140f99e30_obj layout");
 }
@@ -410,7 +410,7 @@ unsigned long long NiParticleSystem::LinkObject(NiStream* stream /* src: GUESS (
                 for (;;) {
                     if (((NiPSysModifier*)node->unk10)->order > item->order)
                         break;
-                    node = (Struct_140f98fe0_node*)node->unk00;
+                    node = (Struct_140f98fe0_node*)node->next;
                     if (!node) {
                         NiPSysCylinderEmitter* itemRef = item;  // src: GUESS (low) temp ref passed to list append
                         AddRef((char*)item);
@@ -428,11 +428,11 @@ unsigned long long NiParticleSystem::LinkObject(NiStream* stream /* src: GUESS (
                     if (oldItem)
                         Release(oldItem);
                 }
-                newNode->unk00 = node;
+                newNode->next = node;
                 newNode->unk08 = node->unk08;
                 Struct_140f98fe0_node* prevNode = (Struct_140f98fe0_node*)node->unk08;  // src: GUESS (medium) predecessor of cursor
                 if (prevNode)
-                    prevNode->unk00 = newNode;
+                    prevNode->next = newNode;
                 else
                     *head = newNode;
                 node->unk08 = newNode;
@@ -451,7 +451,7 @@ unsigned long long NiParticleSystem::LinkObject(NiStream* stream /* src: GUESS (
                         Release(oldItem);
                 }
                 appendNode->unk08 = nullptr;
-                appendNode->unk00 = *head;
+                appendNode->next = *head;
                 if ((*head))
                     *(char**)((char*)*head + 8) = (char*)appendNode;
                 else
@@ -532,8 +532,8 @@ char NiParticleSystem::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
         if (otherNode) {
             // find the other object's item whose +0x10 matches selfItem's +0x10
             for (;;) {
-                otherItem = otherNode->unk10;
-                otherNode = otherNode->unk00;
+                otherItem = otherNode->otherItem;
+                otherNode = otherNode->next;
                 if (otherItem) {
                     if (otherItem->unk10 == selfItem->unk10)
                         break;
@@ -600,7 +600,7 @@ void NiParticleSystem::Do_UpdateSystem(float time /* src: GUESS (high) */) {
                     match = true;
                     break;
                 }
-                rtti = rtti->unk08;
+                rtti = rtti->next;
             }
             NiTimeController* target = (NiTimeController*)(match ? (char*)i : nullptr);
             if (target) {
@@ -801,11 +801,11 @@ long long NiParticleSystem::ProcessClone(clib::BSTScatterTable* kCloning /* name
     if (bucketTable) {
         unsigned long long bucketIndex = (unsigned long long)(kCloning->capacity - 1) & (unsigned long long)hashIdx;  // src: GUESS (low)
         Struct_140f99bf0_bucketEntry* bucketEntry = &((Struct_140f99bf0_bucketEntry*)bucketTable)[bucketIndex];  // src: GUESS (low)
-        if (bucketEntry->unk10) {
+        if (bucketEntry->next) {
             do {
                 if ((char*)bucketEntry->unk00 == (char*)this)
                     break;
-                bucketEntry = (Struct_140f99bf0_bucketEntry*)bucketEntry->unk10;
+                bucketEntry = (Struct_140f99bf0_bucketEntry*)bucketEntry->next;
             } while ((char**)bucketEntry != (char**)kCloning->sentinel);
         }
     }
@@ -849,7 +849,7 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(BSGeometry* pkObject /* name
         if (rtti) {
             // Walk the RTTI parent chain looking for the target type.
             while ((char*)rtti != NiParticleSystem_ms_RTTI) {
-                rtti = rtti->unk08;
+                rtti = rtti->next;
                 if (!rtti)
                     goto LABEL_5;
             }
@@ -858,7 +858,7 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(BSGeometry* pkObject /* name
                 Struct_140f99d30_ctrlRtti* ctrlRtti = (Struct_140f99d30_ctrlRtti*)(*(void* (**)(void*))(ctrl->unk00)->unk10)(ctrl);  // src: GUESS (medium)
                 if (ctrlRtti) {
                     while ((char*)ctrlRtti != NiPSysModifierCtlr_ms_RTTI) {
-                        ctrlRtti = ctrlRtti->unk08;
+                        ctrlRtti = ctrlRtti->next;
                         if (!ctrlRtti)
                             goto LABEL_18;
                     }
@@ -908,7 +908,7 @@ char NiParticleSystem::PerformSystemReset() {
         Struct_140f99e30_obj* obj = (Struct_140f99e30_obj*)ctrl->GetRTTI();  // src: GUESS (low)
         if (obj) {
             while ((char*)obj != NiPSysModifierCtlr_ms_RTTI) {
-                obj = obj->unk08;
+                obj = obj->next;
                 if (!obj)
                     goto L7;
             }

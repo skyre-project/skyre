@@ -24,7 +24,7 @@ namespace {
 // Struct_140fae220_chainPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fae220_chainPtr {
     unsigned char _pad_0[0x8];
-    Struct_140fae220_chainPtr* unk08;  // 08
+    Struct_140fae220_chainPtr* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fae220_chainPtr) == 0x10, "Struct_140fae220_chainPtr layout");
 }
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140fae220_listOwner) == 0x170, "Struct_140fae220_lis
 namespace {
 // Struct_140fae220_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fae220_entry {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140fae220_entry* unk10;  // 10
 };
@@ -134,16 +134,16 @@ bool NiPSysEmitterDeclinationVarCtlr::InterpTargetIsCorrectType(NiObjectNET* lis
     if (!node) goto fail;
     for (;;) {
         entry = node->unk10;
-        node = (Struct_140fae220_entry*)node->unk00;
+        node = (Struct_140fae220_entry*)node->next;
         if (entry) {
             if ((char*)entry->unk10 == (char*)(*(void**)&this->modifierName)) break;
         }
         if (!node) goto fail;
     }
-    chainPtr = (Struct_140fae220_chainPtr*)(*(char* (**)(void*))((Struct_140fae220_unk00*)entry->unk00)->unk10)(entry);
+    chainPtr = (Struct_140fae220_chainPtr*)(*(char* (**)(void*))((Struct_140fae220_unk00*)entry->next)->unk10)(entry);
     if (chainPtr) {
         while ((char*)chainPtr != NiPSysEmitter_ms_RTTI) {
-            chainPtr = chainPtr->unk08;
+            chainPtr = chainPtr->next;
             if (!chainPtr) return 0;
         }
         return 1;

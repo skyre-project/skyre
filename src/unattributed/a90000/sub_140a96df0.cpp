@@ -30,7 +30,7 @@ namespace {
 // Struct_140a96df0_newBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a96df0_newBlock {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* extraBuffer;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x18];
     unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
@@ -69,7 +69,7 @@ struct Struct_140a96df0_srcSub {
     unsigned char _pad_2C[0xC];
     void* unk38;  // 38
     unsigned char _pad_40[0x18];
-    unsigned long long unk58;           // 58
+    unsigned long long ptrField;           // 58  src: GUESS (low)
     unsigned long long unk60;           // 60
     unsigned char _pad_68[0x18];
     unsigned long long unk80;  // 80
@@ -106,7 +106,7 @@ extern "C" int sub_140a96df0(Struct_140a96df0_dst* dst /* src: GUESS (medium) */
     _mm_storeu_ps((float*)&dst->unk40, _mm_loadu_ps((const float*)&src->unk40));
     dst->unk50 = src->unk50;
     crt_memcpy(newBlock, srcSub, 0x1BE8u);  // bulk copy of the sub-object into the clone
-    uintptr_t ptrField = srcSub->unk58;  // src: GUESS (low) self-pointer field to rebase
+    uintptr_t ptrField = srcSub->ptrField;  // src: GUESS (low) self-pointer field to rebase
     // rebase self-relative pointers from the source buffer into the clone
     if (ptrField >= (uintptr_t)(&srcSub->unk548) && ptrField <= (uintptr_t)(&srcSub->unk1BD4)) {
         *(uintptr_t*)&newBlock->unk58 = (uintptr_t)((char*)newBlock + 4 * (((intptr_t)(ptrField - (uintptr_t)srcSub) - 0x548) >> 2) + 0x548);
@@ -116,7 +116,7 @@ extern "C" int sub_140a96df0(Struct_140a96df0_dst* dst /* src: GUESS (medium) */
     if (extraBuf != nullptr) {
         crt_memcpy(extraBuf, srcSub->unk38, 1u << srcSub->unk28);
     }
-    newBlock->unk38 = extraBuf;
+    newBlock->extraBuffer = extraBuf;
     dst->unk28 = (char*)newBlock;
     return 0;
 }

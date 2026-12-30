@@ -10,15 +10,15 @@ struct Struct_140f2a8f0_a1 {
     unsigned char _pad_A0[0x8];
     float unkA8;  // A8
     unsigned char _pad_AC[0x8];
-    float unkB4;  // B4
+    float posB;  // B4  src: GUESS (low)
     unsigned char _pad_B8[0x8];
     float unkC0;  // C0
     unsigned char _pad_C4[0x8];
     float unkCC;  // CC
     unsigned char _pad_D0[0x8];
-    float unkD8;  // D8
+    float velB;  // D8  src: GUESS (low)
     unsigned char _pad_DC[0x54];
-    float unk130;  // 130
+    float extA;  // 130  src: GUESS (low)
     unsigned char _pad_134[0x9C];
     float unk1D0;  // 1D0
     unsigned char _pad_1D4[0x44];
@@ -51,12 +51,12 @@ struct Int3 {
 }  // namespace
 
 extern "C" bool sub_140f2a8f0(Struct_140f2a8f0_a1* tracker /* src: GUESS (low) */) {
-    float extA = tracker->unk130;
+    float extA = tracker->extA;
     float posB = tracker->unkA8 - tracker->unk9C;
     float velB = tracker->unkCC - tracker->unkC0;
 
-    tracker->unkB4 = posB;
-    tracker->unkD8 = velB;
+    tracker->posB = posB;
+    tracker->velB = velB;
 
     Float3 fA;
     Int3 iA;

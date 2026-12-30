@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140407750_next) == 0x18, "Struct_140407750_next layo
 namespace {
 // Struct_140407750_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140407750_node {
-    Struct_140407750_next* unk00;       // 00
+    Struct_140407750_next* next;       // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -44,7 +44,7 @@ struct Struct_140407750_list {
     int unk08;  // 08
     unsigned char _pad_C[0x4];
     Struct_140407750_unk10* unk10;      // 10
-    void* unk18;                        // 18
+    void* next;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
     int unk28;                          // 28
     unsigned char _pad_2C[0x4];
@@ -57,9 +57,9 @@ extern "C" void sub_140407750(Struct_140407750_list* self) {
     Struct_140407750_list* list = self;  // src: GUESS (medium) (list object the function drains)
     list->unk08 = 0;
     while (list->unk28) {
-        Struct_140407750_node* node = (Struct_140407750_node*)list->unk18;  // src: GUESS (medium) (head node of the list)
-        Struct_140407750_next* next = node->unk00;  // src: GUESS (high)
-        list->unk18 = next;
+        Struct_140407750_node* node = (Struct_140407750_node*)list->next;  // src: GUESS (medium) (head node of the list)
+        Struct_140407750_next* next = node->next;  // src: GUESS (high)
+        list->next = next;
         if (next)
             next->unk08 = 0;
         else

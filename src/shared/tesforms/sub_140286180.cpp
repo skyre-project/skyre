@@ -6,7 +6,7 @@ namespace {
 struct Struct_140286180_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140286180_self) == 0x18, "Struct_140286180_self layout");
@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_140286180_self) == 0x18, "Struct_140286180_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (low) */, void* base /* src: GUESS (low) */, int dstIdx /* src: GUESS (low) */, int srcIdx /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */);  // 140ce0980
 
 extern "C" void sub_140286180(Struct_140286180_self* self, int dstIdx /* src: GUESS (medium) */, unsigned int removeCount /* src: GUESS (medium) */) {
-    int count = self->unk10;  // src: GUESS (medium)
+    int count = self->count;  // src: GUESS (medium)
     unsigned int clampedCount = removeCount;  // src: GUESS (medium)
     unsigned int tailCount = (unsigned int)count - (unsigned int)dstIdx - removeCount;  // src: GUESS (medium)
     if (tailCount < removeCount)
         clampedCount = tailCount;
-    BSTArrayBase_MoveItems(&self->unk10, self->unk00, dstIdx, count - (int)clampedCount, clampedCount, 8);
-    self->unk10 -= (int)removeCount;
+    BSTArrayBase_MoveItems(&self->count, self->unk00, dstIdx, count - (int)clampedCount, clampedCount, 8);
+    self->count -= (int)removeCount;
 }

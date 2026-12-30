@@ -79,8 +79,8 @@ static_assert(sizeof(Struct_1411c0ef0_table) == 0x30, "Struct_1411c0ef0_table la
 namespace {
 // Struct_1411c0ef0_reqSub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c0ef0_reqSub {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* table;                        // 00  src: GUESS (low)
+    unsigned short index;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1411c0ef0_reqSub) == 0x10, "Struct_1411c0ef0_reqSub layout");
@@ -210,8 +210,8 @@ void** TrianglePathWaterAndLedgeSplitter::Destruct() {
 bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegment(Struct_1411c0ef0* req /* src: GUESS (low) */, Opaque_1411c0ef0_a3* a3 /* src: GUESS (low) */, void** outA /* src: GUESS (medium) */, void** outB /* src: GUESS (medium) */) {
     SKD_FN(1411c0ef0);
     Struct_1411c0ef0_reqSub* reqSub = (Struct_1411c0ef0_reqSub*)req->unk58;  // src: GUESS (low)
-    BSNavmesh* table = (BSNavmesh*)reqSub->unk00;  // src: GUESS (low)
-    uint16_t idx = reqSub->unk08;  // src: GUESS (low)
+    BSNavmesh* table = (BSNavmesh*)reqSub->table;  // src: GUESS (low)
+    uint16_t idx = reqSub->index;  // src: GUESS (low)
     Struct_1411c0ef0_entry* entry = (Struct_1411c0ef0_entry*)&((clib::BSNavmeshTriangle*)table->triangles.data)[(size_t)idx];  // src: GUESS (medium)
 
     void* objB = nullptr;  // src: GUESS (medium)

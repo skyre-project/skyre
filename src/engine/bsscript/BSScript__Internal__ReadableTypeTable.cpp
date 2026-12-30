@@ -72,7 +72,7 @@ struct Struct_1414ac250_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    Struct_1414ac250_node* unk28;  // 28
+    Struct_1414ac250_node* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ac250_table) == 0x30, "Struct_1414ac250_table layout");
 }
@@ -116,7 +116,7 @@ struct Struct_1414ac550_found {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1414ac550_found) == 0x30, "Struct_1414ac550_found layout");
@@ -126,7 +126,7 @@ namespace {
 struct Struct_1414ac550_dstArray {
     unsigned char _pad_0[0x8];
     unsigned int* unk08;                // 08; src: GUESS (confidence: low) (read off the code: dstArray->unk08 -> unsigned int*)
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -214,7 +214,7 @@ unsigned char BSScript__Internal__ReadableTypeTable::GetTypeIndexArray(void* ctx
                 unsigned hash;  // src: GUESS (medium) bucket hash of key
                 Struct_1414ac250_table* table = (Struct_1414ac250_table*)*owner;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&hash, key);
-                Struct_1414ac250_node* buckets = table->unk28;  // src: GUESS (medium)
+                Struct_1414ac250_node* buckets = table->buckets;  // src: GUESS (medium)
                 if (!buckets)
                     goto L13;
                 unsigned long long idx = (unsigned long long)(table->unk0C - 1) & hash;  // src: GUESS (medium)
@@ -278,8 +278,8 @@ unsigned char BSScript__Internal__ReadableTypeTable::BuildTypeIndexArrayRecursiv
         if (found_ok && node &&
             (node->unk08 == *(__int64*)GetEmptyUserEvent() ||
              BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(keyPtr, &node->unk08, dstArray))) {
-            unsigned needed = dstArray->unk18 + node->unk28;  // src: GUESS (medium)
-            unsigned curCount = dstArray->unk10;  // src: GUESS (medium)
+            unsigned needed = dstArray->unk18 + node->count;  // src: GUESS (medium)
+            unsigned curCount = dstArray->count;  // src: GUESS (medium)
             unsigned char grown = 1;  // src: GUESS (medium) — capacity-ensure succeeded
             if (curCount < needed) {
                 __int64 grow_alloc[2];  // src: GUESS (low) — allocator functor pair
@@ -289,7 +289,7 @@ unsigned char BSScript__Internal__ReadableTypeTable::BuildTypeIndexArrayRecursiv
                 grow_alloc[0] = (__int64)BSTArrayBase_IAllocatorFunctor_vftable;
             }
             if (grown) {
-                unsigned srcCount = node->unk28;  // src: GUESS (medium)
+                unsigned srcCount = node->count;  // src: GUESS (medium)
                 if (srcCount) {
                     unsigned* srcIt = (unsigned int*)node->unk18;  // src: GUESS (medium)
                     unsigned* srcEnd = srcIt + srcCount;  // src: GUESS (medium)
@@ -299,7 +299,7 @@ unsigned char BSScript__Internal__ReadableTypeTable::BuildTypeIndexArrayRecursiv
                         pushAlloc[1] = (__int64)dstArray;
                         unsigned slot = BSTArrayBase_AddUninitialized(&dstArray->unk18,  // src: GUESS (medium)
                                                                       pushAlloc,
-                                                                      dstArray->unk10, 4);
+                                                                      dstArray->count, 4);
                         pushAlloc[0] = (__int64)BSTArrayBase_IAllocatorFunctor_vftable;
                         if (slot != 0xFFFFFFFFu)
                             dstArray->unk08[slot] = *srcIt;

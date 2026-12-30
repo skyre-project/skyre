@@ -64,7 +64,7 @@ namespace {
 // Struct_140b82060_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b82060_r {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -117,13 +117,13 @@ extern "C" void* sub_140b82060(hkpCollisionCallbackUtil* self /* src: LE_MAP */,
         hkpEntityCallbackUtil_fireContactConstraintRemovedCallback(unk30, &ev);
     }
     Struct_140b82060_r* r = (Struct_140b82060_r*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b82060_v13* monitorEntry = (Struct_140b82060_v13*)r->unk08;
+    Struct_140b82060_v13* monitorEntry = (Struct_140b82060_v13*)r->monitorEntry;
     void* result = r;
     if ((char*)monitorEntry < (char*)r->unk18) {
         monitorEntry->unk00 = str_Et;
         unsigned long long t = __rdtsc();
         monitorEntry->unk08 = t;
-        r->unk08 = &monitorEntry->unk10;
+        r->monitorEntry = &monitorEntry->unk10;
         result = (void*)t;
     }
     return result;

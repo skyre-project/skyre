@@ -17,7 +17,7 @@ struct MemoryManager;
 namespace {
 // Struct_140f93e40_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f93e40_block {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f93e40_block) == 0x10, "Struct_140f93e40_block layout");
@@ -106,7 +106,7 @@ void* NiTCBFloatKey::CreateFromStream(NiStream* self, unsigned int count /* src:
     Struct_140f93e40_block* block = (Struct_140f93e40_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) raw allocation
     Struct_140f93e40_elems* elems;  // src: GUESS (medium) first element, after count header
     if (block) {
-        block->unk00 = count;
+        block->count = count;
         elems = (Struct_140f93e40_elems*)&block->unk08;
         EHVectorConstructorIterator(elems, 0x1c, count, sub_140f94820, EmptyFunction_94830);  // src: GUESS (low)
     } else {

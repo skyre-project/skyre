@@ -19,7 +19,7 @@ struct BSScript__ObjectTypeInfo;
 namespace {
 // Struct_1414cdd10_ifaceHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414cdd10_ifaceHolder {
-    void* unk00;  // 00
+    void* iface;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414cdd10_ifaceHolder) == 0x8, "Struct_1414cdd10_ifaceHolder layout");
 }
@@ -30,7 +30,7 @@ struct Struct_1414cdd10_sigInfo {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int expectedCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414cdd10_sigInfo) == 0x20, "Struct_1414cdd10_sigInfo layout");
@@ -152,9 +152,9 @@ extern "C" unsigned int sub_1414cdd10(
         errOutSize = 0x100;
     }
 
-    BSScript__IFunction* iface = (BSScript__IFunction*)ifaceHolder->unk00;  // src: GUESS (high)
+    BSScript__IFunction* iface = (BSScript__IFunction*)ifaceHolder->iface;  // src: GUESS (high)
     unsigned int passedCount = iface->GetParamCount();  // src: GUESS (medium)
-    unsigned int expectedCount = sigInfo->unk18;  // src: GUESS (medium)
+    unsigned int expectedCount = sigInfo->expectedCount;  // src: GUESS (medium)
 
     if (passedCount == expectedCount) {
         unsigned int idx = 0;  // src: GUESS (high)
@@ -163,7 +163,7 @@ extern "C" unsigned int sub_1414cdd10(
             do {
                 ScrapGuard scrap((void* const*)InputEvent_QUserEvent_7eed0());
                 uint64_t expectedType = 0;  // src: GUESS (medium)
-                BSScript__IFunction* curIface = (BSScript__IFunction*)ifaceHolder->unk00;  // src: GUESS (medium)
+                BSScript__IFunction* curIface = (BSScript__IFunction*)ifaceHolder->iface;  // src: GUESS (medium)
                 curIface->GetParam(idx, &scrap.ptr, &expectedType);
 
                 uint64_t passedType = *(uint64_t*)(offset + sigInfo->unk08);  // src: GUESS (medium)

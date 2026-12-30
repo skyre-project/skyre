@@ -48,7 +48,7 @@ namespace {
 // Struct_140d10b50_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d10b50_v11 {
     unsigned long long unk00;           // 00
-    Struct_140d10b50_v11_unk08* unk08;  // 08
+    Struct_140d10b50_v11_unk08* entryNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d10b50_v11) == 0x10, "Struct_140d10b50_v11 layout");
 }
@@ -77,15 +77,15 @@ extern "C" unsigned long long sub_140d10b50(unsigned long long* members /* src: 
     unsigned long long slotOffset = slotIndex + 8 * slotIndex + 2;
     Struct_140d10b50_v11* entry = (Struct_140d10b50_v11*)&((Struct_140d10b50_tableData_el*)tableData)[slotOffset];
     if (entry->unk00 == 0xFFFFFFFFFFFFFFFEull ||
-        ((unsigned long long)entry->unk08->unk14 & unk08) != slotIndex)
+        ((unsigned long long)entry->entryNode->unk14 & unk08) != slotIndex)
         return -1;
     for (;;) {
-        Struct_140d10b50_v12* entryNode = (Struct_140d10b50_v12*)entry->unk08;
+        Struct_140d10b50_v12* entryNode = (Struct_140d10b50_v12*)entry->entryNode;
         if ((tableData->unk08 & (unsigned long long)entryNode->unk14) == slotIndex) {
             unsigned long long searchedNode = *searchKey;
             if (!entryNode->unk08) {
-                GASString_ResolveLowercase_Impl((unsigned long long*)entry->unk08);
-                entryNode = (Struct_140d10b50_v12*)entry->unk08;
+                GASString_ResolveLowercase_Impl((unsigned long long*)entry->entryNode);
+                entryNode = (Struct_140d10b50_v12*)entry->entryNode;
             }
             if (((Struct_140d10b50_searchedNode*)(*(unsigned long long*)searchedNode))->unk08 == entryNode->unk08)
                 break;

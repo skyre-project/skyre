@@ -51,7 +51,7 @@ namespace {
 struct Struct_14112ca50_v9 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    int unk10;                          // 10
+    int index;                          // 10  src: GUESS (low)
     unsigned int unk14;                 // 14
 };
 static_assert(sizeof(Struct_14112ca50_v9) == 0x18, "Struct_14112ca50_v9 layout");
@@ -78,11 +78,11 @@ extern "C" unsigned sub_14112ca50(hkpMoppDefaultAssembler* self /* src: GUESS (m
             goto L12;
         n->unk68->unk10 = *(unsigned int*)n->unk68;
         Struct_14112ca50_v9* terminalsArray = (Struct_14112ca50_v9*)(char*)(Struct_14112ca50_a1_unk28*)self->unk28;
-        if (terminalsArray->unk10 == (int)(terminalsArray->unk14 & 0x3FFFFFFF))
+        if (terminalsArray->index == (int)(terminalsArray->unk14 & 0x3FFFFFFF))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&terminalsArray->unk08, 8);
-        long long idx = terminalsArray->unk10;
+        long long idx = terminalsArray->index;
         unsigned* newTerminal = (unsigned*)((char*)&((unsigned long long*)terminalsArray->unk08)[idx]);
-        terminalsArray->unk10 = (int)idx + 1;
+        terminalsArray->index = (int)idx + 1;
         newTerminal[1] = unk28 | (copy << 8);
         newTerminal[0] = *(unsigned int*)n->unk68;
         *(unsigned int*)n->unk68 = unk28++;

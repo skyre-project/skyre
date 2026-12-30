@@ -58,7 +58,7 @@ namespace {
 // Struct_141357780_sp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141357780_sp {
     void* unk00;                        // 00
-    char* unk08;                        // 08
+    char* controlBlock;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141357780_sp) == 0x10, "Struct_141357780_sp layout");
 }
@@ -122,10 +122,10 @@ extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_14135
     bnet_Request_AddStandardHeaders(self);
 
     SP2 sessionToken = {0, 0};
-    Struct_141357780_c* c = (Struct_141357780_c*)sp->unk08;
+    Struct_141357780_c* c = (Struct_141357780_c*)sp->controlBlock;
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
-        c = (Struct_141357780_c*)sp->unk08;
+        c = (Struct_141357780_c*)sp->controlBlock;
     }
     sessionToken.p = sp->unk00;
     sessionToken.c = c;
@@ -133,17 +133,17 @@ extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_14135
 
     if (((char*)p)[0x18]) {
         SP2 languageSession = {0, 0};
-        Struct_141357780_c2* c2 = (Struct_141357780_c2*)sp->unk08;
+        Struct_141357780_c2* c2 = (Struct_141357780_c2*)sp->controlBlock;
         if (c2) {
             _InterlockedIncrement((volatile long*)&c2->unk08);
-            c2 = (Struct_141357780_c2*)sp->unk08;
+            c2 = (Struct_141357780_c2*)sp->controlBlock;
         }
         languageSession.p = sp->unk00;
         languageSession.c = c2;
         AddLanguageHeader(self, &languageSession);
     }
 
-    Struct_141357780_v14* controlBlock = (Struct_141357780_v14*)sp->unk08;
+    Struct_141357780_v14* controlBlock = (Struct_141357780_v14*)sp->controlBlock;
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
             (*(void (**)(char*))(controlBlock->unk00))((char*)controlBlock);

@@ -20,7 +20,7 @@ namespace {
 struct Struct_140d18b00_v6 {
     char T;  // 00
     unsigned char _pad_1[0x7];
-    double unk08;  // 08
+    double quietNaN;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d18b00_v6) == 0x10, "Struct_140d18b00_v6 layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140d18b00(GASFnCall* object /* src: GUESS (low) */) {
         Struct_140d18b00_v6* unk08 = (Struct_140d18b00_v6*)(char*)object->Result;
         if ((unsigned char)unk08->T >= 5)
             GASValue_DropRefs((unsigned char*)unk08);
-        unk08->unk08 = quietNaN;
+        unk08->quietNaN = quietNaN;
         unk08->T = 3;
         Struct_140d18b00_v10* textRef = textValue;
         if ((textRef->unk10)-- == 1)

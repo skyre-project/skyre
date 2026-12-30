@@ -10,7 +10,7 @@ namespace {
 struct Struct_140bcf570_a2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bcf570_a2) == 0x18, "Struct_140bcf570_a2 layout");
@@ -47,9 +47,9 @@ namespace {
 // Struct_140bcf570_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcf570_entry {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcf570_entry) == 0x18, "Struct_140bcf570_entry layout");
 }
@@ -62,7 +62,7 @@ extern "C" void sub_140bcf570(BShkbAnimationGraph* self, Struct_140bcf570_a2* up
     if (!graph || !graph->isActive || !graph->variableValueSet.unk00)
         return;
 
-    uint32_t count = updateList->unk10;
+    uint32_t count = updateList->count;
     for (uint32_t i = 0; i < count; ++i) {
         Struct_140bcf570* tbl = (Struct_140bcf570*)*(char**)&self->projectDBData;
         Struct_140bcf570_item* item = (Struct_140bcf570_item*)((char**)updateList->unk00)[i];
@@ -73,14 +73,14 @@ extern "C" void sub_140bcf570(BShkbAnimationGraph* self, Struct_140bcf570_a2* up
         if (entries) {
             uint32_t mask = tbl->unk7C - 1;
             Struct_140bcf570_entry* entry = &((Struct_140bcf570_entry*)entries)[(hash & mask)];
-            if (entry->unk10) {
+            if (entry->next) {
                 uint64_t key = item->unk10;
                 while (entry->unk00 != key) {
-                    entry = (Struct_140bcf570_entry*)entry->unk10;
+                    entry = (Struct_140bcf570_entry*)entry->next;
                     if ((char*)entry == (char*)tbl->unk88)
                         goto next_iter;
                 }
-                int64_t idx = entry->unk08;
+                int64_t idx = entry->index;
                 Struct_140bcf570_curItem* curItem = (Struct_140bcf570_curItem*)((char**)updateList->unk00)[i];
                 hkbBehaviorGraph* cur208 = self->behaviorGraph;
                 Struct_140bcf570_d8* d8 = (Struct_140bcf570_d8*)cur208->variableValueSet.unk00;

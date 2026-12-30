@@ -139,7 +139,7 @@ namespace {
 // Struct_140404540_rootInner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140404540_rootInner {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140404540_rootInner) == 0x30, "Struct_140404540_rootInner layout");
 }
@@ -463,7 +463,7 @@ float bhkRefObject::GetBuoyancy() {
     float scale = 1.0f;  // src: GUESS (medium)
     Struct_140404540_rootInner* rootInner = (Struct_140404540_rootInner*)(root ? (char*)&root->unk20 : 0);  // src: GUESS (low)
     if (root && rootInner)
-        flags = rootInner->unk2C;
+        flags = rootInner->flags;
     unsigned int typeBits = flags & 0x7f;  // src: GUESS (medium)
     if (typeBits == 8 || typeBits - 0x20 <= 1) {
         if (avgBuoyancy <= 0.0f) {

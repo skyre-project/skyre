@@ -44,7 +44,7 @@ struct Struct_1408da930_dst {
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408da930_dst) == 0x20, "Struct_1408da930_dst layout");
@@ -87,11 +87,11 @@ extern "C" void sub_1408da930(Struct_1408da930_dst* dst /* src: GUESS (medium) (
     PathingStreamLoadGame_dtor(guard.v);
     unsigned count = src->ReadVarCount();  // src: GUESS (medium) (entry count of the source)
     // Grow the array only when the count changed and exceeds the current capacity.
-    if (count && count != dst->unk18 && count > dst->unk10 &&
+    if (count && count != dst->count && count > dst->unk10 &&
         (dst->unk10
-             ? BSTArrayHeapAllocator_Reallocate(&dst->unk08, count, dst->unk18, 0, 0, 4)
+             ? BSTArrayHeapAllocator_Reallocate(&dst->unk08, count, dst->count, 0, 0, 4)
              : BSTArrayHeapAllocator_Allocate(&dst->unk08, count, 4)))
-        dst->unk18 = count;
+        dst->count = count;
     if (count) {
         size_t byteOff = 0;  // src: GUESS (high) (running byte offset into the 4-byte entries)
         do {

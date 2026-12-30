@@ -8,7 +8,7 @@ struct Struct_1412b2390_p1 {
     unsigned char _pad_0[0x48];
     unsigned char unk48[0x38];          // 48  src: SHAPE (embedded object: address only)
     void* unk80;                        // 80
-    void* unk88;                        // 88
+    void* function;                        // 88  src: GUESS (low)
     void* unk90;                        // 90
     unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
     void* unkA0;                        // A0
@@ -54,11 +54,11 @@ extern "C" void* sub_1412b2390(void* object /* src: GUESS (low) */, void* other 
             }
             std_function_Reset_move_b4000(&destBlock->unk48, &srcBlock->unk48);
         }
-        if ((char*)&destBlock->unk88 != (char*)&srcBlock->unk88) {
+        if ((char*)&destBlock->function != (char*)&srcBlock->unk88) {
             void* unk88 = srcBlock->unk88;
             srcBlock->unk88 = 0;
-            void* function = destBlock->unk88;
-            destBlock->unk88 = unk88;
+            void* function = destBlock->function;
+            destBlock->function = unk88;
             if (function)
                 (*(void (**)(void*, int))(*(char**)function))(function, 1);
         }

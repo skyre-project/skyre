@@ -29,7 +29,7 @@ struct Struct_1409eb170_table {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* records;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409eb170_table) == 0x28, "Struct_1409eb170_table layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_1409eb170_writer {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;  // 08
+    void* sink;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409eb170_writer) == 0x10, "Struct_1409eb170_writer layout");
 }
@@ -75,7 +75,7 @@ extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  
 
 extern "C" unsigned int sub_1409eb170(Struct_1409eb170_table* table /* src: GUESS (medium) (records at +0x20, count at +4) */,
                                       Struct_1409eb170_writer* writer /* src: GUESS (medium) (flag at +0, sink at +8) */) {
-    char* records = (char*)table->unk20;  // src: GUESS (medium) (array base at +0x20)
+    char* records = (char*)table->records;  // src: GUESS (medium) (array base at +0x20)
     Struct_1409eb170_cur* cur = 0;  // src: GUESS (medium) (iterator over 0x18-byte records)
     char* end = 0;  // src: GUESS (medium) (one past the last record)
     char* stop = 0;  // src: GUESS (medium) (first active record, or end)
@@ -111,7 +111,7 @@ extern "C" unsigned int sub_1409eb170(Struct_1409eb170_table* table /* src: GUES
             if (result != 1) return result;
             if (!writer->unk00) goto L38;
             str = *(char**)cur;
-            sink = (SaveStorageWrapper*)writer->unk08;
+            sink = (SaveStorageWrapper*)writer->sink;
             if (str) {
                 len = ~0ULL;
                 do ++len;

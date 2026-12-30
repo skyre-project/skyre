@@ -13,7 +13,7 @@ namespace {
 // Struct_140184ec0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140184ec0_node {
     unsigned char _pad_0[0x8];
-    Struct_140184ec0_node* unk08;  // 08
+    Struct_140184ec0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140184ec0_node) == 0x10, "Struct_140184ec0_node layout");
 }
@@ -40,8 +40,8 @@ void** ExtraDroppedItemList::Destruct() {
         *(void**)this = ExtraDroppedItemList_vftable_2;
         Struct_140184ec0_node* node = (Struct_140184ec0_node*)this->droppedItemList.next;  // src: GUESS (medium) list head at +0x18
         while (node) {
-            char** nextLink = (char**)&node->unk08;  // src: GUESS (medium) next pointer at +0x8
-            node = node->unk08;
+            char** nextLink = (char**)&node->next;  // src: GUESS (medium) next pointer at +0x8
+            node = node->next;
             *nextLink = 0;  // detach node from the list before freeing it
             ExtraRoomRefDataBlock* head = (ExtraRoomRefDataBlock*)this->droppedItemList.next;  // src: GUESS (low) node being released
             if (head) {

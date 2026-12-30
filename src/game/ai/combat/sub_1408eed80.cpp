@@ -45,7 +45,7 @@ struct Struct_1408eed80_src {
     unsigned char _pad_2C[0x4];
     void* unk30;  // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1408eed80_src) == 0x48, "Struct_1408eed80_src layout");
@@ -78,9 +78,9 @@ extern "C" char* sub_1408eed80(Struct_1408eed80_dst* dst /* src: GUESS (high) */
     void* allocCtx[2];  // src: GUESS (medium) (allocator context for the element table)
     allocCtx[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocCtx[1] = table;
-    BSTArrayBase_InitialReserve(&table->size, &allocCtx, src->unk40, 8);
+    BSTArrayBase_InitialReserve(&table->size, &allocCtx, src->count, 8);
     allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    unsigned count = src->unk40;  // src: GUESS (medium) (element count)
+    unsigned count = src->count;  // src: GUESS (medium) (element count)
     if (count) {
         Struct_1408eed80_srcEntry* srcEntry = (Struct_1408eed80_srcEntry*)src->unk30;  // src: GUESS (medium) (source element array)
         char* srcEnd = (char*)&((unsigned long long*)srcEntry)[(unsigned long long)count];  // src: GUESS (medium)

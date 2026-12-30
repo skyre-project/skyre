@@ -7,9 +7,9 @@
 namespace {
 // Struct_1415d5b50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415d5b50_self {
-    long long unk00;                    // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    long long ref;                    // 00  src: GUESS (low)
+    float floatA;                        // 08  src: GUESS (low)
+    float floatB;                        // 0C  src: GUESS (low)
     long long unk10;                    // 10
     long long unk18;                    // 18
     unsigned char unk20;                // 20
@@ -25,22 +25,22 @@ extern "C" char DAT_141b58020[];
 
 extern "C" long long* sub_1415d5b50(Struct_1415d5b50_self* self, const char* cstr /* src: GUESS (medium) */, s64* sharedRef /* src: GUESS (medium) */, float floatA /* src: GUESS (low) */, float floatB /* src: GUESS (low) */) {
     try {
-        self->unk00 = 0;
+        self->ref = 0;
         self->unk10 = 0;
         self->unk18 = 0;
         self->unk30 = 0;
         self->unk38 = 0xF;
         self->unk20 = 0;
-        self->unk08 = floatA;
-        self->unk0C = floatB;
+        self->floatA = floatA;
+        self->floatB = floatB;
         // take a reference on the incoming shared ref before dropping the old one
         if (*sharedRef)
             _InterlockedExchangeAdd((volatile long*)(*sharedRef + 8), 1);
-        long long oldRef = self->unk00;  // src: GUESS (medium) previous held pointer
+        long long oldRef = self->ref;  // src: GUESS (medium) previous held pointer
         // drop the previous reference; release the object when the count reaches zero
         if (oldRef && _InterlockedExchangeAdd((volatile long*)(oldRef + 8), -1) == 1 && oldRef)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
-        self->unk00 = *sharedRef;
+        self->ref = *sharedRef;
         const char* src;  // src: GUESS (medium)
         u64 len;  // src: GUESS (medium) string length
         if (cstr) {

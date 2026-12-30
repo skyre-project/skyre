@@ -22,12 +22,12 @@ struct Struct_1411b3170_self {
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x1C];
     void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* refs;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int count;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* objA;                        // 58  src: GUESS (low)
+    void* objB;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b3170_self) == 0x68, "Struct_1411b3170_self layout");
 }
@@ -48,9 +48,9 @@ extern "C" void sub_1411b3170(Struct_1411b3170_self* self /* src: GUESS (medium)
                     BSRefCountedObject_DecRefAndFree(BSGraphics_gRenderer, entry);
             }
             self->unk38 = 0;
-            char** refs = (char**)self->unk40;  // src: GUESS (low)
+            char** refs = (char**)self->refs;  // src: GUESS (low)
             if (refs) {
-                unsigned count = self->unk50;  // src: GUESS (low)
+                unsigned count = self->count;  // src: GUESS (low)
                 if (count) {
                     do {
                         NiRefObject* ref = (NiRefObject*)*refs;  // src: GUESS (low)
@@ -60,20 +60,20 @@ extern "C" void sub_1411b3170(Struct_1411b3170_self* self /* src: GUESS (medium)
                         --count;
                     } while (count);
                 }
-                BSTArrayHeapAllocator_Deallocate(&self->unk40);
+                BSTArrayHeapAllocator_Deallocate(&self->refs);
             }
-            self->unk50 = 0;
-            Struct_1411b3170_objA* objA = (Struct_1411b3170_objA*)self->unk58;  // src: GUESS (low) first owned object, released with size 0x68
+            self->count = 0;
+            Struct_1411b3170_objA* objA = (Struct_1411b3170_objA*)self->objA;  // src: GUESS (low) first owned object, released with size 0x68
             if (objA) {
                 (*(void (**)(char*))(*(char**)(objA->unk08) + 0x10))((char*)objA->unk08);
-                operator_delete_sized(self->unk58, 0x68);
-                self->unk58 = 0;
+                operator_delete_sized(self->objA, 0x68);
+                self->objA = 0;
             }
-            Struct_1411b3170_objA* objB = (Struct_1411b3170_objA*)self->unk60;  // src: GUESS (low) second owned object, released with size 0x80
+            Struct_1411b3170_objA* objB = (Struct_1411b3170_objA*)self->objB;  // src: GUESS (low) second owned object, released with size 0x80
             if (objB) {
                 (*(void (**)(char*))(*(char**)(objB->unk08) + 0x10))((char*)objB->unk08);
-                operator_delete_sized(self->unk60, 0x80);
-                self->unk60 = 0;
+                operator_delete_sized(self->objB, 0x80);
+                self->objB = 0;
             }
             // one-time init guard for the manager; re-register self afterwards
             if (MemoryManager_Instance_uiinitFence != 2)

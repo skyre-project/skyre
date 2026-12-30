@@ -76,7 +76,7 @@ namespace {
 // Struct_140b5ac50_island: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b5ac50_island {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
+    void* ent;                        // 60  src: GUESS (low)
     int unk68;                          // 68
     unsigned char _pad_6C[0x4];
 };
@@ -190,7 +190,7 @@ extern "C" void sub_140b5ac50(ahkpWorld* self, clib::hkVector4f* shiftVec /* src
         for (int i = 0; i < n; ++i) {
             Struct_140b5ac50_island* island = (Struct_140b5ac50_island*)isl[i];
             for (int j = 0; j < island->unk68; ++j) {
-                char** ent = (char**)island->unk60;
+                char** ent = (char**)island->ent;
                 if (((Struct_140b5ac50_j*)ent[j])->unk20 != 0) {
                     if (ents.size == (ents.capFlags & 0x3FFFFFFF)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &ents, 8);
                     ((char**)ents.data)[ents.size] = ent[j];

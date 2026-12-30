@@ -22,7 +22,7 @@ struct Struct_140461a70_self {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* entries;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140461a70_self) == 0x1A8, "Struct_140461a70_self layout");
 }
@@ -41,7 +41,7 @@ extern "C" unsigned long long sub_140461a70(Struct_140461a70_self* self, u64* ke
     unsigned long long result = 0;
     unsigned int hash;
     BSCRC32_CRC_8Bytes(&hash, *keyPtr);
-    const Entry140461a70* entries = (const Entry140461a70*)self->unk1A0;
+    const Entry140461a70* entries = (const Entry140461a70*)self->entries;
     if (entries) {
         const Entry140461a70* entry = &entries[hash & (self->unk0C - 1)];
         if (entry->next) {

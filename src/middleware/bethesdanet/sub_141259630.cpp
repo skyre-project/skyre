@@ -5,17 +5,17 @@ namespace {
 // Struct_141259630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141259630_self {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* pendingCallback;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141259630_self) == 0x40, "Struct_141259630_self layout");
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141259630(Struct_141259630_self* self, bool flag) {
-    char* pendingCallback = self->unk38;
+    char* pendingCallback = self->pendingCallback;
     long long result;
     if (pendingCallback) {
         result = (*(long long (**)(void*, bool))(*(char**)pendingCallback + 0x20))(pendingCallback, pendingCallback != (char*)self);
-        self->unk38 = 0;
+        self->pendingCallback = 0;
     }
     return result;
 }

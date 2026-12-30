@@ -48,8 +48,8 @@ static_assert(sizeof(Struct_140ef1c30_objVtbl) == 0x50, "Struct_140ef1c30_objVtb
 namespace {
 // Struct_140ef1e50_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef1e50_pair {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* verts;                        // 00  src: GUESS (low)
+    void* indexData;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef1e50_pair) == 0x10, "Struct_140ef1e50_pair layout");
 }
@@ -236,11 +236,11 @@ void BSTriShape::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
         Struct_140ef1e50_pair* pair = (Struct_140ef1e50_pair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
         void* verts = rd->rawVertexData;  // src: GUESS (medium)
         elem = 1;
-        pair->unk00 = verts;
-        pair->unk08 = rd->rawIndexData;
+        pair->verts = verts;
+        pair->indexData = rd->rawIndexData;
         Write((char*)stream, verts, vsz, &elem);
         elem = 2;
-        Write((char*)stream, pair->unk08, indexSize, &elem);
+        Write((char*)stream, pair->indexData, indexSize, &elem);
         operator_delete_sized(pair, 0x10);
     }
 

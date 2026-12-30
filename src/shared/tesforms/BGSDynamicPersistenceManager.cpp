@@ -148,7 +148,7 @@ namespace {
 // Struct_14062eb90_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062eb90_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* cell;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_14062eb90_cur) == 0x18, "Struct_14062eb90_cur layout");
@@ -679,7 +679,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
         char* cell = nullptr;
         while ((char*)cur != stop) {
             if (cur) {
-                cell = cur->unk08;
+                cell = cur->cell;
             }
             do {
                 ++cur;

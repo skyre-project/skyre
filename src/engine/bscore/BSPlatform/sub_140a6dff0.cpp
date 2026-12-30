@@ -8,7 +8,7 @@ struct Struct_140a6dff0_src {
     unsigned char _pad_0[0x28];
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* text;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a6dff0_src) == 0x38, "Struct_140a6dff0_src layout");
 }
@@ -21,7 +21,7 @@ extern "C" bool sub_140a6dff0(Struct_140a6dff0_src* src /* src: GUESS (medium) *
     BSPlatform_ContentId_assign(dst, src);
     dst[0xA] = src->unk28;
     const char* text /* src: GUESS (medium) */ = str_Empty_19;
-    if (src->unk30)
-        text = (const char*)src->unk30;
+    if (src->text)
+        text = (const char*)src->text;
     return BSString_Set_0d710(&dst[0xC], text, 0);  // the BSStr at +0x30 of the record
 }

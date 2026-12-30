@@ -49,9 +49,9 @@ namespace {
 struct Struct_140e5cd10_a1 {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long size;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;  // 30
+    unsigned long long table;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5cd10_a1) == 0x38, "Struct_140e5cd10_a1 layout");
 }
@@ -97,7 +97,7 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
     (*(ReadFn*)((char*)*stream + 0x50))(stream, &count1, 4);
 
     uint64_t newSize = count1;
-    uint64_t oldSize = stats->unk20;
+    uint64_t oldSize = stats->size;
     GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&stats->unk18, &stats->unk18, count1);
     if (newSize > oldSize) {
         uint64_t diff = newSize - oldSize;
@@ -107,7 +107,7 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
     }
 
     unsigned int i = 0;
-    if (stats->unk20) {
+    if (stats->size) {
         uint64_t idx = 0;
         do {
             int stat = 2;
@@ -138,7 +138,7 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
             *slot = (RefObj*)obj;
             GFxAmpFuncTreeItem_Read(((Struct_140e5cd10_unk18_el*)stats->unk18)[idx].unk00, stream, version);
             idx = ++i;
-        } while (i < stats->unk20);
+        } while (i < stats->size);
     }
 
     unsigned int count2 = 0;
@@ -194,7 +194,7 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
             (*(ReadFn*)((char*)*stream + 0x50))(stream, &f2c, 4);
             item->unk2C = f2c;
 
-            Struct_140e5cd10_table* table = (Struct_140e5cd10_table*)stats->unk30;
+            Struct_140e5cd10_table* table = (Struct_140e5cd10_table*)stats->table;
             unsigned long long val = (unsigned long long)item;
             unsigned long long* pair[2];
             pair[0] = &key;
@@ -238,7 +238,7 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
                 goto done_insert;
             }
         insert_new:
-            GHashSet_Add_e6a70((long long*)&stats->unk30, (long long)&stats->unk30, pair, hash);
+            GHashSet_Add_e6a70((long long*)&stats->table, (long long)&stats->table, pair, hash);
         done_insert:
             if (val) {
                 RefCountImpl_Release((RefObj*)val);

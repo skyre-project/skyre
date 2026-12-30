@@ -28,7 +28,7 @@ struct Struct_1412f90a0_a1 {
     int unkB95C;                        // B95C
     int unkB960;                        // B960
     int unkB964;                        // B964
-    unsigned int unkB968;               // B968
+    unsigned int ticks;               // B968  src: GUESS (low)
     unsigned char unkB96C[0x137C];      // B96C  src: SHAPE (embedded object: address only)
     int unkCCE8;                        // CCE8
     unsigned char _pad_CCEC[0x4];
@@ -143,7 +143,7 @@ extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* self /* src: GUESS (medium) 
 
     unsigned int ticks = crt_Xtime_get_ticks();
     self->unkCCE8 = -1;
-    self->unkB968 = ticks;
+    self->ticks = ticks;
     {
         unsigned int i = 1;
         unsigned int* p = (unsigned int*)&self->unkB96C;

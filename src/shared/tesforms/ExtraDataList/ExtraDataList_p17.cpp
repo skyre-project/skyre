@@ -14,7 +14,7 @@ namespace {
 // Struct_14016a0d0_existing: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016a0d0_existing {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* encounterZone;  // 10  src: GUESS (low)
 };
 }
 extern "C" void ExtraDataList_Add(void*, BSExtraData*);
@@ -114,7 +114,7 @@ void ExtraDataList::SetEncounterZone(BGSEncounterZone* encounterZone /* src: GUE
             ExtraDataList_Add(self, (BSExtraData*)newExtra);
         } else {
             // reuse the existing extra: overwrite its zone pointer at +0x10
-            existing->unk10 = encounterZone;
+            existing->encounterZone = encounterZone;
         }
     }
 }

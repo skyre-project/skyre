@@ -52,9 +52,9 @@ static_assert(sizeof(Struct_1414c3d80_self) == 0x820, "Struct_1414c3d80_self lay
 namespace {
 // Struct_1414c3d80_saveState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c3d80_saveState {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
-    char unk10;                         // 10
+    void* serializer;                        // 00  src: GUESS (low)
+    long long eventContext;                    // 08  src: GUESS (low)
+    char wasFlagged;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1414c3d80_saveState) == 0x18, "Struct_1414c3d80_saveState layout");
@@ -97,14 +97,14 @@ extern "C" unsigned int sub_1414c3d80(BSTCommonStaticMessageQueue* table /* src:
     entriesLeft = ((Struct_1414c3d80_table*)table)->unk810;
     ringIndex = ((Struct_1414c3d80_table*)table)->unk818;
     if (entriesLeft) {
-        wasFlagged = saveState->unk10;
+        wasFlagged = saveState->wasFlagged;
         for (;;) {
             u64 di = ((unsigned long long)ringIndex + 1) * 2;
             --entriesLeft;
             if (!wasFlagged)
                 break;
-            serializer = (BSMemStorage*)saveState->unk00;
-            eventCtx = saveState->unk08;
+            serializer = (BSMemStorage*)saveState->serializer;
+            eventCtx = saveState->eventContext;
             entryValue = *(unsigned int*)(((Struct_1414c3d80_table_el*)table)[((unsigned long long)ringIndex + 1)].unk00 + 0x80);
             if ((char)serializer->swapBytes != 0)
                 entryValue = _byteswap_ulong(entryValue);
@@ -136,13 +136,13 @@ extern "C" unsigned int sub_1414c3d80(BSTCommonStaticMessageQueue* table /* src:
             }
             if (queuedItem && !BSScript_Internal_IFuncCallQuery_WriteQuery(queuedItem, serializer, (void*)eventCtx))
                 break;
-            saveState->unk10 = 1;
+            saveState->wasFlagged = 1;
             ringIndex = (ringIndex + 1) & 0x7f;
             wasFlagged = 1;
             if (!entriesLeft)
                 goto done;
         }
-        saveState->unk10 = 0;
+        saveState->wasFlagged = 0;
     }
 done:
     // Release spin lock.

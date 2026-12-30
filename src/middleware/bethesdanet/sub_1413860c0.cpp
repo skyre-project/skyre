@@ -16,7 +16,7 @@ struct Struct_1413860c0_p {
     unsigned char _pad_180[0x18];
     void* unk198;  // 198
     unsigned char _pad_1A0[0x8];
-    void* unk1A8;  // 1A8
+    void* controlBlock;  // 1A8  src: GUESS (low)
     unsigned char _pad_1B0[0x18];
     unsigned char unk1C8[0x28];         // 1C8  src: SHAPE (embedded object: address only)
     unsigned char unk1F0[0x8];          // 1F0  src: SHAPE (embedded object: address only)
@@ -52,7 +52,7 @@ extern "C" void sub_1413860c0(void** self) {
     sub_1413875b0(&p->unk178);
     std_shared_ptr_dtor_84e80((void**)&p->unk1F0);
     std_shared_ptr_dtor_84e80((void**)&p->unk1C8);
-    volatile long* controlBlock = (volatile long*)p->unk1A8;
+    volatile long* controlBlock = (volatile long*)p->controlBlock;
     if (controlBlock && _InterlockedExchangeAdd(controlBlock + 3, -1) == 1)
         (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
     p->unk198 = bnet_UserProcessor_CounterBase_vftable;

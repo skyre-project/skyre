@@ -46,7 +46,7 @@ namespace {
 // Struct_140b87360_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87360_v10 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -84,12 +84,12 @@ extern "C" void* sub_140b87360(hkpDynamicsContactMgr* manager, hkpConstraintOwne
         }
         result = TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b87360_v10* savedResult = (Struct_140b87360_v10*)result;
-        Struct_140b87360_v11* monitorEntry = (Struct_140b87360_v11*)savedResult->unk08;
+        Struct_140b87360_v11* monitorEntry = (Struct_140b87360_v11*)savedResult->monitorEntry;
         if ((unsigned long long)monitorEntry < savedResult->unk18) {
             monitorEntry->unk00 = str_Et;
             result = (void*)__rdtsc();
             monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
-            savedResult->unk08 = (unsigned long long)&monitorEntry->unk10;
+            savedResult->monitorEntry = (unsigned long long)&monitorEntry->unk10;
         }
     }
     return result;

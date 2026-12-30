@@ -8,7 +8,7 @@ struct Opaque_14094c420_ctx;
 namespace {
 // Struct_14094c420_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14094c420_arr {
-    void* unk00;  // 00
+    void* dataI;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -25,7 +25,7 @@ extern "C" void sub_14094c420(Struct_14094c420_arr* arr /* src: GUESS (medium) *
         unsigned first = lo;  // src: GUESS (medium)
         Opaque_14094c420_ctx* ctxCur = ctx;  // src: GUESS (low)
         do {
-            char* data = (char*)arr->unk00;  // src: GUESS (medium)
+            char* data = (char*)arr->dataI;  // src: GUESS (medium)
             unsigned i = first;  // src: GUESS (medium)
             unsigned long long pivotPos = first;  // src: GUESS (medium)
             unsigned j = hiBound;  // src: GUESS (medium)
@@ -34,14 +34,14 @@ extern "C" void sub_14094c420(Struct_14094c420_arr* arr /* src: GUESS (medium) *
             if (first < hiBound) {
                 do {
                     for (;;) {
-                        u64* pj = &((unsigned long long*)arr->unk00)[j];  // src: GUESS (medium)
+                        u64* pj = &((unsigned long long*)arr->dataI)[j];  // src: GUESS (medium)
                         if (TESLoadScreen_IsDefaultLoadScreen((char*)(*pj)) && !TESLoadScreen_IsDefaultLoadScreen(*(char**)(pivotByteOff + data)))
                             break;
                         if (!TESLoadScreen_IsDefaultLoadScreen((char*)(*pj)))
                             TESLoadScreen_IsDefaultLoadScreen(*(char**)(pivotByteOff + data));
                         unsigned long long offI = 8ULL * pivotPos;  // src: GUESS (medium)
                         for (;;) {
-                            char* dataI = (char*)arr->unk00;  // src: GUESS (medium)
+                            char* dataI = (char*)arr->dataI;  // src: GUESS (medium)
                             if (TESLoadScreen_IsDefaultLoadScreen(*(char**)(dataI + offI)) && !TESLoadScreen_IsDefaultLoadScreen(*(char**)(pivotByteOff + data)))
                                 break;
                             if (!TESLoadScreen_IsDefaultLoadScreen(*(char**)(dataI + offI)))
@@ -52,15 +52,15 @@ extern "C" void sub_14094c420(Struct_14094c420_arr* arr /* src: GUESS (medium) *
                                 goto LABEL_7;
                         }
                         pivotPos = i;
-                        unsigned long long tmp = ((unsigned long long*)arr->unk00)[i];  // src: GUESS (medium)
-                        u64* pjSlot = &((unsigned long long*)arr->unk00)[j];  // src: GUESS (medium)
-                        ((unsigned long long*)arr->unk00)[i] = *pjSlot;
+                        unsigned long long tmp = ((unsigned long long*)arr->dataI)[i];  // src: GUESS (medium)
+                        u64* pjSlot = &((unsigned long long*)arr->dataI)[j];  // src: GUESS (medium)
+                        ((unsigned long long*)arr->dataI)[i] = *pjSlot;
                         *pjSlot = tmp;
                     }
                     --j;
                 } while (i < j);
             LABEL_7:
-                data = (char*)arr->unk00;
+                data = (char*)arr->dataI;
                 hiBound = hi;
                 pivotOff = 8ULL * first;
                 ctxCur = ctx;

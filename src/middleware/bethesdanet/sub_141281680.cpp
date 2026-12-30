@@ -15,14 +15,14 @@ namespace {
 struct Struct_141281680_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
-    char* unk48;                        // 48
+    char* innerCallable;                        // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141281680_self) == 0x50, "Struct_141281680_self layout");
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141281680(Struct_141281680_self* self, long long a2) {
     Struct_141281680_v2* innerSlot = (Struct_141281680_v2*)&self->unk10;
-    char* innerCallable = self->unk48;
+    char* innerCallable = self->innerCallable;
     long long result;
     if (innerCallable) {
         bool b = innerCallable != (char*)innerSlot;

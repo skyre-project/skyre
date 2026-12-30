@@ -7,7 +7,7 @@ namespace {
 // Struct_141292960_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141292960_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141292960_a3) == 0x40, "Struct_141292960_a3 layout");
 }
@@ -39,16 +39,16 @@ extern "C" long long sub_141292960(char* Source, long long basePath /* src: GUES
         typedef volatile long long v12_ff_t;
         v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
         copy = 0;
-        void** unk38 = (void**)callback->unk38;
+        void** unk38 = (void**)callback->function;
         if (unk38) {
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, fileRecord);
         }
         result = BSBNETFile_DownloadFile(&g, basePath, fileRecord);
     }
-    char* function = callback->unk38;
+    char* function = callback->function;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callback);
-        callback->unk38 = 0;
+        callback->function = 0;
     }
     return result;
 }

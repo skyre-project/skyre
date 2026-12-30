@@ -20,7 +20,7 @@ namespace {
 // Struct_140dc1b20_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc1b20_v25 {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (low)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140dc1b20_v25) == 0x25E8, "Struct_140dc1b20_v25 layout");
@@ -98,13 +98,13 @@ extern "C" char sub_140dc1b20(GASMouseCtorFunction__GASObjectInterface* self, GA
             h.q = 0;
             GASValue_dtor(buf);
             Struct_140dc1b20_v25* movieRoot = (Struct_140dc1b20_v25*)((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)environment);
-            int unk25E0 = movieRoot->unk25E0;
+            int unk25E0 = movieRoot->flags;
             unsigned int newFlags;
             if (unk70 == functionObject)
                 newFlags = (unsigned int)unk25E0 & 0xFFFFEFFF;
             else
                 newFlags = (unsigned int)unk25E0 | 0x1000;
-            movieRoot->unk25E0 = newFlags;
+            movieRoot->flags = newFlags;
         }
         return GASObject_SetMember((char*)self, environment, (long long*)name, (char*)value, (char*)flags);
     }

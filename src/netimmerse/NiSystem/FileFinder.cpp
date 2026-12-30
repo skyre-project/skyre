@@ -55,8 +55,8 @@ extern "C" unsigned char DAT_1420ce980;
 namespace {
 // Struct_140eb3730_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb3730_link {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long combined;           // 00  src: GUESS (low)
+    unsigned long long link;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb3730_link) == 0x10, "Struct_140eb3730_link layout");
 }
@@ -80,7 +80,7 @@ extern "C" char FileFinder_SearchAlternateSubdirectories(void*, unsigned, unsign
 namespace {
 // Struct_140ec3fb0_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec3fb0_listHead {
-    void* unk00;                        // 00
+    void* path;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140ec3fb0_listHead) == 0x10, "Struct_140ec3fb0_listHead layout");
@@ -231,8 +231,8 @@ unsigned long long* FileFinder::BuildSingleFileList(char* path /* src: GUESS (me
         Struct_140eb3730_link* node = (Struct_140eb3730_link*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
         head = node;
         if (node) {
-            node->unk00 = 0;
-            node->unk08 = 0;
+            node->combined = 0;
+            node->link = 0;
         } else {
             head = nullptr;
         }
@@ -261,29 +261,29 @@ unsigned long long* FileFinder::BuildSingleFileList(char* path /* src: GUESS (me
                 combined[prefixLen] = 0;
                 ((int (*)(char* dst, unsigned long long size, const char* src))strcat_s)(combined, fileNameLen + prefixLen + 1, fileName);
                 if (combined) {
-                    if (head->unk00) {
+                    if (head->combined) {
                         // Preserve the existing head by pushing a new node in front of it.
                         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                         Struct_140eb3730_link* newNode /* src: GUESS (medium) */ = (Struct_140eb3730_link*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
                         Struct_140eb3730_link* link /* src: GUESS (medium) */ = newNode;
                         if (newNode) {
-                            newNode->unk00 = head->unk00;
-                            newNode->unk08 = 0;
+                            newNode->combined = head->combined;
+                            newNode->link = 0;
                         } else {
                             link = nullptr;
                         }
-                        link->unk08 = head->unk08;
-                        head->unk08 = (unsigned long long)link;
+                        link->link = head->link;
+                        head->link = (unsigned long long)link;
                     }
-                    head->unk00 = (unsigned long long)combined;
+                    head->combined = (unsigned long long)combined;
                 }
             }
         }
     }
-    if (head->unk08 || head->unk00)
+    if (head->link || head->combined)
         return (unsigned long long*)head;  // src: GUESS (low)
-    head->unk00 = 0;
+    head->combined = 0;
     operator_delete_sized(head, 0x10);  // src: GUESS (low)
     return nullptr;
 }
@@ -488,11 +488,11 @@ unsigned int FileFinder::PlatformBuildFileList(const char* searchPattern /* src:
             if (fileNameStart) {
                 strcpy_s(&fileNameStart->unk01, (size_t)path + bufSize - (size_t)&fileNameStart->unk01, findData.cFileName);
                 if (path) {
-                    if (listHead->unk00) {
+                    if (listHead->path) {
                         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         Struct_140ec3fb0_listHead* node = (Struct_140ec3fb0_listHead*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                         if (node) {
-                            node->unk00 = listHead->unk00;
+                            node->path = listHead->path;
                             node->unk08 = 0;
                         } else {
                             node = nullptr;  // allocation failed; kept as compiled
@@ -500,7 +500,7 @@ unsigned int FileFinder::PlatformBuildFileList(const char* searchPattern /* src:
                         node->unk08 = listHead->unk08;
                         listHead->unk08 = node;
                     }
-                    listHead->unk00 = path;
+                    listHead->path = path;
                 }
                 ++fileCount;
             }

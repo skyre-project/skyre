@@ -9,7 +9,7 @@ struct Struct_140f9a0b0_node;
 namespace {
 // Struct_140f9a0b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9a0b0_node {
-    Struct_140f9a0b0_node* unk00;  // 00
+    Struct_140f9a0b0_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -46,7 +46,7 @@ extern "C" long long sub_140f9a0b0(Struct_140f9a0b0_listHead* listHead /* src: G
     if (node) {
         do {
             Struct_140f9a0b0_current* current = (Struct_140f9a0b0_current*)node;  // src: GUESS (high)
-            node = node->unk00;
+            node = node->next;
             NiRefObject* refObj = (NiRefObject*)current->unk10;  // src: GUESS (low)
             if (refObj) {
                 current->unk10 = 0;

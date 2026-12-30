@@ -40,7 +40,7 @@ struct Struct_140bbca40_a1 {
     signed char unk6D;  // +6D
     signed char unk6E;  // +6E
     unsigned char _pad_6F[0x1];
-    void* unk70;  // 70
+    void* syncInstance;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x8];
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
@@ -56,7 +56,7 @@ namespace {
 // Struct_140bbca40_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbca40_out_2 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short off;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbca40_out_2) == 0x16, "Struct_140bbca40_out_2 layout");
 }
@@ -100,7 +100,7 @@ extern "C" float DAT_141b5be60;
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140bbca40(Struct_140bbca40_a1* animator /* src: GUESS (low) */, Opaque_140bbca40_a2* poseBuffer /* src: GUESS (low) */, hkaSkeleton* boneRig /* src: GUESS (low) */, Opaque_140bbca40_a4* contextData /* src: GUESS (low) */, Struct_140bbca40_a5* outputBlock /* src: GUESS (low) */, float deltaTime /* src: GUESS (low) */) {
     float clipTime = 0.0f;
-    void* syncInstance = animator->unk70;
+    void* syncInstance = animator->syncInstance;
     if (syncInstance && ((Struct_140bbca40_a1_b*)animator)->unk12B) {
         if (!((Struct_140bbca40_a1_b*)animator)->unk12A) {
             sub_140bbccc0(animator, poseBuffer, contextData, outputBlock, 0.0f);
@@ -160,7 +160,7 @@ extern "C" void sub_140bbca40(Struct_140bbca40_a1* animator /* src: GUESS (low) 
                 blendedScale = *(__m128*)animator->unkA0;
             }
             Struct_140bbca40_out_2* out = (Struct_140bbca40_out_2*)outputBlock->unk00;
-            intptr_t off = out->unk14;
+            intptr_t off = out->off;
             *(__m128*)&((Struct_140bbca40_out_b*)((char*)out + off))->unk10[0] = blendedRot;
             *(__m128*)&((Struct_140bbca40_out_b*)((char*)out + off))->unk20[0] = blendedScale;
             *(__m128*)((char*)out + off) = blendedPos;
@@ -169,7 +169,7 @@ extern "C" void sub_140bbca40(Struct_140bbca40_a1* animator /* src: GUESS (low) 
         }
         if (((Struct_140bbca40_a1_b*)animator)->unk12C) {
             ((void (*)(void*, float))(*(const BGSSynchronizedAnimationInstance_vtbl**)syncInstance)->vf6)(syncInstance, deltaTime);  // class: RECORDED (receiver seen in the original game)
-            void* v7_2 = animator->unk70;
+            void* v7_2 = animator->syncInstance;
             clipTime = ((float (*)(void*))(*(const BGSSynchronizedAnimationInstance_vtbl**)v7_2)->vf5)(v7_2);  // class: RECORDED (receiver seen in the original game)
         }
     }

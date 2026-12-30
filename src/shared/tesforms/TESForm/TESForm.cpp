@@ -888,7 +888,7 @@ namespace {
 // Struct_140973930_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140973930_list {
     unsigned char _pad_0[0x90];
-    Struct_140973930_entries* unk90;  // 90
+    Struct_140973930_entries* entries;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140973930_list) == 0x98, "Struct_140973930_list layout");
 }
@@ -928,7 +928,7 @@ namespace {
 struct Struct_1403033e0_nextNode {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* nextPtr;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403033e0_nextNode) == 0x10, "Struct_1403033e0_nextNode layout");
 }
@@ -2060,9 +2060,9 @@ char TESForm::PropagateFlag800ToChildren() {
         } else {
             Struct_1403033e0_nextNode* nextNode = (Struct_1403033e0_nextNode*)(*nextPtr);  // src: GUESS (medium) node to splice in
             if (nextNode) {
-                *nextPtr = nextNode->unk08;
+                *nextPtr = nextNode->nextPtr;
                 node->unk00 = nextNode->unk00;
-                nextNode->unk08 = 0;
+                nextNode->nextPtr = 0;
                 nextNode->unk00 = 0;
                 operator_delete_sized(nextNode, 0x10);
             } else {
@@ -2458,7 +2458,7 @@ void* TESForm::RaceSexMenu_FindNthEntryByByte(int slot /* src: GUESS (medium) */
     Struct_140973930_entry* result = 0;  // src: GUESS (high)
     Struct_140973930_list* list = (Struct_140973930_list*)((char**)((Struct_140973930_this_h*)this)->unk4A8)[(long long)slot];  // src: GUESS (medium)
     if (list) {
-        Struct_140973930_entries* entries = list->unk90;  // src: GUESS (medium)
+        Struct_140973930_entries* entries = list->entries;  // src: GUESS (medium)
         if (entries) {
             unsigned int i = 0;  // src: GUESS (high)
             do {

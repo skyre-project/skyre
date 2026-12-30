@@ -9,7 +9,7 @@ namespace {
 struct Struct_14078be20_holder {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14078be20_holder) == 0x18, "Struct_14078be20_holder layout");
@@ -21,7 +21,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void sub_14078be20(Struct_14078be20_holder* holder /* src: GUESS (medium) */, unsigned char releaseHolder /* src: GUESS (low) */) {
     char* entry = (char*)holder->unk00;  // src: GUESS (medium)
     if (entry) {
-        unsigned int count = holder->unk10;  // src: GUESS (medium)
+        unsigned int count = holder->count;  // src: GUESS (medium)
         if (count) {
             u64 remaining = count;  // src: GUESS (high)
             do {
@@ -38,6 +38,6 @@ extern "C" void sub_14078be20(Struct_14078be20_holder* holder /* src: GUESS (med
         }
         if (releaseHolder)
             BSTArrayHeapAllocator_Deallocate(holder);
-        holder->unk10 = 0;
+        holder->count = 0;
     }
 }

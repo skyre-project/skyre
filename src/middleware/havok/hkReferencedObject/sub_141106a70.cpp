@@ -21,7 +21,7 @@ namespace {
 // Struct_141106a70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141106a70_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
+    void* referencedObject;                        // 40  src: GUESS (low)
     unsigned char unk48;                // 48
     unsigned char _pad_49[0x17];
     unsigned char unk60;  // 60
@@ -40,26 +40,26 @@ extern "C" void sub_141106a70(Struct_141106a70_a1* self /* src: GUESS (medium) *
     hkCachedHashMap_clear(&self->unk60);
     if (referencedObject)
         referencedObject->AddReference();
-    if (self->unk40)
-        hkReferencedObject_RemoveReference(self->unk40);
-    self->unk40 = referencedObject;
+    if (self->referencedObject)
+        hkReferencedObject_RemoveReference(self->referencedObject);
+    self->referencedObject = referencedObject;
     int eventIndex = 0;
     int variableIndex = 0;
     long long index = 0;
-    long long unk18 = ((Struct_141106a70_unk40*)self->unk40)->unk18;
+    long long unk18 = ((Struct_141106a70_unk40*)self->referencedObject)->unk18;
     if (unk18 > 0) {
         do {
             hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->unk48,
-                                         (const char*)(((unsigned long long*)(((Struct_141106a70_unk40*)self->unk40)->unk10))[index++] & 0xFFFFFFFFFFFFFFFEULL),
+                                         (const char*)(((unsigned long long*)(((Struct_141106a70_unk40*)self->referencedObject)->unk10))[index++] & 0xFFFFFFFFFFFFFFFEULL),
                                          (void*)(long long)variableIndex++);
         } while (index < unk18);
     }
     long long innerIndex = 0;
-    long long unk28 = ((Struct_141106a70_unk40*)self->unk40)->unk28;
+    long long unk28 = ((Struct_141106a70_unk40*)self->referencedObject)->unk28;
     if (unk28 > 0) {
         do {
             hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->unk60,
-                                         (const char*)(((unsigned long long*)(((Struct_141106a70_unk40*)self->unk40)->unk20))[innerIndex++] & 0xFFFFFFFFFFFFFFFEULL),
+                                         (const char*)(((unsigned long long*)(((Struct_141106a70_unk40*)self->referencedObject)->unk20))[innerIndex++] & 0xFFFFFFFFFFFFFFFEULL),
                                          (void*)(long long)eventIndex++);
         } while (innerIndex < unk28);
     }

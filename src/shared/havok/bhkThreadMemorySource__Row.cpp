@@ -8,7 +8,7 @@ namespace {
 struct Struct_1410e2910_block {
     void* left;                         // 00  // src: FO4_PDB (confidence: medium) (bhkThreadMemorySource::BlockPage::pLeft)
     void* right;                        // 08  // src: FO4_PDB (confidence: medium) (bhkThreadMemorySource::BlockPage::pRight)
-    void* unk10;                        // 10
+    void* firstFree;                        // 10  src: GUESS (low)
     unsigned short unk18;               // 18
     unsigned short unk1A;               // 1A
     unsigned char _pad_1C[0x4];
@@ -49,7 +49,7 @@ unsigned short bhkThreadMemorySource__Row::AddPage(void* apPage__p, int aiBuffer
             apBuffer += elemSize;
         } while (aiBufferSize >= (int)elemSize);
     }
-    apPage->unk10 = firstFree;
+    apPage->firstFree = firstFree;
     apPage->unk1A = numElems;
     apPage->unk18 = numElems;
     freeList->totalFreeBlocks += numElems;

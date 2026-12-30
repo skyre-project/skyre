@@ -17,7 +17,7 @@ struct Struct_14117a640_self {
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x10];
-    int unk2C;  // 2C
+    int cursorCount;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117a640_self) == 0x30, "Struct_14117a640_self layout");
 }
@@ -69,11 +69,11 @@ extern "C" void sub_14117a640(Struct_14117a640_self* self /* src: GUESS (medium)
     UIMessageQueue_AddScaleformEvent(&eventSink->cursorMenu, event);
 
     // keep hiding the hardware cursor until ShowCursor reports it hidden
-    if (self->unk2C >= 0) {
+    if (self->cursorCount >= 0) {
         int cursorCount;  // src: GUESS (medium)
         do {
             cursorCount = ShowCursor(0);
-            self->unk2C = cursorCount;
+            self->cursorCount = cursorCount;
         } while (cursorCount >= 0);
     }
 }

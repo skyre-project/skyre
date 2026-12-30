@@ -14,7 +14,7 @@ namespace {
 // Struct_1415c6000_listVec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6000_listVec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* listEnd;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1415c6000_listVec) == 0x18, "Struct_1415c6000_listVec layout");
@@ -33,7 +33,7 @@ namespace {
 // Struct_1415c6000_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6000_owner {
     unsigned char _pad_0[0x68];
-    void* unk68;                          // 68
+    void* bodyText;                          // 68  src: GUESS (low)
     Struct_1415c6000_owner_unk70* unk70;  // 70
     unsigned char _pad_78[0x188];
     void* unk200;  // 200
@@ -107,7 +107,7 @@ extern "C" long long sub_1415c6000(Struct_1415c6000_owner* owner /* src: GUESS (
     std_string_assign_0d1b0(&str, nameStr, nameLen);
     std_string_append_14530(&str, " ", 1);
 
-    u64* bodyText = (u64*)owner->unk68;  // src: GUESS (medium)
+    u64* bodyText = (u64*)owner->bodyText;  // src: GUESS (medium)
     if (bodyText[3] >= 0x10)
         bodyText = (u64*)*bodyText;
     u64 textLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
@@ -143,12 +143,12 @@ extern "C" long long sub_1415c6000(Struct_1415c6000_owner* owner /* src: GUESS (
     UI_DialogYesNo* dialog = (UI_DialogYesNo*)owner->unk200;  // src: GUESS (medium)
     dialogSlot = dialog;
     Struct_1415c6000_listVec* listVec = (Struct_1415c6000_listVec*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
-    char* listEnd = (char*)listVec->unk08;  // src: GUESS (medium)
+    char* listEnd = (char*)listVec->listEnd;  // src: GUESS (medium)
     if ((char*)listVec->unk10 == listEnd) {
         result = std_vector_EmplaceReallocate_2f9c0(listVec, listEnd, (void**)&dialogSlot);
     } else {
         *(void**)listEnd = dialog;
-        *(long long*)&listVec->unk08 += 8;
+        *(long long*)&listVec->listEnd += 8;
     }
 
     if (sizeCapacity.m128i_i64[1] >= 0x10) {

@@ -10,7 +10,7 @@ namespace {
 // Struct_1405f56d0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f56d0_request {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* overrideName;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f56d0_request) == 0x20, "Struct_1405f56d0_request layout");
 }
@@ -27,7 +27,7 @@ extern "C" void sub_1405fa3f0(int a1, void* a2);
 
 // Offset 0x11f is read raw here; it is not the header's unk120/unk121 fields, so it stays as-is.
 extern "C" __int64 sub_1405f56d0(Struct_1405f3c30* self /* src: GUESS (medium) */, unsigned id /* src: GUESS (medium) */, Struct_1405f56d0_request* request /* src: GUESS (medium) */, s64 keyArg /* src: GUESS (low) */) {
-    char* overrideName = (char*)request->unk18;  // src: GUESS (low)
+    char* overrideName = (char*)request->overrideName;  // src: GUESS (low)
     char* resolvedName = overrideName ? overrideName : str_Empty_19;  // src: GUESS (low)
     if (*((char*)BSWin32SystemUtility_func() + 0x11f)) {
         unsigned long long keyBuf[2];  // src: GUESS (low)

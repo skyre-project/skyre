@@ -12,8 +12,8 @@ struct Struct_1401b2be0_p {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    long long unk10;                    // 10
-    int unk18;                          // 18
+    long long blockStart;                    // 10  src: GUESS (low)
+    int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401b2be0_p) == 0x20, "Struct_1401b2be0_p layout");
@@ -40,10 +40,10 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" __int64 sub_1401b2be0(Struct_1401b2be0_p* self /* src: GUESS (medium) */) {
     try {
         Struct_1401b2be0_p* p = self;
-        __int64 blockStart = p->unk10;
+        __int64 blockStart = p->blockStart;
         if (blockStart == (long long)p->unk00)
             p->unk08 = 0;
-        int count = p->unk18;
+        int count = p->count;
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int byteSize = (0x30 * count + 0x7F) & 0xFFFFFF80;
         int size = (byteSize + 0xF) & 0xFFFFFFF0;

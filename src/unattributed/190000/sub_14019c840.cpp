@@ -17,7 +17,7 @@ namespace {
 // Struct_14019c840_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019c840_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019c840_node) == 0x10, "Struct_14019c840_node layout");
 }
@@ -51,13 +51,13 @@ extern "C" void* sub_14019c840(Struct_14019c840_list* listp /* src: GUESS (mediu
     Struct_14019c840_list* list = listp;  // src: GUESS (medium)
     Struct_14019c840_node* node = (Struct_14019c840_node*)nodep;  // src: GUESS (medium)
     // Release the reference held by node+8 before replacing it.
-    Struct_14019c840_prev* prev = (Struct_14019c840_prev*)node->unk08;  // src: GUESS (medium)
+    Struct_14019c840_prev* prev = (Struct_14019c840_prev*)node->prev;  // src: GUESS (medium)
     if (prev) {
-        node->unk08 = 0;
+        node->prev = 0;
         if (_InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
             ((PolymorphicObject*)prev)->DeletingDtor(1);
     }
-    node->unk08 = self_->unk20;
+    node->prev = self_->unk20;
     ++*(int*)&self_->unk18;
     Struct_14019c840_head* head = list->unk00;  // src: GUESS (low)
     int count = *(int*)&self_->unk18;  // src: GUESS (low)

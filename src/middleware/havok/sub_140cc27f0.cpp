@@ -49,7 +49,7 @@ namespace {
 // Struct_140cc27f0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc27f0_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -121,11 +121,11 @@ static_assert(offsetof(GskIn, v1) == 0xe0, "v1");
 
 extern "C" unsigned long long* sub_140cc27f0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, void** collector /* src: GUESS (medium) */) {
     Struct_140cc27f0_Value* Value = (Struct_140cc27f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140cc27f0_v8* unk08 = (Struct_140cc27f0_v8*)Value->unk08;
+    Struct_140cc27f0_v8* unk08 = (Struct_140cc27f0_v8*)Value->monitorEntry;
     if ((unsigned long long)unk08 < Value->unk18) {
         unk08->unk00 = str_TtGsk;
         unk08->unk08 = __rdtsc();
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        Value->monitorEntry = (unsigned long long)&unk08->unk10;
     }
     Struct_140cc27f0_v10* shapeA = (Struct_140cc27f0_v10*)bodyA->shape;
     __m128* shapeB = (__m128*)bodyB->shape;
@@ -150,11 +150,11 @@ extern "C" unsigned long long* sub_140cc27f0(hkpCdBody* bodyA /* src: GUESS (med
     int featureError = hkpGsk_getClosestFeature(&g, shapeA, shapeB, btoa, &separatingNormalOut);
     Value = (Struct_140cc27f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140cc27f0_Value* savedValue = Value;
-    Struct_140cc27f0_v15* monitorEntry = (Struct_140cc27f0_v15*)Value->unk08;
+    Struct_140cc27f0_v15* monitorEntry = (Struct_140cc27f0_v15*)Value->monitorEntry;
     if ((unsigned long long)monitorEntry < Value->unk18) {
         monitorEntry->unk00 = str_Et;
         monitorEntry->unk08 = __rdtsc();
-        savedValue->unk08 = (unsigned long long)&monitorEntry->unk10;
+        savedValue->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     // retail: comiss d, 0 / jnc skip -- NaN takes the call path, hence !(d >= 0).
     if (featureError || !((float)((float)(separatingNormalOut.m128_f32[3] - shapeA->unk20) - shapeB[2].m128_f32[0]) >= 0.0f))

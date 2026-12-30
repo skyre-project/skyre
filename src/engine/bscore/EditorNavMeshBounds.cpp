@@ -163,7 +163,7 @@ struct Struct_1411ee8a0_set {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411ee8a0_set) == 0x30, "Struct_1411ee8a0_set layout");
@@ -176,9 +176,9 @@ namespace {
 // Struct_1411ef0d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ef0d0_entry {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* slots;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411ef0d0_entry) == 0x30, "Struct_1411ef0d0_entry layout");
@@ -589,16 +589,16 @@ char EditorNavMeshBounds::IsOutsideVert(void* set__p) {
     SKD_FN(1411ee8a0);
     Opaque_1411ee8a0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1411ee8a0_ctx*)this;
     Struct_1411ee8a0_set* set /* src: GUESS (low) */ = (Struct_1411ee8a0_set*)set__p;
-    unsigned count = set->unk28;  // src: GUESS (medium) element count at +0x28
+    unsigned count = set->count;  // src: GUESS (medium) element count at +0x28
     // First pass: reset the three per-entry counters at +0x34.
-    for (unsigned i = 0; i < count; count = set->unk28) {  // src: GUESS (medium) loop index
+    for (unsigned i = 0; i < count; count = set->count) {  // src: GUESS (medium) loop index
         size_t idx = i++;  // src: GUESS (medium) entry index
         *(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->unk18)) + 0x34) = 0;
         *(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->unk18) + 8) + 0x34) = 0;
         *(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->unk18) + 0x10) + 0x34) = 0;
     }
     // Second pass: increment the same three per-entry counters.
-    for (unsigned j = 0; j < count; count = set->unk28) {  // src: GUESS (medium) loop index
+    for (unsigned j = 0; j < count; count = set->count) {  // src: GUESS (medium) loop index
         size_t idx = j++;  // src: GUESS (medium) entry index
         ++*(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->unk18)) + 0x34);
         ++*(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->unk18) + 8) + 0x34);
@@ -636,21 +636,21 @@ void EditorNavMeshBounds::RemoveTriangle(char** entries /* src: GUESS (medium) *
         Struct_1411ef0d0_entry* entry = (Struct_1411ef0d0_entry*)*entryPtr;  // src: GUESS (medium)
         int slot = -1;  // src: GUESS (medium)
         unsigned int j = 0;  // src: GUESS (medium)
-        unsigned int count = entry->unk28;  // src: GUESS (medium)
+        unsigned int count = entry->count;  // src: GUESS (medium)
         if (count) {
             do {
                 if (slot != -1)
                     break;
                 slot = j;
-                char** slots = (char**)entry->unk18;  // src: GUESS (medium)
+                char** slots = (char**)entry->slots;  // src: GUESS (medium)
                 if (slots[j] != (char*)entries)
                     slot = -1;
                 j++;
             } while (j < count);
         }
         int cnt = (count - slot != 1) ? 1 : 0;  // src: GUESS (medium)
-        ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&entry->unk28, entry->unk18, slot, count - cnt, cnt, 8);
-        --*(int*)&entry->unk28;
+        ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&entry->count, entry->slots, slot, count - cnt, cnt, 8);
+        --*(int*)&entry->count;
         ++entryPtr;
         --remaining;
     } while (remaining);

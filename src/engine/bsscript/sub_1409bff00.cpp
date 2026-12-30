@@ -19,12 +19,12 @@ namespace {
 // Struct_1409bff00_header: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409bff00_header {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x8];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* entries;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bff00_header) == 0x28, "Struct_1409bff00_header layout");
 }
@@ -34,9 +34,9 @@ extern "C" void BSFixedString_Release(void* entry /* src: GUESS (low) */);  // 1
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap /* src: GUESS (medium) */, void* block /* src: GUESS (medium) */);  // 140cdfc60
 
 extern "C" void sub_1409bff00(Struct_1409bff00_header* header /* src: GUESS (medium) */) {
-    char* entries = (char*)header->unk20;  // src: GUESS (medium)
+    char* entries = (char*)header->entries;  // src: GUESS (medium)
     if (entries) {
-        int count = header->unk04;  // src: GUESS (medium)
+        int count = header->count;  // src: GUESS (medium)
         if (count) {
             Struct_1409bff00_entryData* entryData = (Struct_1409bff00_entryData*)(entries + 8);  // src: GUESS (medium)
             do {
@@ -51,15 +51,15 @@ extern "C" void sub_1409bff00(Struct_1409bff00_header* header /* src: GUESS (med
                 entries += 0x28;
                 ++entryData;
             } while (count);
-            entries = (char*)header->unk20;
+            entries = (char*)header->entries;
         }
         // Free the entry block through the heap at +0x18, then reset the header.
         ScrapHeap_Deallocate((ScrapHeap*)header->unk18, entries);
-        *(long long*)&header->unk04 = 0;
-        header->unk20 = 0;
+        *(long long*)&header->count = 0;
+        header->entries = 0;
         header->unk0C = 0;
     } else {
-        *(long long*)&header->unk04 = 0;
+        *(long long*)&header->count = 0;
         header->unk0C = 0;
     }
 }

@@ -42,10 +42,10 @@ namespace {
 // Struct_14042cd50_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042cd50_slot {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    char* unk10;                        // 10
+    int stateWord;                          // 0C  src: GUESS (low)
+    char* pending;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    Struct_14042cd50_ref* unk20;        // 20
+    Struct_14042cd50_ref* ref;        // 20  src: GUESS (medium)
     unsigned char unk28[0x1];           // 28 only its address is used: extent unknown
 };
 static_assert(sizeof(Struct_14042cd50_slot) == 0x30, "Struct_14042cd50_slot layout");
@@ -108,7 +108,7 @@ struct H34 {
 extern "C" unsigned sub_14042cd50(Struct_14042cd50* mgr /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */,
                                   Struct_14042cd50_slot* slot /* src: GUESS (medium) */, Struct_140427d10* outSlot /* src: GUESS (medium) */,
                                   Struct_140428120* ctx /* src: GUESS (low) */) {
-    long stateWord = slot->unk0C;  // src: GUESS (medium)
+    long stateWord = slot->stateWord;  // src: GUESS (medium)
     unsigned result = 0;  // src: GUESS (medium)
     Ptr35 refHolder;  // src: GUESS (medium)
     unsigned spinCount = 0;  // src: GUESS (medium)
@@ -125,20 +125,20 @@ extern "C" unsigned sub_14042cd50(Struct_14042cd50* mgr /* src: GUESS (medium) *
             if (stateBits == 0x70000000) {
                 if (spinCount >= 0x2710) {
                     Sleep(1);
-                    stateWord = slot->unk0C;
+                    stateWord = slot->stateWord;
                 } else {
                     ++spinCount;
                     Sleep(0);
-                    stateWord = slot->unk0C;
+                    stateWord = slot->stateWord;
                 }
             }
         }
         {
-            Struct_14042cd50_ref* oldRef = slot->unk20;  // src: GUESS (medium)
+            Struct_14042cd50_ref* oldRef = slot->ref;  // src: GUESS (medium)
             Struct_14042cd50_ref* newRef = (Struct_14042cd50_ref*)refHolder.p;  // src: GUESS (medium)
             if (newRef != oldRef) {
                 if (newRef) RefAdd(&newRef->unk10);
-                slot->unk20 = newRef;
+                slot->ref = newRef;
                 if (oldRef) RefRelease((char*)oldRef);
             }
             if (!refHolder.p) {
@@ -149,7 +149,7 @@ extern "C" unsigned sub_14042cd50(Struct_14042cd50* mgr /* src: GUESS (medium) *
                 }
             }
             newState = (stateWord & 0x7FFFFFF) | 0xA0000000;
-            prevState = _InterlockedCompareExchange((volatile long*)&slot->unk0C, newState, stateWord & 0x7FFFFFFF);
+            prevState = _InterlockedCompareExchange((volatile long*)&slot->stateWord, newState, stateWord & 0x7FFFFFFF);
             bool unchanged = (stateWord & 0x7FFFFFFF) == prevState;  // src: GUESS (low)
             stateWord = prevState;
             if (unchanged) break;
@@ -157,9 +157,9 @@ extern "C" unsigned sub_14042cd50(Struct_14042cd50* mgr /* src: GUESS (medium) *
     }
     {
         H34 hold;  // src: GUESS (medium)
-        char* pending = slot->unk10;  // src: GUESS (medium) address of a pending node (pool-range checked)
+        char* pending = slot->pending;  // src: GUESS (medium) address of a pending node (pool-range checked)
         if (pending) {
-            slot->unk10 = 0;
+            slot->pending = 0;
             Struct_14042cd50_poolBase* poolBase = (Struct_14042cd50_poolBase*)((Struct_14042cd50_mgr*)mgr)->unk168;  // src: GUESS (medium) address of the node pool in mgr
             if (pending >= (char*)poolBase && pending < (char*)&poolBase->unk2000) {
                 BSFixedString_Release(pending + 8);
@@ -188,7 +188,7 @@ extern "C" unsigned sub_14042cd50(Struct_14042cd50* mgr /* src: GUESS (medium) *
         unsigned prevWord;  // src: GUESS (low)
         do {
             prevWord = newState;
-            newState = _InterlockedCompareExchange((volatile long*)&slot->unk0C, stateFlag | (newState & 0x7FFFFFF), newState);
+            newState = _InterlockedCompareExchange((volatile long*)&slot->stateWord, stateFlag | (newState & 0x7FFFFFF), newState);
         } while (newState != prevWord);
     }
 L41:

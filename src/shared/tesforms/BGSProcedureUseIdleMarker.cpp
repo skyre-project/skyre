@@ -61,7 +61,7 @@ namespace {
 struct Struct_14048d500_cacheSlot {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* cached;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14048d500_cacheSlot) == 0x10, "Struct_14048d500_cacheSlot layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_14048d500_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048d500_rec {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int hash;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14048d500_rec) == 0x10, "Struct_14048d500_rec layout");
 }
@@ -114,12 +114,12 @@ struct FS {
 void* BGSProcedureUseIdleMarker::InitExecState(Struct_14048d500* arContext /* name src: FO4_PDB */) {
     SKD_FN(14048d500);
     Struct_14048d500_rec* rec = (Struct_14048d500_rec*)arContext->execState;  // src: GUESS (medium) record pointer stored in lookup[1]
-    unsigned int hash = rec->unk0C;  // src: GUESS (medium) key word at +0xc
+    unsigned int hash = rec->hash;  // src: GUESS (medium) key word at +0xc
     unsigned int cacheIdx = hash & 0xfffff;  // src: GUESS (medium) index into cache table
     Struct_14048d500_cacheSlot* cacheSlot = &((Struct_14048d500_cacheSlot*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)cacheIdx];  // src: GUESS (medium) 16-byte cache entry
     // Fast path: cached entry is valid and its key matches.
     if (((unsigned int)cacheSlot->unk00 & 0x4000000) != 0 && ((hash ^ (unsigned int)cacheSlot->unk00) & 0x3f00000) == 0) {
-        unsigned int* cached = (unsigned int*)cacheSlot->unk08;  // src: GUESS (medium) cached object pointer
+        unsigned int* cached = (unsigned int*)cacheSlot->cached;  // src: GUESS (medium) cached object pointer
         if ((cached[2] >> 11) == cacheIdx)
             return cached;  // src: GUESS (low)
     }
@@ -133,7 +133,7 @@ void* BGSProcedureUseIdleMarker::InitExecState(Struct_14048d500* arContext /* na
     args[0] = *(void**)(arContext->unk00);
     args[1] = ((Struct_14048d500_unk00*)arContext->unk00)->unk08;
     unsigned int* resolved = (unsigned int*)foundObj->GetObjectA(&flag, args);  // src: GUESS (medium) resolved object
-    rec->unk0C = *resolved;
+    rec->hash = *resolved;
     return resolved;  // src: GUESS (low)
 }
 

@@ -33,10 +33,10 @@ namespace {
 // Struct_140982bc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140982bc0_node {
     unsigned char _pad_0[0x40];
-    int unk40;                          // 40
+    int nodeKind;                          // 40  src: GUESS (low)
     int unk44;                          // 44
     unsigned char _pad_48[0x8];
-    void* unk50;  // 50
+    void* transform;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140982bc0_node) == 0x58, "Struct_140982bc0_node layout");
 }
@@ -62,7 +62,7 @@ struct SmartPtrArg {
 extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* src: GUESS (medium) */, long long* candidate /* src: GUESS (medium) */) {
     SmartPtrArg guard{candidate};
     Struct_140982bc0_node* node = (Struct_140982bc0_node*)*candidate;  // src: GUESS (medium)
-    int nodeKind = node->unk40;  // src: GUESS (medium) (0 or 2 are accepted)
+    int nodeKind = node->nodeKind;  // src: GUESS (medium) (0 or 2 are accepted)
     if ((nodeKind && nodeKind != 2) ||
         ((long long)node == self->currentNode && !self->selectByDistanceOnly) ||
         node->unk44 != self->unk8C) {
@@ -70,7 +70,7 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
     }
 
     unsigned char useLocalSpace = self->selectByDistanceOnly;  // src: GUESS (medium)
-    float* transform = (float*)node->unk50;  // src: GUESS (medium)
+    float* transform = (float*)node->transform;  // src: GUESS (medium)
     float outX;  // src: GUESS (low)
     float outY;  // src: GUESS (low)
     float outZ;  // src: GUESS (low)

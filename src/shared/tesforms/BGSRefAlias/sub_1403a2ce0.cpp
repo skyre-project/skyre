@@ -32,7 +32,7 @@ struct Struct_1403a2ce0_self {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403a2ce0_self) == 0x28, "Struct_1403a2ce0_self layout");
 }
@@ -43,7 +43,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1403a2ce0(Struct_1403a2ce0_self* self /* src: GUESS (medium) */) {
     try {
-        Struct_1403a2ce0_entries* entries = (Struct_1403a2ce0_entries*)self->unk20;  // src: GUESS (medium)
+        Struct_1403a2ce0_entries* entries = (Struct_1403a2ce0_entries*)self->entries;  // src: GUESS (medium)
         if (entries) {
             int remaining = self->unk04;  // src: GUESS (medium)
             if (remaining) {
@@ -56,14 +56,14 @@ extern "C" void sub_1403a2ce0(Struct_1403a2ce0_self* self /* src: GUESS (medium)
                     }
                     ++entries;
                 } while (remaining);
-                entries = (Struct_1403a2ce0_entries*)self->unk20;
+                entries = (Struct_1403a2ce0_entries*)self->entries;
             }
             // one-time init of the memory manager before freeing
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(entries, false);
             *(u64*)&self->unk04 = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
-            self->unk20 = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
             *(u64*)&self->unk04 = 0;

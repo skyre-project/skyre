@@ -87,7 +87,7 @@ static_assert(sizeof(Struct_1408720c0_child) == 0x14C, "Struct_1408720c0_child l
 namespace {
 // Struct_1408720c0_threadSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408720c0_threadSlot {
-    void* unk00;  // 00
+    void* thread;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408720c0_threadSlot) == 0x8, "Struct_1408720c0_threadSlot layout");
 }
@@ -270,7 +270,7 @@ int CombatBehaviorAcquireResource::Update() {
     child = self->parent;
     // per-thread cache slot, indexed through the TLS array
     threadSlot = (Struct_1408720c0_threadSlot*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);
-    thread = (Struct_1408720c0_thread*)threadSlot->unk00;
+    thread = (Struct_1408720c0_thread*)threadSlot->thread;
     if (!child) {
         // no child yet: create one through CombatBehavior::CreateChildThread
         newChild = (char*)CombatBehavior_CreateChildThread(self, 0, 1);
@@ -304,7 +304,7 @@ int CombatBehaviorAcquireResource::Update() {
     if (kind == 1) {
         // kind 1: notify the thread before ascending
         ((void (*)(void* a, void* b))CombatBehaviorThread_SetStatus)(thread, (char*)1);
-        thread = (Struct_1408720c0_thread*)threadSlot->unk00;
+        thread = (Struct_1408720c0_thread*)threadSlot->thread;
     }
     // hand off to CombatBehaviorThread::Ascend
     return ((int (*)(char*))CombatBehaviorThread_Ascend)((char*)thread);

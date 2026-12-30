@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1409bf1f0_list) == 0x10, "Struct_1409bf1f0_list layo
 namespace {
 // Struct_1409bf1f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bf1f0_owner {
-    void* unk00;  // 00
+    void* handler;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bf1f0_owner) == 0x8, "Struct_1409bf1f0_owner layout");
 }
@@ -36,7 +36,7 @@ int SkyrimScript__ObjectBindPolicy__ResolveObjectListFunctor::sub_1409bf1f0(void
     Struct_1409bf1f0_list* list /* src: GUESS (medium) */ = (Struct_1409bf1f0_list*)list__p;
     // Inline storage at +8 when count <= 1, otherwise a heap pointer.
     void** entries = &list->unk08;  // src: GUESS (medium)
-    void* handler = owner->unk00;  // src: GUESS (low)
+    void* handler = owner->handler;  // src: GUESS (low)
     if (*(unsigned int*)list > 1u)
         entries = (void**)*entries;
     for (unsigned int index = 0; index < *(unsigned int*)list; index++) {  // src: GUESS (high)

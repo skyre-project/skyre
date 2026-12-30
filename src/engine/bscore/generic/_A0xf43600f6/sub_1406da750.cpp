@@ -12,7 +12,7 @@ namespace {
 // Struct_1406da750_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406da750_ref {
     unsigned char _pad_0[0xA8];
-    unsigned int unkA8;  // A8
+    unsigned int handleId;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406da750_ref) == 0xAC, "Struct_1406da750_ref layout");
 }
@@ -40,7 +40,7 @@ extern "C" unsigned int sub_1406da750(_A0xf43600f6__CheckSummonedActorEffect* ho
         unsigned handleId;  // src: GUESS (low)
         char* smartPtr;  // src: GUESS (low)
         if (ref)
-            handleId = ref->unkA8;
+            handleId = ref->handleId;
         else
             handleId = BSUntypedPointerHandle_16_10_hNull;
         smartPtr = 0;

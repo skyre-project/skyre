@@ -7,7 +7,7 @@ namespace {
 struct Struct_140d78f30_a2 {
     float unk00;                        // 00
     float unk04;                        // 04
-    float unk08;                        // 08
+    float uInt;                        // 08  src: GUESS (low)
     float unk0C;                        // 0C
     float unk10;                        // 10
     float unk14;                        // 14
@@ -87,7 +87,7 @@ extern "C" int sub_140d78f30(BR* self, Struct_140d78f30_a2* out /* src: GUESS (m
         int translateSignMask = (int)(0xFFFFFFFFu << translateBits);
         if (translateSignBit & uInt)
             uInt |= translateSignMask;
-        out->unk08 = (float)uInt;
+        out->uInt = (float)uInt;
         result = GFxStreamContext_ReadUInt(self, translateBits);
         if (translateSignBit & result)
             result = translateSignMask | result;

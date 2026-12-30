@@ -25,7 +25,7 @@ namespace {
 // Struct_140c7a700_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7a700_v16 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int childTimeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -58,7 +58,7 @@ namespace {
 // Struct_140c7a700_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7a700_v11 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
 };
@@ -69,9 +69,9 @@ namespace {
 // Struct_140c7a700_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7a700_v13 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* hit;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    Struct_140c7a700_p19* unk30;  // 30
+    Struct_140c7a700_p19* childShape;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7a700_v13) == 0x38, "Struct_140c7a700_v13 layout");
 }
@@ -112,7 +112,7 @@ extern "C" void* sub_140c7a700(hkpBvAgent* self, hkpCdBody* bodyA, hkpCdBody* bo
         unk08->unk00 = "LthkpBvAgent";
         unk08->unk10 = "StcheckBvShape";
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (void*)((unsigned long long)unk08 + 0x18);
     }
     Struct_140c7a700_v13* shape = (Struct_140c7a700_v13*)bodyA->shape;
@@ -120,7 +120,7 @@ extern "C" void* sub_140c7a700(hkpBvAgent* self, hkpCdBody* bodyA, hkpCdBody* bo
     Ctx ctx;
     ctx.x10 = bodyA->motion;
     ctx.x18 = bodyA;
-    ctx.hit = shape->unk20;
+    ctx.hit = shape->hit;
     ctx.m8 = 0xFFFFFFFFu;
     Coll c;
     c.vt = (void**)hkpSimpleClosestContactCollector_vftable;
@@ -134,10 +134,10 @@ extern "C" void* sub_140c7a700(hkpBvAgent* self, hkpCdBody* bodyA, hkpCdBody* bo
         if ((unsigned long long)timerCommand < (unsigned long long)monitorStream->unk18) {
             timerCommand->unk00 = "Stchild";
             unsigned long long childTimeStamp = __rdtsc();
-            timerCommand->unk08 = childTimeStamp;
+            timerCommand->childTimeStamp = childTimeStamp;
             monitorStream->unk08 = &timerCommand->unk10;
         }
-        Struct_140c7a700_p19* childShape = shape->unk30;
+        Struct_140c7a700_p19* childShape = shape->childShape;
         ctx.hit = childShape;
         ctx.m8 = 0;
         if (self->childAgent == nullptr) {

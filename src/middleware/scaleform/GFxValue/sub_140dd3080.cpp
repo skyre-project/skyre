@@ -11,7 +11,7 @@ struct Struct_140dd3080_a1 {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x20];
-    void* unk30;  // 30
+    void* context;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd3080_a1) == 0x38, "Struct_140dd3080_a1 layout");
 }
@@ -31,7 +31,7 @@ extern "C" void sub_140dd3080(Struct_140dd3080_a1* request /* src: GUESS (medium
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     GASIme* obj = (GASIme*)(char*)mm->vtbl->Alloc_A(mm, 0x68, 0);
     if (obj) {
-        GASEnvironment* ctx = (GASEnvironment*)request->unk30;
+        GASEnvironment* ctx = (GASEnvironment*)request->context;
         GASObject_ctor_10f50((void**)obj, ctx);
         *(void**)obj = GASIme_vftable;
         obj->unk20 = GASIme_vftable_GASObjectInterface;

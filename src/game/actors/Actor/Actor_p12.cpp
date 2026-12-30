@@ -177,7 +177,7 @@ struct Struct_1406a4840_data {
     unsigned char _pad_8[0xF8];
     unsigned unk100;  // 100
     unsigned char _pad_104[0x24];
-    int unk128;                         // 128
+    int index;                         // 128  src: GUESS (low)
     unsigned unk12C;                    // 12C
     unsigned char _pad_130[0x18];
     void* unk148;                       // 148
@@ -231,7 +231,7 @@ namespace {
 // Struct_1406a4c70_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4c70_v8 {
     unsigned char _pad_0[0x108];
-    Struct_1406a4c70_subList* unk108;  // 108
+    Struct_1406a4c70_subList* subList;  // 108  src: GUESS (low)
     unsigned char _pad_110[0x18];
     unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
 };
@@ -241,7 +241,7 @@ namespace {
 // Struct_1406a4c70_defaultObjMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a4c70_defaultObjMgr {
     unsigned char _pad_0[0x2E0];
-    long long unk2E0;  // 2E0
+    long long defaultRecord;  // 2E0  src: GUESS (low)
     unsigned char _pad_2E8[0x930];
     char unkC18;  // C18
     unsigned char _pad_C19[0x7];
@@ -319,7 +319,7 @@ namespace {
 // Struct_1406a56b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a56b0_owner {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* ref;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a56b0_owner) == 0xA0, "Struct_1406a56b0_owner layout");
 }
@@ -408,7 +408,7 @@ namespace {
 // Struct_1406a6a40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a6a40_entry {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a6a40_entry) == 0x30, "Struct_1406a6a40_entry layout");
 }
@@ -826,7 +826,7 @@ long long Actor::StartFlightAction() {
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&data->unk100, (char**)&smart1);
             Struct_1406a4840_ptr1* smart2 = 0;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&data->unk12C, (char**)&smart2);
-            long long idx = data->unk128;  // src: GUESS (low)
+            long long idx = data->index;  // src: GUESS (low)
             TESForm* defaultObjs = BGSDefaultObjectManager_func();  // src: GUESS (low)
             BGSKeyword* extra;  // src: GUESS (low)
             if (*(((char*)defaultObjs) + idx + 0xbc0))
@@ -893,7 +893,7 @@ void Actor::StartHover() {
     Struct_1406a4c70_defaultObjMgr* defaultObjMgr = (Struct_1406a4c70_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) BGSDefaultObjectManager (callee name)
     long long defaultRecord;
     if (defaultObjMgr->unkC18)
-        defaultRecord = defaultObjMgr->unk2E0;
+        defaultRecord = defaultObjMgr->defaultRecord;
     else
         defaultRecord = 0;
     // ONE 0x60 request object (retail: base requestBase with ctor sub_1401f3a20, outputName = +0x28 (sub_14023fea0 inits to
@@ -931,7 +931,7 @@ void Actor::StartHover() {
         if ((unsigned)formTypeId == PathingRequestFlyHover_GetClassType()) {
             Struct_1406a4c70_v8* flyRequest = (Struct_1406a4c70_v8*)currentRequest;  // src: GUESS (low) object whose +0x108 holds a list pointer
             Struct_1406a4c70_v7* flyGoal = (Struct_1406a4c70_v7*)currentRequest;
-            Struct_1406a4c70_subList* subList = flyRequest->unk108;  // src: GUESS (low) sub-list pointer
+            Struct_1406a4c70_subList* subList = flyRequest->subList;  // src: GUESS (low) sub-list pointer
             float f = 0.0f;
             if (subList) {
                 ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)outputName, (char**)&subList->unk50);
@@ -1057,10 +1057,10 @@ bool Actor::SetPathfindingGoal(void* holder__p) {
         RC* newRef = replacement;  // src: GUESS (medium) (replacement after lookup)
         if (newRef) _InterlockedIncrement(&newRef->rc);
         Struct_1406a56b0_owner* owner = holder->unk00;  // src: GUESS (medium) (object whose [0x98] slot is refreshed)
-        RC* oldRef = (RC*)owner->unk98;  // src: GUESS (medium) (previously cached object)
+        RC* oldRef = (RC*)owner->ref;  // src: GUESS (medium) (previously cached object)
         if (oldRef != newRef) {
             if (newRef) _InterlockedIncrement(&newRef->rc);
-            owner->unk98 = newRef;
+            owner->ref = newRef;
             if (oldRef) ReleaseObj(oldRef);
         }
         if (newRef) ReleaseObj(newRef);
@@ -1258,7 +1258,7 @@ unsigned int Actor::IsOnWaterTriangle() {
         FindTriangleForLocationWaterFilter_ctor((char*)&filter, queryValue);
         if (BSPathingLocation_ResolveNavMeshInfo_b70d0(&locResult, &filter) && BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)&locResult, &query.v6)) {  // BSPathingLocation::ResolveTarget, TryAcquireNavmeshRef
             Struct_1406a6a40_entry* entry = (Struct_1406a6a40_entry*)query.v6;  // src: GUESS (medium) matched entry
-            char* entries = (char*)entry->unk28;  // src: GUESS (low) flags table of the entry
+            char* entries = (char*)entry->entries;  // src: GUESS (low) flags table of the entry
             matched = ((*(unsigned*)&((Struct_1406a6a40_entries_el*)entries)[(size_t)query.v7].unk0C) >> 9) & 1;
         }
         filter.vt = FindTriangleForLocationFilter_vftable;

@@ -35,7 +35,7 @@ struct Struct_1411cc8d0_info {
     Struct_1411cc8d0_info_unk20* unk20;  // 20
     void* unk28;                         // 28
     unsigned char _pad_30[0x10];
-    float unk40;  // 40
+    float dist;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1411cc8d0_info) == 0x48, "Struct_1411cc8d0_info layout");
@@ -61,7 +61,7 @@ CheckGoalReachedFunctor* CheckGoalReachedFunctor::Construct() {
 bool CheckGoalReachedFunctor::IsEndReached(void* probe /* src: GUESS (low) */) {
     SKD_FN(1411cc8d0);
     Struct_1411cc8d0_info* info = (Struct_1411cc8d0_info*)probe;  // src: GUESS (low)
-    float dist = info->unk40;  // src: GUESS (low)
+    float dist = info->dist;  // src: GUESS (low)
     if (dist < this->pointOnRadiusParameter)
         return false;
     Struct_1411cc8d0_owner* owner = (Struct_1411cc8d0_owner*)info->unk18;  // src: GUESS (low)

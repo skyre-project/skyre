@@ -6,7 +6,7 @@ namespace {
 struct Struct_1405ff740_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405ff740_a1) == 0x18, "Struct_1405ff740_a1 layout");
@@ -14,14 +14,14 @@ static_assert(sizeof(Struct_1405ff740_a1) == 0x18, "Struct_1405ff740_a1 layout")
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" __int64 sub_1405ff740(Struct_1405ff740_a1* self /* src: GUESS (medium) */, int dstIdx /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
-    unsigned int cnt = self->unk10;
+    unsigned int cnt = self->count;
     char* base = (char*)self->unk00;
     if (removeCount == (int)cnt) {
         if (base)
-            self->unk10 = 0;
+            self->count = 0;
         return cnt;
     }
-    BSTArrayBase_MoveItems(&self->unk10, base, dstIdx, dstIdx + removeCount, (int)cnt - dstIdx - removeCount, 8);
-    self->unk10 -= removeCount;
+    BSTArrayBase_MoveItems(&self->count, base, dstIdx, dstIdx + removeCount, (int)cnt - dstIdx - removeCount, 8);
+    self->count -= removeCount;
     return 0;
 }

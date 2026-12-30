@@ -12,8 +12,8 @@ namespace {
 // Struct_140467a20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140467a20_node {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    Struct_140467a20_node* unk10;       // 10
+    void* handler;                        // 08  src: GUESS (low)
+    Struct_140467a20_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140467a20_node) == 0x18, "Struct_140467a20_node layout");
 }
@@ -41,11 +41,11 @@ extern "C" long long sub_140467a20(void) {
     do {
         if (node->unk00 == key)
             goto found;
-        node = node->unk10;
+        node = node->next;
     } while ((char*)node != (char*)self->unk18);
     return key;
 found: {
-    char* handler = (char*)node->unk08;  // src: GUESS (medium)
+    char* handler = (char*)node->handler;  // src: GUESS (medium)
     if (handler) {
         result = (*(long long (**)(void*))(*(char**)handler + 8))(handler);
         if (result)

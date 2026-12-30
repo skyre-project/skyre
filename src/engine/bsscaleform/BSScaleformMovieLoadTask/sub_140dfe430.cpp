@@ -8,7 +8,7 @@ namespace {
 struct Struct_140dfe430_self {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long refCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dfe430_self) == 0x18, "Struct_140dfe430_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" void GFxTextFormat_dtor(void*);  // 140d403b0
 extern "C" void** DAT_143275ae0;
 extern "C" void sub_140dfe430(Struct_140dfe430_self* self) {
     // +0x10 holds a pointer to a refcount; the last release destroys and frees it.
-    int* refCount = (int*)self->unk10;  // src: GUESS (medium) pointer at +0x10 is the refcount holder
+    int* refCount = (int*)self->refCount;  // src: GUESS (medium) pointer at +0x10 is the refcount holder
     if (refCount && --*refCount == 0) {
         GFxTextFormat_dtor(refCount);
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, refCount);

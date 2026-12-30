@@ -42,7 +42,7 @@ namespace {
 // Struct_1414802f0_v10_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414802f0_v10_2 {
     unsigned char _pad_0[0x1B0];
-    unsigned long long unk1B0;  // 1B0
+    unsigned long long limit;  // 1B0  src: GUESS (low)
     unsigned char _pad_1B8[0x10B0];
     unsigned char unk1268;  // 1268
     unsigned char _pad_1269[0x7];
@@ -83,7 +83,7 @@ struct Opaque_1414802f0_mem;
 namespace {
 // Struct_1414802f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414802f0_a1 {
-    Struct_1414802f0_v10* unk00;  // 00
+    Struct_1414802f0_v10* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414802f0_a1) == 0x8, "Struct_1414802f0_a1 layout");
 }
@@ -148,12 +148,12 @@ __forceinline Proxy::~Proxy() {
 extern "C" void** sub_1414802f0(Struct_1414802f0_a1* captures /* src: GUESS (medium) */, void** result /* src: GUESS (low) */, const __m128* input /* src: GUESS (low) */, Opaque_1414802f0_a4* queue /* src: GUESS (low) */, void* owner /* src: GUESS (low) */) {
     int flags = 0;
     (void)flags;
-    Struct_1414802f0_v9* unk00 = (Struct_1414802f0_v9*)captures->unk00;
+    Struct_1414802f0_v9* unk00 = (Struct_1414802f0_v9*)captures->context;
     if (unk00 && !unk00->unk1250 && !bnet_SocketHolder_IsClosed(((Struct_1414802f0_v9_2*)unk00)->unk1A0)) {
-        Struct_1414802f0_v10_2* context = (Struct_1414802f0_v10_2*)captures->unk00;
+        Struct_1414802f0_v10_2* context = (Struct_1414802f0_v10_2*)captures->context;
         volatile unsigned char dummy = context->unk1268;
         (void)dummy;
-        uint64_t savedLimit = context->unk1B0;
+        uint64_t savedLimit = context->limit;
         Opaque_1414802f0_mem* mem = (Opaque_1414802f0_mem*)g_bnet_ModDetails_dtor_pItem(0x1B0);
         __m128 inputCopy = *input;
         Struct_1414802f0_v13* receiveTask = (Struct_1414802f0_v13*)bnet_SecureSocket_ReceiveTask_ctor(

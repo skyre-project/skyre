@@ -11,7 +11,7 @@ struct Struct_1409f2ff0_self {
     unsigned char unk18[0x18];          // 18
     void* unk30;                        // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     unsigned unk48;  // 48
     unsigned char _pad_4C[0x4];
@@ -82,7 +82,7 @@ extern "C" void sub_1409f2ff0(Struct_1409f2ff0_self* self /* src: GUESS (medium)
             BSTArray_Push_bcc70(arr, &key);
     }
     {
-        unsigned count = self->unk40;  // src: GUESS (medium)
+        unsigned count = self->count;  // src: GUESS (medium)
         unsigned index = 0xFFFFFFFFu;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
         if (count) {
@@ -93,8 +93,8 @@ extern "C" void sub_1409f2ff0(Struct_1409f2ff0_self* self /* src: GUESS (medium)
             if (index != 0xFFFFFFFFu) {
                 int cnt = 1;  // src: GUESS (medium)
                 if (count - index == 1) cnt = count - index - 1;
-                BSTArrayBase_MoveItems(&self->unk40, self->unk30, index, count - cnt, cnt, 8);
-                --self->unk40;
+                BSTArrayBase_MoveItems(&self->count, self->unk30, index, count - cnt, cnt, 8);
+                --self->count;
             }
         }
     }

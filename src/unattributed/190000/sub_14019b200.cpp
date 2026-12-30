@@ -12,7 +12,7 @@ namespace {
 struct Struct_14019b200_self {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* table;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019b200_self) == 0x10, "Struct_14019b200_self layout");
 }
@@ -26,7 +26,7 @@ extern "C" BOOL sub_14019b200(Struct_14019b200_self* self /* src: GUESS (medium)
     unsigned index;  // src: GUESS (high)
     for (index = 0; index < self->unk00; ++index) {
         // each table entry is 16 bytes; the pointer at +8 is the entry block
-        Struct_14019c840* entry = (Struct_14019c840*)*(char**)((char*)self->unk08 + 16 * index + 8);  // src: GUESS (medium)
+        Struct_14019c840* entry = (Struct_14019c840*)*(char**)((char*)self->table + 16 * index + 8);  // src: GUESS (medium)
         if (entry) {
             // wait until the entry's busy counter at +0x18 drains
             while (entry->unk18)
@@ -34,7 +34,7 @@ extern "C" BOOL sub_14019b200(Struct_14019b200_self* self /* src: GUESS (medium)
             operator_delete_sized(entry, 0x28);
         }
     }
-    Opaque_14019b200_table* table = (Opaque_14019b200_table*)self->unk08;  // src: GUESS (medium)
+    Opaque_14019b200_table* table = (Opaque_14019b200_table*)self->table;  // src: GUESS (medium)
     // lazily initialise the memory-manager once-flag
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

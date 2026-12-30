@@ -6,7 +6,7 @@
 namespace {
 // Struct_1415e1070_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e1070_list {
-    long long unk00;                    // 00
+    long long lastIndex;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
 };
@@ -28,9 +28,9 @@ struct Struct_1415e1070_entry {
 static_assert(sizeof(Struct_1415e1070_entry) == 0x170, "Struct_1415e1070_entry layout");
 }
 extern "C" __int64 sub_1415e1070(Struct_1415e1070_list* list /* src: GUESS (low) */) {
-    s64 lastIndex = list->unk00;  // src: GUESS (low)
+    s64 lastIndex = list->lastIndex;  // src: GUESS (low)
     unsigned int index = 0;  // src: GUESS (medium)
-    list->unk08 = list->unk00;
+    list->unk08 = list->lastIndex;
     for (; index < g_ShutdownGlobalRecordArray_BSTArrayBase; ++index) {
         lastIndex = index;
         Struct_1415e1070_entry* entry = (Struct_1415e1070_entry*)(g_pRecord_2 + 0x170LL * index);  // src: GUESS (medium)

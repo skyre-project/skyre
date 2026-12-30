@@ -39,7 +39,7 @@ namespace {
 // Struct_140926720_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140926720_ret {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double state;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140926720_ret) == 0x18, "Struct_140926720_ret layout");
 }
@@ -169,7 +169,7 @@ __int64 CraftingSubMenus__EnchantConstructMenu::SetSelectedCategory() {
         ret = (Struct_140926720_ret*)*(__int64*)((__int64)self + 0x28);
         menu = (CraftingSubMenus__EnchantConstructMenu*)*(__int64*)((__int64)self + 0x18);
         // state is taken from the double at the source node, truncated to unsigned
-        newState = (unsigned)(long long)ret->unk10;
+        newState = (unsigned)(long long)ret->state;
         if (newState < 5) {
             prevState = menu->currentCategory;
             menu->currentCategory = newState;

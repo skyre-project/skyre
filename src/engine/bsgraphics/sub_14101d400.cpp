@@ -59,12 +59,12 @@ struct Struct_14101d400_projOut {
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
     unsigned long long unk20;           // 20
-    float unk28;                        // 28
-    int unk2C;                          // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
+    float invDepth;                        // 28  src: GUESS (low)
+    int projZW;                          // 2C  src: GUESS (low)
+    float negXCenter;                        // 30  src: GUESS (low)
+    float yOffset;                        // 34  src: GUESS (low)
     float unk38;                        // 38
-    int unk3C;                          // 3C
+    int projWW;                          // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14101d400_projOut) == 0x40, "Struct_14101d400_projOut layout");
 }
@@ -123,26 +123,26 @@ extern "C" void sub_14101d400(void* unused /* src: GUESS (high) */,
     int projWW;  // src: GUESS (low)
     float zOffset;  // src: GUESS (low)
     if (flipDepth) {
-        projOut->unk34 = yOffset;
+        projOut->yOffset = yOffset;
         projWW = 0x3F800000;
-        projOut->unk30 = negXCenter;
+        projOut->negXCenter = negXCenter;
         projZW = 0;
-        projOut->unk28 = invDepth;
+        projOut->invDepth = invDepth;
         projOut->unk20 = 0;
         zOffset = invDepth * bounds[4];
     } else {
         ((Struct_14101d400_projOut_2*)projOut)->unk24 = yOffset;
         ((Struct_14101d400_projOut_2*)projOut)->unk20 = negXCenter;
         projWW = 0;
-        *(unsigned long long*)&projOut->unk30 = 0;
-        projOut->unk28 = invDepth * bounds[5];
+        *(unsigned long long*)&projOut->negXCenter = 0;
+        projOut->invDepth = invDepth * bounds[5];
         zOffset = (bounds[4] * bounds[5]) * invDepth;
     }
     projOut->unk38 = -zOffset;
     projOut->unk0C = zero;
     projOut->unk1C = zero;
-    projOut->unk2C = projZW;
-    projOut->unk3C = projWW;
+    projOut->projZW = projZW;
+    projOut->projWW = projWW;
 
     Mat basis;  // src: GUESS (medium)
     basis.v[0] = _mm_loadu_ps((const float*)basisOut);

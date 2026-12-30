@@ -9,7 +9,7 @@ struct Struct_140d2e480_self {
     int unk6C;  // 6C
     unsigned char _pad_70[0x18];
     int unk88;                          // 88
-    int unk8C;                          // 8C
+    int maxDepth;                          // 8C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2e480_self) == 0x90, "Struct_140d2e480_self layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140d2e480_self) == 0x90, "Struct_140d2e480_self layo
 extern "C" void sub_140d2e480(Struct_140d2e480_self* self, int maxDepth /* src: GUESS (medium) */, int maxSteps /* src: GUESS (medium) */) {
     if (maxDepth == -1)
         maxDepth = 0;
-    self->unk8C = maxDepth;
+    self->maxDepth = maxDepth;
     if (maxSteps == -1)
         maxSteps = 1000;
     self->unk6C = maxSteps;

@@ -17,7 +17,7 @@ struct Struct_14014ddb0_a2 {
     unsigned char _pad_0[0x68];
     unsigned int unk68;                 // 68
     unsigned char _pad_6C[0x54];
-    int unkC0;                          // C0
+    int index;                          // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14014ddb0_a2) == 0xC4, "Struct_14014ddb0_a2 layout");
 }
@@ -27,7 +27,7 @@ extern "C" char DAT_142076030[];
 extern "C" bool sub_14014ddb0(Struct_14014ddb0_a1* target /* src: GUESS (medium) */, Struct_14014ddb0_a2* effectItem /* src: GUESS (low) */) {
     if (target->unk68 == 0)
         return true;
-    long long idx = effectItem->unkC0;
+    long long idx = effectItem->index;
     if (*(int*)(g_EffectItem_GetScript_data + idx * 24) == 0)
         return true;
     if (((effectItem->unk68 >> 18) & 1) == 0)

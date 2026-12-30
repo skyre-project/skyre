@@ -80,8 +80,8 @@ namespace {
 struct Struct_141231980_out {
     float unk00;                        // 00
     unsigned int unk04;                 // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float yaw;                        // 08  src: GUESS (low)
+    float length;                        // 0C  src: GUESS (low)
     float unk10;                        // 10
     float unk14;                        // 14
     float unk18;                        // 18
@@ -323,13 +323,13 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
             if (!(m > tiny)) {
                 ((unsigned*)out)[0] = in->unk00;
                 out->unk04 = in->unk04;
-                *(unsigned int*)&out->unk08 = in->unk08;
-                *(unsigned int*)&out->unk0C = 0;
+                *(unsigned int*)&out->yaw = in->unk08;
+                *(unsigned int*)&out->length = 0;
             } else {
                 const float pi = 3.1415927410125732f;
                 float yaw = NiPoint3_GetZAngleFromVector(f.H);
-                out->unk08 = yaw;
-                out->unk08 = wrapPi(yaw);
+                out->yaw = yaw;
+                out->yaw = wrapPi(yaw);
                 float horizontalY = f.H[1], horizontalX = f.H[0], h2 = f.H[2];
                 float hz = horizontalY * horizontalY + horizontalX * horizontalX;
                 float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(h2 * h2 + hz)));
@@ -349,7 +349,7 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
                 if (h2 > 0.0f) a = -a;
                 out->unk00 = a;
                 out->unk00 = wrapPi(a);
-                out->unk0C = len;
+                out->length = len;
                 out->unk04 = 0;
             }
         }
@@ -378,10 +378,10 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
             copyXf((char*)&self->accumulatedTweenTransform[0], NiTransform_times((float*)&self->accumulatedTweenTransform[0], f.tmp, f.Y));
         }
     } else {
-        *(unsigned int*)&out->unk0C = in->unk0C;
+        *(unsigned int*)&out->length = in->unk0C;
         ((unsigned*)out)[0] = in->unk00;
         out->unk04 = in->unk04;
-        *(unsigned int*)&out->unk08 = in->unk08;
+        *(unsigned int*)&out->yaw = in->unk08;
         *(unsigned int*)&out->unk10 = in->unk10;
         *(unsigned int*)&out->unk14 = in->unk14;
         *(unsigned int*)&out->unk18 = in->unk18;

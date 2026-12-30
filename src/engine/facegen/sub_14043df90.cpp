@@ -10,8 +10,8 @@ namespace {
 struct Struct_14043df90_srcObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int width;                 // 18  src: GUESS (low)
+    unsigned int height;                 // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043df90_srcObj) == 0x20, "Struct_14043df90_srcObj layout");
 }
@@ -21,9 +21,9 @@ extern "C" char* ResizeUInt32Vector(void*, unsigned long long, void*);  // 14043
 extern "C" Struct_14043b4d0* sub_14043df90(Struct_14043b4d0* self /* src: GUESS (high) */, Struct_14043df90_srcObj* source /* src: GUESS (medium) */) {
     Struct_14043df90_srcObj* srcObj = source;  // src: GUESS (medium)
     if ((char*)self != (char*)srcObj) {
-        unsigned int width = srcObj->unk18;  // src: GUESS (medium)
+        unsigned int width = srcObj->width;  // src: GUESS (medium)
         self->unk18 = width;
-        unsigned int height = srcObj->unk1C;  // src: GUESS (medium)
+        unsigned int height = srcObj->height;  // src: GUESS (medium)
         self->unk1C = height;
         // resize the element buffer to width * height before copying
         ResizeUInt32Vector(self, height * width, self);  // src: GUESS (low)

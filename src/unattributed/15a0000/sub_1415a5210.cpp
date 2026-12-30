@@ -24,7 +24,7 @@ namespace {
 // Struct_1415a5210_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a5210_self {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long table;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -41,7 +41,7 @@ extern "C" unsigned int sub_1415a5210(Struct_1415a5210_self* self /* src: GUESS 
     unsigned int result = 0;  // src: GUESS (medium) value returned to the caller
     Struct_1415a5210_table_el* table = 0;  // src: GUESS (low) base pointer, valid only when count at +0x28 is nonzero
     if (self->unk28)
-        table = (Struct_1415a5210_table_el*)self->unk18;
+        table = (Struct_1415a5210_table_el*)self->table;
     u64 index64 = index;  // src: GUESS (low) widened index for the stride multiply
     Struct_1415a5210_entry* entry = (Struct_1415a5210_entry*)table[index64].unk00;  // src: GUESS (low) 0x30-byte table record
     if (entry)

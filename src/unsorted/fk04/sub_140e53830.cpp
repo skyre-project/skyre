@@ -44,7 +44,7 @@ struct Struct_140e53830_a1 {
     unsigned char _pad_20[0x40];
     unsigned long long unk60;  // 60
     unsigned char _pad_68[0x8];
-    unsigned long long unk70;  // 70
+    unsigned long long position;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e53830_a1) == 0x78, "Struct_140e53830_a1 layout");
 }
@@ -53,7 +53,7 @@ extern "C" char GFxTextEditorKit_ScrollToPosition(ScaleformTextEditState* self, 
 
 extern "C" char sub_140e53830(Struct_140e53830_a1* editor /* src: GUESS (medium) */, u64 position /* src: GUESS (medium) */) {
     Struct_140e53830_inner* inner = (Struct_140e53830_inner*)editor->unk18;
-    editor->unk70 = position;
+    editor->position = position;
     inner->unk50 += 0xFFFF;
     _ReadWriteBarrier();
 
@@ -68,6 +68,6 @@ extern "C" char sub_140e53830(Struct_140e53830_a1* editor /* src: GUESS (medium)
     _ReadWriteBarrier();
 
     Struct_140e53830_inner3* inner3 = (Struct_140e53830_inner3*)editor->unk18;
-    uint64_t sum = editor->unk60 + editor->unk70;
+    uint64_t sum = editor->unk60 + editor->position;
     return GFxTextEditorKit_ScrollToPosition((ScaleformTextEditState*)inner3, sum, 0, inner3->unk89 & 1);
 }

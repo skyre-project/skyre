@@ -186,7 +186,7 @@ struct Opaque_1406ea070_curFirst;
 namespace {
 // Struct_1406ea070_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ea070_listHead {
-    void* unk00;                        // 00
+    void* firstNode;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_1406ea070_listHead) == 0x10, "Struct_1406ea070_listHead layout");
@@ -257,7 +257,7 @@ namespace {
 // Struct_1406eb1a0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406eb1a0_dst {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* equipSlot;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406eb1a0_dst) == 0x10, "Struct_1406eb1a0_dst layout");
 }
@@ -1196,11 +1196,11 @@ void AIProcess::ClearAcquireList() {
   // list head is embedded at +0x60 of the this; head[0] = first, head[1] = second link
   Struct_1406ea070_listHead* listHead = (Struct_1406ea070_listHead*)&this->objects;  // src: GUESS (medium)
   for (;;) {
-    if (listHead->unk08 == 0 && listHead->unk00 == 0) return;
-    Opaque_1406ea070_curFirst* firstNode = (Opaque_1406ea070_curFirst*)listHead->unk00;  // src: GUESS (medium)
+    if (listHead->unk08 == 0 && listHead->firstNode == 0) return;
+    Opaque_1406ea070_curFirst* firstNode = (Opaque_1406ea070_curFirst*)listHead->firstNode;  // src: GUESS (medium)
     if (firstNode == 0) continue;
     operator_delete_sized(firstNode, 0x28);
-    Opaque_1406ea070_curFirst* curFirst = (Opaque_1406ea070_curFirst*)listHead->unk00;  // src: GUESS (low)
+    Opaque_1406ea070_curFirst* curFirst = (Opaque_1406ea070_curFirst*)listHead->firstNode;  // src: GUESS (low)
     if (firstNode == 0) continue;
     Struct_1406ea070_listHead* nextNode = (Struct_1406ea070_listHead*)listHead->unk08;  // src: GUESS (medium)
     if (nextNode == 0 && curFirst == 0) continue;
@@ -1208,13 +1208,13 @@ void AIProcess::ClearAcquireList() {
     Struct_1406ea070_listHead* node = listHead;  // src: GUESS (medium)
     if (listHead == 0) continue;
     for (;;) {
-      if (node->unk00 == firstNode) {
+      if (node->firstNode == firstNode) {
         if (node == listHead) {
           if (nextNode == 0) {
-            listHead->unk00 = 0;
+            listHead->firstNode = 0;
           } else {
             listHead->unk08 = nextNode->unk08;
-            listHead->unk00 = nextNode->unk00;
+            listHead->firstNode = nextNode->firstNode;
             nextNode->unk08 = 0;
             EHCALL(ClearIntrusiveListNodes(nextNode, 0, 0));
             operator_delete_sized(nextNode, 0x10);
@@ -1569,7 +1569,7 @@ void AIProcess::SetEquippedItem(TESForm* entry /* src: GUESS (medium) */, BGSEqu
   } catch (...) { throw; }
   Struct_1406eb1a0_dst* dst = &((Struct_1406eb1a0_dst*)self->unkA0)[(unsigned long long)newIndex];  // src: GUESS (medium)
   dst->unk00 = entry;
-  dst->unk08 = equipSlot;
+  dst->equipSlot = equipSlot;
   if (equipSlot->CheckForSlotConflict((BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot()) != 0) *(void**)&self->unkF0 = entry;
   if (equipSlot->CheckForSlotConflict((BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot()) != 0) *(void**)&self->unkF8 = entry;
 }

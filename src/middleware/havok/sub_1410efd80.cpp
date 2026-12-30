@@ -20,8 +20,8 @@ struct Struct_1410efd80_a2 {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* counts;                        // 20  src: GUESS (low)
+    int polyCount;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1410efd80_a2) == 0x30, "Struct_1410efd80_a2 layout");
@@ -73,10 +73,10 @@ extern "C" void* sub_1410efd80(Opaque_1410efd80_a1* shape /* src: GUESS (low) */
     }
     hkpConvexVerticesShape_getOriginalVertices(shape, (char*)vertRec);
     int64_t polyIdx = 0;
-    int64_t polyCount = meshIn->unk28;
+    int64_t polyCount = meshIn->polyCount;
     if (polyCount > 0) {
         do {
-            uint8_t* counts = (uint8_t*)meshIn->unk20;
+            uint8_t* counts = (uint8_t*)meshIn->counts;
             int64_t idxBase = triBase;
             int vertsInPoly = counts[polyIdx];
             uint16_t* indices = (uint16_t*)meshIn->unk10;

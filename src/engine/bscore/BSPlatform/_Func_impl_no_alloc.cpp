@@ -16,7 +16,7 @@ namespace {
 // Struct_1405ac2f0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ac2f0_src {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* functor;                        // 38  src: GUESS (medium)
     void* unk40;                        // 40
 };
 static_assert(sizeof(Struct_1405ac2f0_src) == 0x48, "Struct_1405ac2f0_src layout");
@@ -58,19 +58,19 @@ char* _Func_impl_no_alloc::Construct_1405ac2f0(void* src__p) {
     dst->unk00 = std_BSPlatform_BSUserContent_Ref_vftable;
     Struct_1405ac2f0_src* storage = (Struct_1405ac2f0_src*)&dst->unk08;  // src: GUESS (medium) functor storage inside dst
     ((void**)dst)[8] = 0;
-    void* srcFunctor = src->unk38;  // src: GUESS (medium) functor pointer in source
+    void* srcFunctor = src->functor;  // src: GUESS (medium) functor pointer in source
     if (srcFunctor) {
         if (srcFunctor == (void*)src) {
-            storage->unk38 = (*(void* (**)(void*, void**))(*(char**)srcFunctor + 8))(srcFunctor, (void**)storage);
-            void* owned = src->unk38;  // src: GUESS (medium) re-read after the move call
+            storage->functor = (*(void* (**)(void*, void**))(*(char**)srcFunctor + 8))(srcFunctor, (void**)storage);
+            void* owned = src->functor;  // src: GUESS (medium) re-read after the move call
             if (owned) {
                 bool isInline = (owned != (void*)src);  // src: GUESS (low) inline vs heap flag
                 (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, isInline);
-                src->unk38 = 0;
+                src->functor = 0;
             }
         } else {
-            storage->unk38 = srcFunctor;
-            src->unk38 = 0;
+            storage->functor = srcFunctor;
+            src->functor = 0;
         }
     }
     storage->unk40 = src->unk40;

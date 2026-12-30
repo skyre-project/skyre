@@ -11,7 +11,7 @@ namespace {
 struct Struct_14093d020_primaryArr {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int primaryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14093d020_primaryArr) == 0x18, "Struct_14093d020_primaryArr layout");
@@ -51,7 +51,7 @@ extern "C" void sub_14093d020(BSTEventSource* self /* src: GUESS (medium) */, ch
     if (self->notifying) {
         Struct_14093d020_primaryArr* primaryArr = (Struct_14093d020_primaryArr*)&self->pendingUnregisters;  // src: GUESS (low) array at +0x30, used when flag at +0x50 is set
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of item, or -1 if absent
-        unsigned primaryCount = primaryArr->unk10;  // src: GUESS (medium) element count
+        unsigned primaryCount = primaryArr->primaryCount;  // src: GUESS (medium) element count
         unsigned i = 0;  // src: GUESS (high) loop index
         if (primaryCount) {
             while (foundIdx == 0xFFFFFFFF) {

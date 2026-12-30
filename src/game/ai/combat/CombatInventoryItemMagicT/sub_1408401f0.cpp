@@ -23,13 +23,13 @@ namespace {
 // Struct_1408401f0_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408401f0_srcBytes {
     unsigned char _pad_0[0x30];
-    int unk30;                          // 30
-    int unk34;                          // 34
-    int unk38;                          // 38
-    int unk3C;                          // 3C
-    int unk40;                          // 40
+    int minRange;                          // 30  src: GUESS (medium)
+    int maxRange;                          // 34  src: GUESS (medium)
+    int tacticalDuration;                          // 38  src: GUESS (medium)
+    int power;                          // 3C  src: GUESS (medium)
+    int currentAV;                          // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    unsigned long long unk48;  // 48
+    unsigned long long effect;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408401f0_srcBytes) == 0x50, "Struct_1408401f0_srcBytes layout");
 }
@@ -58,12 +58,12 @@ extern "C" CombatInventoryItemMagicT* sub_1408401f0(const CII* src /* src: GUESS
     const Struct_1408401f0_srcBytes* srcBytes = (Struct_1408401f0_srcBytes*)src;  // src: GUESS (medium)
     // copy the vtable pointer, then the scalar fields, then restore the final vtable
     (*(void**)dst) = CombatInventoryItemMagic_vftable;
-    *(int*)&dst->minRange = srcBytes->unk30;
-    *(int*)&dst->maxRange = srcBytes->unk34;
-    *(int*)&dst->tacticalDuration = srcBytes->unk38;
-    *(int*)&dst->power = srcBytes->unk3C;
-    *(int*)&dst->currentAV = srcBytes->unk40;
-    *(unsigned long long*)&dst->effect = srcBytes->unk48;
+    *(int*)&dst->minRange = srcBytes->minRange;
+    *(int*)&dst->maxRange = srcBytes->maxRange;
+    *(int*)&dst->tacticalDuration = srcBytes->tacticalDuration;
+    *(int*)&dst->power = srcBytes->power;
+    *(int*)&dst->currentAV = srcBytes->currentAV;
+    *(unsigned long long*)&dst->effect = srcBytes->effect;
     (*(void**)dst) = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterArmor_vftable;
     return clone;  // src: GUESS (low)
 }

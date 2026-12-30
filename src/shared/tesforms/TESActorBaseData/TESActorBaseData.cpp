@@ -73,7 +73,7 @@ namespace {
 // Struct_1401dd3b0_statBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401dd3b0_statBlock {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short scale;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401dd3b0_statBlock) == 0x12, "Struct_1401dd3b0_statBlock layout");
 }
@@ -287,7 +287,7 @@ struct Struct_1401dd510_listOwnerA {
     unsigned char _pad_0[0x40];
     Struct_1401dd510_unk40_el* unk40;  // 40
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int countA;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1401dd510_listOwnerA) == 0x58, "Struct_1401dd510_listOwnerA layout");
@@ -298,7 +298,7 @@ struct Struct_1401dd510_listOwnerB {
     unsigned char _pad_0[0x70];
     Struct_1401dd510_unk40_el* unk70;  // 70
     unsigned char _pad_78[0x8];
-    unsigned int unk80;  // 80
+    unsigned int countB;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1401dd510_listOwnerB) == 0x88, "Struct_1401dd510_listOwnerB layout");
@@ -361,7 +361,7 @@ struct Struct_1401dddd0_registry {
     unsigned char _pad_0[0x70];
     void* unk70;  // 70
     unsigned char _pad_78[0x8];
-    unsigned int unk80;  // 80
+    unsigned int registryCount;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1401dddd0_registry) == 0x88, "Struct_1401dddd0_registry layout");
@@ -372,7 +372,7 @@ struct Struct_1401dddd0_self {
     unsigned char _pad_0[0x40];
     void* unk40;  // 40
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int count;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1401dddd0_self) == 0x58, "Struct_1401dddd0_self layout");
@@ -542,7 +542,7 @@ uint16_t TESActorBaseData::func() {
         Struct_1401dd3b0_refData* refData = (Struct_1401dd3b0_refData*)*(char**)&g_pPlayer->data.objectReference;  // src: GUESS (low)
         Struct_1401dd3b0_statBlock* statBlock = (Struct_1401dd3b0_statBlock*)(refData ? (char*)&refData->unk30 : nullptr);  // src: GUESS (low)
         if (statBlock) {
-            uint16_t scale = statBlock->unk10;  // src: GUESS (low)
+            uint16_t scale = statBlock->scale;  // src: GUESS (low)
             value = (uint16_t)(int)((float)scale * (float)value * 0.001f);
         }
         // clamp to the stored bounds; a zero bound means no limit
@@ -870,15 +870,15 @@ int TESActorBaseData::GetFactionReaction(void* listOwnerB__p, int* outSlot /* sr
     int bestSlot = 0;  // src: GUESS (medium)
     int worstSlot = 0;  // src: GUESS (medium)
     int minScore = 0x2710;  // src: GUESS (medium) -- 0x2710 is the "nothing found" sentinel
-    char* entryA = listOwnerA->unk50 ? (char*)listOwnerA->unk40 : 0;  // src: GUESS (medium)
+    char* entryA = listOwnerA->countA ? (char*)listOwnerA->unk40 : 0;  // src: GUESS (medium)
     for (;;) {
-        unsigned countA = listOwnerA->unk50;  // src: GUESS (medium)
+        unsigned countA = listOwnerA->countA;  // src: GUESS (medium)
         char* endA = countA ? (char*)(listOwnerA->unk40)[(size_t)countA].unk00 : 0;  // src: GUESS (medium)
         if (endA == entryA)
             break;
-        char* entryB = listOwnerB->unk80 ? (char*)listOwnerB->unk70 : 0;  // src: GUESS (medium)
+        char* entryB = listOwnerB->countB ? (char*)listOwnerB->unk70 : 0;  // src: GUESS (medium)
         for (;;) {
-            unsigned countB = listOwnerB->unk80;  // src: GUESS (medium)
+            unsigned countB = listOwnerB->countB;  // src: GUESS (medium)
             char* endB = countB ? (char*)(listOwnerB->unk70)[(size_t)countB].unk00 : 0;  // src: GUESS (medium)
             if (endB == entryB)
                 break;
@@ -991,15 +991,15 @@ void TESActorBaseData::SetPCFactionFlags(int mode) {
         handler = TESFaction_SetPCAnEnemy_0x1;
     else
         return;
-    unsigned count = self->unk50;  // src: GUESS (high) -- array element count
+    unsigned count = self->count;  // src: GUESS (high) -- array element count
     long long* entry = (count == 0) ? 0 : (long long*)self->unk40;  // src: GUESS (medium) -- current element
     for (;;) {
-        long long* entryEnd = (self->unk50 == 0) ? 0 : (long long*)&((Struct_1401dddd0_unk40_el*)self->unk40)[(unsigned long long)self->unk50];  // src: GUESS (medium) -- one past last element
+        long long* entryEnd = (self->count == 0) ? 0 : (long long*)&((Struct_1401dddd0_unk40_el*)self->unk40)[(unsigned long long)self->count];  // src: GUESS (medium) -- one past last element
         if (entryEnd == entry) return;
         if (*entry != 0) {
             char state = -2;  // src: GUESS (medium) -- default lookup state
             Struct_1401dddd0_registry* registry = (Struct_1401dddd0_registry*)*(long long**)&g_pPlayer->data.objectReference;  // src: GUESS (medium) -- registry table
-            unsigned registryCount = registry->unk80;  // src: GUESS (medium) -- registry entry count
+            unsigned registryCount = registry->registryCount;  // src: GUESS (medium) -- registry entry count
             long long* regEntry = (registryCount == 0) ? 0 : (long long*)registry->unk70;  // src: GUESS (medium) -- registry scan cursor
             long long* regEnd = (registryCount == 0) ? 0 : (long long*)&((Struct_1401dddd0_unk70_el*)registry->unk70)[(unsigned long long)registryCount];  // src: GUESS (medium) -- registry end
             for (; regEntry != regEnd; regEntry += 2) {

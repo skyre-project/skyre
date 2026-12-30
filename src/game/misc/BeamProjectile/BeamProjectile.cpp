@@ -61,7 +61,7 @@ namespace {
 // Struct_1407dffe0_p40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dffe0_p40 {
     unsigned char _pad_0[0xF4];
-    float unkF4;  // F4
+    float duration;  // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407dffe0_p40) == 0xF8, "Struct_1407dffe0_p40 layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_1407dffe0_actorTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dffe0_actorTarget {
     unsigned char _pad_0[0x1F8];
-    char* unk1F8;  // 1F8
+    char* targetData;  // 1F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407dffe0_actorTarget) == 0x200, "Struct_1407dffe0_actorTarget layout");
 }
@@ -278,7 +278,7 @@ void BeamProjectile::UpdateImpl() {
     if (castSpell && ((unsigned int (*)(void*))(*(const MagicItem_vtbl**)(castSpell))->GetCastingType)(castSpell) == 2) {
         float elapsed = this->livingTime;
         Struct_1407dffe0_p40* objectData = (Struct_1407dffe0_p40*)this->data.objectReference;
-        float duration = objectData->unkF4;
+        float duration = objectData->duration;
         if (elapsed > duration + duration) {
             this->flags |= 0x20u;
         } else {
@@ -320,7 +320,7 @@ void BeamProjectile::UpdateImpl() {
                 actorTarget = (Struct_1407dffe0_actorTarget*)refPtr;
             }
             if (actorTarget && !test_bit29(this->flags)) {
-                Struct_1407dffe0_targetData* targetData = (Struct_1407dffe0_targetData*)actorTarget->unk1F8;  // src: GUESS (low) (sub-object of actor)
+                Struct_1407dffe0_targetData* targetData = (Struct_1407dffe0_targetData*)actorTarget->targetData;  // src: GUESS (low) (sub-object of actor)
                 if ((targetData && (targetData->unk10A & 1) != 0 && fireNode) ||
                     this->ShouldUseDesiredTarget()) {
                     this->SetProjectileOrientation((float*)&mat);

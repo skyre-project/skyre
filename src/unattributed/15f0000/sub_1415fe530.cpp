@@ -30,7 +30,7 @@ struct Struct_1415fe530_child {
     unsigned char _pad_8[0x78];
     int unk80;  // 80
     unsigned char _pad_84[0x1C];
-    void* unkA0;                        // A0
+    void* itemsBegin;                        // A0  src: GUESS (low)
     void* unkA8;                        // A8
 };
 static_assert(sizeof(Struct_1415fe530_child) == 0xB0, "Struct_1415fe530_child layout");
@@ -40,7 +40,7 @@ extern "C" long long sub_1415fe530(Struct_1415fe530_self* self /* src: GUESS (hi
     Struct_1415fe530_child* child = (Struct_1415fe530_child*)((char**)self->unkE0)[self->unk68];  // src: GUESS (medium)
     if (child->unk00 != (void*)UI_ScrollingList_vftable)
         return (*(long long (**)(void*))(child->unk00)->unkE0)(child);
-    char* itemsBegin = (char*)child->unkA0;  // src: GUESS (medium)
+    char* itemsBegin = (char*)child->itemsBegin;  // src: GUESS (medium)
     long long count = ((char*)child->unkA8 - itemsBegin) >> 3;  // src: GUESS (medium)
     if (count) {
         char* selectedItem = *(char**)(itemsBegin + 8ull * child->unk80);  // src: GUESS (low)

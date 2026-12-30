@@ -6,22 +6,22 @@ namespace {
 // Struct_140e9bbb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9bbb0_a1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* pages;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x20];
     void* unk60;                        // 60
-    long long unk68;                    // 68
+    long long span;                    // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9bbb0_a1) == 0x70, "Struct_140e9bbb0_a1 layout");
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140e9bbb0(Struct_140e9bbb0_a1* self, unsigned int key) {
     Struct_140e9bbb0_a1* index = self;
-    unsigned int** pages = (unsigned int**)index->unk38;
+    unsigned int** pages = (unsigned int**)index->pages;
     s64 lowPos = 0;
     unsigned int* kq = pages[(unsigned long long)key >> 10] + 3 * (key & 0x3FF);
     unsigned int keyA = kq[1];
     unsigned int keyB = kq[0];
-    s64 span = index->unk68;
+    s64 span = index->span;
     unsigned int* idx = (unsigned int*)index->unk60;
 
     while (span > 0) {
@@ -39,7 +39,7 @@ extern "C" unsigned int sub_140e9bbb0(Struct_140e9bbb0_a1* self, unsigned int ke
         }
     }
 
-    if (lowPos < (unsigned long long)index->unk68) {
+    if (lowPos < (unsigned long long)index->span) {
         unsigned int id = idx[lowPos];
         unsigned int* e = pages[(unsigned long long)id >> 10] + 3 * (id & 0x3FF);
         if (e[0] == keyA && e[1] == keyB)

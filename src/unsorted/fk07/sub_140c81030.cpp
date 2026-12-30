@@ -18,7 +18,7 @@ struct Struct_140c81030_self {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* contactMgr;                        // 10  src: GUESS (low)
     void* boundingVolumeAgent;                        // 18
     void* childAgent;                        // 20
     unsigned char _pad_28[0x10];
@@ -54,7 +54,7 @@ __forceinline const CdBody* getRootCollidable(const CdBody* body) {
 extern "C" void* sub_140c81030(Struct_140c81030_self* self, const CdBody* bodyA, const CdBody* bodyB, hkpSimpleConstraintContactMgr* contactMgr) {
     *(void**)self = vtbl_141a1a270;
     self->unk08 = 0x1FFFF;
-    self->unk10 = contactMgr;
+    self->contactMgr = contactMgr;
     *(const CdBody**)&self->boundingVolumeAgent = getRootCollidable(bodyA);
     *(const CdBody**)&self->childAgent = getRootCollidable(bodyB);
     self->unk38 = bodyA->m_shape->unk18;

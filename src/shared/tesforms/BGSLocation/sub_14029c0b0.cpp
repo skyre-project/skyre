@@ -32,7 +32,7 @@ namespace {
 // Struct_14029c0b0_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029c0b0_homeBucket {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* freeSlot;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14029c0b0_homeBucket) == 0x10, "Struct_14029c0b0_homeBucket layout");
 }
@@ -66,7 +66,7 @@ namespace {
 struct Struct_14029c0b0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_14029c0b0_node* unk08;  // 08
+    Struct_14029c0b0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c0b0_node) == 0x10, "Struct_14029c0b0_node layout");
 }
@@ -119,7 +119,7 @@ extern "C" char sub_14029c0b0(clib::BSTScatterTableBody* table /* src: GUESS (lo
     if (head->unk08) {
         node = (Struct_14029c0b0_node*)&((Struct_TES_interiorCell_el_2*)buckets)[((unsigned)hash & (unsigned)(table->capacity - 1))];
         while (node->unk00 != *key) {
-            node = node->unk08;
+            node = node->next;
             if ((char*)node == (char*)table->sentinel) {
                 count = table->free;
                 freeSlot = 0;
@@ -142,10 +142,10 @@ extern "C" char sub_14029c0b0(clib::BSTScatterTableBody* table /* src: GUESS (lo
                     *(unsigned*)freeSlot = *key;
                     head->unk08 = freeSlot;
                 } else {
-                    for (walk = (Struct_14029c0b0_walk*)homeBucket->unk08; (char*)walk != (char*)head; walk = (Struct_14029c0b0_walk*)walk->unk08)
+                    for (walk = (Struct_14029c0b0_walk*)homeBucket->freeSlot; (char*)walk != (char*)head; walk = (Struct_14029c0b0_walk*)walk->unk08)
                         homeBucket = (Struct_14029c0b0_homeBucket*)walk;
                     *(Bucket16*)freeSlot = *(Bucket16*)head;  // swapfixA: whole 16-byte bucket (key + next link), retail MOVUPS
-                    homeBucket->unk08 = (char*)freeSlot;
+                    homeBucket->freeSlot = (char*)freeSlot;
                     tail = (Struct_14029c0b0_freeSlot*)*(char**)&table->sentinel;
                     head->unk00 = *key;
                     head->unk08 = tail;

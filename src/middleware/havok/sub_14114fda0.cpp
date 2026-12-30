@@ -24,7 +24,7 @@ namespace {
 // Struct_14114fda0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14114fda0_a3 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14114fda0_a3) == 0x10, "Struct_14114fda0_a3 layout");
@@ -53,7 +53,7 @@ extern "C" unsigned long long sub_14114fda0(void* unusedArg /* src: GUESS (low) 
             *cursor = 1;
             ((void (*)(char*, char*))hkgpTriangulatorBase_EdgeData_Remove_AtOffset_0x460)(triangulator, (char*)edge);
         }
-        idx = edge->unk08;
+        idx = edge->index;
         result = ((unsigned long long*)((Struct_14114fda0_unk00_h*)edge->unk00)->unk28)[idx];
         if ((result & 0xFFFFFFFFFFFFFFFCull) == 0)
             break;

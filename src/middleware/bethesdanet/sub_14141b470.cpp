@@ -18,8 +18,8 @@ namespace {
 // Struct_14141b470_rcx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14141b470_rcx {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long sessionId;           // 08  src: GUESS (low)
+    unsigned long long time;           // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_14141b470_rcx) == 0x20, "Struct_14141b470_rcx layout");
@@ -93,8 +93,8 @@ extern "C" uint64_t* sub_14141b470(
     Struct_14141b470_v13* request = (Struct_14141b470_v13*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     char* rdx = (char*)&request->unk08;
     Struct_14141b470_rcx* rcx = (Struct_14141b470_rcx*)&request->unk18;
-    rcx->unk08 = sessionId;
-    rcx->unk10 = savedTime;
+    rcx->sessionId = sessionId;
+    rcx->time = savedTime;
     rcx->unk18 = heldPtr;
     *(void (**)(void*))((Struct_14141b470_rcx_2*)rcx)->unk20 = d0;
     *(void**)rcx = off_141B123B8;

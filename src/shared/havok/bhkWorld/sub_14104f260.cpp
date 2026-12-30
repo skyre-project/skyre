@@ -37,7 +37,7 @@ struct Struct_14104f260_penetrationUtils {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int ragdollCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14104f260_penetrationUtils) == 0x20, "Struct_14104f260_penetrationUtils layout");
@@ -82,7 +82,7 @@ extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_
     core1_tlsAllocTag = 0x2f;
     hkpWorld* havokWorld = world->GetWorld1();  // src: GUESS (medium) hkpWorld from GetWorld1
     if (havokWorld) {
-        for (unsigned controllerIdx = 0; controllerIdx < ragdollControllers->unk18; ++controllerIdx)
+        for (unsigned controllerIdx = 0; controllerIdx < ragdollControllers->ragdollCount; ++controllerIdx)
             bhkCharacterController_SetWorld(((long long**)ragdollControllers->unk08)[(unsigned long long)controllerIdx], 0);
         ahkpWorld* owner = world->GetWorld2();  // src: GUESS (medium) owner from GetWorld2
         if (owner) {
@@ -105,7 +105,7 @@ extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_
             if (stalled && *bAllowDeactivationWhileWarmStarting_HAVOK)
                 break;
             ((void (*)(char*, int))(*(const bhkWorld_vtbl**)(world))->Update)((char*)world, 1);
-            for (unsigned utilIdx = 0; utilIdx < penetrationUtils->unk18; ++utilIdx)
+            for (unsigned utilIdx = 0; utilIdx < penetrationUtils->ragdollCount; ++utilIdx)
                 bhkRagdollPenetrationUtil_Update(((char**)penetrationUtils->unk08)[(unsigned long long)utilIdx]);
             elapsed = elapsed + *(float*)g_UpdateSimulationTimeStep_float;
             stalled = havokWorld->activeSimulationIslands.size == 0;
@@ -125,13 +125,13 @@ extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_
         }
         hkpWorldOperationUtil_cleanupDirtyIslands((char*)havokWorld);
         ((void (*)(char*, int))(*(const bhkWorld_vtbl**)(world))->Update)((char*)world, 1);
-        unsigned ragdollCount = ragdollControllers->unk18;  // src: GUESS (medium) controller count
+        unsigned ragdollCount = ragdollControllers->ragdollCount;  // src: GUESS (medium) controller count
         if (ragdollCount) {
             unsigned ragIdx = 0;  // src: GUESS (medium) controller index
             do {
                 bhkCharacterController_SetWorld(((long long**)ragdollControllers->unk08)[(unsigned long long)ragIdx], world);
                 ++ragIdx;
-            } while (ragIdx < ragdollControllers->unk18);
+            } while (ragIdx < ragdollControllers->ragdollCount);
         }
         if (*(char**)g_pbhkMemorySystem && TlsGetValue(*(unsigned*)hkMemoryRouter_s_memoryRouter)) {
             bhkMemorySystem* manager = (bhkMemorySystem*)(*(char**)g_pbhkMemorySystem);  // src: GUESS (low) manager singleton

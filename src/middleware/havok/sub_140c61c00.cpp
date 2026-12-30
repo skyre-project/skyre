@@ -25,7 +25,7 @@ namespace {
 // Struct_140c61c00_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c61c00_v11 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long nextSlot;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c61c00_v11) == 0x10, "Struct_140c61c00_v11 layout");
 }
@@ -58,9 +58,9 @@ extern "C" int sub_140c61c00(Struct_140c61c00_a1* self, unsigned long long key /
         _mm_storeu_si128((__m128i*)element, _mm_loadu_si128((__m128i*)&((Struct_140c61c00_unk00_el*)unk00)[savedResult]));
     } else {
         Struct_140c61c00_v11* entry = &((Struct_140c61c00_v11*)self->unk10)[(long long)hkMapBase_findKey(&self->unk10, key)];
-        unk20 = *(int*)&entry->unk08;
+        unk20 = *(int*)&entry->nextSlot;
         if (unk20 == index) {
-            entry->unk08 = -1;
+            entry->nextSlot = -1;
             unk20 = index;
         } else {
             long long nextSlot = ((Struct_140c61c00_unk00_el_b*)self->unk00)[unk20].unk08;
@@ -68,7 +68,7 @@ extern "C" int sub_140c61c00(Struct_140c61c00_a1* self, unsigned long long key /
                 ((Struct_140c61c00_unk00_el_b*)self->unk00)[unk20].unk08 = -1;
                 unk20 = index;
             } else {
-                entry->unk08 = nextSlot;
+                entry->nextSlot = nextSlot;
                 ((long long*)self->unk00)[wordIndex] = ((Struct_140c61c00_unk00_el_b*)self->unk00)[unk20].unk00;
             }
         }

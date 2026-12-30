@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_14024f6a0_handler) == 0x8, "Struct_14024f6a0_handler
 namespace {
 // Struct_14024f6a0_handlerList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14024f6a0_handlerList {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* handler;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14024f6a0_handlerList) == 0x10, "Struct_14024f6a0_handlerList layout");
 }
@@ -415,12 +415,12 @@ void TESRegion::InitItemImpl() {
         }
         Struct_14024f6a0_handlerList* handlerList = (Struct_14024f6a0_handlerList*)this->dataList;  // src: GUESS (medium) linked list of handlers
         while (handlerList != nullptr) {
-            Struct_14024f6a0_handler* handler = (Struct_14024f6a0_handler*)handlerList->unk00;  // src: GUESS (medium) list node payload
+            Struct_14024f6a0_handler* handler = (Struct_14024f6a0_handler*)handlerList->handler;  // src: GUESS (medium) list node payload
             if (handler == nullptr) {
                 break;
             }
             ((TESRegionData*)handler)->LoadData((TESForm*)this);
-            handlerList = (Struct_14024f6a0_handlerList*)handlerList->unk08;
+            handlerList = (Struct_14024f6a0_handlerList*)handlerList->next;
         }
         ((void (*)(void* p, int flag))TESForm_SetInitialized)(this, 1);
     }

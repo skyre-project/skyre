@@ -45,14 +45,14 @@ struct Struct_14089c090_self {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x18];
-    long long unk28;  // 28
+    long long entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14089c090_self) == 0x30, "Struct_14089c090_self layout");
 }
 extern "C" bool BSTScatterTable_Insert_9c160(void*, const void*, const void*, void*);  // 14089c160
 
 extern "C" __int64 sub_14089c090(Struct_14089c090_self* self /* src: GUESS (medium) */, s64* ctx /* src: GUESS (medium) */) {
-    Struct_14089c090_cursor* entries = (Struct_14089c090_cursor*)self->unk28;  // src: GUESS (medium)
+    Struct_14089c090_cursor* entries = (Struct_14089c090_cursor*)self->entries;  // src: GUESS (medium)
     char* walkEnd = 0;  // src: GUESS (medium)
     Struct_14089c090_cursor_2* cursor = 0;  // src: GUESS (medium)
     char* end = 0;  // src: GUESS (medium)

@@ -24,7 +24,7 @@ namespace {
 // Struct_1412fccb0_st: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fccb0_st {
     unsigned char _pad_0[0x150];
-    void* unk150;  // 150
+    void* callable;  // 150  src: GUESS (low)
     unsigned char _pad_158[0x18FC];
     unsigned char unk1A54[0x1C];        // 1A54  src: SHAPE (embedded object: address only)
     void* unk1A70;                      // 1A70
@@ -49,7 +49,7 @@ extern "C" int sub_1412fccb0(Struct_1412fccb0_a1* self /* src: GUESS (medium) */
         fn(0);
     }
     char result = _InterlockedExchange8((char volatile*)&st->unk1A54, 1);
-    void* callable = st->unk150;
+    void* callable = st->callable;
     if (callable)
         return (*(char (**)(void*))(*(char**)callable + 8))(callable);
     return result;

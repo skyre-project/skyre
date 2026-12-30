@@ -79,7 +79,7 @@ static_assert(sizeof(Struct_140473620_r) == 0x18, "Struct_140473620_r layout");
 namespace {
 // Struct_140473620_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140473620_arr {
-    void* unk00;  // 00
+    void* actor;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -154,7 +154,7 @@ namespace {
 // Struct_140473540_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140473540_tlsSlot {
     unsigned char _pad_0[0x2A08];
-    unsigned int unk2A08;  // 2A08
+    unsigned int tlsValue;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140473540_tlsSlot) == 0x2A10, "Struct_140473540_tlsSlot layout");
@@ -291,7 +291,7 @@ void LookAtKnownActors(IntruderSearch* search, AIProcess* process) {
     void* const lock = sub_140704c30((char*)process);
     BSReadWriteLock_LockForRead(lock);
     const Struct_140473620_arr* const known = (Struct_140473620_arr*)AIProcess_QKnowledgeArray((char*)process);
-    Known* actor = (Known*)known->unk00;
+    Known* actor = (Known*)known->actor;
     for (Known* const end = actor + known->unk10; actor != end; ++actor)
         if (GuardUtils_FindActorToWarn_call(search, actor->handle, actor->detection) != 1) break;
     if (lock) BSReadWriteLock_UnlockForRead(lock);
@@ -371,7 +371,7 @@ void BGSProcedureGuard::InitSDM() {
     }
     // Per-thread slot lookup for the guard's current value
     Struct_140473540_tlsSlot* tlsSlot = (Struct_140473540_tlsSlot*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block pointer
-    unsigned int tlsValue = tlsSlot->unk2A08;  // src: GUESS (medium) per-thread counter
+    unsigned int tlsValue = tlsSlot->tlsValue;  // src: GUESS (medium) per-thread counter
     if (BGSProcedureGuard_InitSDM_guard > (int)tlsValue) {
         crt_Init_thread_header(&BGSProcedureGuard_InitSDM_guard);
         if (BGSProcedureGuard_InitSDM_guard == -1) {

@@ -48,7 +48,7 @@ struct Struct_1410d9f90_a1 {
     Struct_1410d9f90_a1_unk18* unk18;  // 18
     unsigned char _pad_20[0x50];
     unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
-    void* unk78;                        // 78
+    void* mtSim;                        // 78  src: GUESS (low)
     unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
     void* unk88;                        // 88
     unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
@@ -110,7 +110,7 @@ extern "C" void* sub_1410d9f90(Struct_1410d9f90_a1* self, hkpWorld* world /* src
     mtSim->unkA0 = 0;
     hkpBroadPhase_enableMultiThreading(mtSim->unk18->unk88, 0x2710);
     mtSim->unk88 = rbx;
-    mtSim->unk78 = mtSim;
+    mtSim->mtSim = mtSim;
     *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[1][1] = (char*)rdi;
     *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[2][1] = (char*)rsi;
     *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[1][2] = (char*)rsi;

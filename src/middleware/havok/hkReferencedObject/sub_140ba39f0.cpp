@@ -25,7 +25,7 @@ namespace {
 // Struct_140ba39f0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba39f0_item {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* subItem;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba39f0_item) == 0x10, "Struct_140ba39f0_item layout");
 }
@@ -72,7 +72,7 @@ struct Struct_140ba39f0_subItem {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
     unsigned char _pad_14[0x54];
-    void* unk68;  // 68
+    void* subSub;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba39f0_subItem) == 0x70, "Struct_140ba39f0_subItem layout");
 }
@@ -135,9 +135,9 @@ extern "C" void sub_140ba39f0(hkpTriggerVolume* trigger /* src: GUESS (medium) *
         do {
             char* arrBase = (char*)bodyPtr->collidable.collisionEntries.data;
             Struct_140ba39f0_item* item = (Struct_140ba39f0_item*)*(char**)(arrBase + offset2);
-            Struct_140ba39f0_subItem* subItem = (Struct_140ba39f0_subItem*)item->unk08;
+            Struct_140ba39f0_subItem* subItem = (Struct_140ba39f0_subItem*)item->subItem;
             if (subItem->unk10 == 0) {
-                Struct_140ba39f0_subSub* subSub = (Struct_140ba39f0_subSub*)subItem->unk68;
+                Struct_140ba39f0_subSub* subSub = (Struct_140ba39f0_subSub*)subItem->subSub;
                 if (subSub->unk04 != 0) {
                     Struct_140ba39f0_obj2* obj2 = (Struct_140ba39f0_obj2*)((Struct_140ba39f0_arrBase*)((char*)arrBase + offset2))->unk08;
                     char* target;

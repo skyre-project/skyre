@@ -8,7 +8,7 @@ namespace {
 // Struct_140df9350_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df9350_p2 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* movieDataDef;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df9350_p2) == 0x40, "Struct_140df9350_p2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140df9350_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df9350_p3 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* packageContext;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df9350_p3) == 0x20, "Struct_140df9350_p3 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140df9350_p4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df9350_p4 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* resourceLibrary;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df9350_p4) == 0x48, "Struct_140df9350_p4 layout");
 }
@@ -37,7 +37,7 @@ struct Struct_140df9350_a2 {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* resolvedHandle;                        // 18  src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
@@ -72,7 +72,7 @@ struct Struct_140df9350_v9 {
     unsigned char _pad_18[0x28];
     unsigned char unk40;  // 40
     unsigned char _pad_41[0x7];
-    void* unk48;  // 48
+    void* loadTaskData;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df9350_v9) == 0x50, "Struct_140df9350_v9 layout");
 }
@@ -103,7 +103,7 @@ struct HandlePair {
 extern "C" char sub_140df9350(void* a1, Struct_140df9350_a2* resourceEntry /* src: GUESS (low) */, void*** bindingContext /* src: GUESS (low) */, void* a4, void* allocHeap /* src: GUESS (low) */) {
     (void)a1;
     (void)a4;
-    void** resolvedHandle = (void**)resourceEntry->unk18;
+    void** resolvedHandle = (void**)resourceEntry->resolvedHandle;
     if (!resolvedHandle) {
         unsigned int id = resourceEntry->unk10;
         ResBindData bind;
@@ -111,10 +111,10 @@ extern "C" char sub_140df9350(void* a1, Struct_140df9350_a2* resourceEntry /* sr
         bind.ptr = nullptr;
 
         Struct_140df9350_v9* loaderState = (Struct_140df9350_v9*)bindingContext[1];
-        Struct_140df9350_p2* loadTaskData = (Struct_140df9350_p2*)loaderState->unk48;
-        Struct_140df9350_p3* movieDataDef = (Struct_140df9350_p3*)loadTaskData->unk38;
-        Struct_140df9350_p4* packageContext = (Struct_140df9350_p4*)movieDataDef->unk18;
-        char* resourceLibrary = packageContext->unk40;
+        Struct_140df9350_p2* loadTaskData = (Struct_140df9350_p2*)loaderState->loadTaskData;
+        Struct_140df9350_p3* movieDataDef = (Struct_140df9350_p3*)loadTaskData->movieDataDef;
+        Struct_140df9350_p4* packageContext = (Struct_140df9350_p4*)movieDataDef->packageContext;
+        char* resourceLibrary = packageContext->resourceLibrary;
         GFxMovieDataDef_LoadTaskData_GetResourceHandle(resourceLibrary, (char*)&bind, &id);
 
         GFxResourceBinding* bindingTable = (GFxResourceBinding*)bindingContext[1];

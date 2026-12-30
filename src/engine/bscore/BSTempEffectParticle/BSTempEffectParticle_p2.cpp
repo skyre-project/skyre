@@ -41,7 +41,7 @@ struct Struct_1404aeaf0_e {
     unsigned int unk74;                 // 74
     unsigned int unk78;                 // 78
     unsigned int unk7C;                 // 7C
-    float unk80;                        // 80
+    float scale;                        // 80  src: GUESS (low)
     unsigned int flags;                 // 84
     unsigned char _pad_88[0x60];
     unsigned char unkE8;  // E8
@@ -168,7 +168,7 @@ char* BSTempEffectParticle::Spawn(TESObjectCELL* self, float life /* src: GUESS 
     e->unk74 = *(u32*)&((clib::NiPoint3*)pos)->x;
     e->unk78 = *(u32*)&((clib::NiPoint3*)pos)->y;
     e->unk7C = *(u32*)&((clib::NiPoint3*)pos)->z;
-    e->unk80 = scale;
+    e->scale = scale;
     e->flags = flags;
     e->unkE8 = 1;
     if (Struct_1404aeaf0_t* t = (Struct_1404aeaf0_t*)e->cloneTask) {  // src: GUESS (medium)

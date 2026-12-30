@@ -613,9 +613,9 @@ namespace {
 struct Struct_14043c530_tintSlot {
     unsigned char _pad_0[0x200];
     unsigned char unk200[0x30];         // 200  src: SHAPE (embedded object: address only)
-    void* unk230;                       // 230
+    void* bufA;                       // 230  src: GUESS (low)
     unsigned char _pad_238[0x8];
-    void* unk240;                       // 240
+    void* bufB;                       // 240  src: GUESS (low)
     unsigned int unk248;                // 248
     unsigned char _pad_24C[0x34];
     void* unk280;  // 280
@@ -631,7 +631,7 @@ namespace {
 // Struct_14043c530_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043c530_entry {
     Struct_14043c530_unk00* unk00;      // 00
-    unsigned int unk08;                 // 08
+    unsigned int colour;                 // 08  src: GUESS (low)
     float unk0C;                        // 0C
 };
 static_assert(sizeof(Struct_14043c530_entry) == 0x10, "Struct_14043c530_entry layout");
@@ -1018,14 +1018,14 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
     unsigned filledCount = 0;  // src: GUESS (medium)
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x21;
-    Opaque_14043c530_oldBufA* oldBufA = (Opaque_14043c530_oldBufA*)tintSlot->unk230;  // src: GUESS (low)
+    Opaque_14043c530_oldBufA* oldBufA = (Opaque_14043c530_oldBufA*)tintSlot->bufA;  // src: GUESS (low)
     EnsureMM();
     MemoryManager_Instance_cbuffer.Deallocate(oldBufA, false);
-    Opaque_14043c530_oldBufB* oldBufB = (Opaque_14043c530_oldBufB*)tintSlot->unk240;  // src: GUESS (low)
+    Opaque_14043c530_oldBufB* oldBufB = (Opaque_14043c530_oldBufB*)tintSlot->bufB;  // src: GUESS (low)
     EnsureMM();
     MemoryManager_Instance_cbuffer.Deallocate(oldBufB, false);
     EnsureMM();
-    tintSlot->unk240 = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, false);
+    tintSlot->bufB = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, false);
     tintSlot->unk248 = 0x10;
     core1_tlsAllocTag = savedTag;
 
@@ -1037,7 +1037,7 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
             char* slotPtr = (char*)&((Struct_14043c530_a0_el*)tintSlot)[(unsigned long long)filledCount];  // src: GUESS (medium)
             if (texRef) {
                 BSTSmartPointer_Assign_54fe0(slotPtr, (void*)texRef);
-                unsigned colour = entry->unk08;  // src: GUESS (medium)
+                unsigned colour = entry->colour;  // src: GUESS (medium)
                 float red = (float)(int)((colour >> 16) & 0xff) * 0.0039215689f;  // src: GUESS (low)
                 float green = (float)(int)((colour & 0xffff) >> 8) * 0.0039215689f;  // src: GUESS (low)
                 float blue = (float)(int)(colour & 0xff) * 0.0039215689f;  // src: GUESS (low)

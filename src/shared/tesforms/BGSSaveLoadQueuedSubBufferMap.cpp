@@ -86,9 +86,9 @@ namespace {
 // Struct_140638b60_bucket: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140638b60_bucket {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* sentinel;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long nodeArray;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
 };
 static_assert(sizeof(Struct_140638b60_bucket) == 0x30, "Struct_140638b60_bucket layout");
@@ -223,7 +223,7 @@ void BGSSaveLoadQueuedSubBufferMap::ClearQueuedSubBuffer(unsigned long long key 
     do {
         unsigned hashIndex;  // src: GUESS (medium) hash of key, masks into bucket array
         BSCRC32_CRC_8Bytes(&hashIndex, key);
-        unsigned long long nodeArray = bucket->unk18;  // src: GUESS (medium) bucket node storage
+        unsigned long long nodeArray = bucket->nodeArray;  // src: GUESS (medium) bucket node storage
         if (nodeArray) {
             Node* node = (Node*)(nodeArray + 0x18ULL * (hashIndex & (unsigned)(*(int*)((char*)bucket - 4) - 1)));  // src: GUESS (medium) first node of the selected bucket
             if (node->next) {
@@ -231,12 +231,12 @@ void BGSSaveLoadQueuedSubBufferMap::ClearQueuedSubBuffer(unsigned long long key 
                 while (node->key != key) {
                     prev = node;
                     node = node->next;
-                    if (node == (Node*)bucket->unk08)
+                    if (node == (Node*)bucket->sentinel)
                         goto LABEL_19;
                 }
                 unsigned long long val = node->val;  // src: GUESS (medium) value to free after unlinking
                 Node* next = node->next;  // src: GUESS (medium) successor of the matched node
-                Node* sentinel = (Node*)bucket->unk08;  // src: GUESS (medium) list end marker for this bucket
+                Node* sentinel = (Node*)bucket->sentinel;  // src: GUESS (medium) list end marker for this bucket
                 if (next == sentinel) {
                     if (prev)
                         prev->next = sentinel;

@@ -20,11 +20,11 @@ struct Struct_1415d22c0_entry {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long capacity;                    // 18  src: GUESS (low)
     long long unk20;                    // 20
     long long unk28;                    // 28
     long long unk30;                    // 30
-    long long unk38;                    // 38
+    long long buffer;                    // 38  src: GUESS (low)
     long long unk40;                    // 40
     long long unk48;                    // 48
 };
@@ -75,7 +75,7 @@ extern "C" void sub_1415d22c0() {
     for (i = 0; i < entryCount; ++i) {
         entry = (Struct_1415d22c0_entry*)((__int64**)g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator)[i];
         if (entry) {
-            buffer = entry->unk38;
+            buffer = entry->buffer;
             if (buffer) {
                 // Large allocations store an offset header just before the pointer; validate it.
                 if (((entry->unk48 - buffer) & 0xFFFFFFFFFFFFFFF8ULL) >= 0x1000) {
@@ -84,7 +84,7 @@ extern "C" void sub_1415d22c0() {
                     buffer = *(__int64*)(buffer - 8);
                 }
                 ((void (*)(void*))operator_delete_sized)((void*)buffer);
-                entry->unk38 = 0;
+                entry->buffer = 0;
                 entry->unk40 = 0;
                 entry->unk48 = 0;
             }
@@ -100,7 +100,7 @@ extern "C" void sub_1415d22c0() {
                 entry->unk28 = 0;
                 entry->unk30 = 0;
             }
-            capacity = entry->unk18;
+            capacity = entry->capacity;
             if (capacity >= 0x10) {
                 buffer3 = entry->unk00;
                 if (capacity + 1 >= 0x1000) {
@@ -113,7 +113,7 @@ extern "C" void sub_1415d22c0() {
                 ((void (*)(void*))operator_delete_sized)((void*)buffer3);
             }
             entry->unk10 = 0;
-            entry->unk18 = 0xF;  // reset to small-buffer capacity
+            entry->capacity = 0xF;  // reset to small-buffer capacity
             *(char*)entry = 0;
             ((void (*)(void*))operator_delete_sized)(entry);
             entryCount = g_StaticInit_TeardownHolder_BSTArrayBase;

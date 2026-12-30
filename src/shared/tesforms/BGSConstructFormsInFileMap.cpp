@@ -19,8 +19,8 @@ namespace {
 struct Struct_1401fa0b0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* bucket;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fa0b0_entry) == 0x18, "Struct_1401fa0b0_entry layout");
 }
@@ -216,15 +216,15 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* form /* src: GUESS (high) */, 
         Struct_1401f8d60* bucket = nullptr;  // src: GUESS (medium)
         if (table) {
             Struct_1401fa0b0_entry* entry = (Struct_1401fa0b0_entry*)(table + 0x18ULL * (hash & (this->formTypeMapCapacity - 1)));  // src: GUESS (low)
-            if (entry->unk10 != nullptr) {
+            if (entry->next != nullptr) {
                 char* sentinel = (char*)this->formTypeMapSentinel;  // src: GUESS (low)
                 while (entry->unk00 != key) {
-                    entry = (Struct_1401fa0b0_entry*)entry->unk10;
+                    entry = (Struct_1401fa0b0_entry*)entry->next;
                     if ((char*)entry == sentinel) {
                         goto alloc_bucket;
                     }
                 }
-                bucket = (Struct_1401f8d60*)entry->unk08;
+                bucket = (Struct_1401f8d60*)entry->bucket;
                 goto found_bucket;
             }
         }

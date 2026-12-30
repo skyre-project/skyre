@@ -18,7 +18,7 @@ namespace {
 // Struct_1405443d0_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405443d0_cur_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405443d0_cur_2) == 0x18, "Struct_1405443d0_cur_2 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 struct Struct_1405443d0_freeEntry {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405443d0_freeEntry) == 0x18, "Struct_1405443d0_freeEntry layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1405443d0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405443d0_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeEntry;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405443d0_prev) == 0x18, "Struct_1405443d0_prev layout");
 }
@@ -126,17 +126,17 @@ extern "C" char sub_1405443d0(clib::BSTScatterTableBody* table /* src: GUESS (me
         char* savedNext = (char*)homeEntry->unk10;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(freeEntry, keyPtr);
         freeEntry->unk08 = *valuePtr;
-        freeEntry->unk10 = savedNext;
+        freeEntry->next = savedNext;
         *(char**)&homeEntry->unk10 = (char*)freeEntry;
     } else {
-        Struct_1405443d0_cur_2* cur = (Struct_1405443d0_cur_2*)prev->unk10;  // src: GUESS (medium)
+        Struct_1405443d0_cur_2* cur = (Struct_1405443d0_cur_2*)prev->freeEntry;  // src: GUESS (medium)
         while ((char*)cur != (char*)homeEntry) {
             prev = (Struct_1405443d0_prev*)cur;
-            cur = (Struct_1405443d0_cur_2*)cur->unk10;
+            cur = (Struct_1405443d0_cur_2*)cur->next;
         }
         _mm_storeu_si128((__m128i*)freeEntry, _mm_loadu_si128((const __m128i*)homeEntry));
-        *(unsigned long long*)&freeEntry->unk10 = (unsigned long long)homeEntry->unk10;
-        prev->unk10 = (char*)freeEntry;
+        *(unsigned long long*)&freeEntry->next = (unsigned long long)homeEntry->unk10;
+        prev->freeEntry = (char*)freeEntry;
         char* sentinel = (char*)table->sentinel;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(homeEntry, keyPtr);
         homeEntry->unk08 = *valuePtr;

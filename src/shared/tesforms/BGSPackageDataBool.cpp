@@ -12,7 +12,7 @@ namespace {
 // Struct_14044d7e0_castObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044d7e0_castObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14044d7e0_castObj) == 0x10, "Struct_14044d7e0_castObj layout");
@@ -59,7 +59,7 @@ unsigned long long BGSPackageDataBool::Copy(BGSPackageDataBool* apSource /* name
     Struct_14044d7e0_castObj* castObj = (Struct_14044d7e0_castObj*)RTDynamicCast_a97da(apSource, 0, IPackageData_TypeDescriptor, BGSPackageDataBool_TypeDescriptor, 0);  // src: GUESS (medium)
     unsigned long long prevFlags = 0;  // src: GUESS (medium) (value of this+8 before the mirror, returned to caller)
     if (castObj) {
-        unsigned char srcFlags = castObj->unk08;  // src: GUESS (medium)
+        unsigned char srcFlags = castObj->flags;  // src: GUESS (medium)
         prevFlags = (unsigned long long)this->nameAndValue.data & 0xFFFFFFFFFFFFFFFDULL;
         unsigned long long newFlags = (unsigned long long)this->nameAndValue.data | 2ULL;  // src: GUESS (medium)
         if ((srcFlags & 2) == 0)
@@ -79,7 +79,7 @@ bool BGSPackageDataBool::Compare(BGSPackageDataBool* apCompare /* name src: FO4_
         if (((((unsigned long long)this->nameAndValue.data) ^ otherData->unk08) & 0xFFFFFFFFFFFFFFFCull) == 0) {
             Struct_14044d7e0_castObj* otherFlag = (Struct_14044d7e0_castObj*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, BGSPackageDataBool_TypeDescriptor, 0);  // src: GUESS (low)
             if (otherFlag) {
-                if ((((*(unsigned char*)&this->nameAndValue.data >> 1) ^ (otherFlag->unk08 >> 1)) & 1) == 0)
+                if ((((*(unsigned char*)&this->nameAndValue.data >> 1) ^ (otherFlag->flags >> 1)) & 1) == 0)
                     return false;
             }
         }

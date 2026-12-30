@@ -42,7 +42,7 @@ namespace {
 // Struct_1415bbf20_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415bbf20_obj {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* beg;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
 };
 static_assert(sizeof(Struct_1415bbf20_obj) == 0x30, "Struct_1415bbf20_obj layout");
@@ -402,8 +402,8 @@ extern "C" void sub_1415bbf20(Cfg* cfg) {
             for (size_t objIdx = 0; objIdx < cnt; ++objIdx) {
                 Struct_1415bbf20_obj* obj = (Struct_1415bbf20_obj*)((char**)base)[objIdx];  // src: GUESS (medium) registered object
                 UIManager_AddScrollingListWidget(0, obj);
-                for (size_t partIdx = 0; partIdx < (size_t)(((char*)obj->unk28 - (char*)obj->unk20) >> 3); ++partIdx) {
-                    Opaque_1415bbf20_beg* beg = (Opaque_1415bbf20_beg*)obj->unk20;
+                for (size_t partIdx = 0; partIdx < (size_t)(((char*)obj->unk28 - (char*)obj->beg) >> 3); ++partIdx) {
+                    Opaque_1415bbf20_beg* beg = (Opaque_1415bbf20_beg*)obj->beg;
                     UIManager_DispatchMessageToTarget(beg, ((char**)beg)[partIdx], obj);
                 }
             }

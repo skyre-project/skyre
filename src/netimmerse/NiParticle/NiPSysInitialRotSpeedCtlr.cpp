@@ -44,7 +44,7 @@ namespace {
 // Struct_140fb2620_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb2620_result {
     unsigned char _pad_0[0x8];
-    Struct_140fb2620_result* unk08;  // 08
+    Struct_140fb2620_result* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb2620_result) == 0x10, "Struct_140fb2620_result layout");
 }
@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140fb2620_result) == 0x10, "Struct_140fb2620_result 
 namespace {
 // Struct_140fb2620_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb2620_entry {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140fb2620_entry* unk10;  // 10
 };
@@ -143,7 +143,7 @@ bool NiPSysInitialRotSpeedCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p 
     // find the list entry whose key matches this->unk50
     for (;;) {
         entry = node->unk10;
-        node = (Struct_140fb2620_entry*)node->unk00;
+        node = (Struct_140fb2620_entry*)node->next;
         if (entry) {
             if (entry->unk10 == *(void**)&this->modifierName)
                 break;
@@ -151,10 +151,10 @@ bool NiPSysInitialRotSpeedCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p 
         if (!node)
             goto fail;
     }
-    result = (Struct_140fb2620_result*)(*(void* (**)(void*))((Struct_140fb2620_unk00*)entry->unk00)->unk10)(entry);
+    result = (Struct_140fb2620_result*)(*(void* (**)(void*))((Struct_140fb2620_unk00*)entry->next)->unk10)(entry);
     if (result) {
         while (result != (void*)NiPSysRotationModifier_ms_RTTI) {
-            result = result->unk08;
+            result = result->next;
             if (!result)
                 return (char)(long long)result;
         }

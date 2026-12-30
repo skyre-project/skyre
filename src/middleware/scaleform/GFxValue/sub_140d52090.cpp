@@ -73,9 +73,9 @@ static_assert(sizeof(Struct_140d52090_a1) == 0x2BE8, "Struct_140d52090_a1 layout
 namespace {
 // Struct_140d52090_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d52090_slot {
-    unsigned int unk00;  // 00
+    unsigned int level;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* psprite;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d52090_slot) == 0x10, "Struct_140d52090_slot layout");
 }
@@ -120,10 +120,10 @@ insert:
         crt_memmove(&p->unk10, p, (n - idx) * 0x10 - 0x10);
     }
     Struct_140d52090_slot* slot = (Struct_140d52090_slot*)((char*)self->MovieLevels + (idx << 4));
-    slot->unk00 = level;
+    slot->level = level;
     if (psprite)
         ++psprite[2];
-    slot->unk08 = psprite;
+    slot->psprite = psprite;
     (*(void(__fastcall**)(void*, unsigned))(*(char**)psprite + 0x2f0))(psprite, level);
     if (!level) {
         *(void**)&self->pLevel0Movie = psprite;

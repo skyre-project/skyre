@@ -17,7 +17,7 @@ struct Opaque_140bbca40_a4;
 namespace {
 // Struct_140bbccc0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbccc0_a2 {
-    Struct_140bbccc0_base0* unk00;  // 00
+    Struct_140bbccc0_base0* rootA;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbccc0_a2) == 0x8, "Struct_140bbccc0_a2 layout");
 }
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140bbccc0_a2) == 0x8, "Struct_140bbccc0_a2 layout");
 namespace {
 // Struct_140bbccc0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbccc0_a4 {
-    void* unk00;  // 00
+    void* dBase;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbccc0_a4) == 0x8, "Struct_140bbccc0_a4 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140bbccc0_base0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbccc0_base0 {
     unsigned char _pad_0[0x50];
-    Struct_140bbccc0_base1* unk50;  // 50
+    Struct_140bbccc0_base1* rootB;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbccc0_base0) == 0x58, "Struct_140bbccc0_base0 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140bbccc0_base1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbccc0_base1 {
     unsigned char _pad_0[0x20];
-    Struct_140bbccc0_base2* unk20;  // 20
+    Struct_140bbccc0_base2* rootC;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbccc0_base1) == 0x28, "Struct_140bbccc0_base1 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 struct Struct_140bbccc0_base2 {
     unsigned char _pad_0[0x38];
     void* unk38;                        // 38
-    int unk40;                          // 40
+    int count;                          // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140bbccc0_base2) == 0x48, "Struct_140bbccc0_base2 layout");
@@ -65,7 +65,7 @@ struct Struct_140bbccc0_dstObj {
     unsigned char _pad_0[0x4];
     int unk04;  // 04
     unsigned char _pad_8[0x2A];
-    unsigned short unk32;               // 32
+    unsigned short count;               // 32  src: GUESS (low)
     unsigned short unk34;               // 34
     unsigned char _pad_36[0x2];
 };
@@ -86,24 +86,24 @@ extern "C" void sub_140bbccc0(BSSynchronizedClipGenerator* synchClip /* src: GUE
         return;
     }
 
-    Struct_140bbccc0_dstObj* dstObj = (Struct_140bbccc0_dstObj*)poseOut->unk00;
+    Struct_140bbccc0_dstObj* dstObj = (Struct_140bbccc0_dstObj*)poseOut->dBase;
     if (dstObj->unk04 > 2) {
-        int32_t count = (int16_t)dstObj->unk32;
+        int32_t count = (int16_t)dstObj->count;
         if (count != 0) {
-            Struct_140bbccc0_base0* rootA = poseIn->unk00;
-            Struct_140bbccc0_base1* rootB = rootA->unk50;
+            Struct_140bbccc0_base0* rootA = poseIn->rootA;
+            Struct_140bbccc0_base1* rootB = rootA->rootB;
             if (rootB) {
-                Struct_140bbccc0_base2* rootC = rootB->unk20;
+                Struct_140bbccc0_base2* rootC = rootB->rootC;
                 if (rootC) {
-                    int32_t srcCount = rootC->unk40;
+                    int32_t srcCount = rootC->count;
                     if (count < srcCount)
                         srcCount = count;
                     for (int32_t i = 0; i < srcCount; ++i) {
-                        Struct_140bbccc0_base0* base0 = poseIn->unk00;
-                        Struct_140bbccc0_base1* base1 = base0->unk50;
-                        Struct_140bbccc0_base2* base2 = base1->unk20;
+                        Struct_140bbccc0_base0* base0 = poseIn->rootA;
+                        Struct_140bbccc0_base1* base1 = base0->rootB;
+                        Struct_140bbccc0_base2* base2 = base1->rootC;
                         const Elem48* src = (const Elem48*)base2->unk38;
-                        Struct_140bbccc0_dstObj* dBase = (Struct_140bbccc0_dstObj*)poseOut->unk00;  // src: GUESS (confidence: low) (read off the code: dBase -> Struct_140bbccc0_dstObj)
+                        Struct_140bbccc0_dstObj* dBase = (Struct_140bbccc0_dstObj*)poseOut->dBase;  // src: GUESS (confidence: low) (read off the code: dBase -> Struct_140bbccc0_dstObj)
                         Elem48* dst = (Elem48*)((char*)dBase + (int16_t)dBase->unk34);
                         dst[i] = src[i];
                     }

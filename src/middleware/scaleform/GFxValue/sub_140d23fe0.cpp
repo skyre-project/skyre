@@ -16,7 +16,7 @@ namespace {
 struct Struct_140d23fe0_result {
     char unk00;  // 00
     unsigned char _pad_1[0xF];
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -40,7 +40,7 @@ extern "C" long long sub_140d23fe0(GASDoAction* self, GFxSprite* sprite, unsigne
     Struct_140d23fe0_result* result = (Struct_140d23fe0_result*)self->unk08;
     if (result) {
         if (result->unk18) {
-            result = (Struct_140d23fe0_result*)result->unk10;
+            result = (Struct_140d23fe0_result*)result->next;
             if (result->unk00) {
                 Struct_140d23fe0_t* t = (Struct_140d23fe0_t*)((long long (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite);
                 char** stringContext = (char**)&t->unkF0;

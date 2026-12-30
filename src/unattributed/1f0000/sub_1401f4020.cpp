@@ -25,7 +25,7 @@ namespace {
 // Struct_1401f4020_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f4020_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f4020_prev) == 0x18, "Struct_1401f4020_prev layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_1401f4020_freeSlot {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    Struct_1401f4020_freeSlot* unk10;   // 10
+    Struct_1401f4020_freeSlot* next;   // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f4020_freeSlot) == 0x18, "Struct_1401f4020_freeSlot layout");
 }
@@ -102,14 +102,14 @@ extern "C" bool sub_1401f4020(clib::BSTScatterTableBody* self /* src: GUESS (med
             char* next = (char*)home->unk10;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(freeSlot, key);
             freeSlot->unk08 = *value;
-            *(char**)&freeSlot->unk10 = next;
+            *(char**)&freeSlot->next = next;
             home->unk10 = freeSlot;
         } else {
             Struct_1401f4020_prev* prev = (Struct_1401f4020_prev*)otherHome;  // src: GUESS (medium)
-            for (Struct_1401f4020_it* it = (Struct_1401f4020_it*)prev->unk10; (char*)it != (char*)home; it = (Struct_1401f4020_it*)it->unk10) prev = (Struct_1401f4020_prev*)it;  // src: GUESS (medium)
+            for (Struct_1401f4020_it* it = (Struct_1401f4020_it*)prev->freeSlot; (char*)it != (char*)home; it = (Struct_1401f4020_it*)it->unk10) prev = (Struct_1401f4020_prev*)it;  // src: GUESS (medium)
             *(__m128*)freeSlot = *(__m128*)home;
-            *(unsigned long long*)&freeSlot->unk10 = (unsigned long long)home->unk10;
-            prev->unk10 = (char*)freeSlot;
+            *(unsigned long long*)&freeSlot->next = (unsigned long long)home->unk10;
+            prev->freeSlot = (char*)freeSlot;
             char* sentinel = (char*)self->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(home, key);
             home->unk08 = *value;

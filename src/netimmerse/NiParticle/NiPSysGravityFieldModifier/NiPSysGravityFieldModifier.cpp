@@ -24,7 +24,7 @@ namespace {
 struct Struct_140fb0a90_node {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb0a90_node) == 0x18, "Struct_140fb0a90_node layout");
 }
@@ -143,9 +143,9 @@ long long NiPSysGravityFieldModifier::ProcessClone(NiCloningProcess* kCloning /*
     if (buckets) {
         result = 3LL * (hash & (unsigned)((int)tbl->cloneMap.capacity - 1));
         Struct_140fb0a90_node* node = (Struct_140fb0a90_node*)(buckets + 0x18LL * (hash & (unsigned)((int)tbl->cloneMap.capacity - 1)));  // src: GUESS (medium) bucket chain cursor for this
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (long long)this) {
-                node = (Struct_140fb0a90_node*)node->unk10;
+                node = (Struct_140fb0a90_node*)node->next;
                 if ((long long*)node == (long long*)tbl->cloneMap.sentinel)
                     goto LABEL_7;
             }
@@ -159,9 +159,9 @@ LABEL_7: {
         BSCRC32_CRC_8Bytes(&hash, key);
         long long buckets2 = (long long)tbl->cloneMap.entries;
         Struct_140fb0a90_node* node2;  // src: GUESS (medium) bucket chain cursor for second key
-        if (buckets2 && (node2 = (Struct_140fb0a90_node*)(buckets2 + 0x18LL * (hash & (unsigned)((int)tbl->cloneMap.capacity - 1))), node2->unk10)) {
+        if (buckets2 && (node2 = (Struct_140fb0a90_node*)(buckets2 + 0x18LL * (hash & (unsigned)((int)tbl->cloneMap.capacity - 1))), node2->next)) {
             while (node2->unk00 != (long long)key) {
-                node2 = (Struct_140fb0a90_node*)node2->unk10;
+                node2 = (Struct_140fb0a90_node*)node2->next;
                 if ((long long*)node2 == (long long*)tbl->cloneMap.sentinel)
                     goto LABEL_12;
             }

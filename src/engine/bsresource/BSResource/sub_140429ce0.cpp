@@ -7,7 +7,7 @@ namespace {
 struct Struct_140429ce0_cursorB {
     unsigned char _pad_0[0x18];
     long long unk18;                    // 18
-    void* unk20;                        // 20
+    void* payloadB;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140429ce0_cursorB) == 0x28, "Struct_140429ce0_cursorB layout");
 }
@@ -17,7 +17,7 @@ namespace {
 struct Struct_140429ce0_listA {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
+    void* payloadA;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140429ce0_listA) == 0x28, "Struct_140429ce0_listA layout");
 }
@@ -72,10 +72,10 @@ extern "C" void sub_140429ce0(void* unusedCtx /* src: GUESS (low) */, s64* listH
         for (;;) {
             if (countA != 0) {
                 if (countB != 0 && cursorB != 0) {
-                    Struct_140429ce0_payloadA* payloadA = (Struct_140429ce0_payloadA*)listA->unk20;  // src: GUESS (medium)
+                    Struct_140429ce0_payloadA* payloadA = (Struct_140429ce0_payloadA*)listA->payloadA;  // src: GUESS (medium)
                     keyA = 0;
                     if (payloadA != 0) keyA = ((unsigned long long (*)(void*))(*(const KeyedTask_vtbl**)payloadA)->GetKey)(payloadA);  // class: GUESS (confidence: low) (placeholder: class not known)
-                    Struct_140429ce0_payloadA* payloadB = (Struct_140429ce0_payloadA*)cursorB->unk20;  // src: GUESS (medium)
+                    Struct_140429ce0_payloadA* payloadB = (Struct_140429ce0_payloadA*)cursorB->payloadB;  // src: GUESS (medium)
                     keyB = 0;
                     if (payloadB != 0) keyB = ((unsigned long long (*)(void*))(*(const KeyedTask_vtbl**)payloadB)->GetKey)(payloadB);  // class: GUESS (confidence: low) (placeholder: class not known)
                     if (keyB <= keyA) {

@@ -11,7 +11,7 @@ struct Struct_140eff5f0_children {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140eff5f0_children) == 0x128, "Struct_140eff5f0_children layout");
@@ -26,7 +26,7 @@ extern "C" void sub_140eff5f0(BSFaceGenNiNode* self /* src: GUESS (medium) */, s
 
     Struct_140eff5f0_children* children = (Struct_140eff5f0_children*)((long long (*)(void*))(*(const BSFaceGenNiNode_vtbl**)self)->AsNode)(self);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (children != 0) {
-        unsigned short childCount = children->unk122;  // src: GUESS (medium)
+        unsigned short childCount = children->childCount;  // src: GUESS (medium)
         for (unsigned int idx = 0; idx < childCount; ++idx)  // src: GUESS (medium)
             sub_140eff5f0((BSFaceGenNiNode*)(*(long long**)(children->unk118 + (long long)idx * 8)), target);
     }

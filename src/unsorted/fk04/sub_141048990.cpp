@@ -8,7 +8,7 @@ namespace {
 // Struct_141048990_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141048990_self {
     unsigned char _pad_0[0xB0];
-    void* unkB0;                        // B0
+    void* fallback;                        // B0  src: GUESS (low)
     void* unkB8;                        // B8
 };
 static_assert(sizeof(Struct_141048990_self) == 0xC0, "Struct_141048990_self layout");
@@ -49,7 +49,7 @@ extern "C" bool sub_141048990(Struct_141048990_self* self, int index, Entry60* o
     if (h) {
         src = &h->entries[idx];
     } else {
-        Holder* fallback = (Holder*)self->unkB0;
+        Holder* fallback = (Holder*)self->fallback;
         if (!fallback) {
             return false;
         }

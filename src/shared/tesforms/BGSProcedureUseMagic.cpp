@@ -61,11 +61,11 @@ struct Struct_14048edf0_rec {
     int unk10;                          // 10
     int unk14;                          // 14
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* proc;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
     long long unk38;  // 38
     unsigned char _pad_40[0x10];
-    short unk50;  // 50
+    short rolled;  // 50  src: GUESS (low)
     unsigned char _pad_52[0x6];
     int unk58;  // 58
     unsigned char _pad_5C[0x4];
@@ -94,7 +94,7 @@ long long BGSProcedureUseMagic::InitExecState(long long** arContext /* name src:
     long long returnValue = (long long)*arContext;  // src: GUESS (medium) holds the return value
     if (((Struct_14048edf0_arContext*)(**arContext))->unkF8) {
         Struct_14048edf0_rec* rec = (Struct_14048edf0_rec*)arContext[1];  // src: GUESS (low) record slot pair at ctx+8
-        IAIWorldLocation* proc = (IAIWorldLocation*)rec->unk20;  // src: GUESS (low) cached dispatch object [retyped proc -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
+        IAIWorldLocation* proc = (IAIWorldLocation*)rec->proc;  // src: GUESS (low) cached dispatch object [retyped proc -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
         if (!proc || ((returnValue = proc->IsValid()), !(unsigned char)returnValue)) {
             rec->unk10 = 3;
             rec->unk38 = 0;
@@ -117,9 +117,9 @@ long long BGSProcedureUseMagic::InitExecState(long long** arContext /* name src:
             int rolled = loVal + (int)BSRandom_UnsignedInt((unsigned*)rngState, hiVal - loVal);  // src: GUESS (medium) clamped roll
             if (rolled < 1)
                 rolled = 1;
-            rec->unk50 = rolled;
-            this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&rec->unk20);  // BGSProcedureBase::ReleaseAndRecreate
-            IAIWorldLocation* proc2 = (IAIWorldLocation*)rec->unk20;  // src: GUESS (low) re-read dispatch object [retyped proc2 -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
+            rec->rolled = rolled;
+            this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&rec->proc);  // BGSProcedureBase::ReleaseAndRecreate
+            IAIWorldLocation* proc2 = (IAIWorldLocation*)rec->proc;  // src: GUESS (low) re-read dispatch object [retyped proc2 -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
             if (!proc2) {
                 BGSProcessContext_SetNodeFailed((char*)arContext);
                 return returnValue;  // src: GUESS (low)

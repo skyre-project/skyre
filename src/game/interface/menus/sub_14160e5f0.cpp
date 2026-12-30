@@ -18,7 +18,7 @@ namespace {
 // Struct_14160e5f0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14160e5f0_a1 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* pairPtr;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x18];
     void* unk48;  // 48
 };
@@ -81,7 +81,7 @@ extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* eventBlock /* src: GUESS (
     switch ((unsigned)ret) {
     case 2:
     case 0: {
-        void** pair = (void**)eventBlock->unk28;  // src: GUESS (low) pair of object pointers
+        void** pair = (void**)eventBlock->pairPtr;  // src: GUESS (low) pair of object pointers
         void* first = *pair;  // src: GUESS (low)
         return ((__int64 (*)(void*))((*(void***)first)[2]))(first);
     }
@@ -107,14 +107,14 @@ extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* eventBlock /* src: GUESS (
         }
     l22:
         DrawMenuImage(rect, target);
-        void*** pairPtr = (void***)eventBlock->unk28;  // src: GUESS (low)
+        void*** pairPtr = (void***)eventBlock->pairPtr;  // src: GUESS (low)
         void** second = pairPtr[1];  // src: GUESS (low)
         ((void (*)(void*))((*(void***)second)[2]))(second);
         PopMenuViewport();
         return 0;
     }
     case 4: {
-        void** pair = (void**)eventBlock->unk28;  // src: GUESS (low) pair of object pointers
+        void** pair = (void**)eventBlock->pairPtr;  // src: GUESS (low) pair of object pointers
         void* first = *pair;  // src: GUESS (low)
         ((void (*)(void*))((*(void***)first)[2]))(first);
         void** second = (void**)pair[1];  // src: GUESS (low)

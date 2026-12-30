@@ -38,9 +38,9 @@ namespace {
 // Struct_141096250_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141096250_v11 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int shapeKey;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* parentObj;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -68,11 +68,11 @@ extern "C" unsigned int sub_141096250(hkpAllCdBodyPairTempCollector* self /* src
     for (Struct_141096250_i* i = (Struct_141096250_i*)cdBody->parent; i; i = (Struct_141096250_i*)i->unk18)
         unk00 = (char*)i;
     entry->unk00 = unk00;
-    entry->unk08 = cdBody->shapeKey;
+    entry->shapeKey = cdBody->shapeKey;
     char* parentObj = (char*)object;
     for (Struct_141096250_j* j = (Struct_141096250_j*)object->parent; j; j = (Struct_141096250_j*)j->unk18)
         parentObj = (char*)j;
-    entry->unk10 = parentObj;
+    entry->parentObj = parentObj;
     unsigned int result = object->shapeKey;
     entry->unk18 = result;
     return result;

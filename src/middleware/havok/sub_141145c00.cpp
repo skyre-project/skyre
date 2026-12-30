@@ -83,7 +83,7 @@ static_assert(sizeof(Struct_141145c00_j_unk20) == 0x44, "Struct_141145c00_j_unk2
 namespace {
 // Struct_141145c00_j: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141145c00_j {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_141145c00_j_unk10* unk10;    // 10
     Struct_141145c00_j_unk18* unk18;    // 18
@@ -95,7 +95,7 @@ static_assert(sizeof(Struct_141145c00_j) == 0x28, "Struct_141145c00_j layout");
 namespace {
 // Struct_141145c00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141145c00_node {
-    void* unk00;                        // 00
+    void* nodeCursor;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     unsigned char _pad_10[0x30];
     float unk40;  // 40
@@ -130,15 +130,15 @@ extern "C" unsigned int sub_141145c00(Struct_141145c00_a1* mesh /* src: GUESS (m
         j->unk10->unk40 = 0x3F800000;
         j->unk18->unk40 = 0x3F800000;
         j->unk20->unk40 = 0x3F800000;
-        j = (Struct_141145c00_j*)j->unk00;
+        j = (Struct_141145c00_j*)j->next;
     }
     char* nodeCursor = (char*)mesh->unk18;
     if (nodeCursor) {
         do {
             Struct_141145c00_node* node = (Struct_141145c00_node*)nodeCursor;
-            nodeCursor = (char*)node->unk00;
+            nodeCursor = (char*)node->nodeCursor;
             if (node->unk40 == 0.0f) {
-                Struct_141145c00_nx* nx = (Struct_141145c00_nx*)node->unk00;
+                Struct_141145c00_nx* nx = (Struct_141145c00_nx*)node->nodeCursor;
                 char* pv = (char*)node->unk08;
                 if (nx)
                     nx->unk08 = pv;

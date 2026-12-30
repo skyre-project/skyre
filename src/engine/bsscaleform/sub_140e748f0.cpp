@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_140e748f0_slot) == 0x40, "Struct_140e748f0_slot layo
 namespace {
 // Struct_140e748f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e748f0_entry {
-    long long unk00;                    // 00
+    long long index;                    // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -79,7 +79,7 @@ extern "C" unsigned long long sub_140e748f0(Struct_140e743f0* table_owner /* src
     unsigned long long bucket_mask = buckets->unk08 & hash;  // src: GUESS (medium)
     unsigned long long index = bucket_mask;  // src: GUESS (medium)
     Struct_140e748f0_entry* entry = (Struct_140e748f0_entry*)&((Struct_140e748f0_unk10_el*)(((Struct_140e748f0_buckets*)buckets)->unk10))[bucket_mask];  // src: GUESS (medium)
-    if (entry->unk00 == -2 || entry->unk08 != bucket_mask)
+    if (entry->index == -2 || entry->unk08 != bucket_mask)
         return HashMap_Insert_73fa0(table_owner, table_owner, args, hash);
     for (;;) {
         if (entry->unk08 == bucket_mask) {
@@ -97,7 +97,7 @@ extern "C" unsigned long long sub_140e748f0(Struct_140e743f0* table_owner /* src
             if (!diff)
                 break;
         }
-        index = entry->unk00;
+        index = entry->index;
         if (index == 0xFFFFFFFFFFFFFFFFULL)
             return HashMap_Insert_73fa0(table_owner, table_owner, args, hash);
         entry = (Struct_140e748f0_entry*)&((Struct_140e748f0_unk10_el*)(((Struct_140e748f0_buckets*)buckets)->unk10))[index];

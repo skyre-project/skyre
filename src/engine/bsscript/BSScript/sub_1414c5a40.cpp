@@ -19,7 +19,7 @@ namespace {
 struct Struct_1414c5a40_freeNode {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c5a40_freeNode) == 0x18, "Struct_1414c5a40_freeNode layout");
 }
@@ -115,13 +115,13 @@ extern "C" char sub_1414c5a40(clib::BSTScatterTableBody* self /* src: GUESS (med
             freeNode->unk08 = (unsigned long long)*valueRef;
             if (*valueRef)
                 _InterlockedIncrement(*valueRef);
-            freeNode->unk10 = savedNext;
+            freeNode->next = savedNext;
             head->unk10 = (unsigned long long)freeNode;
         } else {
             for (it = (unsigned long long*)prev[2]; it != (unsigned long long*)head; it = (unsigned long long*)it[2])
                 prev = it;
             *(__m128i*)freeNode = *(__m128i*)head;
-            freeNode->unk10 = head->unk10;
+            freeNode->next = head->unk10;
             prev[2] = (unsigned long long)freeNode;
             savedHead = (unsigned long long)self->sentinel;
             BSFixedString_ctor_b1040(head, key);

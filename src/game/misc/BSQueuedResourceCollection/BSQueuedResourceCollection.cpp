@@ -115,7 +115,7 @@ static_assert(sizeof(Struct_14025d8f0_entryObj) == 0x10, "Struct_14025d8f0_entry
 namespace {
 // Struct_14019c920_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14019c920_list {
-    int unk00;  // 00
+    int count;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x2A0];         // 08
     unsigned int unk2A8;                // 2A8
@@ -127,7 +127,7 @@ static_assert(sizeof(Struct_14019c920_list) == 0x2B0, "Struct_14019c920_list lay
 namespace {
 // Struct_14025d870_recordBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14025d870_recordBlock {
-    int unk00;  // 00
+    int storageFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     __int64 unk08;  // 08
     unsigned char _pad_10[0x8];
@@ -150,7 +150,7 @@ namespace {
 struct Struct_140546d20_entry {
     long long unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int refc;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140546d20_entry) == 0x10, "Struct_140546d20_entry layout");
 }
@@ -161,7 +161,7 @@ struct Struct_140546d20_list {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
     unsigned char _pad_10[0x18];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140546d20_list) == 0x30, "Struct_140546d20_list layout");
@@ -180,10 +180,10 @@ static_assert(sizeof(Struct_140546d20_slot) == 0x18, "Struct_140546d20_slot layo
 namespace {
 // Struct_140fd7e20_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd7e20_arr {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x20];          // 08
-    unsigned int unk28;                 // 28
+    unsigned int count;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140fd7e20_arr) == 0x30, "Struct_140fd7e20_arr layout");
@@ -360,7 +360,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_14019bb30(u
 void BSQueuedResourceCollection::Clear() {
     SKD_FN(14019c920);
     Struct_14019c920_list* list = (Struct_14019c920_list*)&this->entryCapacity;  // src: GUESS (medium)
-    int count = list->unk00;  // src: GUESS (medium)
+    int count = list->count;  // src: GUESS (medium)
     char** entries = (char**)&list->unk08;  // src: GUESS (medium)
     void* base = entries;  // src: GUESS (low)
     if (count >= 0)
@@ -401,7 +401,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDestructor
 __int64 BSQueuedResourceCollection::ClearRecords() {
     SKD_FN(14025d870);
     Struct_14025d870_recordBlock* recordBlock = (Struct_14025d870_recordBlock*)&this->entryCapacity;  // src: GUESS (medium)
-    int storageFlags = recordBlock->unk00;  // src: GUESS (low) sign bit selects inline vs heap storage
+    int storageFlags = recordBlock->storageFlags;  // src: GUESS (low) sign bit selects inline vs heap storage
     __int64* elements = &recordBlock->unk08;  // src: GUESS (medium)
     __int64 elemHead = (__int64)(&recordBlock->unk08);  // src: GUESS (medium)
     if (storageFlags >= 0)
@@ -570,25 +570,25 @@ long long BSQueuedResourceCollection::ReleaseEntries() {
     if (ret) {
         if (state >= 0)
             entry = (long long*)*entry;
-        if (list->unk28) {
-            long long count = list->unk28;  // src: GUESS (medium)  // record count
+        if (list->count) {
+            long long count = list->count;  // src: GUESS (medium)  // record count
             do {
                 BSFixedString_Release((clib::BSFixedString*)(entry + 1));  // lock the entry
                 Struct_140546d20_entry* rec = (Struct_140546d20_entry*)*entry;  // src: GUESS (medium)  // record to release
                 if (rec) {
                     Struct_140546d20_heap* heap = (Struct_140546d20_heap*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (low)  // shared free-list owner
-                    int refc = rec->unk0C;  // src: GUESS (medium)  // packed refcount/state word
+                    int refc = rec->refc;  // src: GUESS (medium)  // packed refcount/state word
                     int prev;  // src: GUESS (medium)
                     do {
                         while (1) {
                             prev = refc;
                             if (refc == 0x30000001)
                                 break;
-                            refc = _InterlockedCompareExchange((volatile long*)&rec->unk0C, refc - 1, refc);
+                            refc = _InterlockedCompareExchange((volatile long*)&rec->refc, refc - 1, refc);
                             if (refc == prev)
                                 goto LABEL_15;
                         }
-                        refc = _InterlockedCompareExchange((volatile long*)&rec->unk0C, 0x40000000, 0x30000001);
+                        refc = _InterlockedCompareExchange((volatile long*)&rec->refc, 0x40000000, 0x30000001);
                     } while (refc != 0x30000001);
                     Struct_140546d20_slot* slot = ARRAY_ELEMENT(Struct_140546d20_slot, heap, (((heap->unk228 + 1) & 1) + 0x15));  // src: GUESS (low)  // free-list lock slot
                     while (_InterlockedCompareExchange((volatile long*)slot, 1, 0))  // spin on slot lock
@@ -605,7 +605,7 @@ long long BSQueuedResourceCollection::ReleaseEntries() {
             } while (count);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)list);  // finalize container
-        list->unk28 = 0;  // reset record count
+        list->count = 0;  // reset record count
     }
     return ret;  // src: GUESS (low)
 }
@@ -691,7 +691,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140fd7600(u
 void BSQueuedResourceCollection::ClearEntries() {
     SKD_FN(140fd7e20);
     Struct_140fd7e20_arr* arr = (Struct_140fd7e20_arr*)&this->entryCapacity;  // src: GUESS (medium) record array at this+0x58
-    int flags = arr->unk00;  // src: GUESS (low) sign bit gates the indirect pointer
+    int flags = arr->flags;  // src: GUESS (low) sign bit gates the indirect pointer
     void** recs = (void**)&arr->unk08;  // src: GUESS (medium) inline or heap record storage
     void** ptr = recs;  // src: GUESS (low) base of records to tear down
     if (flags >= 0)
@@ -699,8 +699,8 @@ void BSQueuedResourceCollection::ClearEntries() {
     if (ptr) {
         if (flags >= 0)
             recs = (void**)*recs;
-        if (arr->unk28) {
-            unsigned long long count = arr->unk28;  // src: GUESS (medium) record count
+        if (arr->count) {
+            unsigned long long count = arr->count;  // src: GUESS (medium) record count
             do {
                 // each record: callback on its embedded field, then release its node
                 BSFixedString_Release((clib::BSFixedString*)(recs + 1));
@@ -710,7 +710,7 @@ void BSQueuedResourceCollection::ClearEntries() {
             } while (count);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)arr);
-        arr->unk28 = 0;
+        arr->count = 0;
     }
 }
 

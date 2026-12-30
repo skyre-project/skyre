@@ -155,7 +155,7 @@ namespace {
 struct Struct_140851c70_r {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x138];         // 28  src: SHAPE (embedded object: address only)
-    char* unk160;                       // 160
+    char* timerObj;                       // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140851c70_r) == 0x168, "Struct_140851c70_r layout");
 }
@@ -165,7 +165,7 @@ struct Struct_140851c70_bucket {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;                 // 30
+    unsigned int count;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140851c70_bucket) == 0x38, "Struct_140851c70_bucket layout");
@@ -174,7 +174,7 @@ namespace {
 // Struct_140851c70_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140851c70_item {
     unsigned char _pad_0[0x160];
-    void* unk160;                       // 160
+    void* timerObj;                       // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140851c70_item) == 0x168, "Struct_140851c70_item layout");
 }
@@ -313,7 +313,7 @@ struct Struct_140852840_recordTable {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;                 // 18
+    unsigned int recordCount;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140852840_recordTable) == 0x20, "Struct_140852840_recordTable layout");
@@ -405,9 +405,9 @@ struct Struct_140853270_tbl {
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* buckets;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140853270_tbl) == 0x30, "Struct_140853270_tbl layout");
 }
@@ -1027,7 +1027,7 @@ void CombatManager::UpdateLowMovement() {
         Struct_140851c70_bucket* bucket = (Struct_140851c70_bucket*)((char**)self->data)[i];  // src: GUESS (medium) (handle bucket)
         if (!bucket)
             continue;
-        unsigned count = bucket->unk30;  // src: GUESS (medium) (entries in bucket)
+        unsigned count = bucket->count;  // src: GUESS (medium) (entries in bucket)
         if (!count)
             continue;
 
@@ -1039,7 +1039,7 @@ void CombatManager::UpdateLowMovement() {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &ref.p);
             Struct_140851c70_r* r = (Struct_140851c70_r*)ref.p;  // src: GUESS (medium) (resolved ref)
             if (r) {
-                Struct_140851c70_timerObj* timerObj = (Struct_140851c70_timerObj*)r->unk160;  // src: GUESS (medium) (per-ref timer owner)
+                Struct_140851c70_timerObj* timerObj = (Struct_140851c70_timerObj*)r->timerObj;  // src: GUESS (medium) (per-ref timer owner)
                 if (timerObj && timerObj->unk4C > 0.0f) {
                     RefGuard tmp = { (char*)r };
                     _InterlockedIncrement((volatile long*)&r->unk28);
@@ -1072,7 +1072,7 @@ void CombatManager::UpdateLowMovement() {
 
     for (unsigned j = 0; j < arr.size; ++j) {
         Struct_140851c70_item* item = (Struct_140851c70_item*)arr.data()[j];  // src: GUESS (medium) (collected ref)
-        Struct_140851c70_timerObj* timerObj = (Struct_140851c70_timerObj*)item->unk160;  // src: GUESS (medium) (per-ref timer owner)
+        Struct_140851c70_timerObj* timerObj = (Struct_140851c70_timerObj*)item->timerObj;  // src: GUESS (medium) (per-ref timer owner)
         if (timerObj) {
             float val = timerObj->unk4C;  // src: GUESS (medium) (timer value consumed)
             *(unsigned*)&timerObj->unk4C = 0;
@@ -1230,7 +1230,7 @@ bool CombatManager::GetHostileToActorsTargets(Actor* obj, Actor* owner /* src: G
     SKD_FN(140852840);
   Struct_140852840_recordTable* recordTable = (Struct_140852840_recordTable*)(char *)owner->GetCombatGroup();  // src: GUESS (medium) (vtbl+0x6a0 returns record table)
   if (recordTable != 0 && obj != 0) {
-    unsigned int recordCount = recordTable->unk18;  // src: GUESS (high) (loop bound)
+    unsigned int recordCount = recordTable->recordCount;  // src: GUESS (high) (loop bound)
     unsigned int index = 0;  // src: GUESS (high) (loop counter)
     if (recordCount != 0) {
       unsigned long long recordOffset = 0;  // src: GUESS (high) (byte offset, stride 0xa8)
@@ -1410,13 +1410,13 @@ void CombatManager::RemoveLocalActor(TESObjectREFR* refr /* src: GUESS (medium) 
     Struct_140853270_tbl* tbl = (Struct_140853270_tbl*)table->localActorTargetingMap;  // src: GUESS (medium) (bucket table object pointed to by +0x20)
     BSCRC32_CRC_4Bytes(&tmp, key);
 
-    Entry* buckets = (Entry*)tbl->unk28;  // src: GUESS (medium) (bucket array)
+    Entry* buckets = (Entry*)tbl->buckets;  // src: GUESS (medium) (bucket array)
     if (buckets) {
         uint32_t mask = tbl->unk0C - 1;  // src: GUESS (medium) (bucket count minus one)
         Entry* cur = &buckets[tmp & mask];  // src: GUESS (medium) (bucket head for hash)
         if (cur->next != nullptr) {
             Entry* prev = nullptr;  // src: GUESS (medium) (predecessor in chain)
-            Entry* sentinel = (Entry*)tbl->unk18;  // src: GUESS (medium) (chain end marker)
+            Entry* sentinel = (Entry*)tbl->sentinel;  // src: GUESS (medium) (chain end marker)
             while (*(uint32_t*)cur != key) {
                 prev = cur;
                 cur = cur->next;
@@ -1424,7 +1424,7 @@ void CombatManager::RemoveLocalActor(TESObjectREFR* refr /* src: GUESS (medium) 
                     return;
             }
             Entry* next = cur->next;  // src: GUESS (medium) (successor of removed entry)
-            Entry* end = (Entry*)tbl->unk18;  // src: GUESS (medium) (chain end marker)
+            Entry* end = (Entry*)tbl->sentinel;  // src: GUESS (medium) (chain end marker)
             if (next == end) {
                 if (prev)
                     prev->next = end;

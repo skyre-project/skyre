@@ -141,7 +141,7 @@ namespace {
 // Struct_1401879d0_alias: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401879d0_alias {
     unsigned char _pad_0[0x10];
-    Struct_1401879d0_list* unk10;  // 10
+    Struct_1401879d0_list* list;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401879d0_alias) == 0x18, "Struct_1401879d0_alias layout");
 }
@@ -210,8 +210,8 @@ namespace {
 // Struct_140188680_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140188680_bucket {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* predicate;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140188680_bucket) == 0x18, "Struct_140188680_bucket layout");
 }
@@ -401,7 +401,7 @@ static_assert(sizeof(Struct_1401880b0_entry_unk08) == 0x10, "Struct_1401880b0_en
 namespace {
 // Struct_1401880b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401880b0_entry {
-    void* unk00;                          // 00
+    void* quest;                          // 00  src: GUESS (low)
     Struct_1401880b0_entry_unk08* unk08;  // 08
     void* unk10;                          // 10
 };
@@ -556,7 +556,7 @@ long long ExtraAliasInstanceArray::FindCurrentPackage(Actor* actor /* src: GUESS
         while (1) {
             alias = (Struct_1401879d0_alias*)((char**)this->aliases.data)[(long long)index];
             if (alias) {
-                list = alias->unk10;
+                list = alias->list;
                 if (list) {
                     slot = 0;
                     if (list->unk10) {
@@ -569,7 +569,7 @@ long long ExtraAliasInstanceArray::FindCurrentPackage(Actor* actor /* src: GUESS
                                 }
                             }
                             ++slot;
-                            list = alias->unk10;
+                            list = alias->list;
                             if (slot >= (unsigned int)list->unk10)
                                 goto LABEL_8;
                         }
@@ -841,12 +841,12 @@ bool ExtraAliasInstanceArray::HasKeyWord(BGSKeyword* context /* src: GUESS (low)
                     // bucket table of 0x18-byte entries; chains end at the DAT_14209a480 sentinel
                     bucketIdx = (unsigned long long)(g_BGSRefAlias_int_5 - 1) & hash;
                     bucket = &((Struct_140188680_bucket*)g_BGSRefAlias_ptr_4)[bucketIdx];
-                    if (!bucket->unk10) goto L9;
+                    if (!bucket->next) goto L9;
                     while ((char*)bucket->unk00 != key) {
-                        bucket = (Struct_140188680_bucket*)bucket->unk10;
+                        bucket = (Struct_140188680_bucket*)bucket->next;
                         if ((char*)bucket == (char*)g_BGSRefAlias_pScatterEntry_6) goto L9;
                     }
-                    predicate = (BGSKeywordForm*)bucket->unk08;
+                    predicate = (BGSKeywordForm*)bucket->predicate;
                     if (predicate) {
                         found = predicate->HasKeyword(context);
                         if (found) break;
@@ -878,7 +878,7 @@ bool ExtraAliasInstanceArray::HasNonStartsEnabledAlias() {
                 if (*cur) {
                     Struct_1401879d0_alias* chain = (Struct_1401879d0_alias*)((Struct_140188810_cur*)(*cur))->unk08;  // src: GUESS (low)
                     if (chain) {
-                        char* head = (char*)chain->unk10;  // src: GUESS (low)
+                        char* head = (char*)chain->list;  // src: GUESS (low)
                         if (head) {
                             if (((unsigned char)(((Struct_1401879d0_list*)head)->unkDC) & 0x10) == 0) {
                                 found = true;
@@ -1037,7 +1037,7 @@ long long ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(long long* printer
         Struct_1401880b0_entry* entry = (Struct_1401880b0_entry*)((void***)self->aliases)[questIdx];  // src: GUESS (medium) entry in array at +0x10
         char* aliasName = entry->unk08->unk08;  // src: GUESS (medium) alias name string
         char* printerVtbl = (char*)*printer;  // src: GUESS (medium) printer vtable
-        char* quest = (char*)entry->unk00;  // src: GUESS (medium) quest object
+        char* quest = (char*)entry->quest;  // src: GUESS (medium) quest object
         long long questName = (*(long long (**)(void*))(*(char**)quest + 0x190))(quest);  // src: GUESS (medium) quest name via virtual 0x190
         (*(void (**)(long long*, int, int, const char*, ...))(printerVtbl + 0x30))(printer, 0, 1, "Quest: %s(Alias: %s) Package List ", questName, aliasName);
         result = (Struct_1401880b0_result*)entry->unk10;

@@ -63,9 +63,9 @@ namespace {
 // Struct_14029f370_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029f370_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14029f370_arr) == 0x14, "Struct_14029f370_arr layout");
 }
@@ -387,10 +387,10 @@ unsigned int BGSShaderParticleGeometryData::Load_14029f130(TESFile* mod) {
 void BGSShaderParticleGeometryData::InitializeData() {
     SKD_FN(14029f370);
     Struct_14029f370_arr* arr = (Struct_14029f370_arr*)&this->data;  // src: GUESS (medium) {data +0, capacity +8, size +0x10}
-    unsigned size = arr->unk10;  // src: GUESS (medium) current element count
+    unsigned size = arr->size;  // src: GUESS (medium) current element count
     bool ok = true;  // src: GUESS (medium) grow succeeded
     if (size != 0xc) {
-        unsigned cap = arr->unk08;  // src: GUESS (medium) capacity
+        unsigned cap = arr->capacity;  // src: GUESS (medium) capacity
         if (cap < 0xc) {
             if (cap == 0)
                 ok = BSTArrayHeapAllocator_Allocate((void**)arr, 0xc, 4);
@@ -399,7 +399,7 @@ void BGSShaderParticleGeometryData::InitializeData() {
         }
     }
     if (ok)
-        arr->unk10 = 0xc;
+        arr->size = 0xc;
 
     int i = 0;  // src: GUESS (high) element index 0..11
     s64 off = 0;  // src: GUESS (medium) byte offset of element i

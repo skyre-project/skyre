@@ -12,7 +12,7 @@ namespace {
 // Struct_14128c940_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14128c940_base {
     unsigned char _pad_0[0x1A70];
-    unsigned long long unk1A70;  // 1A70
+    unsigned long long loggerState;  // 1A70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14128c940_base) == 0x1A78, "Struct_14128c940_base layout");
 }
@@ -106,7 +106,7 @@ struct JsonBuf {
 extern "C" void sub_14128c940(unsigned int level /* src: GUESS (medium) */, const char* channel /* src: GUESS (medium) */, const wchar_t* format /* src: GUESS (medium) */, Opaque_14128c940_a4* vaList /* src: GUESS (medium) */) {
     if (g_bnet_Logger_Start_flag) {
         Struct_14128c940_base* base = (Struct_14128c940_base*)bnet_GetGlobalContext();
-        Struct_14128c940_v8* loggerState = (Struct_14128c940_v8*)base->unk1A70;
+        Struct_14128c940_v8* loggerState = (Struct_14128c940_v8*)base->loggerState;
         if (loggerState && !loggerState->unkB571) {
             wchar_t buffer[0x800];
             vswprintf_Thunk(buffer, 0x800, format, vaList);

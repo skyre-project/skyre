@@ -27,7 +27,7 @@ namespace {
 struct Struct_1409b2150_prev {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* endNode;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b2150_prev) == 0x18, "Struct_1409b2150_prev layout");
 }
@@ -73,7 +73,7 @@ extern "C" __int64 sub_1409b2150(clib::BSTScatterTable* self /* src: GUESS (medi
         char* endNode = (char*)self->sentinel;  // src: GUESS (low) sentinel end node
         if (*link == endNode) {
             if (prev)
-                prev->unk10 = endNode;
+                prev->endNode = endNode;
             char* value = node->unk08;  // src: GUESS (low) refcounted value
             *link = 0;
             if (value) {

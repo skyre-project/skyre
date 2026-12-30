@@ -6,14 +6,14 @@ namespace {
 struct Struct_1404d1f40_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404d1f40_self) == 0x18, "Struct_1404d1f40_self layout");
 }
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int newcnt, int n, int sz);  // 140ce0980
 extern "C" bool sub_1404d1f40(Struct_1404d1f40_self* self, long long* val /* src: GUESS (high) (compared against array elements) */) {
-    unsigned count = self->unk10;  // src: GUESS (high) (size field at +0x10)
+    unsigned count = self->count;  // src: GUESS (high) (size field at +0x10)
     unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (high) (sentinel for not found)
     if (count != 0) {
         // scan until the first match, then stop
@@ -24,8 +24,8 @@ extern "C" bool sub_1404d1f40(Struct_1404d1f40_self* self, long long* val /* src
         if (foundIdx != 0xFFFFFFFFu) {
             // number of elements after the removed one, capped at 1
             unsigned tailCount = (count - foundIdx - 1 < 1u) ? count - foundIdx - 1 : 1u;  // src: GUESS (medium) (count of elements shifted down)
-            BSTArrayBase_MoveItems(&self->unk10, *(void**)self, foundIdx, count - tailCount, tailCount, 8);
-            self->unk10 += 0xFFFFFFFFu;
+            BSTArrayBase_MoveItems(&self->count, *(void**)self, foundIdx, count - tailCount, tailCount, 8);
+            self->count += 0xFFFFFFFFu;
         }
     }
     return foundIdx != 0xFFFFFFFFu;

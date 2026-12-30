@@ -28,7 +28,7 @@ struct Struct_140fed4c0_node;
 namespace {
 // Struct_140fed4c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fed4c0_node {
-    Struct_140fed4c0_node* unk00;       // 00
+    Struct_140fed4c0_node* next;       // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -46,7 +46,7 @@ extern "C" __int64 sub_140fed4c0(Struct_140fed4c0_self* self /* table object, ac
             node->unk10 = value;  // existing entry found: update its value
             return result;
         }
-        node = node->unk00;
+        node = node->next;
     }
     Struct_140fed4c0_newNode* newNode = (Struct_140fed4c0_newNode*)(*(char* (**)(void*))(*(char**)self + 0x28))(self);  // src: GUESS (medium)
     result = (*(__int64 (**)(void*, void*, void*, unsigned int))(*(char**)self + 0x18))(self, newNode, key, value);  // src: GUESS (medium)

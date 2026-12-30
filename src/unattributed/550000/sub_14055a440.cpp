@@ -10,7 +10,7 @@ namespace {
 struct Struct_14055a440_array {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14055a440_array) == 0x18, "Struct_14055a440_array layout");
@@ -31,9 +31,9 @@ struct ScrapFunctor {
 extern "C" bool sub_14055a440(Struct_14055a440_array* array /* src: GUESS (medium) */, clib::BSScrapArray<void>* scrapOwner /* src: GUESS (medium) */, bool useSkipIndex /* src: GUESS (medium) */, int skipIndex /* src: GUESS (medium) */) {
     bool found = false;  // src: GUESS (high)
     unsigned index = 0;  // src: GUESS (high)
-    void** cursor = (array->unk10) ? (void**)array->unk00 : nullptr;  // src: GUESS (medium)
+    void** cursor = (array->count) ? (void**)array->unk00 : nullptr;  // src: GUESS (medium)
     for (;;) {
-        unsigned count = array->unk10;  // src: GUESS (medium)
+        unsigned count = array->count;  // src: GUESS (medium)
         void** end = count ? (void**)(&((unsigned long long*)array->unk00)[(size_t)count]) : nullptr;  // src: GUESS (medium)
         if (cursor == end)
             break;

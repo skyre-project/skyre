@@ -47,7 +47,7 @@ namespace {
 struct Struct_140c71320_s {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    int hashMask;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c71320_s) == 0x10, "Struct_140c71320_s layout");
 }
@@ -56,11 +56,11 @@ extern "C" void hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(void* se
 struct Opaque_140c71320_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" int sub_140c71320(Struct_140c71320_s* self, Opaque_140c71320_a2* alloc, Struct_140c71320_key* key, int val) {
     Struct_140c71320_s* s = self;
-    int unk0C = s->unk0C;
+    int unk0C = s->hashMask;
     if ((int)((s->unk08 & 0x7fffffffu) * 2) > unk0C)
         hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(self, alloc, 2 * unk0C + 2);
     int result = 1;
-    int hashMask = s->unk0C;
+    int hashMask = s->hashMask;
     char* unk00 = (char*)s->unk00;
     unsigned int slotIndex = (unsigned int)hashMask & (0x9E3779B1u * (unsigned int)(key->unk00 >> 4));
     unsigned long long* slot = (unsigned long long*)&((Struct_140c71320_unk00_el_2*)unk00)[(unsigned long long)slotIndex];

@@ -32,7 +32,7 @@ struct Struct_1408bb330_obj {
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* getterObj;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb330_obj) == 0xD8, "Struct_1408bb330_obj layout");
 }
@@ -84,7 +84,7 @@ struct Struct_1408bb510_target {
     unsigned char _pad_0[0x54];
     float unk54;                        // 54
     float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posZ;                        // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb510_target) == 0x60, "Struct_1408bb510_target layout");
 }
@@ -132,7 +132,7 @@ char* CombatBehaviorFaceAngle::Construct_1408bb330(float value /* src: GUESS (me
         char* getterObj;  // src: GUESS (medium)
         int id;  // src: GUESS (low)
         if (obj->unkC8) {
-            getterObj = (char*)obj->unkD0;
+            getterObj = (char*)obj->getterObj;
             id = 0;
         } else {
             id = obj->unk28;
@@ -180,7 +180,7 @@ void CombatBehaviorFaceAngle::Update() {
         target = (Struct_1408bb510_target*)resolvedRef;
     }
     float aimPos[3];  // src: GUESS (high) -- {x, y, z} point passed to the aim controller
-    float posZ = target->unk5C;  // src: GUESS (medium) -- target z
+    float posZ = target->posZ;  // src: GUESS (medium) -- target z
     offsetY += target->unk58;
     offsetX += target->unk54;
     aimPos[0] = offsetX;

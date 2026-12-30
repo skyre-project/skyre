@@ -22,10 +22,10 @@ namespace {
 struct Struct_141306ce0_a1 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* session;                        // 10  src: GUESS (low)
+    void* sharedOwner;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x12C];
-    int unk14C;  // 14C
+    int languageId;  // 14C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141306ce0_a1) == 0x150, "Struct_141306ce0_a1 layout");
 }
@@ -140,9 +140,9 @@ struct ResultWrap {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141306ce0(Struct_141306ce0_a1* owner /* src: GUESS (low) */, int languageId /* src: GUESS (low) */) {
     SRWLockGuard lock_guard((char*)&owner->unk08);
-    if (owner->unk14C != languageId) {
-        owner->unk14C = languageId;
-        Opaque_141306ce0_v5* session = (Opaque_141306ce0_v5*)owner->unk10;
+    if (owner->languageId != languageId) {
+        owner->languageId = languageId;
+        Opaque_141306ce0_v5* session = (Opaque_141306ce0_v5*)owner->session;
         if (session) {
             if (bnet_Session_IsNotificationConnected(session)) {
                 if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
@@ -157,19 +157,19 @@ extern "C" void sub_141306ce0(Struct_141306ce0_a1* owner /* src: GUESS (low) */,
                 long long pair[2];
                 pair[0] = 0;
                 pair[1] = 0;
-                Struct_141306ce0_v6* sharedOwner = (Struct_141306ce0_v6*)owner->unk18;
+                Struct_141306ce0_v6* sharedOwner = (Struct_141306ce0_v6*)owner->sharedOwner;
                 if (sharedOwner) {
                     _InterlockedIncrement((volatile long*)&sharedOwner->unk08);
-                    sharedOwner = (Struct_141306ce0_v6*)owner->unk18;
+                    sharedOwner = (Struct_141306ce0_v6*)owner->sharedOwner;
                 }
-                pair[0] = (long long)owner->unk10;
+                pair[0] = (long long)owner->session;
                 pair[1] = (long long)sharedOwner;
                 s64 zero_arg = 0;
                 ResultWrap res;
                 bnet_Notification_SendLanguage(
                     &res,
                     pair,
-                    owner->unk14C,
+                    owner->languageId,
                     (void*)-3LL,
                     &zero_arg,
                     &cb);

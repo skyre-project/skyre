@@ -27,7 +27,7 @@ namespace {
 // Struct_1409ce0d0_prevBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ce0d0_prevBucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ce0d0_prevBucket) == 0x18, "Struct_1409ce0d0_prevBucket layout");
 }
@@ -79,7 +79,7 @@ struct Struct_1409ce0d0_freeSlot {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409ce0d0_freeSlot* unk10;   // 10
+    Struct_1409ce0d0_freeSlot* nextNode;   // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ce0d0_freeSlot) == 0x18, "Struct_1409ce0d0_freeSlot layout");
 }
@@ -90,7 +90,7 @@ struct Struct_1409ce0d0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409ce0d0_node* unk10;       // 10
+    Struct_1409ce0d0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ce0d0_node) == 0x18, "Struct_1409ce0d0_node layout");
 }
@@ -130,7 +130,7 @@ top:
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)table->sentinel);
 
         int freeCount = table->free;  // src: GUESS (medium)
@@ -159,15 +159,15 @@ top:
             *(volatile long**)&freeSlot->unk08 = *valueRef;
             if (*valueRef)
                 _InterlockedIncrement(*valueRef);
-            freeSlot->unk10 = nextNode;
+            freeSlot->nextNode = nextNode;
             bucket->unk10 = freeSlot;
         } else {
             Struct_1409ce0d0_it* it;  // src: GUESS (low)
-            for (it = (Struct_1409ce0d0_it*)prevBucket->unk10; (char*)it != (char*)bucket; it = (Struct_1409ce0d0_it*)it->unk10)
+            for (it = (Struct_1409ce0d0_it*)prevBucket->freeSlot; (char*)it != (char*)bucket; it = (Struct_1409ce0d0_it*)it->unk10)
                 prevBucket = (Struct_1409ce0d0_prevBucket*)it;
             *(__m128i*)freeSlot = *(__m128i*)bucket;
-            *(void**)&freeSlot->unk10 = bucket->unk10;
-            prevBucket->unk10 = (char*)freeSlot;
+            *(void**)&freeSlot->nextNode = bucket->unk10;
+            prevBucket->freeSlot = (char*)freeSlot;
             Struct_1409ce0d0_head* head = (Struct_1409ce0d0_head*)*(char**)&table->sentinel;  // src: GUESS (low)
             bucket->unk00 = *keyPtr;
             *(volatile long**)&bucket->unk08 = *valueRef;

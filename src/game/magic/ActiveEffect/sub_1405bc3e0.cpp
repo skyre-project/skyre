@@ -22,7 +22,7 @@ namespace {
 // Struct_1405bc3e0_baseEffect: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405bc3e0_baseEffect {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int actualArch;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405bc3e0_baseEffect) == 0xC4, "Struct_1405bc3e0_baseEffect layout");
 }
@@ -110,7 +110,7 @@ extern "C" void sub_1405bc3e0(BGSLoadGameBuffer* self, ListNode* effectList /* s
             effectItem = (Struct_1405baa30*)((char**)magicItem->effects.data)[effectIdx];
             if (effectItem) {
                 Struct_1405bc3e0_baseEffect* baseEffect = (Struct_1405bc3e0_baseEffect*)effectItem->effectSetting;
-                actualArch = baseEffect->unkC0;
+                actualArch = baseEffect->actualArch;
             }
         } else {
             effectItem = nullptr;

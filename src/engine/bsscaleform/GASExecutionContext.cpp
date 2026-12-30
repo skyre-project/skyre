@@ -23,7 +23,7 @@ struct Struct_140d2f210_p {
     unsigned char _pad_0[0x3];
     unsigned char unk03;                // 03
     unsigned char unk04;                // 04
-    unsigned char unk05;                // 05
+    unsigned char skipCount;                // 05  src: GUESS (low)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_140d2f210_p) == 0x8, "Struct_140d2f210_p layout");
@@ -82,7 +82,7 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* actionBuffer /* s
         ok = true;
         Struct_140d2f210_p* p = (Struct_140d2f210_p*)((uint8_t*)this->actionData + this->unk28);
         frame = (uint32_t)p->unk03 | ((uint32_t)p->unk04 << 8);
-        skipCount = p->unk05;
+        skipCount = p->skipCount;
     } else {
         GASEnvironment* e = (GASEnvironment*)this->environment;  // src: GUESS (confidence: low) (read off the code: e -> GASEnvironment)
         ok = GASActionBuffer_ResolveFrameNumber(actionBuffer, e, (GASValue*)(*(void**)&e->Stack), nullptr, &frame);

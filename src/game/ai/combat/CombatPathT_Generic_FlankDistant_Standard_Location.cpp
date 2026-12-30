@@ -43,10 +43,10 @@ struct Struct_140894220_request {
     unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
     unsigned int unk118;                // 118
     unsigned int unk11C;                // 11C
-    unsigned int unk120;                // 120
+    unsigned int flankReferenceZ;                // 120  src: GUESS (medium)
     unsigned int unk124;                // 124
-    unsigned int unk128;                // 128
-    unsigned int unk12C;                // 12C
+    unsigned int flankCenterY;                // 128  src: GUESS (medium)
+    unsigned int flankCenterZ;                // 12C  src: GUESS (medium)
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x4];
     unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
@@ -258,10 +258,10 @@ void* CombatPathT_Generic_FlankDistant_Standard_Location::SetPathingRequest() {
         request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co_vftable;
         request->unk118 = this->unk40;
         request->unk11C = this->unk44;
-        request->unk120 = this->flankReferenceZ;
+        request->flankReferenceZ = this->flankReferenceZ;
         request->unk124 = this->unk4C;
-        request->unk128 = this->flankCenterY;
-        request->unk12C = this->flankCenterZ;
+        request->flankCenterY = this->flankCenterY;
+        request->flankCenterZ = this->flankCenterZ;
         request->unk130 = this->unk58;
         _mm_storeu_si128((__m128i*)&request->unk138,
                          _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));

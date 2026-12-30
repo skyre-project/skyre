@@ -10,7 +10,7 @@ namespace {
 struct Struct_140ec7ef0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0xB0];          // 08  src: SHAPE (embedded object: address only)
-    void* unkB8;                        // B8
+    void* guarded;                        // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec7ef0_self) == 0xC0, "Struct_140ec7ef0_self layout");
 }
@@ -29,6 +29,6 @@ extern "C" char* sub_140ec7ef0(Struct_140ec7ef0_self* self) {
     }
     memset(&self->unk08, 0, 0xb0);
     BSResource_EntryDB_ctor(&self->unk08);
-    self->unkB8 = guarded;
+    self->guarded = guarded;
     return (char*)self;
 }

@@ -12,7 +12,7 @@ namespace {
 // Struct_14062f810_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062f810_entry {
     unsigned char _pad_0[0x10];
-    Struct_14062f810_entry* unk10;  // 10
+    Struct_14062f810_entry* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062f810_entry) == 0x18, "Struct_14062f810_entry layout");
 }
@@ -29,11 +29,11 @@ extern "C" unsigned char sub_14062f810(clib::BSTScatterTable* self /* src: GUESS
         return 0;
     unsigned long long bucketIndex = (unsigned long long)(self->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium) mask-based bucket selection
     Struct_14062f810_entry* entry = &((Struct_14062f810_entry*)buckets)[bucketIndex];  // src: GUESS (medium) first entry of the bucket
-    if (entry->unk10) {
+    if (entry->next) {
         for (;;) {
             if (SaveCharacterID_Equal(entry, key))
                 return 1;
-            entry = entry->unk10;  // walk to next entry in chain
+            entry = entry->next;  // walk to next entry in chain
             if ((char*)entry == (char*)self->sentinel)
                 return found;  // src: GUESS (low)
         }

@@ -6,7 +6,7 @@ namespace {
 struct Struct_140823650_container {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -18,9 +18,9 @@ extern "C" float sub_140823650(Struct_140823650_container* container /* src: GUE
     float total = 0.0f;  // src: GUESS (medium)
     if ((flagMask & container->unk18) == 0)
         return total;  // src: GUESS (low)
-    void** it = container->unk10 ? (void**)container->unk00 : nullptr;  // src: GUESS (medium)
+    void** it = container->count ? (void**)container->unk00 : nullptr;  // src: GUESS (medium)
     for (;;) {
-        unsigned count = container->unk10;  // src: GUESS (medium)
+        unsigned count = container->count;  // src: GUESS (medium)
         void** last = count ? ((void**)container->unk00) + count : nullptr;  // src: GUESS (medium)
         if (it == last)
             break;

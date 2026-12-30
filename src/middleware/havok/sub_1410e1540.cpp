@@ -22,7 +22,7 @@ namespace {
 // Struct_1410e1540_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e1540_rbx {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* elemPtr;                        // 18  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
 };
@@ -41,10 +41,10 @@ extern "C" long long sub_1410e1540(hkThreadMemory* threadMem /* src: GUESS (medi
                 r10 = 4;
             void* freeBatch[4];
             for (long long j = 0; j < r10; j++) {
-                void* elemPtr = rbx->unk18;
+                void* elemPtr = rbx->elemPtr;
                 if (elemPtr) {
                     --rbx->unk20;
-                    rbx->unk18 = *(void**)elemPtr;
+                    rbx->elemPtr = *(void**)elemPtr;
                 }
                 freeBatch[j] = elemPtr;
             }

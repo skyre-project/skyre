@@ -28,7 +28,7 @@ namespace {
 // Struct_140d270d0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d270d0_v6 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long capacity;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140d270d0_v6) == 0x18, "Struct_140d270d0_v6 layout");
@@ -61,7 +61,7 @@ extern "C" void sub_140d270d0(GFxLoadProcess* loadProcess, int* tagInfo /* src: 
     ((void**)current)[1] = 0;
     sub_140d2d340((char*)current, (char*)loadProcess);
     Struct_140d270d0_v6* object = &((Struct_140d270d0_v6*)((Struct_140d270d0_loadProcess_h*)loadProcess)->unk3A0)[loadProcess->LoadState];
-    unsigned long long unk08 = object->unk08;
+    unsigned long long unk08 = object->capacity;
     unsigned long long unk10 = object->unk10;
     unsigned long long newCapacity = unk08 + 1;
     if (newCapacity < unk08) {
@@ -72,6 +72,6 @@ extern "C" void sub_140d270d0(GFxLoadProcess* loadProcess, int* tagInfo /* src: 
         GArrayDataBase_unsigned_char_Reserve_2d810((void**)object, object, newCapacity + (newCapacity >> 2));
     }
     void** arr = (void**)object->unk00;
-    object->unk08 = newCapacity;
+    object->capacity = newCapacity;
     arr[newCapacity - 1] = current;
 }

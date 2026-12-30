@@ -20,11 +20,11 @@ struct Struct_140e13850_self {
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
     long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long userHandle;                    // 28  src: GUESS (low)
     int unk30;                          // 30
     int unk34;                          // 34
-    long long unk38;                    // 38
-    int unk40;                          // 40
+    long long stackSize;                    // 38  src: GUESS (low)
+    int processor;                          // 40  src: GUESS (low)
     int unk44;                          // 44
     long long unk48;                    // 48
     int unk50;                          // 50
@@ -46,11 +46,11 @@ extern "C" void* sub_140e13850(GThread* thread, long long threadFunction, long l
     self->unk48 = 0;
     self->unk50 = 0;
     self->unk34 = 0;
-    self->unk40 = processor;
-    self->unk38 = stackSize;
+    self->processor = processor;
+    self->stackSize = stackSize;
     self->unk44 = 3;
     self->unk20 = unk20;
-    self->unk28 = userHandle;
+    self->userHandle = userHandle;
     if (initialState)
         (*(void (**)(void*))((Struct_140e13850_unk00*)self->unk00)->unk28)(self);
     return self;

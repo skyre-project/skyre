@@ -32,7 +32,7 @@ struct Struct_1413e4240_a1 {
     unsigned char _pad_8471[0x7];
     unsigned int unk8478;  // 8478
     unsigned char _pad_847C[0x4];
-    unsigned long long unk8480;         // 8480
+    unsigned long long errorCode;         // 8480  src: GUESS (low)
     unsigned char unk8488[0x10];        // 8488  src: SHAPE (embedded object: address only)
     unsigned char unk8498[0x8];         // 8498  src: SHAPE (embedded object: address only)
 };
@@ -159,14 +159,14 @@ extern "C" void sub_1413e4240(Struct_1413e4240_a1* self /* src: GUESS (medium) *
         }
     }
 
-    unsigned long long errorCode = self->unk8480;
+    unsigned long long errorCode = self->errorCode;
     if (errorCode) {
         sub_1413e3870((char*)&self->unk8460, self->unk8478, errorCode, (char*)&self->unk8498);
         char buf[0x218];
         memset(buf, 0, sizeof(buf));
         _ReadWriteBarrier();
         self->unk8478 = 0;
-        self->unk8480 = 0;
+        self->errorCode = 0;
         Struct_1413e4240_str* str = (Struct_1413e4240_str*)&self->unk8488;
         str->unk08 = 0;
         str->unk10 = 0;

@@ -27,7 +27,7 @@ struct Struct_140999200_record {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];           // 10
-    int unk18;                          // 18
+    int flags;                          // 18  src: GUESS (low)
     int unk1C;                          // 1C
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
@@ -62,7 +62,7 @@ extern "C" char* sub_140999200(Struct_140999200_record* record /* src: GUESS (me
     record->unk00 = 0;
     record->unk08 = *nameId;
     BGSLocalizedString_ctor(&record->unk10);  // src: GUESS (low)
-    record->unk18 = flags;
+    record->flags = flags;
     record->unk1C = kind;
     record->unk20 = 0xFFFFFFFFu;
     record->unk28 = 0;

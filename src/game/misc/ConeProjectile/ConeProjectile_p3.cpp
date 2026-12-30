@@ -72,7 +72,7 @@ struct Struct_1407e2e50_hit {
     unsigned char _pad_0[0x10];
     float unk10;  // 10
     unsigned char _pad_14[0x3C];
-    void* unk50;  // 50
+    void* body;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e2e50_hit) == 0x58, "Struct_1407e2e50_hit layout");
 }
@@ -234,7 +234,7 @@ void ConeProjectile::CheckEnvironment(float delta /* src: GUESS (high) */) {
     if (world->PickObject(&pick)) {
         Struct_1407e2e50_hit* hit = collector.hits;  // src: GUESS (high) the first hit: normal +0, fraction +0x10, root collidable +0x50
         __m128 n = _mm_loadu_ps((const float*)hit);  // src: GUESS (high)
-        Opaque_1407e2e50_body* body = (Opaque_1407e2e50_body*)hit->unk50;  // src: GUESS (medium)
+        Opaque_1407e2e50_body* body = (Opaque_1407e2e50_body*)hit->body;  // src: GUESS (medium)
         float hitPos[3];  // src: GUESS (high)
         hitPos[0] = pos[0];
         hitPos[1] = pos[1];

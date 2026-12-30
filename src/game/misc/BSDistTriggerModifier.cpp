@@ -52,7 +52,7 @@ namespace {
 // Struct_140bb6ca0_actor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6ca0_actor {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80
+    void* list;                        // 80  src: GUESS (low)
     void* unk88;                        // 88
 };
 static_assert(sizeof(Struct_140bb6ca0_actor) == 0x90, "Struct_140bb6ca0_actor layout");
@@ -108,14 +108,14 @@ struct Struct_140bb6e50_self {
     unsigned char _pad_8[0x28];
     unsigned long long unk30;  // 30
     unsigned char _pad_38[0x10];
-    unsigned char unk48;  // 48
+    unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
     unsigned char unk50[0x10];          // 50
     unsigned int unk60;                 // 60
     unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
+    unsigned int triggerEventId;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
-    void* unk70;  // 70
+    void* ref;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb6e50_self) == 0x78, "Struct_140bb6e50_self layout");
 }
@@ -204,7 +204,7 @@ void BSDistTriggerModifier::modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */)
     if (!noIndex && dist <= this->distanceTrigger) {
         Struct_140bb6ca0_list* list = (Struct_140bb6ca0_list*)ctx->unk18;  // src: GUESS (low)
         if (!list)
-            list = (Struct_140bb6ca0_list*)actor->unk80;
+            list = (Struct_140bb6ca0_list*)actor->list;
         Struct_140bb6ca0_owner* owner = (Struct_140bb6ca0_owner*)list->unk18;  // src: GUESS (low)
         int idx = this->triggerEventId;  // src: GUESS (medium)
         unsigned long long hi = (unsigned long long)this->triggerEventPayload;  // src: GUESS (low)
@@ -278,20 +278,20 @@ char* BSDistTriggerModifier::Construct_140bb6e50(BSDistTriggerModifier* mod /* n
     Struct_140bb6e50_self* self = (Struct_140bb6e50_self*)this;
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)mod);
     self->unk00 = hkbModifier_vftable;
-    self->unk48 = mod->enable;
+    self->enable = mod->enable;
     self->unk00 = BSDistTriggerModifier_vftable;
     (*(__m128*)&self->unk50) = *(__m128*)&mod->targetPosition;
     self->unk60 = *(unsigned int*)&mod->distance;
     self->unk64 = *(unsigned int*)&mod->distanceTrigger;
-    self->unk68 = mod->triggerEventId;
-    self->unk70 = 0;
+    self->triggerEventId = mod->triggerEventId;
+    self->ref = 0;
     hkReferencedObject* newRef = (hkReferencedObject*)mod->triggerEventPayload;  // src: GUESS (medium) (ref copied from source at +0x70) [retyped newRef -> hkReferencedObject: GUESS (confidence: medium), read off the code]
     if (newRef)
         newRef->AddReference();  // AddReference on the new ref
-    RefObj_140bb6e50* oldRef = (RefObj_140bb6e50*)self->unk70;  // src: GUESS (medium) (ref being replaced in self) [retyped oldRef -> RefObj_140bb6e50: GUESS (confidence: medium), read off the code]
+    RefObj_140bb6e50* oldRef = (RefObj_140bb6e50*)self->ref;  // src: GUESS (medium) (ref being replaced in self) [retyped oldRef -> RefObj_140bb6e50: GUESS (confidence: medium), read off the code]
     if (oldRef)
         ((void (*)(hkReferencedObject* obj))hkReferencedObject_RemoveReference)((hkReferencedObject*)oldRef);  // RemoveReference on the old ref
-    self->unk70 = newRef;
+    self->ref = newRef;
     self->unk30 |= 1ULL;
     return (char*)self;
 }

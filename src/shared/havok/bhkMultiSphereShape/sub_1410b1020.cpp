@@ -9,7 +9,7 @@ struct Struct_1410b1020_arrayHeader {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    int capacity;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b1020_arrayHeader) == 0x18, "Struct_1410b1020_arrayHeader layout");
 }
@@ -19,7 +19,7 @@ extern "C" long long sub_1410b1020(Struct_1410b1020_arrayHeader* arrayHeader /* 
     long long callResult;  // src: GUESS (medium)
     // reset element count
     arrayHeader->unk10 = 0;
-    int capacity = arrayHeader->unk14;  // src: GUESS (medium)
+    int capacity = arrayHeader->capacity;  // src: GUESS (medium)
     try {
         // a non-negative capacity means the buffer is owned and must be freed
         if (capacity >= 0) {
@@ -30,6 +30,6 @@ extern "C" long long sub_1410b1020(Struct_1410b1020_arrayHeader* arrayHeader /* 
         throw;
     }
     arrayHeader->unk08 = 0;
-    arrayHeader->unk14 = 0x80000000u;
+    arrayHeader->capacity = 0x80000000u;
     return callResult;  // src: GUESS (low)
 }

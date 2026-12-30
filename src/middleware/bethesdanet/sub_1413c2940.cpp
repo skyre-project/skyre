@@ -57,8 +57,8 @@ typedef void* (*Fn_1413c2940_deleter)(void*);
 // Struct_1413c2940_result: the pending result object the request owns; src: SHAPE (class not known)
 struct Struct_1413c2940_result {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80  account list
-    Fn_1413c2940_deleter unk88;         // 88  its deleter
+    void* list;                        // 80  account list  src: GUESS (medium)
+    Fn_1413c2940_deleter deleter;         // 88  its deleter  src: GUESS (low)
     unsigned long long unk90;           // 90  result code
     unsigned char _pad_98[0x4C8 - 0x98];
     unsigned char unk4C8;  // 4C8 done flag
@@ -218,10 +218,10 @@ extern "C" Struct_1413c2940_out* sub_1413c2940(Struct_1413c2940_request* self /*
 
     // hand the list to the result object; the list it held before is deleted
     Struct_1413c2940_result* pending = self->unk23028;
-    Fn_1413c2940_deleter oldDeleter = pending->unk88;
-    pending->unk88 = Delete_FixedVector_bfd80;
-    void* oldList = pending->unk80;
-    pending->unk80 = list;
+    Fn_1413c2940_deleter oldDeleter = pending->deleter;
+    pending->deleter = Delete_FixedVector_bfd80;
+    void* oldList = pending->list;
+    pending->list = list;
     if (oldDeleter)
         oldDeleter(oldList);
     pending->unk4C8 = 1;

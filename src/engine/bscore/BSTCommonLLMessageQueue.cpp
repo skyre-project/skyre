@@ -47,7 +47,7 @@ namespace {
 // Struct_1414c9d60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c9d60_node {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* free;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c9d60_node) == 0x20, "Struct_1414c9d60_node layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_1409f12c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f12c0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* freeList;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f12c0_node) == 0x10, "Struct_1409f12c0_node layout");
 }
@@ -140,7 +140,7 @@ static_assert(sizeof(Struct_1414c39f0_node_unk08) == 0x84, "Struct_1414c39f0_nod
 namespace {
 // Struct_1414c39f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c39f0_node {
-    char unk00;  // 00
+    char nodeFlag;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
     Struct_1414c39f0_node_unk08* unk08;  // 08
     void* unk10;                         // 10
@@ -151,7 +151,7 @@ static_assert(sizeof(Struct_1414c39f0_node) == 0x20, "Struct_1414c39f0_node layo
 namespace {
 // Struct_1414c39f0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c39f0_out {
-    void* unk00;                        // 00
+    void* stream;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
@@ -257,9 +257,9 @@ char BSTCommonLLMessageQueue::PushInternal_BSTSmartPointer(void* itemSlot__p) {
     Struct_1409f12c0_node* node = (Struct_1409f12c0_node*)pool->freeList;  // src: GUESS (medium)
     bool gotNode;  // src: GUESS (medium)
     if (node) {
-        pool->freeList = (void**)node->unk08;
+        pool->freeList = (void**)node->freeList;
         gotNode = true;
-        node->unk08 = nullptr;
+        node->freeList = nullptr;
     } else {
         gotNode = false;
         node = nullptr;
@@ -290,8 +290,8 @@ char BSTCommonLLMessageQueue::PushInternal_BSTSmartPointer(void* itemSlot__p) {
         if (queue->head)
             dst = (void**)queue->tail;
         *dst = node;
-        node->unk08 = nullptr;
-        queue->tail = &node->unk08;
+        node->freeList = nullptr;
+        queue->tail = &node->freeList;
         return 1;
     } else {
         RefObj* ref = itemSpill;  // src: GUESS (low)
@@ -334,9 +334,9 @@ char BSTCommonLLMessageQueue::PushInternal(int* srcIn /* src: GUESS (medium) */)
     Struct_1414c9d60_node* node = (Struct_1414c9d60_node*)pool->free;  // src: GUESS (medium) free-list head
     char hasNode;  // src: GUESS (medium) pop succeeded
     if (node) {
-        pool->free = node->unk18;
+        pool->free = node->free;
         hasNode = 1;
-        node->unk18 = 0;
+        node->free = 0;
     } else {
         hasNode = 0;
         node = 0;
@@ -373,8 +373,8 @@ char BSTCommonLLMessageQueue::PushInternal(int* srcIn /* src: GUESS (medium) */)
     if (this->head)
         slot = (void**)this->tail;
     *slot = node;
-    node->unk18 = 0;
-    this->tail = &node->unk18;
+    node->free = 0;
+    this->tail = &node->free;
     return 1;
 }
 
@@ -407,9 +407,9 @@ unsigned int BSTCommonLLMessageQueue::SerializeLockedNodeList(void* outCtx__p) {
         status = out->unk10;
         do {
             if (!status) goto LABEL_33;
-            stream = (BSMemStorage*)out->unk00;
+            stream = (BSMemStorage*)out->stream;
             extra = (char*)out->unk08;
-            nodeFlag = node->unk00;
+            nodeFlag = node->nodeFlag;
             // fast path: write directly into the stream buffer when it is present
             if (stream->useStreamBuffer && stream->streamBuffer) {
                 if (BSStorage_PrepareStreamBuffer(stream, 1)) goto LABEL_18;

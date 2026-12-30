@@ -36,7 +36,7 @@ namespace {
 struct Struct_141157480_a1 {
     unsigned char _pad_0[0x40];
     void* unk40;                        // 40
-    int unk48;                          // 48
+    int budget;                          // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_141157480_a1) == 0x50, "Struct_141157480_a1 layout");
@@ -96,7 +96,7 @@ extern "C" LocResult* sub_141157480(Struct_141157480_a1* locator /* src: GUESS (
     cur.idx = 0;
     cur.hi = 0;
     if (list) {
-        int budget = locator->unk48;
+        int budget = locator->budget;
         int steps = budget;
         for (;; steps = budget) {
             unsigned long long tri = cur.tri;

@@ -5,7 +5,7 @@ namespace {
 // Struct_140a7b6b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of Reader at the same offsets
 struct Struct_140a7b6b0_a1 {
-    void* unk00;                        // 00
+    void* memory;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
     void* unk18;                        // 18
@@ -56,16 +56,16 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 
 extern "C" char* sub_140a7b6b0(Struct_140a7b6b0_a1* self) {
     try {
-        self->unk00 = 0;
+        self->memory = 0;
         self->unk08 = 0;
         self->unk10 = 0;
         self->unk18 = 0;
         self->unk20 = 0;
         Struct_140a7b6b0_v2* memory = (Struct_140a7b6b0_v2*)MemoryManager_Allocate_0b9f0(0x10);
-        self->unk00 = memory;
+        self->memory = memory;
         memory->unk00 = 0;
         memory->unk08 = 0;
-        *(void**)self->unk00 = self;
+        *(void**)self->memory = self;
         self->errors_proxy = 0;
         self->errors_map = 0;
         self->errors_mapSize = 0;

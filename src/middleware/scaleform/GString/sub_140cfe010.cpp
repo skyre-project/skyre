@@ -9,7 +9,7 @@
 namespace {
 // Struct_140cfe010_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfe010_buffer {
-    long long unk00;                    // 00
+    long long size;                    // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
@@ -42,7 +42,7 @@ extern "C" __int64 sub_140cfe010(Struct_140cfe3d0* handle /* src: GUESS (medium)
         buffer = (Struct_140cfe010_buffer*)(*(char* (**)(char*, __int64, int))(*(char**)mem_mgr + 0x50))(mem_mgr, size + 0x10, 0);
         ((char*)buffer)[size + 0xC] = 0;
         buffer->unk08 = 1;
-        buffer->unk00 = size;
+        buffer->size = size;
     } else {
         // empty string uses the shared static buffer, bump its refcount
         _InterlockedExchangeAdd(&g_GString_data, 1);

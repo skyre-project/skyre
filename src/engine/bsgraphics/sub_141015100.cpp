@@ -24,7 +24,7 @@ struct Struct_141015100_self {
     unsigned char _pad_1C[0x10];
     unsigned int unk2C;  // 2C
     unsigned char _pad_30[0x18];
-    void* unk48;  // 48
+    void* items;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141015100_self) == 0x50, "Struct_141015100_self layout");
 }
@@ -61,7 +61,7 @@ extern "C" void sub_141015100(Struct_141015100_self* self /* src: GUESS (medium)
         self->unk18 = 1;
         vcall(BSGraphics_pContext, handle, &self->unk10, 0x10);
         if (self->unk18 == 0) {
-            char* items = (char*)self->unk48;  // src: GUESS (medium)
+            char* items = (char*)self->items;  // src: GUESS (medium)
             Struct_141015100_entry* entry = 0;  // src: GUESS (low)
             char* entryEnd = 0;  // src: GUESS (low)
             char* end;  // src: GUESS (low)

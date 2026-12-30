@@ -37,7 +37,7 @@ namespace {
 struct Struct_140dc4360_v11 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* focusedCharacter;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc4360_v11) == 0x10, "Struct_140dc4360_v11 layout");
 }
@@ -90,7 +90,7 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
     groupOffset = 0xA * groupIndex;
     capturedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)movieBase)[groupIndex].unk00;
     if (capturedProxy) {
-        unk08 = (Struct_140dc4360_v12*)capturedProxy->unk08;
+        unk08 = (Struct_140dc4360_v12*)capturedProxy->focusedCharacter;
         if (unk08) {
             asCharacter = (GFxASCharacter*)unk08;
             cnt = unk08->unk08 + 1;
@@ -111,7 +111,7 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
     groupOffset = 0xA * groupIndex;
     focusedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)movieBase)[groupIndex].unk00;
     if (focusedProxy) {
-        focusedCharacter = (char*)focusedProxy->unk08;
+        focusedCharacter = (char*)focusedProxy->focusedCharacter;
         if (focusedCharacter) {
             asCharacter = (GFxASCharacter*)focusedCharacter;
             cnt = asCharacter->RefCount + 1;

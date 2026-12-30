@@ -224,7 +224,7 @@ namespace {
 // Struct_140953660_typeData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140953660_typeData {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char typeCode;  // 1A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140953660_typeData) == 0x1B, "Struct_140953660_typeData layout");
 }
@@ -321,7 +321,7 @@ namespace {
 // Struct_140953010_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140953010_item {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* itemData;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140953010_item) == 0x20, "Struct_140953010_item layout");
 }
@@ -338,7 +338,7 @@ namespace {
 // Struct_1409536f0_ownerRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409536f0_ownerRecord {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char targetKind;  // 1A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409536f0_ownerRecord) == 0x1B, "Struct_1409536f0_ownerRecord layout");
 }
@@ -517,7 +517,7 @@ void MagicMenu::DisabledItemSelect(FxDelegateArgs* self /* src: GUESS (medium) *
         typeData = (Struct_140953660_typeData*)resolved->unk18;
     else
         typeData = 0;
-    unsigned char typeCode = typeData->unk1A;  // src: GUESS (medium)
+    unsigned char typeCode = typeData->typeCode;  // src: GUESS (medium)
     if (typeCode == 0x16) {
         int reasonCode;  // src: GUESS (low)
         PlayerCharacter* manager = g_pPlayer;  // src: GUESS (medium)
@@ -619,7 +619,7 @@ void MagicMenu::UpdateItem3D() {
         if (*(char*)&viewState->unk10) {
             Struct_140953010_item* item = (Struct_140953010_item*)MagicItemList_GetSelectedItem(record->unk30);  // src: GUESS (low)
             if (item) {
-                TESForm* itemData = (TESForm*)item->unk18;  // src: GUESS (low)
+                TESForm* itemData = (TESForm*)item->itemData;  // src: GUESS (low)
                 if (itemData)
                     g_pInventory3DManager->LoadInventoryItem(itemData, 0);
             }
@@ -649,7 +649,7 @@ void MagicMenu::ShowShoutFail() {
             Struct_140953010* targetOwner = (Struct_140953010*)MagicItemList_GetSelectedItem(*(void**)((char*)self->_handler + 0x30));  // src: GUESS (medium)
             if (targetOwner)
                 target = (Struct_1409536f0_ownerRecord*)targetOwner->unk18;
-            unsigned char targetKind = target->unk1A;  // src: GUESS (medium)
+            unsigned char targetKind = target->targetKind;  // src: GUESS (medium)
             char* text;  // src: GUESS (medium)
             if (targetKind == 0x16) {
                 int cannotCastId;  // src: GUESS (low)

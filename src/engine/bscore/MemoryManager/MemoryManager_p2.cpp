@@ -112,7 +112,7 @@ namespace {
 // Struct_14063b4b0_lockWord: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063b4b0_lockWord {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* headPtr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14063b4b0_lockWord) == 0x18, "Struct_14063b4b0_lockWord layout");
 }
@@ -381,7 +381,7 @@ struct Opaque_1415e34c0_memBlock;
 namespace {
 // Struct_1415e34c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e34c0_obj {
-    void* unk00;  // 00
+    void* memBlock;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -633,7 +633,7 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
                         *(ulonglong*)task->unk18 = 0;
                         poppedTask = (longlong)task;
                         popped = true;
-                        if (*headPtr == 0) lockWord->unk10 = headPtr;
+                        if (*headPtr == 0) lockWord->headPtr = headPtr;
                     }
                     *(int*)lockWord = 0;
                     _mm_mfence();
@@ -1181,7 +1181,7 @@ void MemoryManager::ShutdownGlobalObjects() {
         Struct_1415e34c0_slot* slot = (Struct_1415e34c0_slot*)&slots[i];  // src: GUESS (medium)
         Struct_1415e34c0_obj* obj = (Struct_1415e34c0_obj*)slot->unk00;  // src: GUESS (medium)
         if (obj) {
-            Opaque_1415e34c0_memBlock* memBlock = (Opaque_1415e34c0_memBlock*)obj->unk00;  // src: GUESS (low)
+            Opaque_1415e34c0_memBlock* memBlock = (Opaque_1415e34c0_memBlock*)obj->memBlock;  // src: GUESS (low)
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             (*(MemoryManager*)&MemoryManager_Instance_cbuffer).Deallocate(memBlock, false);  // Deallocate

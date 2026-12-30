@@ -37,7 +37,7 @@ namespace {
 // Struct_141618b60_imageB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141618b60_imageB {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* texB;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141618b60_imageB) == 0xB8, "Struct_141618b60_imageB layout");
 }
@@ -75,7 +75,7 @@ struct Struct_141618b60_imageA {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x94];
-    void* unkB0;  // B0
+    void* texA;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141618b60_imageA) == 0xB8, "Struct_141618b60_imageA layout");
 }
@@ -214,7 +214,7 @@ extern "C" void sub_141618b60(LoadOrderArchive* menu /* src: GUESS (medium) */) 
     }
 label_4:
     Struct_141618b60_imageA* imageA = (Struct_141618b60_imageA*)menu->unk98;  // src: GUESS (medium)
-    imageA->unkB0 = texA;
+    imageA->texA = texA;
     float defSz = 50.0f;
     float imageAWidth = defSz;
     float imageAHeight = defSz;
@@ -259,7 +259,7 @@ label_4:
     }
 label_12:
     Struct_141618b60_imageB* imageB = (Struct_141618b60_imageB*)menu->unkA0;  // src: GUESS (medium)
-    imageB->unkB0 = (char*)texB;
+    imageB->texB = (char*)texB;
     float imageBHeight = defSz;
     if (texB) {
         imageBHeight = texB->height;

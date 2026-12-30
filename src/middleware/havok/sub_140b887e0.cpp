@@ -40,7 +40,7 @@ namespace {
 // Struct_140b887e0_shapeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b887e0_shapeB {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int typeB;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b887e0_shapeB) == 0x1C, "Struct_140b887e0_shapeB layout");
 }
@@ -51,7 +51,7 @@ struct Struct_140b887e0_world {
     unsigned char _pad_0[0xC8];
     void* unkC8;  // C8
     unsigned char _pad_D0[0x8];
-    void* unkD8;  // D8
+    void* disp;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b887e0_world) == 0xE0, "Struct_140b887e0_world layout");
 }
@@ -119,9 +119,9 @@ extern "C" unsigned int sub_140b887e0(Struct_140b887e0_world* world, Struct_140b
     hkpSphereShape_ctor((char*)&sphere, kFloat_0p01_copy3);
 
     __m128 p = *pos;
-    char* disp = (char*)world->unkD8;
+    char* disp = (char*)world->disp;
     __m128 zero = _mm_setzero_ps();
-    long long typeB = shapeB->unk18;
+    long long typeB = shapeB->typeB;
     unsigned int result = 0;
 
     __m128 transformA[4];

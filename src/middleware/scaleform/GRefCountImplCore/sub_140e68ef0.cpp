@@ -7,9 +7,9 @@ namespace {
 // Struct_140e68ef0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e68ef0_self {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long count;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
-    void* unk18;                        // 18
+    void* dataBuffer;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e68ef0_self) == 0x20, "Struct_140e68ef0_self layout");
 }
@@ -17,21 +17,21 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e68ef0(Struct_140e68ef0_self* self) {
-    long long cnt = self->unk08;
+    long long cnt = self->count;
     if (cnt) {
-        long long* d = (long long*)self->unk18 + (cnt - 1);
+        long long* d = (long long*)self->dataBuffer + (cnt - 1);
         do {
-            --self->unk08;
+            --self->count;
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(*d));
             d = d - 1;
-        } while (self->unk08);
-        char* dataBuffer = (char*)self->unk18;
-        self->unk08 = -1;
+        } while (self->count);
+        char* dataBuffer = (char*)self->dataBuffer;
+        self->count = -1;
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, dataBuffer);
     }
     self->unk10 = 0;
-    self->unk08 = 0;
+    self->count = 0;
     self->unk00 = 0;
-    self->unk18 = 0;
+    self->dataBuffer = 0;
     return 0;
 }

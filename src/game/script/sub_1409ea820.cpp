@@ -5,7 +5,7 @@ namespace {
 // Struct_1409ea820_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409ea820_item {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
+    unsigned int interval;                 // 0C  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1409ea820_item) == 0x18, "Struct_1409ea820_item layout");
@@ -27,7 +27,7 @@ namespace {
 struct Struct_1409ea820_taskList {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409ea820_taskList) == 0x18, "Struct_1409ea820_taskList layout");
@@ -40,7 +40,7 @@ extern "C" void sub_1409ea820(Struct_1409ea820_taskList* taskList /* src: GUESS 
     try {
         char Buffer[1056];  // src: GUESS (medium) (output line buffer, 0x400 cap passed to sprintf_s)
         long long& ownerName = *(long long*)&taskList;  // reference into the parameter slot; name from use as the output string  // src: GUESS (medium)
-        unsigned int count = taskList->unk10;  // src: GUESS (medium)
+        unsigned int count = taskList->count;  // src: GUESS (medium)
         if (count) {
             long long** entry = (long long**)taskList->unk00;  // src: GUESS (medium)
             long long** entryEnd = entry + count;  // src: GUESS (medium)
@@ -52,7 +52,7 @@ extern "C" void sub_1409ea820(Struct_1409ea820_taskList* taskList /* src: GUESS 
                         void* obj = sink->unk10;  // src: GUESS (medium)
                         (*(void (**)(void*, void*, long long*))(*(char**)obj + 0x58))(
                             obj, item->unk10, &ownerName);
-                        float interval = item->unk0C;  // src: GUESS (medium)
+                        float interval = item->interval;  // src: GUESS (medium)
                         if (sink->unk08)
                             crt_sprintf_s_18990(Buffer, 0x400u, "\t%s - Every %.2f hours", ownerName, (double)(interval * 0.024f));
                         else

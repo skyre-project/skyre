@@ -29,7 +29,7 @@ namespace {
 // Struct_1407f5b70_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f5b70_owner {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* ownerNode;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f5b70_owner) == 0xA0, "Struct_1407f5b70_owner layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_1407f5b70(ReferenceEffectLightAttachment* self /* src: GUESS
             NiNode* target = (NiNode*)self->attachNode;  // src: GUESS (low)
             if (target) {
                 Struct_1407f5b70_owner* owner = (Struct_1407f5b70_owner*)self->unk28;  // src: GUESS (low)
-                Opaque_1407f5b70_ownerNode* ownerNode = (Opaque_1407f5b70_ownerNode*)owner->unk98;  // src: GUESS (low)
+                Opaque_1407f5b70_ownerNode* ownerNode = (Opaque_1407f5b70_ownerNode*)owner->ownerNode;  // src: GUESS (low)
                 if (ownerNode) {
                     // Build the light on the owner node, then swap it into the slot at +0x20 with refcounting.
                     Struct_1407f5b70_newRef* newRef = (Struct_1407f5b70_newRef*)TESObjectLIGH_GenDynamic((TESObjectLIGH*)ownerNode, 0, target, 1, 0, 0);  // src: GUESS (medium)

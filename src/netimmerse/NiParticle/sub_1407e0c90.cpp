@@ -28,7 +28,7 @@ namespace {
 // Struct_1407e0c90_mr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e0c90_mr {
     unsigned char _pad_0[0x8];
-    Struct_1407e0c90_mr* unk08;  // 08
+    Struct_1407e0c90_mr* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e0c90_mr) == 0x10, "Struct_1407e0c90_mr layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1407e0c90_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e0c90_r {
     unsigned char _pad_0[0x8];
-    Struct_1407e0c90_r* unk08;  // 08
+    Struct_1407e0c90_r* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e0c90_r) == 0x10, "Struct_1407e0c90_r layout");
 }
@@ -57,7 +57,7 @@ namespace {
 struct Struct_1407e0c90_obj {
     Struct_1407e0c90_unk00* unk00;  // 00
     unsigned char _pad_8[0x40];
-    float unk48;  // 48
+    float firstX;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
     float unk50;                        // 50
     float unk54;                        // 54
@@ -132,7 +132,7 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
                                             mod->unk7C = mod->unk7C * *scale;
                                             break;
                                         }
-                                        mr = mr->unk08;
+                                        mr = mr->next;
                                     }
                                 }
                                 break;
@@ -143,12 +143,12 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
                     } while (i < n);
                     return 0;
                 }
-                r = r->unk08;
+                r = r->next;
             } while (r);
         }
     }
 
-    float* m = &obj->unk48;  // src: GUESS (high) local rotation, 9 floats
+    float* m = &obj->firstX;  // src: GUESS (high) local rotation, 9 floats
     unsigned m8bits = *(unsigned int*)&obj->unk68;  // src: GUESS (medium)
     float axisAx = m[0], axisBx = m[1], m2 = m[2], m3 = m[3];  // src: GUESS (low)
     float axisBy = m[4], m5 = m[5], m6 = m[6], axisBz = m[7];  // src: GUESS (low)
@@ -165,7 +165,7 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
     }
     if (cross) {
         // cross product of the other two columns (retail order)
-        float a3 = obj->unk54, a6 = obj->unk60, firstX = obj->unk48;  // src: GUESS (low)
+        float a3 = obj->unk54, a6 = obj->unk60, firstX = obj->firstX;  // src: GUESS (low)
         float a5 = obj->unk5C, a2f = obj->unk50, a8 = obj->unk68;  // src: GUESS (low)
         x = a6 * a5 - a3 * a8;
         z = a3 * a2f - firstX * a5;

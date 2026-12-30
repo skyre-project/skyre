@@ -11,7 +11,7 @@ struct Struct_140d5b920_v6 {
     int unk08;  // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* actionBuffer;                        // 18  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
 };
@@ -39,10 +39,10 @@ extern "C" __int64 sub_140d5b920(GFxSprite* self, GASActionBuffer* actionBuffer,
             result = (char*)((unsigned int)(actionBuffer->RefCount + 1));
             actionBuffer->RefCount = (int)result;
         }
-        unk18 = curResult->unk18;
+        unk18 = curResult->actionBuffer;
         if (unk18)
             result = (char*)(GRefCountNTSImpl_Release(unk18));
-        curResult->unk18 = actionBuffer;
+        curResult->actionBuffer = actionBuffer;
         curResult->unk20 = 0;
     }
     return (__int64)result;

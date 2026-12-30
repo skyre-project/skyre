@@ -48,7 +48,7 @@ namespace {
 // Struct_1405e6450_bhkWorld: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e6450_bhkWorld {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e6450_bhkWorld) == 0x18, "Struct_1405e6450_bhkWorld layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_1405e6450_rootBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e6450_rootBody {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* userData;                        // 18  src: GUESS (low)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405e6450_rootBody) == 0x28, "Struct_1405e6450_rootBody layout");
@@ -67,7 +67,7 @@ namespace {
 // Struct_1405e6450_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e6450_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e6450_rtti) == 0x10, "Struct_1405e6450_rtti layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_1405e6450_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e6450_world {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* broadphase;  // C8  src: GUESS (low)
     unsigned char _pad_D0[0x360];
     unsigned char unk430[0x8];  // 430  src: SHAPE (embedded object: address only)
 };
@@ -262,7 +262,7 @@ namespace {
 // Struct_1405e5cb0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e5cb0_item {
     unsigned char _pad_0[0x10];
-    Struct_1405e5cb0_p10* unk10;  // 10
+    Struct_1405e5cb0_p10* itemRecord;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e5cb0_item) == 0x18, "Struct_1405e5cb0_item layout");
 }
@@ -434,13 +434,13 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
                                 match = 1;
                                 break;
                             }
-                            rtti = (Struct_1405e6450_rtti*)rtti->unk08;
+                            rtti = (Struct_1405e6450_rtti*)rtti->next;
                         }
                         bhkWorldObject* casted = (bhkWorldObject*)(match ? unkObj : nullptr);
                         if (casted) {
                             bhkWorld = (Struct_1405e6450_bhkWorld*)casted->referencedObject;
                             if (bhkWorld) {
-                                world = (Struct_1405e6450_world*)bhkWorld->unk10;
+                                world = (Struct_1405e6450_world*)bhkWorld->world;
                             }
                         }
                     }
@@ -463,7 +463,7 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
                 CollidableWrap coll(sphereShape, xf, 0);
                 {
                     WorldLock wlock(((char*)world));
-                    hkpCollisionInput* broadphase = (hkpCollisionInput*)(world->unkC8);
+                    hkpCollisionInput* broadphase = (hkpCollisionInput*)(world->broadphase);
                     if (broadphase) {
                         hkpWorld_getPenetrations(world, coll.extra, broadphase, &collector);
                     }
@@ -518,7 +518,7 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
                         if (cdBody->unk28 == 1) {
                             Struct_1405e6450_rootBody* rootBody = (Struct_1405e6450_rootBody*)((char*)cdBody + cdBody->unk20);
                             if (rootBody) {
-                                Opaque_1405e6450_userData* userData = (Opaque_1405e6450_userData*)rootBody->unk18;
+                                Opaque_1405e6450_userData* userData = (Opaque_1405e6450_userData*)rootBody->userData;
                                 TESObjectREFR* otherRef = TESHavokUtilities_FindCollidableRef((char*)&rootBody->unk20);  // src: GUESS (confidence: medium) (read off the code: member TESObjectREFR)
                                 if (userData && ((char*)otherRef) != (char*)obj && MagicUtilities_IsValidTelekinesisRef(otherRef)) {
                                     if (PlayerCharacter_CreateMouseSpring(g_pPlayer, otherRef, 2, dist, 0)) {
@@ -564,7 +564,7 @@ void TelekinesisEffect::Update(float deltaTime /* src: GUESS (medium) */) {
             do {
                 Struct_1405e5cb0_item* item = (Struct_1405e5cb0_item*)*cur;
                 if (item) {
-                    Struct_1405e5cb0_p10* itemRecord = item->unk10;
+                    Struct_1405e5cb0_p10* itemRecord = item->itemRecord;
                     Struct_1405e5cb0_p30* itemDetail = (Struct_1405e5cb0_p30*)(itemRecord ? (char*)itemRecord->unk30 : nullptr);
                     if (itemDetail && itemDetail->unk18 != nullptr) {
                         hasValid = true;

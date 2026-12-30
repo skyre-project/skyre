@@ -76,7 +76,7 @@ namespace {
 struct Struct_14075c610_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_14075c610_entry* unk10;  // 10
+    Struct_14075c610_entry* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075c610_entry) == 0x18, "Struct_14075c610_entry layout");
 }
@@ -713,12 +713,12 @@ unsigned long long PlayerCharacter::HasDroppedRefForForm(TESForm* form /* src: G
         found = 0;
         if (chainHead) {
             Struct_14075c610_entry* entry = &((Struct_14075c610_entry*)chainHead)[((unsigned)hash & (this->currentSayOnceInfosMap.capacity - 1))];  // src: GUESS (medium)
-            for (bool done = entry->unk10 == nullptr; !done; done = (char*)entry == (char*)this->currentSayOnceInfosMap.sentinel) {  // src: GUESS (medium)
+            for (bool done = entry->next == nullptr; !done; done = (char*)entry == (char*)this->currentSayOnceInfosMap.sentinel) {  // src: GUESS (medium)
                 if (entry->unk00 == formId) {
                     found = 1;
                     break;
                 }
-                entry = entry->unk10;
+                entry = entry->next;
             }
         }
     } else {

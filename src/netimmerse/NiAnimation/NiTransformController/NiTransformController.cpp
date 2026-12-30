@@ -78,7 +78,7 @@ namespace {
 // Struct_140f69b40_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f69b40_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f69b40_node) == 0x10, "Struct_140f69b40_node layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140f69f40_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f69f40_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f69f40_rtti) == 0x10, "Struct_140f69f40_rtti layout");
 }
@@ -97,12 +97,12 @@ namespace {
 struct Struct_140f69b40_matchedInterp {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float keyA;                        // 18  src: GUESS (low)
+    float keyB;                        // 1C  src: GUESS (low)
+    float keyC;                        // 20  src: GUESS (low)
     float unk24;                        // 24
     unsigned char _pad_28[0xC];
-    float unk34;                        // 34
+    float keyD;                        // 34  src: GUESS (low)
     void* unk38;                        // 38
 };
 static_assert(sizeof(Struct_140f69b40_matchedInterp) == 0x40, "Struct_140f69b40_matchedInterp layout");
@@ -337,7 +337,7 @@ void NiTransformController::SynchronizePoseInterpolator(char* interp /* src: GUE
         found = 0;
         if (node) {
             while ((char*)node != NiTransformInterpolator_ms_RTTI) {
-                node = (Struct_140f69b40_node*)node->unk08;
+                node = (Struct_140f69b40_node*)node->next;
                 if (!node)
                     goto L6;
             }
@@ -369,15 +369,15 @@ void NiTransformController::SynchronizePoseInterpolator(char* interp /* src: GUE
     }
     if (keyD != kFloat_NegMax) {
         NiTransformData* ctlrB = (NiTransformData*)matchedInterp->unk38;  // src: GUESS (low) (callee at interpolator+0x38)
-        matchedInterp->unk34 = keyD;
+        matchedInterp->keyD = keyD;
         if (ctlrB)
             NiTransformData_ReplaceScaleAnim(ctlrB, 0, 0, 0);
     }
     if (keyA != kFloat_NegMax) {
         NiTransformData* ctlrC = (NiTransformData*)matchedInterp->unk38;  // src: GUESS (low) (callee at interpolator+0x38)
-        matchedInterp->unk18 = keyA;
-        matchedInterp->unk1C = keyB;
-        matchedInterp->unk20 = keyC;
+        matchedInterp->keyA = keyA;
+        matchedInterp->keyB = keyB;
+        matchedInterp->keyC = keyC;
         if (ctlrC)
             ctlrC->ReplacePosAnim(0, 0, 0);
     }
@@ -464,7 +464,7 @@ char NiTransformController::InterpTargetIsCorrectType(char* pkTarget /* name src
         return 0;
     // walk the parent-type chain (+8 link); return 1 if the expected record is on it
     while ((char*)rtti != NiAVObject_ms_RTTI) {
-        rtti = (Struct_140f69f40_rtti*)rtti->unk08;  // src: GUESS (medium)
+        rtti = (Struct_140f69f40_rtti*)rtti->next;  // src: GUESS (medium)
         if (!rtti)
             return 0;
     }

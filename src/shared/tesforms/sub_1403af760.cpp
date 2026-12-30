@@ -27,7 +27,7 @@ namespace {
 struct Struct_1403af760_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403af760_list) == 0x18, "Struct_1403af760_list layout");
@@ -87,7 +87,7 @@ extern "C" long long sub_1403af760(char* table /* src: GUESS (medium) */, BSAnim
     }
     Struct_1403af760_list* list = (Struct_1403af760_list*)*(char**)(table + slotOffset);  // src: GUESS (medium) entry list head
     if (list) {
-        unsigned count = list->unk10;  // src: GUESS (medium) element count
+        unsigned count = list->count;  // src: GUESS (medium) element count
         if (count) {
             unsigned char** cur = (unsigned char**)list->unk00;  // src: GUESS (medium) element iterator
             unsigned char** end = cur + count;  // src: GUESS (medium) end iterator

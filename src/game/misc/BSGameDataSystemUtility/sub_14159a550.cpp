@@ -9,8 +9,8 @@ struct Opaque_14159a550_query;
 namespace {
 // Struct_14159a550_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14159a550_entry {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* name;                        // 00  src: GUESS (low)
+    unsigned short length;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14159a550_entry) == 0x10, "Struct_14159a550_entry layout");
@@ -27,8 +27,8 @@ extern "C" char sub_14159a550(Opaque_14159a550_query* query /* src: GUESS (mediu
     while (1) {
         // table entries are 16 bytes: name pointer at +0, name length at +8
         Struct_14159a550_entry* entry = (Struct_14159a550_entry*)(g_ReleaseStaticEntryTable_BSTArrayHeapAllocator + 0x10 * (uint64_t)index);  // src: GUESS (medium)
-        unsigned long long length = entry->unk08;  // src: GUESS (medium)
-        char* name = (char*)entry->unk00;  // src: GUESS (medium)
+        unsigned long long length = entry->length;  // src: GUESS (medium)
+        char* name = (char*)entry->name;  // src: GUESS (medium)
         if ((unsigned short)length == 0xFFFF) {
             // 0xFFFF means the name is NUL-terminated and its length must be measured
             length = 0xFFFFFFFFFFFFFFFFull;

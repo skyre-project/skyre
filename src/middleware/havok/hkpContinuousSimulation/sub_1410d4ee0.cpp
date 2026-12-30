@@ -99,7 +99,7 @@ struct Struct_1410d4ee0_ent {
     unsigned char unk5C;                // 5C
     unsigned char unk5D;                // 5D
     unsigned char unk5E;                // 5E
-    unsigned char unk5F;                // 5F
+    unsigned char shift;                // 5F  src: GUESS (low)
     unsigned int unk60;                 // 60
     unsigned int unk64;                 // 64
     unsigned int unk68;                 // 68
@@ -193,7 +193,7 @@ extern "C" void sub_1410d4ee0(void* a1, void** entities, unsigned int numEntitie
             if (ent->unk50 > ent->unk60) {
                 hkpEntityAabbUtil_entityBatchRecalcAabb(sim->unkC8, &entLocal, 1);
             }
-            unsigned char shift = ent->unk5F;
+            unsigned char shift = ent->shift;
             ++outHandle;
             unsigned int minY = ent->unk54 - ((unsigned int)ent->unk5D << shift);
             unsigned int minZ = ent->unk58 - ((unsigned int)ent->unk5E << shift);

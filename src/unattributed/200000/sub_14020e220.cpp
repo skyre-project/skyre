@@ -84,7 +84,7 @@ struct Struct_14020e220_self {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* arrayBase;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020e220_self) == 0x28, "Struct_14020e220_self layout");
 }
@@ -97,7 +97,7 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 extern "C" void sub_14020e220(Struct_14020e220_self* self /* src: GUESS (high) */, Opaque_14020e220_param2* param2 /* src: GUESS (low) */, bool releaseAll /* src: GUESS (high) */) {
-    Struct_14020e220_entry* entry = (Struct_14020e220_entry*)self->unk20;  // src: GUESS (medium)
+    Struct_14020e220_entry* entry = (Struct_14020e220_entry*)self->arrayBase;  // src: GUESS (medium)
     if (entry) {
         int remaining = self->unk04;  // src: GUESS (medium)
         if (remaining) {
@@ -146,12 +146,12 @@ extern "C" void sub_14020e220(Struct_14020e220_self* self /* src: GUESS (high) *
             remaining = self->unk04;
         }
         if (releaseAll) {
-            Struct_14020e220_arrayBase* arrayBase = (Struct_14020e220_arrayBase*)self->unk20;  // src: GUESS (medium)
+            Struct_14020e220_arrayBase* arrayBase = (Struct_14020e220_arrayBase*)self->arrayBase;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);
             self->unk04 = 0;
-            self->unk20 = 0;
+            self->arrayBase = 0;
             remaining = 0;
         }
         self->unk08 = remaining;

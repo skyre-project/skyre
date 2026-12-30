@@ -24,7 +24,7 @@ struct Struct_140f20f60_self {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140f20f60_self) == 0x128, "Struct_140f20f60_self layout");
@@ -45,9 +45,9 @@ struct Frame {
 }
 
 extern "C" int sub_140f20f60(Struct_140f20f60_self* self /* src: GUESS (medium) */, float x /* src: GUESS (low) */, Struct_140f20f60_ctx* ctx /* src: GUESS (medium) */, Struct_140f20b20* extra /* src: GUESS (low) */, Struct_140f20b20* extra2 /* src: GUESS (low) */) {
-    unsigned short count = self->unk122;  // src: GUESS (high) (element count at +0x122)
+    unsigned short count = self->count;  // src: GUESS (high) (element count at +0x122)
     int visited = 0;  // src: GUESS (high) (loop counter against count)
-    if (!self->unk122)
+    if (!self->count)
         return 0;
     for (ptrdiff_t offset = 0;; offset += 8) {  // src: GUESS (high) (byte offset into the pointer table)
         Opaque_140f20f60_entry* entry = (Opaque_140f20f60_entry*)*(void**)((char*)self->unk118 + offset);  // src: GUESS (high) (table entry)

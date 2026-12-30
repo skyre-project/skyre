@@ -31,7 +31,7 @@ namespace {
 // Struct_1404350b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404350b0_owner {
     unsigned char _pad_0[0x10];
-    Struct_1404350b0_ownerParent* unk10;  // 10
+    Struct_1404350b0_ownerParent* ownerParent;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404350b0_owner) == 0x18, "Struct_1404350b0_owner layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1404350b0_ownerParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404350b0_ownerParent {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* ref;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404350b0_ownerParent) == 0x138, "Struct_1404350b0_ownerParent layout");
 }
@@ -75,9 +75,9 @@ extern "C" bool sub_1404350b0(Struct_1404350b0_self* self /* src: GUESS (medium)
     if (acquired) {
         Struct_1404350b0_owner* owner = (Struct_1404350b0_owner*)self->unk10;  // src: GUESS (medium)
         if (owner) {
-            Struct_1404350b0_ownerParent* ownerParent = owner->unk10;  // src: GUESS (low)
+            Struct_1404350b0_ownerParent* ownerParent = owner->ownerParent;  // src: GUESS (low)
             if (ownerParent) {
-                volatile long* newRef = (volatile long*)ownerParent->unk130;  // src: GUESS (medium)
+                volatile long* newRef = (volatile long*)ownerParent->ref;  // src: GUESS (medium)
                 NiRefObject* currentRef = (NiRefObject*)*refSlot;  // src: GUESS (medium)
                 if ((volatile long*)currentRef != newRef) {
                     if (newRef)

@@ -37,7 +37,7 @@ struct Struct_14058d610_item {
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* path;  // 20  src: GUESS (low)
     unsigned char _pad_28[0xD0];
     unsigned int unkF8;  // F8
     unsigned char _pad_FC[0x4];
@@ -130,7 +130,7 @@ extern "C" void sub_14058d610(Struct_14058d610_query* query /* src: GUESS (low) 
 
         item->unkF8 = record->unkC8;
 
-        const char* path = (const char*)item->unk20;  // src: GUESS (low)
+        const char* path = (const char*)item->path;  // src: GUESS (low)
         const char* src = path ? path : str_Empty_19;  // src: GUESS (low)
 
         BSStr s;  // src: GUESS (medium)

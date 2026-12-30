@@ -45,9 +45,9 @@ static_assert(sizeof(Struct_140feb7f0_entry) == 0x10, "Struct_140feb7f0_entry la
 namespace {
 // Struct_140fec690_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fec690_entry {
-    long long unk00;                    // 00
+    long long next;                    // 00  src: GUESS (medium)
     long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    unsigned int bestValue;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fec690_entry) == 0x18, "Struct_140fec690_entry layout");
@@ -144,7 +144,7 @@ namespace {
 // Struct_140fec380_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fec380_candidate {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* nodeName;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fec380_candidate) == 0x20, "Struct_140fec380_candidate layout");
 }
@@ -152,7 +152,7 @@ namespace {
 // Struct_140fec380_found2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fec380_found2 {
     unsigned char _pad_0[0x8];
-    Struct_140fec380_found2* unk08;  // 08
+    Struct_140fec380_found2* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fec380_found2) == 0x10, "Struct_140fec380_found2 layout");
 }
@@ -176,7 +176,7 @@ static_assert(sizeof(Struct_140fec380_lodMap) == 0x20, "Struct_140fec380_lodMap 
 namespace {
 // Struct_140fec380_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fec380_entry {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     char unk0C;                         // 0C
     unsigned char _pad_D[0x3];
@@ -451,11 +451,11 @@ char NiBSBoneLODController::BuildBoneMap(void* node__p /* src: GUESS (low) */, v
         goto l10;
     // Walk the bucket chain until the predicate matches an entry.
     while (!(*(unsigned char (**)(void**, void*, void*))((char*)*table + 0x10))(table, node, (void*)entry->unk08)) {
-        entry = (Struct_140fec690_entry*)entry->unk00;
+        entry = (Struct_140fec690_entry*)entry->next;
         if (!entry)
             goto l10;
     }
-    bestValue = entry->unk10;
+    bestValue = entry->bestValue;
     result = 1;
     goto after;
 l10:
@@ -551,14 +551,14 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
                 Struct_140fec380_found2* found2 = (Struct_140fec380_found2*)(*(char* (**)(char*))(*(char**)nodeEntry + 0x10))(nodeEntry);  // src: GUESS (low)
                 if (found2) {
                     while ((char*)found2 != NiStringExtraData_ms_RTTI) {
-                        found2 = found2->unk08;
+                        found2 = found2->next;
                         if (!found2) break;
                     }
                 }
                 bool hasRoot = found2 != 0;  // src: GUESS (low)
                 Struct_140fec380_candidate* candidate = (Struct_140fec380_candidate*)(hasRoot ? nodeEntry : 0);  // src: GUESS (low)
                 if (candidate) {
-                    const char* nodeName = candidate->unk18;  // src: GUESS (medium)
+                    const char* nodeName = candidate->nodeName;  // src: GUESS (medium)
                     if (nodeName && crt_strstr_a97e6(nodeName, str_BSBoneLODBone)) {
                         matchedName = nodeName;
                         break;
@@ -597,7 +597,7 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
                                             found = true;
                                             break;
                                         }
-                                        entry = (Struct_140fec380_entry*)entry->unk00;
+                                        entry = (Struct_140fec380_entry*)entry->next;
                                     }
                                     if (found) {
                                         entry->unk0C = 1;

@@ -12,7 +12,7 @@ namespace {
 struct Struct_140764e00_dstArr {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -43,7 +43,7 @@ extern "C" char sub_140764e00(clib::BSTArray<void>* srcArr /* src: GUESS (medium
         if (srcCount) {
             unsigned dstSize = *dstSizePtr;  // src: GUESS (medium)
             if (srcCount != dstSize) {
-                unsigned dstCap = dstArr->unk10;  // src: GUESS (medium)
+                unsigned dstCap = dstArr->capacity;  // src: GUESS (medium)
                 unsigned long long from;  // src: GUESS (medium)
                 unsigned cntz;  // src: GUESS (medium)
                 bool nz;  // src: GUESS (medium)
@@ -74,7 +74,7 @@ extern "C" char sub_140764e00(clib::BSTArray<void>* srcArr /* src: GUESS (medium
         return 1;
     }
 
-    unsigned dstCap = dstArr->unk10;  // src: GUESS (medium)
+    unsigned dstCap = dstArr->capacity;  // src: GUESS (medium)
     void* functor[2];  // src: GUESS (medium) scrap-allocator functor {vtbl, dstArr}
     if (dstCap < srcCount) {
         functor[0] = vtbl_1417efb40;
@@ -94,7 +94,7 @@ extern "C" char sub_140764e00(clib::BSTArray<void>* srcArr /* src: GUESS (medium
         if (si >= size) {
             functor[0] = vtbl_1417efb40;
             functor[1] = dstArr;
-            unsigned r = BSTArrayBase_AddUninitialized(dstSizePtr, functor, dstArr->unk10, 4);  // src: GUESS (medium)
+            unsigned r = BSTArrayBase_AddUninitialized(dstSizePtr, functor, dstArr->capacity, 4);  // src: GUESS (medium)
             if (r == 0xFFFFFFFFu) {
                 ++p;
                 continue;

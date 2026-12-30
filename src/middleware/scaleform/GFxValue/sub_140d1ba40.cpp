@@ -97,7 +97,7 @@ namespace {
 // Struct_140d1ba40_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1ba40_v12 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long freeIndex;                    // 10  src: GUESS (low)
     Struct_140d1ba40_v12_unk18* unk18;  // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
@@ -147,10 +147,10 @@ LABEL_6:
     ++*(long long*)*self;
     char* tableData = (char*)*self;
     Struct_140d1ba40_v12* occupiedEntry = (Struct_140d1ba40_v12*)&((Struct_140d1ba40_tableData_el*)tableData)[slotIndex];
-    long long unk10 = occupiedEntry->unk10;
+    long long unk10 = occupiedEntry->freeIndex;
     char result;
     if (unk10 == -2) {
-        occupiedEntry->unk10 = -1;
+        occupiedEntry->freeIndex = -1;
         Struct_140d1ba40_v14* keyNode = (Struct_140d1ba40_v14*)*(long long*)key->unk00;
         *(long long*)&occupiedEntry->unk18 = (long long)keyNode;
         ++keyNode->unk10;
@@ -176,7 +176,7 @@ LABEL_6:
                 GASStringNode_ReleaseNode((Obj*)oldKeyNode);
             *(long long*)&occupiedEntry->unk18 = (long long)storedNode;
             result = GASValue_assign((char*)&occupiedEntry->unk20, (char*)key->unk08);
-            occupiedEntry->unk10 = freeIndex;
+            occupiedEntry->freeIndex = freeIndex;
         } else {
             long long* chainLink = (long long*)&((Struct_140d1ba40_tableData_el*)tableData)[naturalIndex].unk10;
             long long i = *chainLink;
@@ -197,7 +197,7 @@ LABEL_6:
                 GASStringNode_ReleaseNode((Obj*)oldKeyAlt);
             *(long long*)&occupiedEntry->unk18 = (long long)saved;
             result = GASValue_assign((char*)&occupiedEntry->unk20, (char*)key->unk08);
-            occupiedEntry->unk10 = -1;
+            occupiedEntry->freeIndex = -1;
         }
     }
     return result;

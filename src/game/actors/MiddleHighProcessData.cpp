@@ -88,7 +88,7 @@ namespace {
 // Struct_1407338f0_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407338f0_ent {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* list;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
@@ -125,8 +125,8 @@ namespace {
 // Struct_140733e40_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140733e40_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* refB;                        // 08  src: GUESS (low)
+    void* refA;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140733e40_cur) == 0x20, "Struct_140733e40_cur layout");
@@ -442,7 +442,7 @@ void MiddleHighProcessData::ClearAnimationSets() {
             unsigned long long off = (unsigned long long)idx << 5;  // src: GUESS (medium)
             *(long long*)(off + (char*)this->subGraphHandles.data) = 0;
             Struct_1407338f0_ent* ent = (Struct_1407338f0_ent*)((char*)this->subGraphHandles.data + off);  // src: GUESS (medium)
-            char** list = (char**)ent->unk08;  // src: GUESS (medium)
+            char** list = (char**)ent->list;  // src: GUESS (medium)
             if (list) {
                 unsigned n = ent->unk18;  // src: GUESS (medium)
                 if (n) {
@@ -481,7 +481,7 @@ void MiddleHighProcessData::ClearAnimationSets() {
                         --rem;
                     } while (rem);
                 }
-                BSTArrayHeapAllocator_Deallocate(&ent->unk08);
+                BSTArrayHeapAllocator_Deallocate(&ent->list);
                 ent->unk18 = 0;
             }
             ++idx;
@@ -527,10 +527,10 @@ __int64 MiddleHighProcessData::ClearNodeList() {
         do {
             Struct_140733e40_cur* cur = (Struct_140733e40_cur*)node;  // src: GUESS (medium) current list node
             node = (char*)cur->unk18;  // src: GUESS (medium) next node
-            NiRefObject* refA = (NiRefObject*)cur->unk10;  // src: GUESS (low) refcounted member
+            NiRefObject* refA = (NiRefObject*)cur->refA;  // src: GUESS (low) refcounted member
             if (refA && _InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
                 refA->DeleteThis();
-            NiRefObject* refB = (NiRefObject*)cur->unk08;  // src: GUESS (low) refcounted member
+            NiRefObject* refB = (NiRefObject*)cur->refB;  // src: GUESS (low) refcounted member
             if (refB) {
                 if (_InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) == 1)
                     refB->DeleteThis();

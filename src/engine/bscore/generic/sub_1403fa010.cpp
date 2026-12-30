@@ -22,7 +22,7 @@ namespace {
 // Struct_1403fa010_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fa010_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* body;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403fa010_self) == 0x38, "Struct_1403fa010_self layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1403fa010_self) == 0x38, "Struct_1403fa010_self layo
 extern "C" void hkpEntity_Activate(void* body);  // 140b4aff0
 
 extern "C" void sub_1403fa010(Struct_1403fa010_self* self /* src: GUESS (medium) */) {
-    Struct_1403fa010_body* body = (Struct_1403fa010_body*)self->unk30;  // src: GUESS (medium) (object at self+0x30, per header comment)
+    Struct_1403fa010_body* body = (Struct_1403fa010_body*)self->body;  // src: GUESS (medium) (object at self+0x30, per header comment)
     const __m128 axisMask = _mm_set_ps(0.0f, 1.0f, 0.0f, 0.0f);  // src: GUESS (low) (lane mask with y = 1)
     const __m128 halfNeg = _mm_set1_ps(-0.5f);  // src: GUESS (low) (constant -0.5 broadcast)
     __m128 quat = _mm_loadu_ps((const float*)&body->unk1E0);  // src: GUESS (high) (quaternion loaded from body+0x1e0)

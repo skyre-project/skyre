@@ -28,7 +28,7 @@ struct Struct_140e629a0_self {
     unsigned long long unk10;           // 10
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    unsigned long long unk28;           // 28
+    unsigned long long index;           // 28  src: GUESS (low)
     unsigned long long unk30;           // 30
     unsigned char _pad_38[0x8];
     void* unk40;                        // 40
@@ -64,18 +64,18 @@ extern "C" long long sub_140e629a0(long long shape /* src: GUESS (medium) */, in
     e.d5 = rStyle;
     e.d6 = lineStyle;
 
-    unsigned long long unk28 = self->unk28;
+    unsigned long long unk28 = self->index;
     unsigned long long pathPage = unk28 >> 6;
     if (pathPage >= self->unk30) {
-        GArrayPagedBase_allocatePage_636c0(&self->unk28, pathPage);
-        unk28 = self->unk28;
+        GArrayPagedBase_allocatePage_636c0(&self->index, pathPage);
+        unk28 = self->index;
     }
     unsigned long long pathOffset = 0x20ULL * (unk28 & 0x3F);
     char* pathBlock = ((char**)self->unk40)[pathPage];
     memcpy(pathBlock + pathOffset, &e, 32);
 
-    unsigned long long idx = self->unk28;
-    self->unk28 = idx + 1;
+    unsigned long long idx = self->index;
+    self->index = idx + 1;
     self->unk48 = ((char**)self->unk40)[idx >> 6] + 0x20ULL * (idx & 0x3F);
 
     if (lStyle >= 0) {

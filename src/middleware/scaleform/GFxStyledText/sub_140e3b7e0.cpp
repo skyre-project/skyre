@@ -13,7 +13,7 @@ struct Struct_140e3b7e0_self {
     unsigned long long unk10;           // 10
     unsigned char _pad_18[0x40];
     unsigned long long FirstCharInParagraphIndex;           // 58
-    void* unk60;                        // 60
+    void* placeHolder;                        // 60  src: GUESS (medium)
     unsigned long long unk68;           // 68
     unsigned long long unk70;           // 70
     unsigned short unk78;               // 78
@@ -33,7 +33,7 @@ extern "C" char* sub_140e3b7e0(Struct_140e3b7e0_self* self) {
     if (entry->PlaceHolder)
         ++*(int*)(entry->PlaceHolder);
     // release the previously held handle before replacing it
-    char* oldHandle = (char*)self->unk60;  // src: GUESS (medium)
+    char* oldHandle = (char*)self->placeHolder;  // src: GUESS (medium)
     if (oldHandle) {
         if ((*(int*)oldHandle)-- == 1) {
             GFxTextFormat_dtor(oldHandle);
@@ -41,9 +41,9 @@ extern "C" char* sub_140e3b7e0(Struct_140e3b7e0_self* self) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, oldHandle);
         }
     }
-    *(unsigned long long*)&self->unk60 = entry->PlaceHolder;
+    *(unsigned long long*)&self->placeHolder = entry->PlaceHolder;
     unsigned long long* vtbl = (unsigned long long*)self->unk00;  // src: GUESS (low)
     unsigned long long* vfn0 = (unsigned long long*)vtbl[0];  // src: GUESS (low)
     self->unk68 = vfn0[self->unk08];
-    return (char*)&self->unk60;
+    return (char*)&self->placeHolder;
 }

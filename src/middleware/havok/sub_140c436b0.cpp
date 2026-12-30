@@ -52,7 +52,7 @@ namespace {
 struct Struct_140c436b0_e {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c436b0_e) == 0x18, "Struct_140c436b0_e layout");
 }
@@ -61,13 +61,13 @@ namespace {
 // Struct_140c436b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c436b0_node {
     unsigned char _pad_0[0x48];
-    char* unk48;                        // 48
+    char* ref;                        // 48  src: GUESS (low)
     char* unk50;                        // 50
     void* unk58;                        // 58
     void* unk60;                        // 60
     int unk68;                          // 68
     unsigned char _pad_6C[0x14];
-    int unk80;                          // 80
+    int index;                          // 80  src: GUESS (low)
     float unk84;                        // 84
     unsigned char _pad_88[0x8];
     void* unk90;                        // 90
@@ -95,7 +95,7 @@ struct Struct_140c436b0_visited {
     unsigned char _pad_10[0x8];
     char* unk18;  // 18
     unsigned char _pad_20[0x8];
-    char* unk28;  // 28
+    char* entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c436b0_visited) == 0x30, "Struct_140c436b0_visited layout");
 }
@@ -282,16 +282,16 @@ extern "C" bool sub_140c436b0(hkbContext* ctx, Struct_140c436b0_flags* flags, vo
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)node);
     bool seen = false;
-    char* entries = visited->unk28;
+    char* entries = visited->entries;
     if (entries) {
         Struct_140c436b0_e* e = &((Struct_140c436b0_e*)entries)[(hash & (unsigned)(visited->unk0C - 1))];
-        if (e->unk10) {
+        if (e->next) {
             for (;;) {
                 if (e->unk00 == (char*)node) {
                     seen = true;
                     break;
                 }
-                e = (Struct_140c436b0_e*)e->unk10;
+                e = (Struct_140c436b0_e*)e->next;
                 if ((char*)e == visited->unk18) break;
             }
         }
@@ -389,7 +389,7 @@ dispatch:
         if (((CollectFn)Vf(visitor, 0x30))(visitor, (char*)ctx, (char*)node, weight, &arr)) {
             int idx;
             if (weight->flags == 0 || flags->unk09)
-                idx = node->unk80;
+                idx = node->index;
             else
                 idx = hkbStateMachine_getStartStateId((char*)node, ctx, 0);
             int s = hkbStateMachine_getStateIndex((char*)node, idx, 0);
@@ -445,7 +445,7 @@ dispatch:
     if (flags->unk08) {
         if (((bool (*)(char*))Vf(node, 0xa8))((char*)node)) {
             if (flags->unk08 && weight->flags && GetGlobal_dd9f0() == cls) {
-                char* ref = node->unk48;
+                char* ref = node->ref;
                 if (ref) result = sub_140c436b0(ctx, flags, visitor, (Struct_140c436b0_node*)ref, weight, visited);
                 goto generic_child;
             }
@@ -498,7 +498,7 @@ generic_child:
         } else {
             // transition between two states: blend weights by the transition progress
             float one = kFloat_1_copy10;
-            float dur = node->unk84 + *(float*)&node->unk80;
+            float dur = node->unk84 + *(float*)&node->index;
             float t;
             if (dur == 0.0f) {
                 t = 0.0f;

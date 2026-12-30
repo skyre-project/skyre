@@ -31,7 +31,7 @@ struct Struct_140d1c500_v6 {
     Struct_140d1c500_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x138];         // 10  src: SHAPE (embedded object: address only)
-    void* unk148;                       // 148
+    void* pLog;                       // 148  src: GUESS (medium)
     unsigned char _pad_150[0x2490];
     unsigned int unk25E0;  // 25E0
     unsigned char _pad_25E4[0x4];
@@ -75,13 +75,13 @@ extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* character /* src:
         void* sub = &settings->unk10;
         void* nw = (*(void* (**)(void*, int))(*(char**)sub + 0x18))(sub, 4);
         if (nw) RefCountImpl_AddRef(nw);
-        void* old = settings->unk148;
+        void* old = settings->pLog;
         if (old) RefCountImpl_Release(old);
-        settings->unk148 = nw;
+        settings->pLog = nw;
         if (nw) RefCountImpl_Release(nw);
     }
     bool z = o->UseSuffix == 0;
-    o->pLog = settings->unk148;
+    o->pLog = settings->pLog;
     if (!z && !((settings->unk25E0 >> 5) & 1)) {
         long long n = -1;
         do { ++n; } while (suffix[n]);

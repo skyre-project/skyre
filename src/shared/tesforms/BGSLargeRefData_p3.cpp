@@ -45,18 +45,18 @@ struct Struct_140290b50_self {
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* secondTable;  // 28  src: GUESS (low)
     unsigned char _pad_30[0xC];
-    unsigned int unk3C;                 // 3C
+    unsigned int thirdCount;                 // 3C  src: GUESS (low)
     unsigned long long unk40;           // 40
     unsigned char _pad_48[0x10];
-    void* unk58;  // 58
+    void* thirdTable;  // 58  src: GUESS (low)
     unsigned char _pad_60[0xC];
     unsigned int unk6C;                 // 6C
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
     unsigned char _pad_78[0x10];
-    void* unk88;  // 88
+    void* firstTable;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140290b50_self) == 0x90, "Struct_140290b50_self layout");
 }
@@ -157,7 +157,7 @@ namespace {
 struct Struct_140290f90_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_140290f90_entry* unk10;  // 10
+    Struct_140290f90_entry* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140290f90_entry) == 0x18, "Struct_140290f90_entry layout");
 }
@@ -238,7 +238,7 @@ void BGSLargeRefData::ClearAllOverlapData() {
     Struct_140290b50_self* self = (Struct_140290b50_self*)this;
     TagScope tag(0x6B);
 
-    Entry24* firstTable = (Entry24*)self->unk88;
+    Entry24* firstTable = (Entry24*)self->firstTable;
     uint32_t firstCount;
     if (firstTable) {
         firstCount = self->unk6C;
@@ -261,7 +261,7 @@ void BGSLargeRefData::ClearAllOverlapData() {
     self->unk70 = firstCount;
     self->unk74 = firstCount;
 
-    Entry24* secondTable = (Entry24*)self->unk28;
+    Entry24* secondTable = (Entry24*)self->secondTable;
     uint32_t secondCount;
     if (secondTable) {
         secondCount = self->unk0C;
@@ -284,9 +284,9 @@ void BGSLargeRefData::ClearAllOverlapData() {
     self->unk10 = secondCount;
     self->unk14 = secondCount;
 
-    Entry16* thirdTable = (Entry16*)self->unk58;
+    Entry16* thirdTable = (Entry16*)self->thirdTable;
     if (thirdTable) {
-        uint32_t thirdCount = self->unk3C;
+        uint32_t thirdCount = self->thirdCount;
         if (thirdCount) {
             do {
                 --thirdCount;
@@ -296,15 +296,15 @@ void BGSLargeRefData::ClearAllOverlapData() {
                 }
                 ++thirdTable;
             } while (thirdCount);
-            thirdTable = (Entry16*)self->unk58;
+            thirdTable = (Entry16*)self->thirdTable;
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(thirdTable, false);
-        self->unk58 = nullptr;
+        self->thirdTable = nullptr;
     }
-    self->unk3C = 0;
+    self->thirdCount = 0;
     self->unk40 = 0;
 }
 
@@ -389,7 +389,7 @@ void BGSLargeRefData::DecrementQueuedRefTimer(TESObjectREFR* refr /* src: GUESS 
             Struct_140290f90_entry* buckets = (Struct_140290f90_entry*)((Struct_140290f90_self*)this)->unkF0;  // src: GUESS (high)
             if (buckets) {
                 Struct_140290f90_entry* entry = &buckets[(unsigned long long)(hash & (((Struct_140290f90_self*)this)->unkD4 - 1))];  // src: GUESS (high)
-                bool done = entry->unk10 == nullptr;  // src: GUESS (medium)
+                bool done = entry->next == nullptr;  // src: GUESS (medium)
                 for (; !done; done = (char*)entry == (char*)((Struct_140290f90_self*)this)->unkE0) {
                     if (entry->unk00 == key) {
                         unsigned long long val = *(unsigned long long*)((Struct_140290f90_entry_2*)entry)->unk04;  // src: GUESS (medium)
@@ -407,7 +407,7 @@ void BGSLargeRefData::DecrementQueuedRefTimer(TESObjectREFR* refr /* src: GUESS 
                         }
                         break;
                     }
-                    entry = entry->unk10;
+                    entry = entry->next;
                 }
             }
             Struct_140290f90_lk* lk = (Struct_140290f90_lk*)g.p;  // src: GUESS (medium)

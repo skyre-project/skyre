@@ -9,7 +9,7 @@ struct Struct_1403856b0_self {
     unsigned char unk20[0x200];         // 20  src: SHAPE (embedded object: address only)
     unsigned int unk220;                // 220
     unsigned char _pad_224[0xC];
-    unsigned int unk230;  // 230
+    unsigned int bufPos;  // 230  src: GUESS (low)
     unsigned char _pad_234[0x4];
 };
 static_assert(sizeof(Struct_1403856b0_self) == 0x238, "Struct_1403856b0_self layout");
@@ -17,24 +17,24 @@ static_assert(sizeof(Struct_1403856b0_self) == 0x238, "Struct_1403856b0_self lay
 extern "C" int BSSystemFile_DoWrite(void* f /* src: GUESS (low) */, const void* buf /* src: GUESS (low) */, unsigned long n /* src: GUESS (low) */, void* written /* src: GUESS (low) */);  // 140ec0600
 
 extern "C" unsigned int sub_1403856b0(Struct_1403856b0_self* self, const char* src /* src: GUESS (high) */, unsigned int n /* src: GUESS (medium) */) {
-    unsigned int bufPos = self->unk230;  // src: GUESS (medium) write offset into buffer
+    unsigned int bufPos = self->bufPos;  // src: GUESS (medium) write offset into buffer
     char* bufPtr = (char*)&self->unk20 + bufPos;  // src: GUESS (medium) destination cursor
     unsigned int remaining = n;  // src: GUESS (medium) countdown of bytes left
     if (!n)
         return 0;
     do {
         --remaining;
-        if (self->unk230 == 0x200) {
+        if (self->bufPos == 0x200) {
             // Buffer full: flush it, keep the high flag bits of the status word, store the result code
             u64 written = 0;  // src: GUESS (low) out-param for the flush call
             int flushResult = BSSystemFile_DoWrite(&self->unk220, &self->unk20, 0x200, &written);  // src: GUESS (medium) flush return code
             self->unk220 &= 0xA0000000u;
             self->unk220 |= (unsigned int)flushResult;
-            self->unk230 = 0;
+            self->bufPos = 0;
         }
         char ch = *src++;  // src: GUESS (high) byte being copied
         *bufPtr++ = ch;
-        ++self->unk230;
+        ++self->bufPos;
     } while (remaining);
     return n;
 }

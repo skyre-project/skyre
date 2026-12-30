@@ -42,7 +42,7 @@ struct Struct_1409824d0_ln {
     unsigned char _pad_8[0x10];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    char* unk20;                        // 20
+    char* line;                        // 20  src: GUESS (low)
     char* unk28;                        // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
@@ -204,7 +204,7 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
                 SimpleAnimationGraphManagerHolder_ctor((char*)ln);
                 ln->unk18 = 0;
                 ln->unk00 = vtbl_1419801c0;
-                ln->unk20 = (char*)line;
+                ln->line = (char*)line;
                 _InterlockedIncrement((volatile long*)&line->_refCount);
                 ln->unk28 = (char*)node0;
                 ln->unk30 = i;

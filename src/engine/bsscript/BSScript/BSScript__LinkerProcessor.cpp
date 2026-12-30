@@ -126,7 +126,7 @@ struct Struct_1414e1430_map {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* bucketArr;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414e1430_map) == 0x30, "Struct_1414e1430_map layout");
 }
@@ -134,8 +134,8 @@ namespace {
 // Struct_1414e1430_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e1430_entry {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* info;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e1430_entry) == 0x18, "Struct_1414e1430_entry layout");
 }
@@ -409,16 +409,16 @@ void BSScript__LinkerProcessor::TypeCheckObjects() {
         Struct_1414e1430_map* map = (Struct_1414e1430_map*)this->classMap;  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, *keyPtr);
-        char* bucketArr = (char*)map->unk28;  // src: GUESS (medium)
+        char* bucketArr = (char*)map->bucketArr;  // src: GUESS (medium)
         if (!bucketArr) continue;
         Struct_1414e1430_entry* entry = &((Struct_1414e1430_entry*)bucketArr)[(hash & (map->unk0C - 1))];  // src: GUESS (medium)
-        if (!entry->unk10) continue;
+        if (!entry->next) continue;
         while (entry->unk00 != *keyPtr) {
-            entry = (Struct_1414e1430_entry*)entry->unk10;
+            entry = (Struct_1414e1430_entry*)entry->next;
             if ((char*)entry == (char*)map->unk18) goto next;
         }
         {
-            BSScript__ObjectTypeInfo* info = (BSScript__ObjectTypeInfo*)entry->unk08;  // src: GUESS (medium)
+            BSScript__ObjectTypeInfo* info = (BSScript__ObjectTypeInfo*)entry->info;  // src: GUESS (medium)
             if (!info) continue;
             _InterlockedIncrement((volatile long*)info);
             entryRef.p = (int*)info;

@@ -212,7 +212,7 @@ namespace {
 struct Struct_14063f3d0_table {
     Struct_14063f3d0_unk00_el* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14063f3d0_table) == 0x18, "Struct_14063f3d0_table layout");
@@ -333,7 +333,7 @@ namespace {
 // Struct_14063e6b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063e6b0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -343,11 +343,11 @@ struct Struct_14063e6b0_self {
     unsigned char _pad_34[0x4];
     unsigned char unk38[0x30];          // 38
     unsigned char unk68[0x3C];          // 68
-    unsigned int unkA4;                 // A4
+    unsigned int count;                 // A4  src: GUESS (low)
     unsigned char _pad_A8[0x4];
     unsigned int unkAC;  // AC
     unsigned char _pad_B0[0x10];
-    unsigned long long unkC0;  // C0
+    unsigned long long table;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14063e6b0_self) == 0xC8, "Struct_14063e6b0_self layout");
 }
@@ -796,7 +796,7 @@ void BGSCreatedObjectManager::DestroyEnchantment(char* target /* src: GUESS (med
     BSAutoLock_BSSpinLock_ctor(&guard, (volatile unsigned long*)&self->unkC8);
     LockRel lockRel{&guard};  // src: GUESS (medium)
     Struct_14063f3d0_table* table = (Struct_14063f3d0_table*)((char*)self + (useAltTable ? 8 : 0x20));  // src: GUESS (medium)
-    unsigned count = table->unk10;  // src: GUESS (medium)
+    unsigned count = table->count;  // src: GUESS (medium)
     unsigned entryIdx = 0xFFFFFFFF;  // src: GUESS (medium)
     unsigned scan = 0;  // src: GUESS (medium)
     while (scan < count) {
@@ -815,12 +815,12 @@ void BGSCreatedObjectManager::DestroyEnchantment(char* target /* src: GUESS (med
             if (entry)
                 ((PolymorphicObject*)entry)->DeletingDtor(1);
             table->unk00[(size_t)entryIdx].unk00 = 0;
-            unsigned oldCount = table->unk10;  // src: GUESS (medium)
+            unsigned oldCount = table->count;  // src: GUESS (medium)
             unsigned tailCount = oldCount - entryIdx - 1;  // src: GUESS (medium)
             unsigned moveCount = tailCount < 1 ? tailCount : 1;  // src: GUESS (medium)
-            BSTArrayBase_MoveItems(&table->unk10, (char*)table->unk00, entryIdx,
-                                   table->unk10 - moveCount, moveCount, 16);
-            --*(int*)&table->unk10;
+            BSTArrayBase_MoveItems(&table->count, (char*)table->unk00, entryIdx,
+                                   table->count - moveCount, moveCount, 16);
+            --*(int*)&table->count;
         }
     }
 }
@@ -932,14 +932,14 @@ void BGSCreatedObjectManager::Destruct_14063e5f0() {
 void BGSCreatedObjectManager::ClearAllData() {
     SKD_FN(14063e6b0);
     Struct_14063e6b0_self* self /* src: GUESS (medium) */ = (Struct_14063e6b0_self*)this;
-    unsigned long long table = self->unkC0;  // src: GUESS (medium)
+    unsigned long long table = self->table;  // src: GUESS (medium)
     unsigned long long* entry = 0;  // src: GUESS (medium)
     unsigned long long tableEnd = 0;  // src: GUESS (medium)
     unsigned long long* entryEnd = 0;  // src: GUESS (medium)
     char found = 0;  // src: GUESS (low)
     if (table) {
         entry = (unsigned long long*)table;
-        tableEnd = table + 0x10ULL * self->unkA4;
+        tableEnd = table + 0x10ULL * self->count;
         do {
             if ((unsigned long long)entry >= tableEnd) break;
             if (((Struct_14063e6b0_entry*)entry)->unk08)
@@ -947,7 +947,7 @@ void BGSCreatedObjectManager::ClearAllData() {
             else
                 entry += 2;
         } while (!found);
-        entryEnd = (unsigned long long*)&((Struct_14063e6b0_table_el*)table)[self->unkA4];
+        entryEnd = (unsigned long long*)&((Struct_14063e6b0_table_el*)table)[self->count];
     }
     // release the live entries of the first table
     while (entry != entryEnd) {
@@ -960,9 +960,9 @@ void BGSCreatedObjectManager::ClearAllData() {
         } while ((unsigned long long)entry < tableEnd && !((Struct_14063e6b0_entry*)entry)->unk08);
     }
 
-    Struct_14063e6b0_table2* table2 = (Struct_14063e6b0_table2*)self->unkC0;  // src: GUESS (medium)
+    Struct_14063e6b0_table2* table2 = (Struct_14063e6b0_table2*)self->table;  // src: GUESS (medium)
     if (table2) {
-        unsigned int count = self->unkA4;  // src: GUESS (medium)
+        unsigned int count = self->count;  // src: GUESS (medium)
         if (count) {
             do {
                 --count;
@@ -972,19 +972,19 @@ void BGSCreatedObjectManager::ClearAllData() {
                 }
                 ++table2;
             } while (count);
-            table2 = (Struct_14063e6b0_table2*)self->unkC0;
+            table2 = (Struct_14063e6b0_table2*)self->table;
         }
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         MemoryManager_Instance_cbuffer.Deallocate(table2, 0);
-        self->unkC0 = 0;
+        self->table = 0;
     }
-    *(unsigned long long*)&self->unkA4 = 0;
+    *(unsigned long long*)&self->count = 0;
     self->unkAC = 0;
 
     unsigned int count2 = self->unk18;  // src: GUESS (medium)
     if (count2) {
-        unsigned long long* entries = (unsigned long long*)self->unk08;  // src: GUESS (medium)
+        unsigned long long* entries = (unsigned long long*)self->entries;  // src: GUESS (medium)
         unsigned long long* entriesEnd = &entries[2 * count2];  // src: GUESS (medium)
         for (; entries != entriesEnd; entries += 2) {
             char* obj = (char*)*entries;  // src: GUESS (medium)
@@ -994,8 +994,8 @@ void BGSCreatedObjectManager::ClearAllData() {
             *entries = 0;
         }
     }
-    if (self->unk08) {
-        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->unk08);
+    if (self->entries) {
+        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->entries);
         self->unk18 = 0;
     }
 

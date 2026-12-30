@@ -36,7 +36,7 @@ namespace {
 // Struct_141308520_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308520_v8 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* sessionSlot;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141308520_v8) == 0x10, "Struct_141308520_v8 layout");
 }
@@ -87,7 +87,7 @@ extern "C" void** sub_141308520(void** object /* src: GUESS (low) */, void* a2) 
     sessionSlot[0] = operationState;
     sessionSlot[2] = holder->c;
     if (operationState)
-        operationState->unk08 = sessionSlot;
+        operationState->sessionSlot = sessionSlot;
     holder->c = 0;
     holder->a = 0;
     holder->ctrl = 0;

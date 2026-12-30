@@ -14,7 +14,7 @@ namespace {
 // Struct_140863f50_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140863f50_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140863f50_entry) == 0x10, "Struct_140863f50_entry layout");
 }
@@ -103,7 +103,7 @@ void CombatThreat::UpdateThreatDirection(Projectile* projectile /* src: GUESS (m
                                     match = true;
                                     break;
                                 }
-                                entry = (Struct_140863f50_entry*)entry->unk08;
+                                entry = (Struct_140863f50_entry*)entry->next;
                             }
                             self->unk50 = match ? worldObj : 0;
                         }

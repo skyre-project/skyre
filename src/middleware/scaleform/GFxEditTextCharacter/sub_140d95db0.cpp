@@ -67,7 +67,7 @@ struct Struct_140d95db0_stateOwner {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x168];
-    void* unk180;  // 180
+    void* stateNode;  // 180  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d95db0_stateOwner) == 0x188, "Struct_140d95db0_stateOwner layout");
 }
@@ -116,7 +116,7 @@ extern "C" char GFxASCharacter_ModifyOptimizedPlayListLocal(void* self, void* p)
 extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, GFxASCharacter* target /* src: GUESS (low) */, int value /* src: GUESS (low) */, int flag /* src: GUESS (low) */) {
     GFxEditTextCharacter* self = owner;
     Struct_140d95db0_stateOwner* stateOwner = (Struct_140d95db0_stateOwner*)self->unk118;  // src: GUESS (medium)
-    Struct_140d95db0_stateNode* stateNode = (Struct_140d95db0_stateNode*)stateOwner->unk180;  // src: GUESS (medium)
+    Struct_140d95db0_stateNode* stateNode = (Struct_140d95db0_stateNode*)stateOwner->stateNode;  // src: GUESS (medium)
     unsigned short stateWord;  // src: GUESS (medium)
     if (stateNode)
         stateWord = stateNode->unk88 >> 1;
@@ -128,14 +128,14 @@ extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium)
         if (mode)
             goto L18;
         self->unk1B0 = -1;
-        Struct_140d95db0_node* node = (Struct_140d95db0_node*)stateOwner->unk180;  // src: GUESS (medium)
+        Struct_140d95db0_node* node = (Struct_140d95db0_node*)stateOwner->stateNode;  // src: GUESS (medium)
         if (!node)
             goto L18;
         if ((self->unk160 & 0x200) == 0) {
             GFxTextDocView_SetSelection(node->unk10, 0, 0);
             stateOwner = (Struct_140d95db0_stateOwner*)self->unk118;
         }
-        GFxTextEditorKit_OnKillFocus(stateOwner->unk180);
+        GFxTextEditorKit_OnKillFocus(stateOwner->stateNode);
         goto L16;
     }
     {
@@ -147,8 +147,8 @@ extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium)
             nodeOwner = (Struct_140d95db0_stateOwner*)self->unk118;
         }
         self->unk1B0 = value;
-        if (nodeOwner->unk180) {
-            GFxTextEditorKit_OnSetFocus(nodeOwner->unk180);
+        if (nodeOwner->stateNode) {
+            GFxTextEditorKit_OnSetFocus(nodeOwner->stateNode);
         L16: {
             Struct_140d95db0_refr* refr = (Struct_140d95db0_refr*)((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)owner)->GetMovieRoot)(owner);  // src: GUESS (medium)
             if (refr)

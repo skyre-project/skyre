@@ -10,7 +10,7 @@ namespace {
 struct Struct_140f5cf10_entry {
     long long unk00;                    // 00
     float unk08;                        // 08
-    float unk0C;                        // 0C
+    float secondWeight;                        // 0C  src: GUESS (low)
     signed char unk10;                  // 10
     unsigned char _pad_11[0x3];
     float unk14;  // 14
@@ -98,8 +98,8 @@ void NiBlendInterpolator::ComputeNormalizedWeightsFor2() {
     firstProduct = firstScale * firstActive->unk08;
     secondProduct = secondScale * secondActive->unk08;
     if (firstProduct == 0.0f && secondProduct == 0.0f) {
-        *(int*)&firstActive->unk0C = 0;
-        *(int*)&secondActive->unk0C = 0;
+        *(int*)&firstActive->secondWeight = 0;
+        *(int*)&secondActive->secondWeight = 0;
         return;
     }
     firstPriority = firstActive->unk10;
@@ -108,50 +108,50 @@ void NiBlendInterpolator::ComputeNormalizedWeightsFor2() {
         if (firstPriority >= secondPriority) {
             inverseTotal = 1.0f / (secondProduct + firstProduct);
             secondWeight = inverseTotal * secondProduct;
-            firstActive->unk0C = inverseTotal * firstProduct;
+            firstActive->secondWeight = inverseTotal * firstProduct;
         } else {
             if (secondScale == 1.0f) {
-                *(int*)&firstActive->unk0C = 0;
+                *(int*)&firstActive->secondWeight = 0;
                 goto LABEL_30;
             }
             firstComplementProduct = (1.0f - secondScale) * firstProduct;
             inverseSum2 = 1.0f / ((secondScale * secondProduct) + firstComplementProduct);
-            firstActive->unk0C = firstComplementProduct * inverseSum2;
+            firstActive->secondWeight = firstComplementProduct * inverseSum2;
             secondWeight = (secondProduct * secondActive->unk14) * inverseSum2;
         }
     } else {
         if (firstScale == 1.0f) {
-            firstActive->unk0C = 1.0f;
-            *(int*)&secondActive->unk0C = 0;
+            firstActive->secondWeight = 1.0f;
+            *(int*)&secondActive->secondWeight = 0;
             return;
         }
         secondComplementProduct = (1.0f - firstScale) * secondProduct;
         inverseSum = 1.0f / (secondComplementProduct + (firstScale * firstProduct));
         secondWeight = secondComplementProduct * inverseSum;
-        firstActive->unk0C = (firstScale * firstProduct) * inverseSum;
+        firstActive->secondWeight = (firstScale * firstProduct) * inverseSum;
     }
-    secondActive->unk0C = secondWeight;
+    secondActive->secondWeight = secondWeight;
     if ((this->flags & 2) != 0) {
-        if (secondWeight > firstActive->unk0C) {
-            *(int*)&firstActive->unk0C = 0;
-            *(int*)&secondActive->unk0C = 0x3F800000;
+        if (secondWeight > firstActive->secondWeight) {
+            *(int*)&firstActive->secondWeight = 0;
+            *(int*)&secondActive->secondWeight = 0x3F800000;
         } else {
-            *(int*)&firstActive->unk0C = 0x3F800000;
-            *(int*)&secondActive->unk0C = 0;
+            *(int*)&firstActive->secondWeight = 0x3F800000;
+            *(int*)&secondActive->secondWeight = 0;
         }
         return;
     }
     minWeight = this->weightThreshold;
     if (minWeight > 0.0f) {
         firstBumped = 0;
-        if (minWeight > firstActive->unk0C) {
-            *(int*)&firstActive->unk0C = 0;
+        if (minWeight > firstActive->secondWeight) {
+            *(int*)&firstActive->secondWeight = 0;
             firstBumped = 1;
             minWeight = this->weightThreshold;
         }
-        if (minWeight > secondActive->unk0C || firstBumped) {
+        if (minWeight > secondActive->secondWeight || firstBumped) {
         LABEL_30:
-            secondActive->unk0C = 1.0f;
+            secondActive->secondWeight = 1.0f;
         }
     }
 }

@@ -17,7 +17,7 @@ namespace {
 // Struct_140f6dbc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6dbc0_obj {
     unsigned char _pad_0[0x2A0];
-    void* unk2A0;  // 2A0
+    void* stream;  // 2A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f6dbc0_obj) == 0x2A8, "Struct_140f6dbc0_obj layout");
 }
@@ -45,11 +45,11 @@ extern "C" void sub_140f6dbc0(Struct_140f6dbc0_obj* obj /* src: GUESS (medium) *
             void** data = (void**)(rec + 7);  // src: GUESS (medium)
             ptrdiff_t i = 3;  // src: GUESS (medium)
             do {
-                Struct_140f6dbc0_stream* stream = (Struct_140f6dbc0_stream*)obj->unk2A0;  // src: GUESS (medium)
+                Struct_140f6dbc0_stream* stream = (Struct_140f6dbc0_stream*)obj->stream;  // src: GUESS (medium)
                 int size = 4;  // src: GUESS (medium)
                 stream->unk08 += ((StreamReadFn)stream->unk18)(stream, hdr, 4, &size, 1);
                 if (*hdr) {
-                    Struct_140f6dbc0_stream* stream2 = (Struct_140f6dbc0_stream*)obj->unk2A0;  // src: GUESS (medium)
+                    Struct_140f6dbc0_stream* stream2 = (Struct_140f6dbc0_stream*)obj->stream;  // src: GUESS (medium)
                     size = 4;
                     stream2->unk08 += ((StreamReadFn)stream2->unk18)(stream2, payload, 4, &size, 1);
                     ((TableFn)((void**)NiAnimationKey_ms_saves)[(int)hdr[3]])(obj, *data, *hdr);

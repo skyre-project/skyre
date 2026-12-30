@@ -58,7 +58,7 @@ struct Struct_141022030_outResult {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    long long unk30;                    // 30
+    long long resultFourth;                    // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141022030_outResult) == 0x38, "Struct_141022030_outResult layout");
 }
@@ -202,9 +202,9 @@ struct Opaque_141027e30_initCtx;
 namespace {
 // Struct_141027e30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141027e30_self {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long handleA;                    // 00  src: GUESS (low)
+    long long handleB;                    // 08  src: GUESS (low)
+    int state;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141027e30_self) == 0x18, "Struct_141027e30_self layout");
@@ -219,7 +219,7 @@ struct Struct_141027f80_srcDesc {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned long long unk30;           // 30
+    unsigned long long rowD;           // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141027f80_srcDesc) == 0x38, "Struct_141027f80_srcDesc layout");
 }
@@ -275,7 +275,7 @@ namespace {
 struct Struct_1410282a0_resultImage {
     long long unk00;  // 00
     unsigned char _pad_8[0x40];
-    long long unk48;  // 48
+    long long images;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410282a0_resultImage) == 0x50, "Struct_1410282a0_resultImage layout");
 }
@@ -470,7 +470,7 @@ namespace {
 // Struct_14102fd70_dstDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14102fd70_dstDesc {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long elemCount;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     long long unk18;  // 18
     unsigned char _pad_20[0x8];
@@ -485,7 +485,7 @@ struct Struct_14102fd70_srcDesc {
     long long unk08;                    // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long stride;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* unk28;  // 28
 };
@@ -498,7 +498,7 @@ namespace {
 // Struct_14102fe40_descA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14102fe40_descA {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long count;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     long long unk18;  // 18
     unsigned char _pad_20[0x8];
@@ -513,7 +513,7 @@ struct Struct_14102fe40_other {
     long long unk08;                    // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long stride;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     long long unk28;  // 28
 };
@@ -524,7 +524,7 @@ namespace {
 struct Struct_14102ff70_result {
     long long unk00;  // 00
     unsigned char _pad_8[0x40];
-    long long unk48;  // 48
+    long long images;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14102ff70_result) == 0x50, "Struct_14102ff70_result layout");
 }
@@ -558,7 +558,7 @@ namespace {
 // Struct_141030120_B: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141030120_B {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int bFlags;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141030120_B) == 0x14, "Struct_141030120_B layout");
 }
@@ -684,8 +684,8 @@ static_assert(sizeof(Struct_141031b10_outArgs) == 0x10, "Struct_141031b10_outArg
 namespace {
 // Struct_141031b10_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141031b10_table {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long alignA;                    // 00  src: GUESS (low)
+    long long alignB;                    // 08  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -1007,7 +1007,7 @@ int DirectX::LoadFromDDSMemory(MemoryManager* blob /* src: GUESS (medium) */, un
                     _mm_storeu_si128((__m128i*)outResult, resultFirst);
                     _mm_storeu_si128((__m128i*)&outResult->unk10, resultSecond);
                     _mm_storeu_si128((__m128i*)&outResult->unk20, resultThird);
-                    outResult->unk30 = resultFourth;
+                    outResult->resultFourth = resultFourth;
                 }
                 return 0;
             }
@@ -1629,17 +1629,17 @@ int DirectX::Compress(void* self__p, int stateId /* src: GUESS (low) */, unsigne
     Struct_141027e30_self* self /* src: GUESS (medium) */ = (Struct_141027e30_self*)self__p;
     Opaque_141027e30_initCtx* initCtx /* src: GUESS (low) */ = (Opaque_141027e30_initCtx*)initCtx__p;
     // current state must not sit in the reserved 0x46-0x54 / 0x5e-0x63 ranges
-    int curState = self->unk10;  // src: GUESS (low)
+    int curState = self->state;  // src: GUESS (low)
     if ((curState >= 0x46 && (curState <= 0x54 || (unsigned)(curState - 0x5e) <= 5)) || stateId < 0x46 || (stateId > 0x54 && (unsigned)(stateId - 0x5e) > 5) || DirectX_IsTypeless_28460(stateId))
         return 0x80070057;
     // low 2 bits of each handle are a tag; tagged handles must be 1 or 2
-    long long handleA = self->unk00;  // src: GUESS (low)
+    long long handleA = self->handleA;  // src: GUESS (low)
     bool anyHandleTagged = false;  // src: GUESS (low)
     if ((handleA & 3) != 0) {
         if ((unsigned long long)(handleA - 1) > 1) return 0x80070057;
         anyHandleTagged = true;
     }
-    long long handleB = self->unk08;  // src: GUESS (low)
+    long long handleB = self->handleB;  // src: GUESS (low)
     if ((handleB & 3) != 0) {
         if ((unsigned long long)(handleB - 1) > 1) return 0x80070057;
         anyHandleTagged = true;
@@ -1693,7 +1693,7 @@ int DirectX::Compress_141027f80(void* dims__p, u64 sliceCount /* src: GUESS (med
     _mm_storeu_si128(&req.v0, srcRowA);
     __m128i srcRowC = _mm_loadu_si128((const __m128i*)&srcDesc->unk20);  // src: GUESS (low) packed desc chunk
     _mm_storeu_si128(&req.v1, srcRowB);
-    uint64_t srcRowD = srcDesc->unk30;  // src: GUESS (low) packed desc chunk
+    uint64_t srcRowD = srcDesc->rowD;  // src: GUESS (low) packed desc chunk
     _mm_storeu_si128(&req.v2, srcRowC);
     *((int*)&req.v2 + 3) = format;
     req.v3 = srcRowD;
@@ -1825,7 +1825,7 @@ int32_t DirectX::Decompress_1410282a0(void* srcImages__p, uint64_t nimages /* sr
         return 0x80004005;
     }
 
-    Struct_1410282a0_dstImages* dstImages = (Struct_1410282a0_dstImages*)resultImage->unk48;  // src: GUESS (medium)
+    Struct_1410282a0_dstImages* dstImages = (Struct_1410282a0_dstImages*)resultImage->images;  // src: GUESS (medium)
     if (!dstImages) {
         DirectX_ScratchImage_Release((MemoryManager*)resultImage);
         return 0x80004003;
@@ -3350,20 +3350,20 @@ int DirectX::_ConvertFromR32G32B32A32(void* dstDesc__p, void* srcDesc__p) {
         return 0x80004003;
     if (dstDesc->unk00 != srcDesc->unk00)
         return 0x80004005;
-    long long elemCount = dstDesc->unk08;  // src: GUESS (low)
+    long long elemCount = dstDesc->elemCount;  // src: GUESS (low)
     if (elemCount != srcDesc->unk08)
         return 0x80004005;
     u64 index = 0;  // src: GUESS (low)
     if (elemCount) {
-        unsigned long long stride = srcDesc->unk18;  // src: GUESS (low)
+        unsigned long long stride = srcDesc->stride;  // src: GUESS (low)
         do {
             if (!DirectX_StoreScanline(src, stride, srcDesc->unk10, dst, dstDesc->unk00))
                 return 0x80004005;
-            stride = srcDesc->unk18;
+            stride = srcDesc->stride;
             ++index;
             dst += dstDesc->unk18;
             src += stride;
-        } while (index < (unsigned long long)dstDesc->unk08);
+        } while (index < (unsigned long long)dstDesc->elemCount);
         return 0;
     }
     return 0;
@@ -3379,7 +3379,7 @@ int DirectX::_ConvertFromR32G32B32A32_14102fe40(void* descA__p, int mode /* src:
     // 0x80004003 (E_POINTER) is returned for a missing buffer or failed allocation; 0x80004005 (E_FAIL) for a mismatch.
     if (!descA->unk28)
         return 0x80004003;
-    int hr = DirectX_ScratchImage_Initialize2D(ctx, mode, (void*)descA->unk00, (void*)descA->unk08, (void*)1, 1);  // src: GUESS (medium)
+    int hr = DirectX_ScratchImage_Initialize2D(ctx, mode, (void*)descA->unk00, (void*)descA->count, (void*)1, 1);  // src: GUESS (medium)
     if (hr >= 0) {
         Struct_14102fe40_other* other = (Struct_14102fe40_other*)((void* (*)(const void* a, unsigned long long b, unsigned long long c, unsigned long long d))DirectX_ScratchImage_GetImage)(ctx, 0, 0, 0);  // src: GUESS (medium)
         if (!other) {
@@ -3391,18 +3391,18 @@ int DirectX::_ConvertFromR32G32B32A32_14102fe40(void* descA__p, int mode /* src:
         char* dstElem;  // src: GUESS (low)
         if (srcElem && (dstElem = (char*)other->unk28) != nullptr) {
             if (descA->unk00 == other->unk00) {
-                long long count = descA->unk08;  // src: GUESS (medium)
+                long long count = descA->count;  // src: GUESS (medium)
                 if (count == other->unk08) {
                     u64 i = 0;  // src: GUESS (medium)
                     if (!count)
                         return 0;
-                    long long dstStride = other->unk18;  // src: GUESS (medium)
+                    long long dstStride = other->stride;  // src: GUESS (medium)
                     while (((bool (*)(void* a, unsigned long long b, int c, const void* d, unsigned long long e))DirectX_StoreScanline)(dstElem, dstStride, other->unk10, srcElem, descA->unk00)) {
-                        dstStride = other->unk18;
+                        dstStride = other->stride;
                         ++i;
                         srcElem = srcElem + descA->unk18;
                         dstElem += dstStride;
-                        if (i >= (unsigned long long)descA->unk08)
+                        if (i >= (unsigned long long)descA->count)
                             return 0;
                     }
                 }
@@ -3442,7 +3442,7 @@ int DirectX::_ConvertFromR32G32B32A32_14102ff70(void* srcImages__p, size_t nimag
         return 0x80004005;
     }
 
-    ImageSlice* dstImages = (ImageSlice*)result->unk48;
+    ImageSlice* dstImages = (ImageSlice*)result->images;
     if (!dstImages) {
         DirectX_ScratchImage_Release((MemoryManager*)result);
         return 0x80004003;
@@ -3499,7 +3499,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
     unsigned aF = A->unk10;
     unsigned flagsSrcMasked = flagsDstTypeless;
     if (aF & 8) flagsSrcMasked = flagsDstTypeless & 0xfeffffff;
-    unsigned bF = B->unk10;
+    unsigned bF = B->bFlags;
     unsigned flagsFinal = flagsSrcMasked;
     if (bF & 8) flagsFinal = flagsSrcMasked & 0xfdffffff;
     if ((flagsFinal & 0x3000000) == 0x3000000) flagsFinal = 0;
@@ -3522,7 +3522,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
             n--;
             p++;
         } while (n);
-        bF = B->unk10;
+        bF = B->bFlags;
         aF = A->unk10;
     }
 
@@ -3577,7 +3577,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
             }
         }
 
-        unsigned bFlagsCopy = B->unk10;
+        unsigned bFlagsCopy = B->bFlags;
         if (((bFlagsCopy & 0xf0000) == 0x80000) && ((A->unk10 & 0x80000) == 0)) {
             float(*p)[4] = px;
             for (long long n = count; n; n--, p++) {
@@ -3609,7 +3609,7 @@ void DirectX::_ConvertScanline(float (*px)[4], ptrdiff_t count, int fmtDst, int 
         }
     }
 
-    if (((flagsFinal >> 0x19) & 1) && (*(unsigned char*)&B->unk10 & 3)) {
+    if (((flagsFinal >> 0x19) & 1) && (*(unsigned char*)&B->bFlags & 3)) {
         float(*p)[4] = px;
         for (long long n = count; n; n--, p++) {
             float w = (*p)[3];
@@ -3805,11 +3805,11 @@ int DirectX::GenerateMipMaps3D(void* table__p, size_t count /* src: GUESS (low) 
         return 0x80070057u;
     if (!count)
         return 0x80070057u;
-    long long alignA = table->unk00;  // src: GUESS (low)
+    long long alignA = table->alignA;  // src: GUESS (low)
     long long* entry = (long long*)&table->unk10;  // src: GUESS (low)
     int kind = table->unk10;  // src: GUESS (low)
-    long long alignB = table->unk08;  // src: GUESS (low)
-    if (!table->unk00 || ((alignA - 1) & alignA) != 0 || !alignB || ((alignB - 1) & alignB) != 0 || ((count - 1) & count) != 0 || !DirectX_CalculateMipLevels3D(table->unk00, table->unk08, count, outArgs /* src: GUESS (low) */)) {
+    long long alignB = table->alignB;  // src: GUESS (low)
+    if (!table->alignA || ((alignA - 1) & alignA) != 0 || !alignB || ((alignB - 1) & alignB) != 0 || ((count - 1) & count) != 0 || !DirectX_CalculateMipLevels3D(table->alignA, table->alignB, count, outArgs /* src: GUESS (low) */)) {
         return 0x80070057u;
     }
     u64 i = 0;  // src: GUESS (medium)

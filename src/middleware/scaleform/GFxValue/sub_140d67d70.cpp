@@ -10,7 +10,7 @@ namespace {
 // Struct_140d67d70_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d67d70_rsi {
     unsigned char _pad_0[0x78];
-    unsigned long long unk78;  // 78
+    unsigned long long arrayLength;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x14];
     unsigned char unk94;  // 94
     unsigned char _pad_95[0x3];
@@ -41,7 +41,7 @@ extern "C" char sub_140d67d70(GASFnCall* fnCall /* src: GUESS (medium) */) {
     }
     rsi->unk94 = 0;
     GASValue* rbx = fnCall->Result;
-    unsigned long long arrayLength = rsi->unk78;
+    unsigned long long arrayLength = rsi->arrayLength;
     if (rbx->T >= 5u)
         GASValue_DropRefs((unsigned char*)rbx);
     *(unsigned int*)&rbx->unk08 = arrayLength;

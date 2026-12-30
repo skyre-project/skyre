@@ -70,7 +70,7 @@ namespace {
 // Struct_140b9d340_pCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b9d340_pCur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int tsc;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b9d340_pCur) == 0xC, "Struct_140b9d340_pCur layout");
 }
@@ -156,7 +156,7 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
     if ((uint64_t)pCur < tlsProf->unk18) {
         *(void**)pCur = str_TtcheckSupport;
         uint64_t tsc = __rdtsc();
-        pCur->unk08 = tsc;
+        pCur->tsc = tsc;
         tlsProf->unk08 = (uint64_t)pCur + 0x10;
     }
 
@@ -425,7 +425,7 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (
     if ((uint64_t)pCur < tlsProf->unk18) {
         *(void**)pCur = str_Et;
         uint64_t tsc = __rdtsc();
-        pCur->unk08 = tsc;
+        pCur->tsc = tsc;
         tlsProf->unk08 = (uint64_t)pCur + 0x10;
     }
 

@@ -50,7 +50,7 @@ namespace {
 // Struct_140b5eef0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5eef0_c2 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* keepIsland;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b5eef0_c2) == 0x20, "Struct_140b5eef0_c2 layout");
 }
@@ -103,7 +103,7 @@ struct Struct_140b5eef0_v6 {
     unsigned short unk2E;               // 2E
     unsigned char _pad_30[0x1];
     unsigned char unk31;                // 31
-    unsigned char unk32;                // 32
+    unsigned char otherState;                // 32  src: GUESS (low)
     unsigned char _pad_33[0x15];
     Struct_140b5eef0_v6_unk48* unk48;   // 48
     int unk50;                          // 50
@@ -135,7 +135,7 @@ struct Struct_140b5eef0_v7 {
     unsigned short unk2E;               // 2E
     unsigned char _pad_30[0x1];
     unsigned char unk31;                // 31
-    unsigned char unk32;                // 32
+    unsigned char keepState;                // 32  src: GUESS (low)
     unsigned char _pad_33[0x15];
     void* unk48;                        // 48
     int unk50;                          // 50
@@ -173,20 +173,20 @@ extern "C" void sub_140b5eef0(hkpWorld* self, hkpSimulationIsland* islandA /* sr
         mergedIsland = (Struct_140b5eef0_v6*)islandA;
     }
     ++self->criticalOperationsLockCount;
-    unsigned char keepState = keepIsland->unk32;
-    bool needsActivate = (keepState & 3) != 0 || (mergedIsland->unk32 & 3) != 0;
-    bool hasConstraints = (keepState & 0xc) != 0 || (mergedIsland->unk32 & 0xc) != 0;
+    unsigned char keepState = keepIsland->keepState;
+    bool needsActivate = (keepState & 3) != 0 || (mergedIsland->otherState & 3) != 0;
+    bool hasConstraints = (keepState & 0xc) != 0 || (mergedIsland->otherState & 0xc) != 0;
     if (needsActivate) {
         char* activateIsland;
         if ((keepState & 3) != 0) {
-            unsigned char otherState = mergedIsland->unk32;
+            unsigned char otherState = mergedIsland->otherState;
             if ((otherState & 3) != 0)
                 goto merged;
             activateIsland = (char*)mergedIsland;
-            mergedIsland->unk32 = (otherState & 0xf3) | 4;
+            mergedIsland->otherState = (otherState & 0xf3) | 4;
         } else {
             activateIsland = (char*)keepIsland;
-            keepIsland->unk32 = (keepState & 0xf3) | 4;
+            keepIsland->keepState = (keepState & 0xf3) | 4;
         }
         hkpWorldOperationUtil_internalActivateIsland(self, activateIsland, 0);
     }
@@ -233,7 +233,7 @@ merged:
                 *(char**)((char*)keepIsland->unk48 + off) = c;
                 Struct_140b5eef0_c2* c2 = (Struct_140b5eef0_c2*)*(char**)((char*)keepIsland->unk48 + off);
                 off += 8;
-                c2->unk18 = (char*)keepIsland;
+                c2->keepIsland = (char*)keepIsland;
             }
         }
     }
@@ -258,7 +258,7 @@ merged:
     sub_140b7c160((char*)keepIsland, (char*)mergedIsland, r8, 0);
 
     keepIsland->unk28 += mergedIsland->unk28;
-    bool dead = (mergedIsland->unk32 & 3) == 0;
+    bool dead = (mergedIsland->otherState & 3) == 0;
     unsigned short slot = mergedIsland->unk2C;
     mergedIsland->unk28 = 0;
     Struct_140b5eef0_list* list = (Struct_140b5eef0_list*)&self->activeSimulationIslands;
@@ -277,9 +277,9 @@ merged:
     unsigned char c1 = b ^ ((f1 ^ b) & 3);
     keepIsland->unk31 = c1;
     bool f2 = (c1 & 0x30) != 0 || (mergedIsland->unk31 & 0x30) != 0;
-    keepIsland->unk32 &= 0xf3;
+    keepIsland->keepState &= 0xf3;
     keepIsland->unk31 = c1 ^ ((c1 ^ (0x10 * f2)) & 0x30);
-    keepIsland->unk32 |= 4 * hasConstraints;
+    keepIsland->keepState |= 4 * hasConstraints;
 
     if (mergedIsland->unk2E != 0xffff && keepIsland->unk2E == 0xffff) {
         keepIsland->unk2E = *(unsigned short*)&self->dirtySimulationIslands.size;
@@ -290,7 +290,7 @@ merged:
     sub_140b61f30((char*)self, (char*)mergedIsland);
     (*(void (**)(char*, int))(mergedIsland->unk00))((char*)mergedIsland, 1);
 
-    if ((keepIsland->unk32 & 3) != 0) {
+    if ((keepIsland->keepState & 3) != 0) {
         long long oldSlot = keepIsland->unk2C;
         if (keepIsland->unk2C) {
             Struct_140b5eef0_v48* activeIsland = (Struct_140b5eef0_v48*)*(char**)self->activeSimulationIslands.data;

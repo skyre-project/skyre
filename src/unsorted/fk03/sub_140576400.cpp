@@ -7,14 +7,14 @@ namespace {
 struct Struct_140576400_self {
     unsigned char _pad_0[0x18];
     unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int count;                 // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140576400_self) == 0x20, "Struct_140576400_self layout");
 }
 
 extern "C" void sub_140576400(Struct_140576400_self* self) {
-    uint32_t count = self->unk1C;
-    if (!count || (self->unk1C = --count) == 0) {
+    uint32_t count = self->count;
+    if (!count || (self->count = --count) == 0) {
         self->unk18 = 2;
     }
 }

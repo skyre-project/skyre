@@ -9,7 +9,7 @@ namespace {
 // Struct_140520ba0_prevPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140520ba0_prevPtr {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140520ba0_prevPtr) == 0x14, "Struct_140520ba0_prevPtr layout");
 }
@@ -19,7 +19,7 @@ namespace {
 struct Struct_140520ba0_oldPtr {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140520ba0_oldPtr) == 0x18, "Struct_140520ba0_oldPtr layout");
@@ -29,7 +29,7 @@ namespace {
 // Struct_140520ba0_newVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140520ba0_newVal {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140520ba0_newVal) == 0x18, "Struct_140520ba0_newVal layout");
@@ -54,7 +54,7 @@ extern "C" char sub_140520ba0(Struct_14051faa0* owner /* src: GUESS (medium) */,
     long long newOwned = (long long)prevPtr;  // src: GUESS (low)
     if ((long long)prevPtr != *outPtr) {
         if (prevPtr) {
-            long refCount = prevPtr->unk10;  // src: GUESS (low)
+            long refCount = prevPtr->refCount;  // src: GUESS (low)
             long expRc;  // src: GUESS (low)
             do {
                 expRc = refCount;
@@ -81,21 +81,21 @@ extern "C" char sub_140520ba0(Struct_14051faa0* owner /* src: GUESS (medium) */,
     Struct_140520ba0_newVal* newVal = (Struct_140520ba0_newVal*)(*newPtr);  // src: GUESS (medium)
     if ((long long)oldPtr != *newPtr) {
         if (newVal) {
-            long newRefCount = newVal->unk10;  // src: GUESS (low)
+            long newRefCount = newVal->refCount;  // src: GUESS (low)
             long expRc2;  // src: GUESS (low)
             do {
                 expRc2 = newRefCount;
-                newRefCount = _InterlockedCompareExchange((volatile long*)&newVal->unk10, newRefCount + 0x1000, newRefCount);
+                newRefCount = _InterlockedCompareExchange((volatile long*)&newVal->refCount, newRefCount + 0x1000, newRefCount);
             } while (newRefCount != expRc2);
         }
         if (oldPtr) {
-            long oldRefCount = oldPtr->unk10;  // src: GUESS (low)
+            long oldRefCount = oldPtr->refCount;  // src: GUESS (low)
             long expRc3;  // src: GUESS (low)
             long newRc3;  // src: GUESS (low)
             do {
                 expRc3 = oldRefCount;
                 newRc3 = oldRefCount - 0x1000;
-                oldRefCount = _InterlockedCompareExchange((volatile long*)&oldPtr->unk10, oldRefCount - 0x1000, oldRefCount);
+                oldRefCount = _InterlockedCompareExchange((volatile long*)&oldPtr->refCount, oldRefCount - 0x1000, oldRefCount);
             } while (oldRefCount != expRc3);
             if ((newRc3 & 0xFFFFF000) == 0)
                 ((PolymorphicObject*)oldPtr)->DeletingDtor(1);

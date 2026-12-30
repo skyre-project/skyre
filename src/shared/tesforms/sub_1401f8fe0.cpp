@@ -51,7 +51,7 @@ struct Struct_1401f8fe0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f8fe0_node) == 0x18, "Struct_1401f8fe0_node layout");
 }
@@ -79,9 +79,9 @@ extern "C" long long sub_1401f8fe0(clib::BSTScatterTable* self /* src: GUESS (me
     Struct_1401f8fe0_node* node;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
     buckets = (char*)self->entries;
-    if (buckets && (node = (Struct_1401f8fe0_node*)(buckets + 0x18ULL * ((unsigned long long)hash & (unsigned long long)(self->capacity - 1))), *(char**)&node->unk10)) {
+    if (buckets && (node = (Struct_1401f8fe0_node*)(buckets + 0x18ULL * ((unsigned long long)hash & (unsigned long long)(self->capacity - 1))), *(char**)&node->next)) {
         while (node->unk00 != key) {
-            node = (Struct_1401f8fe0_node*)node->unk10;
+            node = (Struct_1401f8fe0_node*)node->next;
             if ((char*)node == (char*)self->sentinel)
                 goto LABEL_5;
         }

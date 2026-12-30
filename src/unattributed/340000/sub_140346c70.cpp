@@ -7,7 +7,7 @@ namespace {
 // Struct_140346c70_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140346c70_head {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140346c70_head) == 0x10, "Struct_140346c70_head layout");
 }
@@ -18,22 +18,22 @@ extern "C" long long* sub_140346c70(Struct_140346c70_head* list, long long (*cal
 extern "C" long long* sub_140346c70(Struct_140346c70_head* list /* src: GUESS (medium) */, long long (*callback)(long long, long long) /* src: GUESS (medium) */, s64 callbackArg /* src: GUESS (medium) */) {
     try {
         long long* ret = 0;  // src: GUESS (low)
-        Struct_140346c70_head* node = (Struct_140346c70_head*)list->unk08;  // src: GUESS (medium)
+        Struct_140346c70_head* node = (Struct_140346c70_head*)list->next;  // src: GUESS (medium)
         if (node) {
             do {
-                ret = &node->unk08;
-                node = (Struct_140346c70_head*)node->unk08;
+                ret = &node->next;
+                node = (Struct_140346c70_head*)node->next;
                 *ret = 0;
                 if (callback) {
-                    ret = (long long*)callback(list->unk08, callbackArg);
+                    ret = (long long*)callback(list->next, callbackArg);
                 } else {
-                    Struct_140346c70_head* head = (Struct_140346c70_head*)list->unk08;  // src: GUESS (medium)
+                    Struct_140346c70_head* head = (Struct_140346c70_head*)list->next;  // src: GUESS (medium)
                     if (head) {
                         sub_140346c70(head, 0, 0);
                         operator_delete_sized(head, 0x10);
                     }
                 }
-                list->unk08 = (long long)node;
+                list->next = (long long)node;
             } while (node);
             list->unk00 = 0;
         } else {

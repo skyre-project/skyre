@@ -11,9 +11,9 @@ namespace {
 // Struct_140857b80_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140857b80_node {
     long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    unsigned int offset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    Struct_140857b80_node* unk10;  // 10
+    Struct_140857b80_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140857b80_node) == 0x18, "Struct_140857b80_node layout");
 }
@@ -27,7 +27,7 @@ struct Struct_140857b80_self {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* slots;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_140857b80_self) == 0x38, "Struct_140857b80_self layout");
@@ -51,17 +51,17 @@ extern "C" long long sub_140857b80(Struct_140857b80_self* selfp /* src: GUESS (m
     char* slotArr;  // src: GUESS (low) reloaded slot array
 
     BSCRC32_CRC_8Bytes(&hash, key);
-    slots = (char*)self->unk28;
+    slots = (char*)self->slots;
     if (!slots) goto insert;
     bucket = hash & (unsigned)(self->unk0C - 1);
     node = (Struct_140857b80_node*)(slots + 0x18 * bucket);
-    if (node->unk10 == nullptr) goto insert;
+    if (node->next == nullptr) goto insert;
     do {
         if (node->unk00 == key) {
-            offset = node->unk08;
+            offset = node->offset;
             goto store;
         }
-        node = node->unk10;
+        node = node->next;
     } while ((char*)node != (char*)self->unk18);
 insert:
     ByteBuffer_ReserveAdvance(&self->unk30, &probeOut, 4);  // src: GUESS (low)

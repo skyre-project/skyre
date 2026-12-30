@@ -8,15 +8,15 @@ struct Struct_140ee46d0_self {
     unsigned char _pad_0[0x2D8];
     unsigned int unk2D8;  // 2D8
     unsigned char _pad_2DC[0x14];
-    void* unk2F0;  // 2F0
+    void* subobject;  // 2F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee46d0_self) == 0x2F8, "Struct_140ee46d0_self layout");
 }
 extern "C" long long sub_140ee46d0(Struct_140ee46d0_self* self) {
-    char* subobject = (char*)self->unk2F0;  // src: GUESS (medium)
+    char* subobject = (char*)self->subobject;  // src: GUESS (medium)
     if (subobject)
         ((PolymorphicObject*)subobject)->DeletingDtor(1);
     self->unk2D8 = 0;
-    self->unk2F0 = 0;
+    self->subobject = 0;
     return 0;
 }

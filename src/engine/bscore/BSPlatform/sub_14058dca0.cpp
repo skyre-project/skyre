@@ -28,7 +28,7 @@ namespace {
 // Struct_14058dca0_query: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058dca0_query {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* queryName;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14058dca0_query) == 0x88, "Struct_14058dca0_query layout");
 }
@@ -38,7 +38,7 @@ namespace {
 struct Struct_14058dca0_rec {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* recName;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14058dca0_rec) == 0x10, "Struct_14058dca0_rec layout");
 }
@@ -86,8 +86,8 @@ extern "C" unsigned char sub_14058dca0(Struct_14058dca0_owner* owner /* src: GUE
     nameStr.p = 0;
     nameStr.len = 0;
     queryName = str_Empty_19;
-    if (query->unk80)
-        queryName = (const char*)query->unk80;
+    if (query->queryName)
+        queryName = (const char*)query->queryName;
     BSString_Set_0d710(&nameStr, queryName, 0);
     tokenName = str_Empty_19;
     if (nameStr.p)
@@ -100,7 +100,7 @@ extern "C" unsigned char sub_14058dca0(Struct_14058dca0_owner* owner /* src: GUE
             recTokStr = str_Empty_19;
             if (token.str)
                 recTokStr = token.str;
-            recName = (const char*)rec->unk08;
+            recName = (const char*)rec->recName;
             recNameOrDef = str_Empty_19;
             if (recName)
                 recNameOrDef = recName;

@@ -69,7 +69,7 @@ namespace {
 // Struct_140c7ad00_c3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7ad00_c3 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -101,7 +101,7 @@ namespace {
 // Struct_140c7ad00_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7ad00_v13 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int keyBase;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7ad00_v13) == 0x1C, "Struct_140c7ad00_v13 layout");
 }
@@ -187,7 +187,7 @@ extern "C" void* sub_140c7ad00(hkpCdBody* body /* src: GUESS (low) */, void** pa
     ctx.p = bodyShape->unk20;
     ctx.r = body;
     ctx.idx = 0xFFFFFFFFu;
-    long long keyBase = rootRef->unk18;
+    long long keyBase = rootRef->keyBase;
     unsigned char b = *(unsigned char*)(dispatchTable + keyBase + 0x20LL * (((Struct_140c7ad00_p*)ctx.p)->unk18) + 0x2b0);
     void (*fn)(void*, void*, void*, void*) =
         *(void (**)(void*, void*, void*, void*))((char*)&((Struct_140c7ad00_v11_el*)((Struct_140c7ad00_v11_h*)dispatchTable)->unkAB8)[b]);
@@ -219,7 +219,7 @@ extern "C" void* sub_140c7ad00(hkpCdBody* body /* src: GUESS (low) */, void** pa
         c3->unk00 = str_lt;
         unsigned long long tsc = __rdtsc();
         result = (void*)tsc;
-        c3->unk08 = tsc;
+        c3->tsc = tsc;
         t3->unk08 = (unsigned long long)&c3->unk10;
     }
     return result;

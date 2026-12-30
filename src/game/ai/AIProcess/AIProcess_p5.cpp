@@ -149,7 +149,7 @@ namespace {
 // Struct_1406e67c0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e67c0_head {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406e67c0_head) == 0x10, "Struct_1406e67c0_head layout");
 }
@@ -446,7 +446,7 @@ struct Struct_1406f2c20_renderData {
     unsigned char _pad_0[0x40];
     void* unk40;                        // 40
     unsigned char unk48[0x10];          // 48
-    int unk58;                          // 58
+    int hasLiveTarget;                          // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1406f2c20_renderData) == 0x60, "Struct_1406f2c20_renderData layout");
@@ -515,7 +515,7 @@ namespace {
 // Struct_1406f2ed0_stateBlock2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f2ed0_stateBlock2 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* lockedAction;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
     int unk58;  // 58
     unsigned char _pad_5C[0x4];
@@ -543,10 +543,10 @@ namespace {
 // Struct_1406f2ed0_stateBlock3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f2ed0_stateBlock3 {
     unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
-    int unk50;                          // 50
+    void* swapQ;                        // 48  src: GUESS (low)
+    int swapD;                          // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
-    int unk58;  // 58
+    int swapC;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1406f2ed0_stateBlock3) == 0x60, "Struct_1406f2ed0_stateBlock3 layout");
@@ -1131,7 +1131,7 @@ postSwitch:
                 // singly-linked list at +0x60: {item, next-node}; free every item and unlink its node
                 Struct_1406e67c0_head* head = (Struct_1406e67c0_head*)&this->objects;
                 for (;;) {
-                    if (head->unk08 == 0 && head->unk00 == 0) break;
+                    if (head->next == 0 && head->unk00 == 0) break;
                     long long item = head->unk00;
                     if (item == 0) continue;
                     operator_delete_sized((void*)item, 0x28);
@@ -1152,15 +1152,15 @@ postSwitch:
                                     operator_delete_sized(nxt, 0x10);
                                 }
                             } else {
-                                prev->unk08 = node->unk08;
-                                node->unk08 = 0;
+                                prev->next = node->next;
+                                node->next = 0;
                                 ClearIntrusiveListNodes(node, 0, 0);
                                 operator_delete_sized(node, 0x10);
                             }
                             break;
                         }
                         prev = node;
-                        node = (Struct_1406e67c0_head*)node->unk08;
+                        node = (Struct_1406e67c0_head*)node->next;
                     }
                 }
             }
@@ -1925,7 +1925,7 @@ bool AIProcess::RequestLoadAnimationsForWeaponChange(Actor* target /* src: GUESS
 
     MiddleHighProcessData* state = this->middleHigh;  // src: GUESS (medium) view state
     Struct_1406f2c20_renderData* renderData = (Struct_1406f2c20_renderData*)state->subGraphHandles.data;  // src: GUESS (medium) render data block
-    int hasLiveTarget = renderData->unk58;  // src: GUESS (medium) nonzero when a target is live
+    int hasLiveTarget = renderData->hasLiveTarget;  // src: GUESS (medium) nonzero when a target is live
 
     if (hasLiveTarget || renderData->unk40) {
         if (w == state->requestedLeftHandEquipType && h == state->requestedRightHandEquipType) {
@@ -2014,7 +2014,7 @@ void AIProcess::ClearUnusedWeaponAnimationSet(bool resetSlots /* src: GUESS (med
             } else {
                 Struct_1406f2ed0_stateBlock2* stateBlock2 = (Struct_1406f2ed0_stateBlock2*)mhCur->subGraphHandles.data;  // src: GUESS (medium)
                 if (stateBlock2->unk58 == 0) {
-                    Opaque_1406f2ed0_lockedAction* lockedAction = (Opaque_1406f2ed0_lockedAction*)stateBlock2->unk40;  // src: GUESS (low)
+                    Opaque_1406f2ed0_lockedAction* lockedAction = (Opaque_1406f2ed0_lockedAction*)stateBlock2->lockedAction;  // src: GUESS (low)
                     if (lockedAction)
                         AnimationFileManagerSingleton_CancelRequest((char*)(*(void**)&g_pAnimationFileManagerSingleton), lockedAction);
                 }
@@ -2023,14 +2023,14 @@ void AIProcess::ClearUnusedWeaponAnimationSet(bool resetSlots /* src: GUESS (med
             if (resetSlots) {
                 MiddleHighProcessData* mhReload = this->middleHigh;  // src: GUESS (medium)
                 Struct_1406f2ed0_stateBlock3* stateBlock3 = (Struct_1406f2ed0_stateBlock3*)mhReload->subGraphHandles.data;  // src: GUESS (medium)
-                int swapC = stateBlock3->unk58;  // src: GUESS (low)
-                stateBlock3->unk58 = mhReload->subGraphIdleManagerRootA.size;
+                int swapC = stateBlock3->swapC;  // src: GUESS (low)
+                stateBlock3->swapC = mhReload->subGraphIdleManagerRootA.size;
                 mhReload->subGraphIdleManagerRootA.size = swapC;
-                int swapD = stateBlock3->unk50;  // src: GUESS (low)
-                stateBlock3->unk50 = mhReload->subGraphIdleManagerRootA.capacity;
+                int swapD = stateBlock3->swapD;  // src: GUESS (low)
+                stateBlock3->swapD = mhReload->subGraphIdleManagerRootA.capacity;
                 mhReload->subGraphIdleManagerRootA.capacity = swapD;
-                Opaque_1406f2ed0_swapQ* swapQ = (Opaque_1406f2ed0_swapQ*)stateBlock3->unk48;  // src: GUESS (low)
-                stateBlock3->unk48 = mhReload->subGraphIdleManagerRootA.data;
+                Opaque_1406f2ed0_swapQ* swapQ = (Opaque_1406f2ed0_swapQ*)stateBlock3->swapQ;  // src: GUESS (low)
+                stateBlock3->swapQ = mhReload->subGraphIdleManagerRootA.data;
                 mhReload->subGraphIdleManagerRootA.data = swapQ;
                 *(float*)&((MiddleHighProcessData*)this->middleHigh)->weaponChangeClearTime = fWeaponChangeClearTime_Animation;
             }

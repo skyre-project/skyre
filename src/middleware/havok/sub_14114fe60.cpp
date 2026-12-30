@@ -70,7 +70,7 @@ namespace {
 // Struct_14114fe60_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14114fe60_bucket {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14114fe60_bucket) == 0x10, "Struct_14114fe60_bucket layout");
@@ -107,7 +107,7 @@ extern "C" void sub_14114fe60(long long* tableRef /* src: GUESS (medium) */, __m
     unsigned key = hashB ^ hashA;
     unsigned idx = key % tbl->unk08;
     Struct_14114fe60_bucket* bucket = &((Struct_14114fe60_bucket*)tbl->unk00)[(long long)(int)idx];
-    int cnt = bucket->unk08;
+    int cnt = bucket->count;
     int found = 0;
     if (cnt > 0) {
         char* data = (char*)bucket->unk00;

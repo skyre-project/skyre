@@ -168,7 +168,7 @@ struct Struct_140d4efc0_v5 {
     unsigned short unk0C;               // 0C
     char unk0E;                         // 0E
     unsigned char unk0F;                // 0F
-    unsigned char unk10;                // 10
+    unsigned char controllerIndex;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140d4efc0_v5) == 0x18, "Struct_140d4efc0_v5 layout");
@@ -214,8 +214,8 @@ inline void dropWeak(void* node) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environment, Struct_140d4efc0_v5* object /* src: GUESS (low) */, unsigned* miceProceededMask) {
     Struct_140d4efc0_v5* savedObject = object;
-    *miceProceededMask |= 1u << object->unk10;
-    long long controllerIdx = object->unk10;
+    *miceProceededMask |= 1u << object->controllerIndex;
+    long long controllerIdx = object->controllerIndex;
     long long stateOffset = 0x30 * controllerIdx;
     char* mouseState = (char*)&self->unk9A8 + stateOffset;
     unsigned char stateFlags = ((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9D4 | 0x10;

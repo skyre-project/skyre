@@ -18,7 +18,7 @@ namespace {
 struct Struct_140874cd0_freeSlot {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    char* unk10;                        // 10
+    char* nextOfBucket;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140874cd0_freeSlot) == 0x18, "Struct_140874cd0_freeSlot layout");
 }
@@ -123,13 +123,13 @@ reload:  // bucket array may be unallocated; Resize then retry
             nextOfBucket = (char*)bucket->unk10;
             BSFixedString_ctor_b1040(freeSlot, key);
             freeSlot->unk08 = *value;
-            freeSlot->unk10 = nextOfBucket;
+            freeSlot->nextOfBucket = nextOfBucket;
             *(char**)&bucket->unk10 = (char*)freeSlot;
         } else {
             for (walker = (Struct_140874cd0_walker*)homeBucket->unk10; (char*)walker != (char*)bucket; walker = (Struct_140874cd0_walker*)walker->unk10)
                 homeBucket = (Struct_140874cd0_homeBucket*)walker;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
-            freeSlot->unk10 = (char*)bucket->unk10;
+            freeSlot->nextOfBucket = (char*)bucket->unk10;
             homeBucket->unk10 = (char*)freeSlot;
             savedHead = (char*)map->sentinel;
             BSFixedString_ctor_b1040(bucket, key);

@@ -11,7 +11,7 @@ struct Struct_141294f80_a1 {
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    char* unk48;                        // 48
+    char* folderSuffix;                        // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
     unsigned long long unk68;           // 68
@@ -163,8 +163,8 @@ extern "C" void sub_141294f80(Struct_141294f80_a1* self /* src: GUESS (medium) *
         self->unk68 = info.f898;
 
         const char* folderSuffix = &str_Empty_19;
-        if (self->unk48)
-            folderSuffix = self->unk48;
+        if (self->folderSuffix)
+            folderSuffix = self->folderSuffix;
 
         FormatString_27190(&self->unk08, "%s-%s.ckm", info.s0.c_str(), folderSuffix);
     }

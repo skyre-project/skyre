@@ -77,7 +77,7 @@ struct Struct_14155df50_owner {
     unsigned char _pad_0[0x58];
     unsigned int unk58;  // 58
     unsigned char _pad_5C[0x4];
-    char* unk60;  // 60
+    char* pooled;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x4];
     unsigned char unk6C;  // 6C
     unsigned char _pad_6D[0x3];
@@ -245,14 +245,14 @@ void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium)
         Struct_14155df50_owner* owner = (Struct_14155df50_owner*)*(char**)self;
         if (owner) {
             if (!owner->unk6C) return;
-            Struct_14155df50_pooled* pooled = (Struct_14155df50_pooled*)owner->unk60;  // src: GUESS (medium) (pooled node chain)
+            Struct_14155df50_pooled* pooled = (Struct_14155df50_pooled*)owner->pooled;  // src: GUESS (medium) (pooled node chain)
             if (pooled) {
                 unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (low)
                 do {
                     char* nextPtr = (char*)&pooled->unk08;  // src: GUESS (low)
                     pooled = (Struct_14155df50_pooled*)*(char**)nextPtr;
                     *(char**)nextPtr = 0;
-                    Struct_14155df50_node* node = (Struct_14155df50_node*)owner->unk60;
+                    Struct_14155df50_node* node = (Struct_14155df50_node*)owner->pooled;
                     unsigned savedTag = *tlsTag;  // src: GUESS (low)
                     *tlsTag = 0x20;
                     {
@@ -263,7 +263,7 @@ void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium)
                         g_BSBatchRenderer_GeometryGroup_Render_data = node;
                     }
                     *tlsTag = savedTag;
-                    owner->unk60 = (char*)pooled;
+                    owner->pooled = (char*)pooled;
                 } while (pooled);
             }
             owner->unk58 = 0;

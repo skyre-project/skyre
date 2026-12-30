@@ -296,7 +296,7 @@ namespace {
 // Struct_140160c70_scaleRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140160c70_scaleRecord {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float scale;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140160c70_scaleRecord) == 0x14, "Struct_140160c70_scaleRecord layout");
 }
@@ -329,7 +329,7 @@ namespace {
 // Struct_140164ae0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140164ae0_entry {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int soundID;                          // 10  src: GUESS (medium)
     unsigned char unk14;                // 14
     unsigned char _pad_15[0x3];
     unsigned int unk18;  // 18
@@ -438,7 +438,7 @@ namespace {
 struct Struct_14016b9c0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016b9c0_node) == 0x10, "Struct_14016b9c0_node layout");
 }
@@ -516,7 +516,7 @@ namespace {
 // Struct_1401734d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401734d0_rec {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long outQword;                    // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -1513,7 +1513,7 @@ long long ExtraDataList::SetScale(float scale /* src: GUESS (medium) */) {
         if (scale == 1.0f) {
             ExtraDataList_RemoveExtra(self, scaleRecord, true);
         } else {
-            scaleRecord->unk10 = scale;
+            scaleRecord->scale = scale;
         }
     } else if (scale != 1.0f) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -1572,7 +1572,7 @@ long long ExtraDataList::GetCreatureMovementSound(void* outValue__p) {
     Struct_140164ae0_outValue* outValue /* src: GUESS (medium) */ = (Struct_140164ae0_outValue*)outValue__p;
     Struct_140164ae0_entry* entry = (Struct_140164ae0_entry*)owner->GetExtraByType(0x86);  // src: GUESS (medium) (lookup result record)
     if (entry) {
-        outValue->soundID = entry->unk10;
+        outValue->soundID = entry->soundID;
         outValue->unk04 = entry->unk14;
         unsigned int value = entry->unk18;  // src: GUESS (medium) (copied field)
         outValue->unk08 = value;
@@ -1766,7 +1766,7 @@ bool ExtraDataList::GetRoomIsLinked(unsigned int* key /* src: GUESS (medium) */)
     while (node) {
         if (node->unk00 == wanted)
             break;
-        node = (Struct_14016b9c0_node*)node->unk08;
+        node = (Struct_14016b9c0_node*)node->next;
     }
     return node != 0;
 }
@@ -1894,7 +1894,7 @@ bool ExtraDataList::GetGIDBuffer(u64* outQword /* src: GUESS (medium) */, unsign
     Struct_1401734d0_rec* rec = (Struct_1401734d0_rec*)owner->GetExtraByType(0xB2);  // src: GUESS (medium)
     unsigned int value;  // src: GUESS (medium)
     if (rec) {
-        *outQword = rec->unk10;
+        *outQword = rec->outQword;
         value = rec->unk18;
     } else {
         *outQword = 0;

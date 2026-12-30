@@ -7,7 +7,7 @@ namespace {
 // Struct_14132b230_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132b230_holder {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132b230_holder) == 0x14, "Struct_14132b230_holder layout");
 }
@@ -39,7 +39,7 @@ extern "C" unsigned sub_14132b230(Struct_14132b230_self* self, Struct_14132b230_
     unsigned result = 2;
     char* cursor = (char*)((void**)holder)[0];
     if (cursor) {
-        unsigned cnt = holder->unk10;
+        unsigned cnt = holder->count;
         if (cnt) {
             unsigned long long n = cnt;
             do {
@@ -49,7 +49,7 @@ extern "C" unsigned sub_14132b230(Struct_14132b230_self* self, Struct_14132b230_
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate((void**)holder);
-        holder->unk10 = 0;
+        holder->count = 0;
     }
     if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08))
         return 5;

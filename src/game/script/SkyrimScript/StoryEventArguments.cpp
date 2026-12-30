@@ -722,7 +722,7 @@ struct Struct_1409d26f0_self {
     unsigned int thirdArgMemberId;                 // 10
     unsigned int fourthArgMemberId;                 // 14
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
+    void* eventInfo;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     unsigned int argumentCount;                 // 30
     unsigned char _pad_34[0x4];
@@ -1645,7 +1645,7 @@ void* StoryEventArguments::Construct_1409d26f0(StoryEventPayload* eventInfo /* s
     int lookupKey4 = (key4[1] << 8) + key4[0];  // src: GUESS (medium)
     BGSStoryEventManager* table4 = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium)
     self->fourthArgMemberId = table4->FindEntryIndex(eventId4, lookupKey4);  // src: GUESS (low)
-    self->unk20 = eventInfo;
+    self->eventInfo = eventInfo;
     self->unk28 = extra;
     self->argumentCount = 4;
     return self;  // src: GUESS (low)

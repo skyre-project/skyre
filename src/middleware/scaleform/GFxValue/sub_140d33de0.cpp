@@ -18,9 +18,9 @@ struct Struct_140d33de0_p {
     unsigned char _pad_0[0x10];
     Struct_140d33de0_unk10* unk10;  // 10
     unsigned char _pad_18[0x130];
-    void* unk148;  // 148
+    void* log;  // 148  src: GUESS (low)
     unsigned char _pad_150[0x2490];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (low)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d33de0_p) == 0x25E8, "Struct_140d33de0_p layout");
@@ -30,18 +30,18 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 extern "C" GFxLog* sub_140d33de0(GFxMovieRoot* self) {
     Struct_140d33de0_p* p = (Struct_140d33de0_p*)((char* (*)(GFxMovieRoot*))(*(const GFxMovieRoot_vtbl**)self)->vf15)(self);
-    unsigned flags = p->unk25E0;
+    unsigned flags = p->flags;
     if ((unsigned char)(flags >> 1) & 1)
-        return (GFxLog*)p->unk148;
+        return (GFxLog*)p->log;
     void* log = (*(void* (**)(void*, int))(p->unk10)->unk18)(&p->unk10, 4);
     if (log)
         RefCountImpl_AddRef(log);
-    void* unk148 = p->unk148;
+    void* unk148 = p->log;
     if (unk148)
         RefCountImpl_Release(unk148);
-    p->unk148 = log;
+    p->log = log;
     if (!log)
         return nullptr;
     RefCountImpl_Release(log);
-    return (GFxLog*)p->unk148;
+    return (GFxLog*)p->log;
 }

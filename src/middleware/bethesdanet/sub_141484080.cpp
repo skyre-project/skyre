@@ -7,7 +7,7 @@ namespace {
 // Struct_141484080_p5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141484080_p5 {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* pendingPtr;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141484080_p5) == 0x90, "Struct_141484080_p5 layout");
 }
@@ -16,11 +16,11 @@ namespace {
 // Struct_141484080_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141484080_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* pendingPtr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    char* unk28;                        // 28
+    char* pendingItem;                        // 28  src: GUESS (low)
     char* unk30;                        // 30
     unsigned char unk38[0x28];          // 38  src: SHAPE (embedded object: address only)
     long long unk60;                    // 60
@@ -50,14 +50,14 @@ extern "C" long long sub_141484080(Struct_141484080_self* self) {
             ((void (*)(void*))bnet_SharedMutex_lock)(lk);
         {
             LockGuard g{lk};
-            Struct_141484080_p5* pendingItem = (Struct_141484080_p5*)self->unk28;
+            Struct_141484080_p5* pendingItem = (Struct_141484080_p5*)self->pendingItem;
             if (pendingItem) {
-                char* pendingPtr = self->unk08;
+                char* pendingPtr = self->pendingPtr;
                 if (pendingPtr && !(*(long long (**)(char*))(*(char**)pendingItem + 0x10))((char*)pendingItem))
-                    pendingItem->unk88 = pendingPtr;
+                    pendingItem->pendingPtr = pendingPtr;
                 long long itemRef = (long long)pendingItem;
                 void (*deleter)(long long) = (void (*)(long long))self->unk30;
-                self->unk28 = 0;
+                self->pendingItem = 0;
                 self->unk30 = 0;
                 bnet_JobQueueSet_Push_dd9e0((char**)&self->unk20, &itemRef);
                 if (deleter)
@@ -68,7 +68,7 @@ extern "C" long long sub_141484080(Struct_141484080_self* self) {
     }
     long long r = (*(long long (**)(char*))(*(char**)self + 0x30))((char*)self);
     if ((unsigned char)r) {
-        r = (long long)self->unk08;
+        r = (long long)self->pendingPtr;
         self->unk60 = r;
     }
     return r;

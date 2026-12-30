@@ -27,9 +27,9 @@ namespace {
 // Struct_1408760c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408760c0_node {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int slotOffset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408760c0_node) == 0x18, "Struct_1408760c0_node layout");
 }
@@ -43,8 +43,8 @@ struct Struct_1408760c0_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* buckets;                        // 28  src: GUESS (low)
+    void* ref;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408760c0_table) == 0x38, "Struct_1408760c0_table layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_1408760c0_threadCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408760c0_threadCtx {
     unsigned char _pad_0[0x138];
-    long long unk138;                   // 138
+    long long ref;                   // 138  src: GUESS (low)
     long long unk140;                   // 140
     int unk148;                         // 148
     unsigned char _pad_14C[0xC];
@@ -76,7 +76,7 @@ extern "C" long long sub_1408760c0() {
     // TLS index comes from a global; the per-thread context is looked up through the TEB
     volatile unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index read from global
     Struct_1408760c0_threadCtx* threadCtx = (Struct_1408760c0_threadCtx*)*(char**)(((char**)__readgsqword(0x58))[tlsSlot] + 0x6a0);  // src: GUESS (medium) per-thread state at +0x6a0
-    long long cachedRef = threadCtx->unk138;  // src: GUESS (low) cached value, also the return value
+    long long cachedRef = threadCtx->ref;  // src: GUESS (low) cached value, also the return value
     // Fast path: cached pair is still valid when the two stored values match
     if (threadCtx->unk140 != cachedRef) {
         float scaleA = (threadCtx->unk148 == 1) ? fCombatAcquireWeaponSearchFailedDelay : fCombatAcquireWeaponSearchSuccessDelay;  // src: GUESS (low) first float of the pair
@@ -89,27 +89,27 @@ extern "C" long long sub_1408760c0() {
         void*** keyPtr;  // src: GUESS (low) key pointer used for insert
         unsigned int slotOffset;  // src: GUESS (medium) offset of the pair within the table storage
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_AITimer);
-        char* buckets = (char*)table->unk28;  // src: GUESS (low) bucket array
+        char* buckets = (char*)table->buckets;  // src: GUESS (low) bucket array
         Struct_1408760c0_node* node = 0;  // src: GUESS (low) matching node in the bucket chain
         // Walk the bucket chain for the key; insert a new entry if it is not found
         if (buckets && (node = (Struct_1408760c0_node*)(buckets + 0x18ULL * (hash & (unsigned int)(table->unk0C - 1))),
-                        *(char**)&node->unk10)) {
+                        *(char**)&node->next)) {
             while ((void***)node->unk00 != (void***)g_CombatBlackboardKey_AITimer) {
-                node = (Struct_1408760c0_node*)node->unk10;
+                node = (Struct_1408760c0_node*)node->next;
                 if ((char*)node == (char*)table->unk18)
                     goto LABEL_9;
             }
-            slotOffset = node->unk08;
+            slotOffset = node->slotOffset;
         } else {
         LABEL_9:
-            ByteBuffer_ReserveAdvance(&table->unk30, offsetBuf, 8);  // src: GUESS (low)
+            ByteBuffer_ReserveAdvance(&table->ref, offsetBuf, 8);  // src: GUESS (low)
             slotOffset = offsetRef;
             keyOffset = offsetRef;
             keyPtr = (void***)g_CombatBlackboardKey_AITimer;
-            *(long long*)((char*)table->unk30 + offsetRef) = 0;
+            *(long long*)((char*)table->ref + offsetRef) = 0;
             BSTHashMap_Insert_644c0(&table->unk08, &keyPtr, &keyOffset);
         }
-        cachedRef = (long long)table->unk30;
+        cachedRef = (long long)table->ref;
         *(float*)((char*)cachedRef + slotOffset) = scaleB;
         *(float*)((char*)cachedRef + slotOffset + 4) = scaleA;
     }

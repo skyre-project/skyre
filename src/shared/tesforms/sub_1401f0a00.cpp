@@ -7,7 +7,7 @@ namespace {
 // Struct_1401f0a00_soundFile: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f0a00_soundFile {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* fileName;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f0a00_soundFile) == 0x10, "Struct_1401f0a00_soundFile layout");
 }
@@ -21,7 +21,7 @@ extern "C" void* sub_1401f0a00(void* self /* src: GUESS (medium) */, BaseFormCom
     Struct_1401f0a00_soundFile* soundFile = (Struct_1401f0a00_soundFile*)RTDynamicCast_a97da(form, 0, BaseFormComponent_TypeDescriptor, TESSoundFile_TypeDescriptor, 0);  // src: GUESS (medium)
     if (soundFile) {
         // file name at +8 of the cast result; falls back to the "Default" string when empty
-        const char* fileName = (const char*)soundFile->unk08;  // src: GUESS (low)
+        const char* fileName = (const char*)soundFile->fileName;  // src: GUESS (low)
         const char* name = str_Empty_19;  // src: GUESS (medium)
         if (fileName)
             name = fileName;

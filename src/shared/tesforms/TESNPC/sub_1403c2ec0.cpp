@@ -36,9 +36,9 @@ namespace {
 // Struct_1403c2ec0_rootNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c2ec0_rootNode {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (low)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_1403c2ec0_rootNode) == 0x128, "Struct_1403c2ec0_rootNode layout");
@@ -194,7 +194,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                 _InterlockedIncrement((volatile long*)((Struct_1403c2ec0_rootNode_2*)rootNode)->unk08);
             }
 
-            uint16_t childCount = rootNode->unk124;
+            uint16_t childCount = rootNode->childCount;
             if (childCount) {
                 if (loadedPreproc) {
                     NiCloningProcess_tu cloneProc;
@@ -233,10 +233,10 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                         reinterpret_cast<void (*)(char**)>(BSFixedString_Release)(&strObj);
 
                         ((Struct_1403c2ec0_nodeOut*)(*nodeOut))->unk160 |= 0x10u;
-                        childCount = rootNode->unk124;
+                        childCount = rootNode->childCount;
                     }
 
-                    char** children = (char**)rootNode->unk118;
+                    char** children = (char**)rootNode->children;
                     Struct_1403c2ec0_lastChild* lastChild = (Struct_1403c2ec0_lastChild*)children[(unsigned int)childCount - 1];
                     int64_t subIdx = (int64_t)lastChild->unk124 - 1;
                     if (subIdx >= 0) {

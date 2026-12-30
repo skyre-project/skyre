@@ -271,12 +271,12 @@ struct Struct_140b531c0_cinfo {
     unsigned char unk50;                // 50
     unsigned char unk51;                // 51
     unsigned char unk52;                // 52
-    unsigned char unk53;                // 53
+    unsigned char autoUpdateTree;                // 53  src: GUESS (medium)
     float unk54;                        // 54
     void* unk58;                        // 58
     void* unk60;                        // 60
     float unk68;                        // 68
-    int unk6C;                          // 6C
+    int sizeOfToiEventQueue;                          // 6C  src: GUESS (medium)
     float unk70;                        // 70
     unsigned char _pad_74[0x4];
     void* unk78;                        // 78
@@ -307,7 +307,7 @@ struct Struct_140b531c0_cinfo {
     float unkBC;                        // BC
     unsigned int unkC0;                 // C0
     unsigned int unkC4;                 // C4
-    unsigned char unkC8;                // C8
+    unsigned char processToisMultithreaded;                // C8  src: GUESS (medium)
     unsigned char _pad_C9[0x3];
     unsigned int unkCC;                 // CC
     unsigned int unkD0;                 // D0
@@ -320,11 +320,11 @@ struct Struct_140b531c0_cinfo {
     unsigned char unkE9;                // E9
     unsigned char unkEA;                // EA
     unsigned char _pad_EB[0x1];
-    unsigned int unkEC;                 // EC
-    unsigned char unkF0;                // F0
+    unsigned int minDesiredIslandSize;                 // EC  src: GUESS (medium)
+    unsigned char processActionsInSingleThread;                // F0  src: GUESS (medium)
     unsigned char unkF1;                // F1
     unsigned char _pad_F2[0x2];
-    float unkF4;                        // F4
+    float frameMarkerPsiSnap;                        // F4  src: GUESS (medium)
     unsigned char unkF8;                // F8
     unsigned char _pad_F9[0x7];
 };
@@ -334,13 +334,13 @@ static_assert(sizeof(Struct_140b531c0_cinfo) == 0x100, "Struct_140b531c0_cinfo l
 namespace {
 // Struct_140b531c0_v96: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b531c0_v96 {
-    void* unk00;                        // 00
+    void* collisionDispatcher;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     float unk10;                        // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* collisionFilter;                        // 18  src: GUESS (medium)
+    void* convexListFilter;                        // 20  src: GUESS (medium)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x34];
     unsigned long long unk60;           // 60
@@ -582,7 +582,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
     int v16 = cinfo->unk20;
     self_->broadPhaseQuerySize = v16;
     self_->broadPhaseUpdateSize = v16 / 2;
-    self_->sizeOfToiEventQueue = cinfo->unk6C;
+    self_->sizeOfToiEventQueue = cinfo->sizeOfToiEventQueue;
 
     if (a3 != 0x132b468) {
         hkErrStream_ctor(stream, msgBuf, 0x200);
@@ -615,7 +615,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
     *(uint8_t*)&self_->shouldActivateOnRigidBodyTransformChange = v27;
     *(uint32_t*)&self_->maxSectorsPerMidphaseCollideTask = cinfo->unkC0;
     *(uint32_t*)&self_->maxSectorsPerNarrowphaseCollideTask = cinfo->unkC4;
-    *(uint8_t*)&self_->processToisMultithreaded = cinfo->unkC8;
+    *(uint8_t*)&self_->processToisMultithreaded = cinfo->processToisMultithreaded;
     *(uint32_t*)&self_->maxEntriesPerToiMidphaseCollideTask = cinfo->unkCC;
     *(uint32_t*)&self_->maxEntriesPerToiNarrowphaseCollideTask = cinfo->unkD0;
     *(uint32_t*)&self_->maxNumToiCollisionPairsSinglethreaded = cinfo->unkD4;
@@ -750,7 +750,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
     if (!v52 && v53) {
         *(uint8_t*)&self_->wantDeactivation = 0;
     }
-    *(uint8_t*)&self_->processActionsInSingleThread = cinfo->unkF0;
+    *(uint8_t*)&self_->processActionsInSingleThread = cinfo->processActionsInSingleThread;
     *(uint8_t*)&self_->allowIntegrationOfIslandsWithoutConstraintsInASeparateJob = cinfo->unkF1;
 
     char* p218 = (char*)hkThreadAlloc(0x218);
@@ -842,10 +842,10 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
     int8_t v98 = (int8_t)cinfo->unk84;
     *(char**)&self_->collisionInput = (char*)v96;
     v96->unk08 = 0;
-    v96->unk00 = self_->collisionDispatcher;
+    v96->collisionDispatcher = self_->collisionDispatcher;
     v96->unk10 = v97;
-    v96->unk18 = (void*)self_->collisionFilter;
-    v96->unk20 = (void*)self_->convexListFilter;
+    v96->collisionFilter = (void*)self_->collisionFilter;
+    v96->convexListFilter = (void*)self_->convexListFilter;
     self_->contactPointGeneration = v98;
     v96->unk89 = cinfo->unk85;
 
@@ -860,7 +860,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
     *(uint32_t*)&((Struct_140b531c0_unk90*)v96->unk90)->unk04 = cinfo->unkB0;
     v96->unk88 = cinfo->unkA9;
     v96->unk28 = 0;
-    v96->unk70 = (char*)((Struct_140b531c0_unk00*)v96->unk00)->unk2790;
+    v96->unk70 = (char*)((Struct_140b531c0_unk00*)v96->collisionDispatcher)->unk2790;
     v96->unk60 = 0;
     v96->unk68 = 0;
 
@@ -903,7 +903,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
         if (cs2) cs2 = hkCriticalSection_ctor(cs2, 0xfa0);
         *(void**)&self_->propertyMasterLock = cs2;
         *(void**)&self_->simulation = DAT_143265238(world);
-        self_->minDesiredIslandSize = cinfo->unkEC;
+        self_->minDesiredIslandSize = cinfo->minDesiredIslandSize;
         break;
     }
     }
@@ -911,7 +911,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
     void* cs3 = hkThreadAlloc(0x28);
     if (cs3) cs3 = hkCriticalSection_ctor(cs3, 0xfa0);
     *(void**)&self_->islandDirtyListCriticalSection = cs3;
-    self_->simulation->frameMarkerPsiSnap = cinfo->unkF4;
+    self_->simulation->frameMarkerPsiSnap = cinfo->frameMarkerPsiSnap;
 
     __m128 g2 = _mm_mul_ps(*(__m128*)&world->unk20, *(__m128*)&world->unk20);
     __m128 gs1 = _mm_add_ss(_mm_shuffle_ps(g2, g2, 0x55), g2);
@@ -1015,10 +1015,10 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
 
     if (cinfo->unk50 && DAT_143265338) {
         *(void**)&self_->kdTreeManager = DAT_143265338(world, 0);
-        *(uint8_t*)&self_->autoUpdateTree = cinfo->unk53;
+        *(uint8_t*)&self_->autoUpdateTree = cinfo->autoUpdateTree;
     } else if (cinfo->unk51 && DAT_143265330) {
         *(void**)&self_->kdTreeManager = DAT_143265330(world, (int)(int8_t)cinfo->unk52, 0.0f);
-        *(uint8_t*)&self_->autoUpdateTree = cinfo->unk53;
+        *(uint8_t*)&self_->autoUpdateTree = cinfo->autoUpdateTree;
     } else {
         *(uint64_t*)&self_->kdTreeManager = 0;
     }

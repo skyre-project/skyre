@@ -17,7 +17,7 @@ namespace {
 // Struct_141111090_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141111090_v4 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* triangleData;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x11];
     unsigned char unk31[0x7];  // 31  src: SHAPE (embedded object: address only)
 };
@@ -45,7 +45,7 @@ extern "C" void** sub_141111090(Struct_141111090_a1* self, int vertexIndex /* sr
             void* errorStream[4];
             char buf[0x200];
             hkErrStream_ctor(errorStream, buf, 0x200);
-            unsigned int* triangleData = (unsigned int*)vertex->unk18;
+            unsigned int* triangleData = (unsigned int*)vertex->triangleData;
             char* r = (char*)hkOstream_write_char_const((char*)errorStream, str_Edge);
             r = hkOstream_write_unsigned_int(r, ((unsigned int*)vertex)[0]);
             r = (char*)hkOstream_write_char_const(r, DAT_141a981ec);

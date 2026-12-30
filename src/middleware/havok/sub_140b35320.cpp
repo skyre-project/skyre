@@ -123,7 +123,7 @@ struct Struct_140b35320_p {
     float unk27F0;                      // 27F0
     float unk27F4;                      // 27F4
     unsigned int unk27F8;               // 27F8
-    float unk27FC;                      // 27FC
+    float firstSlope;                      // 27FC  src: GUESS (low)
     float unk2800;                      // 2800
     float unk2804;                      // 2804
     float unk2808;                      // 2808
@@ -136,7 +136,7 @@ struct Struct_140b35320_p {
     float unk2830;                      // 2830
     float unk2834;                      // 2834
     unsigned int unk2838;               // 2838
-    float unk283C;                      // 283C
+    float secondSlope;                      // 283C  src: GUESS (low)
     float unk2840;                      // 2840
     float unk2844;                      // 2844
     float unk2848;                      // 2848
@@ -256,7 +256,7 @@ extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) *
         p->unk27EC = -0.5f / firstRatio;
         firstSlope = -0.34999999f / (float)(a->unk10 - 1.0f);
         firstDamping = -0.5f / firstRatio;
-        p->unk27FC = firstSlope;
+        p->firstSlope = firstSlope;
         p->unk2800 = firstSlope * -0.30000001f;
         p->unk2804 = firstDamping * -1.0f;
         p->unk27F0 = 5.0f / a->unk0C;
@@ -272,7 +272,7 @@ extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) *
             p->unk282C = -0.5f / secondRatio;
             secondSlope = -0.34999999f / (float)(a->unk14 - 1.0f);
             secondDamping = -0.5f / secondRatio;
-            p->unk283C = secondSlope;
+            p->secondSlope = secondSlope;
             p->unk2840 = secondSlope * -0.30000001f;
             p->unk2844 = secondDamping * -1.0f;
             p->unk2830 = 5.0f / a->unk0C;

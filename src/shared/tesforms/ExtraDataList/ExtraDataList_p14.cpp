@@ -37,7 +37,7 @@ namespace {
 // Struct_14016da20_existingEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016da20_existingEntry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* pkgData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14016da20_existingEntry) == 0x18, "Struct_14016da20_existingEntry layout");
 }
@@ -90,7 +90,7 @@ void ExtraDataList::SetActorPackageData(CustomActorPackageData* pkgData /* src: 
         ExtraPackageData* pkgEntry = new ExtraPackageData((void*)pkgData);  // src: GUESS (medium)
         ExtraDataList_Add(self, (BSExtraData*)pkgEntry);
     } else {
-        existingEntry->unk10 = pkgData;  // overwrite the package pointer of the existing entry
+        existingEntry->pkgData = pkgData;  // overwrite the package pointer of the existing entry
     }
 }
 

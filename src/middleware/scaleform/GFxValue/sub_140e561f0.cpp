@@ -47,7 +47,7 @@ namespace {
 // Struct_140e561f0_v10_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e561f0_v10_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e561f0_v10_2) == 0x14, "Struct_140e561f0_v10_2 layout");
 }
@@ -131,7 +131,7 @@ namespace {
 struct Struct_140e561f0_v14 {
     unsigned char _pad_0[0x80];
     Struct_140e561f0_v15* unk80;        // 80
-    void* unk88;                        // 88
+    void* frame;                        // 88  src: GUESS (low)
     char unk90;                         // 90
     unsigned char _pad_91[0x7];
 };
@@ -254,9 +254,9 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
 
         Struct_140e561f0_v10_2* unk30 = (Struct_140e561f0_v10_2*)pthis->pProto;
         if (unk30) {
-            uint32_t refCount = unk30->unk10;
+            uint32_t refCount = unk30->refCount;
             if ((refCount & 0x3FFFFFF) != 0) {
-                unk30->unk10 = refCount - 1;
+                unk30->refCount = refCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
             }
         }
@@ -314,7 +314,7 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
         unk80->unk10 = (unk80->unk10 + 1) & 0x8FFFFFFF;
     }
     rp.p1 = nullptr;
-    char* localFrame = (char*)basePrototype->unk88;
+    char* localFrame = (char*)basePrototype->frame;
     if (localFrame) {
         GASFunctionRefBase_SetLocalFrame((char*)&rp, localFrame, basePrototype->unk90 & 1);
     }

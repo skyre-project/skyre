@@ -26,7 +26,7 @@ namespace {
 // Struct_1402143a0_u: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402143a0_u {
     unsigned char _pad_0[0x10];
-    Struct_1402143a0_u* unk10;  // 10
+    Struct_1402143a0_u* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -92,7 +92,7 @@ struct Struct_1402143a0_v32 {
     unsigned char _pad_8[0x28];
     void* unk30;  // 30
     unsigned char _pad_38[0xF0];
-    void* unk128;  // 128
+    void* textureObj;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402143a0_v32) == 0x130, "Struct_1402143a0_v32 layout");
 }
@@ -198,7 +198,7 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
             goto tail;
         }
         ++stats[6];
-        long long* textureObj = (long long*)skinObj->unk128;
+        long long* textureObj = (long long*)skinObj->textureObj;
         if (!textureObj) {
             for (long long* i = (long long*)skinObj->unk30; i; i = (long long*)i[6]) {
                 if ((*(long long (**)(long long*))(*i + 0x28))(i))
@@ -327,7 +327,7 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
                     Struct_1402143a0_u* u = t->unk20;
                     long long ptrVal = 0;
                     if (u) {
-                        u = u->unk10;
+                        u = u->next;
                         long long* slotPtr = (long long*)&u->unk20;
                         if (!u)
                             slotPtr = 0;

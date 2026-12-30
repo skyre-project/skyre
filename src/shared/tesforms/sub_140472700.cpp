@@ -8,7 +8,7 @@ namespace {
 struct Struct_140472700_entry {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140472700_entry) == 0x18, "Struct_140472700_entry layout");
 }
@@ -25,10 +25,10 @@ extern "C" BGSProcedureTyped* sub_140472700(unsigned long long* key /* src: GUES
         return nullptr;
     unsigned long long bucketIdx = hash & (mgr->unk0C - 1);  // src: GUESS (medium)
     Struct_140472700_entry* entry = &((Struct_140472700_entry*)buckets)[bucketIdx];  // src: GUESS (medium)
-    if (!entry->unk10)
+    if (!entry->next)
         return nullptr;
     while (entry->unk00 != *key) {
-        entry = (Struct_140472700_entry*)entry->unk10;
+        entry = (Struct_140472700_entry*)entry->next;
         if ((char*)entry == (char*)mgr->unk18)
             return nullptr;
     }

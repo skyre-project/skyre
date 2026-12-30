@@ -204,8 +204,8 @@ namespace {
 // Struct_1411f0b00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f0b00_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long stride;                    // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f0b00_node) == 0x18, "Struct_1411f0b00_node layout");
 }
@@ -220,7 +220,7 @@ struct Struct_1411f0b00_map {
     long long unk28;                    // 28
     long long unk30;                    // 30
     unsigned char _pad_38[0x8];
-    long long unk40;  // 40
+    long long buckets;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f0b00_map) == 0x48, "Struct_1411f0b00_map layout");
 }
@@ -389,29 +389,29 @@ long long BSPrecomputedNavmeshInfoPathMap::GetPrecomputedPath(long long key1 /* 
     Struct_1411f0b00_map* map /* src: GUESS (medium) */ = (Struct_1411f0b00_map*)this;
     unsigned hash[2];  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(hash, key1);
-    long long buckets = map->unk40;  // src: GUESS (medium)
+    long long buckets = map->buckets;  // src: GUESS (medium)
     if (buckets != 0) {
         unsigned long long bucket = map->unk24 - 1U & hash[0];  // src: GUESS (medium)
         Struct_1411f0b00_node* node = (Struct_1411f0b00_node*)&((Struct_1411f0b00_unk10_el*)buckets)[bucket];  // src: GUESS (medium)
         if (((Struct_1411f0b00_unk10_el*)buckets)[bucket].unk10 != 0) {
             do {
                 if (node->unk00 == key1) {
-                    int stride = node->unk08;  // src: GUESS (medium)
+                    int stride = node->stride;  // src: GUESS (medium)
                     BSCRC32_CRC_8Bytes(hash, key2);
-                    buckets = map->unk40;
+                    buckets = map->buckets;
                     if (buckets == 0) return 0;
                     bucket = map->unk24 - 1U & hash[0];
                     node = (Struct_1411f0b00_node*)&((Struct_1411f0b00_unk10_el*)buckets)[bucket];
                     if (((Struct_1411f0b00_unk10_el*)buckets)[bucket].unk10 == 0) return 0;
                     while (node->unk00 != key2) {
-                        node = (Struct_1411f0b00_node*)node->unk10;
+                        node = (Struct_1411f0b00_node*)node->next;
                         if ((long long*)node == (long long*)map->unk30) return 0;
                     }
-                    unsigned elemIndex = (map->unk24 - (int)map->unk28) * stride + (int)node->unk08;  // src: GUESS (medium)
+                    unsigned elemIndex = (map->unk24 - (int)map->unk28) * stride + (int)node->stride;  // src: GUESS (medium)
                     if (elemIndex >= map->unk10) return 0;
                     return ((long long*)map->unk00)[(unsigned long long)elemIndex];
                 }
-                node = (Struct_1411f0b00_node*)node->unk10;
+                node = (Struct_1411f0b00_node*)node->next;
             } while ((long long*)node != (long long*)map->unk30);
         }
     }

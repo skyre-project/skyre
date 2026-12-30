@@ -7,7 +7,7 @@ namespace {
 struct Struct_141569260_self {
     void* lights;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     int lightListFence;  // 18
     unsigned char _pad_1C[0x4];
@@ -20,7 +20,7 @@ extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 14
 
 extern "C" void sub_141569260(Struct_141569260_self* self /* src: GUESS (medium) */, BSLight* arg /* src: GUESS (medium) */) {
     if (self->lightListFence == -1) {
-        unsigned int count = self->unk10;  // src: GUESS (medium)
+        unsigned int count = self->count;  // src: GUESS (medium)
         unsigned int idx = 0xffffffffu;  // src: GUESS (medium)
         for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high)
             if ((((void**)self->lights))[i] == (void*)arg) {
@@ -30,11 +30,11 @@ extern "C" void sub_141569260(Struct_141569260_self* self /* src: GUESS (medium)
         }
         if (idx != 0xffffffffu) {
             if (count == 1) {
-                if (self->lights != 0) self->unk10 = 0;
+                if (self->lights != 0) self->count = 0;
             } else {
                 // move the tail down over the removed element
-                BSTArrayBase_MoveItems(&self->unk10, self->lights, idx, idx + 1, count - idx - 1, 8);
-                self->unk10 = (int)self->unk10 - 1;
+                BSTArrayBase_MoveItems(&self->count, self->lights, idx, idx + 1, count - idx - 1, 8);
+                self->count = (int)self->count - 1;
             }
         }
         self->lightListChanged = 1;

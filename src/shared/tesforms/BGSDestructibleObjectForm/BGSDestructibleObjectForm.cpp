@@ -69,7 +69,7 @@ namespace {
 // Struct_1401d2af0_stage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d2af0_stage {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* stageObj;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d2af0_stage) == 0x28, "Struct_1401d2af0_stage layout");
 }
@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_1401d2af0_stage) == 0x28, "Struct_1401d2af0_stage la
 namespace {
 // Struct_1401d4cb0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d4cb0_entry {
-    unsigned char unk00;                // 00
+    unsigned char stage;                // 00  src: GUESS (low)
     unsigned char unk01;                // 01
     unsigned char _pad_2[0x6];
 };
@@ -89,7 +89,7 @@ namespace {
 struct Struct_1401d2dc0_rec {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* cast;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d2dc0_rec) == 0x18, "Struct_1401d2dc0_rec layout");
 }
@@ -115,7 +115,7 @@ namespace {
 // Struct_1401d4cb0_stageHeader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d4cb0_stageHeader {
     unsigned int unk00;                 // 00
-    unsigned char unk04;                // 04
+    unsigned char stageCount;                // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
     void* unk08;  // 08
 };
@@ -356,7 +356,7 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
         for (unsigned i = 0; i < table->numStages; table = this->data) {  // src: GUESS (medium)
             Struct_1401d2af0_stage* stage = (Struct_1401d2af0_stage*)((char**)table->stagesArray)[i];  // src: GUESS (medium)
             if (stage) {
-                void** stageObj = (void**)stage->unk20;  // src: GUESS (medium)
+                void** stageObj = (void**)stage->stageObj;  // src: GUESS (medium)
                 if (stageObj)
                     ((PolymorphicObject*)stageObj)->DeletingDtor(1);
                 operator_delete_sized(stage, 0x28);
@@ -459,9 +459,9 @@ void BGSDestructibleObjectForm::ResolveDestructionStages(ScrollItem* form /* src
                 TESForm_AddCompileIndex(&formId, fileIndex);
                 void* resolved = TESForm_GetFormByNumericID(formId);  // src: GUESS (low) looked-up form
                 void* cast = __RTDynamicCast(resolved, 0, desc_1420db9f8, desc_1420dfbc8, 0);  // src: GUESS (medium) RTTI-cast result
-                rec->unk10 = cast;
+                rec->cast = cast;
                 recs = this->data;
-                if (rec->unk10 == 0 && form != nullptr && g_BGSBipedModelList_ResolveListFormRef_flag == 0) {
+                if (rec->cast == 0 && form != nullptr && g_BGSBipedModelList_ResolveListFormRef_flag == 0) {
                     g_BGSBipedModelList_ResolveListFormRef_flag = 1;  // re-entry guard
                     void* obj = form;  // src: GUESS (medium) deferred-fixup target
                     ((fn_defer_t)(*(const TESForm_vtbl**)obj)->GetFormEditorID)(obj);  // class: RECORDED (memory, call not seen)
@@ -500,9 +500,9 @@ char BGSDestructibleObjectForm::UpdateCurrentDamageStage(TESObjectREFR* ref /* s
         float pct = (health * 100.0f) / (float)stageHeader->unk00;  // src: GUESS (high)
         float roundedPct = (float)(int)pct;  // src: GUESS (medium)
         if (roundedPct - pct < 0.0f) roundedPct = roundedPct + 1.0f;
-        unsigned int stageCount = stageHeader->unk04;  // src: GUESS (medium)
+        unsigned int stageCount = stageHeader->stageCount;  // src: GUESS (medium)
         unsigned int i = 0;  // src: GUESS (high)
-        if (stageHeader->unk04) {
+        if (stageHeader->stageCount) {
             do {
                 unsigned int prevStage = stage;  // src: GUESS (medium)
                 Struct_1401d4cb0_entry* entry;  // src: GUESS (high)
@@ -511,7 +511,7 @@ char BGSDestructibleObjectForm::UpdateCurrentDamageStage(TESObjectREFR* ref /* s
                 else
                     entry = 0;
                 if (entry->unk01 < (unsigned char)(int)roundedPct) break;
-                stage = entry->unk00;
+                stage = entry->stage;
                 i++;
                 if (!(unsigned char)stage) stage = prevStage;
             } while (i < stageCount);

@@ -9,7 +9,7 @@ namespace {
 // Struct_140af3880_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af3880_a3 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140af3880_a3) == 0x10, "Struct_140af3880_a3 layout");
@@ -64,17 +64,17 @@ extern "C" hkbStateMachine__StateInfo* sub_140af3880(hkbStateMachine__StateInfo*
     v = (char*)self->exitNotifyEvents;
     if (v) hkReferencedObject_RemoveReference((RefObj*)v);
     self->exitNotifyEvents = stateInfo->exitNotifyEvents;
-    if ((self->listeners.capacityAndFlags & 0x3fffffff) < clonedListeners->unk08) {
+    if ((self->listeners.capacityAndFlags & 0x3fffffff) < clonedListeners->count) {
         if (self->listeners.capacityAndFlags >= 0) {
             unsigned int sz = (self->listeners.capacityAndFlags & 0x3fffffff) * 8;
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->listeners.data, sz);
         }
-        int tmp = 8 * clonedListeners->unk08;
+        int tmp = 8 * clonedListeners->count;
         self->listeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&tmp);
         self->listeners.capacityAndFlags = tmp / 8;
     }
     unsigned long long* p = (unsigned long long*)self->listeners.data;
-    long long cnt = clonedListeners->unk08;
+    long long cnt = clonedListeners->count;
     self->listeners.size = cnt;
     if ((int)cnt > 0) {
         char* base = (char*)clonedListeners->unk00;

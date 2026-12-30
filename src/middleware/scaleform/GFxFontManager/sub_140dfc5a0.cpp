@@ -26,7 +26,7 @@ struct Struct_140dfc5a0_rec {
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0xC];
-    void* unk30;                        // 30
+    void* subB;                        // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
 };
 static_assert(sizeof(Struct_140dfc5a0_rec) == 0x40, "Struct_140dfc5a0_rec layout");
@@ -70,7 +70,7 @@ extern "C" long long sub_140dfc5a0(GFxFontManager* owner /* src: GUESS (low) */)
         rec->unk20 = 0x3F800000;
         if (subB)
             GFxResource_AddRef_077d0(subB);
-        rec->unk30 = subB;
+        rec->subB = subB;
         rec->unk38 = 0;
         *(unsigned long long*)((Struct_140dfc5a0_rec_2*)rec)->unk24 = 0;
     } else {

@@ -11,7 +11,7 @@ namespace {
 // Struct_140403c80_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140403c80_owner {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* ownerSub;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140403c80_owner) == 0x438, "Struct_140403c80_owner layout");
 }
@@ -30,7 +30,7 @@ struct EndBracket {
     char* owner;
     ~EndBracket() {
         if (owner) {
-            char* bracketObj = ((Struct_140403c80_owner*)owner)->unk430;  // src: GUESS (medium)
+            char* bracketObj = ((Struct_140403c80_owner*)owner)->ownerSub;  // src: GUESS (medium)
             if (bracketObj)
                 bhkWorld_UnlockForWrite(bracketObj);
         }
@@ -44,7 +44,7 @@ extern "C" void sub_140403c80(hkpEntityListener* entityListener /* src: GUESS (m
     Struct_140403c80_owner* owner = (Struct_140403c80_owner*)body->world;
     EndBracket guard{(char*)owner};
     if (owner) {
-        Opaque_140403c80_ownerSub* ownerSub = (Opaque_140403c80_ownerSub*)owner->unk430;  // src: GUESS (medium)
+        Opaque_140403c80_ownerSub* ownerSub = (Opaque_140403c80_ownerSub*)owner->ownerSub;  // src: GUESS (medium)
         if (ownerSub)
             bhkWorld_LockForWrite(ownerSub);
     }

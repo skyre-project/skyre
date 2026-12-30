@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_141103230_v7) == 0x18, "Struct_141103230_v7 layout")
 namespace {
 // Struct_141103230_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141103230_self {
-    void* unk00;                        // 00
+    void* entryPtr;                        // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -39,7 +39,7 @@ extern "C" int sub_141103230(Struct_141103230_self* self, long long key, RefObj*
     long long n = self->unk08;
     if (n <= 0)
         return 1;
-    Struct_141103230_v7* entryPtr = (Struct_141103230_v7*)self->unk00;
+    Struct_141103230_v7* entryPtr = (Struct_141103230_v7*)self->entryPtr;
     while (*(long long*)entryPtr != key && entryPtr->unk08 != key) {
         ++index;
         ++scanCount;
@@ -49,9 +49,9 @@ extern "C" int sub_141103230(Struct_141103230_self* self, long long key, RefObj*
     }
     hkReferencedObject_AddReference((char*)val);
     long long off = (long long)index * 0x18;
-    RefObj* old = *(RefObj**)&((Struct_141103230_unk00*)((char*)self->unk00 + off))->unk08;
+    RefObj* old = *(RefObj**)&((Struct_141103230_unk00*)((char*)self->entryPtr + off))->unk08;
     if (old)
         hkReferencedObject_RemoveReference(old);
-    *(RefObj**)&((Struct_141103230_unk00*)((char*)self->unk00 + off))->unk08 = val;
+    *(RefObj**)&((Struct_141103230_unk00*)((char*)self->entryPtr + off))->unk08 = val;
     return 0;
 }

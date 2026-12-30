@@ -58,7 +58,7 @@ namespace {
 // Struct_1409b3640_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3640_holder {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* objCur;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b3640_holder) == 0x10, "Struct_1409b3640_holder layout");
 }
@@ -110,13 +110,13 @@ extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* sr
         newObjCur = nullptr;
     }
     Struct_1409b3640_holder* holder = (Struct_1409b3640_holder*)args[0];  // src: GUESS (medium)
-    volatile Struct_1409b3640_oldObj* oldObj = (Struct_1409b3640_oldObj*)holder->unk08;  // src: GUESS (medium)
+    volatile Struct_1409b3640_oldObj* oldObj = (Struct_1409b3640_oldObj*)holder->objCur;  // src: GUESS (medium)
     if ((volatile long*)newObjCur != &oldObj->unk00) {
         if (newObjCur) {
             _InterlockedIncrement((volatile long*)newObjCur);
             lockWord = (Struct_1409b3640_lockWord*)&self->unk0A0;
         }
-        *(volatile long**)&holder->unk08 = (volatile long*)newObjCur;
+        *(volatile long**)&holder->objCur = (volatile long*)newObjCur;
         if (oldObj) {
             // last reference dropped: destroy the old snapshot
             if (_InterlockedExchangeAdd(&oldObj->unk00, 0xFFFFFFFF) == 1) {

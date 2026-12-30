@@ -35,7 +35,7 @@ namespace {
 // Struct_140926bd0_callArgs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140926bd0_callArgs {
     unsigned char _pad_0[0x18];
-    Struct_140926bd0_submenu* unk18;  // 18
+    Struct_140926bd0_submenu* submenu;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     Struct_140926bd0_callArgs_unk28* unk28;  // 28
     unsigned int unk30;                      // 30
@@ -54,7 +54,7 @@ struct Struct_140926bd0_submenu {
     unsigned char _pad_114[0x5C];
     void* unk170;  // 170
     unsigned char _pad_178[0x10];
-    unsigned int unk188;  // 188
+    unsigned int selIndex;  // 188  src: GUESS (low)
     unsigned char _pad_18C[0x4];
 };
 static_assert(sizeof(Struct_140926bd0_submenu) == 0x190, "Struct_140926bd0_submenu layout");
@@ -65,10 +65,10 @@ extern "C" void Inventory3DManager_LoadInventoryItem_3ddd0(char* mgr, InventoryE
 extern "C" void sub_140926bd0(Struct_140926bd0_callArgs* callArgs /* src: GUESS (medium) */) {
     if (callArgs->unk30 == 0)
         return;
-    Struct_140926bd0_submenu* submenu = callArgs->unk18;  // src: GUESS (medium) crafting submenu
+    Struct_140926bd0_submenu* submenu = callArgs->submenu;  // src: GUESS (medium) crafting submenu
     if (submenu->unk170)
         return;
-    unsigned selIndex = submenu->unk188;  // src: GUESS (medium) current selection
+    unsigned selIndex = submenu->selIndex;  // src: GUESS (medium) current selection
     if (selIndex < submenu->unk110 && callArgs->unk28->unk10) {
         InventoryEntryData* selectedItem = (InventoryEntryData*)(submenu->unk100[selIndex].unk00);  // src: GUESS (medium) 16-byte item entry
         Inventory3DManager_LoadInventoryItem_3ddd0((char*)g_pInventory3DManager, selectedItem, selIndex);

@@ -109,8 +109,8 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 // Struct_1402573b0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402573b0_rec {
-    unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
+    unsigned int formID;                 // 00  src: GUESS (medium)
+    unsigned short aiParentIndex;               // 04  src: GUESS (low)
     unsigned char _pad_6[0x2];
     unsigned int unk08;                 // 08
     char unk0C;                         // 0C
@@ -139,7 +139,7 @@ namespace {
 // Struct_1402573b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402573b0_node {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* info;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     char unk14;                         // 14
     char unk15;                         // 15
@@ -166,8 +166,8 @@ namespace {
 // Struct_1402573b0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402573b0_table {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 08  src: GUESS (low)
+    int recordIndex;                          // 0C  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -615,11 +615,11 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
         return;
     }
     // Table is full: grow it and move the existing records.
-    if (apData->unk08 == apData->unk0C) {
+    if (apData->capacity == apData->recordIndex) {
         apData->unk10 = apData->unk10 + 1;
         void* oldData = apData->unk00;  // src: GUESS (medium) (previous record array)
         unsigned int newCapacity = (unsigned int)(apData->unk10 + 1) * 0x100u;  // src: GUESS (medium) (new capacity in records)
-        apData->unk08 = newCapacity;
+        apData->capacity = newCapacity;
         unsigned long long hi = 0;  // src: GUESS (medium) (high half of the 128-bit product)
         unsigned long long lo = _umul128(0x34, newCapacity, &hi);  // src: GUESS (medium) (low half of the 128-bit product)
         unsigned long long allocSize = (hi != 0) ? ~0ull : lo;  // src: GUESS (medium) (byte size, saturates on overflow)
@@ -628,15 +628,15 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
         }
         void* newData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) (new record array)
         apData->unk00 = newData;
-        memcpy(newData, oldData, (unsigned long long)(unsigned int)apData->unk0C * 0x34);
+        memcpy(newData, oldData, (unsigned long long)(unsigned int)apData->recordIndex * 0x34);
         operator_delete_sized(oldData, 0x34);
     }
-    int recordIndex = apData->unk0C;  // src: GUESS (medium) (index of the new record)
+    int recordIndex = apData->recordIndex;  // src: GUESS (medium) (index of the new record)
     long long byteOffset = (long long)recordIndex * 0x34;  // src: GUESS (medium) (byte offset of the new record)
     Struct_1402573b0_rec* rec = (Struct_1402573b0_rec*)((char*)apData->unk00 + byteOffset);  // src: GUESS (medium) (new record)
-    TESForm* sourceInfo = (TESForm*)node->unk08;  // src: GUESS (low) (source info block)
-    rec->unk04 = aiParentIndex;
-    rec->unk00 = sourceInfo->formID;
+    TESForm* sourceInfo = (TESForm*)node->info;  // src: GUESS (low) (source info block)
+    rec->aiParentIndex = aiParentIndex;
+    rec->formID = sourceInfo->formID;
     rec->unk08 = node->unk10;
     rec->unk0C = node->unk14;
     rec->unk0D = node->unk15;
@@ -653,7 +653,7 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
     rec->unk28 = node->unk30;
     rec->unk2A = node->unk32;
     rec->unk2C = node->unk34;
-    apData->unk0C = apData->unk0C + 1;
+    apData->recordIndex = apData->recordIndex + 1;
     // Recurse over the child list (singly linked, first link at +8 of the head node).
     Struct_1402573b0_child* child = (Struct_1402573b0_child*)&node->unk40->item;  // src: GUESS (medium) (current child link)
     if (node->unk40 == nullptr) {

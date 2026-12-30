@@ -45,8 +45,8 @@ namespace {
 // Struct_14117acc0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117acc0_bucket {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long probeIndex;           // 10  src: GUESS (low)
+    unsigned long long bucketIndex;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
@@ -72,8 +72,8 @@ extern "C" unsigned long long sub_14117acc0(Struct_14117acc0* table /* src: GUES
     ++*(unsigned long long*)table->unk00;
     entries = (Struct_14117acc0_unk00*)(char*)table->unk00;
     bucket = (Struct_14117acc0_bucket*)((Struct_14117acc0_slot*)entries + bucketIndex);
-    if (bucket->unk10 == 0xFFFFFFFFFFFFFFFEull) {
-        bucket->unk10 = 0xFFFFFFFFFFFFFFFFull;
+    if (bucket->probeIndex == 0xFFFFFFFFFFFFFFFEull) {
+        bucket->probeIndex = 0xFFFFFFFFFFFFFFFFull;
         GString_ctor_fc640((GString*)((unsigned long long*)bucket + 4), value);
         if (value->unk08) {
             RefCountImpl_AddRef((void*)value->unk08);
@@ -90,8 +90,8 @@ extern "C" unsigned long long sub_14117acc0(Struct_14117acc0* table /* src: GUES
             probeIndex = entries->unk08 & (probeIndex + 1);
             probeBucket = (Struct_14117acc0_probeBucket*)((Struct_14117acc0_slot*)entries + probeIndex);
         } while (probeBucket->unk10 != 0xFFFFFFFFFFFFFFFEull);
-        if (bucket->unk18 == bucketIndex) {
-            CallbackEntry_ctor(&probeBucket->unk10, &bucket->unk10);
+        if (bucket->bucketIndex == bucketIndex) {
+            CallbackEntry_ctor(&probeBucket->unk10, &bucket->probeIndex);
             GString_assign_fd1f0((unsigned long long*)bucket + 4, value);
             if (value->unk08) {
                 RefCountImpl_AddRef((void*)value->unk08);
@@ -102,15 +102,15 @@ extern "C" unsigned long long sub_14117acc0(Struct_14117acc0* table /* src: GUES
             bucket->unk28 = value->unk08;
             result = (((Struct_14117acc0_value*)value)->unk10);
             bucket->unk30 = result;
-            bucket->unk10 = probeIndex;
+            bucket->probeIndex = probeIndex;
         } else {
-            link = &((u64*)entries)[5 * bucket->unk18 + 2];
+            link = &((u64*)entries)[5 * bucket->bucketIndex + 2];
             chainIdx = *link;
             while (*link != bucketIndex) {
                 link = &((u64*)entries)[5 * chainIdx + 2];
                 chainIdx = *link;
             }
-            CallbackEntry_ctor(&probeBucket->unk10, &bucket->unk10);
+            CallbackEntry_ctor(&probeBucket->unk10, &bucket->probeIndex);
             *link = probeIndex;
             GString_assign_fd1f0((unsigned long long*)bucket + 4, value);
             if (value->unk08) {
@@ -122,9 +122,9 @@ extern "C" unsigned long long sub_14117acc0(Struct_14117acc0* table /* src: GUES
             bucket->unk28 = value->unk08;
             result = (((Struct_14117acc0_value*)value)->unk10);
             bucket->unk30 = result;
-            bucket->unk10 = 0xFFFFFFFFFFFFFFFFull;
+            bucket->probeIndex = 0xFFFFFFFFFFFFFFFFull;
         }
     }
-    bucket->unk18 = bucketIndex;
+    bucket->bucketIndex = bucketIndex;
     return result;
 }

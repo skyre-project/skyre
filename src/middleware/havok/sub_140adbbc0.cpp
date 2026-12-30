@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140adbbc0_a2) == 0x18, "Struct_140adbbc0_a2 layout")
 namespace {
 // Struct_140adbbc0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140adbbc0_v10 {
-    void* unk00;                        // 00
+    void* bindable;                        // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char unk0C;                // 0C
     unsigned char _pad_D[0x3];
@@ -71,7 +71,7 @@ extern "C" void sub_140adbbc0(hkbBindable__CacheBindablesCollector* self, hkbBin
     }
     ++unk08->unk20;
     Struct_140adbbc0_v10* newBindable = &unk08->unk18[(long long)unk20];
-    newBindable->unk00 = bindable;
+    newBindable->bindable = bindable;
     newBindable->unk0C = *(unsigned char*)&bindable->variableBindingSet->hasOutputBinding;
     newBindable->unk08 = bindable->variableBindingSet->indexOfBindingToEnable;
 }

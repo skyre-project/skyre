@@ -11,9 +11,9 @@ namespace {
 // Struct_14084a5b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14084a5b0_node {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int slotIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14084a5b0_node) == 0x18, "Struct_14084a5b0_node layout");
 }
@@ -27,9 +27,9 @@ struct Struct_14084a5b0_self {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* buckets;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    unsigned int capacity;                 // 38  src: GUESS (low)
     unsigned int unk3C;                 // 3C
 };
 static_assert(sizeof(Struct_14084a5b0_self) == 0x40, "Struct_14084a5b0_self layout");
@@ -50,31 +50,31 @@ extern "C" void* sub_14084a5b0(Struct_14084a5b0_self* self /* src: GUESS (high) 
     unsigned hash;  // src: GUESS (medium) (hash of key from sub_140ce25f0)
     unsigned slotIndex;  // src: GUESS (medium) (offset of the new or found entry)
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-    char* buckets = (char*)self->unk28;  // src: GUESS (medium) (bucket array base)
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium) (bucket array base)
     if (buckets) {
         Struct_14084a5b0_node* node = (Struct_14084a5b0_node*)(buckets + 0x18ULL * (hash & (unsigned)(self->unk0C - 1)));  // src: GUESS (medium) (current chain node)
-        while (node->unk10 != 0) {
+        while (node->next != 0) {
             if (node->unk00 == (unsigned long long)key) {
-                slotIndex = node->unk08;
+                slotIndex = node->slotIndex;
                 goto found;
             }
-            node = (Struct_14084a5b0_node*)node->unk10;
+            node = (Struct_14084a5b0_node*)node->next;
             if ((char*)node == (char*)self->unk18) break;
         }
     }
     {
         unsigned newCount = self->unk3C + 8;  // src: GUESS (medium) (entry count after insert)
-        if (newCount > self->unk38) {
+        if (newCount > self->capacity) {
             Opaque_14084a5b0_entries* oldBuckets = (Opaque_14084a5b0_entries*)self->unk30;  // src: GUESS (medium) (storage to free after move)
             unsigned newCap = 0x10;  // src: GUESS (medium) (new capacity, minimum 16)
             if (2 * newCount > 0x10) newCap = 2 * newCount;
-            self->unk38 = newCap;
+            self->capacity = newCap;
             if (dword_14369AC98 != 2)
                 ((MemoryManager*)unk_14369A810)->OneTimeInit(&dword_14369AC98);
             Opaque_14084a5b0_entries* newBuckets = (Opaque_14084a5b0_entries*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369A810, newCap, 0, 0);  // src: GUESS (medium) (freshly allocated storage)
             self->unk30 = newBuckets;
             if (oldBuckets) {
-                crt_memcpy_s_0c240(newBuckets, self->unk38, oldBuckets, self->unk3C);
+                crt_memcpy_s_0c240(newBuckets, self->capacity, oldBuckets, self->unk3C);
                 if (dword_14369AC98 != 2)
                     ((MemoryManager*)unk_14369A810)->OneTimeInit(&dword_14369AC98);
                 ((MemoryManager*)unk_14369A810)->Deallocate(oldBuckets, 0);

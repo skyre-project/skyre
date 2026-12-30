@@ -7,7 +7,7 @@
 namespace {
 // Struct_140ea5aa0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea5aa0_i {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* unk10;  // 10
     unsigned char _pad_18[0x1];
@@ -35,7 +35,7 @@ extern "C" void sub_140ea5aa0(long long heapOwner /* src: GUESS (medium) */, cha
     Struct_140ea5aa0_v2* object = (Struct_140ea5aa0_v2*)node;
     for (Struct_140ea5aa0_i* i = (Struct_140ea5aa0_i*)node; !*(char*)&i->unk19; object = (Struct_140ea5aa0_v2*)i) {
         sub_140ea5aa0(heapOwner, i->unk10);
-        i = (Struct_140ea5aa0_i*)i->unk00;
+        i = (Struct_140ea5aa0_i*)i->next;
         if (object->unk38 >= 8u) {
             void* p = object->unk20;
             if (p) {

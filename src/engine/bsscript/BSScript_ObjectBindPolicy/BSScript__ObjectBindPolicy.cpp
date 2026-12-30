@@ -71,7 +71,7 @@ struct Struct_141489380_node {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    unsigned long long next;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141489380_node) == 0x20, "Struct_141489380_node layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_141489380_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141489380_prev {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* sentinel;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141489380_prev) == 0x20, "Struct_141489380_prev layout");
 }
@@ -619,14 +619,14 @@ namespace {
 struct Struct_1414897b0_self {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* handler;                        // 10  src: GUESS (low)
     unsigned long unk18;                // 18
     unsigned char _pad_1C[0x10];
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
     unsigned int unk34;                 // 34
     unsigned char _pad_38[0x10];
-    void* unk48;  // 48
+    void* entries;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414897b0_self) == 0x50, "Struct_1414897b0_self layout");
 }
@@ -825,29 +825,29 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
             char* table = (char*)self->attachedScripts.entries;
             if (table) {
                 Struct_141489380_node* node = &((Struct_141489380_node*)table)[(hash & (self->attachedScripts.capacity - 1))];  // src: GUESS (medium)
-                if (node->unk18) {
+                if (node->next) {
                     Struct_141489380_prev* prev = nullptr;  // src: GUESS (medium)
                     while (node->unk00 != key) {
                         prev = (Struct_141489380_prev*)node;
-                        node = (Struct_141489380_node*)node->unk18;
+                        node = (Struct_141489380_node*)node->next;
                         if ((char*)node == (char*)self->attachedScripts.sentinel) {
                             goto done;
                         }
                     }
 
                     Variant_assign_const_Variant(&removedCopy, &node->unk08);
-                    Struct_141489380_next* next = (Struct_141489380_next*)node->unk18;  // src: GUESS (medium)
+                    Struct_141489380_next* next = (Struct_141489380_next*)node->next;  // src: GUESS (medium)
                     char* sentinel = (char*)self->attachedScripts.sentinel;
                     if ((char*)next == sentinel) {
                         if (prev) {
-                            prev->unk18 = sentinel;
+                            prev->sentinel = sentinel;
                         }
-                        node->unk18 = 0;
+                        node->next = 0;
                         if (node->unk08 == 1) {
                             BSScript_BoundScript_DecRef((int*)node->unk10);
                         }
                     } else {
-                        node->unk18 = 0;
+                        node->next = 0;
                         if (node->unk08 == 1) {
                             BSScript_BoundScript_DecRef((int*)node->unk10);
                         }
@@ -858,7 +858,7 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
                             node->unk00 = 0;
                             *(unsigned long long*)&node->unk08 = 0;
                             node->unk10 = 0;
-                            node->unk18 = 0;
+                            node->next = 0;
                             *_errno() = 0x16;
                             _invalid_parameter_noinfo();
                         }
@@ -1808,8 +1808,8 @@ void BSScript__ObjectBindPolicy::Reset() {
     void* listObj = (*(void* (**)(void*))(*(void***)holder + 0x2D))(holder);  // src: GUESS (low)
     Opaque_1414897b0_keyTarget* keyTarget = (Opaque_1414897b0_keyTarget*)(*(void* (**)(void*))(*(void***)listObj + 3))(listObj);  // src: GUESS (low)
 
-    void* handler = self->unk10;  // src: GUESS (low)
-    Entry_1414897b0* entries = (Entry_1414897b0*)self->unk48;  // src: GUESS (medium)
+    void* handler = self->handler;  // src: GUESS (low)
+    Entry_1414897b0* entries = (Entry_1414897b0*)self->entries;  // src: GUESS (medium)
     uint32_t count = 0;  // src: GUESS (medium)
 
     if (entries) {

@@ -16,9 +16,9 @@ namespace {
 struct Struct_14042a330_self {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long listHeadSlot;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
-    void* unk20;                        // 20
+    void* nextBlock;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
     int unk38;                          // 38
@@ -47,7 +47,7 @@ extern "C" void sub_14042a330(Struct_14042a330_self* self /* src: GUESS (medium)
                 if (*listHeadSlot == self->unk18) {
                     self->unk28 = 0;
                     self->unk30 = 0;
-                    self->unk10 = (unsigned long long)listHeadSlot;
+                    self->listHeadSlot = (unsigned long long)listHeadSlot;
                     self->unk18 = 0;
                 } else {
                     self->unk30 = next;
@@ -67,7 +67,7 @@ extern "C" void sub_14042a330(Struct_14042a330_self* self /* src: GUESS (medium)
             if (next == self->unk18) {
                 self->unk28 = 0;
                 self->unk30 = 0;
-                self->unk10 = (unsigned long long)listHeadSlot;
+                self->listHeadSlot = (unsigned long long)listHeadSlot;
                 self->unk18 = 0;
             } else {
                 self->unk30 = nextNode;
@@ -79,17 +79,17 @@ extern "C" void sub_14042a330(Struct_14042a330_self* self /* src: GUESS (medium)
     }
 
     // Reset the list bookkeeping to empty.
-    self->unk10 = (unsigned long long)listHeadSlot;
+    self->listHeadSlot = (unsigned long long)listHeadSlot;
     self->unk18 = 0;
     self->unk28 = 0;
     self->unk30 = 0;
 
     // Free the block chain hanging off +0x20.
-    if (self->unk20) {
+    if (self->nextBlock) {
         do {
-            nextBlock = *(unsigned long long*)((unsigned long long)self->unk20 + 0x400);
-            DeallocateFromScrapHeap(self, self->unk20);
-            *(unsigned long long*)&self->unk20 = nextBlock;
+            nextBlock = *(unsigned long long*)((unsigned long long)self->nextBlock + 0x400);
+            DeallocateFromScrapHeap(self, self->nextBlock);
+            *(unsigned long long*)&self->nextBlock = nextBlock;
         } while (nextBlock);
     }
 

@@ -39,7 +39,7 @@ namespace {
 // Struct_14068ddc0_voiceFile: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14068ddc0_voiceFile {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14068ddc0_voiceFile) == 0x18, "Struct_14068ddc0_voiceFile layout");
 }
@@ -105,7 +105,7 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
 
     Struct_14068ddc0_voiceFile* voiceFile = (Struct_14068ddc0_voiceFile*)voiceInfo->unk30;  // src: GUESS (low)
     if (voiceFile && ((this->boolBits >> 7) & 1) != 0) {
-        unsigned int formId = voiceFile->unk14;  // src: GUESS (low)
+        unsigned int formId = voiceFile->formId;  // src: GUESS (low)
         sh.id = 0xFFFFFFFF;
         sh.flag = 0;
         sh.extra = 0;

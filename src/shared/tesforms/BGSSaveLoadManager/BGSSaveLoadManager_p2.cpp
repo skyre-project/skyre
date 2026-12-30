@@ -243,9 +243,9 @@ struct Struct_140624650_self {
     int unk7C;                          // 7C
     int unk80;                          // 80
     unsigned char _pad_84[0x4];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* buckets;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140624650_self) == 0xA0, "Struct_140624650_self layout");
 }
@@ -259,7 +259,7 @@ namespace {
 // Struct_140624ec0_pendingObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140624ec0_pendingObj {
     unsigned char _pad_0[0xBB0];
-    char* unkBB0;  // BB0
+    char* nameOverride;  // BB0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140624ec0_pendingObj) == 0xBB8, "Struct_140624ec0_pendingObj layout");
 }
@@ -666,7 +666,7 @@ void BGSSaveLoadManager::RemoveEntry(u64* key /* src: GUESS (medium) */) {
     Struct_140624650_self* self /* src: GUESS (medium) */ = (Struct_140624650_self*)this;
     unsigned hash;  // src: GUESS (medium) CRC32 of the key, via sub_140ce25f0
     BSCRC32_CRC_8Bytes(&hash, *key);
-    char* buckets = (char*)self->unk98;  // src: GUESS (low) bucket array
+    char* buckets = (char*)self->buckets;  // src: GUESS (low) bucket array
     if (!buckets)
         return;
     Struct_140624650_bucket* bucket = (Struct_140624650_bucket*)(buckets + 0x18ULL * (hash & (unsigned)(self->unk7C - 1)));  // src: GUESS (medium) head bucket
@@ -676,10 +676,10 @@ void BGSSaveLoadManager::RemoveEntry(u64* key /* src: GUESS (medium) */) {
     while (!((unsigned char (*)(void* a, void* b))SaveCharacterID_Equal)(bucket, key)) {
         prev = bucket;
         bucket = (Struct_140624650_bucket*)bucket->unk10;
-        if ((char*)bucket == (char*)self->unk88)
+        if ((char*)bucket == (char*)self->sentinel)
             return;
     }
-    Struct_140624650_bucket* sentinel = (Struct_140624650_bucket*)self->unk88;  // src: GUESS (medium) end-of-chain marker
+    Struct_140624650_bucket* sentinel = (Struct_140624650_bucket*)self->sentinel;  // src: GUESS (medium) end-of-chain marker
     Struct_140624650_bucket* next = (Struct_140624650_bucket*)bucket->unk10;  // src: GUESS (medium) node after the match
     if (next == sentinel) {
         if (prev)
@@ -721,7 +721,7 @@ char BGSSaveLoadManager::FinalizePendingSave() {
     mgr->sysUtilLoadDataComplete = 0;
     char* nameStr = str_Empty_19;  // src: GUESS (low) default name string
     unsigned short prio = 2;  // src: GUESS (low) priority passed to sub_14062f290
-    char* nameOverride = pendingObj->unkBB0;  // src: GUESS (low)
+    char* nameOverride = pendingObj->nameOverride;  // src: GUESS (low)
     if (nameOverride)
         nameStr = nameOverride;
     ((int (*)(BGSSaveLoadManager* self, void* p))BSTEventSource_BGSSaveLoadManagerEvent_Notify)((BGSSaveLoadManager*)&mgr->sinks, &prio);

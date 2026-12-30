@@ -13,7 +13,7 @@ struct Struct_14112b0e0_a1 {
     unsigned char _pad_0[0x10];
     int unk10;                          // 10
     int unk14;                          // 14
-    void* unk18;                        // 18
+    void* text;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14112b0e0_a1) == 0x20, "Struct_14112b0e0_a1 layout");
 }
@@ -53,12 +53,12 @@ extern "C" hkpMoppCode* sub_14112b0e0(Struct_14112b0e0_a1* codeBuf /* src: GUESS
     p->data.size = count;
     int d = codeBuf->unk10 - codeBuf->unk14;
     hkString_memCpy((char*)p->data.data,
-                    (char*)codeBuf->unk18 + (long long)d,
+                    (char*)codeBuf->text + (long long)d,
                     (char*)(unsigned long long)(unsigned)count);
-    char* text = (char*)codeBuf->unk18;
+    char* text = (char*)codeBuf->text;
     hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator_SizedHeaderFree((void*)tls2->heap, text);
-    codeBuf->unk18 = 0;
+    codeBuf->text = 0;
     codeBuf->unk14 = 0;
     codeBuf->unk10 = count;
     return p;

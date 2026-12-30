@@ -13,9 +13,9 @@ struct Struct_140291cf0_self {
     unsigned char unk90[0x44];          // 90  src: SHAPE (embedded object: address only)
     unsigned int unkD4;                 // D4
     unsigned char _pad_D8[0x8];
-    void* unkE0;  // E0
+    void* sentinel;  // E0  src: GUESS (low)
     unsigned char _pad_E8[0x8];
-    void* unkF0;  // F0
+    void* table;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140291cf0_self) == 0xF8, "Struct_140291cf0_self layout");
 }
@@ -73,12 +73,12 @@ extern "C" bool sub_140291cf0(Struct_140291cf0_self* self /* src: GUESS (low) */
             SpinLockGuard guard((volatile unsigned long*)&self->unk90);  // src: GUESS (medium)
             unsigned int hash;  // src: GUESS (medium)
             BSCRC32_CRC_4Bytes(&hash, key);
-            Entry* table = (Entry*)self->unkF0;  // src: GUESS (medium)
+            Entry* table = (Entry*)self->table;  // src: GUESS (medium)
             if (table) {
                 unsigned int mask = self->unkD4 - 1;  // src: GUESS (medium)
                 Entry* cur = &table[hash & mask];  // src: GUESS (medium)
                 if (cur->next != nullptr) {
-                    Entry* sentinel = (Entry*)self->unkE0;  // src: GUESS (medium)
+                    Entry* sentinel = (Entry*)self->sentinel;  // src: GUESS (medium)
                     do {
                         if (cur->key == key) {
                             if (appTimer <= cur->val)

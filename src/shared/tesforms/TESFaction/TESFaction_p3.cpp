@@ -86,9 +86,9 @@ namespace {
 // Struct_1403b5360_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b5360_node {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int currentGold;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    Struct_1403b5360_node* unk10;  // 10
+    Struct_1403b5360_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b5360_node) == 0x18, "Struct_1403b5360_node layout");
 }
@@ -97,7 +97,7 @@ namespace {
 // Struct_1403b59d0_nul: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b59d0_nul {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b59d0_nul) == 0x10, "Struct_1403b59d0_nul layout");
 }
@@ -135,7 +135,7 @@ struct Struct_1403b5480_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b5480_node) == 0x18, "Struct_1403b5480_node layout");
 }
@@ -146,7 +146,7 @@ namespace {
 // Struct_1403b5750_nextNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b5750_nextNode {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b5750_nextNode) == 0x10, "Struct_1403b5750_nextNode layout");
 }
@@ -298,7 +298,7 @@ namespace {
 // Struct_1403b4970_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b4970_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b4970_node) == 0x10, "Struct_1403b4970_node layout");
 }
@@ -438,10 +438,10 @@ void TESFaction::ModCrimeGoldValue(TESBoundObject* key, int delta) {
         if (*(unsigned long long*)(buckets + 0x10 + bucketIdx * 0x18) != 0) {
             do {
                 if (node->unk00 == key) {
-                    currentGold = node->unk08;
+                    currentGold = node->currentGold;
                     break;
                 }
-                node = node->unk10;
+                node = node->next;
             } while ((char*)node != (char*)crimeMap->chainSentinel);
         }
     }
@@ -465,9 +465,9 @@ unsigned TESFaction::GetCrimeGoldValue(unsigned long long hashKey /* src: GUESS 
         if (rdx) {
             unsigned long long idx = (unsigned long long)(rdi->capacity - 1) & (unsigned long long)hash;
             Struct_1403b5480_node* node = (Struct_1403b5480_node*)(rdx + idx * 24);
-            if (node->unk10) {
+            if (node->next) {
                 while (node->unk00 != hashKey) {
-                    node = (Struct_1403b5480_node*)node->unk10;
+                    node = (Struct_1403b5480_node*)node->next;
                     if ((char*)node == (char*)rdi->chainSentinel)
                         return 0;
                 }
@@ -510,9 +510,9 @@ void TESFaction::ClearRankDataList() {
             }
             if (nextNode) {
                 // unlink the node from the list, then free it
-                *(char**)&this->rankData.next = (char*)nextNode->unk08;
+                *(char**)&this->rankData.next = (char*)nextNode->next;
                 *(char**)&this->rankData.item = (char*)nextNode->unk00;
-                nextNode->unk08 = 0;
+                nextNode->next = 0;
                 BSSimpleList_RANK_DATA_RemoveAll(nextNode, 0, 0);
                 operator_delete_sized(nextNode, 0x10);
             } else {
@@ -578,7 +578,7 @@ void TESFaction::AddRankDataAtIndex(int index /* src: GUESS (medium) */, void** 
             }
             {
                 Struct_1403b59d0_nul* nul = 0;
-                nul->unk08 = cur->next;
+                nul->next = cur->next;
             }
             cur->next = 0;
         }
@@ -625,7 +625,7 @@ int TESFaction::ProcessReactions() {
                 }
             }
         }
-        node = (Struct_1403b5750_nextNode*)node->unk08;
+        node = (Struct_1403b5750_nextNode*)node->next;
     } while (node);
     return 1;
 }
@@ -878,7 +878,7 @@ long long TESFaction::GetRankInsignia(int aiRank /* name src: FO4_PDB */) {
     if (!node)
         return 0;
     do {
-        next = node->unk08;
+        next = node->next;
         if (!next && !node->unk00)
             break;
         if (found)
@@ -886,7 +886,7 @@ long long TESFaction::GetRankInsignia(int aiRank /* name src: FO4_PDB */) {
         if (i == aiRank)
             found = (Struct_1403b4970_found*)node->unk00;
         ++i;
-        node = (Struct_1403b4970_node*)node->unk08;
+        node = (Struct_1403b4970_node*)node->next;
     } while (next);
     if (!found)
         return 0;

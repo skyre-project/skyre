@@ -62,7 +62,7 @@ struct Struct_1408731b0_self {
     unsigned char _pad_154[0x14];
     int unk168;  // 168
     unsigned char _pad_16C[0x4];
-    void* unk170;  // 170
+    void* childBase;  // 170  src: GUESS (low)
     unsigned char _pad_178[0x18];
     unsigned int unk190;  // 190
     unsigned char _pad_194[0x4];
@@ -350,11 +350,11 @@ namespace {
 // Struct_14088d270_combatCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14088d270_combatCtx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    Struct_14088d270_targetRef* unkD0;  // D0
+    Struct_14088d270_targetRef* targetRef;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14088d270_combatCtx) == 0xD8, "Struct_14088d270_combatCtx layout");
 }
@@ -615,7 +615,7 @@ namespace {
 // Struct_1408d1150_tlsSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d1150_tlsSlot {
     unsigned char _pad_0[0x6A0];
-    Struct_1408d1150_unk6A0* unk6A0;  // 6A0
+    Struct_1408d1150_unk6A0* tlsObj;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d1150_tlsSlot) == 0x6A8, "Struct_1408d1150_tlsSlot layout");
 }
@@ -708,7 +708,7 @@ struct Struct_1408d13e0_ctx;
 namespace {
 // Struct_1408d13e0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d13e0_tlsSlot {
-    Struct_1408d13e0_ctx* unk00;  // 00
+    Struct_1408d13e0_ctx* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d13e0_tlsSlot) == 0x8, "Struct_1408d13e0_tlsSlot layout");
 }
@@ -716,7 +716,7 @@ namespace {
 // Struct_1408d13e0_rc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d13e0_rc {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleKey;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -787,7 +787,7 @@ namespace {
 // Struct_1408d3030_behaviorState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d3030_behaviorState {
     unsigned char _pad_0[0x18];
-    Struct_1408d3030_table* unk18;  // 18
+    Struct_1408d3030_table* table;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x50];
     Struct_1408d3030_stateObj* unk70;  // 70
 };
@@ -799,7 +799,7 @@ struct Struct_1408d3030_entry {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3030_entry) == 0x18, "Struct_1408d3030_entry layout");
 }
@@ -811,7 +811,7 @@ struct Struct_1408d3030_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* buckets;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_1408d3030_table) == 0x38, "Struct_1408d3030_table layout");
@@ -838,7 +838,7 @@ static_assert(sizeof(Struct_1408d7e70_unk00) == 0x160, "Struct_1408d7e70_unk00 l
 namespace {
 // Struct_1408d7e70_basePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d7e70_basePtr {
-    Struct_1408d7e70_unk00* unk00;  // 00
+    Struct_1408d7e70_unk00* tlsState;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d7e70_basePtr) == 0x8, "Struct_1408d7e70_basePtr layout");
 }
@@ -852,7 +852,7 @@ struct Struct_1408d7e70_arg {
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* resolved;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d7e70_arg) == 0xD8, "Struct_1408d7e70_arg layout");
 }
@@ -860,7 +860,7 @@ namespace {
 // Struct_1408d7e70_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d7e70_item {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* dispatchObj;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
 };
@@ -904,9 +904,9 @@ void CombatBehaviorThread::Suspend() {
     Struct_1408731b0_self* self /* src: GUESS (medium) */ = (Struct_1408731b0_self*)this;
     self->unk150 |= 2u;
     for (unsigned i = 0; i < self->unk190; i++) {
-        char* childBase = (char*)&self->unk170;  // src: GUESS (medium) - inline array base, or pointer to heap array when flag at +0x168 is >= 0
+        char* childBase = (char*)&self->childBase;  // src: GUESS (medium) - inline array base, or pointer to heap array when flag at +0x168 is >= 0
         if (self->unk168 >= 0)
-            childBase = (char*)self->unk170;
+            childBase = (char*)self->childBase;
         CombatBehaviorThread_Suspend((Struct_1408731b0_self*)(((char**)childBase)[i]));
     }
 }
@@ -1170,10 +1170,10 @@ void CombatBehaviorThread::ProcessAscendCheck() {
     Struct_14088d270_targetRef* targetRef;  // src: GUESS (low) reference being checked
     unsigned handleId;  // src: GUESS (medium) handle id, zero when no handle
     if (combatCtx->unkC8) {
-        targetRef = combatCtx->unkD0;
+        targetRef = combatCtx->targetRef;
         handleId = 0;
     } else {
-        handleId = combatCtx->unk28;
+        handleId = combatCtx->handleId;
         targetRef = nullptr;
     }
 
@@ -1333,19 +1333,19 @@ void CombatBehaviorThread::Update() {
     SKD_FN(1408d1150);
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_1408d1150_tlsSlot* tlsSlot = (Struct_1408d1150_tlsSlot*)tlsBase[(_tls_index)];  // src: GUESS (medium)
-    Opaque_1408d1150_curObj* tlsObj = (Opaque_1408d1150_curObj*)tlsSlot->unk6A0;  // src: GUESS (medium)
+    Opaque_1408d1150_curObj* tlsObj = (Opaque_1408d1150_curObj*)tlsSlot->tlsObj;  // src: GUESS (medium)
 
     HandleEntry ownerEntry = GetHandleEntry((Struct_1408731b0_GetHandleEntry_tlsObj*)tlsObj);  // src: GUESS (medium)
     RefPair ownerGuard(ownerEntry);  // src: GUESS (medium)
 
     if (Actor_CanSpeakVoiceLine(ownerGuard.ptr)) {
-        ArraySlice slice = *(ArraySlice*)(tlsSlot->unk6A0)->unk128;  // src: GUESS (medium)
+        ArraySlice slice = *(ArraySlice*)(tlsSlot->tlsObj)->unk128;  // src: GUESS (medium)
         CombatBehaviorTreeNodeObjectBase* target = (CombatBehaviorTreeNodeObjectBase*)(slice.base ? (*slice.base + slice.offset) : nullptr);  // src: GUESS (medium)
 
         if (CombatBehaviorContextMagic_CheckRange((char*)target) && CombatBehaviorContextMagic_CheckDetection(target)) {
             unsigned char ok = 0;  // src: GUESS (medium)
             {
-                HandleEntry helperEntry = GetHandleEntry((Struct_1408731b0_GetHandleEntry_tlsObj*)tlsSlot->unk6A0);  // src: GUESS (medium)
+                HandleEntry helperEntry = GetHandleEntry((Struct_1408731b0_GetHandleEntry_tlsObj*)tlsSlot->tlsObj);  // src: GUESS (medium)
                 RefPair helperGuard(helperEntry);  // src: GUESS (medium)
                 if (!Actor_GetCurrentVoiceState(helperGuard.ptr)) {
                     ok = CombatBehaviorContextMagic_CheckStartCast(target);
@@ -1373,7 +1373,7 @@ void CombatBehaviorThread::Update() {
     }
 
     // Failure path: reset the TLS actor state and run cleanup.
-    Opaque_1408d1150_curObj* curObj = (Opaque_1408d1150_curObj*)tlsSlot->unk6A0;  // src: GUESS (medium)
+    Opaque_1408d1150_curObj* curObj = (Opaque_1408d1150_curObj*)tlsSlot->tlsObj;  // src: GUESS (medium)
     CombatBehaviorThread_SetStatus((char*)curObj, (char*)1);
     CombatBehaviorThread_Ascend((char*)curObj);
 }
@@ -1385,7 +1385,7 @@ void CombatBehaviorThread::Update() {
 void CombatBehaviorThread::TryAscend() {
     SKD_FN(1408d13e0);
     Struct_1408d13e0_tlsSlot* tlsSlot = (Struct_1408d13e0_tlsSlot*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium)
-    Struct_1408d13e0_ctx_2* ctx = (Struct_1408d13e0_ctx_2*)tlsSlot->unk00;  // src: GUESS (medium)
+    Struct_1408d13e0_ctx_2* ctx = (Struct_1408d13e0_ctx_2*)tlsSlot->context;  // src: GUESS (medium)
     Hd handle;  // src: GUESS (medium)
     *(__m128i*)&handle = *(__m128i*)ctx->unk128;
     uintptr_t rdiVal;  // src: GUESS (low)
@@ -1403,7 +1403,7 @@ void CombatBehaviorThread::TryAscend() {
         obj = (char*)rc->unkD0;
         handleKey = 0;
     } else {
-        handleKey = rc->unk28;
+        handleKey = rc->handleKey;
         obj = 0;
     }
     handle.k = handleKey;
@@ -1422,7 +1422,7 @@ void CombatBehaviorThread::TryAscend() {
     }
     if (succeeded) {
         CombatBehaviorContextMagic_StopCast((char*)rdiVal);
-        ((void (*)(char* thread /* src: GUESS (low) */))CombatBehaviorThread_Ascend)((char*)tlsSlot->unk00);
+        ((void (*)(char* thread /* src: GUESS (low) */))CombatBehaviorThread_Ascend)((char*)tlsSlot->context);
     }
 }
 
@@ -1434,16 +1434,16 @@ __int64 CombatBehaviorThread::CheckStateTimeout() {
     unsigned tlsIndex = (g_tls_index);  // src: GUESS (medium) index into TLS slots
     Struct_1408d3030_threadCtx* threadCtx = (Struct_1408d3030_threadCtx*)tlsSlots[tlsIndex];  // src: GUESS (medium) per-thread context
     Struct_1408d3030_behaviorState* behaviorState = (Struct_1408d3030_behaviorState*)((Struct_1408d3030_unk158*)threadCtx->unk6A0->unk158)->unk20;  // src: GUESS (low) state chain
-    Struct_1408d3030_table* table = behaviorState->unk18;  // src: GUESS (low) per-key float table
+    Struct_1408d3030_table* table = behaviorState->table;  // src: GUESS (low) per-key float table
     unsigned hashKey;  // src: GUESS (medium) key hash output
     unsigned defaultValue = 0;  // src: GUESS (medium) fallback float bits
     BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)g_CombatBlackboardKey_AITimeStamp_3);  // CRC32Calculator::SizeOf64: hash the key
-    char* buckets = (char*)table->unk28;  // src: GUESS (low) bucket array
+    char* buckets = (char*)table->buckets;  // src: GUESS (low) bucket array
     Struct_1408d3030_entry* entry;  // src: GUESS (medium) current bucket node
     float* valuePtr;  // src: GUESS (medium) pointer to stored float
-    if (buckets && (entry = (Struct_1408d3030_entry*)(buckets + 0x18ull * (hashKey & (unsigned long long)(table->unk0C - 1))), *(char**)&entry->unk10)) {
+    if (buckets && (entry = (Struct_1408d3030_entry*)(buckets + 0x18ull * (hashKey & (unsigned long long)(table->unk0C - 1))), *(char**)&entry->next)) {
         while (entry->unk00 != (void*)g_CombatBlackboardKey_AITimeStamp_3) {
-            entry = (Struct_1408d3030_entry*)entry->unk10;
+            entry = (Struct_1408d3030_entry*)entry->next;
             if ((char*)entry == (char*)table->unk18)
                 goto L5;
         }
@@ -1474,20 +1474,20 @@ void CombatBehaviorThread::Process() {
     // per-thread state block lives at TLS +0x6A0
     Struct_1408d7e70_basePtr* tlsSlot = (Struct_1408d7e70_basePtr*)(*(char**)(__readgsqword(0x58) + 8ULL * (_tls_index)) + 0x6A0);  // src: GUESS (medium)
     ScratchSlot slot;  // src: GUESS (medium)
-    slot.vec = _mm_loadu_si128((const __m128i*)(tlsSlot->unk00)->unk128);
+    slot.vec = _mm_loadu_si128((const __m128i*)(tlsSlot->tlsState)->unk128);
 
     Struct_1408d7e70_item* item = nullptr;  // src: GUESS (medium)
     Struct_1408d7e70_basePtr* basePtr = (Struct_1408d7e70_basePtr*)_mm_cvtsi128_si64(slot.vec);  // src: GUESS (medium)
     if (basePtr != 0) {
-        item = (Struct_1408d7e70_item*)((char*)basePtr->unk00 + (unsigned)(uintptr_t)slot.hp.ptr);
+        item = (Struct_1408d7e70_item*)((char*)basePtr->tlsState + (unsigned)(uintptr_t)slot.hp.ptr);
     }
 
     if (((unsigned char (*)(char** a1))CombatBehaviorContextMagic_CheckStartCast)((char**)item)) {
-        Struct_1408d7e70_arg* ctx = (Struct_1408d7e70_arg*)((Struct_1408d7e70_unk158*)tlsSlot->unk00->unk158)->unk20;  // src: GUESS (medium)
+        Struct_1408d7e70_arg* ctx = (Struct_1408d7e70_arg*)((Struct_1408d7e70_unk158*)tlsSlot->tlsState->unk158)->unk20;  // src: GUESS (medium)
         char* resolved = nullptr;  // src: GUESS (medium)
         unsigned handle = 0;  // src: GUESS (medium)
         if (ctx->unkC8 != 0) {
-            resolved = (char*)ctx->unkD0;
+            resolved = (char*)ctx->resolved;
         } else {
             handle = ctx->unk28;
         }
@@ -1511,19 +1511,19 @@ void CombatBehaviorThread::Process() {
             ok = (*(bool (**)(char*, void*, void*))(*(uintptr_t*)resolved + 0x878))(
                 resolved, item->unk20, nullptr);
             if (ok) {
-                char* dispatchObj = (char*)item->unk10;  // src: GUESS (medium)
-                Struct_1408d7e70_arg* arg = (Struct_1408d7e70_arg*)((Struct_1408d7e70_unk158*)tlsSlot->unk00->unk158)->unk20;  // src: GUESS (medium)
+                char* dispatchObj = (char*)item->dispatchObj;  // src: GUESS (medium)
+                Struct_1408d7e70_arg* arg = (Struct_1408d7e70_arg*)((Struct_1408d7e70_unk158*)tlsSlot->tlsState->unk158)->unk20;  // src: GUESS (medium)
                 (*(void (**)(char*, char*))(*(uintptr_t*)dispatchObj + 0x58))(dispatchObj, (char*)arg);
             }
         }
         if (ok) {
-            CombatBehaviorThread_Ascend((char*)tlsSlot->unk00);
+            CombatBehaviorThread_Ascend((char*)tlsSlot->tlsState);
             return;
         }
     }
 
     // fallback path: hand the TLS state block to the default handler
-    Opaque_1408d7e70_tlsState* tlsState = (Opaque_1408d7e70_tlsState*)tlsSlot->unk00;  // src: GUESS (medium)
+    Opaque_1408d7e70_tlsState* tlsState = (Opaque_1408d7e70_tlsState*)tlsSlot->tlsState;  // src: GUESS (medium)
     CombatBehaviorThread_SetStatus((char*)tlsState, (char*)1);
     CombatBehaviorThread_Ascend((char*)tlsState);
 }

@@ -28,7 +28,7 @@ namespace {
 // Struct_1410c9b90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c9b90_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* shape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410c9b90_entry) == 0x18, "Struct_1410c9b90_entry layout");
 }
@@ -84,7 +84,7 @@ __int64 bhkShapeCollection::CanShare(float* query /* src: GUESS (low) */) {
             char* items = (char*)&holder->unk20;  // src: GUESS (low) item container of holder
             Struct_1410c9b90_entry* entry = (Struct_1410c9b90_entry*)(*(void* (**)(void*, unsigned, void*))(*(char**)items + 0x28))(items, itemIndex, scratch);  // src: GUESS (low) item for current index
             if (entry) {
-                char* shape = (char*)entry->unk10;  // src: GUESS (low) shape held by entry
+                char* shape = (char*)entry->shape;  // src: GUESS (low) shape held by entry
                 if (shape)
                     found = (*(unsigned char (**)(void*, float*))(*(char**)shape + 0x1A8))(shape, query);
             }

@@ -24,7 +24,7 @@ namespace {
 // Struct_140240b70_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140240b70_cur {
     unsigned char _pad_0[0x8];
-    Struct_140240b70_cur* unk08;  // 08
+    Struct_140240b70_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140240b70_cur) == 0x10, "Struct_140240b70_cur layout");
 }
@@ -48,11 +48,11 @@ extern "C" void sub_140240b70(Struct_140240b70_cur* list /* src: GUESS (medium) 
     Opaque_140240b70_value* value = (Opaque_140240b70_value*)item->unk00;  // src: GUESS (medium)
     if (!value) return;
     Struct_140240b70_node* tail = (Struct_140240b70_node*)list;  // src: GUESS (medium)
-    Struct_140240b70_cur* cur = list->unk08;  // src: GUESS (medium)
+    Struct_140240b70_cur* cur = list->next;  // src: GUESS (medium)
     // walk to the last node of the chain
     while (cur) {
         tail = (Struct_140240b70_node*)cur;
-        cur = cur->unk08;
+        cur = cur->next;
     }
     // empty head node: store the value directly
     if (tail->unk00 == 0) {

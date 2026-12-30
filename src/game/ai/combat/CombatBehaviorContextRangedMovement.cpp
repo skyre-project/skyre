@@ -36,7 +36,7 @@ namespace {
 // Struct_1408c3d90_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c3d90_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_1408c3d90_thread* unk6A0;  // 6A0
+    Struct_1408c3d90_thread* thread;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c3d90_tlsBlock) == 0x6A8, "Struct_1408c3d90_tlsBlock layout");
 }
@@ -57,7 +57,7 @@ void* CombatBehaviorContextRangedMovement::Enter() {
     if (obj) {
         Opaque_1408c3d90_tlsBase* tlsBase = (Opaque_1408c3d90_tlsBase*)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1408c3d90_tlsBlock* tlsBlock = (Struct_1408c3d90_tlsBlock*)((char**)tlsBase)[g_tls_index];  // src: GUESS (medium)
-        Struct_1408c3d90_thread* thread = tlsBlock->unk6A0;  // src: GUESS (low)
+        Struct_1408c3d90_thread* thread = tlsBlock->thread;  // src: GUESS (low)
         Struct_1408c3d90_owner* owner = thread->unk158;  // src: GUESS (low)
         unsigned floatMaxBits = 0x7F7FFFFF;  // src: GUESS (medium)
         float floatMax = *(float*)&floatMaxBits;  // src: GUESS (medium)

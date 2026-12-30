@@ -19,7 +19,7 @@ namespace {
 // Struct_1403fa180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fa180_self {
     unsigned char _pad_0[0x30];
-    Struct_1403fa180_body* unk30;  // 30
+    Struct_1403fa180_body* body;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
     unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
 };
@@ -49,7 +49,7 @@ extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 
 extern "C" __int64 sub_1403fa180(Struct_1403fa180_self* self /* src: GUESS (medium) */, Struct_1403fa180_msg* msg /* src: GUESS (low) */) {
     s64 result;  // src: GUESS (low) return slot, left unset on the null path as in the original
-    Struct_1403fa180_body* body = self->unk30;  // src: GUESS (low) pointer at +0x30 of self
+    Struct_1403fa180_body* body = self->body;  // src: GUESS (low) pointer at +0x30 of self
     if (body) {
         float speed = bhkRigidBody_GetInverseMass((char*)&body->unk150);  // src: GUESS (low)
         float value = msg->unk08;  // src: GUESS (low)

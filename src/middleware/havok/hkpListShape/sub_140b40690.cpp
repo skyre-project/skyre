@@ -23,7 +23,7 @@ namespace {
 // Struct_140b40690_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b40690_cur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -34,7 +34,7 @@ namespace {
 // Struct_140b40690_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b40690_curEnd {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -72,7 +72,7 @@ extern "C" void sub_140b40690(hkpListShape* self, hkpShapeRayCastInput* rayIn /*
     if ((char*)cur < (char*)tls->unk18) {
         *(const void**)&cur->unk00 = str_TtrcList;
         unsigned __int64 tsc = __rdtsc();
-        cur->unk08 = (unsigned int)tsc;
+        cur->tsc = (unsigned int)tsc;
         tls->unk08 = (char*)&cur->unk10;
     }
 
@@ -136,7 +136,7 @@ extern "C" void sub_140b40690(hkpListShape* self, hkpShapeRayCastInput* rayIn /*
     if ((char*)curEnd < (char*)tlsEnd->unk18) {
         *(const void**)&curEnd->unk00 = str_Et;
         unsigned __int64 tsc = __rdtsc();
-        curEnd->unk08 = (unsigned int)tsc;
+        curEnd->tsc = (unsigned int)tsc;
         tlsEnd->unk08 = (char*)&curEnd->unk10;
     }
 }

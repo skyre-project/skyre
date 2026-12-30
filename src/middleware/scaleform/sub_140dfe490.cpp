@@ -18,7 +18,7 @@ namespace {
 struct Struct_140dfe490_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long refBlock;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dfe490_self) == 0x18, "Struct_140dfe490_self layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140dfe490_self) == 0x18, "Struct_140dfe490_self layo
 extern "C" void** DAT_143275ae0;
 extern "C" void sub_140dfe490(Struct_140dfe490_self* self) {
     // refBlock layout as used here: +0 refcount, +8 owned buffer pointer
-    Struct_140dfe490_refBlock* refBlock = (Struct_140dfe490_refBlock*)(self->unk10);  // src: GUESS (medium)
+    Struct_140dfe490_refBlock* refBlock = (Struct_140dfe490_refBlock*)(self->refBlock);  // src: GUESS (medium)
     if (refBlock && --*(int*)refBlock == 0) {
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, refBlock->unk08);
         ((int*)refBlock)[2] = 0;

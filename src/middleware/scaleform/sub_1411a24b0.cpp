@@ -9,13 +9,13 @@ namespace {
 // Struct_1411a24b0_p2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411a24b0_p2 {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C;                // 1C
-    unsigned char unk1D;                // 1D
-    unsigned char unk1E;                // 1E
-    unsigned char unk1F;                // 1F
-    unsigned char unk20;                // 20
-    unsigned char unk21;                // 21
-    unsigned char unk22;                // 22
+    unsigned char bitDepth;                // 1C  src: GUESS (low)
+    unsigned char colorType;                // 1D  src: GUESS (low)
+    unsigned char compression;                // 1E  src: GUESS (low)
+    unsigned char filter;                // 1F  src: GUESS (low)
+    unsigned char interlace;                // 20  src: GUESS (low)
+    unsigned char chans;                // 21  src: GUESS (low)
+    unsigned char bpp;                // 22  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a24b0_p2) == 0x23, "Struct_1411a24b0_p2 layout");
 }
@@ -49,25 +49,25 @@ extern "C" void sub_1411a24b0(Struct_1411a24b0* pngStruct /* src: GUESS (medium)
             png_error((long long)pngStruct, "Unknown filter method in IHDR");
         if ((pngStruct->unk14C & 0x1000) != 0) png_warning_a16f0((long long)pngStruct, "Invalid filter method in IHDR");
     }
-    infoStruct->unk1E = compression;
-    infoStruct->unk1F = filter;
-    infoStruct->unk20 = interlace;
+    infoStruct->compression = compression;
+    infoStruct->filter = filter;
+    infoStruct->interlace = interlace;
     // png_info: width u32 +0, height u32 +4, rowbytes u32 +0xc (retail mov dword [rdi] / [rdi+4] / [rdi+0xc]). The 8-byte stores
     // used to put the height at +8 and the rowbytes over +0x18..+0x1f, zeroing bit depth / color type: every PNG failed with
     // "Invalid bit depth" in png_get_IHDR (book illuminated letters showed as a broken box).
     ((unsigned int*)infoStruct)[0] = width;
     ((unsigned int*)infoStruct)[1] = height;
-    infoStruct->unk1C = bitDepth;
-    infoStruct->unk1D = colorType;
+    infoStruct->bitDepth = bitDepth;
+    infoStruct->colorType = colorType;
     unsigned char chans;
     if ((unsigned char)colorType == 3 || (colorType & 2) == 0)
         chans = 1;
     else
         chans = 3;
     if ((colorType & 4) != 0) chans = chans + 1;
-    infoStruct->unk21 = chans;
+    infoStruct->chans = chans;
     unsigned char bpp = chans * (unsigned char)bitDepth;
-    infoStruct->unk22 = bpp;
+    infoStruct->bpp = bpp;
     if (width < 0x1fffff7fu) {
         if (bpp < 8)
             ((unsigned int*)infoStruct)[3] = (bpp * width + 7) >> 3;

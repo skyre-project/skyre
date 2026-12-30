@@ -28,8 +28,8 @@ namespace {
 // Struct_1403e9050_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e9050_slot {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long entryValue;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e9050_slot) == 0x18, "Struct_1403e9050_slot layout");
 }
@@ -61,13 +61,13 @@ extern "C" void sub_1403e9050(Struct_1403e9050_self* self /* src: GUESS (high) (
         if (entries) {
             unsigned mask = hashTable->clipGeneratorData.capacity - 1;
             Struct_1403e9050_slot* slot = (Struct_1403e9050_slot*)(entries + 0x18ULL * (hash & mask));
-            if (slot->unk10) {
+            if (slot->next) {
                 while (slot->unk00 != *keys) {
-                    slot = (Struct_1403e9050_slot*)slot->unk10;
+                    slot = (Struct_1403e9050_slot*)slot->next;
                     if ((unsigned long long*)slot == (unsigned long long*)hashTable->clipGeneratorData.sentinel)
                         goto next_iter;
                 }
-                char* entryValue = (char*)slot->unk08;  // src: GUESS (low) (value stored in the matched slot)
+                char* entryValue = (char*)slot->entryValue;  // src: GUESS (low) (value stored in the matched slot)
                 if (entryValue) {
                     heldRef = (Struct_1403e9050_heldRef*)entryValue;
                     _InterlockedIncrement((volatile long*)entryValue);  // take a reference before releasing the table

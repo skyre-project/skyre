@@ -10,7 +10,7 @@ namespace {
 // Struct_14108a2a0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108a2a0_base {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* counted;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108a2a0_base) == 0x18, "Struct_14108a2a0_base layout");
 }
@@ -30,7 +30,7 @@ extern "C" unsigned int sub_14108a2a0(bhkBvTreeShape* self /* src: GUESS (high) 
             if (nativeObj) {
                 Struct_14108a2a0_base* base = (Struct_14108a2a0_base*)(nativeObj - 0x20);  // src: GUESS (low)
                 if (base) {
-                    NiRefObject* counted = (NiRefObject*)base->unk10;  // src: GUESS (low)
+                    NiRefObject* counted = (NiRefObject*)base->counted;  // src: GUESS (low)
                     if (counted) {
                         if (_InterlockedExchangeAdd((volatile long*)&counted->_refCount, -1) == 1)
                             counted->DeleteThis();

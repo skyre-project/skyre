@@ -88,7 +88,7 @@ namespace {
 // Struct_140d10950_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d10950_v12 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long freeIndex;                    // 10  src: GUESS (low)
     char* unk18;                        // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
@@ -142,9 +142,9 @@ L6:
     ++*(long long*)&tb->unk00;
     Struct_140d10950_v11* tableData = (Struct_140d10950_v11*)*object;
     Struct_140d10950_v12* unk00 = (Struct_140d10950_v12*)((Struct_140d10950_v11_el*)tableData)[slotIndex].unk00;
-    __int64 unk10 = unk00->unk10;
+    __int64 unk10 = unk00->freeIndex;
     if (unk10 == (__int64)-2) {
-        unk00->unk10 = -1;
+        unk00->freeIndex = -1;
         Struct_140d10950_obj* obj = (Struct_140d10950_obj*)*(long long*)pair->unk00;
         unk00->unk18 = (char*)obj;
         ++obj->unk10;
@@ -169,7 +169,7 @@ L6:
             GASValue_ctor_0b700((char*)&freeEntry->unk20, (char*)&unk00->unk20);
             freeEntry->unk21 = ((char*)unk00)[0x21];
             result = GHashNode_GASString_GASMember_GASStringHashFunctor_assign(&unk00->unk18, pair);
-            unk00->unk10 = freeIndex;
+            unk00->freeIndex = freeIndex;
         } else {
             unsigned long long* chainLink = (unsigned long long*)&((Struct_140d10950_unk10_el*)(((Struct_140d10950_v11_2*)tableData)->unk10))[naturalIndex];
             while ((long long)*chainLink != (__int64)slotIndex)
@@ -191,7 +191,7 @@ L6:
             GASValue_assign((unsigned char*)&unk00->unk20, src);
             result = src[1];
             ((char*)unk00)[0x21] = result;
-            unk00->unk10 = -1;
+            unk00->freeIndex = -1;
         }
     }
     return result;

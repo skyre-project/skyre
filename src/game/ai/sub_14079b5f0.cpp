@@ -9,8 +9,8 @@ namespace {
 // Struct_14079b5f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079b5f0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* slots;                        // 08  src: GUESS (low)
+    unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -34,7 +34,7 @@ extern "C" bool sub_14079b5f0(Struct_14079b5f0_self* self /* src: GUESS (medium)
     bool grew;  // src: GUESS (medium) result of the grow attempt
     if (newCount == 0) {
         // Shrink to zero: drop one reference from each slot.
-        __int64* slots = (long long*)self->unk08;  // src: GUESS (low)
+        __int64* slots = (long long*)self->slots;  // src: GUESS (low)
         if (slots) {
             unsigned int count = self->unk18;
             if (count) {
@@ -55,7 +55,7 @@ extern "C" bool sub_14079b5f0(Struct_14079b5f0_self* self /* src: GUESS (medium)
         result = true;
         goto L23;
     }
-    cap = self->unk10;
+    cap = self->capacity;
     if (newCount <= cap) {
         if (newCount < oldCount) {
             // Shrinking within capacity: release the tail slots.
@@ -81,7 +81,7 @@ extern "C" bool sub_14079b5f0(Struct_14079b5f0_self* self /* src: GUESS (medium)
 L21:
     // Zero-fill newly exposed slots.
     if (fillCount)
-        __stosq((unsigned long long*)(self->unk08) + fillStart, 0, fillCount);
+        __stosq((unsigned long long*)(self->slots) + fillStart, 0, fillCount);
 L23:
     self->unk18 = newCountSaved;
     return result;

@@ -6,7 +6,7 @@ namespace {
 struct Struct_140382b20_self {
     unsigned char _pad_0[0x48];
     void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    unsigned int index;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140382b20_self) == 0x58, "Struct_140382b20_self layout");
@@ -17,10 +17,10 @@ extern "C" int sub_140382b20(Struct_140382b20_self* self /* src: GUESS (medium) 
     if (!self)
         return 1;
     unsigned int index = 0;  // src: GUESS (medium) loop counter over the element array
-    for (; index < self->unk50; index = index + 1) {
+    for (; index < self->index; index = index + 1) {
         // A non-1 result aborts the loop by setting index to the count.
         if (TopicClearSayOncesFunctor(((void**)self->unk48)[(unsigned long long)index]) != 1)
-            index = self->unk50;
+            index = self->index;
     }
     return 1;
 }

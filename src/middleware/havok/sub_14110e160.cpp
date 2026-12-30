@@ -27,9 +27,9 @@ namespace {
 // Struct_14110e160_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110e160_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* buffer;                        // 10  src: GUESS (low)
     int unk18;                          // 18
-    int unk1C;                          // 1C
+    int capacity;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14110e160_a1) == 0x20, "Struct_14110e160_a1 layout");
 }
@@ -88,7 +88,7 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */
     int i = 0;
     if (meshIn->unk18 > 0) {
         do {
-            TriQuad* src = (TriQuad*)((Struct_14110e160_unk10_el*)meshIn->unk10)[(int64_t)i].unk00;
+            TriQuad* src = (TriQuad*)((Struct_14110e160_unk10_el*)meshIn->buffer)[(int64_t)i].unk00;
             TriQuad q = *src;
             int a = q.v0;
             int b = q.v1;
@@ -135,8 +135,8 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */
                 do {
                     if (curHash != prevEntry->hash)
                         break;
-                    int* t1 = (int*)((Struct_14110e160_unk10_el*)meshIn->unk10)[(int64_t)curEntry->origIdx].unk00;
-                    int* t2 = (int*)((Struct_14110e160_unk10_el*)meshIn->unk10)[(int64_t)prevEntry->origIdx].unk00;
+                    int* t1 = (int*)((Struct_14110e160_unk10_el*)meshIn->buffer)[(int64_t)curEntry->origIdx].unk00;
+                    int* t2 = (int*)((Struct_14110e160_unk10_el*)meshIn->buffer)[(int64_t)prevEntry->origIdx].unk00;
                     int u0 = t1[0];
                     int prevVertA = t2[0];
                     if (u0 != prevVertA || t1[1] != t2[1] || t1[2] != t2[2]) {
@@ -180,7 +180,7 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */
             int* pIdx = &entries[0].origIdx;
             uint64_t cnt = (unsigned int)newCount;
             do {
-                __m128i* srcQuad = (__m128i*)((Struct_14110e160_unk10_el*)meshIn->unk10)[(int64_t)(*pIdx)].unk00;
+                __m128i* srcQuad = (__m128i*)((Struct_14110e160_unk10_el*)meshIn->buffer)[(int64_t)(*pIdx)].unk00;
                 if (sz == (tempArr.capacityAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &tempArr, 16);
                     sz = tempArr.size;
@@ -194,21 +194,21 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */
     }
 
     int finalSize = tempArr.size;
-    int oldCap = meshIn->unk1C;
+    int oldCap = meshIn->capacity;
     if ((oldCap & 0x3FFFFFFF) < finalSize) {
         if (oldCap >= 0) {
             (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_14110e160_DAT_1420bce00*)hkContainerHeapAllocator_s_alloc)->unk20)(
-                &hkContainerHeapAllocator_s_alloc, meshIn->unk10, (oldCap & 0x3FFFFFFF) * 16);
+                &hkContainerHeapAllocator_s_alloc, meshIn->buffer, (oldCap & 0x3FFFFFFF) * 16);
             finalSize = tempArr.size;
         }
         tmpBytes = finalSize * 16;
         void* newBuf = (*(void*(__fastcall**)(void***, int*))((Struct_14110e160_DAT_1420bce00*)hkContainerHeapAllocator_s_alloc)->unk18)(&hkContainerHeapAllocator_s_alloc, &tmpBytes);
         finalSize = tempArr.size;
-        meshIn->unk10 = newBuf;
-        meshIn->unk1C = tmpBytes / 16;
+        meshIn->buffer = newBuf;
+        meshIn->capacity = tmpBytes / 16;
     }
 
-    __m128i* dst = (__m128i*)meshIn->unk10;
+    __m128i* dst = (__m128i*)meshIn->buffer;
     meshIn->unk18 = finalSize;
     int64_t copyCnt = finalSize;
     if (finalSize > 0) {

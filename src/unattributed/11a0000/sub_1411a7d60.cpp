@@ -15,12 +15,12 @@ namespace {
 struct Struct_1411a7d60_png {
     unsigned char _pad_0[0x158];
     unsigned long long unk158;          // 158
-    int unk160;                         // 160
+    int availIn;                         // 160  src: GUESS (low)
     unsigned char _pad_164[0x4];
     unsigned long long unk168;          // 168
-    unsigned int unk170;                // 170
+    unsigned int availOut;                // 170  src: GUESS (low)
     unsigned char _pad_174[0x4];
-    void* unk178;  // 178
+    void* message;  // 178  src: GUESS (low)
     unsigned char _pad_180[0x30];
     void* unk1B0;                       // 1B0
     long long unk1B8;                   // 1B8
@@ -58,21 +58,21 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
     png->unk158 = prefix + (long long)text;
     outLen = 0;
     int availIn = (int)chunklen - (int)prefix;  // src: GUESS (medium) bytes left after the prefix
-    png->unk160 = availIn;
+    png->availIn = availIn;
     outBuf = 0;
     png->unk168 = (unsigned long long)png->unk1B0;
-    png->unk170 = *(unsigned int*)&png->unk1B8;
+    png->availOut = *(unsigned int*)&png->unk1B8;
     if (availIn == 0) {
         goto L8025;
     }
     do {
         inflateRet = inflate_95710(&png->unk158, 1);
         if (1 < inflateRet) {
-            msg = (const char*)png->unk178;
+            msg = (const char*)png->message;
             if (msg == 0) msg = "Error decoding compressed text";
             png_warning_a16f0((PngReadContext*)png, msg);
             inflateReset(&png->unk158);
-            png->unk160 = 0;
+            png->availIn = 0;
             if (outBuf == 0) {
                 outLen = prefix + 0x20;
                 outBuf = (char*)png_malloc_warn(png, outLen & 0xffffffff);  // src: GUESS (low)
@@ -89,7 +89,7 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
             memcpy(outBuf + prefix, "Error decoding compressed text", outLen + 1);
             break;
         }
-        unsigned availOut = png->unk170;  // src: GUESS (medium) zstream avail_out
+        unsigned availOut = png->availOut;  // src: GUESS (medium) zstream avail_out
         if (availOut == 0 || inflateRet == 1) {
             char* newBuf;  // src: GUESS (medium) replacement buffer
             if (outBuf == 0) {
@@ -110,16 +110,16 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
                 }
                 memcpy(newBuf, outBuf, outLen);
                 png_free(png, outBuf);  // src: GUESS (low)
-                memcpy(newBuf + outLen, png->unk1B0, png->unk1B8 - (unsigned long long)png->unk170);
-                outLen = outLen + (png->unk1B8 - (unsigned long long)png->unk170);
+                memcpy(newBuf + outLen, png->unk1B0, png->unk1B8 - (unsigned long long)png->availOut);
+                outLen = outLen + (png->unk1B8 - (unsigned long long)png->availOut);
             }
             newBuf[outLen] = 0;
             outBuf = newBuf;
             if (inflateRet == 1) goto L8093;
             png->unk168 = (unsigned long long)png->unk1B0;
-            png->unk170 = *(unsigned int*)&png->unk1B8;
+            png->availOut = *(unsigned int*)&png->unk1B8;
         }
-    } while (png->unk160 != 0);
+    } while (png->availIn != 0);
     if (inflateRet == 1) goto L8093;
     if (inflateRet == 0xfffffffbu) {
         msg = "Buffer error in compressed datastream in %s chunk";
@@ -145,7 +145,7 @@ Lreport:
     outLen = prefix;
 L8093:
     inflateReset(&png->unk158);
-    png->unk160 = 0;
+    png->availIn = 0;
     png_free(png, text);
     *newlength = outLen;
     return outBuf;  // src: GUESS (low)

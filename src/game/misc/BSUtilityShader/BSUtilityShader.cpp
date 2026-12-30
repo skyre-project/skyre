@@ -119,9 +119,9 @@ static_assert(sizeof(Struct_1415673f0_mgr) == 0xF4, "Struct_1415673f0_mgr layout
 namespace {
 // Struct_1415673f0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415673f0_dst {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float weightPos;                        // 00  src: GUESS (low)
+    float weightNeg;                        // 04  src: GUESS (low)
+    float weightAbs;                        // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
 };
 static_assert(sizeof(Struct_1415673f0_dst) == 0x10, "Struct_1415673f0_dst layout");
@@ -181,7 +181,7 @@ namespace {
 // Struct_1415673f0_v37: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415673f0_v37 {
     unsigned char _pad_0[0x48];
-    Struct_141567010_samplerInfo* unk48;  // 48
+    Struct_141567010_samplerInfo* samplerDesc;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415673f0_v37) == 0x50, "Struct_1415673f0_v37 layout");
 }
@@ -210,9 +210,9 @@ static_assert(sizeof(Struct_141566710_v11) == 0x10, "Struct_141566710_v11 layout
 namespace {
 // Struct_1415673f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415673f0_entry {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
-    int unk10;                          // 10
+    int foundVal;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1415673f0_entry) == 0x18, "Struct_1415673f0_entry layout");
@@ -273,15 +273,15 @@ struct Struct_1415673f0_v12 {
     unsigned char _pad_0[0x30];
     float unk30;  // 30
     unsigned char _pad_34[0x4];
-    unsigned long long unk38;  // 38
+    unsigned long long propertyFlags;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x20];
-    Struct_1415673f0_v12_unk60* unk60;  // 60
+    Struct_1415673f0_v12_unk60* prop;  // 60  src: GUESS (low)
     void* unk68;                        // 68
     unsigned char _pad_70[0x18];
-    void* unk88;  // 88
+    void* col;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x74];
     unsigned int unk104;                // 104
-    float unk108;                       // 108
+    float fadeValue;                       // 108  src: GUESS (low)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_1415673f0_v12) == 0x110, "Struct_1415673f0_v12 layout");
@@ -309,7 +309,7 @@ struct Struct_1415673f0_v20 {
     unsigned char unk52;  // 52
     unsigned char _pad_53[0x2];
     unsigned char unk55;                // 55
-    unsigned char unk56;                // 56
+    unsigned char index;                // 56  src: GUESS (low)
     unsigned char unk57;                // 57
 };
 static_assert(sizeof(Struct_1415673f0_v20) == 0x58, "Struct_1415673f0_v20 layout");
@@ -1044,7 +1044,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
         }
 
         if (renderPass->accumulationHint == 10) {
-            Struct_1415673f0_prop* prop = (Struct_1415673f0_prop*)propertyData->unk60;  // src: GUESS (medium)
+            Struct_1415673f0_prop* prop = (Struct_1415673f0_prop*)propertyData->prop;  // src: GUESS (medium)
             float fVal = ((unsigned char)renderPass->LODMode & 0x80) ? prop->unk14C : prop->unk130;  // src: GUESS (low)
             unsigned int iVal = (unsigned char)(int64_t)(fVal * kFloat_31);  // src: GUESS (low)
             if ((g_UI3DSceneManager_DrawUIElements_int) != 11 || (g_UI3DSceneManager_DrawUIElements_int_2) != iVal) {
@@ -1061,7 +1061,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
             Struct_1415673f0_v36* textureBlock;
             Struct_1415673f0_v37* textureSet;
             if ((technique & 0x100000) != 0 && (textureBlock = (Struct_1415673f0_v36*)propertyData->unk68, (opacityBlock = textureBlock) != nullptr) && (textureSet = (Struct_1415673f0_v37*)textureBlock->unk20) != nullptr) {
-                Struct_141567010_samplerInfo* samplerDesc = textureSet->unk48;
+                Struct_141567010_samplerInfo* samplerDesc = textureSet->samplerDesc;
                 void* samplerHandle = samplerDesc ? samplerDesc->unk10 : nullptr;
                 if (g_BSGraphics_Renderer_Init_07b70_ptr[0] != (unsigned long long)samplerHandle) {
                     (g_BSGraphics_Renderer_Init_07b70_index) |= 1;
@@ -1155,7 +1155,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                             g_BSGraphics_RenderLocalMap_pStateCache = stateBits;
                         }
                         if (g_BSGraphics_SetWireframeMode_int == 10) {
-                            Opaque_1415673f0_key* key = (Opaque_1415673f0_key*)propertyData->unk60;  // src: GUESS (medium)
+                            Opaque_1415673f0_key* key = (Opaque_1415673f0_key*)propertyData->prop;  // src: GUESS (medium)
                             Struct_1415673f0_mgr* mgr = (Struct_1415673f0_mgr*)BSShaderManager_GetCurrentAccumulator();  // src: GUESS (medium)
                             Struct_1415673f0_tbl* tbl = (Struct_1415673f0_tbl*)((Struct_1415673f0_mgr_2*)mgr)->unkD0;  // src: GUESS (medium)
                             unsigned int bucket = ((unsigned int (*)(char*, void*))(*(NiTMapBase_vtbl**)tbl)->KeyToHashIndex)((char*)tbl, key);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
@@ -1163,10 +1163,10 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                             int foundVal = 0;  // src: GUESS (low)
                             while (entry) {
                                 if (((unsigned char (*)(char*, void*, void*))(*(NiTMapBase_vtbl**)tbl)->IsKeysEqual)((char*)tbl, key, entry->unk08)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                                    foundVal = entry->unk10;
+                                    foundVal = entry->foundVal;
                                     break;
                                 }
-                                entry = (Struct_1415673f0_entry*)entry->unk00;
+                                entry = (Struct_1415673f0_entry*)entry->next;
                             }
                             extraScalar = ((float)(unsigned int)foundVal * kFloat_255) / (float)mgr->unkF0;
                         }
@@ -1179,9 +1179,9 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                         float weightPos = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss(diff * kFloat_0p007874016), _mm_set_ss(one)), _mm_set_ss(zero)));  // src: GUESS (low)
                         float weightNeg = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss(invDiff * kFloat_0p0078125), _mm_set_ss(one)), _mm_set_ss(zero)));  // src: GUESS (low)
                         float weightAbs = _mm_cvtss_f32(_mm_max_ss(_mm_min_ss(_mm_set_ss((midpoint - absDiff) * kFloat_0p0078125), _mm_set_ss(one)), _mm_set_ss(zero)));  // src: GUESS (low)
-                        dst->unk00 = weightPos;
-                        dst->unk04 = weightNeg;
-                        dst->unk08 = weightAbs;
+                        dst->weightPos = weightPos;
+                        dst->weightNeg = weightNeg;
+                        dst->weightAbs = weightAbs;
                     } else if ((activeTechnique & 0x80000) != 0) {
                         size_t off = 4ULL * pixelShaderState->unk42;  // src: GUESS (low)
                         char* dst = (char*)pixelCBuffer->unk08;  // src: GUESS (low)
@@ -1198,9 +1198,9 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
     }
 
     if ((this->currentTechnique & 0x4000000) != 0) {
-        void* prop = propertyData->unk60;  // src: GUESS (medium)
+        void* prop = propertyData->prop;  // src: GUESS (medium)
         char* dstBase = (char*)vertexCBuffer->unk08;  // src: GUESS (low)
-        size_t idx = programData->unk56;  // src: GUESS (low)
+        size_t idx = programData->index;  // src: GUESS (low)
         float animSpeed;
         if (prop != NiPointer_BSFadeNode_BSFadeNode_spNullFadeNode && prop != nullptr && (leafAnimNode = (Struct_1415673f0_v2*)((BSFadeNode*)prop)->AsLeafAnimNode()) != nullptr) {
             animSpeed = leafAnimNode->unk164 * kFloat_6_copy2;
@@ -1242,7 +1242,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
             char* dst = (char*)pixelCBuffer->unk08;  // src: GUESS (low)
             size_t idx40 = pixelShaderState->unk40;  // src: GUESS (low)
             if ((this->currentTechnique & 0x20000000) != 0) {
-                unsigned int* col = (unsigned int*)propertyData->unk88;  // src: GUESS (low)
+                unsigned int* col = (unsigned int*)propertyData->col;  // src: GUESS (low)
                 size_t idx44 = pixelShaderState->unk44;  // src: GUESS (low)
                 if (col) {
                     ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->unk00 = col[0];
@@ -1270,16 +1270,16 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                 }
             }
             if ((this->currentTechnique & 0x14000) == 0x10000) {
-                uint64_t propertyFlags = propertyData->unk38;  // src: GUESS (low)
+                uint64_t propertyFlags = propertyData->propertyFlags;  // src: GUESS (low)
                 float fadeValue;
                 if ((propertyFlags & 0x4000) != 0 || (propertyFlags & 0x400000000000ULL) != 0) {
-                    fadeValue = propertyData->unk108;
+                    fadeValue = propertyData->fadeValue;
                 } else {
-                    fadeValue = propertyData->unk60->unk130 * propertyData->unk30;
+                    fadeValue = propertyData->prop->unk130 * propertyData->unk30;
                 }
                 ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk0C = fadeValue;
                 if (((unsigned char)renderPass->LODMode & 0x80) != 0) {
-                    ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk0C = fadeValue * propertyData->unk60->unk14C;
+                    ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->unk0C = fadeValue * propertyData->prop->unk14C;
                 }
             }
         }

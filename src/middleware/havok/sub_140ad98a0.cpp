@@ -41,7 +41,7 @@ namespace {
 // Struct_140ad98a0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad98a0_v12 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -69,12 +69,12 @@ extern "C" void* sub_140ad98a0(Opaque_140ad98a0_a1* self, float deltaTime, void*
         hkbWorld_stepSingleThreaded(self, deltaTime, Value);
     Struct_140ad98a0_v12* monitorStream = (Struct_140ad98a0_v12*)TlsGetValue(hkMonitorStream_m_instance);
     void* result = monitorStream;
-    Struct_140ad98a0_v13* monitorEntry = (Struct_140ad98a0_v13*)monitorStream->unk08;
+    Struct_140ad98a0_v13* monitorEntry = (Struct_140ad98a0_v13*)monitorStream->monitorEntry;
     if ((unsigned long long)monitorEntry < monitorStream->unk18) {
         monitorEntry->unk00 = str_Et;
         result = (void*)__rdtsc();
         monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
-        monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return result;
 }

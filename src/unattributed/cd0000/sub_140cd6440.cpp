@@ -29,7 +29,7 @@ namespace {
 // Struct_140cd6440_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd6440_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd6440_prev) == 0x18, "Struct_140cd6440_prev layout");
 }
@@ -54,7 +54,7 @@ namespace {
 struct Struct_140cd6440_node {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    Struct_140cd6440_node* unk10;       // 10
+    Struct_140cd6440_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd6440_node) == 0x18, "Struct_140cd6440_node layout");
 }
@@ -109,7 +109,7 @@ extern "C" char sub_140cd6440(Struct_140cd6440* self_ /* src: GUESS (medium) */,
                 node->unk08 = value->unk00;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self_->unk10);
 
         freeSlots = self_->unk08;
@@ -136,11 +136,11 @@ extern "C" char sub_140cd6440(Struct_140cd6440* self_ /* src: GUESS (medium) */,
             freeNode->unk10 = savedNext;
             bucket->unk10 = freeNode;
         } else {
-            for (it = (Struct_140cd6440_it*)prev->unk10; (char*)it != (char*)bucket; it = (Struct_140cd6440_it*)it->unk10)
+            for (it = (Struct_140cd6440_it*)prev->freeNode; (char*)it != (char*)bucket; it = (Struct_140cd6440_it*)it->unk10)
                 prev = (Struct_140cd6440_prev*)it;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
             *(void**)&freeNode->unk10 = bucket->unk10;
-            prev->unk10 = (char*)freeNode;
+            prev->freeNode = (char*)freeNode;
             headNext = (Struct_140cd6610*)*(char**)&self_->unk10;
             BSFixedString_ctor_b1040(bucket, key);
             bucket->unk08 = value->unk00;

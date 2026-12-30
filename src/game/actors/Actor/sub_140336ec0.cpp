@@ -13,7 +13,7 @@ namespace {
 // Struct_140336ec0_hit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140336ec0_hit {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float height;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140336ec0_hit) == 0xC, "Struct_140336ec0_hit layout");
 }
@@ -75,7 +75,7 @@ extern "C" char sub_140336ec0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
             if (lockedTarget) {
                 mode = g_pPlayer->RequestLOSLocation(lockedTarget, 3);
                 hit = (Struct_140336ec0_hit*)lockedTarget->CalculateLOSLocation((unsigned*)nodeBuf, mode);
-                height = hit->unk08;
+                height = hit->height;
             } else if (altNode) {
                 height = altNode->worldBound.center.z;
             } else {

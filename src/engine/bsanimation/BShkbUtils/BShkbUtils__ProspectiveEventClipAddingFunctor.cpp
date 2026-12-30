@@ -67,11 +67,11 @@ namespace {
 // Struct_140be3d20_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be3d20_record {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    unsigned char unk18;                // 18
+    float playbackSpeed;                        // 08  src: GUESS (low)
+    float paramFirst;                        // 0C  src: GUESS (low)
+    float paramSecond;                        // 10  src: GUESS (low)
+    float timeOffset;                        // 14  src: GUESS (low)
+    unsigned char isLooping;                // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140be3d20_record) == 0x20, "Struct_140be3d20_record layout");
@@ -80,7 +80,7 @@ static_assert(sizeof(Struct_140be3d20_record) == 0x20, "Struct_140be3d20_record 
 namespace {
 // Struct_140be3ac0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be3ac0_entry {
-    void* unk00;                        // 00
+    void* stateMachine;                        // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -181,7 +181,7 @@ unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(cha
                 Struct_140be3ac0_entry* entry = (Struct_140be3ac0_entry*)&((Struct_140be3ac0_data_el*)candidates.data)[i];  // src: GUESS (medium) current 0x18-byte candidate
                 if (this->currentDepth == ((Struct_140be3ac0_unk10*)this->targetPath)->unk18) {
                     this->hasReachedTargetDepth = 1;
-                    hkbStateMachine* stateMachine = (hkbStateMachine*)(entry->unk00);  // src: GUESS (medium)
+                    hkbStateMachine* stateMachine = (hkbStateMachine*)(entry->stateMachine);  // src: GUESS (medium)
                     if (stateMachine) {
                         int stateIndex = hkbStateMachine_getStateIndex(stateMachine, entry->unk08);  // src: GUESS (low)
                         hkbGenerator* leafTarget = (hkbGenerator*)(((Struct_140be3ac0_stateIndex*)(*(char**)&((char**)stateMachine->states.data)[stateIndex]))->unk58);  // src: GUESS (low)
@@ -257,11 +257,11 @@ char BShkbUtils__ProspectiveEventClipAddingFunctor::AppendClipRecord(void* unuse
     functor.vtbl = vtbl_1417e1408;
     Struct_140be3d20_record* record = &((Struct_140be3d20_record*)holder->unk08)[(unsigned long long)newIndex];  // src: GUESS (medium)
     BSFixedString_ctor_b1040((void**)record, (void* const*)&fixedName);
-    record->unk08 = playbackSpeed;
-    record->unk0C = paramFirst;
-    record->unk10 = paramSecond;
-    record->unk14 = localTimeOffset;
-    record->unk18 = isLooping;
+    record->playbackSpeed = playbackSpeed;
+    record->paramFirst = paramFirst;
+    record->paramSecond = paramSecond;
+    record->timeOffset = localTimeOffset;
+    record->isLooping = isLooping;
     BSFixedString_Release((clib::BSFixedString*)&fixedName);
     return 1;
 }

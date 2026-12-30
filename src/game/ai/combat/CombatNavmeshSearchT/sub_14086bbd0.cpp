@@ -53,9 +53,9 @@ namespace {
 // Struct_14086bbd0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086bbd0_out {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short poly;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edge;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
@@ -68,9 +68,9 @@ namespace {
 // Struct_14086bbd0_st: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086bbd0_st {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short poly;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edge;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -133,9 +133,9 @@ extern "C" char sub_14086bbd0(Struct_14086bbd0_in* in, void*, void*, Struct_1408
     tgt[1] = tg[1];
     tgt[2] = tg[2];
     unsigned short& poly = cur.poly;  // src: GUESS (high)
-    poly = st->unk08;
+    poly = st->poly;
     unsigned int& edge = cur.edge;  // src: GUESS (high)
-    edge = st->unk10;
+    edge = st->edge;
     float start[3];  // src: GUESS (medium)
     *(unsigned int*)&start[0] = *(long long*)&st->unk18;
     *(unsigned int*)&start[1] = *(unsigned int*)&st->unk1C;
@@ -223,15 +223,15 @@ extern "C" char sub_14086bbd0(Struct_14086bbd0_in* in, void*, void*, Struct_1408
     } while (true);
 finish:
     *(long long*)out = mesh;
-    out->unk10 = edge;
-    out->unk08 = poly;
+    out->edge = edge;
+    out->poly = poly;
     out->unk18 = *(unsigned int*)&start[0];
     out->unk20 = *(unsigned int*)&start[2];
     out->unk1C = *(unsigned int*)&start[1];
     if (ok == 0) return 0;
     res[0] = tgt[2];
-    out->unk10 = 0xffffffffu;
-    BSNavmesh_ComputeTriangleZForLocation(*(long long*)out, *(long long*)&out->unk08, &tgt[0], res);
+    out->edge = 0xffffffffu;
+    BSNavmesh_ComputeTriangleZForLocation(*(long long*)out, *(long long*)&out->poly, &tgt[0], res);
     *(float*)&out->unk18 = tgt[0];
     *(float*)&out->unk20 = res[0];
     *(float*)&out->unk1C = tgt[1];

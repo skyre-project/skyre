@@ -45,7 +45,7 @@ struct Struct_1401f9880_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f9880_bucket) == 0x18, "Struct_1401f9880_bucket layout");
 }
@@ -74,7 +74,7 @@ struct Struct_1401f9880_cache {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* buckets;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_1401f9880_cache) == 0x38, "Struct_1401f9880_cache layout");
@@ -128,12 +128,12 @@ extern "C" long long sub_1401f9880(Struct_1401f9880_cache* cache /* src: GUESS (
         hashKey = sub_1402b9710((char*)(unsigned long long)keyLo, (char*)(unsigned long long)keyHi);
         clib::BSTScatterTableBody* bucketsLock = (clib::BSTScatterTableBody*)&cache->unk08;  // src: GUESS (low) lock/table header passed to sub_1401fcc60 [retyped bucketsLock -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
         BSCRC32_CRC_4Bytes((unsigned*)&form, hashKey);
-        char* buckets = (char*)cache->unk28;  // src: GUESS (medium) bucket array
+        char* buckets = (char*)cache->buckets;  // src: GUESS (medium) bucket array
         Struct_1401f9880_bucket* bucket;  // src: GUESS (medium) current bucket node
         if (buckets && (bucket = (Struct_1401f9880_bucket*)(buckets + 0x18ULL * ((unsigned)(unsigned long long)form & (cache->unk0C - 1))),
-                        *(char**)&bucket->unk10)) {
+                        *(char**)&bucket->next)) {
             while (bucket->unk00 != hashKey) {
-                bucket = (Struct_1401f9880_bucket*)bucket->unk10;
+                bucket = (Struct_1401f9880_bucket*)bucket->next;
                 if ((char*)bucket == (char*)cache->unk18)
                     goto LABEL_15;
             }

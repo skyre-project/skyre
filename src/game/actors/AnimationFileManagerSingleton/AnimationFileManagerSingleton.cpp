@@ -65,7 +65,7 @@ namespace {
 // Struct_140be8940_cacheEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be8940_cacheEntry {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* bindingTarget;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be8940_cacheEntry) == 0x38, "Struct_140be8940_cacheEntry layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140beb220_anim: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140beb220_anim {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140beb220_anim) == 0x10, "Struct_140beb220_anim layout");
 }
@@ -430,7 +430,7 @@ void AnimationFileManagerSingleton::Unload(char** loadContext /* src: GUESS (med
     TagScope_140be8940 tagGuard(0x3A);
     Struct_140be8940_cacheEntry* cacheEntry = (Struct_140be8940_cacheEntry*)((Struct_140be8940_a2*)(*loadContext))->unk58;  // src: GUESS (low) context slot holding the animation cache entry
     if (cacheEntry) {
-        BShkbAnimationGraph* owner = (BShkbAnimationGraph*)cacheEntry->unk30;  // src: GUESS (low) owner object at entry+0x30
+        BShkbAnimationGraph* owner = (BShkbAnimationGraph*)cacheEntry->bindingTarget;  // src: GUESS (low) owner object at entry+0x30
         if (owner) {
             RefItemGuard item;
             uint32_t* entry = BShkbAnimationGraph_GetProjectDBEntry(owner, clipBinding->animationBindingIndex);  // src: GUESS (low) looked-up entry for the binding index
@@ -463,7 +463,7 @@ void AnimationFileManagerSingleton::CleanUpBindingForIndexImpl(char** context /*
     TagScope_140be8b30 tagGuard(0x3A);
     Struct_140be8940_cacheEntry* owner = (Struct_140be8940_cacheEntry*)((Struct_140be8b30_context*)(*context))->unk58;  // src: GUESS (low)
     if (owner) {
-        BShkbAnimationGraph* bindingTarget = (BShkbAnimationGraph*)owner->unk30;  // src: GUESS (low)
+        BShkbAnimationGraph* bindingTarget = (BShkbAnimationGraph*)owner->bindingTarget;  // src: GUESS (low)
         if (bindingTarget) {
             RefItemGuard_140be8b30 item;
             bindingTarget->SetAnimationForSlot(animationBindingIndex, 0, &item.p);
@@ -489,16 +489,16 @@ AnimationFileManagerSingleton* AnimationFileManagerSingleton::DeletingDtor(unsig
     Struct_140beb220_anim* anim = (Struct_140beb220_anim*)*(char**)&this->currentAnimation;  // src: GUESS (medium)
     if (anim) {
         Struct_140beb220_manager* manager = (Struct_140beb220_manager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (low)
-        long refCount = anim->unk0C;  // src: GUESS (medium)
+        long refCount = anim->refCount;  // src: GUESS (medium)
         long observed;  // src: GUESS (low)
         do {
             while (1) {
                 observed = refCount;
                 if (refCount == 0x30000001) break;
-                refCount = _InterlockedCompareExchange((volatile long*)&anim->unk0C, refCount - 1, refCount);
+                refCount = _InterlockedCompareExchange((volatile long*)&anim->refCount, refCount - 1, refCount);
                 if (refCount == observed) goto done;
             }
-            refCount = _InterlockedCompareExchange((volatile long*)&anim->unk0C, 0x40000000, 0x30000001);
+            refCount = _InterlockedCompareExchange((volatile long*)&anim->refCount, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
         BSResource_EntryQueue_Push_c8620((char*)&manager->unk1F8, (long long)anim, manager->unk228 + 1);
     }

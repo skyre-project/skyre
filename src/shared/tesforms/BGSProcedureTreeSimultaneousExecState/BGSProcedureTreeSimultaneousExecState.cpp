@@ -55,7 +55,7 @@ namespace {
 // Struct_14048c280_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048c280_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
 };
@@ -77,7 +77,7 @@ namespace {
 // Struct_14048c280_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14048c280_elem {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* created;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14048c280_elem) == 0x10, "Struct_14048c280_elem layout");
 }
@@ -90,7 +90,7 @@ struct Struct_140456fd0_manager {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x1800];
-    unsigned long long unk1820;  // 1820
+    unsigned long long bucketArray;  // 1820  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140456fd0_manager) == 0x1828, "Struct_140456fd0_manager layout");
 }
@@ -101,7 +101,7 @@ struct Struct_140459160_v11 {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x1800];
     void* unk1820;  // 1820
 };
@@ -113,7 +113,7 @@ namespace {
 struct Struct_140456fd0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140456fd0_node) == 0x18, "Struct_140456fd0_node layout");
 }
@@ -122,8 +122,8 @@ namespace {
 // Struct_140459160_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140459160_v13 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* factory;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140459160_v13) == 0x18, "Struct_140459160_v13 layout");
 }
@@ -190,12 +190,12 @@ void** BGSProcedureTreeSimultaneousExecState::Destruct() {
                 unsigned hash;  // src: GUESS (low)
                 // CRC32 of the 64-bit key selects the bucket
                 BSCRC32_CRC_8Bytes(&hash, *keyHolder);
-                unsigned long long bucketArray = manager->unk1820;  // src: GUESS (low)
+                unsigned long long bucketArray = manager->bucketArray;  // src: GUESS (low)
                 if (bucketArray) {
                     Struct_140456fd0_node* node = (Struct_140456fd0_node*)(bucketArray + 0x18ULL * (hash & (unsigned)(manager->unk0C - 1)));  // src: GUESS (low)
-                    if (node->unk10) {
+                    if (node->next) {
                         while (node->unk00 != *keyHolder) {
-                            node = (Struct_140456fd0_node*)node->unk10;
+                            node = (Struct_140456fd0_node*)node->next;
                             if ((unsigned long long*)node == (unsigned long long*)manager->unk18)
                                 goto LABEL_14;
                         }
@@ -256,13 +256,13 @@ BGSProcedureTreeSimultaneousExecState* BGSProcedureTreeSimultaneousExecState::De
                     if (unk1820) {
                         unsigned long long idx = (unsigned long long)(aiProcedureManager->unk0C - 1) & (unsigned long long)hash;
                         Struct_140459160_v13* unk10 = &((Struct_140459160_v13*)unk1820)[idx];
-                        if (unk10->unk10) {
+                        if (unk10->next) {
                             while (unk10->unk00 != procedure->unk00) {
-                                unk10 = (Struct_140459160_v13*)unk10->unk10;
-                                if ((void**)unk10 == (void**)aiProcedureManager->unk18)
+                                unk10 = (Struct_140459160_v13*)unk10->next;
+                                if ((void**)unk10 == (void**)aiProcedureManager->sentinel)
                                     goto LABEL_14;
                             }
-                            BSTDerivedCreator* unk08 = (BSTDerivedCreator*)unk10->unk08;
+                            BSTDerivedCreator* unk08 = (BSTDerivedCreator*)unk10->factory;
                             if (unk08)
                                 unk08->Destroy(procedureGuardExecState);
                         }
@@ -371,7 +371,7 @@ void BGSProcedureTreeSimultaneousExecState::RecycleChildren() {
                         unsigned mask = mgr->unk0C - 1;  // src: GUESS (low) bucket count minus one
                         Bucket* b = &buckets[hash & mask];  // src: GUESS (medium) chain head
                         if (b->next) {
-                            Bucket* sentinel = (Bucket*)mgr->unk18;  // src: GUESS (low) chain end marker
+                            Bucket* sentinel = (Bucket*)mgr->sentinel;  // src: GUESS (low) chain end marker
                             while (b->key != *keyPtr) {
                                 b = b->next;
                                 if (b == sentinel)
@@ -413,11 +413,11 @@ void BGSProcedureTreeSimultaneousExecState::SaveGame(BGSSaveGameBuffer* buf /* s
         do {
             Struct_14048c280_elem* entry = (Struct_14048c280_elem*)(*entryArray + entryOffset);  // src: GUESS (medium)
             ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, entry, 4, 4, 0);
-            BGSProcedureTravelExecState* obj = (BGSProcedureTravelExecState*)entry->unk08;  // src: GUESS (medium) [retyped obj -> BGSProcedureTravelExecState: GUESS (confidence: medium), read off the code]
+            BGSProcedureTravelExecState* obj = (BGSProcedureTravelExecState*)entry->created;  // src: GUESS (medium) [retyped obj -> BGSProcedureTravelExecState: GUESS (confidence: medium), read off the code]
             if (obj) {
                 Struct_140459160_v9* nameRef = (Struct_140459160_v9*)((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)obj)->QType)(obj);  // src: GUESS (low)
                 ((void (*)(char*, const char*, unsigned))BGSSaveGameBuffer_SaveString)((char*)buf, (const char*)nameRef->unk00, 0);
-                (*(void (**)(void*, char*, char*))(*(char**)entry->unk08 + 0x30))(entry->unk08, (char*)buf, (char*)packageData);
+                (*(void (**)(void*, char*, char*))(*(char**)entry->created + 0x30))(entry->created, (char*)buf, (char*)packageData);
             } else {
                 ((void (*)(char*, const char*, unsigned))BGSSaveGameBuffer_SaveString)((char*)buf, str_Empty_19, 0);
             }
@@ -440,7 +440,7 @@ void BGSProcedureTreeSimultaneousExecState::LoadGame(BGSLoadGameBuffer* apLoadGa
         if (count == curSize) {
             arr->unk10 = count;
         } else {
-            unsigned cap = arr->unk08;  // src: GUESS (medium)
+            unsigned cap = arr->capacity;  // src: GUESS (medium)
             if (count > cap) {
                 bool ok;
                 if (cap != 0)
@@ -488,13 +488,13 @@ void BGSProcedureTreeSimultaneousExecState::LoadGame(BGSLoadGameBuffer* apLoadGa
                 if (table) {
                     uintptr_t idx = hash & (mgr->unk0C - 1);  // src: GUESS (low)
                     Struct_140459160_v13* slot = (Struct_140459160_v13*)(table + idx * 0x18);  // src: GUESS (low)
-                    if (slot->unk10 != 0) {
+                    if (slot->next != 0) {
                         while (slot->unk00 != key.data) {
-                            slot = (Struct_140459160_v13*)slot->unk10;
-                            if ((void**)slot == (void**)mgr->unk18)
+                            slot = (Struct_140459160_v13*)slot->next;
+                            if ((void**)slot == (void**)mgr->sentinel)
                                 goto done_lookup;
                         }
-                        BSTDerivedCreator* factory = (BSTDerivedCreator*)slot->unk08;  // src: GUESS (medium)
+                        BSTDerivedCreator* factory = (BSTDerivedCreator*)slot->factory;  // src: GUESS (medium)
                         if (factory) {
                             created = factory->CreateImpl();
                         }
@@ -502,7 +502,7 @@ void BGSProcedureTreeSimultaneousExecState::LoadGame(BGSLoadGameBuffer* apLoadGa
                 }
             done_lookup:
                 // store the created object into the entry, then let it load itself
-                elem->unk08 = created;
+                elem->created = created;
                 if (created) {
                     (*(void (**)(void*, char*, void*))(*(uintptr_t*)created + 0x38))(created, (char*)apLoadGameBuffer, apCustomData);
                 }

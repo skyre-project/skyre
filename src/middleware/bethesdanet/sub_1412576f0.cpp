@@ -16,7 +16,7 @@ namespace {
 // Struct_1412576f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412576f0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* pendingCallback;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412576f0_a2) == 0x40, "Struct_1412576f0_a2 layout");
 }
@@ -35,7 +35,7 @@ extern "C" long long sub_1412576f0(Struct_1412576f0_a1* self /* src: GUESS (medi
         void* unk38 = self->unk38;
         if (unk38) {
             copy = 0;
-            void* obj = object->unk38;
+            void* obj = object->pendingCallback;
             if (obj) {
                 copy = (*(long long (**)(void*, void*))(*(char**)obj + 0))(obj, buffer);
                 unk38 = self->unk38;
@@ -43,10 +43,10 @@ extern "C" long long sub_1412576f0(Struct_1412576f0_a1* self /* src: GUESS (medi
             result = BSPlatform_Mods_UpdateFirstPartyEntitlements(unk38, buffer);
         }
     }
-    char* pendingCallback = (char*)object->unk38;
+    char* pendingCallback = (char*)object->pendingCallback;
     if (pendingCallback) {
         (*(void (**)(void*, bool))(*(char**)pendingCallback + 0x20))(pendingCallback, pendingCallback != (char*)object);
-        object->unk38 = 0;
+        object->pendingCallback = 0;
     }
     return result;
 }

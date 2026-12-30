@@ -10,7 +10,7 @@ namespace {
 // Struct_1415179f0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415179f0_root {
     unsigned char _pad_0[0x128];
-    Struct_1415179f0_shape* unk128;  // 128
+    Struct_1415179f0_shape* shape;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415179f0_root) == 0x130, "Struct_1415179f0_root layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1415179f0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415179f0_shape {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long flags;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415179f0_shape) == 0x40, "Struct_1415179f0_shape layout");
 }
@@ -30,7 +30,7 @@ struct Struct_1415179f0_container {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1415179f0_container) == 0x128, "Struct_1415179f0_container layout");
@@ -43,9 +43,9 @@ extern "C" int sub_1415179f0(char* node /* src: GUESS (medium) */, s64* out_node
         return 0;
     Struct_1415179f0_root* root = (Struct_1415179f0_root*)(*(void* (**)(void*))(*(char**)node + 0x38))(node);  // src: GUESS (low) object returned by vtbl slot 0x38
     if (root) {
-        Struct_1415179f0_shape* shape = root->unk128;  // src: GUESS (low) sub-object at +0x128
+        Struct_1415179f0_shape* shape = root->shape;  // src: GUESS (low) sub-object at +0x128
         if (shape) {
-            unsigned long long flags = shape->unk38;  // src: GUESS (medium) flag word
+            unsigned long long flags = shape->flags;  // src: GUESS (medium) flag word
             if ((flags & 0x4000000) != 0 || (flags & 0x2000000000000ULL) != 0)
                 *out_node = (long long)node;
         }
@@ -54,7 +54,7 @@ extern "C" int sub_1415179f0(char* node /* src: GUESS (medium) */, s64* out_node
     Struct_1415179f0_container* container = (Struct_1415179f0_container*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (low) object returned by vtbl slot 0x18
     if (!container)
         return matched;  // src: GUESS (low)
-    unsigned int count = container->unk122;  // src: GUESS (medium) child count
+    unsigned int count = container->count;  // src: GUESS (medium) child count
     if (count == 0)
         return matched;  // src: GUESS (low)
     int result = matched;  // src: GUESS (medium) propagated child result

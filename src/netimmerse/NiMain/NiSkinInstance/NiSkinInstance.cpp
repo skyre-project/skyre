@@ -80,7 +80,7 @@ namespace {
 struct Struct_140f09490_bucket {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f09490_bucket) == 0x18, "Struct_140f09490_bucket layout");
 }
@@ -238,9 +238,9 @@ NiObject* NiSkinInstance::CreateClone(void* table__p /* src: GUESS (low) */) {
     uint64_t bucketArray = (unsigned long long)table->cloneMap.entries;  // src: GUESS (medium)
     if (bucketArray) {
         Struct_140f09490_bucket* bucket = &((Struct_140f09490_bucket*)bucketArray)[(hash1 & (table->cloneMap.capacity - 1))];  // src: GUESS (medium)
-        if (bucket->unk10) {
+        if (bucket->next) {
             while (bucket->unk00 != key) {
-                bucket = (Struct_140f09490_bucket*)bucket->unk10;
+                bucket = (Struct_140f09490_bucket*)bucket->next;
                 if ((uint64_t*)bucket == (uint64_t*)table->cloneMap.sentinel)
                     goto check_children;
             }
@@ -260,9 +260,9 @@ check_children: {
         uint64_t bucketArray2 = (unsigned long long)table->cloneMap.entries;  // src: GUESS (medium)
         if (bucketArray2) {
             Struct_140f09490_bucket* bucket2 = &((Struct_140f09490_bucket*)bucketArray2)[(hash2 & (table->cloneMap.capacity - 1))];  // src: GUESS (medium)
-            if (bucket2->unk10) {
+            if (bucket2->next) {
                 while (bucket2->unk00 != boneKey) {
-                    bucket2 = (Struct_140f09490_bucket*)bucket2->unk10;
+                    bucket2 = (Struct_140f09490_bucket*)bucket2->next;
                     if ((uint64_t*)bucket2 == (uint64_t*)table->cloneMap.sentinel)
                         goto next_iter;
                 }

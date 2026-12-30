@@ -114,8 +114,8 @@ namespace {
 // Struct_1409b1300_newNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b1300_newNode {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long lookupKey;                    // 08  src: GUESS (low)
+    int flags;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409b1300_newNode) == 0x18, "Struct_1409b1300_newNode layout");
@@ -149,7 +149,7 @@ namespace {
 // Struct_1409adbb0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409adbb0_entry {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int refCount;                          // 04  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -162,7 +162,7 @@ namespace {
 struct Struct_1409b1300_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b1300_node) == 0x18, "Struct_1409b1300_node layout");
 }
@@ -356,10 +356,10 @@ unsigned SkyrimScript__Internal__CallbackList::Flush() {
     unsigned index;  // src: GUESS (medium)
     for (index = 0; index < this->pendingLatentReturns.size; ++index) {
         Struct_1409adbb0_entry* entry = (Struct_1409adbb0_entry*)((char**)this->pendingLatentReturns.data)[(unsigned long long)index];  // src: GUESS (medium) pending entry
-        int refCount = entry->unk04;  // src: GUESS (medium)
+        int refCount = entry->refCount;  // src: GUESS (medium)
         if (refCount) {
             int newRefCount = refCount - 1;  // src: GUESS (medium)
-            entry->unk04 = newRefCount;
+            entry->refCount = newRefCount;
             if (newRefCount)
                 continue;
         }
@@ -648,7 +648,7 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
     long long bucketArray = (long long)self->registeredHandles.entries;  // src: GUESS (medium) bucket array base
     if (bucketArray) {
         Struct_1409b1300_node* node = &((Struct_1409b1300_node*)bucketArray)[(hash & (unsigned)((int)self->registeredHandles.capacity - 1))];  // src: GUESS (medium) bucket node
-        bool atEnd = node->unk10 == 0;  // src: GUESS (medium) end-of-chain flag
+        bool atEnd = node->next == 0;  // src: GUESS (medium) end-of-chain flag
         while (!atEnd) {
             if (node->unk00 == (unsigned long long)lookupKey) {
                 volatile long* refObj = (volatile long*)node->unk08;  // src: GUESS (medium) refcounted found object
@@ -659,7 +659,7 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
                 }
                 break;
             }
-            node = (Struct_1409b1300_node*)node->unk10;
+            node = (Struct_1409b1300_node*)node->next;
             atEnd = ((unsigned long long*)node == (unsigned long long*)self->registeredHandles.sentinel);
         }
     }
@@ -673,8 +673,8 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
     if (newNode) {
         int flags = self->formID;  // src: GUESS (low) copied into the new node
         *(int*)newNode = 0;
-        newNode->unk08 = lookupKey;
-        newNode->unk10 = flags;
+        newNode->lookupKey = lookupKey;
+        newNode->flags = flags;
         outNodes[2] = &((Struct_1409b1300_newNode_2*)newNode)->unk18;
         BSFixedString_ctor_b1040(&((Struct_1409b1300_newNode_2*)newNode)->unk18, (void* const*)&self->eventName);
     } else {

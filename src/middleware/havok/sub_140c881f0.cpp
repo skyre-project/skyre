@@ -13,7 +13,7 @@ struct Struct_140c881f0_v7 {
     unsigned short unk08;               // 08
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* contactMgr;                        // 10  src: GUESS (low)
     unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
     long long unk28;                    // 28
     long long unk30;                    // 30
@@ -32,7 +32,7 @@ extern "C" void* sub_140c881f0(void* bodyA, void* bodyB, void* input, void* cont
     Struct_140c881f0_v7* result = (Struct_140c881f0_v7*)Value->heap->blockAlloc(0x38);
     result->unk08 = 0xFFFF;
     result->unk0A = 1;
-    result->unk10 = contactMgr;
+    result->contactMgr = contactMgr;
     result->unk00 = hkpMultiSphereTriangleAgent_vftable;
     result->unk28 = -1;
     result->unk30 = -1;

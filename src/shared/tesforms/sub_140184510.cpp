@@ -18,7 +18,7 @@ namespace {
 struct Struct_140184510_dst {
     long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    long long unk18;  // 18
+    long long nxt;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140184510_dst) == 0x20, "Struct_140184510_dst layout");
 }
@@ -36,17 +36,17 @@ extern "C" void sub_140184510(Struct_140184510_dst* dst /* src: GUESS (medium) *
         {
             unsigned saved = h5_tlsAllocTag;  // src: GUESS (medium)
             h5_tlsAllocTag = 0x61;
-            long long nxt = dst->unk18;  // src: GUESS (medium)
+            long long nxt = dst->nxt;  // src: GUESS (medium)
             while (nxt != 0) {
                 long long* np = (long long*)(nxt + 8);  // src: GUESS (medium)
                 nxt = *np;
                 *np = 0;
-                Struct_140184510_cur* cur = (Struct_140184510_cur*)dst->unk18;  // src: GUESS (medium)
+                Struct_140184510_cur* cur = (Struct_140184510_cur*)dst->nxt;  // src: GUESS (medium)
                 if (cur != 0) {
                     BSSimpleList_Clear_7f6b0(cur, 0, 0);
                     operator_delete_sized(cur, 0x10);
                 }
-                dst->unk18 = nxt;
+                dst->nxt = nxt;
             }
             head->unk00 = 0;
             h5_tlsAllocTag = saved;
@@ -71,8 +71,8 @@ extern "C" void sub_140184510(Struct_140184510_dst* dst /* src: GUESS (medium) *
                         *n = head->unk00;
                         n[1] = 0;
                     }
-                    n[1] = dst->unk18;
-                    dst->unk18 = (long long)n;
+                    n[1] = dst->nxt;
+                    dst->nxt = (long long)n;
                 }
                 head->unk00 = v;
             }

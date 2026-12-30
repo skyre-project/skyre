@@ -25,10 +25,10 @@ static_assert(sizeof(Struct_140c5f4c0_a1_unk10) == 0x20, "Struct_140c5f4c0_a1_un
 namespace {
 // Struct_140c5f4c0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5f4c0_v11 {
-    void* unk00;                        // 00
+    void* fieldKey;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
-    int unk18;                          // 18
+    int fieldType;                          // 18  src: GUESS (low)
     int unk1C;                          // 1C
     void* unk20;                        // 20
 };
@@ -50,14 +50,14 @@ extern "C" void sub_140c5f4c0(hkDataClassDict* self /* src: GUESS (medium) */, v
         hkArrayUtil_reserveMore(((Struct_140c5f4c0_a1_unk10*)self->world)->unk18, arr, 0x28);
     Struct_140c5f4c0_v11* entry = &((Struct_140c5f4c0_v11*)(*(char**)arr))[arr->unk08];
     if (entry) {
-        entry->unk00 = fieldKey;
+        entry->fieldKey = fieldKey;
         if (unk08)
             hkReferencedObject_AddReference(unk08);
         entry->unk08 = unk08;
         entry->unk1C = a5;
         entry->unk20 = a6;
         entry->unk10 = 0;
-        entry->unk18 = fieldType;
+        entry->fieldType = fieldType;
     }
     ++arr->unk08;
     if (unk08)

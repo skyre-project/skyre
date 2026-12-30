@@ -143,7 +143,7 @@ namespace {
 // Struct_1408c69a0_tctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c69a0_tctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int lockId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1408c69a0_tctx) == 0x30, "Struct_1408c69a0_tctx layout");
@@ -300,7 +300,7 @@ struct Struct_1408c7060_proc {
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* targetPtr;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c7060_proc) == 0xD8, "Struct_1408c7060_proc layout");
 }
@@ -589,7 +589,7 @@ void CombatBehaviorSearch::Enter() {
                 if (lockData != nullptr) {
                     Struct_1408c69a0_t6a0* t6a0 = (Struct_1408c69a0_t6a0*)tls->unk6A0;
                     Struct_1408c69a0_tctx* tctx = (Struct_1408c69a0_tctx*)((Struct_1408c69a0_unk158_2*)t6a0->unk158)->unk20;
-                    unsigned int lockId = tctx->unk28;
+                    unsigned int lockId = tctx->lockId;
                     lockData->Construct_1404e2480(&lockId, 1);
                     *(void**)lockData = vtbl_141964b18;
                 } else {
@@ -692,7 +692,7 @@ void CombatBehaviorSearch::Update() {
         float* targetPtr;  // src: GUESS (medium) (target position pointer)
         unsigned handle;  // src: GUESS (medium) (target pointer handle)
         if (proc->unkC8 != 0) {
-            targetPtr = (float*)proc->unkD0;
+            targetPtr = (float*)proc->targetPtr;
             handle = 0;
         } else {
             handle = proc->unk28;

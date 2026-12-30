@@ -10,7 +10,7 @@ namespace {
 // Struct_140a97040_inf_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a97040_inf_state {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int wrap;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x1C];
     int unk28;  // 28
     unsigned char _pad_2C[0xC];
@@ -24,10 +24,10 @@ namespace {
 struct Struct_140a97040_zs {
     unsigned char _pad_0[0x20];
     unsigned long long unk20;           // 20
-    void* unk28;                        // 28
+    void* state;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
     void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* opaque;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a97040_zs) == 0x48, "Struct_140a97040_zs layout");
 }
@@ -48,10 +48,10 @@ extern "C" int sub_140a97040(Struct_140a97040_zs* strm /* src: GUESS (high) */, 
         zs->unk20 = 0;
         Opaque_140a97040_opaque* opaque;  // src: GUESS (medium) zalloc opaque
         if (alloc_fn) {
-            opaque = (Opaque_140a97040_opaque*)zs->unk40;
+            opaque = (Opaque_140a97040_opaque*)zs->opaque;
         } else {
             alloc_fn = zlib_default_zalloc;
-            zs->unk40 = 0;
+            zs->opaque = 0;
             zs->unk30 = (void*)zlib_default_zalloc;
             opaque = 0;
         }
@@ -60,9 +60,9 @@ extern "C" int sub_140a97040(Struct_140a97040_zs* strm /* src: GUESS (high) */, 
         Struct_140a97040_inf_state* state = (Struct_140a97040_inf_state*)alloc_fn(opaque, 1, 0x1be8);  // src: GUESS (medium) inflate state, 0x1be8 bytes
         if (!state)
             return -4;
-        zs->unk28 = state;
+        zs->state = state;
         state->unk38 = 0;
-        Struct_140a97040_inf_state* inf_state = (Struct_140a97040_inf_state*)zs->unk28;  // src: GUESS (medium) same as state
+        Struct_140a97040_inf_state* inf_state = (Struct_140a97040_inf_state*)zs->state;  // src: GUESS (medium) same as state
         if (!inf_state) {
             ret = 0xFFFFFFFE;
         } else {
@@ -83,19 +83,19 @@ extern "C" int sub_140a97040(Struct_140a97040_zs* strm /* src: GUESS (high) */, 
                 if (inf_state->unk38) {
                     if (inf_state->unk28 != bits) {
                         ((void (*)(void*, void*))zs->unk38)(
-                            zs->unk40, inf_state->unk38);
+                            zs->opaque, inf_state->unk38);
                         inf_state->unk38 = 0;
                     }
                 }
-                inf_state->unk08 = wrap;
+                inf_state->wrap = wrap;
                 inf_state->unk28 = bits;
                 ret = inflateReset(zs);
                 if (!ret)
                     return ret;
             }
         }
-        ((void (*)(void*, void*))zs->unk38)(zs->unk40, state);
-        zs->unk28 = 0;
+        ((void (*)(void*, void*))zs->unk38)(zs->opaque, state);
+        zs->state = 0;
         return ret;
     }
     return -6;

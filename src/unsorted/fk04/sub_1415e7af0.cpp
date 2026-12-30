@@ -7,7 +7,7 @@
 namespace {
 // Struct_1415e7af0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e7af0_a3 {
-    void* unk00;  // 00
+    void* uiImage;  // 00  src: GUESS (low)
     unsigned char _pad_8[0xC];
     unsigned int unk14;  // 14
 };
@@ -26,7 +26,7 @@ extern "C" unsigned int sub_1415e7af0(UI_image3* uiImage, const float* point /* 
     }
     if (x <= uiImage->right && x >= uiImage->left &&
         y <= uiImage->bottom && y >= uiImage->top) {
-        out->unk00 = uiImage;
+        out->uiImage = uiImage;
         out->unk14 = uiImage->unk50;
         return (unsigned int)(bool)(true);
     }

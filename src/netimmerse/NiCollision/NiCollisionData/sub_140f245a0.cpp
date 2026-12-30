@@ -6,7 +6,7 @@ namespace {
 // Struct_140f245a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f245a0_self {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* stream;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f245a0_self) == 0x2A0, "Struct_140f245a0_self layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140f245a0_stream) == 0x18, "Struct_140f245a0_stream 
 
 extern "C" unsigned int sub_140f245a0(Struct_140f245a0_self* self /* src: GUESS (low) */, unsigned int* outValue /* src: GUESS (medium) */) {
     typedef int (*Fn)(void*, unsigned int*, int, int*, int);
-    Struct_140f245a0_stream* stream = (Struct_140f245a0_stream*)self->unk298;  // src: GUESS (medium) (stream object owned by self, offset 0x298 not in NiCollisionData header)
+    Struct_140f245a0_stream* stream = (Struct_140f245a0_stream*)self->stream;  // src: GUESS (medium) (stream object owned by self, offset 0x298 not in NiCollisionData header)
     int count = 4;  // src: GUESS (medium)
     unsigned int value;  // src: GUESS (medium)
     stream->unk08 += ((Fn)stream->unk10)(stream, &value, 4, &count, 1);

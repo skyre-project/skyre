@@ -351,9 +351,9 @@ namespace {
 // Struct_1411ced30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ced30_self {
     unsigned char _pad_0[0xD8];
-    int unkD8;  // D8
+    int outScalar;  // D8  src: GUESS (low)
     unsigned char _pad_DC[0x14];
-    int unkF0;  // F0
+    int stateType;  // F0  src: GUESS (low)
     unsigned char _pad_F4[0xC];
     void* unk100;  // 100
 };
@@ -1055,16 +1055,16 @@ __int64 MovementAgentPathFollowerStandard::FindClosestPointOnPath_1411ced30(floa
     LockGuard g;  // src: GUESS (low)
     g.p = &((MovementAgentPathFollowerStandard*)self)->unkE8;
     unsigned char result = 0;  // src: GUESS (medium)
-    int stateType = self->unkF0;  // src: GUESS (medium)
+    int stateType = self->stateType;  // src: GUESS (medium)
     if (((unsigned)(stateType - 1) <= 7 || stateType == 0xD)) {
         Struct_1411ced30_controller* controller = (Struct_1411ced30_controller*)*(char**)&self->unk100;  // src: GUESS (medium)
         if (controller && controller->unkA0) {
-            *outScalar = self->unkD8;
+            *outScalar = self->outScalar;
             ActorState* owner = *(ActorState**)&((Struct_1411ced30_self_b*)self)[-1].unk00;  // src: GUESS (low) [retyped owner -> ActorState: GUESS (confidence: medium), read off the code]
             int queryResult = owner->DoGetCharacterState();  // src: GUESS (low)
             bool noVertical = (queryResult == 0);  // src: GUESS (medium)
             MovementAgentPathFollowerStandard* target = (MovementAgentPathFollowerStandard*)self->unk100;  // src: GUESS (medium)
-            float speed = *(float*)&self->unkD8;  // src: GUESS (low)
+            float speed = *(float*)&self->outScalar;  // src: GUESS (low)
             if (queryResult)
                 BSPathingSolution_FindClosestPointOnPath(target, startPos, speed, outScalar, endPos);
             else

@@ -45,7 +45,7 @@ struct Struct_1411cc2b0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cc2b0_entry) == 0x18, "Struct_1411cc2b0_entry layout");
 }
@@ -93,9 +93,9 @@ extern "C" char sub_1411cc2b0(PathingStreamLoadGame* self /* src: GUESS (medium)
         if (*(unsigned long long*)ResolveHashedRefObject_static_ptr_3) {
             unsigned long long index = bucketHash & (unsigned)(*(unsigned*)ResolveHashedRefObject_static_ptr - 1);  // src: GUESS (medium) (bucket index)
             Struct_1411cc2b0_entry* entry = (Struct_1411cc2b0_entry*)((char*)(*(char**)ResolveHashedRefObject_static_ptr_3) + 0x18 * index);  // src: GUESS (medium) (hash node)
-            if (entry->unk10) {
+            if (entry->next) {
                 while (entry->unk00 != hashKey) {
-                    entry = (Struct_1411cc2b0_entry*)entry->unk10;
+                    entry = (Struct_1411cc2b0_entry*)entry->next;
                     if ((char*)entry == *(char**)ResolveHashedRefObject_static_ptr_2)
                         goto LABEL_10;
                 }

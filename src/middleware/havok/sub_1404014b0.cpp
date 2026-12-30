@@ -28,7 +28,7 @@ namespace {
 // Struct_1404014b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404014b0_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404014b0_a3) == 0xC, "Struct_1404014b0_a3 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1404014b0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404014b0_v10 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* islandWorld;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x38];
     void* unk60;                        // 60
     int unk68;                          // 68
@@ -174,10 +174,10 @@ inline void freeArr(ArrData& a) {
 extern "C" void sub_1404014b0(LoadedAreaBound* areaBound /* src: GUESS (medium) */, __m128* bounds /* src: GUESS (medium) */, Struct_1404014b0_a3* islands /* src: GUESS (low) */) {
     ArrData candidates;
     initArr(candidates);
-    int count = islands->unk08;
+    int count = islands->count;
     for (int i = 0; i < count; ++i) {
         Struct_1404014b0_v10* island = (Struct_1404014b0_v10*)((char**)*(char**)islands)[i];
-        ahkpWorld* islandWorld = (ahkpWorld*)island->unk20;
+        ahkpWorld* islandWorld = (ahkpWorld*)island->islandWorld;
         for (int j = 0; j < island->unk68; ++j) {
             Struct_1404014b0_v14* entry = (Struct_1404014b0_v14*)(((char**)island->unk60)[j] + 0x20);
             if (entry->unk00 == 0) continue;

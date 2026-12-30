@@ -25,7 +25,7 @@ namespace {
 // Struct_1414bdee0_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414bdee0_v16 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int scriptData;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -148,7 +148,7 @@ struct Struct_1414bdee0_table {
     unsigned int unk14;                 // 14
     unsigned char _pad_18[0x8];
     unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long entries;           // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414bdee0_table) == 0x30, "Struct_1414bdee0_table layout");
 }
@@ -206,14 +206,14 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
     BSRecursiveLock_Lock((unsigned*)lockC0, 0);
     unsigned pendingCount = self->unk164 - self->unk168;  // src: GUESS (medium)
     Struct_1414bdee0_table* table = (Struct_1414bdee0_table*)sub_1414acb40((unsigned long long*)&self->writeableTypeTable);  // src: GUESS (medium)
-    if (pendingCount && !table->unk28 && !table->unk0C) {
+    if (pendingCount && !table->entries && !table->unk0C) {
         unsigned newCap = 1;  // src: GUESS (medium)
         for (int i = 0x1F; newCap < pendingCount; newCap *= 2) {
             if (!i--)
                 break;
         }
         unsigned long long* newEntries = ScrapHeap_Allocate((void*)table->unk20, 0x18ull * newCap, 8);  // src: GUESS (medium)
-        table->unk28 = (unsigned long long)newEntries;
+        table->entries = (unsigned long long)newEntries;
         if (newEntries) {
             table->unk0C = newCap;
             table->unk10 = newCap;
@@ -262,7 +262,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
     }
     if ((unsigned long long)srcCursor != visitEnd) {
         do {
-            unsigned scriptData = srcCursor->unk08;
+            unsigned scriptData = srcCursor->scriptData;
             unsigned long long unk10;
             if (scriptData <= 1)
                 unk10 = (unsigned long long)&srcCursor->unk10;
@@ -275,7 +275,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
                     unsigned long long e = *(unsigned long long*)(unk10 + 8 * scriptIndex);
                     if ((e & 0xFFFFFFFFFFFFFFFEull) != 0) {
                         BSScript_Object_PreSave((void*)(e & 0xFFFFFFFFFFFFFFFEull), ctx.p0);
-                        scriptData = srcCursor->unk08;
+                        scriptData = srcCursor->scriptData;
                     }
                     scriptIndex = (unsigned)(scriptIndex + 1);
                 } while ((unsigned)scriptIndex < scriptData);

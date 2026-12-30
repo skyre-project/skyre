@@ -7,12 +7,12 @@ namespace {
 struct Struct_140d3da60_self {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    int prio;                          // 0C  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    int unk18;                          // 18
+    int index;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned long long unk20;           // 20
-    unsigned char unk28;                // 28
+    unsigned char keepAfterLoad;                // 28  src: GUESS (low)
     unsigned char _pad_29[0x7];
     unsigned char unk30;  // 30
     unsigned char _pad_31[0x1F];
@@ -50,11 +50,11 @@ extern "C" char* sub_140d3da60(Struct_140d3da60_self* self, int index, unsigned 
         flags = ((*name & 0xFFFFFFFFFFFFFFFCull) + 0xc) == 0;
     self->unk08 = flags | 2;
     self->unk20 = 0;
-    self->unk0C = prio;
-    self->unk18 = index;
+    self->prio = prio;
+    self->index = index;
     self->unk00 = 0;
     GString_assign_fd1f0(&self->unk10, name);
-    self->unk28 = keepAfterLoad;
+    self->keepAfterLoad = keepAfterLoad;
     self->unk70 = -1;
     self->unkC8 = 0;
     return (char*)self;

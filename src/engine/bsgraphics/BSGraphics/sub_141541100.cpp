@@ -10,7 +10,7 @@ struct Struct_141541100_state {
     long long unk00;                    // 00
     char unk08;                         // 08
     unsigned char _pad_9[0x3];
-    int unk0C;                          // 0C
+    int slotIndex;                          // 0C  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -35,7 +35,7 @@ extern "C" unsigned int sub_141541100(Struct_141541100_state* state /* src: GUES
     BSImagespaceShader* target = (BSImagespaceShader*)state->unk00;  // src: GUESS (low) [retyped target -> BSImagespaceShader: GUESS (confidence: low), read off the code]
     float value = fExponentialShadowMapScale_Display;  // src: GUESS (low)
     sub_14158b430(target, &value);
-    long long slotIndex = state->unk0C;  // src: GUESS (medium)
+    long long slotIndex = state->slotIndex;  // src: GUESS (medium)
     long long entry;  // src: GUESS (medium)
     if ((int)slotIndex == -1)
         entry = 0;

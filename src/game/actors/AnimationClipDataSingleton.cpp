@@ -349,7 +349,7 @@ struct Struct_1405410e0_self {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entryArray;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405410e0_self) == 0x28, "Struct_1405410e0_self layout");
 }
@@ -469,7 +469,7 @@ char AnimationClipDataSingleton::IsImportantEvent(const char* name /* src: GUESS
 void AnimationClipDataSingleton::Destruct_1405410e0() {
     SKD_FN(1405410e0);
     Struct_1405410e0_self* self /* src: GUESS (high) */ = (Struct_1405410e0_self*)this;
-    Struct_1405410e0_entryArray* entryArray = (Struct_1405410e0_entryArray*)self->unk20;  // src: GUESS (medium)
+    Struct_1405410e0_entryArray* entryArray = (Struct_1405410e0_entryArray*)self->entryArray;  // src: GUESS (medium)
     if (entryArray) {
         int remaining = self->unk04;  // src: GUESS (medium)
         if (remaining) {
@@ -490,13 +490,13 @@ void AnimationClipDataSingleton::Destruct_1405410e0() {
                 }
                 ++entryArray;
             } while (remaining);
-            entryArray = (Struct_1405410e0_entryArray*)self->unk20;
+            entryArray = (Struct_1405410e0_entryArray*)self->entryArray;
         }
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         MemoryManager_Instance_cbuffer.Deallocate(entryArray, false);
         *(unsigned long long*)&self->unk04 = 0;
-        self->unk20 = 0;
+        self->entryArray = 0;
         self->unk0C = 0;
     } else {
         *(unsigned long long*)&self->unk04 = 0;

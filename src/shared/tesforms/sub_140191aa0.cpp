@@ -32,7 +32,7 @@ struct Struct_140191aa0_outRef {
     int unk04;                          // 04
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* basePtr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140191aa0_outRef) == 0x18, "Struct_140191aa0_outRef layout");
 }
@@ -64,6 +64,6 @@ extern "C" int sub_140191aa0(Struct_140191aa0_entry* entry /* src: GUESS (medium
     outRef->unk00 = entry->unk04;
     outRef->unk04 = entry->unk08;
     outRef->unk08 = entry->unk0C;
-    outRef->unk10 = basePtr;
+    outRef->basePtr = basePtr;
     return entry->unk0C;  // src: GUESS (low)
 }

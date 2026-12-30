@@ -7,7 +7,7 @@ namespace {
 // Struct_14060c930_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060c930_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* otherPtr;                        // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14060c930_entry) == 0x18, "Struct_14060c930_entry layout");
@@ -50,7 +50,7 @@ extern "C" void sub_14060c930(const char* name /* src: GUESS (medium) */, Rec* o
         Opaque_14060c930_otherCopy* otherCopy = (Opaque_14060c930_otherCopy*)BSPlatform_ContentId_ContentId_Copy(tmp, other);  // src: GUESS (medium)
         Opaque_14060c930_otherPtr* otherPtr = (Opaque_14060c930_otherPtr*)BSPlatform_ContentId_ToNumber_AndRelease(otherCopy);  // src: GUESS (low)
         BSFixedString_ctor_b0f90(entry, name);
-        entry->unk08 = otherPtr;
+        entry->otherPtr = otherPtr;
         Rec_ctor_e7ac0(&entry->unk10, sourceCopy);
         FreeBlockAndNull_Member08(sourceCopy);
     } else {

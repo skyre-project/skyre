@@ -18,7 +18,7 @@ namespace {
 struct Struct_140183cb0_dstList {
     long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    long long unk18;  // 18
+    long long nextNode;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140183cb0_dstList) == 0x20, "Struct_140183cb0_dstList layout");
 }
@@ -38,17 +38,17 @@ extern "C" void sub_140183cb0(Struct_140183cb0_dstList* dstList /* src: GUESS (m
             // Save the global alloc tag and switch to 0x61 while freeing the old entries.
             unsigned savedTag = h5_tlsAllocTag;  // src: GUESS (medium)
             h5_tlsAllocTag = 0x61;
-            long long nextNode = dstList->unk18;  // src: GUESS (medium)
+            long long nextNode = dstList->nextNode;  // src: GUESS (medium)
             while (nextNode != 0) {
                 long long* nextLink = (long long*)(nextNode + 8);  // src: GUESS (medium)
                 nextNode = *nextLink;
                 *nextLink = 0;
-                Struct_140183cb0_curNode* curNode = (Struct_140183cb0_curNode*)dstList->unk18;  // src: GUESS (medium)
+                Struct_140183cb0_curNode* curNode = (Struct_140183cb0_curNode*)dstList->nextNode;  // src: GUESS (medium)
                 if (curNode != 0) {
                     BSSimpleList_Clear_7f6b0(curNode, 0, 0);
                     operator_delete_sized(curNode, 0x10);
                 }
-                dstList->unk18 = nextNode;
+                dstList->nextNode = nextNode;
             }
             head->unk00 = 0;
             h5_tlsAllocTag = savedTag;
@@ -74,8 +74,8 @@ extern "C" void sub_140183cb0(Struct_140183cb0_dstList* dstList /* src: GUESS (m
                         *newNode = head->unk00;
                         newNode[1] = 0;
                     }
-                    newNode[1] = dstList->unk18;
-                    dstList->unk18 = (long long)newNode;
+                    newNode[1] = dstList->nextNode;
+                    dstList->nextNode = (long long)newNode;
                 }
                 head->unk00 = entry;
             }

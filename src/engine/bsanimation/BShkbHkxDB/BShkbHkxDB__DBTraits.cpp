@@ -17,7 +17,7 @@ namespace {
 // Struct_140bc4800_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc4800_tls {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* mgr;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc4800_tls) == 0x60, "Struct_140bc4800_tls layout");
 }
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140bc4800_dbData) == 0x168, "Struct_140bc4800_dbData
 namespace {
 // Struct_140bc4800_resultOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc4800_resultOut {
-    void* unk00;  // 00
+    void* dbData;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc4800_resultOut) == 0x8, "Struct_140bc4800_resultOut layout");
 }
@@ -85,18 +85,18 @@ void BShkbHkxDB__DBTraits::Create(void* loadParam__p, void* unusedArg__p, void* 
     Struct_140bc4800_opts* opts /* src: GUESS (medium) */ = (Struct_140bc4800_opts*)opts__p;
     Struct_140bc4800_resultOut* resultOut /* src: GUESS (medium) */ = (Struct_140bc4800_resultOut*)resultOut__p;
     TagScope tag(0x3a);
-    resultOut->unk00 = 0;
+    resultOut->dbData = 0;
     if (!opts->unk0A) {
         BShkbHkxDB__DBData* dbData;  // src: GUESS (medium)
         if (opts->unk08) {
             Struct_140bc4800_tls* tls = (Struct_140bc4800_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-            void* mgr = tls->unk58;  // src: GUESS (medium)
+            void* mgr = tls->mgr;  // src: GUESS (medium)
             BShkbHkxDB__ProjectDBData* obj = (BShkbHkxDB__ProjectDBData*)((hkMemoryAllocator*)mgr)->blockAlloc(0x180);  // src: GUESS (medium)
             obj->memSizeAndFlags = 0x180;
             dbData = obj->ProjectDBData();
         } else {
             Struct_140bc4800_tls* tls = (Struct_140bc4800_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-            void* mgr = tls->unk58;  // src: GUESS (medium)
+            void* mgr = tls->mgr;  // src: GUESS (medium)
             dbData = (BShkbHkxDB__DBData*)((hkMemoryAllocator*)mgr)->blockAlloc(0x28);
             dbData->unk0C = 0;
             *(void**)&dbData->unk18 = 0;
@@ -111,7 +111,7 @@ void BShkbHkxDB__DBTraits::Create(void* loadParam__p, void* unusedArg__p, void* 
             ((void (*)(void*, void*))(*(const BShkbHkxDB__DBData_vtbl**)dbData)->PlatformLoad)(dbData, loadParam);
             Opaque_140bc4800_child* child = (Opaque_140bc4800_child*)dbData->resource;  // src: GUESS (medium)
             if (child) {
-                resultOut->unk00 = dbData;
+                resultOut->dbData = dbData;
                 *resultCode = 0;
                 if (opts->unk08) {
                     // full variant: attach an extra ref-counted child

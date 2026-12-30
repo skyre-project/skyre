@@ -17,7 +17,7 @@ struct Struct_140d6fef0_a1 {
     unsigned char unk25;                // 25
     unsigned char unk26;                // 26
     unsigned char _pad_27[0x1];
-    void* unk28;                        // 28
+    void* buffer;                        // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned char unk34;                // 34
     unsigned char _pad_35[0x3];
@@ -42,7 +42,7 @@ extern "C" void* sub_140d6fef0(Struct_140d6fef0_a1* self, void* parentFmt /* src
     self->unk24 = (self->unk24 & 0xA0u) | 0x20u;
     self->unk26 = (self->unk26 & 0xF1u) | 0x01u;
     self->unk25 = 0;
-    self->unk28 = 0;
+    self->buffer = 0;
     self->unk30 = (self->unk30 & 0xFFFFFFEAu) | 0x0Au;
     self->unk34 &= 0xFCu;
     _ReadWriteBarrier();
@@ -52,7 +52,7 @@ extern "C" void* sub_140d6fef0(Struct_140d6fef0_a1* self, void* parentFmt /* src
     self->Value = idx;
 
     char* buf = (char*)&self->unk5C;
-    self->unk28 = buf;
+    self->buffer = buf;
     *buf = 0;
 
     return self;

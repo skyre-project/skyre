@@ -43,7 +43,7 @@ struct Struct_1405ef2f0_entry {
     unsigned char _pad_0[0x11];
     char unk11;  // 11
     unsigned char _pad_12[0x26];
-    void* unk38;  // 38
+    void* topic;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ef2f0_entry) == 0x40, "Struct_1405ef2f0_entry layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_1405ef2f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ef2f0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ef2f0_node) == 0x10, "Struct_1405ef2f0_node layout");
 }
@@ -99,11 +99,11 @@ extern "C" int sub_1405ef2f0(Struct_1405ef2f0_owner* owner /* src: GUESS (low) *
         if (handleRaw) {
             Struct_1405ef2f0_node* node = (Struct_1405ef2f0_node*)list->unk08;  // src: GUESS (medium)
             while (node) {
-                if (!node->unk08 && !node->unk00)
+                if (!node->next && !node->unk00)
                     break;
                 Struct_1405ef2f0_entry* entry = (Struct_1405ef2f0_entry*)node->unk00;  // src: GUESS (medium)
                 if (entry->unk11) {
-                    TESTopic* topic = (TESTopic*)entry->unk38;  // src: GUESS (low)
+                    TESTopic* topic = (TESTopic*)entry->topic;  // src: GUESS (low)
                     char flag = 0;  // src: GUESS (low)
                     TESTopicInfo* found = (TESTopicInfo*)(((fn_1403ef390_t)TESTopic_GetMatchingInfo_ef390)(topic, &flag, handle, g_pPlayer));  // src: GUESS (low)
                     if (found) {
@@ -126,7 +126,7 @@ extern "C" int sub_1405ef2f0(Struct_1405ef2f0_owner* owner /* src: GUESS (low) *
                         }
                     }
                 }
-                node = (Struct_1405ef2f0_node*)node->unk08;
+                node = (Struct_1405ef2f0_node*)node->next;
             }
         }
     }

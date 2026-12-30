@@ -7,7 +7,7 @@ namespace {
 // Struct_140b8b3d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8b3d0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* scheme;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b8b3d0_a1) == 0x10, "Struct_140b8b3d0_a1 layout");
 }
@@ -26,21 +26,21 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  
 extern "C" char DAT_1420bce08[];
 
 extern "C" int* sub_140b8b3d0(Struct_140b8b3d0_a1* self, int linearAxisId) {
-    Struct_140b8b3d0_v2* unk08 = (Struct_140b8b3d0_v2*)self->unk08;
+    Struct_140b8b3d0_v2* unk08 = (Struct_140b8b3d0_v2*)self->scheme;
     if (unk08->unk28 == (unk08->unk2C & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &unk08->unk20, 4);
     int i = unk08->unk28;
     ((int*)unk08->unk20)[i] = 6;
     ++unk08->unk28;
 
-    Struct_140b8b3d0_v2* scheme = (Struct_140b8b3d0_v2*)self->unk08;
+    Struct_140b8b3d0_v2* scheme = (Struct_140b8b3d0_v2*)self->scheme;
     if (scheme->unk28 == (scheme->unk2C & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &scheme->unk20, 4);
     int j = scheme->unk28;
     ((int*)scheme->unk20)[j] = linearAxisId;
     ++scheme->unk28;
 
-    int* result = (int*)self->unk08;
+    int* result = (int*)self->scheme;
     result[1] += 0x30;
     ++result[2];
     ++result[3];

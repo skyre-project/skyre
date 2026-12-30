@@ -13,7 +13,7 @@ namespace {
 struct Struct_140584230_recs {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int recCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140584230_recs) == 0x18, "Struct_140584230_recs layout");
@@ -33,14 +33,14 @@ extern "C" bool sub_140584230(BSPlatformNamedEntryMap* owner /* src: GUESS (medi
     BSPlatformNamedEntryMap* self = owner;  // src: GUESS (medium)
     Struct_140584230_recs* recs = recArray;  // src: GUESS (medium)
     if (sub_1405841b0(owner, name)) {
-        int recCount = recs->unk10;  // src: GUESS (medium)
+        int recCount = recs->recCount;  // src: GUESS (medium)
         unsigned idx = 0;  // src: GUESS (medium)
         // flag at +0x38 selects between a full refresh and a conditional re-add
         if (self->entryCount) {
             if (recCount) {
                 do {
                     sub_1405843a0(owner, (char*)recs->unk00 + 0x2A8LL * idx++);
-                } while (idx < recs->unk10);
+                } while (idx < recs->recCount);
             }
         } else if (recCount) {
             do {
@@ -48,7 +48,7 @@ extern "C" bool sub_140584230(BSPlatformNamedEntryMap* owner /* src: GUESS (medi
                 if (BSPlatform_BSUserContent_IsDownloaded(elem) || elem->isBundle)
                     BSTArray_AppendAndInitElement(&self->creations, elem);
                 ++idx;
-            } while (idx < recs->unk10);
+            } while (idx < recs->recCount);
         }
     }
 

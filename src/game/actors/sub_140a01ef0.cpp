@@ -14,7 +14,7 @@ namespace {
 // Struct_140a01ef0_avEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a01ef0_avEntry {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int avFlags;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140a01ef0_avEntry) == 0x68, "Struct_140a01ef0_avEntry layout");
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140a01ef0_avEntry) == 0x68, "Struct_140a01ef0_avEntr
 namespace {
 // Struct_140a01ef0_nameArg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a01ef0_nameArg {
-    void* unk00;  // 00
+    void* actorValueName;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a01ef0_nameArg) == 0x8, "Struct_140a01ef0_nameArg layout");
 }
@@ -61,7 +61,7 @@ struct TempBSString {
 }  // namespace
 
 extern "C" void sub_140a01ef0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int extra /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */, Struct_140a01ef0_nameArg* nameArg /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
-    char* actorValueName = (char*)nameArg->unk00;  // src: GUESS (high)
+    char* actorValueName = (char*)nameArg->actorValueName;  // src: GUESS (high)
     if (!actorValueName) {
         // Missing name: report through the context's log vtable slot
         self->PostErrorToLogger_2(str_CannotSetActorValueWithNoneActorValue, extra, 2);
@@ -72,19 +72,19 @@ extern "C" void sub_140a01ef0(BSScript__Internal__VirtualMachine* self /* src: G
     ActorValueInfo* avInfo = ActorValueList_GetActorValueInfo(avId);  // src: GUESS (medium)
     if ((int)avId == 0xA4) {
         // Special-cased actor value id: forward the original name
-        SkyrimScript_LogAVError(nameArg->unk00, str_DoesNotExist, self, extra);
+        SkyrimScript_LogAVError(nameArg->actorValueName, str_DoesNotExist, self, extra);
         return;
     }
 
     Struct_140a01ef0_avEntry* avEntry = (Struct_140a01ef0_avEntry*)g_ActorValueList_ctor_pTable[avId + 1];  // src: GUESS (medium)
-    uint32_t avFlags = avEntry->unk60;  // src: GUESS (medium)
+    uint32_t avFlags = avEntry->avFlags;  // src: GUESS (medium)
     if (((avFlags >> 8) & 1) != 0) {
         // Range check on the value against the info's max (flag bit 8)
         if (value != (float)(uint32_t)(int64_t)value || value >= (float)*(int32_t*)&avInfo->enumValueCount) {
             TempBSString msg;
             FormatString_27190(&msg, str_AttemptMadeToSetIllegalValueF, (double)value);
             char* msgText = msg.data ? msg.data : str_Empty_19;  // src: GUESS (medium)
-            SkyrimScript_LogAVError(nameArg->unk00, msgText, self, extra);
+            SkyrimScript_LogAVError(nameArg->actorValueName, msgText, self, extra);
             return;
         }
     }

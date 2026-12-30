@@ -20,7 +20,7 @@ namespace {
 // Struct_140728410_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140728410_owner {
     unsigned char _pad_0[0x288];
-    void* unk288;  // 288
+    void* list;  // 288  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140728410_owner) == 0x290, "Struct_140728410_owner layout");
 }
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140728410_self) == 0x10, "Struct_140728410_self layo
 extern "C" void sub_140728410(Struct_140728410_self* self /* src: GUESS (high) */, unsigned char index /* src: GUESS (medium) */, char* visitor /* src: GUESS (medium) */) {
     Struct_140728410_owner* owner = self->unk08;  // src: GUESS (medium)
     if (owner) {
-        char* list = (char*)owner->unk288;  // src: GUESS (medium)
+        char* list = (char*)owner->list;  // src: GUESS (medium)
         if (list) {
             if (index < 0x5C) {
                 unsigned long long count = ((Struct_140728410_list_el*)list)[(size_t)index].unk10;  // src: GUESS (low)

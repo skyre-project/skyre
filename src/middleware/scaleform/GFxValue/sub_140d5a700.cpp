@@ -12,7 +12,7 @@ struct Struct_140d5a700_p {
     unsigned long long unk10;           // 10
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
+    void* pmd;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
     unsigned long long unk38;           // 38
@@ -36,7 +36,7 @@ extern "C" void* sub_140d5a700(void* self, void* pmd /* src: GUESS (medium) */) 
     p->unk10 = 0;
     p->unk18 = 0x40000;
     p->unk00 = vtbl_141a2bab8;
-    p->unk20 = pmd;
+    p->pmd = pmd;
     p->unk28 = 0;
     p->unk30 = 0;
     _ReadWriteBarrier();

@@ -14,7 +14,7 @@ namespace {
 struct Struct_140ce8100_rec {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ce8100_rec) == 0x10, "Struct_140ce8100_rec layout");
 }
@@ -65,7 +65,7 @@ extern "C" void* sub_140ce8100(Struct_140ce8100_rec* rec /* src: GUESS (medium) 
         BSString_Set_0d710(out, text, 0);
     }
     BSString_Append_497e0(out, str_Dot);
-    const char* name = rec->unk08;  // src: GUESS (high)
+    const char* name = rec->name;  // src: GUESS (high)
     if (!name) name = str_Empty_19;
     return BSString_Append_497e0(out, name);
 }

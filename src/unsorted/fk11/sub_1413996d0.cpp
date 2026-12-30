@@ -39,7 +39,7 @@ struct Struct_1413996d0_arr {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
+    unsigned long long count;           // 18  src: GUESS (low)
     unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
 };
 static_assert(sizeof(Struct_1413996d0_arr) == 0x28, "Struct_1413996d0_arr layout");
@@ -72,7 +72,7 @@ extern "C" void sub_1413996d0(Struct_1413996d0_a1* owner /* src: GUESS (low) */,
     Struct_1413996d0_arr* arr = (Struct_1413996d0_arr*)&owner->unk1360;
     char* begin = (char*)arr->unk00;
     char* end = (char*)arr->unk08;
-    uint64_t count = arr->unk18;
+    uint64_t count = arr->count;
 
     char* searchEnd;
     if (begin == end) {
@@ -94,7 +94,7 @@ extern "C" void sub_1413996d0(Struct_1413996d0_a1* owner /* src: GUESS (low) */,
 
     if (begin != end) {
         char* base = begin;
-        if (arr->unk18 == 0) {
+        if (arr->count == 0) {
             base = (char*)&arr->unk20;
         }
         Struct_1413996d0_pos* pos = (Struct_1413996d0_pos*)(begin + ((cur - base) & ~static_cast<intptr_t>(0x1F)));
@@ -114,7 +114,7 @@ extern "C" void sub_1413996d0(Struct_1413996d0_a1* owner /* src: GUESS (low) */,
 
         char* newEnd = (char*)arr->unk08 - 0x20;
         arr->unk08 = newEnd;
-        arr->unk18 = (newEnd - (char*)arr->unk00) >> 5;
+        arr->count = (newEnd - (char*)arr->unk00) >> 5;
     } else {
         FixedVector_erase_9bae0(arr, cur, cur + 0x20);
     }

@@ -9,7 +9,7 @@ struct Struct_1411f2b50_lock {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x1C];
-    unsigned int unk28;                 // 28
+    unsigned int tid;                 // 28  src: GUESS (low)
     int unk2C;                          // 2C
 };
 static_assert(sizeof(Struct_1411f2b50_lock) == 0x30, "Struct_1411f2b50_lock layout");
@@ -22,7 +22,7 @@ extern "C" bool sub_1411f2b50(Struct_1411f2b50_lock* lock /* src: GUESS (medium)
     _mm_lfence();
     bool acquired;  // src: GUESS (high)
     // +0x28 holds the owner thread id, +0x2C the recursion count
-    if (lock->unk28 == tid) {
+    if (lock->tid == tid) {
         _InterlockedIncrement((volatile long*)&lock->unk2C);
         acquired = true;
     } else {
@@ -30,14 +30,14 @@ extern "C" bool sub_1411f2b50(Struct_1411f2b50_lock* lock /* src: GUESS (medium)
         acquired = (prev == 0);
         if (prev)
             return acquired;  // src: GUESS (low)
-        lock->unk28 = tid;
+        lock->tid = tid;
         _mm_sfence();
     }
     PathingTaskData_AppendEntry(&lock->unk08, arg);
     _mm_lfence();
-    if (lock->unk28 == GetCurrentThreadId()) {
+    if (lock->tid == GetCurrentThreadId()) {
         if ((long)lock->unk2C == 1) {
-            lock->unk28 = 0;
+            lock->tid = 0;
             _mm_mfence();
             _InterlockedCompareExchange((volatile long*)&lock->unk2C, 0, 1);
         } else {

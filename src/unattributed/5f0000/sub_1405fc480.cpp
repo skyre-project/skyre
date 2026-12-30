@@ -7,13 +7,13 @@ namespace {
 // Struct_1405fc480_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fc480_holder {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ctrlBlock;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fc480_holder) == 0x10, "Struct_1405fc480_holder layout");
 }
 
 extern "C" void sub_1405fc480(Struct_1405fc480_holder* holder /* src: GUESS (medium) */) {
-    NiRefObject* ctrlBlock = (NiRefObject*)holder->unk08;  // src: GUESS (high) shared-ptr control block at holder+8
+    NiRefObject* ctrlBlock = (NiRefObject*)holder->ctrlBlock;  // src: GUESS (high) shared-ptr control block at holder+8
     if (ctrlBlock) {
         // strong count at +8; last strong ref disposes the managed object
         long strongAfter = _InterlockedExchangeAdd((volatile long*)&ctrlBlock->_refCount, -1);  // src: GUESS (high)

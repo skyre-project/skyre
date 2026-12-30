@@ -6,7 +6,7 @@ namespace {
 // Struct_14014b390_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014b390_a1 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;                 // 68
+    unsigned int itemFlags;                 // 68  src: GUESS (low)
     unsigned char _pad_6C[0xC];
     unsigned int unk78;                 // 78
     unsigned char _pad_7C[0x5C];
@@ -42,7 +42,7 @@ extern "C" bool sub_14014b390(Struct_14014b390_a1* object /* src: GUESS (low) */
         }
         unsigned int unk68 = filter->unk68;
         if (unk68) {
-            unsigned int itemFlags = object->unk68;
+            unsigned int itemFlags = object->itemFlags;
             if (matchAny) {
                 if (!((itemFlags & unk68) != 0))
                     return false;
@@ -51,7 +51,7 @@ extern "C" bool sub_14014b390(Struct_14014b390_a1* object /* src: GUESS (low) */
                     return false;
             }
         }
-        if (requiredFlags && ((unsigned int)requiredFlags & object->unk68) == (unsigned int)requiredFlags)
+        if (requiredFlags && ((unsigned int)requiredFlags & object->itemFlags) == (unsigned int)requiredFlags)
             return false;
         unsigned int unk78 = filter->unk78;
         if (unk78 != 0xFFFFFFFFu && object->unk78 != unk78)

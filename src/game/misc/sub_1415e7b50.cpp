@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_1415e7b50_dst) == 0x1C, "Struct_1415e7b50_dst layout
 
 // Struct_1415e7b50_src: the four 32-bit words read from the source block; src: SHAPE (unk<offset>)
 struct Struct_1415e7b50_src {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int packedX;                 // 00  src: GUESS (low)
+    unsigned int packedY;                 // 04  src: GUESS (low)
+    unsigned int packedZ;                 // 08  src: GUESS (low)
+    unsigned int packedW;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e7b50_src) == 0x10, "Struct_1415e7b50_src layout");
 }
@@ -27,10 +27,10 @@ static_assert(sizeof(Struct_1415e7b50_src) == 0x10, "Struct_1415e7b50_src layout
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415e7b50(Struct_1415e7b50_dst* dst /* src: GUESS (confidence: low) */,
                               const Struct_1415e7b50_src* src /* src: GUESS (confidence: low) */) {
-    const unsigned int packedX = src->unk00;
-    const unsigned int packedY = src->unk04;
-    const unsigned int packedZ = src->unk08;
-    const unsigned int packedW = src->unk0C;
+    const unsigned int packedX = src->packedX;
+    const unsigned int packedY = src->packedY;
+    const unsigned int packedZ = src->packedZ;
+    const unsigned int packedW = src->packedW;
     dst->left = packedX;
     dst->top = packedY;
     dst->right = packedZ;

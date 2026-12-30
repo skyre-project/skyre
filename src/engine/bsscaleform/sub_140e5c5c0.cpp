@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140e5c5c0_cur_chunk) == 0x10, "Struct_140e5c5c0_cur_
 namespace {
 // Struct_140e5c5c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5c5c0_node {
-    unsigned long long unk00;           // 00
+    unsigned long long index;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -61,9 +61,9 @@ namespace {
 // Struct_140e5c5c0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5c5c0_container {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long entries;                    // 10  src: GUESS (low)
     long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long capacity;                    // 20  src: GUESS (low)
     long long unk28;                    // 28
 };
 static_assert(sizeof(Struct_140e5c5c0_container) == 0x30, "Struct_140e5c5c0_container layout");
@@ -102,7 +102,7 @@ extern "C" void sub_140e5c5c0(Struct_140e5c5c0_container* container /* src: GUES
             uint64_t probe = 0;  // src: GUESS (medium)
             if (entry_count) {
                 uint64_t src_entries = src->unk10;  // src: GUESS (medium)
-                Struct_140e5c5c0_probe_ptr* probe_ptr = (Struct_140e5c5c0_probe_ptr*)container->unk10;  // src: GUESS (medium)
+                Struct_140e5c5c0_probe_ptr* probe_ptr = (Struct_140e5c5c0_probe_ptr*)container->entries;  // src: GUESS (medium)
                 uint64_t match_base = (uint64_t)probe_ptr;  // src: GUESS (medium)
                 uint64_t key_lo = *(uint64_t*)(src_entries + item_off);  // src: GUESS (medium)
                 while (*(uint64_t*)probe_ptr != key_lo || probe_ptr->unk08 != *(uint32_t*)(src_entries + item_off + 8)) {
@@ -117,17 +117,17 @@ extern "C" void sub_140e5c5c0(Struct_140e5c5c0_container* container /* src: GUES
         grow_and_append: {
             uint64_t count_now = container->unk18;  // src: GUESS (medium)
             uint64_t src_base = src->unk10;  // src: GUESS (medium)
-            uint64_t cap = container->unk20;  // src: GUESS (medium)
+            uint64_t cap = container->capacity;  // src: GUESS (medium)
             uint64_t new_count = count_now + 1;  // src: GUESS (medium)
             if (new_count >= count_now) {
                 if (new_count >= cap) {
                     uint64_t grown_cap = new_count + (new_count >> 2);  // src: GUESS (medium)
-                    sub_140deb1c0(&container->unk10, &container->unk10, grown_cap);
+                    sub_140deb1c0(&container->entries, &container->entries, grown_cap);
                 }
             } else if (new_count < (cap >> 1)) {
-                sub_140deb1c0(&container->unk10, &container->unk10, new_count);
+                sub_140deb1c0(&container->entries, &container->entries, new_count);
             }
-            uint64_t entries = container->unk10;  // src: GUESS (medium)
+            uint64_t entries = container->entries;  // src: GUESS (medium)
             uint64_t scaled_idx = 3 * new_count;  // src: GUESS (medium)
             container->unk18 = new_count;
             _mm_storeu_ps((float*)(entries + 8 * scaled_idx - 0x18), _mm_loadu_ps((const float*)(src_base + item_off)));
@@ -186,10 +186,10 @@ extern "C" void sub_140e5c5c0(Struct_140e5c5c0_container* container /* src: GUES
             uint64_t bucket = map_entries->unk08 & hash;  // src: GUESS (medium)
             int64_t idx = bucket;  // src: GUESS (medium)
             Struct_140e5c5c0_node* node = (Struct_140e5c5c0_node*)((uint64_t)map_entries + 0x10 + (bucket << 5));  // src: GUESS (medium)
-            if (node->unk00 == 0xFFFFFFFFFFFFFFFEULL || node->unk08 != bucket)
+            if (node->index == 0xFFFFFFFFFFFFFFFEULL || node->unk08 != bucket)
                 goto insert_new;
             while (node->unk08 != bucket || node->unk10 != *(uint64_t*)ent) {
-                idx = node->unk00;
+                idx = node->index;
                 if (idx == -1)
                     goto insert_new;
                 node = (Struct_140e5c5c0_node*)((uint64_t)map_entries + 0x10 + ((uint64_t)idx << 5));

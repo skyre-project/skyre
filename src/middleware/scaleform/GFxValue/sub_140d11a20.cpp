@@ -4,7 +4,7 @@
 namespace {
 // Struct_140d11a20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d11a20_a1 {
-    char* unk00;                        // 00
+    char* name;                        // 00  src: GUESS (low)
     long long unk08;                    // 08
     unsigned char _pad_10[0x10];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
@@ -45,7 +45,7 @@ namespace {
 // Struct_140d11a20_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d11a20_a2 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* orig;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d11a20_a2) == 0x10, "Struct_140d11a20_a2 layout");
 }
@@ -59,11 +59,11 @@ extern "C" void sub_140d11a20(Struct_140d11a20_a1* savedRcx, Struct_140d11a20_a2
     Struct_140d11a20_a2* savedRdx = rdx;
     Struct_140d11a20_v4* unk00 = (Struct_140d11a20_v4*)*(char**)savedRdx->unk00;
     ++unk00->unk10;
-    Struct_140d11a20_v5* oldName = (Struct_140d11a20_v5*)savedRcx->unk00;
+    Struct_140d11a20_v5* oldName = (Struct_140d11a20_v5*)savedRcx->name;
     if (--oldName->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)oldName);
-    savedRcx->unk00 = (char*)unk00;
-    Struct_140d11a20_v7* orig = (Struct_140d11a20_v7*)savedRdx->unk08;
+    savedRcx->name = (char*)unk00;
+    Struct_140d11a20_v7* orig = (Struct_140d11a20_v7*)savedRdx->orig;
     GASFunctionRefBase_Assign(&savedRcx->unk08, (long long*)orig);
     GASValue_assign((unsigned char*)&savedRcx->unk20, (unsigned char*)&orig->unk18);
 }

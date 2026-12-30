@@ -55,7 +55,7 @@ namespace {
 // Struct_140a762e0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a762e0_elem {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* elemKey;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a762e0_elem) == 0xA0, "Struct_140a762e0_elem layout");
 }
@@ -66,7 +66,7 @@ struct Struct_140a762e0_v15 {
     unsigned char _pad_0[0x48];
     unsigned int unk48;  // 48
     unsigned char _pad_4C[0x4];
-    void* unk50;  // 50
+    void* elemName;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a762e0_v15) == 0x58, "Struct_140a762e0_v15 layout");
 }
@@ -80,7 +80,7 @@ struct Struct_140a762e0_v61 {
     unsigned int unk90;                 // 90
     unsigned char _pad_94[0x15];
     bool unkA9;                         // A9
-    bool unkAA;                         // AA
+    bool enabled;                         // AA  src: GUESS (low)
     unsigned char _pad_AB[0x5];
 };
 static_assert(sizeof(Struct_140a762e0_v61) == 0xB0, "Struct_140a762e0_v61 layout");
@@ -209,7 +209,7 @@ extern "C" void sub_140a762e0(
         if (arr->size > 0) {
             while (true) {
                 Struct_140a762e0_v15* element = (Struct_140a762e0_v15*)arr->data[index];
-                const char* elemName = (const char*)element->unk50;
+                const char* elemName = (const char*)element->elemName;
                 if (!elemName) elemName = fallback;
                 const char* refName = ((Struct_140a762e0_v12*)idCopy)->unk08;
                 const char* refNameText = refName ? refName : fallback;
@@ -259,7 +259,7 @@ extern "C" void sub_140a762e0(
                                         if (found) break;
                                     }
                                     existing->unk90 = sorted_idx;
-                                    existing->unkAA = enabled;
+                                    existing->enabled = enabled;
                                     existing->unkA9 = (uint8_t)enabled ^ 1;
                                 }
                             }
@@ -319,7 +319,7 @@ label_16:
     if (arr->size > 0) {
         while (true) {
             Struct_140a762e0_elem* elem = (Struct_140a762e0_elem*)arr->data[scanIndex];
-            const char* elemKey = (const char*)elem->unk98;
+            const char* elemKey = (const char*)elem->elemKey;
             const char* elemKeyText = elemKey ? elemKey : fallback;
             bool match;
             if (formatted) {

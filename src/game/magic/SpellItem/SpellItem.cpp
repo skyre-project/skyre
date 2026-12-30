@@ -91,7 +91,7 @@ namespace {
 // Struct_140155540_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140155540_record {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* recordData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140155540_record) == 0x18, "Struct_140155540_record layout");
 }
@@ -132,7 +132,7 @@ namespace {
 // Struct_140155540_skillData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140155540_skillData {
     Struct_140155540_record* effect;    // 00  // src: FO4_PDB (confidence: medium) (MagicItem::SkillUsageData::pEffect)
-    unsigned int unk08;                 // 08
+    unsigned int skillType;                 // 08  src: GUESS (low)
     float unk0C;                        // 0C
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
@@ -316,7 +316,7 @@ bool SpellItem::GetSkillUsageData(void* arData /* name src: FO4_PDB */) {
         if (!record)
             return false;
     }
-    EffectSetting* recordData = (EffectSetting*)record->unk10;  // src: GUESS (low)
+    EffectSetting* recordData = (EffectSetting*)record->recordData;  // src: GUESS (low)
     float magnitude = EffectItem_GetCost((char*)record, 0);  // src: GUESS (low)
     if (!this->IsAutoCalc()) {
         // non-auto-calc items cap the magnitude at the vfunc value
@@ -326,7 +326,7 @@ bool SpellItem::GetSkillUsageData(void* arData /* name src: FO4_PDB */) {
     }
     skillData->unk0C = magnitude * recordData->data.skillUsageMult;
     unsigned skillType = recordData->data.associatedSkill;  // src: GUESS (low)
-    skillData->unk08 = skillType;
+    skillData->skillType = skillType;
     unsigned tableIndex = recordData->data.archetype;  // src: GUESS (low)
     skillData->unk10 = (*(unsigned*)&((Struct_g_EffectSetting_InitItemImpl_data_el_2*)g_EffectSetting_InitItemImpl_data)[(size_t)(tableIndex * 3)].unk00 >> 7) & 1;
     return (skillType - 6) <= 0x11;

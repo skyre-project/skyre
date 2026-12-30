@@ -12,7 +12,7 @@ struct Struct_1415d0650_group {
     unsigned char _pad_0[0x60];
     BSStringRaw unk60;  // 60  its name
     unsigned char _pad_70[0x58];
-    msvc::Vector<msvc::String> unkC8;  // C8  its tags
+    msvc::Vector<msvc::String> tags;  // C8  its tags  src: GUESS (low)
     unsigned char _pad_E0[0x18];
 };
 static_assert(sizeof(Struct_1415d0650_group) == 0xF8, "Struct_1415d0650_group layout");
@@ -35,11 +35,11 @@ __forceinline bool HasTag(const msvc::Vector<msvc::String>& tags, const char* ta
 }
 
 __forceinline void AddTag(Struct_1415d0650_group* group, const char* tag) {
-    if (!tag || !tag[0] || HasTag(group->unkC8, tag))
+    if (!tag || !tag[0] || HasTag(group->tags, tag))
         return;
     msvc::String copy;  // src: GUESS (high)
     msvc::ConstructString(&copy, tag);
-    msvc::Vector<msvc::String>& tags = group->unkC8;
+    msvc::Vector<msvc::String>& tags = group->tags;
     if (tags.endOfBlock == tags.last) {
         std_vector_std_string_Emplace_reallocate_0e5e0(&tags, tags.last, &copy);
     } else {

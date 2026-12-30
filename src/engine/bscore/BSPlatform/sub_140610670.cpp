@@ -7,7 +7,7 @@ namespace {
 // Struct_140610670_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140610670_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entryName;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x30];
 };
 static_assert(sizeof(Struct_140610670_entry) == 0x40, "Struct_140610670_entry layout");
@@ -95,7 +95,7 @@ extern "C" char sub_140610670(void* ctx /* src: GUESS (low) */, Struct_140610670
             BSString_Set_0d710(&s3a, key2, 0);
 
             const char* entryName = str_Empty_19;  // src: GUESS (medium)
-            if (entry->unk08) entryName = entry->unk08;
+            if (entry->entryName) entryName = entry->entryName;
             const char* queryName = str_Empty_19;  // src: GUESS (medium)
             if (String1) queryName = String1;
             bool namesEqual;  // src: GUESS (medium)

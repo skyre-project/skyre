@@ -138,8 +138,8 @@ static_assert(sizeof(Struct_14071edf0_unk3B8Obj2) == 0x10, "Struct_14071edf0_unk
 namespace {
 // Struct_14071edf0_soundInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14071edf0_soundInfo {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* name;                        // 00  src: GUESS (low)
+    unsigned short nameLength;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
@@ -735,11 +735,11 @@ void HighProcessData::StartSpeech(void* soundInfo__p, Actor* actor /* src: GUESS
             actor->boolBits &= ~0x20000000u;
         long long topicField28 = soundInfo->unk28;  // src: GUESS (low)
         TESForm* topicField20 = (TESForm*)soundInfo->unk20;  // src: GUESS (low) [retyped topicField20 -> TESForm: GUESS (confidence: low), read off the code]
-        unsigned short nameLen = soundInfo->unk08;  // src: GUESS (medium)
+        unsigned short nameLen = soundInfo->nameLength;  // src: GUESS (medium)
         unsigned long long nameLength;  // src: GUESS (medium)
         if (nameLen == 0xFFFF) {
             // Length not stored inline; measure the string.
-            char* nameStr = (char*)soundInfo->unk00;  // src: GUESS (medium)
+            char* nameStr = (char*)soundInfo->name;  // src: GUESS (medium)
             nameLength = 0xFFFFFFFFFFFFFFFFull;
             do
                 ++nameLength;

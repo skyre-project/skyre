@@ -62,7 +62,7 @@ namespace {
 // Struct_140c7ab10_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7ab10_v18 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int idxA;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7ab10_v18) == 0x1C, "Struct_140c7ab10_v18 layout");
 }
@@ -84,7 +84,7 @@ struct Struct_140c7ab10_v12 {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* childShape;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7ab10_v12) == 0x38, "Struct_140c7ab10_v12 layout");
 }
@@ -140,7 +140,7 @@ extern "C" void* sub_140c7ab10(void** a1, hkpCdBody* a2, char** a3, hkpCollision
             t->unk08 = &c2->unk10;
         }
         bool z = (a1[4] == 0);
-        Struct_140c7ab10_v18* childShape = (Struct_140c7ab10_v18*)bodyShape->unk30;
+        Struct_140c7ab10_v18* childShape = (Struct_140c7ab10_v18*)bodyShape->childShape;
         f.ref.p = childShape;
         f.ref.state = 0;
         if (z) {
@@ -148,7 +148,7 @@ extern "C" void* sub_140c7ab10(void** a1, hkpCdBody* a2, char** a3, hkpCollision
             char* typeTable = (char*)&v19->agent2TypesPred[0];
             if (!a4->createPredictiveAgents)
                 typeTable = (char*)&v19->agent2Types[0];
-            int idxA = childShape->unk18;
+            int idxA = childShape->idxA;
             int idxB = ((Struct_140c7ab10_a3*)(*a3))->unk18;
             unsigned char code = *(unsigned char*)(typeTable + ((long long)idxA << 5) + idxB);
             void* fn = ((Struct_140c7ab10_v19_el*)&v19->agent2Func)[(long long)code].unk00;

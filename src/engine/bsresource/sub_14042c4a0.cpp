@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_14042c4a0_elem) == 0x14, "Struct_14042c4a0_elem layo
 namespace {
 // Struct_14042c4a0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042c4a0_arr {
-    long long unk00;  // 00
+    long long elemBase;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -25,7 +25,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void BSFixedString_Release(void*);  // 140eb1100: BSFixedString::Release
 extern "C" void sub_14042c4a0(Struct_14042c4a0_arr* arr /* src: GUESS (medium) */, unsigned char destroy /* src: GUESS (medium) */) {
-    long long elemBase = arr->unk00;  // src: GUESS (medium) -- element storage pointer, advanced per element
+    long long elemBase = arr->elemBase;  // src: GUESS (medium) -- element storage pointer, advanced per element
     if (elemBase != 0) {
         if (arr->unk10 != 0) {
             Struct_14042c4a0_elem* elem = (Struct_14042c4a0_elem*)(elemBase + 0x10);  // src: GUESS (medium) -- element at +0x10 within the 0x38 slot

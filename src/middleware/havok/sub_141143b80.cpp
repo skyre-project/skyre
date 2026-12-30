@@ -29,7 +29,7 @@ struct Struct_141143b80_a1 {
     unsigned char _pad_0[0x20];
     int unk20;  // 20
     unsigned char _pad_24[0xDC];
-    void* unk100;  // 100
+    void* hull;  // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141143b80_a1) == 0x108, "Struct_141143b80_a1 layout");
 }
@@ -70,26 +70,26 @@ extern "C" char sub_141143b80(Struct_141143b80_a1* mesh /* src: GUESS (medium) *
     hkMemoryAllocator* obj = tv->heap;
     Struct_141143b80_v3* hullObj = (Struct_141143b80_v3*)obj->blockAlloc(0x28);
     hullObj->unk08 = 0x28;
-    mesh->unk100 = hkgpConvexHull_ctor(hullObj);
+    mesh->hull = hkgpConvexHull_ctor(hullObj);
 
     posData = 0;
     posCount = 0;
     bufCap = 0x80000000;
     hkgpMesh_fetchPositions_404e0((char*)mesh, &posData);
-    hkgpConvexHull_build_f1100(mesh->unk100, posData, posCount, config);
+    hkgpConvexHull_build_f1100(mesh->hull, posData, posCount, config);
 
-    if (hkgpConvexHull_getDimensions((char*)mesh->unk100) == 3) {
+    if (hkgpConvexHull_getDimensions((char*)mesh->hull) == 3) {
         posCount = 0;
         if (bufCap >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree((void*)posData, 0x10 * bufCap);
         return 1;
     }
 
-    void** oldHull = (void**)mesh->unk100;
+    void** oldHull = (void**)mesh->hull;
     if (oldHull)
         (*(void (**)(void*, int))(*oldHull))(oldHull, 1);
     int pendingCap = bufCap;
-    mesh->unk100 = 0;
+    mesh->hull = 0;
     posCount = 0;
     if (pendingCap >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree((void*)posData, 0x10 * pendingCap);

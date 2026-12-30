@@ -12,7 +12,7 @@ namespace {
 struct Struct_140446460_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_140446460_entry* unk10;  // 10
+    Struct_140446460_entry* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140446460_entry) == 0x18, "Struct_140446460_entry layout");
 }
@@ -25,8 +25,8 @@ struct Struct_140446460_visitCtx {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    void* buckets;                        // 28  src: GUESS (low)
+    unsigned int rangeY;                 // 30  src: GUESS (low)
     unsigned int unk34;                 // 34
 };
 static_assert(sizeof(Struct_140446460_visitCtx) == 0x38, "Struct_140446460_visitCtx layout");
@@ -49,21 +49,21 @@ unsigned int BGSSkillPerkTreeNode::VisitNodeRecursive(Struct_140446460* visited_
     Struct_140446460_visitCtx* visitCtx = visited;  // src: GUESS (medium)
 
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);  // src: GUESS (low)
-    char* buckets = (char*)visitCtx->unk28;  // src: GUESS (low)
+    char* buckets = (char*)visitCtx->buckets;  // src: GUESS (low)
     if (buckets) {
         unsigned long long bucketIdx = hash & (visitCtx->unk0C - 1);
         Struct_140446460_entry* entry = &((Struct_140446460_entry*)buckets)[bucketIdx];  // src: GUESS (medium)
-        if (entry->unk10 != nullptr) {
+        if (entry->next != nullptr) {
             do {
                 if (entry->unk00 == this) return result;
-                entry = entry->unk10;
+                entry = entry->next;
             } while ((char*)entry != (char*)visitCtx->unk18);
         }
     }
 
     // Narrow the range fields in the visit context from this this's grid position.
     if (this->perk) {
-        unsigned int rangeY = visitCtx->unk30;  // src: GUESS (medium)
+        unsigned int rangeY = visitCtx->rangeY;  // src: GUESS (medium)
         if (rangeY == 0xFFFF || rangeY == this->perkGridY) {
             unsigned int rangeX = visitCtx->unk34;  // src: GUESS (medium)
             if (rangeX == 0xFFFF || this->perkGridX > rangeX) visitCtx->unk34 = this->perkGridX;

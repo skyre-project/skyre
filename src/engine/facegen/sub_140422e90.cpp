@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140422e90_entry) == 0x10, "Struct_140422e90_entry la
 namespace {
 // Struct_140422e90_containerA2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140422e90_containerA2 {
-    void* unk00;  // 00
+    void* secondIt;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140422e90_containerA2) == 0x18, "Struct_140422e90_containerA2 layout");
@@ -30,20 +30,20 @@ extern "C" void BSFaceGenKeyframeList_Insert(float time /* src: GUESS (low) */, 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140422e90(BSFaceGenKeyframeMultiple* self, Struct_140422e90_containerA2* containerA2 /* src: GUESS (low) */, Struct_140422e90_containerA2* containerA3 /* src: GUESS (low) */) {
-    if (!self || !containerA2->unk10)
+    if (!self || !containerA2->count)
         return 0;
     float savedTimer = self->timer;  // src: GUESS (medium)
     float blendTime = -savedTimer;  // src: GUESS (low)
     BSFaceGenKeyframeMultiple_SetTimer(self, 0.0f);
     char** it;  // src: GUESS (low)
-    if (containerA3->unk10)
-        it = (char**)containerA3->unk00;
+    if (containerA3->count)
+        it = (char**)containerA3->secondIt;
     else
         it = 0;
     // pass 1: accumulate entry times over containerA3 and notify each entry
     for (;;) {
-        unsigned count = containerA3->unk10;  // src: GUESS (low)
-        char** end = count ? (char**)containerA3->unk00 + count : 0;  // src: GUESS (low)
+        unsigned count = containerA3->count;  // src: GUESS (low)
+        char** end = count ? (char**)containerA3->secondIt + count : 0;  // src: GUESS (low)
         if (it == end)
             break;
         if (*it) {
@@ -54,15 +54,15 @@ extern "C" char sub_140422e90(BSFaceGenKeyframeMultiple* self, Struct_140422e90_
     }
     BSFaceGenKeyframeMultiple_SetTimer(self, savedTimer);
     char** secondIt;  // src: GUESS (low)
-    if (containerA2->unk10)
-        secondIt = (char**)containerA2->unk00;
+    if (containerA2->count)
+        secondIt = (char**)containerA2->secondIt;
     else
         secondIt = 0;
     float accumTime = self->timer;  // src: GUESS (low)
     // pass 2: accumulate over containerA2 and dispatch through each entry's keyframe vfuncs
     for (;;) {
-        unsigned count = containerA2->unk10;  // src: GUESS (low)
-        char** end2 = count ? (char**)containerA2->unk00 + count : 0;  // src: GUESS (low)
+        unsigned count = containerA2->count;  // src: GUESS (low)
+        char** end2 = count ? (char**)containerA2->secondIt + count : 0;  // src: GUESS (low)
         if (secondIt == end2)
             break;
         Struct_140422e90_entry* entry = (Struct_140422e90_entry*)*secondIt;  // src: GUESS (medium)

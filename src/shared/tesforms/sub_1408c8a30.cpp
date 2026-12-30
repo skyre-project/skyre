@@ -14,7 +14,7 @@ namespace {
 // Struct_1408c8a30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c8a30_self {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int formId;                 // 08  src: GUESS (low)
     float unk0C;                        // 0C
 };
 static_assert(sizeof(Struct_1408c8a30_self) == 0x10, "Struct_1408c8a30_self layout");
@@ -50,11 +50,11 @@ extern "C" unsigned int sub_1408c8a30(Struct_1408c8a30_self* holder /* src: GUES
         unsigned id = 0;  // src: GUESS (medium) id output of CreateRefHandle
         CreateRefHandle(&id, ref);
         unsigned formId = id;  // src: GUESS (medium) stored id
-        self->unk08 = formId;
+        self->formId = formId;
         return formId;  // src: GUESS (low)
     } else {
         unsigned formId = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) fallback id
-        self->unk08 = formId;
+        self->formId = formId;
         return formId;  // src: GUESS (low)
     }
 }

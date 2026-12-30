@@ -55,7 +55,7 @@ struct Struct_141249050_path {
     unsigned char _pad_0[0x8];
     Struct_141249050_nodes* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141249050_path) == 0x20, "Struct_141249050_path layout");
@@ -173,7 +173,7 @@ char VelocityObstacle__Utilities::BuildVOForMovingSphere(float baseValue /* src:
 float* VelocityObstacle__Utilities::OffsetEdgeList(void* path__p, float offset, clib::BSScrapArray<void>* outArr) {
     SKD_FN(141249050);
     Struct_141249050_path* path = (Struct_141249050_path*)path__p;
-    unsigned count = path->unk18;
+    unsigned count = path->count;
     {
         ScrapAllocFunctor func(((void*)outArr));
         BSTArrayBase_SetAllocSize(

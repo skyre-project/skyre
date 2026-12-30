@@ -13,7 +13,7 @@ namespace {
 // Struct_1403f6e60_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f6e60_owner {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f6e60_owner) == 0x30, "Struct_1403f6e60_owner layout");
 }
@@ -70,7 +70,7 @@ struct TrapTargetEntry {
 
 extern "C" TrapTargetEntry* sub_1403f6e60(Struct_1403f6e60_owner* owner /* src: GUESS (low) */, uint32_t* keyPtr /* src: GUESS (medium) */, u64 field18Init /* src: GUESS (medium) */, uint32_t flagBits /* src: GUESS (medium) */, bool* isNew /* src: GUESS (high) */) {
     // list head lives at owner+0x28
-    TrapTargetEntry* cur = (TrapTargetEntry*)owner->unk28;  // src: GUESS (medium) (list cursor during search)
+    TrapTargetEntry* cur = (TrapTargetEntry*)owner->next;  // src: GUESS (medium) (list cursor during search)
     if (cur) {
         uint32_t target = *keyPtr;  // src: GUESS (medium) (key value being searched for)
         do {
@@ -88,7 +88,7 @@ extern "C" TrapTargetEntry* sub_1403f6e60(Struct_1403f6e60_owner* owner /* src: 
 
     TrapTargetEntry* node = new TrapTargetEntry(keyPtr, field18Init);  // src: GUESS (medium) (newly allocated entry)
     node->flags |= flagBits;
-    node->next = (TrapTargetEntry*)owner->unk28;
-    owner->unk28 = node;
+    node->next = (TrapTargetEntry*)owner->next;
+    owner->next = node;
     return node;
 }

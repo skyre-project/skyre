@@ -26,7 +26,7 @@ struct Struct_1415f5fa0_target {
     unsigned char _pad_8[0xA0];
     float unkA8;  // A8
     unsigned char _pad_AC[0x2C];
-    void* unkD8;                        // D8
+    void* cached;                        // D8  src: GUESS (low)
     char unkE0;                         // E0
     unsigned char _pad_E1[0x7];
 };
@@ -86,9 +86,9 @@ extern "C" long long* sub_1415f5fa0(s64* out /* src: GUESS (medium) */) {
     Struct_1415f5fa0_target* target = (Struct_1415f5fa0_target*)(*out);  // src: GUESS (low)
     // +0xA8 float compared against a constant; reset when it differs
     if (target->unkA8 != kFloat_57) {
-        void* cached = target->unkD8;  // src: GUESS (low)
+        void* cached = target->cached;  // src: GUESS (low)
         if (cached) GRefCountNTSImpl_Release(cached);
-        target->unkD8 = 0;
+        target->cached = 0;
         target->unkA8 = 57.0f;
     }
     UI_Text3* target2 = (UI_Text3*)(*out);  // src: GUESS (low)

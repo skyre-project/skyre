@@ -10,10 +10,10 @@
 namespace {
 // Struct_1415de580_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415de580_hdr {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int outW;                          // 00  src: GUESS (low)
+    int outH;                          // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int outComp;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415de580_hdr) == 0x10, "Struct_1415de580_hdr layout");
 }
@@ -54,10 +54,10 @@ extern "C" long long sub_1415de580(Struct_1415d5db0* ctx /* src: GUESS (medium) 
                 Struct_1415de580_hdr* hdr = (Struct_1415de580_hdr*)work.ctx;  // src: GUESS (medium) (header with dimensions)
                 first = 0;
                 res = work.out;
-                *outW = hdr->unk00;
-                *outH = hdr->unk04;
+                *outW = hdr->outW;
+                *outH = hdr->outH;
                 if (outComp)
-                    *outComp = hdr->unk0C;
+                    *outComp = hdr->outComp;
             } else {
                 first = work.out;
             }

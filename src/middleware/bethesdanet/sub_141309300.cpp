@@ -15,7 +15,7 @@ namespace {
 // Struct_141309300_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141309300_ptr {
     unsigned char _pad_0[0x7F0];
-    int unk7F0;  // 7F0
+    int state;  // 7F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141309300_ptr) == 0x7F4, "Struct_141309300_ptr layout");
 }
@@ -38,5 +38,5 @@ extern "C" void sub_141309300(Struct_141309300_a1* self /* src: GUESS (medium) *
     if (g.p) ((void (*)(void*))bnet_SharedMutex_lock)(g.p);
     Struct_141309300_ptr* ptr = (Struct_141309300_ptr*)self->unk20;
     FixedString_assign_080c0(ptr, text);
-    ptr->unk7F0 = state;
+    ptr->state = state;
 }

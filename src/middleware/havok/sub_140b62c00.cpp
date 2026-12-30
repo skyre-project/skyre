@@ -32,7 +32,7 @@ namespace {
 // Struct_140b62c00_pivotElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b62c00_pivotElem {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int pivot;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b62c00_pivotElem) == 0x28, "Struct_140b62c00_pivotElem layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140b62c00(char** details /* src: GUESS (low) */, int startId
         int i = low;
         Struct_140b62c00_pivotElem* pivotElem = (Struct_140b62c00_pivotElem*)details[(low + (int)high64) >> 1];
         do {
-            uint32_t pivot = pivotElem->unk24;
+            uint32_t pivot = pivotElem->pivot;
             if (*(uint32_t*)&((Struct_140b62c00_i64*)details[i64])->unk24 < pivot) {
                 Struct_140b62c00_nextElem* nextElem;
                 do {

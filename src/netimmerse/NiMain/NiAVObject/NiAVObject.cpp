@@ -169,7 +169,7 @@ namespace {
 // Struct_141051e40_refPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141051e40_refPtr {
     unsigned char _pad_0[0x4C];
-    int unk4C;                          // 4C
+    int refFlags;                          // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141051e40_refPtr) == 0x50, "Struct_141051e40_refPtr layout");
 }
@@ -289,7 +289,7 @@ namespace {
 // Struct_1402d55d0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d55d0_tlsBlock {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;                // 768
+    unsigned int tls;                // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_1402d55d0_tlsBlock) == 0x770, "Struct_1402d55d0_tlsBlock layout");
@@ -309,7 +309,7 @@ namespace {
 // Struct_1406b8cb0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8cb0_root {
     unsigned char _pad_0[0x8];
-    Struct_1406b8cb0_root* unk08;       // 08
+    Struct_1406b8cb0_root* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8cb0_root) == 0x10, "Struct_1406b8cb0_root layout");
 }
@@ -372,9 +372,9 @@ namespace {
 // Struct_1402241a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402241a0_node {
     unsigned char _pad_0[0x118];
-    void* unk118;                       // 118
+    void* children;                       // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;              // 122
+    unsigned short childCount;              // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402241a0_node) == 0x128, "Struct_1402241a0_node layout");
@@ -817,18 +817,18 @@ void* NiAVObject::FindMultiTargetControllerRecursive() {
     if (found == nullptr) {
         // vt[3] (AsNode slot) yields the child container; it is not typed here
         Struct_1402241a0_node* node = (Struct_1402241a0_node*)this->AsNode();  // src: GUESS (medium)
-        if (node != nullptr && node->unk122 != 0) {
+        if (node != nullptr && node->childCount != 0) {
             unsigned int index = 0;  // src: GUESS (medium)
             do {
                 if (found != nullptr) {
                     return found;  // src: GUESS (low)
                 }
-                void** children = (void**)node->unk118;  // src: GUESS (medium)
+                void** children = (void**)node->children;  // src: GUESS (medium)
                 if (children[index] != nullptr) {
                     found = (NiMultiTargetTransformController*)FindFirstNiTimeControllerRecurse((NiAVObject*)children[index]);  // src: GUESS (low)
                 }
                 index++;
-            } while (index < node->unk122);
+            } while (index < node->childCount);
         }
     }
     return found;  // src: GUESS (low)
@@ -888,17 +888,17 @@ int NiAVObject::QueueParticleUpdate() {
     BSRecursiveLock_Lock((unsigned*)&g_ProcessDeferredDispatch_lock, 0);
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1402d55d0_tlsBlock* tlsBlock = (Struct_1402d55d0_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) (per-thread block from TLS index)
-    unsigned savedTls = tlsBlock->unk768;  // src: GUESS (low) (per-thread guard word)
-    tlsBlock->unk768 = savedTls;
+    unsigned savedTls = tlsBlock->tls;  // src: GUESS (low) (per-thread guard word)
+    tlsBlock->tls = savedTls;
     unsigned count = g_ClearFormCaches_BSTArrayBase;  // src: GUESS (medium) (array element count)
     unsigned result = 0;  // src: GUESS (low) (return value, becomes thread id / result)
     if (count < 0xC8) {
         if (this) {
             _InterlockedIncrement((volatile long*)&this->_refCount);
-            savedTls = tlsBlock->unk768;
+            savedTls = tlsBlock->tls;
             count = g_ClearFormCaches_BSTArrayBase;
         }
-        tlsBlock->unk768 = savedTls;
+        tlsBlock->tls = savedTls;
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) (index of this in array, or -1)
         unsigned idx = 0;  // src: GUESS (medium) (scan index)
         if (count) {
@@ -1086,7 +1086,7 @@ unsigned long long NiAVObject::FindCollisionObjectByLayer(unsigned int* query /*
     unsigned long long ret = found;  // src: GUESS (medium) -- return value, updated by the recursion
     Struct_1402241a0_node* parent = (Struct_1402241a0_node*)(char *)this->AsNode();  // src: GUESS (low) -- child container
     if (parent) {
-        unsigned short childCount = parent->unk122;  // src: GUESS (high) -- count word
+        unsigned short childCount = parent->childCount;  // src: GUESS (high) -- count word
         if (childCount) {
             unsigned int idx = 0;  // src: GUESS (high) -- loop index
             do {
@@ -1094,7 +1094,7 @@ unsigned long long NiAVObject::FindCollisionObjectByLayer(unsigned int* query /*
                     ret = found;
                     break;
                 }
-                NiAVObject* child = (NiAVObject*)((char**)parent->unk118)[(size_t)idx];  // src: GUESS (medium) -- current child node
+                NiAVObject* child = (NiAVObject*)((char**)parent->children)[(size_t)idx];  // src: GUESS (medium) -- current child node
                 ret = child->FindCollisionObjectByLayer(query);
                 found = ret;
                 idx++;
@@ -1223,14 +1223,14 @@ unsigned long long NiAVObject::ClearNodeFlagRecursive(void* ctx /* src: GUESS (l
   }
   Struct_1402241a0_node* node = (Struct_1402241a0_node*)this->AsNode();  // src: GUESS (low)
   if (node != 0) {
-    unsigned short n = node->unk122;  // src: GUESS (low)
+    unsigned short n = node->childCount;  // src: GUESS (low)
     if (n != 0) {
       unsigned int i = 0;
       unsigned long long off = 0;
       do {
         // stop walking once a child reports 1
         if ((unsigned int)ret == 1) return ret;
-        NiAVObject* child = (NiAVObject*)*(void**)((char*)node->unk118 + off);  // src: GUESS (low)
+        NiAVObject* child = (NiAVObject*)*(void**)((char*)node->children + off);  // src: GUESS (low)
         ret = ::ClearNodeFlagRecursive_b8be0((char*)child, ctx);
         off += 8;
         ++i;
@@ -1261,7 +1261,7 @@ unsigned int NiAVObject::SetHavokBodyNamesRecursive(void* ctx /* src: GUESS (low
               matched = true;
               break;
             }
-            root = root->unk08;
+            root = root->next;
             if (!root)
               break;
           }
@@ -1766,7 +1766,7 @@ void NiAVObject::ApplyCollisionFlagRecursive(unsigned char flag /* src: GUESS (l
       Struct_141051e40_refPtr* refPtr = (Struct_141051e40_refPtr*)*(unsigned long long*)&obj->referencedObject;  // src: GUESS (medium)
       int refFlags = 0;  // src: GUESS (medium)
       if (refPtr && (unsigned long long)refPtr != 0xFFFFFFFFFFFFFFE0ULL)
-        refFlags = refPtr->unk4C;
+        refFlags = refPtr->refFlags;
       int kind = refFlags & 0x7F;  // src: GUESS (low)
       if (kind == 8 || (unsigned int)(kind - 0x20) <= 1)
         bhkWorldObject_EnableCollision((Node1402fa190*)obj, flag);

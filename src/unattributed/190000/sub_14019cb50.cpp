@@ -26,7 +26,7 @@ struct Struct_14019cb50_node {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019cb50_node) == 0x18, "Struct_14019cb50_node layout");
 }
@@ -42,7 +42,7 @@ extern "C" unsigned char sub_14019cb50(clib::BSTScatterTable* self, int* key /* 
         Struct_14019cb50_node* node = (Struct_14019cb50_node*)&((Struct_Holder_cap_el*)buckets)[bucketIdx];  // src: GUESS (medium) first entry of the chain
         if (((Struct_Holder_cap_el*)buckets)[bucketIdx].unk10 != 0) {
             while (node->unk00 != *key) {
-                node = (Struct_14019cb50_node*)node->unk10;
+                node = (Struct_14019cb50_node*)node->next;
                 if (&node->unk00 == (int*)self->sentinel) return 0;  // reached end of chain without a match
             }
             void** oldValue = (void**)out->unk00;  // src: GUESS (medium) previously held refcounted object

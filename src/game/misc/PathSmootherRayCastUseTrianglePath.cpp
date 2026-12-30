@@ -98,7 +98,7 @@ struct Struct_14120ac40_table {
     unsigned int unk0C;                 // 0C
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* buckets;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120ac40_table) == 0x28, "Struct_14120ac40_table layout");
 }
@@ -168,7 +168,7 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     } else {
         buckets = 0;
     }
-    table->unk20 = buckets;
+    table->buckets = buckets;
     if (capacityNeeded && buckets) {
         int remaining = table->unk04;  // src: GUESS (medium) buckets left to clear
         if (remaining) {

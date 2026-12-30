@@ -9,7 +9,7 @@ struct Struct_141225c40_self {
     unsigned char _pad_0[0x30];
     void* unk30;  // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_141225c40_self) == 0x48, "Struct_141225c40_self layout");
@@ -32,7 +32,7 @@ struct ScrapTmp {
 
 extern "C" void sub_141225c40(void* owner /* src: GUESS (low) */, void* context /* src: GUESS (low) */) {
     Struct_141225c40_self* self = (Struct_141225c40_self*)owner;  // src: GUESS (medium) object the function works on
-    unsigned int count = self->unk40;  // src: GUESS (medium) element count at +0x40
+    unsigned int count = self->count;  // src: GUESS (medium) element count at +0x40
     if (count) {
         // ONE BSScrapArray (retail SP-0x30): {ScrapHeap, data, capacity} hdr +0, size block tmp +0x18 (retail passes
         // array+0x18 to 0970/09f0/0ca0); they were separate locals

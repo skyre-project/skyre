@@ -14,7 +14,7 @@ namespace {
 struct Struct_14048d100_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048d100_node) == 0x18, "Struct_14048d100_node layout");
 }
@@ -46,11 +46,11 @@ after_init:
     if (BSTCreateFactoryManager_Create_static_ptr) {
         unsigned long long bucketIdx /* src: GUESS (medium) */ = (unsigned long long)bucketHash & (unsigned)(*(unsigned*)BSTCreateFactoryManager_Create_static_qword - 1);
         Struct_14048d100_node* node /* src: GUESS (medium) */ = &((Struct_14048d100_node*)BSTCreateFactoryManager_Create_static_ptr)[bucketIdx];
-        if (node->unk10) {
+        if (node->next) {
             unsigned long long key /* src: GUESS (medium) */ = *keyPtr;
             Opaque_14048d100_bucketEnd* bucketEnd /* src: GUESS (medium) */ = (Opaque_14048d100_bucketEnd*)BSTCreateFactoryManager_Create_static_pScatterEntry;
             while (node->unk00 != key) {
-                node = (Struct_14048d100_node*)node->unk10;
+                node = (Struct_14048d100_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)bucketEnd) return nullptr;
             }
             IBSTCreator* obj /* src: GUESS (medium) */ = (IBSTCreator*)node->unk08;

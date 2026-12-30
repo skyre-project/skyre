@@ -15,7 +15,7 @@ namespace {
 struct Struct_140853180_n {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_140853180_n* unk10;  // 10
+    Struct_140853180_n* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140853180_n) == 0x18, "Struct_140853180_n layout");
 }
@@ -43,10 +43,10 @@ void CombatManager::AddLocalActor(TESObjectREFR* obj /* src: GUESS (medium) */) 
     BSCRC32_CRC_4Bytes(&hash, id);
     if (tbl->unk28 != nullptr) {
         Struct_140853180_n* n = &((Struct_140853180_n*)tbl->unk28)[(unsigned long long)((tbl->unk0C - 1) & hash)];  // src: GUESS (medium)
-        if (n->unk10 != nullptr) {
+        if (n->next != nullptr) {
             do {
                 if (n->unk00 == id) return;
-                n = n->unk10;
+                n = n->next;
             } while ((char*)n != (char*)tbl->unk18);
         }
     }

@@ -38,11 +38,11 @@ struct Struct_1405a46b0_a1 {
     int unk4734;                        // 4734
     unsigned char _pad_4738[0xC];
     int unk4744;                        // 4744
-    int unk4748;                        // 4748
+    int ncomp;                        // 4748  src: GUESS (low)
     int unk474C;                        // 474C
     unsigned char _pad_4750[0xC];
     int unk475C;                        // 475C
-    int unk4760;                        // 4760
+    int todo;                        // 4760  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405a46b0_a1) == 0x4764, "Struct_1405a46b0_a1 layout");
 }
@@ -86,8 +86,8 @@ extern "C" int sub_1405a46b0(Struct_1405a46b0_a1* decoder /* src: GUESS (medium)
     int32_t todo = rst_interval ? rst_interval : 0x7FFFFFFF;
     decoder->unk4744 = 0;
     bool is_prog = (decoder->unk4730 != 0);
-    int32_t ncomp = decoder->unk4748;
-    decoder->unk4760 = todo;
+    int32_t ncomp = decoder->ncomp;
+    decoder->todo = todo;
 
     if (!is_prog) {
         if (ncomp == 1) {
@@ -114,7 +114,7 @@ extern "C" int sub_1405a46b0(Struct_1405a46b0_a1* decoder /* src: GUESS (medium)
                     uint32_t stride = comp->stride;
                     uint8_t* dst = comp->out_buf + (int64_t)(int32_t)((stride * j) << 3) + (int64_t)x_off;
                     (*(void(__fastcall**)(uint8_t*, uint32_t, int16_t*))((Struct_1405a46b0_a1_2*)decoder)->unk4768)(dst, stride, block);
-                    if (--decoder->unk4760 <= 0) {
+                    if (--decoder->todo <= 0) {
                         if (decoder->unk4724 < 24)
                             stb_image_jpeg_grow_buffer_a31e0((unsigned int*)decoder);
                         if ((uint8_t)(decoder->unk4728 + 0x30) > 7u)
@@ -128,7 +128,7 @@ extern "C" int sub_1405a46b0(Struct_1405a46b0_a1* decoder /* src: GUESS (medium)
                         decoder->unk4728 = 0xFF;
                         int32_t t = r ? r : 0x7FFFFFFF;
                         decoder->unk4744 = 0;
-                        decoder->unk4760 = t;
+                        decoder->todo = t;
                     }
                 }
             }
@@ -136,7 +136,7 @@ extern "C" int sub_1405a46b0(Struct_1405a46b0_a1* decoder /* src: GUESS (medium)
             for (int32_t j = 0; j < decoder->unk4594; ++j) {
                 for (int32_t i = 0; i < decoder->unk4590; ++i) {
                     int32_t* pcomp = &decoder->unk474C;
-                    for (int32_t k = 0; k < decoder->unk4748; ++k, ++pcomp) {
+                    for (int32_t k = 0; k < decoder->ncomp; ++k, ++pcomp) {
                         int64_t c = *pcomp;
                         CompInfo* comp = (CompInfo*)((char*)((Struct_1405a46b0_a1_2*)decoder)->unk4588 + c * 0x60);
                         for (int32_t y = 0; y < comp->v1; ++y) {
@@ -165,7 +165,7 @@ extern "C" int sub_1405a46b0(Struct_1405a46b0_a1* decoder /* src: GUESS (medium)
                             }
                         }
                     }
-                    if (--decoder->unk4760 <= 0) {
+                    if (--decoder->todo <= 0) {
                         if (decoder->unk4724 < 24)
                             stb_image_jpeg_grow_buffer_a31e0((unsigned int*)decoder);
                         if ((uint8_t)(decoder->unk4728 + 0x30) > 7u)
@@ -179,7 +179,7 @@ extern "C" int sub_1405a46b0(Struct_1405a46b0_a1* decoder /* src: GUESS (medium)
                         decoder->unk4728 = 0xFF;
                         int32_t t = r ? r : 0x7FFFFFFF;
                         decoder->unk4744 = 0;
-                        decoder->unk4760 = t;
+                        decoder->todo = t;
                     }
                 }
             }
@@ -203,7 +203,7 @@ extern "C" int sub_1405a46b0(Struct_1405a46b0_a1* decoder /* src: GUESS (medium)
                     }
                     if (!ok)
                         return 0;
-                    if (--decoder->unk4760 <= 0) {
+                    if (--decoder->todo <= 0) {
                         if (decoder->unk4724 < 24)
                             stb_image_jpeg_grow_buffer_a31e0((unsigned int*)decoder);
                         if ((uint8_t)(decoder->unk4728 + 0x30) > 7u)
@@ -217,7 +217,7 @@ extern "C" int sub_1405a46b0(Struct_1405a46b0_a1* decoder /* src: GUESS (medium)
                         decoder->unk4728 = 0xFF;
                         int32_t t = r ? r : 0x7FFFFFFF;
                         decoder->unk4744 = 0;
-                        decoder->unk4760 = t;
+                        decoder->todo = t;
                     }
                 }
             }
@@ -225,7 +225,7 @@ extern "C" int sub_1405a46b0(Struct_1405a46b0_a1* decoder /* src: GUESS (medium)
             for (int32_t j = 0; j < decoder->unk4594; ++j) {
                 for (int32_t i = 0; i < decoder->unk4590; ++i) {
                     int32_t* pcomp = &decoder->unk474C;
-                    for (int32_t k = 0; k < decoder->unk4748; ++k, ++pcomp) {
+                    for (int32_t k = 0; k < decoder->ncomp; ++k, ++pcomp) {
                         int64_t c = *pcomp;
                         CompInfo* comp = (CompInfo*)((char*)((Struct_1405a46b0_a1_2*)decoder)->unk4588 + c * 0x60);
                         for (int32_t y = 0; y < comp->v1; ++y) {
@@ -240,7 +240,7 @@ extern "C" int sub_1405a46b0(Struct_1405a46b0_a1* decoder /* src: GUESS (medium)
                             }
                         }
                     }
-                    if (--decoder->unk4760 <= 0) {
+                    if (--decoder->todo <= 0) {
                         if (decoder->unk4724 < 24)
                             stb_image_jpeg_grow_buffer_a31e0((unsigned int*)decoder);
                         if ((uint8_t)(decoder->unk4728 + 0x30) > 7u)
@@ -254,7 +254,7 @@ extern "C" int sub_1405a46b0(Struct_1405a46b0_a1* decoder /* src: GUESS (medium)
                         decoder->unk4728 = 0xFF;
                         int32_t t = r ? r : 0x7FFFFFFF;
                         decoder->unk4744 = 0;
-                        decoder->unk4760 = t;
+                        decoder->todo = t;
                     }
                 }
             }

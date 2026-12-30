@@ -60,7 +60,7 @@ namespace {
 // Struct_140fb6f90_targetNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb6f90_targetNode {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;  // 40
+    unsigned long long resolved;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fb6f90_targetNode) == 0x48, "Struct_140fb6f90_targetNode layout");
 }
@@ -70,7 +70,7 @@ namespace {
 struct Struct_140fb6f90_bucket {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb6f90_bucket) == 0x18, "Struct_140fb6f90_bucket layout");
 }
@@ -533,9 +533,9 @@ unsigned long long NiPSysPlanarCollider::ProcessClone(char* table__p /* src: GUE
     if (bucketArray) {
         unsigned long long bucketIdx = hash & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
         Struct_140fb6f90_bucket* bucket = &((Struct_140fb6f90_bucket*)bucketArray)[bucketIdx];  // src: GUESS (medium)
-        if (bucket->unk10) {
+        if (bucket->next) {
             while (bucket->unk00 != (unsigned long long)this) {
-                bucket = (Struct_140fb6f90_bucket*)bucket->unk10;
+                bucket = (Struct_140fb6f90_bucket*)bucket->next;
                 if ((unsigned long long*)bucket == (unsigned long long*)table->sentinel)
                     goto LABEL_7;
             }
@@ -552,9 +552,9 @@ LABEL_7:
             unsigned long long bucketIdx2 = hash & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
             bucket2 = &((Struct_140fb6f90_bucket*)buckets2)[bucketIdx2];
         }
-        if (bucket2 && bucket2->unk10) {
+        if (bucket2 && bucket2->next) {
             while (bucket2->unk00 != colliderKey) {
-                bucket2 = (Struct_140fb6f90_bucket*)bucket2->unk10;
+                bucket2 = (Struct_140fb6f90_bucket*)bucket2->next;
                 if ((unsigned long long*)bucket2 == (unsigned long long*)table->sentinel)
                     goto LABEL_12;
             }
@@ -563,7 +563,7 @@ LABEL_7:
         LABEL_12:
             resolved = (unsigned long long)this->pkColliderObj;
         }
-        targetNode->unk40 = resolved;
+        targetNode->resolved = resolved;
     }
     return resolved;  // src: GUESS (low)
 }

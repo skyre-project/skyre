@@ -32,7 +32,7 @@ struct Struct_140b1e9b0_e {
     unsigned char _pad_4A[0x2];
     short unk4C;  // 4C
     unsigned char _pad_4E[0x2];
-    short unk50;  // 50
+    short boneIndex;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b1e9b0_e) == 0x52, "Struct_140b1e9b0_e layout");
 }
@@ -52,10 +52,10 @@ extern "C" char sub_140b1e9b0(Struct_140b1e9b0_a1* limbs /* src: GUESS (medium) 
         Struct_140b1e9b0_e* e = (Struct_140b1e9b0_e*)(limbs->hands + i);
         if (e->unk48 < 0) break;
         if (e->unk4C < 0) break;
-        if (e->unk50 < 0) break;
+        if (e->boneIndex < 0) break;
         if (e->unk48 == e->unk4C ||
-            e->unk48 == e->unk50 ||
-            e->unk4C == e->unk50) {
+            e->unk48 == e->boneIndex ||
+            e->unk4C == e->boneIndex) {
             hkStringPtr_ctor_a77f0(errorOut, "You must specify unique bone indices for the three bones.");
             return 0;
         }
@@ -70,7 +70,7 @@ extern "C" char sub_140b1e9b0(Struct_140b1e9b0_a1* limbs /* src: GUESS (medium) 
             return 0;
         }
         if (skeleton) {
-            short boneIdx = e->unk50;
+            short boneIdx = e->boneIndex;
             int elbowPos = -1;
             int wristPos = -1;
             if (boneIdx == (short)-1)

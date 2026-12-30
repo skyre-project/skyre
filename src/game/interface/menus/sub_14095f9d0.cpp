@@ -15,7 +15,7 @@ namespace {
 // Struct_14095f9d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14095f9d0_self {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* handler;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14095f9d0_self) == 0x70, "Struct_14095f9d0_self layout");
 }
@@ -77,7 +77,7 @@ extern "C" Struct_140352f10* sub_14095f9d0(Struct_14095f9d0_self* self /* src: G
             evt.v10 = 0;
             ButtonEvent_Init((ButtonEvent*)&evt, 2, 0, kFloat_1_copy10, 0.0f);
             BSFixedString_assign_b11e0(&evt.hi, &g_pUserEvents->pause);
-            char* handler = (char*)self->unk68;  // src: GUESS (medium)
+            char* handler = (char*)self->handler;  // src: GUESS (medium)
             (*(void (**)(void*, void*))(*(char**)handler + 0x38))(handler, &evt);
             return (Struct_140352f10*)(((long long (*)(void*))BSFixedString_Release)(&evt.hi));
         }

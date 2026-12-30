@@ -39,8 +39,8 @@ struct Struct_1404db970_rec {
     int unk08;                          // 08
     unsigned char unk0C[0x8];           // 0C
     int unk14;                          // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float sphereRadius;                        // 18  src: GUESS (low)
+    float radius;                        // 1C  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
 };
@@ -107,8 +107,8 @@ char Pathing__AddAvoidNodesForActorFunctor::sub_1404db970(void* handle /* src: G
                 rec->unk08 = *(int*)&node->data.location.z;
                 (*(long long*)&rec->unk0C) = 0;
                 rec->unk14 = 0;
-                rec->unk18 = sphereRadius;
-                rec->unk1C = radius;
+                rec->sphereRadius = sphereRadius;
+                rec->radius = radius;
                 rec->unk20 = 0;
             }
         }

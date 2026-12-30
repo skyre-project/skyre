@@ -20,7 +20,7 @@ struct Struct_140be5b10_a4 {
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140be5b10_a4) == 0x20, "Struct_140be5b10_a4 layout");
@@ -50,7 +50,7 @@ extern "C" long long sub_140be5b10(void* projectRoot /* src: GUESS (medium) */, 
     long long graph = (**(long long (**)(void*, void*, void*, void*))(*(char**)loader + 0x18))(loader, projectRoot, behaviorPath, hkbBehaviorGraphClass);
     if (!graph) return graph;
     unsigned idx = 0xFFFFFFFFu;
-    unsigned cnt = loadedGraphs->unk18;
+    unsigned cnt = loadedGraphs->count;
     if (cnt) {
         for (unsigned i = 0; idx == 0xFFFFFFFFu;) {
             if (((long long*)loadedGraphs->unk08)[i] == graph) idx = i;
@@ -65,7 +65,7 @@ extern "C" long long sub_140be5b10(void* projectRoot /* src: GUESS (medium) */, 
         } fn;
         fn.vt = vtbl_1417efb40;
         fn.arr = loadedGraphs;
-        unsigned k = BSTArrayBase_AddUninitialized(&loadedGraphs->unk18, &fn, loadedGraphs->unk10, 8);
+        unsigned k = BSTArrayBase_AddUninitialized(&loadedGraphs->count, &fn, loadedGraphs->unk10, 8);
         if (k != 0xFFFFFFFFu) ((long long*)loadedGraphs->unk08)[k] = graph;
     }
     Iter it;

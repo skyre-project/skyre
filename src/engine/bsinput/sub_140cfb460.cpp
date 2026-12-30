@@ -36,8 +36,8 @@ struct Struct_140cfb460_rec {
     int unk2B0;  // 2B0
     unsigned char _pad_2B4[0xC];
     unsigned char unk2C0[0x10];         // 2C0  src: SHAPE (embedded object: address only)
-    int unk2D0;                         // 2D0
-    int unk2D4;                         // 2D4
+    int valueA;                         // 2D0  src: GUESS (low)
+    int valueB;                         // 2D4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cfb460_rec) == 0x2D8, "Struct_140cfb460_rec layout");
 }
@@ -50,8 +50,8 @@ extern "C" __int64 sub_140cfb460(Struct_140cfb460* self /* src: GUESS (high) */,
     if (count == 0) {
         Struct_140cfb460_rec* rec = (Struct_140cfb460_rec*)&((Struct_140cfb460_self_el*)self)[(__int64)count];  // src: GUESS (medium)
         rec->unk2B0 = 1;
-        rec->unk2D0 = valueA;
-        rec->unk2D4 = valueB;
+        rec->valueA = valueA;
+        rec->valueB = valueB;
         Opaque_140cfb460_subObj* subObj = (Opaque_140cfb460_subObj*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
         BSFixedString_assign_b11e0(&rec->unk2C0, subObj);
         newRec = (Struct_140cfb460_newRec*)&((Struct_140cfb460_unk2A8_el*)(&self->unk2A8))[(__int64)self->unk0C];

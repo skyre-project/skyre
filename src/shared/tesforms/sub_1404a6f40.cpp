@@ -10,7 +10,7 @@ struct Struct_1404a6f40_listHead;
 namespace {
 // Struct_1404a6f40_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a6f40_listHead {
-    Struct_1404a6f40_listHead* unk00;  // 00
+    Struct_1404a6f40_listHead* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a6f40_listHead) == 0x8, "Struct_1404a6f40_listHead layout");
 }
@@ -19,13 +19,13 @@ extern "C" void TESConditionItem_dtor(TESConditionItem* a);  // 1404a73e0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void* sub_1404a6f40(Struct_1404a6f40_listHead* listHead /* src: GUESS (medium) */, int index /* src: GUESS (medium) */) {
-    Struct_1404a6f40_listHead* node = listHead->unk00;  // src: GUESS (medium)
+    Struct_1404a6f40_listHead* node = listHead->next;  // src: GUESS (medium)
     Struct_1404a6f40_listHead* prev = 0;  // src: GUESS (medium)
     if (node) {
         while (index) {
             prev = node;
             --index;
-            node = node->unk00;
+            node = node->next;
             if (!node)
                 goto LABEL_4;
         }
@@ -34,12 +34,12 @@ extern "C" void* sub_1404a6f40(Struct_1404a6f40_listHead* listHead /* src: GUESS
         if (index)
             return prev;  // src: GUESS (low)
     }
-    Struct_1404a6f40_listHead* next = node->unk00;  // src: GUESS (medium)
+    Struct_1404a6f40_listHead* next = node->next;  // src: GUESS (medium)
     if (prev)
-        prev->unk00 = next;
+        prev->next = next;
     else
-        listHead->unk00 = next;
-    node->unk00 = 0;
+        listHead->next = next;
+    node->next = 0;
     TESConditionItem_dtor((TESConditionItem*)node);
     return ((void* (*)(void*, int))operator_delete_sized)(node, 0x38);
 }

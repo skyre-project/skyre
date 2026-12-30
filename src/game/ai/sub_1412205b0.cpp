@@ -34,7 +34,7 @@ namespace {
 // Struct_1412205b0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412205b0_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412205b0_prev) == 0x18, "Struct_1412205b0_prev layout");
 }
@@ -53,7 +53,7 @@ namespace {
 struct Struct_1412205b0_freeSlot {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    void* unk10;                        // 10
+    void* retval;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412205b0_freeSlot) == 0x18, "Struct_1412205b0_freeSlot layout");
 }
@@ -123,9 +123,9 @@ extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) *
                             if (freeSlot) {
                                 freeSlot->unk00 = *(long long*)oldBuckets;
                                 freeSlot->unk08 = oldBuckets->unk08;
-                                *(long long*)&freeSlot->unk10 = oldBuckets->unk10;
+                                *(long long*)&freeSlot->retval = oldBuckets->unk10;
                                 retval = node->unk10;
-                                *(long long*)&freeSlot->unk10 = retval;
+                                *(long long*)&freeSlot->retval = retval;
                                 node->unk10 = (long long)freeSlot;
                             } else {
                                 *_errno() = 0x16;
@@ -134,17 +134,17 @@ extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) *
                                 node->unk10 = 0;
                             }
                         } else {
-                            for (Struct_1412205b0_it* it = (Struct_1412205b0_it*)prev->unk10; (char*)it != (char*)node; it = (Struct_1412205b0_it*)it->unk10)  // src: GUESS (medium)
+                            for (Struct_1412205b0_it* it = (Struct_1412205b0_it*)prev->freeSlot; (char*)it != (char*)node; it = (Struct_1412205b0_it*)it->unk10)  // src: GUESS (medium)
                                 prev = (Struct_1412205b0_prev*)it;
                             if (freeSlot) {
                                 freeSlot->unk00 = node->unk00;
                                 freeSlot->unk08 = node->unk08;
-                                *(long long*)&freeSlot->unk10 = node->unk10;
+                                *(long long*)&freeSlot->retval = node->unk10;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            prev->unk10 = (char*)freeSlot;
+                            prev->freeSlot = (char*)freeSlot;
                             node->unk00 = *(long long*)oldBuckets;
                             node->unk08 = oldBuckets->unk08;
                             node->unk10 = oldBuckets->unk10;

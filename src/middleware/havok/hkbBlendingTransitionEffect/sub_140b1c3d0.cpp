@@ -31,7 +31,7 @@ namespace {
 // Struct_140b1c3d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1c3d0_arr {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int size;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140b1c3d0_arr) == 0x10, "Struct_140b1c3d0_arr layout");
@@ -42,7 +42,7 @@ extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemS
 struct Opaque_140b1c3d0_alloc;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140b1c3d0(Struct_140b1c3d0_arr* arr, Opaque_140b1c3d0_alloc* alloc, char* src, int n) {
     int cap = arr->unk0C & 0x3fffffff;
-    int newSize = arr->unk08 + n;
+    int newSize = arr->size + n;
     if (newSize > cap) {
         int twice = cap + cap;
         int want = newSize;
@@ -50,7 +50,7 @@ extern "C" void sub_140b1c3d0(Struct_140b1c3d0_arr* arr, Opaque_140b1c3d0_alloc*
             want = twice;
         hkArrayUtil_reserve(alloc, arr, want, 0x30);
     }
-    char* dst = (char*)&((Struct_140b1c3d0_arr_el*)(*(char**)arr))[(long long)arr->unk08];
+    char* dst = (char*)&((Struct_140b1c3d0_arr_el*)(*(char**)arr))[(long long)arr->size];
     for (long long i = 0; i < (long long)n; ++i) {
         __m128 a = _mm_load_ps((float*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)src)[i]);
         _mm_store_ps((float*)&((Struct_140b1c3d0_dst_el*)dst)[i], a);
@@ -59,5 +59,5 @@ extern "C" void sub_140b1c3d0(Struct_140b1c3d0_arr* arr, Opaque_140b1c3d0_alloc*
         __m128 c = _mm_load_ps((float*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)src)[i].unk20[0]);
         _mm_store_ps((float*)&((Struct_140b1c3d0_dst_el*)dst)[i].unk20[0], c);
     }
-    arr->unk08 = newSize;
+    arr->size = newSize;
 }

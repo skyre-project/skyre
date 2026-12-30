@@ -27,7 +27,7 @@ struct Struct_140cd32d0_cur {
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
     unsigned char _pad_20[0x18];
-    unsigned int unk38;  // 38
+    unsigned int listCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140cd32d0_cur) == 0x40, "Struct_140cd32d0_cur layout");
@@ -45,7 +45,7 @@ struct Struct_140cd32d0_entry {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* buffer;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x18];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x4];
@@ -144,7 +144,7 @@ void BSXAudio2GameSound::UnregisterFromTable(unsigned char notifyListeners /* sr
     if (found) {
         // walk the entry's listener array, notifying or clearing each one
         char** listIt;  // src: GUESS (medium)
-        if (cur->unk38) {
+        if (cur->listCount) {
             listIt = (char**)&cur->unk18;
             if (cur->unk10 >= 0)
                 listIt = (char**)cur->unk18;
@@ -153,7 +153,7 @@ void BSXAudio2GameSound::UnregisterFromTable(unsigned char notifyListeners /* sr
         }
 
         while (true) {
-            unsigned int listCount = cur->unk38;  // src: GUESS (medium)
+            unsigned int listCount = cur->listCount;  // src: GUESS (medium)
             char** listEnd;  // src: GUESS (medium)
             if (listCount) {
                 char** listBase = (char**)&cur->unk18;  // src: GUESS (medium)
@@ -188,9 +188,9 @@ void BSXAudio2GameSound::UnregisterFromTable(unsigned char notifyListeners /* sr
         Struct_140cd32d0_entry* entry = (Struct_140cd32d0_entry*)(tableStart + byteOffset);  // src: GUESS (medium)
         {
             DtorGuard g;  // src: GUESS (low)
-            char* buf = (char*)&entry->unk18;  // src: GUESS (low)
+            char* buf = (char*)&entry->buffer;  // src: GUESS (low)
             if (entry->unk10 >= 0)
-                buf = (char*)entry->unk18;
+                buf = (char*)entry->buffer;
             if (buf) {
                 BSTSmallArrayHeapAllocatorCore_Deallocate(&entry->unk10);
                 entry->unk38 = 0;

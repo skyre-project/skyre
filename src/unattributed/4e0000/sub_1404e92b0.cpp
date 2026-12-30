@@ -36,7 +36,7 @@ namespace {
 // Struct_1404e92b0_nextPending: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e92b0_nextPending {
     unsigned char _pad_0[0xC000];
-    long long unkC000;  // C000
+    long long nextPending;  // C000  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e92b0_nextPending) == 0xC008, "Struct_1404e92b0_nextPending layout");
 }
@@ -98,7 +98,7 @@ extern "C" void sub_1404e92b0(long long* pool /* src: GUESS (medium) */) {
     if (((Struct_1404e92b0_pool*)pool)->unk18) {
         do {
             pending = (Struct_1404e92b0_nextPending*)((Struct_1404e92b0_pool*)pool)->unk18;
-            nextPending = pending->unkC000;
+            nextPending = pending->nextPending;
             Free_e3eb0(pool, pending);
             ((Struct_1404e92b0_pool*)pool)->unk18 = nextPending;
         } while (nextPending);

@@ -37,8 +37,8 @@ namespace {
 // Struct_140e0b1d0_stateHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0b1d0_stateHolder {
     unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* jpegSys;                        // 48  src: GUESS (low)
+    void* zlib;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0b1d0_stateHolder) == 0x58, "Struct_140e0b1d0_stateHolder layout");
 }
@@ -77,11 +77,11 @@ extern "C" void sub_140e0b1d0(Struct_140e0ec50* self /* src: GUESS (medium) */) 
     int targetPos = posStream->unk54 - posStream->unk50 + posStream->unk4C + (int)alphaOff;  // src: GUESS (medium)
 
     GFxRasterImage* img = nullptr;  // src: GUESS (medium)
-    void* zlib = stateHolder->unk50;  // src: GUESS (medium)
+    void* zlib = stateHolder->zlib;  // src: GUESS (medium)
     if (!zlib) {
         GFxLogBase_GFxLoadProcess_LogError((long long)&self->unk20[0], "Error: GFxZlibState is not set - can't load zipped image data\n");
     } else {
-        void* jpegSys = stateHolder->unk48;  // src: GUESS (medium)
+        void* jpegSys = stateHolder->jpegSys;  // src: GUESS (medium)
         if (!jpegSys) {
             GFxLogBase_GFxLoadProcess_LogError((long long)&self->unk20[0], "Error: Jpeg System is not installed - can't load jpeg image data\n");
         } else {

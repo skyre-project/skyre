@@ -9,7 +9,7 @@ struct Struct_1410a1fc0_a1 {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
     int unk18;                          // 18
-    int unk1C;                          // 1C
+    int capFlags;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a1fc0_a1) == 0x20, "Struct_1410a1fc0_a1 layout");
 }
@@ -19,7 +19,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void* sub_1410a1fc0(Struct_1410a1fc0_a1* arrObj /* src: GUESS (medium) */) {
     void* result;
     arrObj->unk18 = 0;
-    int capFlags = arrObj->unk1C;
+    int capFlags = arrObj->capFlags;
     try {
         if (capFlags >= 0) {
             unsigned int n = (unsigned int)(capFlags & 0x3fffffff) * 4u;
@@ -29,6 +29,6 @@ extern "C" void* sub_1410a1fc0(Struct_1410a1fc0_a1* arrObj /* src: GUESS (medium
         throw;
     }
     arrObj->unk10 = 0;
-    arrObj->unk1C = 0x80000000u;
+    arrObj->capFlags = 0x80000000u;
     return result;
 }

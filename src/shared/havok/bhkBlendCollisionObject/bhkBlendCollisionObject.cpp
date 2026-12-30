@@ -91,7 +91,7 @@ namespace {
 // Struct_1410809a0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410809a0_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410809a0_cur) == 0x10, "Struct_1410809a0_cur layout");
 }
@@ -113,7 +113,7 @@ namespace {
 // Struct_14108cdd0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108cdd0_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108cdd0_rtti) == 0x10, "Struct_14108cdd0_rtti layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_14108d430_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108d430_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108d430_cur) == 0x10, "Struct_14108d430_cur layout");
 }
@@ -145,12 +145,12 @@ struct Struct_1410809a0_found {
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int heirGain;                 // 28  src: GUESS (medium)
+    unsigned int velGain;                 // 2C  src: GUESS (medium)
+    unsigned int type;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    unsigned long long unk38;           // 38
-    unsigned int unk40;                 // 40
+    unsigned long long world;           // 38  src: GUESS (medium)
+    unsigned int forceAddCount;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1410809a0_found) == 0x48, "Struct_1410809a0_found layout");
@@ -262,7 +262,7 @@ namespace {
 // Struct_14108d610_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108d610_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108d610_rtti) == 0x10, "Struct_14108d610_rtti layout");
 }
@@ -278,7 +278,7 @@ namespace {
 // Struct_14108d780_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108d780_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108d780_rtti) == 0x10, "Struct_14108d780_rtti layout");
 }
@@ -297,7 +297,7 @@ unsigned int bhkBlendCollisionObject::InitWithBody(unsigned int flags /* src: GU
         Struct_1410809a0_found* found = 0;  // src: GUESS (medium)
         if (cur) {
             while ((char*)cur != g_bhkClosestHit_SelectCandidate_data_2) {
-                cur = (Struct_1410809a0_cur*)cur->unk08;
+                cur = (Struct_1410809a0_cur*)cur->next;
                 if (!cur)
                     goto LABEL_7;
             }
@@ -307,11 +307,11 @@ unsigned int bhkBlendCollisionObject::InitWithBody(unsigned int flags /* src: GU
             found = 0;
         }
         if (found) {
-            *(unsigned int*)&self->heirGain = found->unk28;
-            *(unsigned int*)&self->velGain = found->unk2C;
-            *(unsigned long long*)&this->storedWorld = found->unk38;
-            this->forceAddCount = found->unk40;
-            this->prevType = found->unk30;
+            *(unsigned int*)&self->heirGain = found->heirGain;
+            *(unsigned int*)&self->velGain = found->velGain;
+            *(unsigned long long*)&this->storedWorld = found->world;
+            this->forceAddCount = found->forceAddCount;
+            this->prevType = found->type;
         } else {
             *(unsigned int*)&self->heirGain = 0x3F800000u;
             *(unsigned int*)&self->velGain = 0x3F800000u;
@@ -470,7 +470,7 @@ void bhkBlendCollisionObject::Update() {
                 kind = true;
                 break;
             }
-            rtti = (Struct_14108cdd0_rtti*)rtti->unk08;
+            rtti = (Struct_14108cdd0_rtti*)rtti->next;
         }
         if (kind)
             body = (bhkRigidBody*)node;
@@ -682,7 +682,7 @@ char bhkBlendCollisionObject::SetMotionType(int state /* src: GUESS (low) */, ch
         cur = (Struct_14108d430_cur*)((bhkWorldObject*)head)->GetRTTI();
         if (cur) {
             while ((char*)cur != bhkRigidBody_ms_RTTI) {
-                cur = (Struct_14108d430_cur*)cur->unk08;
+                cur = (Struct_14108d430_cur*)cur->next;
                 if (!cur)
                     goto L6;
             }
@@ -811,7 +811,7 @@ void bhkBlendCollisionObject::UpdateAddedToWorld() {
         if (rtti) {
             // walk the RTTI parent chain looking for the wanted class
             while ((char*)rtti != bhkRigidBody_ms_RTTI) {
-                rtti = (Struct_14108d610_rtti*)rtti->unk08;
+                rtti = (Struct_14108d610_rtti*)rtti->next;
                 if (!rtti)
                     goto L5;
             }
@@ -850,7 +850,7 @@ void bhkBlendCollisionObject::SynchronizeMotionType() {
     // walk the RTTI parent chain (+8) looking for the target type
     if (rtti) {
         while ((char*)rtti != bhkRigidBody_ms_RTTI) {
-            rtti = (Struct_14108d780_rtti*)rtti->unk08;
+            rtti = (Struct_14108d780_rtti*)rtti->next;
             if (!rtti)
                 goto LABEL_5;
         }

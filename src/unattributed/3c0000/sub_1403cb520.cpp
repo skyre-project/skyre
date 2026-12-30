@@ -19,11 +19,11 @@ namespace {
 // Struct_1403cb520_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403cb520_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int entryCount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403cb520_self) == 0x28, "Struct_1403cb520_self layout");
 }
@@ -35,9 +35,9 @@ extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_1403cb520(Struct_1403cb520_self* self /* src: GUESS (high) */) {
     __int64 result;  // src: GUESS (medium)
-    Struct_1403cb520_entries* entries = (Struct_1403cb520_entries*)self->unk20;  // src: GUESS (medium)
+    Struct_1403cb520_entries* entries = (Struct_1403cb520_entries*)self->entries;  // src: GUESS (medium)
     if (entries) {
-        int entryCount = self->unk04;  // src: GUESS (medium)
+        int entryCount = self->entryCount;  // src: GUESS (medium)
         if (entryCount) {
             do {
                 --entryCount;
@@ -53,17 +53,17 @@ extern "C" __int64 sub_1403cb520(Struct_1403cb520_self* self /* src: GUESS (high
                 }
                 ++entries;
             } while (entryCount);
-            entries = (Struct_1403cb520_entries*)self->unk20;
+            entries = (Struct_1403cb520_entries*)self->entries;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // free the array through MemoryManager::Deallocate
         result = ((__int64 (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entries, false);
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk20 = 0;
+        *(unsigned long long*)&self->entryCount = 0;
+        self->entries = 0;
         self->unk0C = 0;
     } else {
-        *(unsigned long long*)&self->unk04 = 0;
+        *(unsigned long long*)&self->entryCount = 0;
         self->unk0C = 0;
     }
     return result;

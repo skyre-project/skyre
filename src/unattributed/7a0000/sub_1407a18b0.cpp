@@ -5,7 +5,7 @@
 namespace {
 // Struct_1407a18b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407a18b0_self {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     char* unk08;  // 08
     unsigned char _pad_10[0xF8];
@@ -20,7 +20,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString::
 extern "C" void sub_1407a18b0(Struct_1407a18b0_self* self /* src: GUESS (medium) */) {
     unsigned* countPtr = (unsigned*)&self->unk108;  // src: GUESS (medium)
     try {
-        int flags = self->unk00;  // src: GUESS (low)
+        int flags = self->flags;  // src: GUESS (low)
         char* elem = (char*)&self->unk08;  // src: GUESS (medium)
         char* head = (char*)&self->unk08;  // src: GUESS (medium)
         if (flags >= 0)

@@ -23,14 +23,14 @@ struct Struct_140e171b0_font {
     unsigned int unk60;                 // 60  glyph count
     unsigned int unk64;                 // 64  glyph table start
     unsigned char _pad_68[0x24];
-    int unk8C;  // 8C  units per em
+    int unitsPerEm;  // 8C  units per em  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e171b0_font) == 0x90, "Struct_140e171b0_font layout");
 static_assert(offsetof(Struct_140e171b0_font, unk28) == 0x28, "unk28");
 static_assert(offsetof(Struct_140e171b0_font, unk58) == 0x58, "unk58");
 static_assert(offsetof(Struct_140e171b0_font, unk60) == 0x60, "unk60");
 static_assert(offsetof(Struct_140e171b0_font, unk64) == 0x64, "unk64");
-static_assert(offsetof(Struct_140e171b0_font, unk8C) == 0x8C, "unk8C");
+static_assert(offsetof(Struct_140e171b0_font, unitsPerEm) == 0x8C, "unk8C");
 
 // Struct_140e171b0_reader: path stream reader on the stack; src: SHAPE (unk<offset>)
 struct Struct_140e171b0_reader {
@@ -163,7 +163,7 @@ extern "C" void* sub_140e171b0(Struct_140e171b0_font* self /* src: GUESS (medium
     reader.pos = pos + step;
     GFxGlyphPathIterator_GArrayPagedLH_POD_readPathHeader(&reader);
 
-    const int unitsPerEm = self->unk8C;
+    const int unitsPerEm = self->unitsPerEm;
     int allocInfo = 0x102;
     Struct_140e171b0_heap* heap = GMemory_pGlobalHeap;
     void* memory = heap->vtbl->allocAuto(heap, self, 0x70, &allocInfo);

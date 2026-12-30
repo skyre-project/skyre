@@ -204,7 +204,7 @@ namespace {
 struct Struct_141211840_bucket {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141211840_bucket) == 0x18, "Struct_141211840_bucket layout");
 }
@@ -325,7 +325,7 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
     Opaque_141211750_entries* bucketArray = (Opaque_141211750_entries*)*(void**)&this->pathingCallbacks.entries;  // src: GUESS (medium)
     if (bucketArray) {
         Struct_141211840_bucket* bucket = &((Struct_141211840_bucket*)bucketArray)[(uint64_t)((*(unsigned*)&slot) & (this->pathingCallbacks.capacity - 1))];  // src: GUESS (medium)
-        bool atEnd = bucket->unk10 == 0;  // src: GUESS (medium)
+        bool atEnd = bucket->next == 0;  // src: GUESS (medium)
         while (!atEnd) {
             if (bucket->unk00 == hashKey) {
                 entry = (Struct_141211840_entry*)bucket->unk08;
@@ -333,7 +333,7 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
                     goto LABEL_14;
                 break;
             }
-            bucket = (Struct_141211840_bucket*)bucket->unk10;
+            bucket = (Struct_141211840_bucket*)bucket->next;
             atEnd = (char*)bucket == (char*)this->pathingCallbacks.sentinel;
         }
     }

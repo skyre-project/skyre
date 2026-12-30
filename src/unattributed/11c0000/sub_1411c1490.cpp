@@ -18,7 +18,7 @@ namespace {
 // Struct_1411c1490_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c1490_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
 };
@@ -31,7 +31,7 @@ struct Struct_1411c1490_src {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411c1490_src) == 0x20, "Struct_1411c1490_src layout");
@@ -52,21 +52,21 @@ struct HeapFunctor {
 
 extern "C" unsigned sub_1411c1490(Struct_140502030* self, Struct_1411c1490_src* src) {
     Struct_1411c1490_arr* arr = (Struct_1411c1490_arr*)&self->unk90;  // src: GUESS (medium) BSTArray header at +0x90
-    unsigned requiredCount = src->unk18 + arr->unk10;  // src: GUESS (medium) existing size + incoming count
-    unsigned capacity = arr->unk08;  // src: GUESS (high) BSTArray capacity
+    unsigned requiredCount = src->count + arr->unk10;  // src: GUESS (medium) existing size + incoming count
+    unsigned capacity = arr->capacity;  // src: GUESS (high) BSTArray capacity
     bool grown = true;  // src: GUESS (medium) false if the grow call fails
     if (capacity < requiredCount) {
         HeapFunctor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)arr};  // src: GUESS (medium) heap allocator functor
         grown = BSTArrayBase_SetAllocSize(&arr->unk10, &functor, capacity, requiredCount, 0x48) != 0;
     }
     if (grown) {
-        unsigned count = src->unk18;  // src: GUESS (high) source element count
+        unsigned count = src->count;  // src: GUESS (high) source element count
         if (count) {
             char* elem = (char*)src->unk08;  // src: GUESS (high) source element data
             char* elemEnd = (char*)&((Struct_1411c1490_elem_el*)elem)[count];  // src: GUESS (high) one past last source element
             for (; elem != elemEnd; elem += 0x48) {
                 HeapFunctor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)arr};  // src: GUESS (medium) heap allocator functor
-                unsigned newIdx = BSTArrayBase_AddUninitialized(&arr->unk10, &functor, arr->unk08, 0x48);  // src: GUESS (medium) index of appended slot
+                unsigned newIdx = BSTArrayBase_AddUninitialized(&arr->unk10, &functor, arr->capacity, 0x48);  // src: GUESS (medium) index of appended slot
                 if (newIdx != 0xFFFFFFFFu)
                     BSPathingNode_ctor_03c80((char*)&((Struct_1411c1490_arr_el*)(*(char**)arr))[newIdx], elem);
             }

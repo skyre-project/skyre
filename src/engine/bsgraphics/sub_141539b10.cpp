@@ -58,9 +58,9 @@ struct Struct_141539b10_renderItem {
     unsigned char _pad_8[0x138];
     unsigned int unk140;  // 140
     unsigned char _pad_144[0x4];
-    void* unk148;  // 148
+    void* subObject;  // 148  src: GUESS (low)
     unsigned char _pad_150[0x3D0];
-    unsigned int unk520;  // 520
+    unsigned int valueIndex;  // 520  src: GUESS (low)
     unsigned char _pad_524[0x34];
     unsigned char unk558;  // 558
     unsigned char _pad_559[0x7];
@@ -155,7 +155,7 @@ extern "C" char* sub_141539b10() {
             int cmdFlags = ((((unsigned int)sceneIndex + 0x20u) << 8) | 0x200002u) + 0x2Bu;  // src: GUESS (medium) command flags
             Struct_141539b10_renderCmd* renderCmd = (Struct_141539b10_renderCmd*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, nullptr, cmdContext, cmdFlags, 1, &renderItem);  // src: GUESS (medium) built render command
             *(uint16_t*)renderCmd->unk1D = 0xFF;
-            unsigned int valueIndex = renderItem->unk520;  // src: GUESS (medium) index into the value table
+            unsigned int valueIndex = renderItem->valueIndex;  // src: GUESS (medium) index into the value table
             unsigned int newValue = Table_BSShaderAccumulator_ProcessPassList[valueIndex];  // src: GUESS (low) value looked up by index
             if (g_BSGraphics_RenderLocalMap_int != newValue) {
                 g_BSGraphics_RenderLocalMap_int = newValue;
@@ -175,7 +175,7 @@ extern "C" char* sub_141539b10() {
                 if (((BSShadowLight*)renderItem)->GetIsOmniLight())
                     baseFlags = 0x1000000;
             }
-            Struct_141539b10_subObject* subObject = (Struct_141539b10_subObject*)renderItem->unk148;  // src: GUESS (medium) sub-object owned by the item
+            Struct_141539b10_subObject* subObject = (Struct_141539b10_subObject*)renderItem->subObject;  // src: GUESS (medium) sub-object owned by the item
             g_BSGraphics_RenderQueuedPasses_float = subObject->unk58;
 
             SpinLockGuard guard((BSSpinLock*)BSGraphics_GetThreadRenderContext());
@@ -183,7 +183,7 @@ extern "C" char* sub_141539b10() {
             int cmdFlags = (baseFlags | 0x2002) + 0x2B;  // src: GUESS (medium) command flags
             Struct_141539b10_renderCmd* renderCmd = (Struct_141539b10_renderCmd*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, nullptr, cmdContext, cmdFlags, 1, &renderItem);  // src: GUESS (medium) built render command
             *(uint16_t*)renderCmd->unk1D = 0xFF;
-            unsigned int valueIndex = renderItem->unk520;  // src: GUESS (medium) index into the value table
+            unsigned int valueIndex = renderItem->valueIndex;  // src: GUESS (medium) index into the value table
             unsigned int newValue = Table_BSShaderAccumulator_ProcessPassList[valueIndex];  // src: GUESS (low) value looked up by index
             if (g_BSGraphics_RenderLocalMap_int != newValue) {
                 g_BSGraphics_RenderLocalMap_int = newValue;

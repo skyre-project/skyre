@@ -64,7 +64,7 @@ struct Struct_14120db80_cur {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_14120db80_cur* unk10;  // 10
+    Struct_14120db80_cur* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120db80_cur) == 0x18, "Struct_14120db80_cur layout");
 }
@@ -110,7 +110,7 @@ retry:
                 cur->unk08 = *value;
                 return 1;
             }
-            cur = cur->unk10;
+            cur = cur->next;
         } while ((char*)cur != (char*)self->sentinel);
         freeCount = self->free;
         freeSlot = 0;

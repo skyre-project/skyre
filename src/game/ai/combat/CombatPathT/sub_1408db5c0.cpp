@@ -27,7 +27,7 @@ namespace {
 // Struct_1408db5c0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408db5c0_arr {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -81,7 +81,7 @@ extern "C" void sub_1408db5c0(Struct_1408db5c0_self* self /* src: GUESS (medium)
     }
     curCount = arr->unk10;
     if (want != curCount) {
-        unsigned curCap = arr->unk08;  // src: GUESS (medium)
+        unsigned curCap = arr->capacity;  // src: GUESS (medium)
         if (want <= curCap) {
             if (want < curCount) {
                 // sub_1404f69e0 = DestroyEntryRange (known name, comment only).

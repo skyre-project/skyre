@@ -12,7 +12,7 @@ namespace {
 // Struct_140d0b5b0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d0b5b0_v4 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* pNext;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
@@ -49,7 +49,7 @@ extern "C" char sub_140d0b5b0(GASValue* self, GRefCountCollector_323* prcc) {
     if (((e >> 0x1B) & 1) == 0) {
         GRefCountBaseGC_323* X = prcc->pLastPtr;
         unk08->unk18 = (char*)((GRefCountBaseGC_323*)((void*)X->pNext))->pPrev;
-        unk08->unk08 = (void*)X->pNext;
+        unk08->pNext = (void*)X->pNext;
         *(char**)&((GRefCountBaseGC_323*)((void*)X->pNext))->pPrev = (char*)unk08;
         *(void**)&X->pNext = unk08;
         prcc->pLastPtr = (GRefCountBaseGC_323*)unk08;

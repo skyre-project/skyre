@@ -7,7 +7,7 @@ struct Opaque_1414970c0_src;
 namespace {
 // Struct_1414970c0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414970c0_record {
-    unsigned short unk00;               // 00
+    unsigned short type;               // 00  src: GUESS (low)
     unsigned short unk02;               // 02
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
@@ -19,7 +19,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 
 extern "C" void* sub_1414970c0(Struct_1414970c0_record* record /* src: GUESS (medium) */, int type /* src: GUESS (medium) */) {
-    record->unk00 = type;
+    record->type = type;
     record->unk02 = 1;
     if (type == 2) {
         Opaque_1414970c0_src* src = (Opaque_1414970c0_src*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)

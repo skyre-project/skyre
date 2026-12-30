@@ -33,7 +33,7 @@ struct Struct_1409af850_streamBase {
     unsigned char _pad_8[0x4];
     char unk0C;  // 0C
     unsigned char _pad_D[0x3];
-    Struct_1409af850_buf* unk10;        // 10
+    Struct_1409af850_buf* buffer;        // 10  src: GUESS (low)
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
 };
@@ -61,10 +61,10 @@ extern "C" unsigned char sub_1409af850(Struct_1409af850* self /* src: GUESS (med
     value = self->unk24 - self->unk28;
     if (streamBase->unk0C)
         value = _byteswap_ulong(value);
-    if (streamBase->unk18 && streamBase->unk10) {
+    if (streamBase->unk18 && streamBase->buffer) {
         result = BSStorage_PrepareStreamBuffer(stream, 4u);
         if (!result) {
-            Struct_1409af850_buf* buf = streamBase->unk10;  // src: GUESS (medium)
+            Struct_1409af850_buf* buf = streamBase->buffer;  // src: GUESS (medium)
             *(unsigned int*)buf->unk10 = value;
             *(char**)&buf->unk10 += 4;
         }

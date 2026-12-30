@@ -11,7 +11,7 @@ struct Struct_140538210_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_140538210_node* unk10;  // 10
+    Struct_140538210_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140538210_node) == 0x18, "Struct_140538210_node layout");
 }
@@ -24,7 +24,7 @@ struct Struct_140538210_self {
     unsigned char _pad_70[0x8];
     void* unk78;  // 78
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* buckets;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140538210_self) == 0x90, "Struct_140538210_self layout");
 }
@@ -34,13 +34,13 @@ extern "C" unsigned sub_140538210(Struct_140538210_self* self /* src: GUESS (med
     unsigned result = 0;  // src: GUESS (high) (returned when key is absent)
     unsigned hash;  // src: GUESS (high) (hash of key, filled by sub_140ce25f0)
     BSCRC32_CRC_8Bytes(&hash, key);
-    char* buckets = (char*)self->unk88;  // src: GUESS (medium) (bucket array at +0x88)
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium) (bucket array at +0x88)
     if (buckets) {
         // bucket entries are 0x18 bytes; bucket count is a power of two at +0x6c
         Struct_140538210_node* node = (Struct_140538210_node*)(buckets + 0x18ULL * (hash & (unsigned)(self->unk6C - 1)));  // src: GUESS (medium) (first node in bucket)
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != key) {
-                node = node->unk10;  // follow chain link
+                node = node->next;  // follow chain link
                 if ((char*)node == (char*)self->unk78)
                     return 0;
             }

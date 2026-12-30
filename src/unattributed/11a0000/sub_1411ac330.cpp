@@ -9,7 +9,7 @@ struct Struct_1411ac330_bytes {
     unsigned char unk00;                // 00
     unsigned char unk01;                // 01
     unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char crc;                // 03  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1411ac330_bytes) == 0x8, "Struct_1411ac330_bytes layout");
@@ -33,7 +33,7 @@ extern "C" long long sub_1411ac330(Struct_141196a30* self /* src: GUESS (high) *
         bytes->unk00 = crc >> 24;
         bytes->unk01 = crc >> 16;
         bytes->unk02 = crc >> 8;
-        bytes->unk03 = crc;
+        bytes->crc = crc;
         ret = png_write_data_a1850((char*)self, &zero, 4);  // src: GUESS (low)
         self->flags |= 0x10u;
     } else {

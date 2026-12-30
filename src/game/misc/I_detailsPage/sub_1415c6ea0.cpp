@@ -9,10 +9,10 @@ struct Struct_1415c6ea0_self {
     unsigned char _pad_0[0x70];
     void* unk70;  // 70
     unsigned char _pad_78[0x10];
-    unsigned int unk88;  // 88
+    unsigned int state;  // 88  src: GUESS (low)
     unsigned char _pad_8C[0x44];
     int unkD0;                          // D0
-    int unkD4;                          // D4
+    int limit;                          // D4  src: GUESS (low)
     unsigned char _pad_D8[0x8];
     void* unkE0;  // E0
     unsigned char _pad_E8[0x18];
@@ -27,16 +27,16 @@ extern "C" long long I_detailsPage_SetFocused(DetailsPageEntry* self, bool flag)
 extern "C" void ScrollBar_StepForward(void* self);  // 1415ea7d0
 
 extern "C" void sub_1415c6ea0(Struct_1415c6ea0_self* self /* src: GUESS (high) */) {
-    unsigned state = self->unk88;  // src: GUESS (medium) (state field at +0x88)
+    unsigned state = self->state;  // src: GUESS (medium) (state field at +0x88)
     if (state == 3) {
-        self->unk88 = 0;
+        self->state = 0;
         UI_Button3_SetHighlighted((UI_Button3*)self->unkE0, 0);
         UI_Button3_SetHighlighted((UI_Button3*)((char**)self->unk70)[(unsigned long long)(unsigned int)self->unkD0], 1);
         return;
     }
     if (state == 0) {
         int buttonIndex = self->unkD0;  // src: GUESS (medium) (current index)
-        int limit = self->unkD4;  // src: GUESS (medium) (count limit)
+        int limit = self->limit;  // src: GUESS (medium) (count limit)
         int nextIndex = buttonIndex + 1;  // src: GUESS (medium) (next index)
         if (nextIndex > limit)
             nextIndex = 4;

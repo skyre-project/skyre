@@ -124,7 +124,7 @@ struct Struct_1415199b0_node1 {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1415199b0_node1) == 0x128, "Struct_1415199b0_node1 layout");
@@ -133,10 +133,10 @@ static_assert(sizeof(Struct_1415199b0_node1) == 0x128, "Struct_1415199b0_node1 l
 namespace {
 // Struct_1401ee0e0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ee0e0_bucket {
-    Struct_1401ee0e0_bucket* unk00;     // 00
+    Struct_1401ee0e0_bucket* next;     // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long entryData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ee0e0_bucket) == 0x18, "Struct_1401ee0e0_bucket layout");
 }
@@ -158,7 +158,7 @@ struct Struct_1401ee0e0_material {
     unsigned char _pad_8[0x28];
     int unk30;  // 30
     unsigned char _pad_34[0x44];
-    void* unk78;  // 78
+    void* resource;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ee0e0_material) == 0x80, "Struct_1401ee0e0_material layout");
 }
@@ -322,7 +322,7 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
     if (!node) return false;
     Struct_1415199b0_node1* childHost = (Struct_1415199b0_node1*)(char*)node->AsNode();  // src: GUESS (medium) -- node's child-array holder
     if (childHost) {
-        unsigned childCount = childHost->unk122;  // src: GUESS (medium) -- child count
+        unsigned childCount = childHost->childCount;  // src: GUESS (medium) -- child count
         unsigned childIndex = 0;  // src: GUESS (medium) -- loop counter
         if (!childCount) return false;
         for (long long offset = 0;; offset += 8) {  // src: GUESS (medium) -- byte offset into child array
@@ -339,11 +339,11 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
     Struct_1401ee0e0_bucket* bucket = (Struct_1401ee0e0_bucket*)((unsigned long long**)map->buckets)[((unsigned int (*)(void*, unsigned int))((BSMapBase_vtbl*)mapVtbl)->KeyToHashIndex)(map, key)];  // src: GUESS (medium) -- bucket head; class: RECORDED (receiver seen in the original game)
     if (!bucket) goto L13;
     while (!((bool (*)(void*, unsigned int, unsigned int))(*(BSMapBase_vtbl**)map)->IsKeysEqual)(map, key, bucket->unk08)) {  // class: GUESS (confidence: medium) (read, not recorded)
-        bucket = bucket->unk00;
+        bucket = bucket->next;
         if (!bucket) goto L13;
     }
     {
-        u64* entryData = (u64*)bucket->unk10;  // src: GUESS (medium) -- entry payload
+        u64* entryData = (u64*)bucket->entryData;  // src: GUESS (medium) -- entry payload
         if (!entryData) goto L13;
         if (*entryData == (unsigned long long)GetGlobal_2dd70()) {
             node->flags |= 1;  // mark owner
@@ -356,10 +356,10 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
                     proxy->SetMaterial((BSShaderMaterial*)material, true);  // BSShaderProperty::SetMaterial
                     material = (Struct_1401ee0e0_material*)*(char**)&proxy->material;
                 }
-                Struct_1401ee0e0_oldResource* oldResource = (Struct_1401ee0e0_oldResource*)material->unk78;  // src: GUESS (medium) -- currently bound resource
+                Struct_1401ee0e0_oldResource* oldResource = (Struct_1401ee0e0_oldResource*)material->resource;  // src: GUESS (medium) -- currently bound resource
                 if ((char*)oldResource != (char*)newResource) {
                     if (newResource) _InterlockedIncrement((volatile long*)&newResource->unk08);
-                    material->unk78 = newResource;
+                    material->resource = newResource;
                     if (oldResource && _InterlockedExchangeAdd((volatile long*)&oldResource->unk08, -1) == 1)
                         ((NiRefObject*)oldResource)->DeleteThis();
                 }

@@ -62,13 +62,13 @@ namespace {
 // Struct_1408c48e0_combatData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c48e0_combatData {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int targetHandle;                 // 28  src: GUESS (low)
+    unsigned int otherHandle;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* targetRoot;                        // D0  src: GUESS (low)
+    void* otherRoot;                        // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c48e0_combatData) == 0xE0, "Struct_1408c48e0_combatData layout");
 }
@@ -118,10 +118,10 @@ char CombatBehaviorMaintainOptimalRange::Update() {
         unsigned targetHandle;  // src: GUESS (low)
         Struct_1408c48e0_targetRoot* targetRoot;  // src: GUESS (low)
         if (combatData->unkC8) {
-            targetRoot = (Struct_1408c48e0_targetRoot*)combatData->unkD0;
+            targetRoot = (Struct_1408c48e0_targetRoot*)combatData->targetRoot;
             targetHandle = 0;
         } else {
-            targetHandle = combatData->unk28;
+            targetHandle = combatData->targetHandle;
             targetRoot = 0;
         }
         unsigned handleKeyCopyA = targetHandle;  // src: GUESS (low)
@@ -138,10 +138,10 @@ char CombatBehaviorMaintainOptimalRange::Update() {
         Struct_1408c48e0_otherRoot* otherRoot;  // src: GUESS (low)
         unsigned otherHandle;  // src: GUESS (low)
         if (combatData->unkC8) {
-            otherRoot = (Struct_1408c48e0_otherRoot*)combatData->unkD8;
+            otherRoot = (Struct_1408c48e0_otherRoot*)combatData->otherRoot;
             otherHandle = 0;
         } else {
-            otherHandle = combatData->unk2C;
+            otherHandle = combatData->otherHandle;
             otherRoot = 0;
         }
         unsigned otherKey = otherHandle;  // src: GUESS (low)

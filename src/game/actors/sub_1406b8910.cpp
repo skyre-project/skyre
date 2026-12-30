@@ -44,7 +44,7 @@ namespace {
 struct Struct_1406b8910_freeNode {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b8910_freeNode) == 0x18, "Struct_1406b8910_freeNode layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1406b8910_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8910_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b8910_prev) == 0x18, "Struct_1406b8910_prev layout");
 }
@@ -170,16 +170,16 @@ retry:
             freeNode->unk08 = value->unk00;
             if (value->unk00)
                 _InterlockedIncrement((volatile long*)&value->unk00->unk08);
-            freeNode->unk10 = savedNext;
+            freeNode->next = savedNext;
             *(char**)&bucket->unk10 = (char*)freeNode;
         } else {
             // Occupant belongs elsewhere: move it to the free node and claim the bucket.
             Struct_1406b8910_cur* cur;  // src: GUESS (medium)
-            for (cur = (Struct_1406b8910_cur*)prev->unk10; (char*)cur != (char*)bucket; cur = (Struct_1406b8910_cur*)cur->unk10)
+            for (cur = (Struct_1406b8910_cur*)prev->freeNode; (char*)cur != (char*)bucket; cur = (Struct_1406b8910_cur*)cur->unk10)
                 prev = (Struct_1406b8910_prev*)cur;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-            freeNode->unk10 = bucket->unk10;
-            prev->unk10 = (char*)freeNode;
+            freeNode->next = bucket->unk10;
+            prev->freeNode = (char*)freeNode;
             Struct_1406b8910_bucket* savedHead = (Struct_1406b8910_bucket*)hashTable->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040((void**)bucket, key);
             bucket->unk08 = value->unk00;

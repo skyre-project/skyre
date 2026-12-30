@@ -7,12 +7,12 @@ namespace {
 struct Struct_1411f0ce0_table {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x10];
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x14];
-    void* unk40;  // 40
+    void* arrayBase;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f0ce0_table) == 0x48, "Struct_1411f0ce0_table layout");
 }
@@ -24,7 +24,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" long long sub_1411f0ce0(Struct_1411f0ce0_table* table /* src: GUESS (medium) */, char* visitor /* src: GUESS (medium) */) {
-    unsigned count = table->unk10;  // src: GUESS (medium)
+    unsigned count = table->count;  // src: GUESS (medium)
     // visitor slot +0x20: begin-scan callback with the entry count
     (*(void (**)(char*, unsigned))(*(char**)visitor + 0x20))(visitor, count);
     if (count) {
@@ -65,7 +65,7 @@ extern "C" long long sub_1411f0ce0(Struct_1411f0ce0_table* table /* src: GUESS (
     (*(void (**)(char*, unsigned))(*(char**)visitor + 0x20))(visitor, table->unk24 - table->unk28);
     unsigned int** cur = 0;  // src: GUESS (medium)
     unsigned int** end = 0;  // src: GUESS (medium)
-    char* arrayBase = (char*)table->unk40;  // src: GUESS (medium)
+    char* arrayBase = (char*)table->arrayBase;  // src: GUESS (medium)
     if (arrayBase) {
         end = (unsigned int**)(arrayBase + 0x18ULL * table->unk24);
         unsigned char found = 0;  // src: GUESS (medium)
@@ -80,7 +80,7 @@ extern "C" long long sub_1411f0ce0(Struct_1411f0ce0_table* table /* src: GUESS (
     }
     unsigned int** scanEnd;  // src: GUESS (medium)
     for (;;) {
-        char* base = (char*)table->unk40;  // src: GUESS (medium)
+        char* base = (char*)table->arrayBase;  // src: GUESS (medium)
         scanEnd = base ? (unsigned int**)(base + 0x18ULL * table->unk24) : 0;
         if (cur == scanEnd) break;
         unsigned* node = 0;  // src: GUESS (medium)

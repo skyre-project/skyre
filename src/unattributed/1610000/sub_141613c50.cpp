@@ -32,9 +32,9 @@ struct Struct_141613c50_owner {
     Struct_141613c50_inner* unk68;  // 68
     unsigned char _pad_70[0x10];
     unsigned char unk80[0x50];           // 80
-    Struct_141613c50_flagHolder* unkD0;  // D0
+    Struct_141613c50_flagHolder* uiObj;  // D0  src: GUESS (low)
     unsigned char _pad_D8[0x8];
-    Struct_141613c50_flagHolder* unkE0;  // E0
+    Struct_141613c50_flagHolder* flagHolder;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141613c50_owner) == 0xE8, "Struct_141613c50_owner layout");
 }
@@ -46,8 +46,8 @@ struct Struct_141613c50_inner {
     long long unk58;                    // 58
     long long unk60;                    // 60
     unsigned char _pad_68[0xC];
-    int unk74;                          // 74
-    int unk78;                          // 78
+    int subIndex;                          // 74  src: GUESS (low)
+    int index;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_141613c50_inner) == 0x80, "Struct_141613c50_inner layout");
@@ -58,9 +58,9 @@ extern "C" char DAT_141b59cc8[];
 
 extern "C" void** sub_141613c50(Struct_141613c50_owner* owner /* src: GUESS (medium) */) {
     Struct_141613c50_inner* inner = owner->unk68;  // src: GUESS (medium) (owner slot 0xD holds the inner object)
-    int oldSub = inner->unk74;  // src: GUESS (medium) (saved sub-index)
+    int oldSub = inner->subIndex;  // src: GUESS (medium) (saved sub-index)
     int subIdx = oldSub;  // src: GUESS (medium) (working copy of sub-index)
-    int oldIdx = inner->unk78;  // src: GUESS (medium) (saved outer index)
+    int oldIdx = inner->index;  // src: GUESS (medium) (saved outer index)
     long long count = (inner->unk60 - inner->unk58) >> 3;  // src: GUESS (medium) (element count from vector-like range)
     int newIdx = oldIdx + 1;  // src: GUESS (medium) (candidate outer index)
     if ((float)(oldSub + 4 * (oldIdx + 1)) >= (float)(int)count) {
@@ -77,22 +77,22 @@ extern "C" void** sub_141613c50(Struct_141613c50_owner* owner /* src: GUESS (med
     }
     bool doBlock = (newIdx == oldIdx && subIdx == oldSub);  // src: GUESS (medium) (true when the index did not move)
     if (!doBlock) {
-        inner->unk78 = newIdx;
-        inner->unk74 = subIdx;
+        inner->index = newIdx;
+        inner->subIndex = subIdx;
         // sub_141613100 is SearchResultsPage::SetFocusIndex (known name, comment only)
         SearchResultsPage_SetFocusIndex(inner, &owner->unk80, subIdx + 4 * newIdx);
         unsigned long long last = (unsigned long long)(((inner->unk60 - inner->unk58) >> 3) - 1) >> 2;  // src: GUESS (medium) (last valid outer index)
-        doBlock = ((float)last == (float)inner->unk78);
+        doBlock = ((float)last == (float)inner->index);
     }
     if (doBlock) {
         // Disable the UI flag object when the index is at its boundary.
-        Struct_141613c50_flagHolder* uiObj = owner->unkD0;  // src: GUESS (medium) (UI_Button3 object)
+        Struct_141613c50_flagHolder* uiObj = owner->uiObj;  // src: GUESS (medium) (UI_Button3 object)
         if (uiObj->unk00 == (void*)UI_Button3_vftable)
             uiObj->unk08 = 0;
         else
             (*(void (**)(void*, bool))(uiObj->unk00)->unk28)(uiObj, false);
     }
-    Struct_141613c50_flagHolder* flagHolder = owner->unkE0;  // src: GUESS (medium) (object whose flag is set at the end)
+    Struct_141613c50_flagHolder* flagHolder = owner->flagHolder;  // src: GUESS (medium) (object whose flag is set at the end)
     void** vt = (void**)flagHolder->unk00;  // src: GUESS (low) (vtable pointer)
     if (vt == (void**)UI_Button3_vftable) {
         flagHolder->unk08 = 1;

@@ -18,7 +18,7 @@ namespace {
 // Struct_140d7ea20_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7ea20_p {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long mask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7ea20_p) == 0x10, "Struct_140d7ea20_p layout");
 }
@@ -30,7 +30,7 @@ extern "C" void sub_140d7ea20(Struct_140d7ea20_a1* object /* src: GUESS (low) */
         BSTScatterTable_Resize_84290(object, heap, 8);
         return;
     }
-    unsigned long long mask = p->unk08;
+    unsigned long long mask = p->mask;
     if (5 * p->unk00 > 4 * mask + 4) {
         BSTScatterTable_Resize_84290(object, heap, 2 * mask + 2);
     }

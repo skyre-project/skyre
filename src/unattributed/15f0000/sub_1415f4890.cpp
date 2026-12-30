@@ -10,7 +10,7 @@ struct Struct_1415f4890_self {
     unsigned char _pad_0[0xD0];
     unsigned int unkD0;  // D0
     unsigned char _pad_D4[0x4];
-    void* unkD8;  // D8
+    void* resource;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f4890_self) == 0xE0, "Struct_1415f4890_self layout");
 }
@@ -18,10 +18,10 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 extern "C" void sub_1415f4890(Struct_1415f4890_self* self /* src: GUESS (high) */) {
     if (self->unkD0 != 0xCCFF00FFu) {
-        Opaque_1415f4890_resource* resource = (Opaque_1415f4890_resource*)self->unkD8;  // src: GUESS (medium)
+        Opaque_1415f4890_resource* resource = (Opaque_1415f4890_resource*)self->resource;  // src: GUESS (medium)
         if (resource)
             GRefCountNTSImpl_Release(resource);
-        self->unkD8 = 0;
+        self->resource = 0;
         self->unkD0 = 0xCCFF00FFu;  // sentinel marks the release as done
     }
 }

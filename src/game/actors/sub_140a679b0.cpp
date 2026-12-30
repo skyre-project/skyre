@@ -13,7 +13,7 @@ struct Opaque_140a679b0_valueB;
 namespace {
 // Struct_140a679b0_formSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a679b0_formSlot {
-    void* unk00;  // 00
+    void* slotObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a679b0_formSlot) == 0x8, "Struct_140a679b0_formSlot layout");
 }
@@ -33,7 +33,7 @@ extern "C" char DAT_14325a758[];
 extern "C" char DAT_14325a760[];
 
 extern "C" void sub_140a679b0(Struct_140a679b0_self* self /* src: GUESS (medium) */, Struct_140a679b0_formSlot* formSlot /* src: GUESS (low) */, Opaque_140a679b0_valueA* valueA /* src: GUESS (low) */, Opaque_140a679b0_valueB* valueB /* src: GUESS (low) */) {
-    Actor* slotObject = (Actor*)formSlot->unk00;  // src: GUESS (medium)
+    Actor* slotObject = (Actor*)formSlot->slotObject;  // src: GUESS (medium)
     Actor* typedForm = 0;  // src: GUESS (medium)
     if (!slotObject) goto LABEL_8;
     if ((char)slotObject->formType == 0x3e) typedForm = slotObject;

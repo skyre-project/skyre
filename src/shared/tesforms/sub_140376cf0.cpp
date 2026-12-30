@@ -19,7 +19,7 @@ namespace {
 // Struct_140376cf0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140376cf0_cursor {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140376cf0_cursor) == 0x10, "Struct_140376cf0_cursor layout");
 }
@@ -68,7 +68,7 @@ extern "C" char sub_140376cf0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (!item)
                 break;
             TESQuest* quest = item->owner;  // src: GUESS (medium)
-            cursor = (Struct_140376cf0_cursor*)cursor->unk08;
+            cursor = (Struct_140376cf0_cursor*)cursor->next;
             crt_memset(Destination, 0, 0x104);
             // TESQuestStageItem::GetLogEntry
             const char* logText = item->GetLogEntry((void**)quest);  // src: GUESS (medium)

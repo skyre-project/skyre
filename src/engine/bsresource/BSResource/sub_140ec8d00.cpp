@@ -52,7 +52,7 @@ struct Struct_140ec8d00_record {
     int unk0C;                          // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* stream;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec8d00_record) == 0x28, "Struct_140ec8d00_record layout");
 }
@@ -101,16 +101,16 @@ extern "C" bool sub_140ec8d00(BPlusTreeCursorState* cursor /* src: GUESS (medium
                     Ref handleRef;  // src: GUESS (medium)
                     handleRef.p = 0;
                     Req* req = 0;  // src: GUESS (medium)
-                    if (!sub_140ecbb20(record->unk20, &handleRef.p)) {
+                    if (!sub_140ecbb20(record->stream, &handleRef.p)) {
                         TagScope tag(8);
                         req = new Req(&handleRef.p, (unsigned int)record->unk0C & 0x3fffffffu, record->unk10 & 0x7fffffffu,
-                                      ((Struct_140ec8d00_a0*)record->unk20)->unk18);
+                                      ((Struct_140ec8d00_a0*)record->stream)->unk18);
                         BSTSmartPointer_BSResource_Stream_assign_ca3f0(outStream, req);
                         result = true;
                     }
                     return result;
                 }
-                BSResource__Stream* stream = (BSResource__Stream*)record->unk20;  // src: GUESS (medium)
+                BSResource__Stream* stream = (BSResource__Stream*)record->stream;  // src: GUESS (medium)
                 return ((int (*)(void*, void*))(*(const BSResource__Stream_vtbl**)stream)->DoCreateAsync)(stream, outStream) == 0;
             }
         }

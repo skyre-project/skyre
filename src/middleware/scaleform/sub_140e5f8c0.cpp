@@ -5,7 +5,7 @@ namespace {
 // Struct_140e5f8c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5f8c0_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long capacity;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_140e5f8c0_a1) == 0x18, "Struct_140e5f8c0_a1 layout");
@@ -14,16 +14,16 @@ extern "C" void GArrayDataBase_Reserve_eb120(void* self, void* self2, unsigned l
 
 extern "C" void sub_140e5f8c0(Struct_140e5f8c0_a1* self /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
     unsigned long long unk10 = (unsigned long long)self->unk10;
-    if (newCapacity >= (unsigned long long)self->unk08) {
+    if (newCapacity >= (unsigned long long)self->capacity) {
         if (newCapacity >= unk10) {
             GArrayDataBase_Reserve_eb120(self, self, newCapacity + (newCapacity >> 2));
-            self->unk08 = (long long)newCapacity;
+            self->capacity = (long long)newCapacity;
             return;
         }
     } else if (newCapacity < (unk10 >> 1)) {
         GArrayDataBase_Reserve_eb120(self, self, newCapacity);
-        self->unk08 = (long long)newCapacity;
+        self->capacity = (long long)newCapacity;
         return;
     }
-    self->unk08 = (long long)newCapacity;
+    self->capacity = (long long)newCapacity;
 }

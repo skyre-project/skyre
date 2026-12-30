@@ -19,7 +19,7 @@ struct Struct_140f20200_self {
     unsigned char _pad_48[0xD0];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140f20200_self) == 0x128, "Struct_140f20200_self layout");
@@ -33,7 +33,7 @@ extern "C" char sub_140f20200(void* node /* src: GUESS (low) */, unsigned char r
         return 0;
     if (!(*(void* (**)(void*))((char*)(self->unk00)->unk18))(self))
         return 0;
-    unsigned int childCount = self->unk122;  // src: GUESS (medium)
+    unsigned int childCount = self->childCount;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (low)
     if (!childCount)
         return 0;

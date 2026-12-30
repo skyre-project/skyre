@@ -32,7 +32,7 @@ namespace {
 struct Struct_14072a370_bestEntry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_14072a370_bestRef* unk08;  // 08
+    Struct_14072a370_bestRef* effect;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072a370_bestEntry) == 0x10, "Struct_14072a370_bestEntry layout");
 }
@@ -58,7 +58,7 @@ namespace {
 struct Struct_14072a370_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entryRef;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072a370_entry) == 0x10, "Struct_14072a370_entry layout");
 }
@@ -117,13 +117,13 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
         LABEL_12:
             if ((pSaveLoadGame->globalFlags & 2) == 0) {
                 value = (float)iMaxSummonedCreatures;
-                entryRef = (Struct_14072a370_entryRef*)entry->unk08;
+                entryRef = (Struct_14072a370_entryRef*)entry->entryRef;
                 entryTarget = entryRef ? (char*)entryRef->unk40 : 0;
                 BGSEntryPoint_HandleEntryPoint(0x44, (Obj*)target, entryTarget, &value, (void*)-2LL);
                 remaining = (this->entries->count) - (int)(float)((int)value + ((float)(value - (float)(int)value) >= 0.5f)) + 1;
                 while (remaining > 0) {
                     if (bestEntry) {
-                        effect = (ActiveEffect*)bestEntry->unk08;
+                        effect = (ActiveEffect*)bestEntry->effect;
                         if (effect) effect->Dispel(0);
                         this->RemoveEntryByKey16((unsigned*)bestEntry);
                     }
@@ -135,8 +135,8 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
                             scan2 = (Struct_14072a370_scan2*)container2->data;
                             end2 = (char*)scan2 + ((unsigned long long)count2 << 4);
                             if ((char*)scan2 != end2) {
-                                while (*(unsigned*)scan2 != entry->unk00 || scan2->unk08 != (char*)entry->unk08) {
-                                    if (!bestEntry || (cand2 = (Struct_14072a370_bestRef*)scan2->unk08) == 0 || ((bestRef2 = bestEntry->unk08) != 0 && cand2->unk70 > bestRef2->unk70)) {
+                                while (*(unsigned*)scan2 != entry->unk00 || scan2->unk08 != (char*)entry->entryRef) {
+                                    if (!bestEntry || (cand2 = (Struct_14072a370_bestRef*)scan2->unk08) == 0 || ((bestRef2 = bestEntry->effect) != 0 && cand2->unk70 > bestRef2->unk70)) {
                                         bestEntry = (Struct_14072a370_bestEntry*)scan2;
                                     }
                                     ++scan2;
@@ -157,11 +157,11 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
                 newSlot = (Struct_14072a370_entry*)(*(char**)recordArray + ((unsigned long long)newIndex << 4));
                 newSlot->unk00 = 0;
                 newSlot->unk00 = entry->unk00;
-                newSlot->unk08 = entry->unk08;
+                newSlot->entryRef = entry->entryRef;
             }
         } else {
-            while (*(unsigned*)scanPtr != entry->unk00 || scanPtr->unk08 != (char*)entry->unk08) {
-                if (!bestEntry || (cand = (Struct_14072a370_bestRef*)scanPtr->unk08) == 0 || ((bestRef = bestEntry->unk08) != 0 && cand->unk70 > bestRef->unk70)) {
+            while (*(unsigned*)scanPtr != entry->unk00 || scanPtr->unk08 != (char*)entry->entryRef) {
+                if (!bestEntry || (cand = (Struct_14072a370_bestRef*)scanPtr->unk08) == 0 || ((bestRef = bestEntry->effect) != 0 && cand->unk70 > bestRef->unk70)) {
                     bestEntry = (Struct_14072a370_bestEntry*)scanPtr;
                 }
                 ++scanPtr;

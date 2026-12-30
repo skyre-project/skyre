@@ -8,7 +8,7 @@ namespace {
 // Struct_1411c8a20_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c8a20_listHead {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long listHead;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
     long long unk18;                    // 18
     long long unk20;                    // 20
@@ -32,7 +32,7 @@ long long* BSPrecomputedNavmeshInfoSearch::Construct() {
     *((long long*)this) = (long long)vtbl_141abcd38;
     Struct_1411c8a20_listHead* listHead = (Struct_1411c8a20_listHead*)((long long*)this + 1);  // src: GUESS (medium) this-linked list head
     listHead->unk00 = 0;
-    listHead->unk08 = (long long)listHead;
+    listHead->listHead = (long long)listHead;
     listHead->unk10 = 0;
     listHead->unk18 = 0;
     listHead->unk20 = 0;

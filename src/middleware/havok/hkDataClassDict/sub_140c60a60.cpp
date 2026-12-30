@@ -28,7 +28,7 @@ struct Struct_140c60a60_a3 {
     void* unk08;                        // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* memberClass;                        // 18  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
     long long unk28;  // 28
@@ -70,7 +70,7 @@ extern "C" long long sub_140c60a60(hkDataClassDict* self /* src: GUESS (medium) 
         memberClass = hkCachedHashMap_getWithDefault(((Struct_140c60a60_a1_unk10*)self->world)->unk10 + 8, (void*)unk10, 0);
     else
         memberClass = 0;
-    out->unk18 = memberClass;
+    out->memberClass = memberClass;
     out->unk10 = memberInfo->unk18;
     out->unk20 = memberInfo->unk1C;
     long long result = memberInfo->unk20;

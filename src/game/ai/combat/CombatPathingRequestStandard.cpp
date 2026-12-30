@@ -63,7 +63,7 @@ namespace {
 // Struct_1408e7cf0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e7cf0_threadData {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int perThreadStamp;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1408e7cf0_threadData) == 0x2A10, "Struct_1408e7cf0_threadData layout");
@@ -125,7 +125,7 @@ int CombatPathingRequestStandard::GetType_1408e7cf0() {
     try {
         char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium) (gs:[0x58] is the TLS array)
         Struct_1408e7cf0_threadData* threadData = (Struct_1408e7cf0_threadData*)((char**)tlsArray)[(unsigned long long)g_tls_index];  // src: GUESS (medium) (per-thread slot)
-        int perThreadStamp = threadData->unk2A08;  // src: GUESS (low) (per-thread counter)
+        int perThreadStamp = threadData->perThreadStamp;  // src: GUESS (low) (per-thread counter)
         if (CombatPathingRequestStandard_GetType_e7cf0_guard <= perThreadStamp)
             return CombatPathingRequestStandard_GetType_e7cf0_static_int;
         crt_Init_thread_header(&CombatPathingRequestStandard_GetType_e7cf0_guard);

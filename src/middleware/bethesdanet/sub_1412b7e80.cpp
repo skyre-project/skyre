@@ -12,7 +12,7 @@ struct Struct_1412b7e80_a1 {
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x1C];
     unsigned char unk48[0x38];          // 48  src: SHAPE (embedded object: address only)
-    void* unk80;                        // 80
+    void* handler;                        // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412b7e80_a1) == 0x88, "Struct_1412b7e80_a1 layout");
 }
@@ -90,7 +90,7 @@ extern "C" uint64_t sub_1412b7e80(Struct_1412b7e80_a1* owner /* src: GUESS (medi
         toDestroy->DeleteThis((void*)toDestroy != (void*)&tmp1);
     }
 
-    void* handler = owner->unk80;
+    void* handler = owner->handler;
     if (handler && owner->unk10 == 0 && owner->unk28 > 0) {
         (*(void (**)(void*, void*))(*(char**)handler + 0x10))(handler, &owner->unk18);
     }

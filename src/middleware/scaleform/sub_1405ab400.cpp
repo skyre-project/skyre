@@ -21,7 +21,7 @@ struct Struct_1405ab400_v8 {
     unsigned int unk04;                 // 04
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* entryTitle;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ab400_v8) == 0x20, "Struct_1405ab400_v8 layout");
 }
@@ -68,7 +68,7 @@ extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) 
                 nameText.p = 0;
                 nameText.n = 0;
                 const char* entryTitle = str_Empty_19;
-                if (unk00->unk18) entryTitle = (const char*)unk00->unk18;
+                if (unk00->entryTitle) entryTitle = (const char*)unk00->entryTitle;
                 BSString_Set_0d710(&nameText, entryTitle, 0);
                 if (!NamedEntry_GetFlag0x8C(contentId)) {
                     const char* chars = str_Empty_19;

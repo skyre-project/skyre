@@ -14,19 +14,19 @@ struct Opaque_141020fb0_ptrA;
 namespace {
 // Struct_141020fb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141020fb0_self {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    unsigned long long count;           // 00  src: GUESS (low)
+    unsigned long long seed;           // 08  src: GUESS (low)
+    void* ptrA;                        // 10  src: GUESS (low)
+    void* ptrB;                        // 18  src: GUESS (low)
+    void* ptrC;                        // 20  src: GUESS (low)
     long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long initVal;                    // 30  src: GUESS (low)
     int unk38;                          // 38
-    int unk3C;                          // 3C
+    int slotCount;                          // 3C  src: GUESS (low)
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
     void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* context;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141020fb0_self) == 0x58, "Struct_141020fb0_self layout");
 }
@@ -52,31 +52,31 @@ extern "C" int sub_141020fb0(Struct_141020fb0_self* self /* src: GUESS (medium) 
     if ((unsigned)(slotCount - 1) > 0x62u || !ptrA || !ptrB || !ptrC || !DirectX_CalculateMipLevels3D((unsigned long long)ptrA, (unsigned long long)ptrB, (unsigned long long)ptrC, &initVal))
         return 0x80070057;
     DirectX_ScratchImage_Release((MemoryManager*)self);
-    self->unk30 = initVal;
-    self->unk10 = ptrA;
-    self->unk18 = ptrB;
-    self->unk20 = ptrC;
+    self->initVal = initVal;
+    self->ptrA = ptrA;
+    self->ptrB = ptrB;
+    self->ptrC = ptrC;
     self->unk28 = 1;
     self->unk38 = 0;
-    self->unk3C = slotCount;
+    self->slotCount = slotCount;
     self->unk40 = 4;
     u64 elemCount /* src: GUESS (medium) */;
     unsigned long long scratch[4] /* src: GUESS (low) */;
-    DirectX_DetermineImageArray(&self->unk10, 0, &elemCount, scratch);
+    DirectX_DetermineImageArray(&self->ptrA, 0, &elemCount, scratch);
     unsigned long long count /* src: GUESS (medium) */ = elemCount;
     void* elems /* src: GUESS (medium) */ = new Elem0x30[elemCount];
     self->unk48 = elems;
     if (elems) {
-        self->unk00 = count;
+        self->count = count;
         // Zero-fill the new element array (count * 0x30 bytes).
         crt_memset(elems, 0, count * 0x30);
         unsigned long long seed /* src: GUESS (low) */ = scratch[0];
         Opaque_141020fb0_ctx* ctx /* src: GUESS (low) */ = (Opaque_141020fb0_ctx*)ourMemalign(0x10, seed);
-        self->unk50 = ctx;
+        self->context = ctx;
         if (ctx) {
             void* elemsPtr /* src: GUESS (low) */ = self->unk48;
-            self->unk08 = seed;
-            if (DirectX_SetupImageArray(ctx, seed, &self->unk10, 0, elemsPtr, count))
+            self->seed = seed;
+            if (DirectX_SetupImageArray(ctx, seed, &self->ptrA, 0, elemsPtr, count))
                 return 0;
             // Second-stage failure: release and return E_FAIL (0x80004005).
             DirectX_ScratchImage_Release((MemoryManager*)self);

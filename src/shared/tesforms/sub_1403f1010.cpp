@@ -6,7 +6,7 @@ namespace {
 // Struct_1403f1010_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f1010_node {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* next;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f1010_node) == 0x48, "Struct_1403f1010_node layout");
 }
@@ -23,7 +23,7 @@ extern "C" void sub_1403f1010(Struct_1403f3300** head /* src: GUESS (medium) */)
     }
     Opaque_1403f1010_next* next;  // src: GUESS (high)
     do {
-        next = (Opaque_1403f1010_next*)node->unk40;
+        next = (Opaque_1403f1010_next*)node->next;
         BSFixedString_Release_AtOffset_0x28(node);
         operator_delete_sized(node, 0x48);  // sized free of one 0x48-byte node
         node = (Struct_1403f1010_node*)next;

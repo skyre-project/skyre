@@ -31,7 +31,7 @@ struct Struct_1404deb40_list {
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404deb40_list) == 0x20, "Struct_1404deb40_list layout");
@@ -59,7 +59,7 @@ extern "C" unsigned sub_1404deb40(void** owner /* src: GUESS (medium) */, Struct
     }
     list = (Struct_1404deb40_list*)*owner;
     foundIndex = 0xFFFFFFFF;
-    count = list->unk18;
+    count = list->count;
     i = 0;
     if (!count) goto LABEL_9;
     tempRef = (Struct_1404deb40_tempRef*)target;
@@ -77,7 +77,7 @@ LABEL_9:
     // not found: append through the array's allocator
     allocCtx[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocCtx[1] = list;
-    slot = BSTArrayBase_AddUninitialized(&list->unk18, allocCtx, list->unk10, 8);
+    slot = BSTArrayBase_AddUninitialized(&list->count, allocCtx, list->unk10, 8);
     if (slot != 0xFFFFFFFF) {
         ((char**)list->unk08)[slot] = target;
         tempRef = (Struct_1404deb40_tempRef*)target;

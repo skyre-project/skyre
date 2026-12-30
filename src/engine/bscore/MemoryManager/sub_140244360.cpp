@@ -44,9 +44,9 @@ namespace {
 struct Struct_140244360_src {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int recordCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* blockTable;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     char unk20;  // 20
     unsigned char _pad_21[0x7];
@@ -68,9 +68,9 @@ extern "C" bool sub_140244360(Struct_140244360_src* src /* src: GUESS (low) */, 
     char* blockPos = (char*)&field2Pos->unk04;  // src: GUESS (low)
     if (blockPos > end)
         return false;
-    field2Pos->unk00 = src->unk08;
+    field2Pos->unk00 = src->recordCount;
 
-    int recordCount = src->unk08;  // src: GUESS (medium)
+    int recordCount = src->recordCount;  // src: GUESS (medium)
     int recordStride = recordCount + 0x11;  // src: GUESS (low)
     if (src->unk20 == 0)
         recordStride = recordCount;
@@ -82,7 +82,7 @@ extern "C" bool sub_140244360(Struct_140244360_src* src /* src: GUESS (low) */, 
             char* nextPos = blockPos + blockBytes;  // src: GUESS (medium)
             if (nextPos > end)
                 return false;
-            void** blockTable = (void**)src->unk10;  // src: GUESS (medium)
+            void** blockTable = (void**)src->blockTable;  // src: GUESS (medium)
             memcpy(blockPos, blockTable[blockIndex], blockBytes);
             ++blockIndex;
             blockPos = nextPos;

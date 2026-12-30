@@ -13,7 +13,7 @@ namespace {
 // Struct_140c8dd90_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8dd90_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* subAgent;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8dd90_entry) == 0x10, "Struct_140c8dd90_entry layout");
 }
@@ -95,7 +95,7 @@ extern "C" void sub_140c8dd90(hkpShapeCollectionAgent* self /* src: GUESS (mediu
             tempBody.m_shapeKey = key;
             tempBody.m_shape = childShape;
 
-            void* subAgent = entry->unk08;
+            void* subAgent = entry->subAgent;
             (*(void(__fastcall**)(void*, TempCdBody*, uint64_t, uint64_t, char*))(*(uint64_t*)subAgent + 0x18))(
                 subAgent, &tempBody, ctxA, ctxB, (char*)collectorOut);
 

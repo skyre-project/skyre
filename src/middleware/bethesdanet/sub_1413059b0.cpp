@@ -9,7 +9,7 @@ struct Struct_1413059b0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* ctrl;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413059b0_self) == 0x20, "Struct_1413059b0_self layout");
 }
@@ -33,10 +33,10 @@ extern "C" void** sub_1413059b0(Struct_1413059b0_self* self, void** out) {
     SharedReadGuard g{lock};
     out[0] = nullptr;
     out[1] = nullptr;
-    volatile long* ctrl = (volatile long*)self->unk18;
+    volatile long* ctrl = (volatile long*)self->ctrl;
     if (ctrl) {
         _InterlockedIncrement(ctrl + 2);
-        ctrl = (volatile long*)self->unk18;
+        ctrl = (volatile long*)self->ctrl;
     }
     out[0] = self->unk10;
     out[1] = (void*)ctrl;

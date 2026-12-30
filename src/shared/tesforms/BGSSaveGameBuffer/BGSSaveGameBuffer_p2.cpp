@@ -18,7 +18,7 @@ namespace {
 // Struct_140639a80_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140639a80_dst {
     unsigned short unk00;               // 00
-    char unk02;                         // 02
+    char recTag;                         // 02  src: GUESS (low)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140639a80_dst) == 0x8, "Struct_140639a80_dst layout");
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140639a80_dst) == 0x8, "Struct_140639a80_dst layout"
 namespace {
 // Struct_140639b90_addr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140639b90_addr {
-    unsigned short unk00;  // 00
+    unsigned short length;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_140639b90_addr) == 0x8, "Struct_140639b90_addr layout");
@@ -119,7 +119,7 @@ void BGSSaveGameBuffer::WriteNumericID(ptrdiff_t numericId /* src: GUESS (low) *
     if (!((BGSSaveLoadManager*)pSaveLoadManager)->simulatedMode) {
         Struct_140639a80_dst* dst = (Struct_140639a80_dst*)((char*)this->buffer + pos);  // src: GUESS (medium)
         dst->unk00 = record16;
-        dst->unk02 = recTag;
+        dst->recTag = recTag;
     }
     if (newPos > this->bufferPosition)
         this->bufferPosition = newPos;
@@ -143,7 +143,7 @@ void BGSSaveGameBuffer::SaveString(const char* text /* src: GUESS (medium) */, u
     // Global flag gates the actual memory write; the buffer is always grown first.
     if (((BGSSaveLoadManager*)pSaveLoadManager)->simulatedMode == 0) {
         Struct_140639b90_addr* addr = (Struct_140639b90_addr*)((unsigned long long)pos + (unsigned long long)this->buffer);  // src: GUESS (medium)
-        addr->unk00 = len;
+        addr->length = len;
     }
     pos = this->bufferPosition;
     if (end > pos) {

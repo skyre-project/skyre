@@ -56,7 +56,7 @@ namespace {
 // Struct_1406dde60_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406dde60_entry {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long copyList;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_1406dde60_entry) == 0x18, "Struct_1406dde60_entry layout");
@@ -145,7 +145,7 @@ void DisplacedItems::AddDisplacedItem(long long handle /* src: GUESS (low) */, B
         u64 slot = index;  // src: GUESS (low)
         Struct_1406dde60_entry* entry = (Struct_1406dde60_entry*)((long long*)array->handle + 3 * slot);  // src: GUESS (medium)
         entry->unk00 = handleCopy;
-        entry->unk08 = (long long)copyList;
+        entry->copyList = (long long)copyList;
         entry->unk10 = value;
     }
 }

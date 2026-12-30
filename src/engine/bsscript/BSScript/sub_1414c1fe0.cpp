@@ -37,7 +37,7 @@ struct Struct_1414c1fe0_cur {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c1fe0_cur) == 0x18, "Struct_1414c1fe0_cur layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1414c1fe0_frame: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c1fe0_frame {
     unsigned char _pad_0[0x8];
-    Struct_1414c1fe0_frame* unk08;  // 08
+    Struct_1414c1fe0_frame* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
@@ -66,7 +66,7 @@ namespace {
 // Struct_1414c1fe0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c1fe0_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* endSentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c1fe0_prev) == 0x18, "Struct_1414c1fe0_prev layout");
 }
@@ -80,7 +80,7 @@ struct Struct_1414c1fe0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c1fe0_node) == 0x18, "Struct_1414c1fe0_node layout");
 }
@@ -314,7 +314,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             if (table1) {
                 unsigned mask1 = vm->allRunningStacks.capacity - 1;
                 Struct_1414c1fe0_node* node = (Struct_1414c1fe0_node*)(table1 + 0x18ULL * (hash1 & mask1));
-                if (node->unk10 != nullptr) {
+                if (node->next != nullptr) {
                     char* sentinel = (char*)vm->allRunningStacks.sentinel;
                     for (;;) {
                         if (node->unk00 == key) {
@@ -328,7 +328,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                     if (obj) {
                                         BSScript_Object_UnlockForRunning(obj, val);
                                     }
-                                    frame = frame->unk08;
+                                    frame = frame->next;
                                     BSScript_Stack_PopFrame(val);
                                 }
 
@@ -338,32 +338,32 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                 if (table2) {
                                     unsigned mask2 = vm->allRunningStacks.capacity - 1;
                                     Struct_1414c1fe0_cur* cur = (Struct_1414c1fe0_cur*)(table2 + 0x18ULL * (hash2 & mask2));
-                                    if (cur->unk10 != nullptr) {
+                                    if (cur->next != nullptr) {
                                         Struct_1414c1fe0_prev* prev = nullptr;
                                         bool found = true;
                                         while (cur->unk00 != key) {
                                             prev = (Struct_1414c1fe0_prev*)cur;
-                                            cur = (Struct_1414c1fe0_cur*)cur->unk10;
+                                            cur = (Struct_1414c1fe0_cur*)cur->next;
                                             if ((char*)cur == (char*)vm->allRunningStacks.sentinel) {
                                                 found = false;
                                                 break;
                                             }
                                         }
                                         if (found) {
-                                            Struct_1414c1fe0_next* next = (Struct_1414c1fe0_next*)cur->unk10;
+                                            Struct_1414c1fe0_next* next = (Struct_1414c1fe0_next*)cur->next;
                                             char* endSentinel = (char*)vm->allRunningStacks.sentinel;
                                             if ((char*)next == endSentinel) {
                                                 if (prev) {
-                                                    prev->unk10 = endSentinel;
+                                                    prev->endSentinel = endSentinel;
                                                 }
-                                                cur->unk10 = nullptr;
+                                                cur->next = nullptr;
                                                 char* oldVal = cur->unk08;
                                                 if (oldVal && _InterlockedExchangeAdd((volatile long*)oldVal, -1) == 1) {
                                                     BSScript_Stack_Dtor(oldVal);
                                                     operator_delete_sized(oldVal, 0xA0);
                                                 }
                                             } else {
-                                                cur->unk10 = nullptr;
+                                                cur->next = nullptr;
                                                 char* oldVal = cur->unk08;
                                                 if (oldVal && _InterlockedExchangeAdd((volatile long*)oldVal, -1) == 1) {
                                                     BSScript_Stack_Dtor(oldVal);
@@ -371,11 +371,11 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                                                 }
                                                 if (next) {
                                                     _mm_storeu_ps((float*)cur, _mm_loadu_ps((const float*)next));
-                                                    *(uint64_t*)&cur->unk10 = next->unk10;
+                                                    *(uint64_t*)&cur->next = next->unk10;
                                                 } else {
                                                     *(uint64_t*)cur = 0;
                                                     cur->unk08 = 0;
-                                                    cur->unk10 = 0;
+                                                    cur->next = 0;
                                                     *_errno() = 0x16;
                                                     _invalid_parameter_noinfo();
                                                 }
@@ -388,7 +388,7 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                             }
                             break;
                         }
-                        node = (Struct_1414c1fe0_node*)node->unk10;
+                        node = (Struct_1414c1fe0_node*)node->next;
                         if ((char*)node == sentinel) {
                             break;
                         }

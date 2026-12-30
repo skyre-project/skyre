@@ -20,12 +20,12 @@ static_assert(sizeof(Struct_14039d500_dstEntry) == 0x8, "Struct_14039d500_dstEnt
 namespace {
 // Struct_14039d500_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14039d500_self {
-    unsigned char unk00;  // 00
+    unsigned char rootFlag;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
@@ -41,11 +41,11 @@ struct MemoryManager;
 namespace {
 // Struct_14039d500_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14039d500_src {
-    unsigned char unk00;  // 00
+    unsigned char rootFlag;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
@@ -71,7 +71,7 @@ extern "C" unsigned long long sub_14039d500(Struct_14039d500_self* self /* src: 
         BSTArrayHeapAllocator_Deallocate(&self->unk20);
         self->unk30 = 0;
     }
-    for (i = 0; i < self->unk18; ++i) {
+    for (i = 0; i < self->count; ++i) {
         Opaque_14039d500_p* p = (Opaque_14039d500_p*)((void**)self->unk08)[i];  // src: GUESS (medium) pointer from old table
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -79,13 +79,13 @@ extern "C" unsigned long long sub_14039d500(Struct_14039d500_self* self /* src: 
     }
     if (self->unk08) {
         BSTArrayHeapAllocator_Deallocate(&self->unk08);
-        self->unk18 = 0;
+        self->count = 0;
     }
     BSTArray_resize_9ed60(&self->unk20, src->unk30);
-    unsigned int srcCount = src->unk18;  // src: GUESS (medium) entry count of source
+    unsigned int srcCount = src->count;  // src: GUESS (medium) entry count of source
     unsigned int oldCount = 0, oldCap = 0;  // src: GUESS (medium) old count / capacity
-    if (!srcCount || (oldCount = self->unk18, srcCount == oldCount) || (oldCap = self->unk10, srcCount <= oldCap) || (oldCap ? BSTArrayHeapAllocator_Reallocate(&self->unk08, srcCount, oldCount, 0, 0, 8) : BSTArrayHeapAllocator_Allocate(&self->unk08, srcCount, 8))) {
-        self->unk18 = srcCount;
+    if (!srcCount || (oldCount = self->count, srcCount == oldCount) || (oldCap = self->unk10, srcCount <= oldCap) || (oldCap ? BSTArrayHeapAllocator_Reallocate(&self->unk08, srcCount, oldCount, 0, 0, 8) : BSTArrayHeapAllocator_Allocate(&self->unk08, srcCount, 8))) {
+        self->count = srcCount;
     }
     for (unsigned int entryIdx = 0; entryIdx < src->unk30; ++entryIdx) {  // src: GUESS (medium) entry loop
         u64 entryOff = 6ULL * entryIdx;  // src: GUESS (medium) 6-byte entry stride
@@ -94,7 +94,7 @@ extern "C" unsigned long long sub_14039d500(Struct_14039d500_self* self /* src: 
         dstEntry->unk00 = srcEntry->unk00;
         dstEntry->unk04 = srcEntry->unk04;
     }
-    if (src->unk18) {
+    if (src->count) {
         do {
             u64 strOff = 8ULL * strIdx;  // src: GUESS (medium) 8-byte pointer slot
             u64 len = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium) strlen counter
@@ -107,9 +107,9 @@ extern "C" unsigned long long sub_14039d500(Struct_14039d500_self* self /* src: 
             strcpy_s(dst, len + 1, *(const char**)((char*)src->unk08 + strOff));
             *(char**)((char*)self->unk08 + strOff) = dst;
             strIdx = strIdx + 1;
-        } while (strIdx < src->unk18);
+        } while (strIdx < src->count);
     }
-    unsigned char rootFlag = src->unk00;  // src: GUESS (low) leading byte of source record
-    self->unk00 = rootFlag;
+    unsigned char rootFlag = src->rootFlag;  // src: GUESS (low) leading byte of source record
+    self->rootFlag = rootFlag;
     return rootFlag;  // src: GUESS (low)
 }

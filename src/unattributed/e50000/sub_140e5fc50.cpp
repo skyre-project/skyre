@@ -5,7 +5,7 @@ namespace {
 // Struct_140e5fc50_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5fc50_vec {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long size;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_140e5fc50_vec) == 0x18, "Struct_140e5fc50_vec layout");
@@ -14,7 +14,7 @@ extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void GArrayDataBase_Reserve_8_5f660(void*, __int64, unsigned long long);  // 140e5f660
 
 extern "C" void sub_140e5fc50(Struct_140e5fc50_vec* vec /* src: GUESS (medium) */, __int64 item /* src: GUESS (low) */, unsigned __int64 newSize /* src: GUESS (medium) */) {
-    unsigned __int64 oldSize = vec->unk08;  // src: GUESS (medium)
+    unsigned __int64 oldSize = vec->size;  // src: GUESS (medium)
     if (newSize < oldSize) {
         __int64* slot = (__int64*)(vec->unk00 + 8 * (oldSize - 1));  // src: GUESS (medium)
         size_t remaining = oldSize - newSize;  // src: GUESS (medium)
@@ -34,5 +34,5 @@ extern "C" void sub_140e5fc50(Struct_140e5fc50_vec* vec /* src: GUESS (medium) *
         if (newSize >= (unsigned __int64)vec->unk10)
             GArrayDataBase_Reserve_8_5f660(vec, item, newSize + (newSize >> 2));
     }
-    vec->unk08 = newSize;
+    vec->size = newSize;
 }

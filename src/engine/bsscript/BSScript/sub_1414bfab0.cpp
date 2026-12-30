@@ -38,9 +38,9 @@ struct Struct_1414bfab0_vm {
     unsigned char unk9480[0x4];         // 9480
     unsigned int unk9484;               // 9484
     unsigned char _pad_9488[0x8];
-    void* unk9490;  // 9490
+    void* sentinel;  // 9490  src: GUESS (low)
     unsigned char _pad_9498[0x8];
-    void* unk94A0;  // 94A0
+    void* table;  // 94A0  src: GUESS (low)
     unsigned char _pad_94A8[0x48];
     unsigned char unk94F0[0x1];  // 94F0 only its address is used: extent unknown
 };
@@ -254,12 +254,12 @@ extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */,
                 unsigned int hash;
                 BSCRC32_CRC_8Bytes(&hash, handle);
 
-                ScatterEntry* table = (ScatterEntry*)vm->unk94A0;
+                ScatterEntry* table = (ScatterEntry*)vm->table;
                 if (table) {
                     unsigned int mask = vm->unk9484 - 1;
                     ScatterEntry* entry = &table[hash & mask];
                     if (entry->next != nullptr) {
-                        ScatterEntry* sentinel = (ScatterEntry*)vm->unk9490;
+                        ScatterEntry* sentinel = (ScatterEntry*)vm->sentinel;
                         while (entry->key != handle) {
                             entry = entry->next;
                             if (entry == sentinel)

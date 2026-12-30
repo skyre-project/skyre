@@ -44,7 +44,7 @@ struct Struct_141084920_dst {
     unsigned char unk08[0x8];           // 08
     void* unk10;                        // 10
     unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int count;                 // 1C  src: GUESS (low)
     unsigned char _pad_20[0x4];
     unsigned int unk24;  // 24
     unsigned char _pad_28[0x8];
@@ -68,7 +68,7 @@ void hkNiTriStripsShape::CopyShapeData(void* dst__p) {
     Struct_141084920_dst* dst /* src: GUESS (medium) */ = (Struct_141084920_dst*)dst__p;
     dst->unk04 = src->unkA0;
     unsigned int i = 0;  // src: GUESS (medium) loop index over dst entries
-    if (dst->unk1C != 0) {
+    if (dst->count != 0) {
         do {
             Struct_141084920_entry* entry = &((Struct_141084920_entry*)dst->unk10)[(unsigned long long)i];  // src: GUESS (medium) dst entry slot
             NiRefObject* obj = (NiRefObject*)entry->unk00;  // src: GUESS (medium) refcounted object held by entry
@@ -79,9 +79,9 @@ void hkNiTriStripsShape::CopyShapeData(void* dst__p) {
             }
             entry->unk08 = 0;
             ++i;
-        } while (i < dst->unk1C);
+        } while (i < dst->count);
     }
-    *(long long*)&dst->unk1C = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_141084920_dst)
+    *(long long*)&dst->count = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_141084920_dst)
     dst->unk30 = src->unk90;
     dst->unk34 = src->unk94;
     dst->unk38 = src->unk98;
@@ -90,7 +90,7 @@ void hkNiTriStripsShape::CopyShapeData(void* dst__p) {
         int j = 0;  // src: GUESS (medium) loop index over src entries
         do {
             Opaque_141084920_srcEntry* srcEntry = (Opaque_141084920_srcEntry*)&((Struct_141084920_unkB0_el*)src->unkB0)[(unsigned long long)(unsigned)j];  // src: GUESS (medium) source entry
-            unsigned int dstCount = dst->unk1C;  // src: GUESS (medium) current dst count
+            unsigned int dstCount = dst->count;  // src: GUESS (medium) current dst count
             if (dstCount >= dst->unk18)
                 NiTLargeObjectArray_SetSize(&dst->unk08, dst->unk24 + dstCount);
             NiTLargeObjectArray_SetAt((char*)&dst->unk08, dstCount, (long long*)srcEntry);

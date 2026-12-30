@@ -4,7 +4,7 @@
 namespace {
 // Struct_1415a3c70_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415a3c70_vec {
-    long long unk00;                    // 00
+    long long buffer;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
 };
@@ -14,7 +14,7 @@ extern "C" void operator_delete_sized(void*);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" void sub_1415a3c70(Struct_1415a3c70_vec* vec /* src: GUESS (medium) */) {
-    char* buf = (char*)vec->unk00;  // src: GUESS (medium)
+    char* buf = (char*)vec->buffer;  // src: GUESS (medium)
     if (buf) {
         // Capacity in bytes: (end - begin) of 2-byte elements, doubled.
         unsigned long long allocBytes = 2 * ((vec->unk10 - (long long)buf) >> 1);  // src: GUESS (low)
@@ -28,7 +28,7 @@ extern "C" void sub_1415a3c70(Struct_1415a3c70_vec* vec /* src: GUESS (medium) *
                 _invalid_parameter_noinfo_noreturn();
         }
         operator_delete_sized(buf);
-        vec->unk00 = 0;
+        vec->buffer = 0;
         vec->unk08 = 0;
         vec->unk10 = 0;
     }

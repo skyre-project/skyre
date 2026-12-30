@@ -5,7 +5,7 @@ namespace {
 // Struct_14160f1c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160f1c0_self {
     unsigned char _pad_0[0x58];
-    long long unk58;                    // 58
+    long long recordBegin;                    // 58  src: GUESS (low)
     long long unk60;                    // 60
 };
 static_assert(sizeof(Struct_14160f1c0_self) == 0x68, "Struct_14160f1c0_self layout");
@@ -14,7 +14,7 @@ extern "C" void UI_MarkdownText_SetLineFontSize(void* record /* src: GUESS (medi
 
 // Scans 0x58-byte records in a1's array; state 3 -> 2 (+ callback) or 6 depending on predecessor.
 extern "C" unsigned long long sub_14160f1c0(Struct_14160f1c0_self* self /* src: GUESS (medium) */) {
-    long long recordBegin = self->unk58;  // src: GUESS (medium)
+    long long recordBegin = self->recordBegin;  // src: GUESS (medium)
     u64 index = 0;  // src: GUESS (medium)
     long long byteSpan = self->unk60 - recordBegin;  // src: GUESS (medium)
     unsigned long long flag = (unsigned long long)(byteSpan / 0x58) >> 63;  // src: GUESS (low)
@@ -34,7 +34,7 @@ extern "C" unsigned long long sub_14160f1c0(Struct_14160f1c0_self* self /* src: 
                     UI_MarkdownText_SetLineFontSize(prevRecord, callbackArg);
                 }
             }
-            recordBegin = self->unk58;
+            recordBegin = self->recordBegin;
             ++index;
             byteSpan = self->unk60 - recordBegin;
             offset += 0x58;

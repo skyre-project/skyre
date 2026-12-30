@@ -12,10 +12,10 @@ struct Struct_1415c6dc0_self {
     unsigned char _pad_78[0x10];
     unsigned int unk88;  // 88
     unsigned char _pad_8C[0x44];
-    int unkD0;                          // D0
+    int index;                          // D0  src: GUESS (low)
     int unkD4;                          // D4
     unsigned char _pad_D8[0x28];
-    void* unk100;  // 100
+    void* timers;  // 100  src: GUESS (low)
     unsigned char _pad_108[0x88];
     void* unk190;  // 190
 };
@@ -51,13 +51,13 @@ extern "C" void sub_1415c6dc0(Struct_1415c6dc0_self* self /* src: GUESS (high) *
         if (childCount - 1 > 0)
             newIndex = childCount - 1;
     } else {
-        int index = self->unkD0;  // src: GUESS (medium)
+        int index = self->index;  // src: GUESS (medium)
         if (index < self->unkD4) {
             self->unk88 = 0;
             char** arr = (char**)self->unk70;  // src: GUESS (medium)
             UI_Button3_SetHighlighted((UI_Button3*)arr[index], 1);
             // reset the child's animation timers to their default values
-            Struct_1415c6dc0_timers* timers = (Struct_1415c6dc0_timers*)self->unk100;  // src: GUESS (low)
+            Struct_1415c6dc0_timers* timers = (Struct_1415c6dc0_timers*)self->timers;  // src: GUESS (low)
             float timerValue = timers->unkD0;  // src: GUESS (low)
             timers->unkD0 = 0.6f;
             timers->unkD4 = timerValue;

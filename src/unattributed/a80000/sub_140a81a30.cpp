@@ -8,7 +8,7 @@ namespace {
 // Struct_140a81a30_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a81a30_result {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* blockTable;                        // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140a81a30_result) == 0x18, "Struct_140a81a30_result layout");
@@ -32,7 +32,7 @@ extern "C" uint64_t sub_140a81a30(Struct_140a88ca0* container /* src: GUESS (hig
     if (head)
         result = (Struct_140a81a30_result*)(*head);
     uint64_t blockMask = result->unk10 - 1;  // src: GUESS (medium)
-    uint64_t** blockTable = (uint64_t**)result->unk08;  // src: GUESS (medium)
+    uint64_t** blockTable = (uint64_t**)result->blockTable;  // src: GUESS (medium)
     // Index splits into block (high bits) and slot (low bit) within the block.
     return blockTable[(lastIndex >> 1) & blockMask][lastIndex & 1];
 }

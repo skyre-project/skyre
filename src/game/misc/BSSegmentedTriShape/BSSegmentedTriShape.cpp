@@ -104,8 +104,8 @@ namespace {
 // Struct_140f1d900_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f1d900_dst {
     unsigned char _pad_0[0x138];
-    void* unk138;                       // 138
-    int unk140;                         // 140
+    void* buffer;                       // 138  src: GUESS (low)
+    int segmentDataNumSegments;                         // 140  src: GUESS (medium)
     unsigned char _pad_144[0x4];
     unsigned char unk148;  // 148
     unsigned char _pad_149[0x7];
@@ -322,14 +322,14 @@ void BSSegmentedTriShape::CopyMembers_140f1d900(void* dst__p, void* unused /* sr
     Struct_140f1d900_dst* dst /* src: GUESS (medium) */ = (Struct_140f1d900_dst*)dst__p;
     (void)unused;
     ((void (*)(void*, void*, long long))sub_140f17b80)(src, dst, (long long)unused);
-    void* oldBuffer = dst->unk138;  // src: GUESS (medium) dst's previous record buffer
+    void* oldBuffer = dst->buffer;  // src: GUESS (medium) dst's previous record buffer
     if (oldBuffer) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, false);
     }
     if (src->segmentDataSegments) {
-        dst->unk140 = src->segmentDataNumSegments;
+        dst->segmentDataNumSegments = src->segmentDataNumSegments;
         dst->unk148 = src->unk148;
         unsigned long long recordCount = src->segmentDataNumSegments;  // src: GUESS (medium) record count
         u64 hi;
@@ -338,17 +338,17 @@ void BSSegmentedTriShape::CopyMembers_140f1d900(void* dst__p, void* unused /* sr
             byteCount = ~0ULL;  // saturate on overflow
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        dst->unk138 = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, byteCount, 0, false);
+        dst->buffer = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, byteCount, 0, false);
         for (unsigned i = 0; i < src->segmentDataNumSegments; ++i) {  // src: GUESS (high) loop index
             u64 offset = 0x14ULL * i;  // src: GUESS (medium) byte offset of record i
             char* srcBuf = (char*)src->segmentDataSegments;  // src: GUESS (medium) source record buffer
-            char* dstBuf = (char*)dst->unk138;  // src: GUESS (medium) destination record buffer
+            char* dstBuf = (char*)dst->buffer;  // src: GUESS (medium) destination record buffer
             _mm_storeu_si128((__m128i*)(dstBuf + offset), _mm_loadu_si128((const __m128i*)(srcBuf + offset)));
             *(int*)(dstBuf + offset + 0x10) = *(int*)(srcBuf + offset + 0x10);
         }
     } else {
-        dst->unk138 = 0;
-        dst->unk140 = 0;
+        dst->buffer = 0;
+        dst->segmentDataNumSegments = 0;
     }
 }
 

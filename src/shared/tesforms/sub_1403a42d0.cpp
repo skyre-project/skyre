@@ -31,7 +31,7 @@ struct Struct_1403a42d0_self {
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403a42d0_self) == 0x30, "Struct_1403a42d0_self layout");
 }
@@ -44,7 +44,7 @@ extern "C" unsigned char sub_1403a42d0(Struct_1403a42d0_self* map /* src: GUESS 
     unsigned int hash;  // src: GUESS (high) (filled by sub_140ce25f0, the CRC32 hash of the key)
     BSCRC32_CRC_8Bytes(&hash, *keyPtr);
     Struct_1403a42d0_self* self = map;
-    char* buckets = (char*)self->unk28;  // src: GUESS (medium) (bucket array base)
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium) (bucket array base)
     unsigned char removed = 0;  // src: GUESS (high) (1 when an entry was erased)
     if (buckets) {
         unsigned long long bucketIndex = (unsigned long long)(self->unk0C - 1) & hash;  // src: GUESS (medium) (mask = bucket count - 1)

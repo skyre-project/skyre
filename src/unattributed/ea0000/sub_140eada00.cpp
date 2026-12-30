@@ -6,8 +6,8 @@
 namespace {
 // Struct_140eada00_alloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eada00_alloc {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
+    unsigned int dwNumberOfProcessors;                 // 00  src: GUESS (medium)
+    float quadPart;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eada00_alloc) == 0x8, "Struct_140eada00_alloc layout");
 }
@@ -32,9 +32,9 @@ extern "C" int sub_140eada00() {
         SYSTEM_INFO si;  // src: GUESS (high)
         GetSystemInfo(&si);
         // record: [0] = CPU count (DWORD), [4] = QPC frequency (float)
-        rec->unk00 = si.dwNumberOfProcessors;
+        rec->dwNumberOfProcessors = si.dwNumberOfProcessors;
         int qpcOk = QueryPerformanceFrequency(&freq);  // src: GUESS (medium)
-        rec->unk04 = freq.QuadPart;
+        rec->quadPart = freq.QuadPart;
         g_InitSystemInfoRecord_ptr = rec;
         return qpcOk;  // src: GUESS (low)
     }

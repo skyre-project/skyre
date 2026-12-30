@@ -105,8 +105,8 @@ struct Struct_140867c20_a1 {
     unsigned char _pad_0[0x80];
     unsigned char unk80;  // 80
     unsigned char _pad_81[0x3];
-    float unk84;                        // 84
-    float unk88;                        // 88
+    float decel;                        // 84  src: GUESS (low)
+    float launchSpeed;                        // 88  src: GUESS (low)
     float unk8C;                        // 8C
 };
 static_assert(sizeof(Struct_140867c20_a1) == 0x90, "Struct_140867c20_a1 layout");
@@ -292,7 +292,7 @@ struct Struct_140869400_self {
     unsigned char _pad_C[0x4];
     Struct_140869400_unk10* unk10;  // 10
     unsigned char _pad_18[0x10];
-    unsigned short unk28;  // 28
+    unsigned short flags;  // 28  src: GUESS (low)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_140869400_self) == 0x30, "Struct_140869400_self layout");
@@ -665,13 +665,13 @@ float CombatUtilities::GetProjectileMaximumRange(void* a1__p, float launchSpeed 
             if ((uint8_t)(flags >> 17) & 1) {
                 decel = 1.0f;
             } else {
-                decel = projectileData->unk84;
+                decel = projectileData->decel;
                 if (decel <= 0.0f)
                     return projectileData->unk8C;
             }
             float denom = CombatUtilities_fWorldGravity * decel;
             if (launchSpeed == 0.0f)
-                launchSpeed = projectileData->unk88;
+                launchSpeed = projectileData->launchSpeed;
             return (launchSpeed * launchSpeed) / denom;
         }
     }
@@ -1228,7 +1228,7 @@ unsigned char CombatUtilities::CheckPathingLineOfSight(void* self__p, long long 
     Struct_140869400_self* self /* src: GUESS (high) */ = (Struct_140869400_self*)self__p;
     if (((unsigned char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self) && BSPathingLocation_HasNavMeshData(self)) {
         Guard56 g;  // src: GUESS (low) (stack guard object, destructor calls sub_1411b6ab0)
-        unsigned short flags = self->unk28;  // src: GUESS (medium)
+        unsigned short flags = self->flags;  // src: GUESS (medium)
         long long cellRef = self->unk10->unk28;  // src: GUESS (medium)
         // the start of the query is the same 0x28 record as the hit: {mesh, poly @8, edge = -1 @0x10, point @0x18} (retail rbp-0x11)
         Out start;  // src: GUESS (medium)

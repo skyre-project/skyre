@@ -8,7 +8,7 @@ namespace {
 struct Struct_141532420_self {
     unsigned char _pad_0[0x78];
     void* unk78;                        // 78
-    void* unk80;                        // 80
+    void* secondSlot;                        // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141532420_self) == 0x88, "Struct_141532420_self layout");
 }
@@ -20,6 +20,6 @@ extern "C" char str_141b42ac0[];
 extern "C" void* sub_141532420(Struct_141532420_self* self /* src: GUESS (high) */) {
     self->unk78 = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, str_VolumetricLightingRepartition, 2, 0x29);
     BSGraphicsHandleBlock* secondSlot = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, str_VolumetricLightingInverseRepartition, 2, 0x29);  // src: GUESS (medium)
-    self->unk80 = secondSlot;
+    self->secondSlot = secondSlot;
     return secondSlot;  // src: GUESS (low)
 }

@@ -49,7 +49,7 @@ namespace {
 // Struct_1404d1ce0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d1ce0_item {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long entries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -65,7 +65,7 @@ struct Struct_1404d1ce0_self {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    long long unk20;  // 20
+    long long entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d1ce0_self) == 0x28, "Struct_1404d1ce0_self layout");
 }
@@ -77,7 +77,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1404d1ce0(Struct_1404d1ce0_self* self /* src: GUESS (medium) */, long long unused /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) {
     try {
-        long long entries = self->unk20;  // src: GUESS (medium)
+        long long entries = self->entries;  // src: GUESS (medium)
         if (entries) {
             int count = self->unk04;  // src: GUESS (medium)
             if (count) {
@@ -90,18 +90,18 @@ extern "C" long long sub_1404d1ce0(Struct_1404d1ce0_self* self /* src: GUESS (me
                         for (; childIdx < item->unk28; ++childIdx) {
                             unsigned refIdx = 0;  // src: GUESS (medium)
                             long long refOffset = 8LL * childIdx;  // src: GUESS (medium)
-                            entries = *(long long*)(refOffset + item->unk18);
+                            entries = *(long long*)(refOffset + item->entries);
                             if (((Struct_1404d1ce0_entries*)entries)->unkB0) {
                                 do {
                                     BSNavmesh* child = 0;  // src: GUESS (medium) [retyped child -> BSNavmesh: GUESS (confidence: medium), read off the code]
-                                    if (BSNavmeshInfo_GetNavMesh(((char**)(((Struct_1404d1ce0_unk18*)(*(char**)(refOffset + item->unk18)))->unkA0))[refIdx], &child))
+                                    if (BSNavmeshInfo_GetNavMesh(((char**)(((Struct_1404d1ce0_unk18*)(*(char**)(refOffset + item->entries)))->unkA0))[refIdx], &child))
                                         sub_1411e6410(child);
                                     BSNavmesh* childRef = child;  // src: GUESS (medium)
                                     if (child && _InterlockedExchangeAdd((volatile long*)&child->_refCount, -1) == 1)
                                         ((PolymorphicObject*)childRef)->DeletingDtor(1);
                                     ++refIdx;
                                     item = (Struct_1404d1ce0_item*)*(char**)entry;
-                                    entries = item->unk18;
+                                    entries = item->entries;
                                 } while (refIdx < ((Struct_1404d1ce0_entries_b*)(*(char**)(refOffset + entries)))->unkB0);
                             }
                         }
@@ -118,12 +118,12 @@ extern "C" long long sub_1404d1ce0(Struct_1404d1ce0_self* self /* src: GUESS (me
                 count = self->unk04;
             }
             if (freeArray) {
-                long long oldEntries = self->unk20;  // src: GUESS (medium)
+                long long oldEntries = self->entries;  // src: GUESS (medium)
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 MemoryManager_Instance_cbuffer.Deallocate((void*)oldEntries, false);
                 self->unk04 = 0;
-                self->unk20 = 0;
+                self->entries = 0;
                 count = 0;
             }
             self->unk08 = count;

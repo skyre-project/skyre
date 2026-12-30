@@ -29,7 +29,7 @@ namespace {
 // Struct_140ecb020_inner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ecb020_inner {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int count;  // 3FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ecb020_inner) == 0x400, "Struct_140ecb020_inner layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140ecb020_tree: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ecb020_tree {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long rootNode;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     unsigned char _pad_18[0x4];
     unsigned int unk1C;  // 1C
@@ -89,8 +89,8 @@ extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS
     unsigned long long lo /* src: GUESS (medium) (lower bound of binary search) */ = 0;
     unsigned long long level /* src: GUESS (high) (current tree level) */ = lo;
     u64 nextLevel;  // src: GUESS (medium) (level + 1, the child level)
-    if ((long long)cur->rootNode != tree->unk08) {
-        cur->rootNode = tree->unk08;
+    if ((long long)cur->rootNode != tree->rootNode) {
+        cur->rootNode = tree->rootNode;
         cur->unk08 = tree->unk10;
         level = 0;
     }
@@ -100,7 +100,7 @@ extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS
         Struct_140ecb020_inner* inner = (Struct_140ecb020_inner*)node;  // src: GUESS (medium) (internal-node view of node, null for leaves)
         if ((int)node->unk3FC < 0) inner = (Struct_140ecb020_inner*)(char*)lo;
         if (inner != 0) {
-            unsigned count = inner->unk3FC;  // src: GUESS (high) (key count of internal node)
+            unsigned count = inner->count;  // src: GUESS (high) (key count of internal node)
             unsigned hi = count;  // src: GUESS (medium) (binary search upper bound)
             unsigned mid = count;  // src: GUESS (medium) (binary search midpoint / final slot)
             if (count != 0) {

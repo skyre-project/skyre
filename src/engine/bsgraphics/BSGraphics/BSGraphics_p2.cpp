@@ -105,7 +105,7 @@ namespace {
 // Struct_1402485d0_rootObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402485d0_rootObj {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int rootFlags;  // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402485d0_rootObj) == 0xF8, "Struct_1402485d0_rootObj layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_1402485d0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402485d0_subObj {
     unsigned char _pad_0[0x148];
-    void* unk148;  // 148
+    void* shadowNode;  // 148  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402485d0_subObj) == 0x150, "Struct_1402485d0_subObj layout");
 }
@@ -196,7 +196,7 @@ extern "C" void ImageSpaceManager_SetOverrideBaseData(ImageSpaceManager* a, unsi
 namespace {
 // Struct_140665d30_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140665d30_slot {
-    void* unk00;  // 00
+    void* cached;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140665d30_slot) == 0x8, "Struct_140665d30_slot layout");
 }
@@ -323,7 +323,7 @@ namespace {
 struct Struct_14100b530_record {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long stride;           // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
     void* unk20;                        // 20
@@ -344,7 +344,7 @@ namespace {
 // Struct_14100b770_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100b770_owner {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* device;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100b770_owner) == 0x50, "Struct_14100b770_owner layout");
 }
@@ -446,9 +446,9 @@ namespace {
 // Struct_141020650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141020650_self {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long depth;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long mipLevels;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -821,11 +821,11 @@ long long BSGraphics::RenderLocalMap(void* renderCtx__p) {
     *(uint8_t*)&shadowNode->disableLightUpdate = 1;
 
     Struct_1402485d0_subObj* subObj = (Struct_1402485d0_subObj*)*(char**)&renderCtx->unk302C8;  // src: GUESS (low)
-    subObj->unk148 = shadowNode;
+    subObj->shadowNode = shadowNode;
 
     Struct_1402485d0_rootObj* rootObj = (Struct_1402485d0_rootObj*)*(char**)((char*)shadowNode->children.data + 0x18);  // src: GUESS (low)
-    uint8_t savedF4Bit = *(uint8_t*)&rootObj->unkF4;
-    rootObj->unkF4 &= ~1u;
+    uint8_t savedF4Bit = *(uint8_t*)&rootObj->rootFlags;
+    rootObj->rootFlags &= ~1u;
     savedF4Bit &= 1;
 
     uint8_t savedC10 = BSShaderAccumulator_bSimpleWaterMode;
@@ -956,8 +956,8 @@ long long BSGraphics::RenderLocalMap(void* renderCtx__p) {
     ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager_pInstance, 0x62, 0x11, 0x10, rectObj);
 
     // restore the root node flag bit 0 that was cleared at entry
-    uint32_t rootFlags = rootObj->unkF4;  // src: GUESS (low)
-    rootObj->unkF4 = savedF4Bit ? (rootFlags | 1u) : (rootFlags & ~1u);
+    uint32_t rootFlags = rootObj->rootFlags;  // src: GUESS (low)
+    rootObj->rootFlags = savedF4Bit ? (rootFlags | 1u) : (rootFlags & ~1u);
 
     *(uint8_t*)&shadowNode->disableLightUpdate = savedDisableLightUpdate;
     BSShaderAccumulator_bSimpleWaterMode = savedC10;
@@ -1012,16 +1012,16 @@ void BSGraphics::SetupBufferedScreenshot(void* slot__p, unsigned int mode /* src
     // retail 0x140665d6d: rcx = rax = the BSFixedString* that sub_140eb0f90 returned (&s.p), not its data: passing the
     // data made sub_140eb11e0 read "Buffered" as a string pointer (crash loading a save, 2026-11-07)
     NiSourceTexture* cached = NiSourceTexture_Create_f3b40(&s.p);  // src: GUESS (medium) (resolved shared-ref object)
-    NiRefObject* old = (NiRefObject*)slot->unk00;  // src: GUESS (medium) (previously cached object)
+    NiRefObject* old = (NiRefObject*)slot->cached;  // src: GUESS (medium) (previously cached object)
     if (old != cached) {
         if (cached)
             _InterlockedIncrement((volatile long*)&cached->_refCount);
-        slot->unk00 = cached;
+        slot->cached = cached;
         if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
             old->DeleteThis();
     }
     BSFixedString_Release(&s.p);
-    Struct_140665d30_target* target = (Struct_140665d30_target*)slot->unk00;  // src: GUESS (medium) (object whose 0x48 field is written)
+    Struct_140665d30_target* target = (Struct_140665d30_target*)slot->cached;  // src: GUESS (medium) (object whose 0x48 field is written)
     void* result = sub_14100ef50(renderer, mode, 3);  // src: GUESS (low) (value stored at +0x48)
     target->unk48 = result;
     BSGraphics_Renderer_Unlock(renderer);
@@ -1174,7 +1174,7 @@ void* BSGraphics::CreateGeometryBuffers(void* ctx__p, NiStream* stream /* src: G
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14100b530_record* record = (Struct_14100b530_record*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
-    record->unk10 = stride;
+    record->stride = stride;
     record->unk18 = 1;
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1252,7 +1252,7 @@ BSGraphicsBufferPairRecord* BSGraphics::CreateVertexIndexBuffers(void* owner__p,
     // D3D11_BUFFER_DESC and D3D11_SUBRESOURCE_DATA must be contiguous locals, or CreateBuffer reads a garbage desc.
     unsigned int vbDesc[6] = {vertexBytes, 0, 1, 0, 0, 0};  // D3D11_USAGE_DEFAULT, D3D11_BIND_VERTEX_BUFFER  // src: GUESS (medium)
     const void* vbData[2] = {vertexSrc, 0};  // src: GUESS (medium)
-    void* device = owner->unk48;  // src: GUESS (medium)
+    void* device = owner->device;  // src: GUESS (medium)
     ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)device)->CreateBuffer)(device, vbDesc, vbData, record);
 
     unsigned int ibDesc[6] = {2u * indexCount, 0, 2, 0, 0, 0};  // D3D11_BIND_INDEX_BUFFER  // src: GUESS (medium)
@@ -1440,7 +1440,7 @@ void BSGraphics::PackFloatChannelToBytes(unsigned char* dst /* src: GUESS (mediu
 uint64_t BSGraphics::CalcSubresourceIndex(void* self__p, u64 mip, u64 item, u64 slice) {
     SKD_FN(141020650);
     const Struct_141020650_self* self = (const Struct_141020650_self*)self__p;
-    uint64_t mipLevels = (const uint64_t)self->unk20;
+    uint64_t mipLevels = (const uint64_t)self->mipLevels;
     if (mip < mipLevels) {
         switch ((const int)self->unk30) {
         case 2:
@@ -1451,7 +1451,7 @@ uint64_t BSGraphics::CalcSubresourceIndex(void* self__p, u64 mip, u64 item, u64 
             break;
         case 4:
             if (item == 0) {
-                uint64_t depth = (const uint64_t)self->unk10;
+                uint64_t depth = (const uint64_t)self->depth;
                 for (; mip != 0; --mip) {
                     item += depth;
                     depth = (depth > 1) ? (depth >> 1) : depth;

@@ -56,7 +56,7 @@ namespace {
 // Struct_140fa20e0_returnValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa20e0_returnValue {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* dataTable;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fa20e0_returnValue) == 0x160, "Struct_140fa20e0_returnValue layout");
 }
@@ -479,7 +479,7 @@ __int64 NiPSysMeshUpdateModifier::PostLinkObject() {
     Struct_140fa20e0_returnValue* returnValue;  // src: GUESS (low) holds target bits, then the table count; returned at the end
     NiObject_PostLinkObject();
     returnValue = (Struct_140fa20e0_returnValue*)*(__int64*)&this->target;
-    Struct_140fa2320* dataTable = (Struct_140fa2320*)returnValue->unk158;  // src: GUESS (low) sub-object reached through target+0x158
+    Struct_140fa2320* dataTable = (Struct_140fa2320*)returnValue->dataTable;  // src: GUESS (low) sub-object reached through target+0x158
     if (dataTable->unkB0) {
         unsigned int index = 0;  // src: GUESS (high) loop index
         if (dataTable->unkCA) {

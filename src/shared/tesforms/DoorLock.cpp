@@ -54,8 +54,8 @@ namespace {
 struct Struct_140267920_lockData {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    void* lockDataKey;                        // 08  src: GUESS (medium)
+    unsigned char lockDataFlags;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140267920_lockData) == 0x18, "Struct_140267920_lockData layout");
@@ -110,7 +110,7 @@ namespace {
 // Struct_140267bf0_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140267bf0_refData {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float refValue;  // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140267bf0_refData) == 0x38, "Struct_140267bf0_refData layout");
 }
@@ -197,9 +197,9 @@ void* DoorLock::SetFromDoorRef(TESObjectREFR* ref /* src: GUESS (medium) */) {
     out->teleportDoorCell = formRef;
     Struct_140267920_lockData* lockData = (Struct_140267920_lockData*)ref->GetLock();  // GetLock; src: GUESS (medium)
     if (lockData) {
-        out->lockDataKey = lockData->unk08;
+        out->lockDataKey = lockData->lockDataKey;
         out->unk00 = lockData->unk00;
-        out->lockDataFlags = lockData->unk10;
+        out->lockDataFlags = lockData->lockDataFlags;
     } else {
         *(void**)out = 0;
         out->lockDataKey = 0;
@@ -331,7 +331,7 @@ bool DoorLock::IsAnOwner_140267bf0(TESObjectREFR* target /* src: GUESS (medium) 
             if (!refData) {
                 result = false;
             } else {
-                float refValue = refData->unk34;  // src: GUESS (low)
+                float refValue = refData->refValue;  // src: GUESS (low)
                 unsigned absBits = *(unsigned*)&refValue & 0x7fffffffu;  // src: GUESS (low)
                 float absValue = *(float*)&absBits;  // src: GUESS (low)
                 if (!(absValue > 0.0001f))

@@ -138,7 +138,7 @@ namespace {
 // Struct_141006000_pe: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141006000_pe {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;               // 04
+    unsigned short pbase;               // 04  src: GUESS (low)
     unsigned short unk06;               // 06
 };
 static_assert(sizeof(Struct_141006000_pe) == 0x8, "Struct_141006000_pe layout");
@@ -172,11 +172,11 @@ struct Opaque_1410068e0_rng;
 namespace {
 // Struct_1410068e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410068e0_node {
-    int unk00;  // 00
+    int parentIndex;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x2];
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short attr;               // 06  src: GUESS (low)
+    unsigned short childCount;               // 08  src: GUESS (low)
+    unsigned short depth;               // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1410068e0_node) == 0x10, "Struct_1410068e0_node layout");
@@ -184,7 +184,7 @@ static_assert(sizeof(Struct_1410068e0_node) == 0x10, "Struct_1410068e0_node layo
 namespace {
 // Struct_1410068e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410068e0_self {
-    Struct_1410068e0_unk00_el* unk00;   // 00
+    Struct_1410068e0_unk00_el* nodes;   // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned unk10;  // 10
@@ -428,7 +428,7 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
             float cx = NiPoint3_ZERO, cy = g_HighProcessData_ctor_float, cz = g_HighProcessData_ctor_float_2;  // centre line point // src: GUESS (medium)
             if (parent >= 0) {
                 Struct_141006000_pe* pe = (Struct_141006000_pe*)&((Struct_141005640_unk40_el*)arInstance->unk40)[(unsigned long long)(unsigned)parent];  // src: GUESS (medium)
-                unsigned long long pbase = pe->unk04;  // src: GUESS (medium)
+                unsigned long long pbase = pe->pbase;  // src: GUESS (medium)
                 unsigned range = 1u << ((pe->unk06 - 1) & 31);  // src: GUESS (medium)
                 unsigned randomSegment = BSRandom_UnsignedInt(GetSharedRandomGenerator(), range) << 2;  // src: GUESS (medium)
                 float* b = (float*)&((Struct_141006000_pos_el*)pos)[((unsigned long long)(randomSegment + 1) + pbase)];  // src: GUESS (medium)
@@ -609,11 +609,11 @@ long long BSProceduralGeometry__Lightning::CreateBranches(void* self__p, int par
     if (reservedIndex != 0xFFFFFFFFu) {
         // Reserved slot: initialise its header (-1 marker, zeroed trailer).
         u64 slotOffset = 3ull * nodeIndex;  // src: GUESS (low)
-        char* nodes = (char*)self->unk00;  // src: GUESS (medium)
+        char* nodes = (char*)self->nodes;  // src: GUESS (medium)
         ((Struct_1410068e0_nodes*)(&((unsigned int*)nodes)[slotOffset]))->unk00 = -1;
         *(unsigned long long*)&((Struct_1410068e0_nodes*)(&((unsigned int*)nodes)[slotOffset]))->unk04 = 0;
     }
-    Struct_1410068e0_node* node = (Struct_1410068e0_node*)(self->unk00)[reservedIndex].unk00;  // src: GUESS (medium)
+    Struct_1410068e0_node* node = (Struct_1410068e0_node*)(self->nodes)[reservedIndex].unk00;  // src: GUESS (medium)
     int lowBias;  // src: GUESS (low)
     if (rangeHi <= rangeLo)
         lowBias = 0;
@@ -621,10 +621,10 @@ long long BSProceduralGeometry__Lightning::CreateBranches(void* self__p, int par
         lowBias = rangeHi - rangeLo;
     Opaque_1410068e0_rng* rng = (Opaque_1410068e0_rng*)GetSharedRandomGenerator();  // src: GUESS (medium)
     unsigned short childCount = lowBias + ((unsigned int (*)(void* rng /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */))BSRandom_UnsignedInt)(rng, (unsigned)rangeHi - lowBias + rangeLo + 1);  // src: GUESS (medium)
-    node->unk08 = childCount;
-    node->unk06 = attr;
-    node->unk0A = depth;
-    node->unk00 = parentIndex;
+    node->childCount = childCount;
+    node->attr = attr;
+    node->depth = depth;
+    node->parentIndex = parentIndex;
     long long lastChildResult = 0;  // src: GUESS (medium)
     if (childCount != 0) {
         unsigned short childAttr = BSProceduralGeometry_Lightning_GetBranchSubdivisions(attr);  // src: GUESS (low)

@@ -73,7 +73,7 @@ struct Struct_140816a00_src {
     unsigned char _pad_34[0x4];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int count;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
     void* unk50;  // 50
 };
@@ -120,9 +120,9 @@ extern "C" char* sub_140816a00(Struct_140816a00_dst* dst /* src: GUESS (medium) 
         Fn functor;  // src: GUESS (medium) temporary vtable+owner pair passed to the allocator
         functor.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor.owner = (char*)embedded;
-        BSTArrayBase_InitialReserve(&embedded->size, &functor, src->unk48, 0xC);
+        BSTArrayBase_InitialReserve(&embedded->size, &functor, src->count, 0xC);
         functor.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
-        unsigned count = src->unk48;  // src: GUESS (medium) element count
+        unsigned count = src->count;  // src: GUESS (medium) element count
         if (count) {
             unsigned* srcEntry = (unsigned int*)src->unk38;  // src: GUESS (medium) first 12-byte element
             unsigned* srcEnd = srcEntry + 3 * count;  // src: GUESS (medium) one past last element

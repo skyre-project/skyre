@@ -29,12 +29,12 @@ struct Struct_140dedb80_a1 {
     float unk58;                        // 58
     float unk5C;                        // 5C
     float unk60;                        // 60
-    unsigned char unk64;                // 64
+    unsigned char identityFlag;                // 64  src: GUESS (low)
     unsigned char _pad_65[0x3];
     float unk68;                        // 68
     float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float rightEdge;                        // 70  src: GUESS (low)
+    float bottomEdge;                        // 74  src: GUESS (low)
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
     unsigned int unk88;                 // 88
@@ -62,7 +62,7 @@ extern "C" long long GMatrix2D_SetRectToParl(long long self, float left, float t
 
 extern "C" long long sub_140dedb80(Struct_140dedb80_a1* self) {
     bool identityFlag = self->unk38 == 1.0f && self->unk3C == 0.0f && self->unk44 == 0.0f && self->unk48 == 1.0f;
-    self->unk64 = identityFlag;
+    self->identityFlag = identityFlag;
     unsigned long long matrix[3];  // 0x18-byte matrix-like object
     GFxMatrix2D_SetIdentity(matrix);
     GMatrix2D_SetInverse(matrix, &self->unk20);
@@ -236,7 +236,7 @@ extern "C" long long sub_140dedb80(Struct_140dedb80_a1* self) {
     long long result = GMatrix2D_SetRectToParl((long long)&self->unk150, rightEdge, bottomEdge, innerRight, innerBottom, p);
     self->unk68 = unk68;
     self->unk6C = unk14;
-    self->unk70 = rightEdge;
-    self->unk74 = bottomEdge;
+    self->rightEdge = rightEdge;
+    self->bottomEdge = bottomEdge;
     return result;
 }

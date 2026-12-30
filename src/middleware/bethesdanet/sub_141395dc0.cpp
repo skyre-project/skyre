@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_141395dc0_weak) == 0x18, "Struct_141395dc0_weak layo
 // Struct_141395dc0_key: the key the caller passes; src: SHAPE (only the fields this function reads)
 struct Struct_141395dc0_key {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10  src: GUESS (confidence: medium) (compared with kNoCloseKey)
+    unsigned long long keyValue;           // 10  src: GUESS (confidence: medium) (compared with kNoCloseKey); name src: GUESS (low)
     char unk18[0x8];                    // 18  src: SHAPE (start of the sub-object the constructor reads)
 };
 static_assert(sizeof(Struct_141395dc0_key) == 0x20, "Struct_141395dc0_key layout");
@@ -52,7 +52,7 @@ __forceinline long long CallSlot(void* object, unsigned int slot) {
 }  // namespace
 
 extern "C" long long sub_141395dc0(Struct_141395dc0_weak* self /* src: GUESS (high) */, Struct_141395dc0_key* key /* src: GUESS (high) */) {
-    const unsigned long long keyValue = key->unk10;
+    const unsigned long long keyValue = key->keyValue;
     char constructed[0x430];  // src: SHAPE (1072-byte object the constructor fills; never used afterwards)
     long long result = reinterpret_cast<long long>(bnet_DownloadParams_DownloadParams_Move(constructed, key->unk18));
 

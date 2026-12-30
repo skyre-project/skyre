@@ -104,7 +104,7 @@ struct Struct_140f7b7b0_src {
     int unk04;                          // 04
     int unk08;                          // 08
     unsigned char unk0C[0x10];          // 0C  src: SHAPE (embedded object: address only)
-    int unk1C;                          // 1C
+    int transformValueScale;                          // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7b7b0_src) == 0x20, "Struct_140f7b7b0_src layout");
 }
@@ -278,7 +278,7 @@ NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::Construct_140f7b
     *(int*)&this->transformValueTranslate.y = src->unk04;
     *(int*)&this->transformValueTranslate.z = src->unk08;
     _mm_storeu_si128((__m128i*)&this->transformValueRotateW, _mm_loadu_si128((__m128i*)&src->unk0C));
-    *(int*)&this->transformValueScale = src->unk1C;
+    *(int*)&this->transformValueScale = src->transformValueScale;
     // 0xFFFF sentinels mark the three trailing fields as unset
     this->transCPHandle = 0xFFFF;
     this->rotCPHandle = 0xFFFF;

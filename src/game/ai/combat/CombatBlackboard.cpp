@@ -21,7 +21,7 @@ namespace {
 // Struct_140810320_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140810320_it {
     long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    unsigned int slotOff;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     long long unk10;  // 10
 };
@@ -36,8 +36,8 @@ struct Struct_140810320_self {
     unsigned char unk08[0x4];           // 08
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x18];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* table;                        // 28  src: GUESS (low)
+    void* blk;                        // 30  src: GUESS (low)
     long long unk38;                    // 38
 };
 static_assert(sizeof(Struct_140810320_self) == 0x40, "Struct_140810320_self layout");
@@ -56,7 +56,7 @@ namespace {
 // Struct_140810470_slotEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140810470_slotEntry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int entryDataOffset;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140810470_slotEntry) == 0xC, "Struct_140810470_slotEntry layout");
 }
@@ -81,8 +81,8 @@ namespace {
 // Struct_140810590_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140810590_entry {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long handler;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140810590_entry) == 0x18, "Struct_140810590_entry layout");
 }
@@ -126,7 +126,7 @@ void CombatBlackboard::Destruct_140810320() {
     Struct_140810320_self* self = (Struct_140810320_self*)this;
     Struct_140810320_it* it = 0;  // src: GUESS (medium) table cursor
     unsigned __int64 end = 0;  // src: GUESS (medium) one-past-end of table
-    __int64* tab = (long long*)self->unk28;  // src: GUESS (medium) offset table base
+    __int64* tab = (long long*)self->table;  // src: GUESS (medium) offset table base
     if (tab) {
         end = (unsigned __int64)(tab + 3 * self->unk0C);
         char found = 0;  // src: GUESS (low) occupied-slot flag
@@ -140,24 +140,24 @@ void CombatBlackboard::Destruct_140810320() {
         } while (!found);
     }
     for (;;) {
-        char* table = (char*)self->unk28;  // src: GUESS (medium) offset table base
+        char* table = (char*)self->table;  // src: GUESS (medium) offset table base
         __int64* stop = table ? (__int64*)&((Struct_140810320_table_el*)table)[(unsigned __int64)self->unk0C] : 0;  // src: GUESS (medium) end cursor
         if ((__int64*)it == stop) break;
         CombatBlackboardKey* owner = 0;  // src: GUESS (medium) object owning the slot [retyped owner -> CombatBlackboardKey: GUESS (confidence: medium), read off the code]
         unsigned __int64 slotOff = 0;  // src: GUESS (low) slot's data offset
         if (it) {
             owner = (CombatBlackboardKey*)((__int64*)it)[0];
-            slotOff = it->unk08;
+            slotOff = it->slotOff;
         }
         // vtable slot 3 (+0x18) of the slot owner is the per-slot release hook
-        ((void (*)(void*, void*))(*(const CombatBlackboardKeyBase_vtbl**)owner)->DestroyObject)(owner, (char*)self->unk30 + slotOff);
+        ((void (*)(void*, void*))(*(const CombatBlackboardKeyBase_vtbl**)owner)->DestroyObject)(owner, (char*)self->blk + slotOff);
         do
             it += 1;
         while ((unsigned __int64)it < end && !it->unk10);
     }
-    Opaque_140810320_blk* blk = (Opaque_140810320_blk*)self->unk30;  // src: GUESS (medium) block released below
+    Opaque_140810320_blk* blk = (Opaque_140810320_blk*)self->blk;  // src: GUESS (medium) block released below
     ((MemoryManager*)MM())->Deallocate(blk, 0);
-    self->unk30 = 0;
+    self->blk = 0;
     self->unk38 = 0;
     ((MemoryManager*)MM())->Deallocate(0, 0);
     sub_140810de0(&self->unk08);
@@ -194,7 +194,7 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium
         if ((unsigned long long)slotEntry == tableEnd) break;
         if (slotEntry) {
             entryObject = (char*)((long long*)slotEntry)[0];
-            entryDataOffset = slotEntry->unk08;
+            entryDataOffset = slotEntry->entryDataOffset;
         }
         // virtual slot 0x20 yields a pointer to a name string pointer
         Struct_140810470_nameStrRef* nameStrRef = (Struct_140810470_nameStrRef*)(*(char** (**)(char*))(*(char**)entryObject + 0x20))(entryObject);  // src: GUESS (medium)
@@ -242,13 +242,13 @@ void CombatBlackboard::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium
             BSCRC32_CRC_8Bytes(&hash, key.val);
             if (CombatBlackboardKey_ctor_f3270_static_ptr_2) {
                 Struct_140810590_entry* entry = (Struct_140810590_entry*)(CombatBlackboardKey_ctor_f3270_static_ptr_2 + 3ULL * (hash & (static_cast<unsigned int>(CombatBlackboardKey_ctor_f3270_static_qword) - 1)));  // src: GUESS (medium) (hash bucket walk)
-                if (entry->unk10) {
+                if (entry->next) {
                     while (entry->unk00 != key.val) {
-                        entry = (Struct_140810590_entry*)entry->unk10;
+                        entry = (Struct_140810590_entry*)entry->next;
                         if ((unsigned long long*)entry == reinterpret_cast<unsigned long long*>(CombatBlackboardKey_ctor_f3270_static_ptr))
                             goto found_done;
                     }
-                    handler = entry->unk08;
+                    handler = entry->handler;
                 }
             }
         found_done:

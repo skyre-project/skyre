@@ -13,7 +13,7 @@ struct Struct_140bda0f0_node {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_140bda0f0_node* unk10;  // 10
+    Struct_140bda0f0_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bda0f0_node) == 0x18, "Struct_140bda0f0_node layout");
 }
@@ -26,7 +26,7 @@ struct Struct_140bda0f0_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bda0f0_table) == 0x30, "Struct_140bda0f0_table layout");
 }
@@ -55,13 +55,13 @@ extern "C" unsigned int sub_140bda0f0(_A0xfa78e63f__BSHashMapEventFindFunctor* s
     Struct_140bda0f0_table* table = (Struct_140bda0f0_table*)self->eventMap;  // src: GUESS (medium) hash table at this+8
     unsigned hash;  // src: GUESS (medium) hash of the key
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key.v);
-    char* buckets = (char*)table->unk28;  // src: GUESS (medium) bucket array
+    char* buckets = (char*)table->buckets;  // src: GUESS (medium) bucket array
     if (buckets) {
         unsigned long long idx = hash & (table->unk0C - 1);  // src: GUESS (medium) bucket index, mask = count - 1
         Struct_140bda0f0_node* node = (Struct_140bda0f0_node*)(buckets + idx * 0x18);  // src: GUESS (medium) bucket entry
-        if (node->unk10) {
+        if (node->next) {
             while ((char*)node->unk00 != key.v) {
-                node = node->unk10;
+                node = node->next;
                 if ((char*)node == (char*)table->unk18)
                     goto done;
             }

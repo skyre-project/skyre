@@ -92,7 +92,7 @@ namespace {
 // Struct_1410dd460_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1410dd460_cur {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* refr;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
 };
 static_assert(sizeof(Struct_1410dd460_cur) == 0x50, "Struct_1410dd460_cur layout");
@@ -152,7 +152,7 @@ namespace {
 struct Struct_1410dd460_arr {
     Struct_1410dd460_unk00_el* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410dd460_arr) == 0x18, "Struct_1410dd460_arr layout");
@@ -271,25 +271,25 @@ void* bhkCharacterPointCollector::Destruct() {
     unsigned saved = *tag;  // src: GUESS (medium) (previous tag, restored below)
     *tag = 0x37;  // tag used while the array storage is released
     Struct_1410dd460_arr* arr = (Struct_1410dd460_arr*)&this->collisions;  // src: GUESS (medium) (point-collector entry array: data +0, count +0x10)
-    Struct_1410dd460_cur* cur = (Struct_1410dd460_cur*)((arr->unk10) ? (char*)arr->unk00 : 0);  // src: GUESS (medium) (iterator over 0x50-byte entries)
+    Struct_1410dd460_cur* cur = (Struct_1410dd460_cur*)((arr->count) ? (char*)arr->unk00 : 0);  // src: GUESS (medium) (iterator over 0x50-byte entries)
     for (;;) {
-        unsigned cnt = arr->unk10;  // src: GUESS (low) (current entry count)
+        unsigned cnt = arr->count;  // src: GUESS (low) (current entry count)
         char* end = cnt ? (char*)(arr->unk00)[cnt].unk00 : 0;  // src: GUESS (low) (one past last entry)
         if ((char*)cur == end) break;
-        Struct_1410dd460_o* o = (Struct_1410dd460_o*)cur->unk40;  // src: GUESS (medium) (referenced object of this entry)
+        Struct_1410dd460_o* o = (Struct_1410dd460_o*)cur->refr;  // src: GUESS (medium) (referenced object of this entry)
         hkReferencedObject_RemoveReference((char*)o + o->unk20);  // release reference
         ++cur;
     }
     if (arr->unk00) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(arr);
-        arr->unk10 = 0;
+        arr->count = 0;
     }
     *tag = saved;  // restore the caller's tag
     if (arr->unk00) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(arr);
-        arr->unk10 = 0;
+        arr->count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&arr->unk10);
+    BSTArrayBase_dtor_e0ca0(&arr->count);
     BSTAlignedHeapArrayAllocatorBase_dtor(arr);
     return hkpAllCdPointCollector_dtor_ffbe0(this);  // base class destructor, tail call
 }
@@ -313,7 +313,7 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
             // First pass: dispatch each entry to its handler by type (0 or 1).
             Struct_1410dd460_cur* entry = (Struct_1410dd460_cur*)entries;  // src: GUESS (medium)
             do {
-                Struct_1410dd8a0_refr* refr = (Struct_1410dd8a0_refr*)entry->unk40;  // src: GUESS (medium)
+                Struct_1410dd8a0_refr* refr = (Struct_1410dd8a0_refr*)entry->refr;  // src: GUESS (medium)
                 hkpWorldObject* holder = (hkpWorldObject*)((char*)refr + refr->unk20);  // src: GUESS (medium)
                 ahkpWorld* cell = 0;  // src: GUESS (medium)
                 if (holder)
@@ -351,7 +351,7 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
         if ((long long)cursor == result)
             break;
         if (*(int*)cursor == 1) {
-            Struct_1410dd8a0_refr* refr = (Struct_1410dd8a0_refr*)cursor->unk40;  // src: GUESS (medium)
+            Struct_1410dd8a0_refr* refr = (Struct_1410dd8a0_refr*)cursor->refr;  // src: GUESS (medium)
             hkReferencedObject_RemoveReference((char*)refr + refr->unk20);
             char* base = *(char**)&this->collisions;  // src: GUESS (medium)
             long long index = ((char*)cursor - base) / 0x50;  // src: GUESS (medium)

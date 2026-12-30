@@ -41,7 +41,7 @@ struct Struct_14146f980_self {
     void* unk30;                        // 030
     void* unk38;                        // 038
     unsigned char _pad_40[0x8];
-    uint64_t unk48;                     // 048
+    uint64_t size;                     // 048  src: GUESS (medium)
     unsigned char unk50[0x348];         // 050  inline storage
     uint64_t requestId;                 // 398  // src: GUESS (confidence: low) (taken from the started request)
     Struct_14146f980_link link;         // 3A0  // src: GUESS (confidence: medium) (moved in from the request result)
@@ -153,7 +153,7 @@ extern "C" void sub_14146f980(Struct_14146f980_self* self /* src: GUESS (high) *
         callback.vtbl = vtbl_141ae7b00;
 
         Struct_14146f980_range range;
-        range.size = self->unk48;
+        range.size = self->size;
         range.data = self->unk30 == self->unk38 ? (void*)self->unk50 : self->unk30;
         void* extra = nullptr;
 

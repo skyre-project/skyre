@@ -10,7 +10,7 @@ namespace {
 // Struct_140b6b4c0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6b4c0_v11 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -21,7 +21,7 @@ namespace {
 // Struct_140b6b4c0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6b4c0_v8 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -43,7 +43,7 @@ namespace {
 // Struct_140b6b4c0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b6b4c0_v10 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -70,18 +70,18 @@ extern "C" void sub_140b6b4c0(ahkpWorld* self) {
             if ((unsigned long long)unk08 < Value->unk18) {
                 unk08->unk00 = "TtpostSimCb";
                 unsigned long long timeStamp = __rdtsc();
-                unk08->unk08 = timeStamp;
+                unk08->timeStamp = timeStamp;
                 Value->unk08 = (unsigned long long)&unk08->unk10;
             }
             void* e = *(void**)((char*)self->worldPostSimulationListeners.data + listenerOffset);
             (*(void (**)(void*, void*, void*))(*(char**)e + 8))(e, self, Value);
             Struct_140b6b4c0_v10* monitorStream = (Struct_140b6b4c0_v10*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b6b4c0_v11* timerCommand = (Struct_140b6b4c0_v11*)monitorStream->unk08;
+            Struct_140b6b4c0_v11* timerCommand = (Struct_140b6b4c0_v11*)monitorStream->timerCommand;
             if ((unsigned long long)timerCommand < monitorStream->unk18) {
                 timerCommand->unk00 = str_Et;
                 unsigned long long timeStamp = __rdtsc();
-                timerCommand->unk08 = timeStamp;
-                monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+                timerCommand->timeStamp = timeStamp;
+                monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
             }
         }
     }

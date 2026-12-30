@@ -35,7 +35,7 @@ namespace {
 struct Struct_140e54e50_v4 {
     char unk00;  // 00
     unsigned char _pad_1[0x7];
-    char unk08;  // 08
+    char css;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140e54e50_v4) == 0x10, "Struct_140e54e50_v4 layout");
@@ -68,7 +68,7 @@ extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium)
         Struct_140e54e50_v4* unk08 = (Struct_140e54e50_v4*)fnCall->Result;
         GASValue_DropRefs((unsigned char*)unk08);
         unk08->unk00 = 2;
-        unk08->unk08 = 0;
+        unk08->css = 0;
         return r;
     }
     char buffer[40];
@@ -80,7 +80,7 @@ extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium)
     Struct_140e54e50_v4* resultValue = (Struct_140e54e50_v4*)fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);
     resultValue->unk00 = 2;
-    resultValue->unk08 = css;
+    resultValue->css = css;
     Struct_140e54e50_v13* cssCopy = cssNode;
     if ((cssCopy->unk10)-- == 1)
         GASStringNode_ReleaseNode((Obj*)cssCopy);

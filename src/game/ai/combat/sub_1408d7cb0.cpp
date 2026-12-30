@@ -34,11 +34,11 @@ namespace {
 // Struct_1408d7cb0_notifyCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d7cb0_notifyCtx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int sceneHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* sceneObj;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d7cb0_notifyCtx) == 0xD8, "Struct_1408d7cb0_notifyCtx layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_1408d7cb0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d7cb0_owner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* sceneNode;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
 };
@@ -85,9 +85,9 @@ extern "C" bool sub_1408d7cb0(Struct_1408d7cb0_owner* owner /* src: GUESS (low) 
     char* sceneObj = nullptr;  // src: GUESS (medium) resolved scene object
     unsigned sceneHandle = 0;  // src: GUESS (medium) handle used when no direct pointer is present
     if (sceneCtx->unkC8 != 0) {
-        sceneObj = (char*)sceneCtx->unkD0;
+        sceneObj = (char*)sceneCtx->sceneObj;
     } else {
-        sceneHandle = sceneCtx->unk28;
+        sceneHandle = sceneCtx->sceneHandle;
     }
 
     HandlePair hp;  // src: GUESS (low) handle and pointer pair passed to resolver
@@ -107,7 +107,7 @@ extern "C" bool sub_1408d7cb0(Struct_1408d7cb0_owner* owner /* src: GUESS (low) 
     bool testPassed = (*(bool (**)(char*, void*, void*))(*(uintptr_t*)sceneObj + 0x878))(  // src: GUESS (low)
         sceneObj, owner->unk20, nullptr);  // src: GUESS (low) virtual +0x878 test call
     if (testPassed) {
-        char* sceneNode = (char*)owner->unk10;  // src: GUESS (low) child object notified on success
+        char* sceneNode = (char*)owner->sceneNode;  // src: GUESS (low) child object notified on success
         Struct_1408d7cb0_notifyCtx* notifyCtx = (Struct_1408d7cb0_notifyCtx*)((Struct_1408d7cb0_unk158*)threadCtxSlot->unk00->unk158)->unk20;  // src: GUESS (low) context passed to notify
         (*(void (**)(char*, char*))(*(uintptr_t*)sceneNode + 0x58))(sceneNode, (char*)notifyCtx);
     }

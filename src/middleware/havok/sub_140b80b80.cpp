@@ -20,7 +20,7 @@ namespace {
 // Struct_140b80b80_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b80b80_result {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -71,12 +71,12 @@ extern "C" void* sub_140b80b80(hkpDefaultWorldMaintenanceMgr* self, Opaque_140b8
         hkpDefaultWorldMaintenanceMgr_resetWorldTime((char*)self, world, stepInfo);
     Struct_140b80b80_result* result = (Struct_140b80b80_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b80b80_result* monitorStream = result;
-    Struct_140b80b80_v11* monitorEntry = (Struct_140b80b80_v11*)result->unk08;
+    Struct_140b80b80_v11* monitorEntry = (Struct_140b80b80_v11*)result->monitorEntry;
     if ((char*)monitorEntry < (char*)result->unk18) {
         monitorEntry->unk00 = str_lt;
         result = (Struct_140b80b80_result*)__rdtsc();
         monitorEntry->unk08 = (unsigned)(unsigned long long)result;
-        monitorStream->unk08 = &monitorEntry->unk10;
+        monitorStream->monitorEntry = &monitorEntry->unk10;
     }
     return result;
 }

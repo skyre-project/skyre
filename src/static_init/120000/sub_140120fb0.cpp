@@ -11,8 +11,8 @@ struct Struct_140120fb0_a1 {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* buffer;                        // 18  src: GUESS (low)
+    unsigned int buffSize;                 // 20  src: GUESS (low)
     unsigned int unk24;                 // 24
     unsigned char unk28;                // 28
     unsigned char _pad_29[0x7];
@@ -30,8 +30,8 @@ extern "C" void* sub_140120fb0(GMemoryFile* self, const char* str /* src: GUESS 
     file->unk08 = 1;
     *(void* volatile*)file = (void*)vtbl_141a9aed0;
     GString_ctor_fc860((void**)&file->unk10, str);
-    file->unk18 = buffer;
-    file->unk20 = (unsigned)buffSize;
+    file->buffer = buffer;
+    file->buffSize = (unsigned)buffSize;
     file->unk24 = 0;
     bool v = (str != 0) && (buffer != 0) && (buffSize > 0);
     file->unk28 = (unsigned char)v;

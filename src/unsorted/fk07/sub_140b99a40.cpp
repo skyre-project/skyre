@@ -25,7 +25,7 @@ namespace {
 // Struct_140b99a40_bodyColl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b99a40_bodyColl {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int typeB;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140b99a40_bodyColl) == 0x20, "Struct_140b99a40_bodyColl layout");
@@ -35,9 +35,9 @@ namespace {
 // Struct_140b99a40_a7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b99a40_a7 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* bodyColl;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b99a40_a7) == 0x28, "Struct_140b99a40_a7 layout");
 }
@@ -46,9 +46,9 @@ namespace {
 // Struct_140b99a40_world: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b99a40_world {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* worldInput;  // C8  src: GUESS (low)
     unsigned char _pad_D0[0x8];
-    void* unkD8;  // D8
+    void* disp;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b99a40_world) == 0xE0, "Struct_140b99a40_world layout");
 }
@@ -188,7 +188,7 @@ extern "C" hkpMouseSpringAction* sub_140b99a40(
         }
     }
 
-    Struct_140b99a40_world* world = (Struct_140b99a40_world*)ownerData->unk10;
+    Struct_140b99a40_world* world = (Struct_140b99a40_world*)ownerData->world;
     springAction->shapeKey = 0xffffffff;
     if (world) {
         SphereShapeLocal sphere;
@@ -213,19 +213,19 @@ extern "C" hkpMouseSpringAction* sub_140b99a40(
         coll.m_broadPhaseHandle_objectQualityType = 0xff;
         hkpCollidable_BoundingVolumeData_ctor(coll.m_boundingVolumeData);
 
-        char* disp = (char*)world->unkD8;
+        char* disp = (char*)world->disp;
         coll.m_allowedPenetrationDepth = kFloat_Neg1;
         coll.m_broadPhaseHandle_ownerOffset = (char*)&coll - (char*)&coll.m_broadPhaseHandle_id;
-        Struct_140b99a40_bodyColl* bodyColl = (Struct_140b99a40_bodyColl*)ownerData->unk20;
+        Struct_140b99a40_bodyColl* bodyColl = (Struct_140b99a40_bodyColl*)ownerData->bodyColl;
         coll.m_forceCollideOntoPpu = 8;
         coll.m_shapeSizeOnSpu = 0;
 
         int64_t typeA = sphere.m_type;
-        int64_t typeB = bodyColl->unk18;
+        int64_t typeB = bodyColl->typeB;
         uint8_t agentIdx = *(uint8_t*)(disp + typeA * 0x20 + typeB + 0x2b0);
         GetClosestPointsFn fn = *(GetClosestPointsFn*)(disp + (size_t)agentIdx * 0x28 + 0xac0);
 
-        const CollisionInputLocal* worldInput = (const CollisionInputLocal*)world->unkC8;
+        const CollisionInputLocal* worldInput = (const CollisionInputLocal*)world->worldInput;
         CollisionInputLocal input;
         input.f00 = worldInput->f00;
         input.f08 = worldInput->f08;
@@ -244,7 +244,7 @@ extern "C" hkpMouseSpringAction* sub_140b99a40(
         collector.f2C = 0x7f7fffee;
         collector.m_earlyOutDistance = 0x7f7fffee;
 
-        fn(&coll, &ownerData->unk20, &input, &collector);
+        fn(&coll, &ownerData->bodyColl, &input, &collector);
         if (collector.m_rootCollidable != 0) {
             springAction->shapeKey = collector.m_shapeKey;
         }

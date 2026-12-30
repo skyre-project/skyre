@@ -56,7 +56,7 @@ namespace {
 struct Struct_1407a5d00_self {
     unsigned char _pad_0[0x14];
     unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
+    void* handlerAgent;                        // 18  src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned char unk24;                // 24
     unsigned char unk25;                // 25
@@ -78,10 +78,10 @@ namespace {
 // Struct_1407a5d00_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407a5d00_p {
     unsigned char _pad_0[0x74];
-    float unk74;                        // 74
+    float targetHeading;                        // 74  src: GUESS (low)
     unsigned int unk78;                 // 78
     float unk7C;                        // 7C
-    float unk80;                        // 80
+    float targetSpeed;                        // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1407a5d00_p) == 0x88, "Struct_1407a5d00_p layout");
@@ -344,15 +344,15 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
             bool inRange = false;  // src: GUESS (medium)
             Data70 movementRecord;
             if (Actor_ComputeMovementType(actorRef, (char*)5, (char*)&movementRecord)) {
-                IMovementControllerRegisterInterface* handlerAgent = (IMovementControllerRegisterInterface*)self->unk18;  // src: GUESS (medium)
+                IMovementControllerRegisterInterface* handlerAgent = (IMovementControllerRegisterInterface*)self->handlerAgent;  // src: GUESS (medium)
                 void* agentIface = handlerAgent->GetInterface_3(IMovementQueryPathFollowing_TypeString);  // src: GUESS (low)
                 if (agentIface) {
                     float out50 = 0.0f;
                     IMovementState* controller = *(IMovementState**)&((Struct_1407a5d00_self_b*)self)[-1].unk00;  // src: GUESS (medium)
                     float rotationSpeed = controller->DoGetRotationSpeed();
                     Struct_1407a5d00_p* rcx_a2 = (Struct_1407a5d00_p*)*targetRef;
-                    float targetHeading = rcx_a2->unk74;
-                    float targetSpeed = rcx_a2->unk80;
+                    float targetHeading = rcx_a2->targetHeading;
+                    float targetSpeed = rcx_a2->targetSpeed;
                     float f_xmm = *(float*)&movementRecord.xmm;
                     if (((bool (*)(void*, float, float, float, float, float*))(*(const IMovementQueryPathFollowing_vtbl**)agentIface)->CalculateMaximumSpeedToFollowPath)(agentIface, rotationSpeed, targetSpeed, targetHeading, f_xmm, &out50)) {
                         float thresh = ((Struct_1407a5d00_d70*)(&movementRecord))->unk18;
@@ -420,7 +420,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
                 p->unk78 = 0;
                 float f = *(float*)&movementRecord.xmm;
                 p->unk7C = f;
-                p->unk80 = f * speedScale;
+                p->targetSpeed = f * speedScale;
             }
         }
     }

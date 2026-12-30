@@ -37,7 +37,7 @@ namespace {
 struct Struct_1415e5a00_container {
     Struct_1415e5a00_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
-    long long unk58;                    // 58
+    long long itemsBegin;                    // 58  src: GUESS (low)
     long long unk60;                    // 60
 };
 static_assert(sizeof(Struct_1415e5a00_container) == 0x68, "Struct_1415e5a00_container layout");
@@ -52,7 +52,7 @@ extern "C" void sub_1415e5a00(Struct_1415e5a00_self* self /* src: GUESS (medium)
             Struct_1415e5a00_container* container = (Struct_1415e5a00_container*)((char**)self->unk78)[(size_t)containerIndex];  // src: GUESS (medium)
             char** entry;  // src: GUESS (medium)
             if (container->unk00 == (void*)Sizing_mpBoxSizer_vftable) {
-                long long itemsBegin = container->unk58;  // src: GUESS (medium)
+                long long itemsBegin = container->itemsBegin;  // src: GUESS (medium)
                 if (childIndex < (unsigned int)((container->unk60 - itemsBegin) >> 3))
                     entry = *(char***)(itemsBegin + 8 * (size_t)childIndex);
                 else

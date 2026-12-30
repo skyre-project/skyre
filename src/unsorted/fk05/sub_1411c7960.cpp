@@ -6,9 +6,9 @@ namespace {
 // Struct_1411c7960_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c7960_a1 {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float baseX;                        // 18  src: GUESS (low)
+    float baseY;                        // 1C  src: GUESS (low)
+    float baseZ;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     float unk28;                        // 28
     float unk2C;                        // 2C
@@ -29,8 +29,8 @@ struct Struct_1411c7960_a2 {
     unsigned char _pad_A[0x6];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float outX;                        // 18  src: GUESS (low)
+    float outY;                        // 1C  src: GUESS (low)
     float unk20;                        // 20
     unsigned char _pad_24[0x4];
 };
@@ -88,9 +88,9 @@ extern "C" char sub_1411c7960(const Struct_1411c7960_a1* query /* src: GUESS (lo
     float firstStepY = dist1 * query->unk38;
     float firstStepZ = dist1 * query->unk3C;
     loc1.pos.z = 0.0f;
-    firstPoint.x = firstStepX + query->unk18;
-    firstPoint.y = firstStepY + query->unk1C;
-    firstPoint.z = firstStepZ + query->unk20;
+    firstPoint.x = firstStepX + query->baseX;
+    firstPoint.y = firstStepY + query->baseY;
+    firstPoint.z = firstStepZ + query->baseZ;
 
     char res = CombatNavmeshSearch_WalkStraightLine(&walkQuery, &dummy, &dummy, &loc1);
     if (res) {
@@ -108,9 +108,9 @@ extern "C" char sub_1411c7960(const Struct_1411c7960_a1* query /* src: GUESS (lo
 
         res = CombatNavmeshSearch_WalkStraightLine(&walkQuery, &dummy, &dummy, &loc2);
         if (res) {
-            float baseX = query->unk18;
-            float baseY = query->unk1C;
-            float baseZ = query->unk20;
+            float baseX = query->baseX;
+            float baseY = query->baseY;
+            float baseZ = query->baseZ;
             float dist3 = query->unk40;
             secondQuery.endPos = &thirdPoint;
             float sx = dist3 * query->unk28;
@@ -161,9 +161,9 @@ extern "C" char sub_1411c7960(const Struct_1411c7960_a1* query /* src: GUESS (lo
                 output->unk00 = loc1.f00;
                 output->unk08 = loc1.f08;
                 output->unk10 = loc1.f10;
-                output->unk18 = outX;
+                output->outX = outX;
                 output->unk20 = loc1.pos.z;
-                output->unk1C = outY;
+                output->outY = outY;
                 return 1;
             }
             return 0;

@@ -37,7 +37,7 @@ struct Struct_140e5f040_a1 {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* table;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5f040_a1) == 0x30, "Struct_140e5f040_a1 layout");
 }
@@ -133,7 +133,7 @@ extern "C" void sub_140e5f040(Struct_140e5f040_a1* stats /* src: GUESS (low) */,
             uint64_t h3 = h2 * 0x1003FULL + (uint64_t)kb[4] * 0x00FC5D1543EC5F01ULL + (uint64_t)kb[5] * 0x9B302C28162C613FULL + (uint64_t)kb[7] * 0xD7C3E496A311B1BFULL + (uint64_t)kb[6] * 0x5D02F409D62AEE81ULL;
             uint64_t hash = 0xAEB265043C16CB05ULL + h3 + (uint64_t)(unsigned char)k;
 
-            Struct_140e5f040_tbl* tbl = (Struct_140e5f040_tbl*)stats->unk28;
+            Struct_140e5f040_tbl* tbl = (Struct_140e5f040_tbl*)stats->table;
             if (!tbl)
                 goto insert_new;
             {
@@ -156,7 +156,7 @@ extern "C" void sub_140e5f040(Struct_140e5f040_a1* stats /* src: GUESS (low) */,
                 goto release_val;
             }
         insert_new:
-            GHashSetBase_Add(&stats->unk28, &stats->unk28, pair, hash);
+            GHashSetBase_Add(&stats->table, &stats->table, pair, hash);
 
         release_val:
             GString__DataDesc* ptr = (GString__DataDesc*)(val & ~3ULL);

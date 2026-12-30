@@ -38,14 +38,14 @@ struct Struct_140d321a0_ctx {
     unsigned char _pad_9D0[0x1B10];
     void* unk24E0;  // 24E0
     unsigned char _pad_24E8[0x1];
-    char unk24E9;  // 24E9
+    char bounded;  // 24E9  src: GUESS (low)
     unsigned char _pad_24EA[0x2];
-    float unk24EC;                      // 24EC
-    float unk24F0;                      // 24F0
-    float unk24F4;                      // 24F4
-    float unk24F8;                      // 24F8
-    float unk24FC;                      // 24FC
-    float unk2500;                      // 2500
+    float xmin;                      // 24EC  src: GUESS (low)
+    float ymin;                      // 24F0  src: GUESS (low)
+    float xmax;                      // 24F4  src: GUESS (low)
+    float ymax;                      // 24F8  src: GUESS (low)
+    float offx;                      // 24FC  src: GUESS (low)
+    float offy;                      // 2500  src: GUESS (low)
     unsigned char _pad_2504[0x4];
 };
 static_assert(sizeof(Struct_140d321a0_ctx) == 0x2508, "Struct_140d321a0_ctx layout");
@@ -84,13 +84,13 @@ static inline float Mx(float a, float b) { return a > b ? a : b; }
 
 extern "C" void* sub_140d321a0(GFxASCharacter* character /* src: GUESS (medium) */) {
     Struct_140d321a0_ctx* ctx = (Struct_140d321a0_ctx*)Ctx(character);
-    char bounded = ctx->unk24E9;
-    float xmin = ctx->unk24EC;
-    float ymin = ctx->unk24F0;
-    float xmax = ctx->unk24F4;
-    float ymax = ctx->unk24F8;
-    float offx = ctx->unk24FC;
-    float offy = ctx->unk2500;
+    char bounded = ctx->bounded;
+    float xmin = ctx->xmin;
+    float ymin = ctx->ymin;
+    float xmax = ctx->xmax;
+    float ymax = ctx->ymax;
+    float offx = ctx->offx;
+    float offy = ctx->offy;
     if ((void**)character != (void**)ctx->unk24E0)
         return ctx;
 

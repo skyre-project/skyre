@@ -22,10 +22,10 @@ struct Struct_1415c7120_self {
     unsigned char _pad_0[0x70];
     void* unk70;  // 70
     unsigned char _pad_78[0x10];
-    unsigned int unk88;  // 88
+    unsigned int state;  // 88  src: GUESS (low)
     unsigned char _pad_8C[0x44];
-    int unkD0;                          // D0
-    int unkD4;                          // D4
+    int index;                          // D0  src: GUESS (medium)
+    int count;                          // D4  src: GUESS (low)
     unsigned char _pad_D8[0x8];
     void* unkE0;  // E0
     unsigned char _pad_E8[0x18];
@@ -47,35 +47,35 @@ extern "C" long long sub_1415c7120(Struct_1415c7120_self* self, char flag /* src
     if (flag)
         return ScrollBar_StepForward((char*)self->unk100);
 
-    unsigned state = self->unk88;  // src: GUESS (high)
+    unsigned state = self->state;  // src: GUESS (high)
     if (state == 3) {
-        self->unk88 = 0;
+        self->state = 0;
         UI_Button3_SetHighlighted((UI_Button3*)self->unkE0, 0);
         Struct_1415c7120_items* list = (Struct_1415c7120_items*)self->unk70;  // src: GUESS (low)
-        self->unkD0 = 0;
+        self->index = 0;
         UI_Button3_SetHighlighted((UI_Button3*)list->unk00, 1);
         SendMarketplaceEvent_c1cc0(3, str_UIMenuFocus_copy2, 0, 0);
         return 0;
     }
     if (state == 0) {
-        int curIndex = self->unkD0;  // src: GUESS (medium)
-        int count = self->unkD4;  // src: GUESS (medium)
+        int curIndex = self->index;  // src: GUESS (medium)
+        int count = self->count;  // src: GUESS (medium)
         unsigned nextIndex = curIndex + 1;  // src: GUESS (medium)
         int newIndex = count;  // src: GUESS (medium)
         if ((int)nextIndex <= count)
             newIndex = nextIndex;
         if (newIndex != curIndex) {
             SendMarketplaceEvent_c1cc0(3, str_UIMenuFocus_copy2, 0, 0);
-            int countNow = self->unkD4;  // src: GUESS (low)
-            UI_Button3_SetHighlighted((UI_Button3*)*(char**)((char*)self->unk70 + 8 * (unsigned)self->unkD0), 0);
+            int countNow = self->count;  // src: GUESS (low)
+            UI_Button3_SetHighlighted((UI_Button3*)*(char**)((char*)self->unk70 + 8 * (unsigned)self->index), 0);
             if (newIndex >= countNow) {
                 DetailsPageEntry* owner = (DetailsPageEntry*)self->unk190;  // src: GUESS (low)
-                self->unkD0 = newIndex;
+                self->index = newIndex;
                 I_detailsPage_SetFocused(owner, 1);
                 return 0;
             } else {
                 char* items = (char*)self->unk70;  // src: GUESS (low)
-                self->unkD0 = newIndex;
+                self->index = newIndex;
                 UI_Button3_SetHighlighted((UI_Button3*)*(char**)(items + 8 * (unsigned)newIndex), 1);
                 return 0;
             }

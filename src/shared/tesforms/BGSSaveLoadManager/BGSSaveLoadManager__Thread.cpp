@@ -47,7 +47,7 @@ namespace {
 // Struct_14062a030_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062a030_request {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14062a030_request) == 0x10, "Struct_14062a030_request layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_14062a300_msg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14062a300_msg {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int type;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x100];
@@ -138,7 +138,7 @@ uint32_t BGSSaveLoadManager__Thread::ThreadProc() {
         // queue at 0x60: first field is the vtable pointer, slot 4 is the "pop" call
         while (((BSTCommonStaticMessageQueue*)this->asyncSaveLoadOperationQueue)->TryPop(&request)) {  // src: GUESS (confidence: medium) (read off the code: vcall BSTCommonStaticMessageQueue)
             if ((int)this->pad54 != 1) {
-                unsigned int flags = request->unk0C;  // src: GUESS (low)
+                unsigned int flags = request->flags;  // src: GUESS (low)
                 if ((flags & 0xFFFFFF & handledMask) == 0) {
                     this->ProcessMessage((char**)&request);
                     unsigned int nextMask = handledMask | (flags & 0xFFFFFF);  // src: GUESS (low)
@@ -192,7 +192,7 @@ void BGSSaveLoadManager__Thread::ProcessMessage(char** msgRef /* src: GUESS (med
     TagScope tag(0x5B);
 
     Struct_14062a300_msg* msg = (Struct_14062a300_msg*)*msgRef;  // src: GUESS (medium)
-    unsigned int type = msg->unk0C;  // src: GUESS (medium)
+    unsigned int type = msg->type;  // src: GUESS (medium)
 
     switch (type) {
     case 0x10008000: {

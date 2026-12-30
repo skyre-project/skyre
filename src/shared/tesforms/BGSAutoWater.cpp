@@ -65,7 +65,7 @@ struct Struct_140521a50_box {
     unsigned char _pad_0[0x1C];
     float unk1C;                        // 1C
     float unk20;                        // 20
-    float unk24;                        // 24
+    float height;                        // 24  src: GUESS (low)
     unsigned char _pad_28[0x4];
     float unk2C;                        // 2C
     float unk30;                        // 30
@@ -452,7 +452,7 @@ void BGSAutoWater::GenerateMultibounds(TESObjectCELL* cellObj /* src: GUESS (med
             *(void**)box = vtbl_1418000e0;
             box->unk1C = ox;
             box->unk20 = oy;
-            box->unk24 = height;
+            box->height = height;
             box->unk2C = 2048.0f;
             *(uint64_t*)&box->unk30 = 0x45000000;
         }
@@ -562,7 +562,7 @@ void BGSAutoWater::GenerateMultibounds(TESObjectCELL* cellObj /* src: GUESS (med
                 *(void**)box = vtbl_1418000e0;
                 box->unk1C = cx;
                 box->unk20 = cy;
-                box->unk24 = height;
+                box->height = height;
                 box->unk2C = hw;
                 box->unk30 = hh;
                 box->unk34 = 0;

@@ -28,7 +28,7 @@ struct Struct_1401f9a80_self {
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x18];
     void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* gate;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f9a80_self) == 0x38, "Struct_1401f9a80_self layout");
 }
@@ -36,7 +36,7 @@ extern "C" bool NestedMap_NoneMatchesFlags(const void* entry /* src: GUESS (low)
 
 extern "C" char sub_1401f9a80(Struct_1401f9a80_self* self_ /* src: GUESS (high) */, int flags /* src: GUESS (medium) */) {
     Struct_1401f9a80_self* self = self_;
-    Struct_1401f9a80_gate* gate = (Struct_1401f9a80_gate*)self->unk30;  // src: GUESS (medium)
+    Struct_1401f9a80_gate* gate = (Struct_1401f9a80_gate*)self->gate;  // src: GUESS (medium)
     if (gate && (flags & gate->unk30))
         return 1;
     char* base = (char*)self->unk28;  // src: GUESS (medium)

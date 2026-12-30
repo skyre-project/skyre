@@ -680,7 +680,7 @@ namespace {
 // Struct_1402c1230_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c1230_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402c1230_entry) == 0x18, "Struct_1402c1230_entry layout");
 }
@@ -783,7 +783,7 @@ struct Struct_1402cfda0_entry {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x2C];
-    void* unk40;  // 40
+    void* form;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cfda0_entry) == 0x48, "Struct_1402cfda0_entry layout");
 }
@@ -924,7 +924,7 @@ namespace {
 // Struct_1402daa80_best: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402daa80_best {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* refrSub;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402daa80_best) == 0x130, "Struct_1402daa80_best layout");
 }
@@ -942,15 +942,15 @@ namespace {
 // Struct_1402daa80_refrSub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402daa80_refrSub {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* scorer;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402daa80_refrSub) == 0x20, "Struct_1402daa80_refrSub layout");
 }
 namespace {
 // Struct_1402daa80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402daa80_node {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long next;                    // 00  src: GUESS (medium)
+    unsigned int lookupKey;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     long long unk10;  // 10
 };
@@ -1934,7 +1934,7 @@ __int64 TESObjectCELL::ClearLocationMarkers() {
                         do {
                             Struct_1402c1230_entry* entry = (Struct_1402c1230_entry*)((char**)list->unk118)[(size_t)index];  // src: GUESS (low)
                             if (entry) {
-                                const char* name = (const char*)entry->unk10;  // src: GUESS (low)
+                                const char* name = (const char*)entry->name;  // src: GUESS (low)
                                 if (name) {
                                     // match against the marker name; no match calls the list virtual
                                     if (!crt_strcmp(name, str_CellLocationMarker))
@@ -2115,7 +2115,7 @@ int TESObjectCELL::VisitMatchingReferences(void* ctx__p) {
         do {
             Struct_1402cfda0_entry* entry = (Struct_1402cfda0_entry*)*it;  // src: GUESS (medium)
             if (entry) {
-                char* form = (char*)entry->unk40;  // src: GUESS (medium)
+                char* form = (char*)entry->form;  // src: GUESS (medium)
                 if (((TESObjectDOOR*)form)->formType == 0x1D && (entry->unk10 & 0x800820) == 0 && form && TESObjectDOOR_IsRandomDoor(form) && sub_140284a90(form, (char*)ctx->unk00) && !((char* (*)(char*))TESObjectREFR_GetTeleport)(*it)) {
                     TESObjectREFR* ref = (TESObjectREFR*)*it;  // src: GUESS (low)
                     TESObjectREFR* held = ref;  // src: GUESS (low)
@@ -2316,10 +2316,10 @@ long long TESObjectCELL::FindParentMultiBoundNode(TESObjectREFR* key /* src: GUE
                 _InterlockedIncrement((volatile long*)&holder->unk08);
             }
             LoopRef g = {(char*)best};
-            if (node->unk00) {
-                node = (Struct_1402daa80_node*)node->unk00;
+            if (node->next) {
+                node = (Struct_1402daa80_node*)node->next;
             } else {
-                unsigned lookupKey = node->unk08;  // src: GUESS (low) (key used to re-find bucket)
+                unsigned lookupKey = node->lookupKey;  // src: GUESS (low) (key used to re-find bucket)
                 unsigned nextSlot = (*(unsigned (**)(void*, unsigned*))(*(char**)refTable + 8))(refTable, &lookupKey) + 1;  // src: GUESS (low) (next bucket to probe)
                 unsigned nextCount = refTable->unk08;  // src: GUESS (low) (bucket count)
                 if (nextSlot >= nextCount) {
@@ -2338,15 +2338,15 @@ long long TESObjectCELL::FindParentMultiBoundNode(TESObjectREFR* key /* src: GUE
                 }
             }
             if (best) {
-                Struct_1402daa80_refrSub* refrSub = (Struct_1402daa80_refrSub*)best->unk128;  // src: GUESS (low) (sub-record of candidate)
-                BSMultiBoundShape* scorer = (BSMultiBoundShape*)refrSub->unk18;  // src: GUESS (low) (scoring object)
+                Struct_1402daa80_refrSub* refrSub = (Struct_1402daa80_refrSub*)best->refrSub;  // src: GUESS (low) (sub-record of candidate)
+                BSMultiBoundShape* scorer = (BSMultiBoundShape*)refrSub->scorer;  // src: GUESS (low) (scoring object)
                 float score;  // src: GUESS (medium) (distance score of candidate)
                 if (scorer)
                     score = scorer->GetLength();
                 else
                     score = 0.0f;
                 if (score < bestScore &&
-                    (*(unsigned (**)(void*, unsigned*))(*(char**)(refrSub->unk18) + 0x140))(refrSub->unk18, queryPos) == 2) {
+                    (*(unsigned (**)(void*, unsigned*))(*(char**)(refrSub->scorer) + 0x140))(refrSub->scorer, queryPos) == 2) {
                     bestScore = score;
                     result = (long long)best;
                 }

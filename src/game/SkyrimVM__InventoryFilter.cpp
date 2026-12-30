@@ -24,8 +24,8 @@ namespace {
 // Struct_1409f1430_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f1430_node {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nodeValue;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f1430_node) == 0x18, "Struct_1409f1430_node layout");
 }
@@ -98,13 +98,13 @@ unsigned char SkyrimVM__InventoryFilter::PassesFilter(u64* key /* src: GUESS (me
         // bucket count is a power of two, so the mask replaces modulo
         unsigned long long idx = (unsigned long long)hash & (unsigned long long)(map->capacity - 1);  // src: GUESS (medium)
         Struct_1409f1430_node* node = &((Struct_1409f1430_node*)buckets)[idx];  // src: GUESS (medium) bucket chain head
-        if (node->unk10 != 0) {
+        if (node->next != 0) {
             while (node->unk00 != *key) {
-                node = (Struct_1409f1430_node*)node->unk10;
+                node = (Struct_1409f1430_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)map->sentinel)
                     return 0;
             }
-            volatile long* nodeValue = (volatile long*)node->unk08;  // src: GUESS (medium) refcounted value
+            volatile long* nodeValue = (volatile long*)node->nodeValue;  // src: GUESS (medium) refcounted value
             volatile Struct_1409f1430_oldValue* oldValue = (Struct_1409f1430_oldValue*)*outRef;  // src: GUESS (medium) previous *out
             if (nodeValue != &oldValue->unk00) {
                 if (nodeValue)

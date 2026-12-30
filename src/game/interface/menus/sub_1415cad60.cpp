@@ -69,7 +69,7 @@ namespace {
 // Struct_1415cad60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415cad60_self {
     unsigned char _pad_0[0x68];
-    char* unk68;                        // 68
+    char* itDesc;                        // 68  src: GUESS (low)
     void* unk70;                        // 70
     unsigned char _pad_78[0x10];
     unsigned int unk88;  // 88
@@ -100,7 +100,7 @@ struct Struct_1415cad60_self {
     void* unk148;  // 148
     unsigned char _pad_150[0x28];
     void* unk178;                       // 178
-    Struct_1415cad60_w180* unk180;      // 180
+    Struct_1415cad60_w180* progressBar;      // 180  src: GUESS (low)
     char* unk188;                       // 188
     char* unk190;                       // 190
     char* unk198;                       // 198
@@ -148,7 +148,7 @@ static_assert(sizeof(Struct_1415cad60_unk00_2) == 0x78, "Struct_1415cad60_unk00_
 namespace {
 // Struct_1415cad60_author: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cad60_author {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -240,7 +240,7 @@ namespace {
 // Struct_1415cad60_w1f8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cad60_w1f8 {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* targetText;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415cad60_w1f8) == 0x68, "Struct_1415cad60_w1f8 layout");
 }
@@ -249,7 +249,7 @@ namespace {
 // Struct_1415cad60_w1d8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cad60_w1d8 {
     Struct_1415cad60_unk00* unk00;      // 00
-    unsigned char unk08;                // 08
+    unsigned char notCC;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1415cad60_w1d8) == 0x10, "Struct_1415cad60_w1d8 layout");
@@ -261,7 +261,7 @@ struct Struct_1415cad60_wE8 {
     unsigned char _pad_0[0x98];
     unsigned int unk98;  // 98
     unsigned char _pad_9C[0x3C];
-    void* unkD8;  // D8
+    void* ref;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415cad60_wE8) == 0xE0, "Struct_1415cad60_wE8 layout");
 }
@@ -274,7 +274,7 @@ struct Struct_1415cad60_t110 {
     unsigned char _pad_9[0xB1];
     unsigned char unkBA;  // BA
     unsigned char _pad_BB[0x1D];
-    void* unkD8;                        // D8
+    void* ref;                        // D8  src: GUESS (low)
     unsigned char unkE0;                // E0
     unsigned char _pad_E1[0x7];
 };
@@ -327,7 +327,7 @@ struct Struct_1415cad60_wD8d {
     unsigned char _pad_98[0x10];
     float unkA8;  // A8
     unsigned char _pad_AC[0x2C];
-    void* unkD8;                        // D8
+    void* ref;                        // D8  src: GUESS (low)
     unsigned char unkE0;                // E0
     unsigned char _pad_E1[0x7];
 };
@@ -452,13 +452,13 @@ struct StrGuard {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) */, Struct_1415cad60* record /* src: GUESS (medium) */) {
-    if (record && (char*)record != self->unk68) {
+    if (record && (char*)record != self->itDesc) {
         SendMarketplaceItemEvent(0x13u, (char*)record);
         self->unk209 = 1;
         self->unkD0 = 0;
     }
 
-    self->unk68 = (char*)record;
+    self->itDesc = (char*)record;
     self->unk88 = 0;
     float prev11c = self->unk11C;
     *(uint32_t*)&self->unk11C = 0;
@@ -466,7 +466,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     self->unk124 = 0;
     self->unk128 = 3;
     self->unk130 = 0;
-    self->unk90 = ((Struct_1415cad60_unk68*)self->unk68)->unkE5;
+    self->unk90 = ((Struct_1415cad60_unk68*)self->itDesc)->unkE5;
 
     Struct_1415cad60_p0* firstList = (Struct_1415cad60_p0*)*(char**)self->unk70;
     ClearOwnedElementVector((char**)&firstList->unk78);
@@ -480,7 +480,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     ClearOwnedElementVector((char**)&thirdList->unk78);
     thirdList->unk09 = 1;
 
-    Struct_1415cad60* item = (Struct_1415cad60*)self->unk68;
+    Struct_1415cad60* item = (Struct_1415cad60*)self->itDesc;
     int price = item->unkCC;
     const char* defStr = str_Empty_19;
     char buffer[128];
@@ -502,7 +502,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         crt_sprintf_s_18990(buffer, 0x80u, "%d", val);
         UIComponent_SetLabelText(self->unkF0, buffer);
 
-        Struct_1415cad60* item2 = (Struct_1415cad60*)self->unk68;
+        Struct_1415cad60* item2 = (Struct_1415cad60*)self->itDesc;
         int val2 = item2->unkE8 ? item2->unkD0 : item2->unkC8;
         self->unk94 = val2;
         crt_sprintf_s_18990(buffer, 0x80u, "%d", item2->unkCC);
@@ -510,17 +510,17 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
 
         Struct_1415cad60_wE8* wE8 = (Struct_1415cad60_wE8*)self->unkE8;
         if (wE8->unk98 != 0xFFFFFFFFu) {
-            void* heldRef = wE8->unkD8;
+            void* heldRef = wE8->ref;
             if (heldRef)
                 GRefCountNTSImpl_Release(heldRef);
-            wE8->unkD8 = nullptr;
+            wE8->ref = nullptr;
             wE8->unk98 = 0xFFFFFFFFu;
         }
 
         FindSizerItemFlags(self->unk148, self->unkE8)[2] &= ~0x400u;
         FindSizerItemFlags(self->unk148, self->unkF8)[2] |= 0x400u;
 
-        Struct_1415cad60* item3 = (Struct_1415cad60*)self->unk68;
+        Struct_1415cad60* item3 = (Struct_1415cad60*)self->itDesc;
         int curPrice = item3->unkE8 ? item3->unkD0 : item3->unkC8;
         if (item3->unkCC == curPrice) {
             I_detailsPage_HideOnSale((char*)self);
@@ -528,21 +528,21 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
             self->unk208 = 1;
             Struct_1415cad60_wE8* wE8b = (Struct_1415cad60_wE8*)self->unkE8;
             if (wE8b->unk98 != 0xFF8C979Au) {
-                void* heldRef = wE8b->unkD8;
+                void* heldRef = wE8b->ref;
                 if (heldRef)
                     GRefCountNTSImpl_Release(heldRef);
-                wE8b->unkD8 = nullptr;
+                wE8b->ref = nullptr;
                 wE8b->unk98 = 0xFF8C979Au;
             }
             Struct_1415cad60_wE8* wF0 = (Struct_1415cad60_wE8*)self->unkF0;
             if (wF0->unk98 != 0xFF14CD71u) {
-                void* heldRef = wF0->unkD8;
+                void* heldRef = wF0->ref;
                 if (heldRef)
                     GRefCountNTSImpl_Release(heldRef);
-                wF0->unkD8 = nullptr;
+                wF0->ref = nullptr;
                 wF0->unk98 = 0xFF14CD71u;
             }
-            Struct_1415cad60* item4 = (Struct_1415cad60*)self->unk68;
+            Struct_1415cad60* item4 = (Struct_1415cad60*)self->itDesc;
             int salePrice = item4->unkE8 ? item4->unkD0 : item4->unkC8;
             MenuItem_UpdateSaleDisplay(self->unk178, item4->unkCC, salePrice, item4->unkD7);
 
@@ -559,27 +559,27 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         }
     }
 
-    bool notCC = ((Struct_1415cad60_unk68*)self->unk68)->unkE8 == 0;
+    bool notCC = ((Struct_1415cad60_unk68*)self->itDesc)->unkE8 == 0;
     Struct_1415cad60_w1d8* w1d8 = self->unk1D8;
     if ((char*)w1d8->unk00 == vtbl_141b59880)
-        w1d8->unk08 = notCC;
+        w1d8->notCC = notCC;
     else
         (*(void (**)(char*, bool))(w1d8->unk00)->unk28)((char*)w1d8, notCC);
 
-    bool notCC2 = ((Struct_1415cad60_unk68*)self->unk68)->unkE8 == 0;
+    bool notCC2 = ((Struct_1415cad60_unk68*)self->itDesc)->unkE8 == 0;
     Struct_1415cad60_t110* bookmarkWidget = self->unk110;
     if ((char*)bookmarkWidget->unk00 == vtbl_141b599b8)
         bookmarkWidget->unk08 = notCC2;
     else
         (*(void (**)(char*, bool))(bookmarkWidget->unk00)->unk28)((char*)bookmarkWidget, notCC2);
 
-    Struct_1415c9cc0* curItem = (Struct_1415c9cc0*)self->unk68;
+    Struct_1415c9cc0* curItem = (Struct_1415c9cc0*)self->itDesc;
     if (!curItem->unkE8) {
         const char* bm = (const char*)StringInternMap_GetOrInsert("Bookmarks");
         Str tmp;
         InitStdStr(tmp);
         std_string_assign_0d1b0((long long*)&tmp, bm, strlen(bm));
-        crt_sprintf_s_18990(buffer, 0x80u, "%d", ((Struct_1415cad60_unk68*)self->unk68)->unkA8);
+        crt_sprintf_s_18990(buffer, 0x80u, "%d", ((Struct_1415cad60_unk68*)self->itDesc)->unkA8);
         std_string_append_14530((u64*)&tmp, ": ", 2u);
         std_string_append_14530((u64*)&tmp, buffer, strlen(buffer));
         UI_Text_SetText((UI_Text*)(self->unk110), &tmp);
@@ -594,14 +594,14 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         }
         Struct_1415cad60_t110* t110b = self->unk110;
         if (t110b->unkBA) {
-            void* heldRef = t110b->unkD8;
+            void* heldRef = t110b->ref;
             if (heldRef)
                 GRefCountNTSImpl_Release(heldRef);
-            t110b->unkD8 = nullptr;
+            t110b->ref = nullptr;
             *(uint16_t*)((Struct_1415cad60_t110b*)t110b)->unkB9 = 0;
         }
         FreeStdStr(tmp);
-        curItem = (Struct_1415c9cc0*)self->unk68;
+        curItem = (Struct_1415c9cc0*)self->itDesc;
     }
 
     const char* titlePtr = (char*)curItem;
@@ -623,10 +623,10 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
 
     Struct_1415cad60_wD8d* wD8b = (Struct_1415cad60_wD8d*)self->unkD8;
     if (wD8b->unkA8 != kFloat_98) {
-        void* heldRef = wD8b->unkD8;
+        void* heldRef = wD8b->ref;
         if (heldRef)
             GRefCountNTSImpl_Release(heldRef);
-        wD8b->unkD8 = nullptr;
+        wD8b->ref = nullptr;
         *(uint32_t*)&wD8b->unkA8 = 0x42C40000u;
     }
 
@@ -653,10 +653,10 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     Struct_1415cad60_wD8d* wD8d = (Struct_1415cad60_wD8d*)self->unkD8;
     if (measured > kFloat_1795) {
         if (wD8d->unkA8 != kFloat_80) {
-            void* heldRef = wD8d->unkD8;
+            void* heldRef = wD8d->ref;
             if (heldRef)
                 GRefCountNTSImpl_Release(heldRef);
-            wD8d->unkD8 = nullptr;
+            wD8d->ref = nullptr;
             *(uint32_t*)&wD8d->unkA8 = 0x42A00000u;
         }
         Struct_1415cad60_wD8e* wD8e = (Struct_1415cad60_wD8e*)self->unkD8;
@@ -676,10 +676,10 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         }
     } else {
         if (wD8d->unkA8 != kFloat_98) {
-            void* heldRef = wD8d->unkD8;
+            void* heldRef = wD8d->ref;
             if (heldRef)
                 GRefCountNTSImpl_Release(heldRef);
-            wD8d->unkD8 = nullptr;
+            wD8d->ref = nullptr;
             *(uint32_t*)&wD8d->unkA8 = 0x42C40000u;
         }
         self->unk118 = 0;
@@ -690,7 +690,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         Str tmp;
         InitStdStr(tmp);
         std_string_assign_0d1b0((long long*)&tmp, byWhom, strlen(byWhom));
-        Struct_1415c9cc0* it = (Struct_1415c9cc0*)self->unk68;
+        Struct_1415c9cc0* it = (Struct_1415c9cc0*)self->itDesc;
         if (it->unkE5) {
             std_string_assign_0d1b0((long long*)&tmp, "Creation Club", 0xDu);
         } else {
@@ -702,7 +702,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
             } else {
                 author = (Struct_1415cad60_author*)&it->unk40;
                 if (author->unk18 >= 0x10u)
-                    author = (Struct_1415cad60_author*)author->unk00;
+                    author = (Struct_1415cad60_author*)author->next;
                 authorLen = strlen((const char*)author);
             }
             std_string_append_14530((u64*)&tmp, (const char*)author, authorLen);
@@ -720,7 +720,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         FreeStdStr(tmp);
     }
 
-    Struct_1415c9cc0* itDesc = (Struct_1415c9cc0*)self->unk68;
+    Struct_1415c9cc0* itDesc = (Struct_1415c9cc0*)self->itDesc;
     BSStr bsDesc = {nullptr, 0, 0};
     const char* rawDesc = (const char*)itDesc->unk80;
     BSString_Set_0d710(&bsDesc, rawDesc ? rawDesc : defStr, 0);
@@ -731,7 +731,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         MemoryManager_Instance_cbuffer.Deallocate(bsDesc.data, false);
     }
 
-    self->unk92 = ((Struct_1415cad60_unk68*)self->unk68)->unkDF;
+    self->unk92 = ((Struct_1415cad60_unk68*)self->itDesc)->unkDF;
     I_detailsPage_SetFocusedSlot(self->unk190, 0);
     Struct_1415cad60_w190* galleryPage = (Struct_1415cad60_w190*)self->unk190;
     if (galleryPage->unk58) {
@@ -819,9 +819,9 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     }
 
     I_detailsPage_SetFocused(self->unk190, false);
-    UIImageListMenu_UpdateImageLayout(self->unk190, 0.0f, self->unk68);
+    UIImageListMenu_UpdateImageLayout(self->unk190, 0.0f, self->itDesc);
 
-    uint32_t likes = ((Struct_1415cad60_unk68*)self->unk68)->unkB8;
+    uint32_t likes = ((Struct_1415cad60_unk68*)self->itDesc)->unkB8;
     Struct_1415cad60_w1f8* w1f8 = self->unk1F8;
     Str likesStr;
     InitStdStr(likesStr);
@@ -829,7 +829,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     crt_sprintf_s_18990(buffer, 0x80u, "%u", likes);
     std_string_append_14530((u64*)&likesStr, buffer, strlen(buffer));
 
-    UI_Text* targetText = (UI_Text*)w1f8->unk60;
+    UI_Text* targetText = (UI_Text*)w1f8->targetText;
     Str* dstStr = (Str*)&targetText->unk58;
     const char* srcChars = likesStr.cap >= 0x10 ? likesStr.ptr : likesStr.buf;
     const char* dstChars = dstStr->cap >= 0x10 ? dstStr->ptr : dstStr->buf;
@@ -848,8 +848,8 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     FreeStdStr(likesStr);
 
     self->unk1F0 = 1;
-    uint64_t b0Val = ((Struct_1415cad60_unk68*)self->unk68)->unkB0;
-    Struct_1415cad60_w180* progressBar = self->unk180;
+    uint64_t b0Val = ((Struct_1415cad60_unk68*)self->itDesc)->unkB0;
+    Struct_1415cad60_w180* progressBar = self->progressBar;
     progressBar->unk88 = b0Val;
     progressBar->unk98 = b0Val < progressBar->unk90;
     (*(void (**)(char*))(progressBar->unk00)->unk70)((char*)progressBar);

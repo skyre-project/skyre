@@ -25,16 +25,16 @@ namespace {
 // Struct_140b4da20_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b4da20_a1 {
     unsigned char _pad_0[0x20];
-    Struct_140b4da20_a1_unk20* unk20;  // 20
+    Struct_140b4da20_a1_unk20* shape;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x138];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (low)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_140b4da20_a1) == 0x168, "Struct_140b4da20_a1 layout");
 }
 
 extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* self /* src: GUESS (medium) */, bool* outRes /* src: GUESS (medium) */) {
-    Struct_140b4da20_shape* shape = (Struct_140b4da20_shape*)self->unk20;
+    Struct_140b4da20_shape* shape = (Struct_140b4da20_shape*)self->shape;
     if (!shape) {
         *outRes = false;
         return outRes;
@@ -42,7 +42,7 @@ extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* self /* src: GUESS (medium) 
 
     bool res = true;
     int type = *(int*)&shape->unk18;
-    uint8_t motionType = self->unk160;
+    uint8_t motionType = self->motionType;
 
     if (static_cast<uint8_t>(motionType - 4) > 1u && ((type - 8) & ~2) == 0) {
         char* child = (*reinterpret_cast<char* (**)(char*)>(*reinterpret_cast<char**>(shape) + 0x20))((char*)shape);
@@ -51,7 +51,7 @@ extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* self /* src: GUESS (medium) 
     }
 
     if (type == 0x18 || type == 7) {
-        char* target = (char*)&self->unk20->unk20;
+        char* target = (char*)&self->shape->unk20;
         int count = (*reinterpret_cast<int (**)(char*)>(*reinterpret_cast<char**>(target) + 0x8))(target);
         if (count > 100)
             res = false;

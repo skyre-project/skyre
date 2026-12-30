@@ -46,7 +46,7 @@ struct Struct_1402e9b20_kids {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402e9b20_kids) == 0x128, "Struct_1402e9b20_kids layout");
@@ -139,8 +139,8 @@ extern "C" void sub_1402e9b20(unsigned long long ctx /* src: GUESS (low) */, NiA
     (void)chainIdx;
 
     Struct_1402e9b20_kids* kids = (Struct_1402e9b20_kids*)((void* (*)(void*))(*(const NiAVObject_vtbl**)node)->AsNode)(node);  // vtbl[3] child array; class: GUESS (confidence: medium) (read, not recorded)
-    if (kids && kids->unk122 != 0) {
-        unsigned long long count = kids->unk122;  // child count
+    if (kids && kids->count != 0) {
+        unsigned long long count = kids->count;  // child count
         unsigned long long off = 0;  // byte offset into child pointer array
         do {
             sub_1402e9b20(ctx, (NiAVObject*)(*(char**)((char*)kids->unk118 + off)));

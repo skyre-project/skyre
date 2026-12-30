@@ -41,9 +41,9 @@ struct Struct_140477380_factoryMgr {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* endNode;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* bucketTable;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140477380_factoryMgr) == 0x1A8, "Struct_140477380_factoryMgr layout");
 }
@@ -150,12 +150,12 @@ void BGSProcedureLockUnlockExecState::LoadGame(BGSLoadGameBuffer* stream /* src:
         Struct_140477380_factoryMgr* factoryMgr = (Struct_140477380_factoryMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) (manager singleton)
         unsigned hashOut;  // src: GUESS (medium) (hash of key)
         BSCRC32_CRC_8Bytes(&hashOut, (unsigned long long)keyName.data);
-        FactoryEntry* bucketTable = (FactoryEntry*)factoryMgr->unk1A0;  // src: GUESS (medium) (hash bucket array)
+        FactoryEntry* bucketTable = (FactoryEntry*)factoryMgr->bucketTable;  // src: GUESS (medium) (hash bucket array)
         if (bucketTable) {
             unsigned bucketMask = factoryMgr->unk0C - 1;  // src: GUESS (medium) (power-of-two mask)
             FactoryEntry* node = &bucketTable[hashOut & bucketMask];  // src: GUESS (medium) (bucket head)
             if (node->next != nullptr) {
-                FactoryEntry* endNode = (FactoryEntry*)factoryMgr->unk18;  // src: GUESS (medium) (chain sentinel)
+                FactoryEntry* endNode = (FactoryEntry*)factoryMgr->endNode;  // src: GUESS (medium) (chain sentinel)
                 while (node->key != keyName.data) {
                     node = node->next;
                     if (node == endNode)

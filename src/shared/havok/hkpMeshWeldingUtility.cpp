@@ -25,7 +25,7 @@ struct Struct_140b37940_rec {
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    long long unk40;                    // 40
+    long long form;                    // 40  src: GUESS (low)
 };
 }
 namespace {
@@ -91,7 +91,7 @@ long long hkpMeshWeldingUtility::computeWeldingInfo(hkpTriSampledHeightFieldColl
         (*(__m128*)&rec->unk10) = vec1;
         (*(__m128*)&rec->unk20) = vec2;
         (*(__m128*)&rec->unk30) = vec3;
-        rec->unk40 = (long long)form;
+        rec->form = (long long)form;
         idx = fr.count;
     }
     fr.count = idx + 1;

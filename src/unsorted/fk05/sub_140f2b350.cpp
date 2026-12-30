@@ -10,7 +10,7 @@ struct Struct_140f2b350_a1 {
     unsigned char _pad_1C8[0x14];
     float unk1DC;                       // 1DC
     float unk1E0;                       // 1E0
-    float unk1E4;                       // 1E4
+    float endDelta;                       // 1E4  src: GUESS (low)
     float unk1E8;                       // 1E8
     float unk1EC;                       // 1EC
     float unk1F0;                       // 1F0
@@ -69,7 +69,7 @@ extern "C" bool sub_140f2b350(Struct_140f2b350_a1* tracker /* src: GUESS (low) *
 
     tracker->unk20C = p0_1;
     tracker->unk210 = p0_2;
-    tracker->unk1E4 = endDelta;
+    tracker->endDelta = endDelta;
     tracker->unk1F0 = v;
 
     Float3 val0;

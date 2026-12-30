@@ -15,7 +15,7 @@ namespace {
 // Struct_14014f130_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014f130_a2 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
+    unsigned int idB;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14014f130_a2) == 0x18, "Struct_14014f130_a2 layout");
 }
@@ -24,7 +24,7 @@ extern "C" char BSTScatterTable_Insert_4f8c0(long long param_1, long long* param
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14014f130(Struct_14014f130_a1* formA /* src: GUESS (medium) */, Struct_14014f130_a2* formB /* src: GUESS (medium) */) {
     unsigned int unk14 = formA->unk14;
-    unsigned int idB = formB->unk14;
+    unsigned int idB = formB->idB;
     unsigned long long hi = (unk14 >= idB) ? unk14 : idB;
     unsigned int lo = (unk14 >= idB) ? idB : unk14;
     unsigned long long pairKey = (hi << 0x20) | lo;

@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_1406dc610_form) == 0x19A, "Struct_1406dc610_form lay
 namespace {
 // Struct_1406dc610_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406dc610_e {
-    long long unk00;                    // 00
+    long long form;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
 };
@@ -175,7 +175,7 @@ namespace {
 struct Struct_1406dcfc0_recordArray {
     Struct_1406dcfc0_unk00_el* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406dcfc0_recordArray) == 0x18, "Struct_1406dcfc0_recordArray layout");
@@ -201,7 +201,7 @@ extern "C" BaseExtraList* InventoryChanges_WearingObject(void*, TESBoundObject*,
 namespace {
 // Struct_1406df010_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406df010_outSlot {
-    void* unk00;  // 00
+    void* slotForm;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406df010_outSlot) == 0x8, "Struct_1406df010_outSlot layout");
 }
@@ -340,7 +340,7 @@ void ActorEquipManager::EquipSummonedWeapon(Actor* actor /* src: GUESS (high) */
                     unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)((long long*)list + 2), f, list->slot, 0x18);  // src: GUESS (low) (index of new list entry)
                     if (idx != 0xffffffffu) {
                         Struct_1406dc610_e* e = (Struct_1406dc610_e*)((long long*)list->handle + 3 * (unsigned long long)idx);  // src: GUESS (low) (new 0x18-byte entry)
-                        e->unk00 = (long long)form;
+                        e->form = (long long)form;
                         e->unk08 = 0;
                         e->unk10 = (long long)extra;
                     }
@@ -526,11 +526,11 @@ void ActorEquipManager::UnequipSummonedWeapon(Actor* actorHandle /* src: GUESS (
     Struct_1406dcfc0_recordArray* recordArray /* src: GUESS (medium) */ = (Struct_1406dcfc0_recordArray*)recordArray__p;
     if (actorHandle) {
         long long* cursor = 0;  // src: GUESS (medium)
-        if (recordArray->unk10)
+        if (recordArray->count)
             cursor = (long long*)recordArray->unk00;
         Struct_1406dcfc0_tlsSlot* tlsSlot = (Struct_1406dcfc0_tlsSlot*)((char*)__readgsqword(0x58) + 8 * (unsigned long long)g_tls_index);  // src: GUESS (medium)
         for (;;) {
-            unsigned long long count = recordArray->unk10;  // src: GUESS (medium)
+            unsigned long long count = recordArray->count;  // src: GUESS (medium)
             long long* end = count ? (long long*)(recordArray->unk00)[count].unk00 : 0;  // src: GUESS (medium)
             if (cursor == end)
                 return;
@@ -807,12 +807,12 @@ long long ActorEquipManager::FinishEquipItem(Actor* actor /* src: GUESS (medium)
     bool refreshHands = false;  // src: GUESS (medium)
     if (slotForm) {
         if (((*(unsigned*)((char*)actor->race + 0x108) >> 0x1e) & 1) && (slotForm == ((void* (*)())BGSEquipSlot_GetLeftHandSlot)() || slotForm == ((void* (*)())BGSEquipSlot_GetRightHandSlot)()) &&
-            ((char*)item)[0x1a] == 0x29 && outSlot->unk00) {
-            slotForm = (BGSEquipSlot*)outSlot->unk00;
-        } else if ((*(char*)&slotForm->flags & 1) == 0 && slotForm->parentSlots.size && outSlot->unk00) {
-            slotForm = (BGSEquipSlot*)outSlot->unk00;
+            ((char*)item)[0x1a] == 0x29 && outSlot->slotForm) {
+            slotForm = (BGSEquipSlot*)outSlot->slotForm;
+        } else if ((*(char*)&slotForm->flags & 1) == 0 && slotForm->parentSlots.size && outSlot->slotForm) {
+            slotForm = (BGSEquipSlot*)outSlot->slotForm;
         } else {
-            outSlot->unk00 = slotForm;
+            outSlot->slotForm = slotForm;
         }
         AIProcess* process = actor->currentProcess;  // src: GUESS (medium)
         if (process) AIProcess_ClearEquippedItem(process, item, slotForm);
@@ -828,12 +828,12 @@ long long ActorEquipManager::FinishEquipItem(Actor* actor /* src: GUESS (medium)
             }
         }
     }
-    if (actor && outSlot->unk00) {
-        if (((bool (*)(void*, void*))BGSEquipSlot_CheckForSlotConflict)(outSlot->unk00, ((void* (*)())BGSEquipSlot_GetLeftHandSlot)())) {
+    if (actor && outSlot->slotForm) {
+        if (((bool (*)(void*, void*))BGSEquipSlot_CheckForSlotConflict)(outSlot->slotForm, ((void* (*)())BGSEquipSlot_GetLeftHandSlot)())) {
             actor->SetSelectedSpell(0, 0);
-        } else if (((bool (*)(void*, void*))BGSEquipSlot_CheckForSlotConflict)(outSlot->unk00, ((void* (*)())BGSEquipSlot_GetRightHandSlot)())) {
+        } else if (((bool (*)(void*, void*))BGSEquipSlot_CheckForSlotConflict)(outSlot->slotForm, ((void* (*)())BGSEquipSlot_GetRightHandSlot)())) {
             actor->SetSelectedSpell(1, 0);
-        } else if (((bool (*)(void*, void*))BGSEquipSlot_CheckForSlotConflict)(outSlot->unk00, ((void* (*)())BGSEquipSlot_GetVoiceSlot)())) {
+        } else if (((bool (*)(void*, void*))BGSEquipSlot_CheckForSlotConflict)(outSlot->slotForm, ((void* (*)())BGSEquipSlot_GetVoiceSlot)())) {
             actor->SetSelectedPower(0);
         }
         if (!bsa72_tls680 && ((char*)actor) == TESObjectREFR_pPlayerRefr) UIUtils_PlayMenuSound_920a0(str_UIMagicUnselect);

@@ -51,7 +51,7 @@ struct Struct_141092690_src {
     unsigned char unkA0[0x12];          // A0  src: SHAPE (embedded object: address only)
     unsigned char unkB2;                // B2
     unsigned char _pad_B3[0xD];
-    void* unkC0;  // C0
+    void* shape;  // C0  src: GUESS (low)
     unsigned char _pad_C8[0x4];
     float unkCC;  // CC
     unsigned char _pad_D0[0x10];
@@ -65,7 +65,7 @@ namespace {
 // Struct_141092690_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141092690_a3 {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141092690_a3) == 0x6C, "Struct_141092690_a3 layout");
 }
@@ -132,7 +132,7 @@ extern "C" void sub_141092690(hkPrismaticConstraintCinfo* cinfoIn /* src: GUESS 
     dst->unkE0 = src->unkE0;
     dst->unkCC = src->unkCC;
 
-    float scale = cloneOpts->unk68;
+    float scale = cloneOpts->scale;
     if (scale != kFloat_1_copy10) {
         __m128 vScale = _mm_set_ss(scale);
         __m128 vShuf = _mm_shuffle_ps(vScale, vScale, 0);
@@ -142,7 +142,7 @@ extern "C" void sub_141092690(hkPrismaticConstraintCinfo* cinfoIn /* src: GUESS 
         dst->unkE4 = scale * dst->unkE4;
     }
 
-    void* shape = src->unkC0;
+    void* shape = src->shape;
     if (shape) {
         char* cloned = (*(char*(__fastcall**)(void*))(*(char**)shape + 0x18))(shape);
         hkpPrismaticConstraintData_setMotor((char*)dst, cloned);

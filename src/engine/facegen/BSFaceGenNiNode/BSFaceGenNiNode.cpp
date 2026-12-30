@@ -52,7 +52,7 @@ struct Struct_140439270_clone {
     unsigned char unk138[0x10];         // 138  src: SHAPE (embedded object: address only)
     int unk148;                         // 148
     unsigned char _pad_14C[0x4];
-    char* unk150;                       // 150
+    char* animData;                       // 150  src: GUESS (medium)
     unsigned int unk158;                // 158
     int unk15C;                         // 15C
     unsigned short unk160;              // 160
@@ -298,7 +298,7 @@ BSFaceGenNiNode* BSFaceGenNiNode::CreateClone(void* cloning /* src: GUESS (high)
         _mm_storeu_ps((float*)&clone->unk128, _mm_loadu_ps((float*)NiMatrix3_IDENTITY));
         _mm_storeu_ps((float*)&clone->unk138, _mm_loadu_ps((float*)g_Sun_Update_float));
         clone->unk148 = g_Sun_Update_float_2;
-        clone->unk150 = 0;
+        clone->animData = 0;
         clone->unk158 = 0xBF800000u;
         clone->unk15C = BSUntypedPointerHandle_16_10_hNull;
         unsigned short flags160Value = bFacegenDisableMorphs_General ? 0x8C : 0xC;  // src: GUESS (low)
@@ -308,12 +308,12 @@ BSFaceGenNiNode* BSFaceGenNiNode::CreateClone(void* cloning /* src: GUESS (high)
     }
     if (clone) {
         this->CopyMembers((NiNode*)clone, (NiCloningProcess*)cloning);  // src: GUESS (low)
-        Struct_140439270_oldAnimData* oldAnimData = (Struct_140439270_oldAnimData*)clone->unk150;  // src: GUESS (low)
+        Struct_140439270_oldAnimData* oldAnimData = (Struct_140439270_oldAnimData*)clone->animData;  // src: GUESS (low)
         BSFaceGenAnimationData* newAnimData = this->animationData;  // src: GUESS (low)
         if ((char*)oldAnimData != (char*)newAnimData) {
             if (newAnimData)
                 _InterlockedIncrement((volatile long*)&newAnimData->_refCount);
-            clone->unk150 = (char*)newAnimData;
+            clone->animData = (char*)newAnimData;
             if (oldAnimData && _InterlockedExchangeAdd((volatile long*)&oldAnimData->unk08, -1) == 1)
                 ((NiRefObject*)oldAnimData)->DeleteThis();
         }

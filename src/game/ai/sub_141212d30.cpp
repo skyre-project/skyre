@@ -18,9 +18,9 @@ struct Opaque_141212d30_refObj;
 namespace {
 // Struct_141212d30_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141212d30_array {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141212d30_array) == 0x18, "Struct_141212d30_array layout");
@@ -32,9 +32,9 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" void BSTArray_dtor_12bf0(void* p);  // 141212bf0
 
 extern "C" void sub_141212d30(Struct_141212d30_array* array /* src: GUESS (medium) */, char freeHolder /* src: GUESS (low) */) {
-    void** elements = (void**)array->unk00;  // src: GUESS (medium) first element of the array
-    if (array->unk00) {
-        unsigned int count = array->unk10;  // src: GUESS (medium) count stored at +0x10
+    void** elements = (void**)array->elements;  // src: GUESS (medium) first element of the array
+    if (array->elements) {
+        unsigned int count = array->count;  // src: GUESS (medium) count stored at +0x10
         if (count) {
             size_t remaining = count;  // src: GUESS (high) loop counter
             do {
@@ -51,6 +51,6 @@ extern "C" void sub_141212d30(Struct_141212d30_array* array /* src: GUESS (mediu
         }
         if (freeHolder)
             BSTArrayHeapAllocator_Deallocate(array);  // BSTArrayBase::FreeBuffer
-        array->unk10 = 0;
+        array->count = 0;
     }
 }

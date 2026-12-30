@@ -209,7 +209,7 @@ struct Struct_140ea11b0_v73 {
     unsigned long long unk08;           // 08
     void* unk10;                        // 10
     unsigned char _pad_18[0x10];
-    unsigned short unk28;               // 28
+    unsigned short slotLeft;               // 28  src: GUESS (low)
     unsigned short unk2A;               // 2A
     unsigned short unk2C;               // 2C
     unsigned short unk2E;               // 2E
@@ -552,7 +552,7 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
         if (unk0C > self->unk570) self->unk570 = unk0C;
     }
     int savedRowOffset = unk56C;
-    result->unk30 = (short)(*(short*)&result->unk28 - savedGlyphLeft);
+    result->unk30 = (short)(*(short*)&result->slotLeft - savedGlyphLeft);
     result->unk32 = (short)(*(short*)&result->unk2A - savedGlyphTop);
     long long columnOffset = unk568;
     unsigned clearedRow = 0;
@@ -684,7 +684,7 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
     // LABEL_147
     unsigned long long unk20 = self->unk20;
     unsigned textureIndex = ((Struct_140ea11b0_x10*)(*(char**)&result->unk10))->unk40 & 0x3FFF;
-    int slotLeft = result->unk28;
+    int slotLeft = result->slotLeft;
     int slotTop = result->unk2A;
     unsigned long long chunk = unk20 >> 6;
     if (chunk >= self->unk28) {
@@ -705,11 +705,11 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
     char* eventHandler = (char*)self->unkB88;
     if (eventHandler) {
         int rectTop = result->unk2A;
-        int rectRight = result->unk28 + result->unk2C;
+        int rectRight = result->slotLeft + result->unk2C;
         int unk1C = img->unk1C;
         float rect[4];
         long long updatedPixels = columnOffset + (long long)img->unk20 + (unsigned)(unk56C * unk1C);
-        rect[0] = (float)(int)result->unk28;
+        rect[0] = (float)(int)result->slotLeft;
         rect[1] = rectTop;
         rect[2] = rectRight;
         rect[3] = rectTop + result->unk2E;

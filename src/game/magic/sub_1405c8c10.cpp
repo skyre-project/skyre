@@ -36,7 +36,7 @@ namespace {
 // Struct_1405c8c10_Rel_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405c8c10_Rel_cur {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char refBlock[0x8];  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c8c10_Rel_cur) == 0x28, "Struct_1405c8c10_Rel_cur layout");
 }
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_1405c8c10_Rel_cur) == 0x28, "Struct_1405c8c10_Rel_cu
 extern "C" char DAT_1421a4280[];
 namespace {
 static __forceinline void Rel(Struct_1405c8c10_Rel_cur* cur /* src: GUESS (medium) */) {
-    char* refBlock = (char*)cur->unk20;  // src: GUESS (medium) // counted block embedded at +0x20
+    char* refBlock = (char*)cur->refBlock;  // src: GUESS (medium) // counted block embedded at +0x20
     if ((((unsigned)_InterlockedExchangeAdd((long*)&((NiRefObject*)refBlock)->_refCount, -1) - 1) & 0x3ff) == 0)
         ((NiRefObject*)refBlock)->DeleteThis();
 }

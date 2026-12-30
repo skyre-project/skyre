@@ -99,7 +99,7 @@ namespace {
 // Struct_140d1af70_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1af70_v16 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long freeIndex;                    // 10  src: GUESS (low)
     long long unk18;                    // 18
     long long unk20;                    // 20
     long long unk28;                    // 28
@@ -117,9 +117,9 @@ extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium)
     ++*(long long*)self->unk00;
     Struct_140d2f370* unk00 = self->unk00;
     Struct_140d1af70_v16* occupiedEntry = (Struct_140d1af70_v16*)((Struct_140d1af70_v8_el*)unk00)[slotIndex].unk00;
-    long long unk10 = occupiedEntry->unk10;
+    long long unk10 = occupiedEntry->freeIndex;
     if (unk10 == -2) {
-        occupiedEntry->unk10 = -1;
+        occupiedEntry->freeIndex = -1;
         Struct_140d1af70_v11* unk18 = (Struct_140d1af70_v11*)*pair;
         occupiedEntry->unk18 = (long long)unk18;
         ++unk18->unk10;
@@ -141,7 +141,7 @@ extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium)
         Struct_140d1af70_v16* freeEntry = (Struct_140d1af70_v16*)((Struct_140d1af70_v8_el*)unk00)[freeIndex].unk00;
         unsigned long long naturalIndex = (unsigned long long)((Struct_140d1af70_unk18*)occupiedEntry->unk18)->unk14 & unk08;
         if (naturalIndex == slotIndex) {
-            freeEntry->unk10 = unk10;
+            freeEntry->freeIndex = unk10;
             Struct_140d1af70_v18* unk18 = (Struct_140d1af70_v18*)occupiedEntry->unk18;
             freeEntry->unk18 = (long long)unk18;
             ++unk18->unk10;
@@ -153,7 +153,7 @@ extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium)
             }
             freeEntry->unk28 = (long long)unk28;
             result = GHashNode_assign_1ccd0(&occupiedEntry->unk18, pair);
-            occupiedEntry->unk10 = freeIndex;
+            occupiedEntry->freeIndex = freeIndex;
         } else {
             Struct_140d2f370* chainEntry = (Struct_140d2f370*)&((Struct_140d1af70_unk10_el*)(((Struct_140d1af70_v8*)unk00)->unk10))[naturalIndex];
             long long i = chainEntry->unk00;
@@ -161,7 +161,7 @@ extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium)
                 chainEntry = (Struct_140d2f370*)&((Struct_140d1af70_unk10_el*)(((Struct_140d1af70_v8*)unk00)->unk10))[i];
                 i = chainEntry->unk00;
             }
-            freeEntry->unk10 = unk10;
+            freeEntry->freeIndex = unk10;
             Struct_140d1af70_v22* unk18 = (Struct_140d1af70_v22*)occupiedEntry->unk18;
             freeEntry->unk18 = (long long)unk18;
             ++unk18->unk10;
@@ -174,7 +174,7 @@ extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium)
             freeEntry->unk28 = (long long)unk28;
             chainEntry->unk00 = (long long)freeIndex;
             result = GHashNode_assign_1ccd0(&occupiedEntry->unk18, pair);
-            occupiedEntry->unk10 = -1;
+            occupiedEntry->freeIndex = -1;
         }
     }
     return result;

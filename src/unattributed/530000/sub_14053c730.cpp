@@ -11,7 +11,7 @@ struct Struct_14053c730_questA;
 namespace {
 // Struct_14053c730_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053c730_a {
-    Struct_14053c730_questA* unk00;  // 00
+    Struct_14053c730_questA* questA;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14053c730_a) == 0x8, "Struct_14053c730_a layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14053c730_a) == 0x8, "Struct_14053c730_a layout");
 namespace {
 // Struct_14053c730_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053c730_b {
-    Struct_14053c730_questA* unk00;  // 00
+    Struct_14053c730_questA* questB;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14053c730_b) == 0x8, "Struct_14053c730_b layout");
 }
@@ -35,9 +35,9 @@ static_assert(sizeof(Struct_14053c730_questA) == 0xE0, "Struct_14053c730_questA 
 }
 
 extern "C" int sub_14053c730(Struct_14053c730_a* a /* src: GUESS (medium) */, Struct_14053c730_b* b /* src: GUESS (medium) */) {
-    Struct_14053c730_questA* questA = a->unk00;  // src: GUESS (medium)
+    Struct_14053c730_questA* questA = a->questA;  // src: GUESS (medium)
     int result = 0;  // src: GUESS (medium)
-    Struct_14053c730_questA* questB = b->unk00;  // src: GUESS (medium)
+    Struct_14053c730_questA* questB = b->questB;  // src: GUESS (medium)
     if (questA) {
         if (questB) {
             // byte at +0xde is the sort key; field name unknown

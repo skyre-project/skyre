@@ -16,7 +16,7 @@ namespace {
 // Struct_140e06ca0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e06ca0_v2 {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long capacity;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140e06ca0_v2) == 0x18, "Struct_140e06ca0_v2 layout");
@@ -47,7 +47,7 @@ extern "C" unsigned int sub_140e06ca0(Struct_140e06ca0_a1* self /* src: GUESS (m
         }
     }
     char* base = (char*)unkA0->unk00;
-    unkA0->unk08 = newCap;
+    unkA0->capacity = newCap;
     GFxLineStyle_ctor(base + 0x20 * newCap - 0x20, style);
     return *(unsigned int*)&self->unkA8;
 }

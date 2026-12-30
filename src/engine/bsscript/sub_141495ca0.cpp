@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141495ca0_right) == 0x10, "Struct_141495ca0_right la
 namespace {
 // Struct_141495ca0_pivotSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141495ca0_pivotSlot {
-    void* unk00;  // 00
+    void* pivotKey;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141495ca0_pivotSlot) == 0x8, "Struct_141495ca0_pivotSlot layout");
 }
@@ -32,7 +32,7 @@ extern "C" int sub_141495ca0(Struct_141492010* context /* src: GUESS (low) */, c
     if (count != 2) {
         for (;;) {
             Struct_141495ca0_pivotSlot* pivotSlot = (Struct_141495ca0_pivotSlot*)(entries + 2 * (remaining >> 1));  // src: GUESS (medium)
-            const char* pivotKey = (char*)pivotSlot->unk00;  // src: GUESS (medium)
+            const char* pivotKey = (char*)pivotSlot->pivotKey;  // src: GUESS (medium)
             BSScript_SwapVariableInfo(entries, pivotSlot);
             char** left = entries + 2;  // src: GUESS (medium)
             Struct_141495ca0_right* right = (Struct_141495ca0_right*)(entries + 2 * remaining - 2);  // src: GUESS (medium)

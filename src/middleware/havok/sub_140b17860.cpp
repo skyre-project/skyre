@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140b17860_data_el) == 0x20, "Struct_140b17860_data_e
 namespace {
 // Struct_140b17860_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b17860_v7 {
-    int unk00;  // 00
+    int index;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     long long unk08;  // 08
 };
@@ -65,7 +65,7 @@ extern "C" void sub_140b17860(hkbSenseHandleModifier* self, hkbContext* context 
             eventQueue = (RingBuf*)character->eventQueue;
         char* nodeClone = hkbBehaviorGraph_getNodeClone_ce660((char*)character->behaviorGraph, (char*)self);
         Struct_140b17860_v9* sub = eventQueue->sub;
-        long long index = unk00->unk00;
+        long long index = unk00->index;
         RBRec r;
         r.q = unk00->unk08;
         if (sub) {

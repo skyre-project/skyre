@@ -14,7 +14,7 @@ struct Struct_140291c00_table {
     unsigned char _pad_D8[0x8];
     void* unkE0;  // E0
     unsigned char _pad_E8[0x8];
-    void* unkF0;  // F0
+    void* entries;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140291c00_table) == 0xF8, "Struct_140291c00_table layout");
 }
@@ -25,7 +25,7 @@ struct Struct_140291c00_entry {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140291c00_entry) == 0x18, "Struct_140291c00_entry layout");
 }
@@ -65,17 +65,17 @@ extern "C" bool sub_140291c00(Struct_140291c00_table* table /* src: GUESS (mediu
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
     unsigned char found;  // src: GUESS (high)
-    char* entries = (char*)table->unkF0;  // src: GUESS (medium)
+    char* entries = (char*)table->entries;  // src: GUESS (medium)
     if (entries) {
         Struct_140291c00_entry* entry = (Struct_140291c00_entry*)(entries + 0x18ull * ((unsigned long long)(table->unkD4 - 1) & hash));  // src: GUESS (medium)
-        for (bool noNext = entry->unk10 == 0; !noNext; noNext = (char*)entry == (char*)table->unkE0) {
+        for (bool noNext = entry->next == 0; !noNext; noNext = (char*)entry == (char*)table->unkE0) {
             if (entry->unk00 == key) {
                 if (appTimer <= entry->unk04)
                     break;
                 found = 1;
                 goto LABEL_9;
             }
-            entry = (Struct_140291c00_entry*)entry->unk10;
+            entry = (Struct_140291c00_entry*)entry->next;
         }
     }
     found = 0;

@@ -9,8 +9,8 @@ namespace {
 // Struct_140821ec0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140821ec0_entry {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    float unk08;                        // 08
+    int rate;                          // 04  src: GUESS (low)
+    float next;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x80];
     float unk8C;                        // 8C
     float unk90;                        // 90
@@ -30,9 +30,9 @@ struct Struct_140821ec0_self {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0xA4];
-    float unkC0;                        // C0
+    float now;                        // C0  src: GUESS (low)
     float unkC4;                        // C4
 };
 static_assert(sizeof(Struct_140821ec0_self) == 0xC8, "Struct_140821ec0_self layout");
@@ -53,7 +53,7 @@ extern "C" float DAT_1420a38f8;
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140821ec0(Struct_140821ec0_self* self /* src: GUESS (medium) */) {
     float now = AITimer_fTimer;  // src: GUESS (medium) current time
-    float dt = now - self->unkC0;  // src: GUESS (medium) time since last update
+    float dt = now - self->now;  // src: GUESS (medium) time since last update
     if (dt <= self->unkC4)
         return;
 
@@ -62,7 +62,7 @@ extern "C" void sub_140821ec0(Struct_140821ec0_self* self /* src: GUESS (medium)
     if (self->unkC4 == 0.0f)
         dt = defDt;
 
-    unsigned int count = self->unk18;  // src: GUESS (medium) number of entries
+    unsigned int count = self->count;  // src: GUESS (medium) number of entries
     if (count) {
         uintptr_t off = 0;  // src: GUESS (medium) byte offset into entry array
         float sentinel = kFloat_NegMax;  // src: GUESS (low) sentinel value
@@ -70,16 +70,16 @@ extern "C" void sub_140821ec0(Struct_140821ec0_self* self /* src: GUESS (medium)
         do {
             char* base = (char*)self->unk08;  // src: GUESS (medium) entry array
             Struct_140821ec0_entry* entry = (Struct_140821ec0_entry*)(base + off);  // src: GUESS (medium) current entry
-            int rate = entry->unk04;  // src: GUESS (medium) rate
-            if (rate >= 0 && entry->unk08 > zero) {
-                float cur = entry->unk08;  // src: GUESS (medium) current weight
+            int rate = entry->rate;  // src: GUESS (medium) rate
+            if (rate >= 0 && entry->next > zero) {
+                float cur = entry->next;  // src: GUESS (medium) current weight
                 float floorVal = (rate == 0) ? defDt : zero;  // src: GUESS (low) lower clamp
                 float next = cur - ((float)rate * fCombatStealthPointDrainMult) * dt;  // src: GUESS (medium) decayed weight
-                entry->unk08 = (next > floorVal) ? next : floorVal;
+                entry->next = (next > floorVal) ? next : floorVal;
                 now = AITimer_fTimer;
             } else {
                 if ((entry->unkA6 >> 1) & 1) {
-                    float cur = entry->unk08;  // src: GUESS (medium) current weight
+                    float cur = entry->next;  // src: GUESS (medium) current weight
                     if (cur < fCombatStealthPointMax) {
                         float sinceLatest = now - entry->unk94;  // src: GUESS (low) time delta
                         float sinceEarliest = now - entry->unk90;  // src: GUESS (low) time delta
@@ -96,7 +96,7 @@ extern "C" void sub_140821ec0(Struct_140821ec0_self* self /* src: GUESS (medium)
                             float cap = fCombatStealthPointMax;  // src: GUESS (low) upper clamp
                             if (next > cap)
                                 next = cap;
-                            entry->unk08 = next;
+                            entry->next = next;
                             now = AITimer_fTimer;
                         }
                     }
@@ -106,6 +106,6 @@ extern "C" void sub_140821ec0(Struct_140821ec0_self* self /* src: GUESS (medium)
             --rem;
         } while (rem);
     }
-    self->unkC0 = now;
+    self->now = now;
     *(uint32_t*)&self->unkC4 = 0x3DCCCCCDu;  // 0.1f as bits
 }

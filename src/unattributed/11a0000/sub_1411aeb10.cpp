@@ -18,7 +18,7 @@ struct Struct_1411aeb10_body {
     unsigned char unk05;                // 05
     unsigned char unk06;                // 06
     unsigned char unk07;                // 07
-    unsigned char unk08;                // 08
+    unsigned char unitType;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1411aeb10_body) == 0x10, "Struct_1411aeb10_body layout");
@@ -46,7 +46,7 @@ extern "C" void sub_1411aeb10(Struct_141196a30* stream /* src: GUESS (medium) */
     body->unk05 = value1 >> 16;
     body->unk06 = value1 >> 8;
     body->unk07 = value1;
-    body->unk08 = unitType;
+    body->unitType = unitType;
     if (stream) {
         *(unsigned*)header = 0x9000000u;
         png_write_data_a1850((char*)stream, header, 4);

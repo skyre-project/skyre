@@ -129,9 +129,9 @@ struct Opaque_140ee3be0_arrC;
 namespace {
 // Struct_140ee4da0_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee4da0_found {
-    Struct_140ee4da0_found* unk00;      // 00
+    Struct_140ee4da0_found* next;      // 00  src: GUESS (medium)
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int arraySize;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ee4da0_found) == 0x18, "Struct_140ee4da0_found layout");
@@ -140,7 +140,7 @@ static_assert(sizeof(Struct_140ee4da0_found) == 0x18, "Struct_140ee4da0_found la
 namespace {
 // Struct_140ee4da0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee4da0_node {
-    Struct_140ee4da0_node* unk00;       // 00
+    Struct_140ee4da0_node* next;       // 00  src: GUESS (medium)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140ee4da0_node) == 0x10, "Struct_140ee4da0_node layout");
@@ -708,7 +708,7 @@ char NiStream::RegisterSaveObject(NiObject* key /* src: GUESS (medium) */) {
     Struct_140ee4da0_node* node = (Struct_140ee4da0_node*)((void***)set->unk10)[((unsigned int (*)(void*, void*))(*(NiTMapBase_vtbl**)set)->KeyToHashIndex)(set, key)];  // src: GUESS (medium) bucket head
     if (node) {
         while (!((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)set)->IsKeysEqual)(set, key, node->unk08)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            node = node->unk00;
+            node = node->next;
             if (!node)
                 goto L4;
         }
@@ -720,11 +720,11 @@ L4: {
     Struct_140ee4da0_found* found = (Struct_140ee4da0_found*)*(void***)(bucketOff + (char*)this->registerMap.unk10);  // src: GUESS (medium) existing node in bucket
     if (found) {
         while (!((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)set)->IsKeysEqual)(set, key, found->unk08)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            found = found->unk00;
+            found = found->next;
             if (!found)
                 goto L7;
         }
-        found->unk10 = arraySize;
+        found->arraySize = arraySize;
     } else {
     L7:
         Struct_140ee3de0_slot* newNode = (Struct_140ee3de0_slot*)((void* (*)(void*))(*(NiTMapBase_vtbl**)set)->NewItem)(set);  // src: GUESS (medium) freshly allocated map node

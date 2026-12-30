@@ -23,7 +23,7 @@ struct Opaque_140fe0960_srcRecord;
 namespace {
 // Struct_140fe0960_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe0960_slot {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe0960_slot) == 0x8, "Struct_140fe0960_slot layout");
 }
@@ -33,7 +33,7 @@ namespace {
 struct Struct_140fe0f10_bucket {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe0f10_bucket) == 0x18, "Struct_140fe0f10_bucket layout");
 }
@@ -43,7 +43,7 @@ namespace {
 struct Struct_140fe0960_slots {
     unsigned char _pad_0[0x80];
     unsigned char unk80[0x8];           // 80
-    void* unk88;                        // 88
+    void* table;                        // 88  src: GUESS (low)
     unsigned char _pad_90[0x2];
     unsigned short unk92;               // 92
     unsigned short unk94;               // 94
@@ -198,7 +198,7 @@ char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* s
             }
             char* dstTable;  // src: GUESS (medium)
             if (count < slots->unk92) {
-                dstTable = (char*)slots->unk88;
+                dstTable = (char*)slots->table;
                 if (*(long long*)(srcTable + offset) == NiTObjectArray_SetAtGrow_static_pNiRefObject) {
                     if (*(long long*)(offset + dstTable) != NiTObjectArray_SetAtGrow_static_pNiRefObject)
                         --slots->unk94;
@@ -209,15 +209,15 @@ char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* s
                 slots->unk92 = count + 1;
                 if (*(long long*)(srcTable + offset) != NiTObjectArray_SetAtGrow_static_pNiRefObject)
                     ++slots->unk94;
-                dstTable = (char*)slots->unk88;
+                dstTable = (char*)slots->table;
             }
             Struct_140fe0960_slot* slot = (Struct_140fe0960_slot*)(offset + dstTable);  // src: GUESS (medium)
-            NiRefObject* oldRef = (NiRefObject*)slot->unk00;  // src: GUESS (medium)
+            NiRefObject* oldRef = (NiRefObject*)slot->ref;  // src: GUESS (medium)
             NiRefObject* newRef = (NiRefObject*)*(char**)(srcTable + offset);  // src: GUESS (medium)
             if (oldRef != newRef) {
                 if (newRef)
                     _InterlockedIncrement((volatile long*)&newRef->_refCount);
-                slot->unk00 = newRef;
+                slot->ref = newRef;
                 if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                     oldRef->DeleteThis();
             }
@@ -242,12 +242,12 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
     }
 
     Struct_140fe0f10_bucket* bucket = (Struct_140fe0f10_bucket*)(tableBase + 24ULL * (hashOut & (arCloneData->cloneMap.capacity - 1)));  // src: GUESS (medium)
-    if (bucket->unk10 == 0) {
+    if (bucket->next == 0) {
         return;
     }
 
     while (bucket->unk00 != (unsigned long long)this) {
-        bucket = (Struct_140fe0f10_bucket*)bucket->unk10;
+        bucket = (Struct_140fe0f10_bucket*)bucket->next;
         if ((uint64_t*)bucket == (uint64_t*)arCloneData->cloneMap.sentinel) {
             return;
         }
@@ -268,7 +268,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
             uint64_t tbl = (uint64_t)arCloneData->cloneMap.entries;  // src: GUESS (medium)
             if (tbl) {
                 Struct_140fe0f10_bucket* entry = (Struct_140fe0f10_bucket*)(tbl + 24ULL * (hashIn & (arCloneData->cloneMap.capacity - 1)));  // src: GUESS (medium)
-                if (entry->unk10 != 0) {
+                if (entry->next != 0) {
                     for (;;) {
                         if (entry->unk00 == key) {
                             volatile signed __int32* raw = (volatile signed __int32*)entry->unk08;  // src: GUESS (medium)
@@ -318,7 +318,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
                             }
                             goto next_iter;
                         }
-                        entry = (Struct_140fe0f10_bucket*)entry->unk10;
+                        entry = (Struct_140fe0f10_bucket*)entry->next;
                         if ((uint64_t*)entry == (uint64_t*)arCloneData->cloneMap.sentinel) {
                             break;
                         }

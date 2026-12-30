@@ -6,14 +6,14 @@ namespace {
 struct Struct_140ed9af0_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk20;                 // 20
+    unsigned int count;                 // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed9af0_self) == 0x24, "Struct_140ed9af0_self layout");
 }
 extern "C" long long BSResource_CacheDrive_Task_SortOps(void* a, void* b, int c, unsigned d);  // 140ed9ff0
 
 extern "C" long long sub_140ed9af0(Struct_140ed9af0_self* self /* src: GUESS (medium) */) {
-    unsigned count = self->unk20;  // src: GUESS (medium)
+    unsigned count = self->count;  // src: GUESS (medium)
     char* items = (char*)&self->unk10;  // src: GUESS (medium)
     // fewer than two entries: nothing to sort
     if (count > 1)

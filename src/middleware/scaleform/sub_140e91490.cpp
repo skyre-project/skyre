@@ -17,7 +17,7 @@ namespace {
 // Struct_140e91490_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e91490_v5 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int index;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e91490_v5) == 0x10, "Struct_140e91490_v5 layout");
 }
@@ -51,7 +51,7 @@ extern "C" void sub_140e91490(GTessellator* self, GTessellator__ScanChainType* c
     char* ent = ((char**)tbl)[(idx >> 10)];
     float ref = ((Struct_140e91490_ent_el*)ent)[(idx & 0x3FF)].unk04;
     if (*(float*)unk18 == ref) {
-        unk18->unk0C = idx;
+        unk18->index = idx;
     } else if (vertex & 0x40000000u) {
         GTessellator_connectPendingToLeft(self, chain, vertex);
     } else {

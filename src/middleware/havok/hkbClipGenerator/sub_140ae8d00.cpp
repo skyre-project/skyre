@@ -39,7 +39,7 @@ namespace {
 // Struct_140ae8d00_idMap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae8d00_idMap {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* mapArr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae8d00_idMap) == 0x18, "Struct_140ae8d00_idMap layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140ae8d00_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae8d00_ptr {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -59,7 +59,7 @@ namespace {
 // Struct_140ae8d00_ptrEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae8d00_ptrEnd {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -70,15 +70,15 @@ namespace {
 // Struct_140ae8d00_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae8d00_a3 {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
-    float unk44;                        // 44
+    float freq;                        // 40  src: GUESS (low)
+    float phase;                        // 44  src: GUESS (low)
     float unk48;                        // 48
-    unsigned char unk4C;                // 4C
+    unsigned char numPoints;                // 4C  src: GUESS (low)
     unsigned char unk4D;                // 4D
     unsigned char unk4E;                // 4E
     unsigned char unk4F;                // 4F
     unsigned char _pad_50[0x18];
-    int unk68;  // 68
+    int index;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
     unsigned char unk89;  // 89
     unsigned char _pad_8A[0x6];
@@ -90,7 +90,7 @@ namespace {
 // Struct_140ae8d00_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae8d00_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long ptrEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -107,23 +107,23 @@ extern "C" float hkbClipGenerator_computeStartTime(char* self_);  // 140aea620
 
 extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src: GUESS (medium) */, Struct_140ae8d00_a3* syncOut /* src: GUESS (medium) */) {
     Struct_140ae8d00_tls* tls = (Struct_140ae8d00_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ae8d00_ptr* ptr = (Struct_140ae8d00_ptr*)tls->unk08;
+    Struct_140ae8d00_ptr* ptr = (Struct_140ae8d00_ptr*)tls->ptrEnd;
     if ((uint64_t)ptr < tls->unk18) {
         ptr->unk00 = str_TthkbClipGeneratorUpdateSync;
         uint64_t tsc = __rdtsc();
-        ptr->unk08 = tsc;
-        tls->unk08 = (uint64_t)&ptr->unk10;
+        ptr->tsc = tsc;
+        tls->ptrEnd = (uint64_t)&ptr->unk10;
     }
 
     if (syncOut->unk89 != 0) {
         hkbCharacter* b0 = context->character;
         hkbBehaviorGraph* b1 = b0->behaviorGraph;
-        int64_t idx = syncOut->unk68;
+        int64_t idx = syncOut->index;
         Struct_140acbb50* b2 = b1->activeNodes;
         syncOut = &((Struct_140ae8d00_a3*)b2->unk00)[idx];
     }
 
-    syncOut->unk4C = 0;
+    syncOut->numPoints = 0;
     syncOut->unk48 = 1.0f;
     syncOut->unk4D = (self->mode == 1);
 
@@ -151,8 +151,8 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src
                 phase = scaledDur;
 
             float freq = (scaledDur > 0.0f) ? (1.0f / scaledDur) : 0.0f;
-            syncOut->unk44 = phase;
-            syncOut->unk40 = freq;
+            syncOut->phase = phase;
+            syncOut->freq = freq;
 
             hkbClipTriggerArray* triggers = self->triggers;
             if (triggers) {
@@ -167,7 +167,7 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src
                 if (count > 0) {
                     int64_t offset = 0;
                     do {
-                        int8_t numPoints = syncOut->unk4C;
+                        int8_t numPoints = syncOut->numPoints;
                         if (numPoints >= 8)
                             break;
 
@@ -182,7 +182,7 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src
                             if ((uint8_t)(flags >> 1) & 1) {
                                 int64_t slot = numPoints;
                                 if (idMap && (int32_t)id >= 0) {
-                                    int32_t* mapArr = (int32_t*)idMap->unk10;
+                                    int32_t* mapArr = (int32_t*)idMap->mapArr;
                                     id = mapArr[id];
                                 }
                                 ((Struct_140ae8d00_a3_el*)syncOut)[slot].unk00 = id;
@@ -200,7 +200,7 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src
                                     t = _mm_cvtss_f32(v);
                                 }
                                 ((Struct_140ae8d00_a3_el*)syncOut)[slot].unk04 = t * invCropSpeed;
-                                syncOut->unk4C += 1;
+                                syncOut->numPoints += 1;
                             }
                         }
                         ++i;
@@ -212,7 +212,7 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src
         }
     }
 
-    *(uint32_t*)&syncOut->unk40 = 0;
+    *(uint32_t*)&syncOut->freq = 0;
 
 done_sync:
     syncOut->unk4E = 0;
@@ -223,11 +223,11 @@ done_sync:
         hkbGeneratorSyncInfo_mirrorSyncInfo((char*)syncOut, (void**)context);
 
     Struct_140ae8d00_tls* tlsEnd = (Struct_140ae8d00_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ae8d00_ptrEnd* ptrEnd = (Struct_140ae8d00_ptrEnd*)tlsEnd->unk08;
+    Struct_140ae8d00_ptrEnd* ptrEnd = (Struct_140ae8d00_ptrEnd*)tlsEnd->ptrEnd;
     if ((uint64_t)ptrEnd < tlsEnd->unk18) {
         ptrEnd->unk00 = str_Et;
         uint64_t tsc = __rdtsc();
-        ptrEnd->unk08 = tsc;
-        tlsEnd->unk08 = (uint64_t)&ptrEnd->unk10;
+        ptrEnd->tsc = tsc;
+        tlsEnd->ptrEnd = (uint64_t)&ptrEnd->unk10;
     }
 }

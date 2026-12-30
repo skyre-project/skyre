@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_140d7f260_entry) == 0x10, "Struct_140d7f260_entry la
 namespace {
 // Struct_140d7f260_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7f260_node {
-    unsigned long long unk00;           // 00
+    unsigned long long index;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -187,10 +187,10 @@ extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     bucketIdx = hash & hashTable->unk08;
     idx = (long long)bucketIdx;
     node = (Struct_140d7f260_node*)((Struct_140d7f260_hashTable_el*)hashTable)[bucketIdx].unk10;
-    if (node->unk00 == 0xFFFFFFFFFFFFFFFEULL || node->unk08 != bucketIdx)
+    if (node->index == 0xFFFFFFFFFFFFFFFEULL || node->unk08 != bucketIdx)
         goto LABEL_26;
     while (node->unk08 != bucketIdx || node->unk10 != *(unsigned int*)keyBytes) {
-        idx = (long long)node->unk00;
+        idx = (long long)node->index;
         if (idx == -1)
             goto LABEL_26;
         node = (Struct_140d7f260_node*)((Struct_140d7f260_hashTable_el*)hashTable)[idx].unk10;

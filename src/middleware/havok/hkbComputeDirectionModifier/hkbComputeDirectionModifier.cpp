@@ -20,9 +20,9 @@ namespace {
 struct Struct_140b06b50_a2 {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned char unk28;                // 28
+    unsigned int groundAngleOut;                 // 20  src: GUESS (medium)
+    unsigned int upAngleOut;                 // 24  src: GUESS (medium)
+    unsigned char computedOutput;                // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_140b06b50_a2) == 0x30, "Struct_140b06b50_a2 layout");
@@ -44,9 +44,9 @@ namespace {
 // Struct_140b06b80_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b06b80_src {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned char unk28;                // 28
+    unsigned int groundAngleOut;                 // 20  src: GUESS (medium)
+    unsigned int upAngleOut;                 // 24  src: GUESS (medium)
+    unsigned char computedOutput;                // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_140b06b80_src) == 0x30, "Struct_140b06b80_src layout");
@@ -60,9 +60,9 @@ void hkbComputeDirectionModifier::getInternalState_140b06b50(void* a2__p) {
     const Struct_140b06b50_a1* self = (const Struct_140b06b50_a1*)this;
     Struct_140b06b50_a2* state = (Struct_140b06b50_a2*)a2__p;
     _mm_store_ps(reinterpret_cast<float*>((char*)&state->unk10), _mm_load_ps(reinterpret_cast<const float*>((const char*)self + 0x60)));
-    state->unk20 = self->groundAngleOut;
-    state->unk24 = self->upAngleOut;
-    state->unk28 = self->computedOutput;
+    state->groundAngleOut = self->groundAngleOut;
+    state->upAngleOut = self->upAngleOut;
+    state->computedOutput = self->computedOutput;
 }
 
 // sub_140b06b80  name: hkbComputeDirectionModifier::setInternalState  // src: LE_MAP (?setInternalState@hkbComputeDirectionModifier@@UAEXABVhkReferencedObject@@@Z, matched by vtable slot 0x10 of hkbComputeDirectionModifier)
@@ -72,7 +72,7 @@ void hkbComputeDirectionModifier::setInternalState_140b06b80(void* src__p) {
     Struct_140b06b80_dst* dst = (Struct_140b06b80_dst*)this;
     const Struct_140b06b80_src* src = (const Struct_140b06b80_src*)src__p;
     (*(__m128*)&dst->pointOut) = *(const __m128*)((const char*)src + 0x10);
-    dst->groundAngleOut = src->unk20;
-    dst->upAngleOut = src->unk24;
-    dst->computedOutput = src->unk28;
+    dst->groundAngleOut = src->groundAngleOut;
+    dst->upAngleOut = src->upAngleOut;
+    dst->computedOutput = src->computedOutput;
 }

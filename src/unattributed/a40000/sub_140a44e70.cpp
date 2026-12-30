@@ -23,11 +23,11 @@ namespace {
 struct Struct_140a44e70_functor {
     void* unk00;                        // 00
     int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int eventId;                 // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float dirX;                        // 14  src: GUESS (low)
+    float dirY;                        // 18  src: GUESS (low)
+    float dirZ;                        // 1C  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
     void* unk28;  // 28
@@ -102,12 +102,12 @@ extern "C" char sub_140a44e70(volatile Struct_140a44e70_holder* holder /* src: G
     if (functor) {
         unsigned* srcId = refr->GetHandle(&outId);  // src: GUESS (low)
         functor->unk08 = 0;
-        functor->unk0C = eventId;
+        functor->eventId = eventId;
         functor->unk00 = SkyrimScript_ApplyHavokImpulseFunctor_vftable;
         functor->unk10 = *srcId;
-        functor->unk14 = dirX;
-        functor->unk18 = dirY;
-        functor->unk1C = dirZ;
+        functor->dirX = dirX;
+        functor->dirY = dirY;
+        functor->dirZ = dirZ;
         functor->unk20 = extra;
         *(volatile int**)&functor->unk28 = (volatile int*)holder;
         if (holder)

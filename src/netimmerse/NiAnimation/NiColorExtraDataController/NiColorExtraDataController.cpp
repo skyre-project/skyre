@@ -19,7 +19,7 @@ namespace {
 // Struct_140f7c280_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7c280_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7c280_rtti) == 0x10, "Struct_140f7c280_rtti layout");
 }
@@ -169,7 +169,7 @@ void NiColorExtraDataController::SynchronizePoseInterpolator(NiInterpolator* obj
         rtti = (Struct_140f7c280_rtti*)object__p->GetRTTI();
         if (rtti) {
             while ((char*)rtti != NiColorInterpolator_ms_RTTI) {
-                rtti = (Struct_140f7c280_rtti*)rtti->unk08;
+                rtti = (Struct_140f7c280_rtti*)rtti->next;
                 if (!rtti)
                     goto L6;
             }

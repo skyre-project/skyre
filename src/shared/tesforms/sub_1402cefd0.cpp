@@ -29,7 +29,7 @@ struct Struct_1402cefd0_ownerRef;
 namespace {
 // Struct_1402cefd0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cefd0_owner {
-    Struct_1402cefd0_ownerRef* unk00;  // 00
+    Struct_1402cefd0_ownerRef* ownerRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cefd0_owner) == 0x8, "Struct_1402cefd0_owner layout");
 }
@@ -59,7 +59,7 @@ struct Struct_1402cefd0_container {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entryArray;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cefd0_container) == 0x28, "Struct_1402cefd0_container layout");
 }
@@ -92,7 +92,7 @@ extern "C" int sub_1402cefd0(Struct_1402cefd0_container* container /* src: GUESS
     Struct_1402cefd0_cur* cur = 0;  // src: GUESS (medium)
     unsigned long long endAddr = 0;  // src: GUESS (medium)
     char* entryArrayEnd = 0;  // src: GUESS (medium)
-    char* entryArray = (char*)container->unk20;  // src: GUESS (medium)
+    char* entryArray = (char*)container->entryArray;  // src: GUESS (medium)
     if (entryArray) {
         endAddr = (unsigned long long)&((Struct_1402cefd0_entryArray_el*)entryArray)[container->unk04];
         unsigned char found = 0;  // src: GUESS (low)
@@ -116,7 +116,7 @@ extern "C" int sub_1402cefd0(Struct_1402cefd0_container* container /* src: GUESS
             if (entry)
                 _InterlockedIncrement((volatile long*)&entry->_refCount);
             heldEntry = entry;
-            Struct_1402cefd0_ownerRef* ownerRef = owner->unk00;  // src: GUESS (medium)
+            Struct_1402cefd0_ownerRef* ownerRef = owner->ownerRef;  // src: GUESS (medium)
             if (entry) {
                 if ((entry->formFlags & 0x20) == 0) {
                     long long formType = (long long)entry->data.objectReference;  // src: GUESS (medium)

@@ -6,7 +6,7 @@ namespace {
 // Struct_140e3e570_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3e570_entry {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* payloadRc;                        // 18  src: GUESS (low)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e3e570_entry) == 0x28, "Struct_140e3e570_entry layout");
@@ -33,7 +33,7 @@ extern "C" void sub_140e3e570(char* entries /* src: GUESS (medium) */, u64 count
         Struct_140e3e570_entry* entry = (Struct_140e3e570_entry*)*slot;  // src: GUESS (medium)
         if (entry) {
             DestroyEntryArray(&entry->unk20);
-            int* payloadRc = (int*)entry->unk18;  // src: GUESS (medium) refcount header of payload
+            int* payloadRc = (int*)entry->payloadRc;  // src: GUESS (medium) refcount header of payload
             if (payloadRc != 0) {
                 *payloadRc = *payloadRc - 1;
                 if (*payloadRc == 0) {

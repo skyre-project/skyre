@@ -73,7 +73,7 @@ namespace {
 // Struct_141499850_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141499850_dst {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
+    unsigned int count;                 // 0C  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
@@ -159,7 +159,7 @@ extern "C" void sub_141499850(Struct_1414982c0* recA /* src: GUESS (medium) */,
     {
         Struct_141499850_data* data = (Struct_141499850_data*)dst->unk28;  // src: GUESS (medium)
         if (data) {
-            unsigned cnt = dst->unk0C;  // src: GUESS (medium)
+            unsigned cnt = dst->count;  // src: GUESS (medium)
             if (cnt) {
                 char* e = (char*)data;  // src: GUESS (low)
                 Struct_141499850_v* v = (Struct_141499850_v*)&data->unk08;  // src: GUESS (low)
@@ -176,11 +176,11 @@ extern "C" void sub_141499850(Struct_1414982c0* recA /* src: GUESS (medium) */,
                 data = (Struct_141499850_data*)dst->unk28;
             }
             ScrapHeap_Deallocate(dst->unk20, (u64)data);
-            dst->unk0C = 0;
+            dst->count = 0;
             dst->unk28 = 0;
             dst->unk10 = 0;
         } else {
-            dst->unk0C = 0;
+            dst->count = 0;
             dst->unk10 = 0;
         }
     }

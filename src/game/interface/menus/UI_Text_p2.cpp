@@ -7,7 +7,7 @@
 namespace {
 // Struct_1415f50e0_selected: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f50e0_selected {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -29,7 +29,7 @@ float UI_Text::UIText_MeasureSelectedString() {
         selected = (Struct_1415f50e0_selected*)&this->unk58;
     // Long/heap form: the 0x18 field holds a capacity >= 16, so the first word is a pointer.
     if (selected->unk18 >= 0x10ULL)
-        selected = (Struct_1415f50e0_selected*)selected->unk00;
+        selected = (Struct_1415f50e0_selected*)selected->next;
     MeasureTextExtent(g_pGFxDrawTextManager, out_pair, selected,  // src: GUESS (low)
                       this->right - this->left,
                       &this->unk98);

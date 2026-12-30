@@ -55,7 +55,7 @@ namespace {
 struct Struct_140201a10_entry {
     unsigned char _pad_0[0x24];
     unsigned int unk24;                 // 24
-    char* unk28;                        // 28
+    char* ref;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140201a10_entry) == 0x30, "Struct_140201a10_entry layout");
 }
@@ -185,18 +185,18 @@ void BGSDecalGroup::FlushPendingDecals() {
         Struct_140201a10_entry* entry = (Struct_140201a10_entry*)((char**)self->unk20)[i];  // src: GUESS (medium) entry from array at +0x20
         if (!entry)
             continue;
-        if (!entry->unk28 && entry->unk24 != BSUntypedPointerHandle_16_10_hNull) {
+        if (!entry->ref && entry->unk24 != BSUntypedPointerHandle_16_10_hNull) {
             resolved = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(&entry->unk24, &resolved);
             TESObjectREFR* handle = resolved;  // src: GUESS (medium) resolved refcounted handle
             if (handle) {
                 if (handle->Get3D2()) {
                     Struct_140201a10_newRef* newRef = (Struct_140201a10_newRef*)handle->Get3D2();  // src: GUESS (medium) new refcounted target
-                    char* oldRef = entry->unk28;  // src: GUESS (medium) previously held target
+                    char* oldRef = entry->ref;  // src: GUESS (medium) previously held target
                     if (oldRef != (char*)newRef) {
                         if (newRef)
                             _InterlockedIncrement((volatile long*)&newRef->unk08);
-                        entry->unk28 = (char*)newRef;
+                        entry->ref = (char*)newRef;
                         if (oldRef) {
                             // drop the old target's refcount; free it when this was the last ref
                             if (_InterlockedExchangeAdd((volatile long*)(oldRef + 8), -1) == 1)
@@ -225,7 +225,7 @@ void BGSDecalGroup::FlushPendingDecals() {
             do {
                 Struct_140201a10_entry* entry = (Struct_140201a10_entry*)*cursor;  // src: GUESS (medium) current entry
                 if (entry) {
-                    char* oldRef = entry->unk28;  // src: GUESS (medium) held target to release
+                    char* oldRef = entry->ref;  // src: GUESS (medium) held target to release
                     if (oldRef) {
                         if (_InterlockedExchangeAdd((volatile long*)(oldRef + 8), -1) == 1)
                             ((NiRefObject*)oldRef)->DeleteThis();

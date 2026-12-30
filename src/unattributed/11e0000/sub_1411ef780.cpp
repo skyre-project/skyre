@@ -5,9 +5,9 @@ namespace {
 // Struct_1411ef780_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ef780_base {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411ef780_base) == 0x20, "Struct_1411ef780_base layout");
@@ -23,12 +23,12 @@ extern "C" char sub_1411ef780(ScrapArr* self /* src: GUESS (high) */, unsigned i
     Struct_1411ef780_base* base = (Struct_1411ef780_base*)self;  // src: GUESS (medium)
     if (!n)
         goto LABEL_9;
-    curCount = base->unk18;
+    curCount = base->count;
     if (n == curCount) {
-        base->unk18 = n;
+        base->count = n;
         return ret;  // src: GUESS (low)
     }
-    capacity = base->unk10;
+    capacity = base->capacity;
     if (n <= capacity)
         goto LABEL_9;
     // Grow: reallocate if a buffer exists, otherwise initialise it.
@@ -39,6 +39,6 @@ extern "C" char sub_1411ef780(ScrapArr* self /* src: GUESS (high) */, unsigned i
     if (!ret)
         return ret;  // src: GUESS (low)
 LABEL_9:
-    base->unk18 = n;
+    base->count = n;
     return ret;  // src: GUESS (low)
 }

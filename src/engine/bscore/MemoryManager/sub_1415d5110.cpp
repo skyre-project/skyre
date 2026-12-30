@@ -10,8 +10,8 @@ namespace {
 // Struct_1415d5110_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d5110_rec {
     long long unk00;                    // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float valueA;                        // 08  src: GUESS (low)
+    float valueB;                        // 0C  src: GUESS (low)
     long long unk10;                    // 10
     long long unk18;                    // 18
     char unk20;                         // 20
@@ -76,8 +76,8 @@ extern "C" long long sub_1415d5110(const char* name /* src: GUESS (medium) */,
         rec->unk30 = 0;
         rec->unk38 = 0xf;
         rec->unk20 = 0;
-        rec->unk08 = valueA;
-        rec->unk0C = valueB;
+        rec->valueA = valueA;
+        rec->valueB = valueB;
         if (owner)
             _InterlockedExchangeAdd((volatile long*)(owner + 8), 1);
         Release((void*)rec->unk00);

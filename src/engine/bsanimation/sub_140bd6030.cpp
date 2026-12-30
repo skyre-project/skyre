@@ -20,7 +20,7 @@ namespace {
 // Struct_140bd6030_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd6030_head {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* freeSlot;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd6030_head) == 0x28, "Struct_140bd6030_head layout");
 }
@@ -45,7 +45,7 @@ struct Struct_140bd6030_cand {
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
-    Struct_140bd6030_cand* unk20;       // 20
+    Struct_140bd6030_cand* freeSlot;       // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd6030_cand) == 0x28, "Struct_140bd6030_cand layout");
 }
@@ -100,7 +100,7 @@ extern "C" char sub_140bd6030(clib::BSTScatterTableBody* self, uint64_t* key /* 
         }
         uint32_t bucketMask = self->capacity - 1;  // src: GUESS (medium) (capacity - 1)
         Struct_140bd6030_cand* slot = (Struct_140bd6030_cand*)(buckets + 0x28ULL * (keyHash & bucketMask));  // src: GUESS (medium) (home bucket node)
-        if (slot->unk20 == nullptr) {
+        if (slot->freeSlot == nullptr) {
             uint64_t sentinel = (uint64_t)self->sentinel;  // src: GUESS (low) (list tail/sentinel)
             __assume(slot != nullptr);
             new ((char*)slot) NodePair((void* const*)key, (char*)val, sentinel);
@@ -119,7 +119,7 @@ extern "C" char sub_140bd6030(clib::BSTScatterTableBody* self, uint64_t* key /* 
                 dst->unk10 = val->unk10;
                 return 1;
             }
-            cur = cur->unk20;
+            cur = cur->freeSlot;
         } while ((char*)cur != (char*)self->sentinel);
 
         Struct_140bd6030_cand* freeSlot = nullptr;  // src: GUESS (high) (free node found by scan)
@@ -134,7 +134,7 @@ extern "C" char sub_140bd6030(clib::BSTScatterTableBody* self, uint64_t* key /* 
             cursor = (cursor - 1) & bucketMask;
             self->good = cursor;
             Struct_140bd6030_cand* cand = (Struct_140bd6030_cand*)(buckets + 0x28ULL * cursor);  // src: GUESS (medium) (candidate node)
-            if (cand->unk20 == nullptr)
+            if (cand->freeSlot == nullptr)
                 freeSlot = cand;
         } while (!freeSlot);
 
@@ -144,17 +144,17 @@ extern "C" char sub_140bd6030(clib::BSTScatterTableBody* self, uint64_t* key /* 
         BSCRC32_CRC_8Bytes(&occupantHash, slot->unk00);
         Struct_140bd6030_head* head = (Struct_140bd6030_head*)(buckets + 0x28ULL * (occupantHash & (self->capacity - 1)));  // src: GUESS (medium) (bucket head of occupant)
         if ((char*)slot == (char*)head) {
-            BSScatterTableEntry_ctor(freeSlot, (uint64_t)slot->unk20, key, val);
-            slot->unk20 = freeSlot;
+            BSScatterTableEntry_ctor(freeSlot, (uint64_t)slot->freeSlot, key, val);
+            slot->freeSlot = freeSlot;
         } else {
-            for (Struct_140bd6030_i* i = (Struct_140bd6030_i*)head->unk20; (char*)i != (char*)slot; i = (Struct_140bd6030_i*)i->unk20)  // src: GUESS (medium) (chain iterator)
+            for (Struct_140bd6030_i* i = (Struct_140bd6030_i*)head->freeSlot; (char*)i != (char*)slot; i = (Struct_140bd6030_i*)i->unk20)  // src: GUESS (medium) (chain iterator)
                 head = (Struct_140bd6030_head*)i;
             freeSlot->unk00 = slot->unk00;
             freeSlot->unk08 = slot->unk08;
             freeSlot->unk10 = slot->unk10;
             freeSlot->unk18 = slot->unk18;
-            freeSlot->unk20 = slot->unk20;
-            head->unk20 = (char*)freeSlot;
+            freeSlot->freeSlot = slot->freeSlot;
+            head->freeSlot = (char*)freeSlot;
             BSScatterTableEntry_ctor(slot, (uint64_t)self->sentinel, key, val);
         }
         return 1;

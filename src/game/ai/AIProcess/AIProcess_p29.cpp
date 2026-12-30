@@ -342,7 +342,7 @@ namespace {
 // Struct_1406fe110_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406fe110_self {
     unsigned char _pad_0[0x10];
-    HighProcessData* unk10;  // 10
+    HighProcessData* stateBlock;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406fe110_self) == 0x18, "Struct_1406fe110_self layout");
 }
@@ -550,7 +550,7 @@ namespace {
 // Struct_140724430_form: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140724430_form {
     unsigned char _pad_0[0x168];
-    void* unk168;  // 168
+    void* formData;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x2E];
     unsigned char unk19E;  // 19E
     unsigned char _pad_19F[0x1];
@@ -565,7 +565,7 @@ struct Struct_140726ee0_owner {
     unsigned char _pad_0[0x100];
     void* commandedActors;  // 100
     unsigned char _pad_108[0x8];
-    unsigned int unk110;  // 110
+    unsigned int count;  // 110  src: GUESS (low)
     unsigned char _pad_114[0x4];
 };
 static_assert(sizeof(Struct_140726ee0_owner) == 0x118, "Struct_140726ee0_owner layout");
@@ -843,19 +843,19 @@ float AIProcess::ActorProcessData_GetFloat3AC() {
 
 // sub_1406fe110  name: AIProcess::FadeAndDisable  // src: FO4_PDB (order: between 1406fc370 and 1406fe1f0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 78, here 77)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1406fe110: updates state on self->unk10 (+0x130, +0x134, +0x138) and tail-calls sub_1406a6050
+// sub_1406fe110: updates state on self->stateBlock (+0x130, +0x134, +0x138) and tail-calls sub_1406a6050
 void AIProcess::FadeAndDisable(Actor* actor, void* p3__p, void* p4__p) {
     SKD_FN(1406fe110);
     Struct_1406fe110_self* self = (Struct_1406fe110_self*)this;
     Opaque_1406fe110_p3* moveArgA = (Opaque_1406fe110_p3*)p3__p;
     Opaque_1406fe110_p4* moveArgB = (Opaque_1406fe110_p4*)p4__p;
-    Struct_1406fe110* p = (Struct_1406fe110*)self->unk10;
+    Struct_1406fe110* p = (Struct_1406fe110*)self->stateBlock;
     if (p) {
         p->unk130 = 5;
         _ReadWriteBarrier();
-        self->unk10->fadeTrigger = 0;
+        self->stateBlock->fadeTrigger = 0;
         _ReadWriteBarrier();
-        Struct_1406fe110* stateBlock = (Struct_1406fe110*)self->unk10;
+        Struct_1406fe110* stateBlock = (Struct_1406fe110*)self->stateBlock;
         if (stateBlock->unk134 <= 0.0f) {
             stateBlock->unk134 = 1.0f;
         }
@@ -1139,7 +1139,7 @@ void AIProcess::SetAttackSpeedMultiplier(bool enable /* src: GUESS (medium) */) 
     if (formRef && proc->bothHands) {
         Struct_140724430_form* form = (Struct_140724430_form*)formRef->object;  // src: GUESS (low)
         if ((form->unk19E & 2) && enable) {
-            Struct_140724430_formData* formData = (Struct_140724430_formData*)form->unk168;  // src: GUESS (low)
+            Struct_140724430_formData* formData = (Struct_140724430_formData*)form->formData;  // src: GUESS (low)
             if (formData)
                 proc->equippedWeight = 1.0f / formData->unk04;
             else
@@ -1169,7 +1169,7 @@ void AIProcess::InvalidateCommandedActorEffect(ReanimateEffect* target /* src: G
         // BSRecursiveLock::Lock on the owner's lock word
         ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&CommandedActorDataSpinLock, 0);
         Struct_140726ee0_owner* owner = (Struct_140726ee0_owner*)obj->middleHigh;  // src: GUESS (medium)
-        unsigned count = owner->unk110;  // src: GUESS (medium)
+        unsigned count = owner->count;  // src: GUESS (medium)
         if (count) {
             void** begin = (void**)owner->commandedActors;  // src: GUESS (medium)
             void** end = begin + 2 * count;  // src: GUESS (medium)

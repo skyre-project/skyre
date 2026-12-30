@@ -28,7 +28,7 @@ namespace {
 // Struct_14157c6b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157c6b0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157c6b0_node) == 0x10, "Struct_14157c6b0_node layout");
 }
@@ -209,7 +209,7 @@ char BSEffectShaderPropertyColorController::InterpTargetIsCorrectType(char* list
         return 0;
     // follow the next-links until the sentinel node is reached
     while ((char*)node != BSEffectShaderProperty_ms_RTTI) {
-        node = (Struct_14157c6b0_node*)node->unk08;
+        node = (Struct_14157c6b0_node*)node->next;
         if (!node)
             return 0;
     }

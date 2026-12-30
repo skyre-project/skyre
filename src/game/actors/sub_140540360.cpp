@@ -22,7 +22,7 @@ namespace {
 // Struct_140540360_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140540360_table {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140540360_table) == 0x10, "Struct_140540360_table layout");
@@ -50,7 +50,7 @@ struct alignas(16) V16 {
 }
 
 extern "C" __int64 sub_140540360(Struct_140540360_table* table /* src: GUESS (medium) */, float key /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, Opaque_140540360_unusedArg* unusedArg /* src: GUESS (low) */) {
-    unsigned int count = table->unk08;  // src: GUESS (medium)
+    unsigned int count = table->count;  // src: GUESS (medium)
     __int64 ret = (*(unsigned char*)table & 1) == 0;  // src: GUESS (medium)
     if (count > (unsigned int)ret) {
         unsigned short* keys = (unsigned short*)&((Struct_140540360_ull_el*)(table->unk00 & ~1ull))[count];  // src: GUESS (medium)
@@ -60,7 +60,7 @@ extern "C" __int64 sub_140540360(Struct_140540360_table* table /* src: GUESS (me
             firstKey = 0.0f;
         } else {
             firstKey = Float16ToFloat32(*keys);
-            count = table->unk08;
+            count = table->count;
         }
         float target;  // src: GUESS (medium)
         if (count)
@@ -73,7 +73,7 @@ extern "C" __int64 sub_140540360(Struct_140540360_table* table /* src: GUESS (me
         unsigned int n;  // src: GUESS (medium)
         float lastKey = 0.0f;  // src: GUESS (medium)
         for (;;) {
-            n = table->unk08;
+            n = table->count;
             if (idx >= n) break;
             float k = Float16ToFloat32(keys[idx]);  // src: GUESS (medium)
             lastKey = k;
@@ -95,7 +95,7 @@ extern "C" __int64 sub_140540360(Struct_140540360_table* table /* src: GUESS (me
         unsigned int seg = idx - 1;  // src: GUESS (medium)
         if (seg == 0 && !isInline) {
             ret = (*(unsigned char*)table & 1) == 0;
-            if (table->unk08 > (unsigned int)ret) {
+            if (table->count > (unsigned int)ret) {
                 *(V16*)out = *(V16*)(table->unk00 & ~1ull);
                 return ret;  // src: GUESS (low)
             }

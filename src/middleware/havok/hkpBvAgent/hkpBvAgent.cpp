@@ -55,7 +55,7 @@ namespace {
 // Struct_140c7b510_childShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7b510_childShape {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int typeA;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7b510_childShape) == 0x1C, "Struct_140c7b510_childShape layout");
 }
@@ -92,7 +92,7 @@ char* hkpBvAgent::ctor(char* bodyA, char* bodyB, char* input, void* mgr) {
     Struct_140c7b510_childShape* childShape = (Struct_140c7b510_childShape*)((Struct_140c7b510_bodyA_b*)(*(char**)bodyA))->unk20;
     child.shape = childShape;
     child.shapeKey = 0xffffffff;
-    long long typeA = childShape->unk18;
+    long long typeA = childShape->typeA;
     long long typeB = ((Struct_140c7b510_bodyB*)(*(char**)bodyB))->unk18;
     unsigned char* table = (unsigned char*)disp + (((Struct_140c7b510_input*)input)->unk28 != 0 ? 0x6b0 : 0x2b0);
     unsigned idx = table[(typeA << 5) + typeB];

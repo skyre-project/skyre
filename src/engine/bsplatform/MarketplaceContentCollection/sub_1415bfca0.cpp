@@ -8,7 +8,7 @@
 namespace {
 // Struct_1415bfca0_nameSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415bfca0_nameSlot {
-    void* unk00;  // 00
+    void* ownedBuffer;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415bfca0_nameSlot) == 0x8, "Struct_1415bfca0_nameSlot layout");
 }
@@ -81,7 +81,7 @@ extern "C" char* sub_1415bfca0(Struct_1415bfca0_record* record /* src: GUESS (me
     Struct_1415bfca0_nameField* nameField = (Struct_1415bfca0_nameField*)&record->unk60;  // src: GUESS (medium)
     nameField->unk00 = 0;
     nameField->unk08 = 0;
-    const char* srcStr = (char*)nameSlot->unk00;  // src: GUESS (medium)
+    const char* srcStr = (char*)nameSlot->ownedBuffer;  // src: GUESS (medium)
     const char* nameStr = str_Empty_19;  // src: GUESS (low)
     if (srcStr)
         nameStr = srcStr;
@@ -95,12 +95,12 @@ extern "C" char* sub_1415bfca0(Struct_1415bfca0_record* record /* src: GUESS (me
     BSTArrayHeapAllocator_ctor(&record->unkE0);  // src: GUESS (low)
     BSTArrayBase_ctor(&record->unkF0);  // src: GUESS (low)
     Struct_Struct_bf9b0(record);  // src: GUESS (low) (Struct_1415bf9b0 ctor)
-    char* ownedBuf = (char*)nameSlot->unk00;  // src: GUESS (medium)
+    char* ownedBuf = (char*)nameSlot->ownedBuffer;  // src: GUESS (medium)
     if (ownedBuf) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
         MemoryManager_Instance_cbuffer.Deallocate(ownedBuf, false);  // MemoryManager::Deallocate
-        nameSlot->unk00 = 0;
+        nameSlot->ownedBuffer = 0;
     }
     return (char*)record;  // src: GUESS (low)
 }

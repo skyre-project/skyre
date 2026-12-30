@@ -29,7 +29,7 @@ struct Struct_1405b4220_v3 {
     unsigned char _pad_28[0x10];
     int unk38;  // 38
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
+    void* objB;                        // 40  src: GUESS (low)
     int unk48;                          // 48
     unsigned char _pad_4C[0x4];
 };
@@ -98,11 +98,11 @@ extern "C" unsigned int sub_1405b4220(char* mod /* src: GUESS (medium) */) {
     messageData->unk38 = 0x19;
 
     ObjB* objB = new ObjB(mod);
-    ObjB* unk40 = (ObjB*)messageData->unk40;
+    ObjB* unk40 = (ObjB*)messageData->objB;
     if (objB != unk40) {
         if (objB)
             _InterlockedIncrement((volatile long*)&objB->rc);
-        messageData->unk40 = objB;
+        messageData->objB = objB;
         if (unk40 && _InterlockedExchangeAdd((volatile long*)&unk40->rc, -1) == 1)
             ((void (*)(void*, int))(*(void***)unk40)[0])(unk40, 1);
     }

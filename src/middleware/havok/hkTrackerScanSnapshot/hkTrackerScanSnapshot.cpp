@@ -19,7 +19,7 @@ namespace {
 struct Struct_140ab8d40_a2 {
     unsigned char _pad_0[0x1C];
     int unk1C;                          // 1C
-    int unk20;                          // 20
+    int count;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140ab8d40_a2) == 0x28, "Struct_140ab8d40_a2 layout");
@@ -33,7 +33,7 @@ int hkTrackerScanSnapshot::findReferenceIndex(void* a2__p, void* a3__p) {
     Struct_140ab8d40_a1* self = (Struct_140ab8d40_a1*)this;
     Struct_140ab8d40_a2* slice = (Struct_140ab8d40_a2*)a2__p;
     Opaque_140ab8d40_a3* target = (Opaque_140ab8d40_a3*)a3__p;
-    int count = slice->unk20;
+    int count = slice->count;
     if (count > 0) {
         void** base = (void**)self->references + slice->unk1C;
         int i = 0;

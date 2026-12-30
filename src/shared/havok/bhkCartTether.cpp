@@ -57,7 +57,7 @@ namespace {
 // Struct_1403f7f80_u: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f7f80_u {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* motion;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f7f80_u) == 0x28, "Struct_1403f7f80_u layout");
 }
@@ -67,7 +67,7 @@ namespace {
 struct Struct_1403f7bf0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f7bf0_node) == 0x18, "Struct_1403f7bf0_node layout");
 }
@@ -277,13 +277,13 @@ inline bool FindClone1403f7bf0(NiCloningProcess* table, void* key, void*& result
     if (!entries)
         return false;
     Struct_1403f7bf0_node* entry = (Struct_1403f7bf0_node*)(entries + (unsigned long long)((table->cloneMap.capacity - 1) & hash) * 0x18);
-    if (entry->unk10) {
+    if (entry->next) {
         do {
             if (entry->unk00 == (unsigned long long)key) {
                 result = (void*)entry->unk08;
                 return true;
             }
-            entry = (Struct_1403f7bf0_node*)entry->unk10;
+            entry = (Struct_1403f7bf0_node*)entry->next;
         } while ((void*)entry != (void*)table->cloneMap.sentinel);
     }
     return false;
@@ -365,7 +365,7 @@ void bhkCartTether::Update(long long ctx /* src: GUESS (low) */) {
     if (!t) return;
     Struct_1403f7f80_u* u = t->unk40;  // src: GUESS (low) (intermediate node pointer)
     if (!u) return;
-    bhkRigidBody* motion = (bhkRigidBody*)u->unk20;  // src: GUESS (medium) (motion object, vfuncs +0x1a0/+0x198)
+    bhkRigidBody* motion = (bhkRigidBody*)u->motion;  // src: GUESS (medium) (motion object, vfuncs +0x1a0/+0x198)
     if (!motion) return;
 
     float q[4];  // rsp+0x20  // src: GUESS (medium) (quaternion scratch, w,x,y,z)

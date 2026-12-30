@@ -145,11 +145,11 @@ namespace {
 namespace {
 // Struct_1408c9bc0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c9bc0_src {
-    unsigned int unk00;  // 00
+    unsigned int actorHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* ref;                        // 08  src: GUESS (low)
     unsigned char unk10[0x18];          // 10
-    unsigned int unk28;                 // 28
+    unsigned int searchLocation;                 // 28  src: GUESS (medium)
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
@@ -284,8 +284,8 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
     SKD_FN(1408c9bc0);
     CombatPathingGoalPolicySearch* dst /* src: GUESS (medium) */ = this;
     Struct_1408c9bc0_src* arPolicy /* name src: FO4_PDB */ = (Struct_1408c9bc0_src*)arPolicy__p;
-    dst->actorHandle = arPolicy->unk00;
-    Struct_1408c9bc0_newRef* newRef = (Struct_1408c9bc0_newRef*)arPolicy->unk08;  // src: GUESS (medium)
+    dst->actorHandle = arPolicy->actorHandle;
+    Struct_1408c9bc0_newRef* newRef = (Struct_1408c9bc0_newRef*)arPolicy->ref;  // src: GUESS (medium)
     Struct_1408c9bc0_oldRef* oldRef = (Struct_1408c9bc0_oldRef*)dst->losGridMap;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         // refcount lives at +0x80 for this block
@@ -296,7 +296,7 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     BSTArray_CopyTo_f8520(&arPolicy->unk10, &dst->ignoreLocationArray);
-    dst->searchLocation = arPolicy->unk28;
+    dst->searchLocation = arPolicy->searchLocation;
     dst->unk2C = arPolicy->unk2C;
     dst->unk30 = arPolicy->unk30;
     long long result = arPolicy->unk38;  // src: GUESS (low)

@@ -11,7 +11,7 @@ struct Struct_140918300_a1 {
     unsigned int unk04;                 // 04
     int unk08;                          // 08
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* chainEnd;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
 };
@@ -68,7 +68,7 @@ top:
                 return 1;
             }
             next = next->next;
-        } while (next != (Node*)object->unk10);
+        } while (next != (Node*)object->chainEnd);
         unk08 = object->unk08;
         emptySlot = 0;
         if (!unk08) {
@@ -102,13 +102,13 @@ top:
                 entry = i;
             *emptySlot = *homeSlot;
             entry->next = emptySlot;
-            unk10 = (Node*)object->unk10;
+            unk10 = (Node*)object->chainEnd;
             homeSlot->key = *keyPtr;
             homeSlot->val = *valuePtr;
             homeSlot->next = unk10;
         }
     } else {
-        chainEnd = (Node*)object->unk10;
+        chainEnd = (Node*)object->chainEnd;
         homeSlot->key = *keyPtr;
         homeSlot->val = *valuePtr;
         homeSlot->next = chainEnd;

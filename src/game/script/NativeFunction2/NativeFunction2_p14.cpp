@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140a11600_slot) == 0x10, "Struct_140a11600_slot layo
 namespace {
 // Struct_140a66680_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a66680_elem {
-    unsigned int unk00;  // 00
+    unsigned int elemType;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;  // 08
 };
@@ -479,7 +479,7 @@ bool NativeFunction2::MarshallAndDispatch_140a66680(void* unusedArg /* src: GUES
     bool hasValue;  // src: GUESS (low)
     if (((Struct_140a66680_argFrame*)argFrame)->unk38 > 1) {
         Struct_140a66680_elem* elem = (Struct_140a66680_elem*)BSScript_Stack_GetStackFrameVariable(*argFrame, argFrame, (void*)1, idx);  // src: GUESS (low)
-        unsigned int elemType = elem->unk00;  // src: GUESS (low)
+        unsigned int elemType = elem->elemType;  // src: GUESS (low)
         if (elemType >= 0x10) {
             bool numericLike = (unsigned int)(elemType - 0xB) <= 4 || (elemType & 1) != 0;  // src: GUESS (low)
             elemType = numericLike ? 0xB : 1;

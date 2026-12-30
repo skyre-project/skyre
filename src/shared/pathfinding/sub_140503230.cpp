@@ -32,7 +32,7 @@ struct Struct_140503230_v27;
 namespace {
 // Struct_140503230_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140503230_a2 {
-    Struct_140503230_v27* unk00;  // 00
+    Struct_140503230_v27* solutionState;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140503230_a2) == 0x8, "Struct_140503230_a2 layout");
 }
@@ -57,7 +57,7 @@ struct Struct_140503230_v27 {
     unsigned char _pad_18[0x68];
     unsigned int unk80;  // 80
     unsigned char _pad_84[0x8];
-    unsigned int unk8C;  // 8C
+    unsigned int nodeIndex;  // 8C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140503230_v27) == 0x90, "Struct_140503230_v27 layout");
 }
@@ -321,7 +321,7 @@ extern "C" unsigned char sub_140503230(void** pathRequestRef /* src: GUESS (low)
             centroid[1] = (yCoordB + yCoordA + yCoordC) * oneThird;
             centroid[2] = (zCoordB + zCoordA + zCoordC) * oneThird;
 
-            BSPathingSolution_Clear(outSolution->unk00);
+            BSPathingSolution_Clear(outSolution->solutionState);
 
             AllocObj* obj = new AllocObj(((char*)*pathRequestRef));
             SmartPtr objGuard;
@@ -352,8 +352,8 @@ extern "C" unsigned char sub_140503230(void** pathRequestRef /* src: GUESS (low)
         SmartPtr unseenRef;
         unsigned short triOut = 0;
         if (losSearch.v72 && BSPathingLOSMap_GetUnseenNavMeshAndTriangle(losSearch.v72, (void**)&unseenRef.p, &triOut)) {
-            Struct_140503230_v27* solutionState = outSolution->unk00;
-            uint32_t nodeIndex = solutionState->unk8C;
+            Struct_140503230_v27* solutionState = outSolution->solutionState;
+            uint32_t nodeIndex = solutionState->nodeIndex;
             if (nodeIndex == 0xFFFFFFFF || solutionState->unk80 == 0) {
                 unsigned long long navHandle = BSNavmesh_QNavmeshInfo((char*)qin.navmesh);
                 Struct_140503230_v30* virtualNodeList = (Struct_140503230_v30*)&solutionState->unk08;
@@ -371,9 +371,9 @@ extern "C" unsigned char sub_140503230(void** pathRequestRef /* src: GUESS (low)
                     char* base = ((int32_t)virtualNodeList->unk00 < 0) ? (char*)&virtualNodeList->unk08 : virtualNodeList->unk08;
                     BSVirtualPathingNode_ctor_03960(base + (uint64_t)idx * 0x38, (unsigned int*)posCopy, (void*)navHandle);
                 }
-                BSPathingSolution_SetLoadedVirtualNodeIndices((char*)outSolution->unk00, nullptr, nullptr);
+                BSPathingSolution_SetLoadedVirtualNodeIndices((char*)outSolution->solutionState, nullptr, nullptr);
                 nodeIndex = 0;
-                solutionState = outSolution->unk00;
+                solutionState = outSolution->solutionState;
             }
             char* arrBase = (solutionState->unk08 < 0) ? (char*)&solutionState->unk10 : (char*)solutionState->unk10;
             Rec* target = (Rec*)(arrBase + (uint64_t)nodeIndex * 0x38);

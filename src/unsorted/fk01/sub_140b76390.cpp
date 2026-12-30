@@ -11,11 +11,11 @@ namespace {
 // Struct_140b76390_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b76390_a2 {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* bodyA;                        // 30  src: GUESS (low)
+    void* bodyB;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x30];
     void* unk70;                        // 70
-    void* unk78;                        // 78
+    void* results;                        // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b76390_a2) == 0x80, "Struct_140b76390_a2 layout");
 }
@@ -35,7 +35,7 @@ struct SolverResult {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140b76390(ahkpBreakableConstraintData* breakData /* src: GUESS (low) */, Struct_140b76390_a2* bodyPair /* src: GUESS (low) */) {
-    SolverResult* results = (SolverResult*)bodyPair->unk78;
+    SolverResult* results = (SolverResult*)bodyPair->results;
     int count = (breakData->childNumSolverResults);
     s64 num = count;
     char* runtime = (char*)results + (breakData->childRuntimeSize);
@@ -52,8 +52,8 @@ extern "C" void sub_140b76390(ahkpBreakableConstraintData* breakData /* src: GUE
             float mag = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq)));
             hkpBreakableConstraintData_setBroken(breakData, (hkpConstraintInstance*)bodyPair->unk70, 1, mag);
             if (((*(char*)&breakData->revertBackVelocityOnBreak)) != 0) {
-                __m128* bodyA = (__m128*)bodyPair->unk30;
-                __m128* bodyB = (__m128*)bodyPair->unk38;
+                __m128* bodyA = (__m128*)bodyPair->bodyA;
+                __m128* bodyB = (__m128*)bodyPair->bodyB;
                 float* rtFloats = (float*)runtime;
 
                 float scale = (kFloat_1_copy10 / mag) * (breakData->solverResultLimit);

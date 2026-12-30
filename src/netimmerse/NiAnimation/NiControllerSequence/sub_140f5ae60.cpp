@@ -7,7 +7,7 @@ struct Struct_140f5ae60_self {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long readFn;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f5ae60_self) == 0x18, "Struct_140f5ae60_self layout");
 }
@@ -15,7 +15,7 @@ extern "C" unsigned sub_140f5ae60(Struct_140f5ae60_self* self, unsigned* out /* 
     typedef int (*Fn)(void*, unsigned*, int, int*, int);
     int count = 4;  // src: GUESS (medium) in/out count passed by pointer to the callback
     unsigned value;  // src: GUESS (medium) output written by the callback
-    Fn readFn = (Fn)self->unk10;  // src: GUESS (medium) callback stored at +0x10
+    Fn readFn = (Fn)self->readFn;  // src: GUESS (medium) callback stored at +0x10
     self->unk08 += readFn(self, &value, 4, &count, 1);  // accumulates into the counter at +8
     *out = value;
     return value;  // src: GUESS (low)

@@ -60,7 +60,7 @@ struct Struct_140313bb0_e {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
-    Struct_140313bb0_e* unk10;          // 10
+    Struct_140313bb0_e* next;          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313bb0_e) == 0x18, "Struct_140313bb0_e layout");
 }
@@ -90,7 +90,7 @@ extern "C" char sub_140313bb0(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 e->unk08 = *val;
                 return 1;
             }
-            e = e->unk10;
+            e = e->next;
         } while ((char*)e != (char*)map->sentinel);
         int freeCount = map->free;  // src: GUESS (high) (free slot count, map+8)
         Struct_140313bb0_home* slot;  // src: GUESS (high) (free entry chosen for insertion)

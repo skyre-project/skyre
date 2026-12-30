@@ -13,9 +13,9 @@ struct Struct_14071a7f0_entry {
     unsigned int unk08;                 // 08
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    unsigned int unk20;                 // 20
+    float posX;                        // 18  src: GUESS (low)
+    float posY;                        // 1C  src: GUESS (low)
+    unsigned int flags;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14071a7f0_entry) == 0x28, "Struct_14071a7f0_entry layout");
@@ -45,9 +45,9 @@ extern "C" unsigned sub_14071a7f0(clib::BSTArray<void>* self, unsigned* rec, flo
             entry->unk08 = rec[2];
             (*(unsigned long long*)&entry->unk0C) = 0;
             entry->unk14 = 0;
-            entry->unk18 = posX;
-            entry->unk1C = posY;
-            entry->unk20 = flags;
+            entry->posX = posX;
+            entry->posY = posY;
+            entry->flags = flags;
         }
     } catch (...) {
         throw;

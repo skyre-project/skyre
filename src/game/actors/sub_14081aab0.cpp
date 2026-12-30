@@ -20,7 +20,7 @@ struct Struct_14081aab0_recordList {
     unsigned char _pad_0[0x8];
     Struct_14081aab0_unk08_el* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14081aab0_recordList) == 0x20, "Struct_14081aab0_recordList layout");
@@ -60,7 +60,7 @@ extern "C" float DAT_14324430c;
 extern "C" char sub_14081aab0(Struct_14081aab0_recordList* recordList /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (medium) */, Struct_14081aab0_outData* outData /* src: GUESS (medium) */, float maxAge /* src: GUESS (low) */) {
     unsigned handleValue;  // src: GUESS (medium)
     unsigned* handlePtr = ((Actor*)obj)->GetActorHandle(&handleValue);  // src: GUESS (medium)
-    unsigned count = recordList->unk18;  // src: GUESS (medium)
+    unsigned count = recordList->count;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (high)
     Struct_14081aab0_record* record;  // src: GUESS (medium)
     if (!count)

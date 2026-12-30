@@ -34,7 +34,7 @@ namespace {
 // Struct_1405f6070_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f6070_a6 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long callback;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f6070_a6) == 0x10, "Struct_1405f6070_a6 layout");
 }
@@ -67,17 +67,17 @@ extern "C" unsigned __int64 sub_1405f6070(Struct_1405f6070_a1* self /* src: GUES
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {
             BNETRequestList_AddWithText((char*)&self->unk08, requestCode, srcName, (void*)result, (const char*)src);
-            long long cb = object->unk08;
+            long long cb = object->callback;
             if (cb) {
                 _InterlockedIncrement((volatile long*)&((Struct_1405f6070_unk08*)cb)->unk08[0]);
-                cb = object->unk08;
+                cb = object->callback;
             }
             long long receiver[2];
             receiver[0] = object->unk00;
             receiver[1] = cb;
             BNETRequestList_SetCallback((char*)&self->unk08, result, receiver);
         }
-        volatile long* unk08 = (volatile long*)object->unk08;
+        volatile long* unk08 = (volatile long*)object->callback;
         if (unk08) {
             if (_InterlockedExchangeAdd(unk08 + 2, -1) == 1) {
                 (*(void (**)(void*))(*(char**)unk08 + 0))((void*)unk08);
@@ -88,7 +88,7 @@ extern "C" unsigned __int64 sub_1405f6070(Struct_1405f6070_a1* self /* src: GUES
         return result;
     } else {
         BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 0x30);
-        volatile long* unk08 = (volatile long*)object->unk08;
+        volatile long* unk08 = (volatile long*)object->callback;
         if (unk08 && _InterlockedExchangeAdd(unk08 + 2, -1) == 1) {
             (*(void (**)(void*))(*(char**)unk08 + 0))((void*)unk08);
             if (_InterlockedExchangeAdd(unk08 + 3, -1) == 1)

@@ -35,10 +35,10 @@ namespace {
 struct Struct_140f012f0_plVar6 {
     unsigned char _pad_0[0x8];
     long long unk08;  // +08
-    unsigned int unk10;  // 10
+    unsigned int currentMode;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     long long unk18;  // +18
-    unsigned int unk20;  // 20
+    unsigned int bufferSize;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     long long unk28;  // +28
     unsigned int unk30;  // 30
@@ -55,8 +55,8 @@ struct Opaque_140541e60_v44;
 namespace {
 // Struct_140541e60_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140541e60_rec {
-    float unk00;                        // 00
-    unsigned short unk04;               // 04
+    float weight;                        // 00  src: GUESS (low)
+    unsigned short boneId;               // 04  src: GUESS (low)
     unsigned short unk06;               // 06
     unsigned char unk08[0x1];           // 08 only its address is used: extent unknown
 };
@@ -371,8 +371,8 @@ bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* recor
                 if (rec) {
                     builtRecord = (char*)rec;
                     recordHandle = (u64)rec;
-                    rec->unk00 = weight;
-                    rec->unk04 = boneId;
+                    rec->weight = weight;
+                    rec->boneId = boneId;
                     rec->unk06 = bucketCount - freeSlots;
                     Struct_140541e60_v37* fixedCursor = (Struct_140541e60_v37*)&rec->unk08;
                     ScatterEntry* scanEntry = nullptr;
@@ -476,16 +476,16 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
         unsigned bufferSize = (writeMode == '\0') ? 8 : 0xe;
         unsigned currentMode;
         do {
-            currentMode = bufferBlock->unk10;
-        } while ((unsigned)_InterlockedCompareExchange((long*)&bufferBlock->unk10, bufferSize | currentMode, currentMode) != currentMode);
+            currentMode = bufferBlock->currentMode;
+        } while ((unsigned)_InterlockedCompareExchange((long*)&bufferBlock->currentMode, bufferSize | currentMode, currentMode) != currentMode);
         ((BSResource__Stream*)bufferBlock)->DoOpen();  // class: RECORDED (receiver seen in the original game)
     } else {
         unsigned bufferSize;
         unsigned currentMode;
         // set the buffered-access bit (0x8) via CAS
         do {
-            currentMode = bufferBlock->unk10;
-        } while ((unsigned)_InterlockedCompareExchange((long*)&bufferBlock->unk10, currentMode | 8, currentMode) != currentMode);
+            currentMode = bufferBlock->currentMode;
+        } while ((unsigned)_InterlockedCompareExchange((long*)&bufferBlock->currentMode, currentMode | 8, currentMode) != currentMode);
         ((BSResource__Stream*)bufferBlock)->DoOpen();  // class: RECORDED (receiver seen in the original game)
 
         if (writeMode == '\0' || (*(unsigned char*)((long long)stream->unk00 + 0x10) & 1) != 0) {
@@ -506,9 +506,9 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
             unsigned uVar2b = *(unsigned*)((long long)stream->unk00 + 0x10);
             *(long long*)bufferBlock = (long long)stream->unk00;
             bufferBlock->unk08 = 0;
-            *(long long*)&bufferBlock->unk10 = 0;
+            *(long long*)&bufferBlock->currentMode = 0;
             bufferBlock->unk18 = 0;
-            bufferBlock->unk20 = bufferSize;
+            bufferBlock->bufferSize = bufferSize;
             bufferBlock->unk28 = (long long)((long long*)bufferBlock + 7);
             bufferBlock->unk30 = (uVar2b & 1) * 2;
         }

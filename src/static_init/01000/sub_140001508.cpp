@@ -17,7 +17,7 @@ struct Struct_140001508_p {
     unsigned char _pad_0[0x2];
     short unk02;                        // 02
     unsigned char _pad_4[0x4];
-    unsigned short unk08;               // 08
+    unsigned short count;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     int unk10;                          // 10
     unsigned char _pad_14[0x8];
@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_140001508_p) == 0x20, "Struct_140001508_p layout");
 extern "C" int sub_140001508(const Struct_140001508_p* p)
 {
     if (*(const unsigned short*)&p->unk10 < 0x20) return 0;
-    unsigned count = (const unsigned short)p->unk08;
+    unsigned count = (const unsigned short)p->count;
     unsigned ok = (-((const int)p->unk10 != 0) &
-                                       -((const short)p->unk08 != 0) &
+                                       -((const short)p->count != 0) &
                                        (((const unsigned char*)p)[0xb] == 2 && (const short)p->unk02 == 0x10));
     if (count != 0) {
         const Struct_140001508_e* e = (Struct_140001508_e*)&p->unk1C;

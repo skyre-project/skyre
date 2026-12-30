@@ -16,7 +16,7 @@ namespace {
 struct Struct_140e52070_ownerA {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
-    unsigned long long unk60;           // 60
+    unsigned long long limit;           // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e52070_ownerA) == 0x68, "Struct_140e52070_ownerA layout");
 }
@@ -40,7 +40,7 @@ extern "C" unsigned long long sub_140e52070(GFxTextEditorKit* self /* src: GUESS
     if (!GetWideStringLength_40870(&owner->unk28))
         return offset;  // src: GUESS (low)
     Struct_140e52070_ownerA* ownerA = ((Struct_140e52070_ownerA*)self->pComposStr);  // src: GUESS (medium)
-    unsigned long long limit = ownerA->unk60;  // src: GUESS (low)
+    unsigned long long limit = ownerA->limit;  // src: GUESS (low)
     if (offset <= limit)
         return offset;  // src: GUESS (low)
     unsigned long long upper = GetWideStringLength_40870(&ownerA->unk28) + limit;  // src: GUESS (low)

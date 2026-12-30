@@ -26,11 +26,11 @@ namespace {
 // Struct_141564330_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141564330_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141564330_self) == 0x28, "Struct_141564330_self layout");
 }
@@ -42,9 +42,9 @@ extern "C" int DAT_14369ac98;
 extern "C" void EmptyFunction_643f0();  // 1415643f0
 
 extern "C" void sub_141564330(Struct_141564330_self* self) {
-    char* entries = (char*)self->unk20;  // src: GUESS (medium) array base read from +0x20
+    char* entries = (char*)self->entries;  // src: GUESS (medium) array base read from +0x20
     if (entries) {
-        int count = self->unk04;  // src: GUESS (medium) entry count at +4
+        int count = self->count;  // src: GUESS (medium) entry count at +4
         if (count) {
             Struct_141564330_entry* entry = (Struct_141564330_entry*)entries;  // src: GUESS (medium) walking pointer over 0x18-byte entries
             do {
@@ -56,7 +56,7 @@ extern "C" void sub_141564330(Struct_141564330_self* self) {
                 }
                 ++entry;
             } while (count);
-            entries = (char*)self->unk20;
+            entries = (char*)self->entries;
         }
         // One-time init guard for the global memory manager.
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -66,11 +66,11 @@ extern "C" void sub_141564330(Struct_141564330_self* self) {
         try {
             MemoryManager_Instance_cbuffer.Deallocate(entries, false);
         } catch (...) { throw; }
-        *(long long*)&self->unk04 = 0;
-        self->unk20 = 0;
+        *(long long*)&self->count = 0;
+        self->entries = 0;
         self->unk0C = 0;
     } else {
-        *(long long*)&self->unk04 = 0;
+        *(long long*)&self->count = 0;
         self->unk0C = 0;
     }
 }

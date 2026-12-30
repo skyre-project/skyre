@@ -57,8 +57,8 @@ static_assert(sizeof(Struct_1410ac0e0_a1) == 0xC, "Struct_1410ac0e0_a1 layout");
 namespace {
 // Struct_1410ac0e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ac0e0_a2 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long meshMaterials;                    // 00  src: GUESS (medium)
+    int numMaterials;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1410ac0e0_a2) == 0x10, "Struct_1410ac0e0_a2 layout");
@@ -172,9 +172,9 @@ extern "C" void* sub_1410ac0e0(Struct_1410ac0e0_a1* subpartSet /* src: GUESS (lo
         hkpCompressedMeshShapeBuilder_addInstance(&o, subpartId, hkMatrix4Identity, mesh, 0);
     }
     hkpCompressedMeshShape* r = mesh;
-    *(long long*)&r->meshMaterials = meshInfo->unk00;
+    *(long long*)&r->meshMaterials = meshInfo->meshMaterials;
     r->materialStriding = 8;
-    r->numMaterials = (short)meshInfo->unk08;
+    r->numMaterials = (short)meshInfo->numMaterials;
     hkpCompressedMeshShapeBuilder_computeStatistics(&o, mesh);
     return mesh;
 }

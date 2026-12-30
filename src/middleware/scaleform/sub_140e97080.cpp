@@ -63,7 +63,7 @@ namespace {
 // Struct_140e97080_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e97080_e {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int flags;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e97080_e) == 0xC, "Struct_140e97080_e layout");
 }
@@ -82,16 +82,16 @@ static_assert(sizeof(Struct_140e97080_out) == 0x18, "Struct_140e97080_out layout
 namespace {
 // Struct_140e97080_shape: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e97080_shape {
-    unsigned int unk00;  // 00
+    unsigned int nVerts;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x14];
-    void* unk18;  // 18
+    void* vpages;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x98];
     unsigned int unkB8;  // B8
     unsigned char _pad_BC[0x14];
     void* unkD0;  // D0
     unsigned char _pad_D8[0x20];
     Struct_140e97080_unkF8_el* unkF8;   // F8
-    int unk100;                         // 100
+    int nStyles;                         // 100  src: GUESS (low)
     unsigned char _pad_104[0x8];
     unsigned int unk10C;  // 10C
 };
@@ -215,7 +215,7 @@ __forceinline void CopyStyle(char* out, unsigned to, unsigned from) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e97080_out* out, PodArr* meshes, float scale) {
-    unsigned nVerts = shape->unk00;
+    unsigned nVerts = shape->nVerts;
     RemapArr remap;
     remap.data = 0;
     remap.size = 0;
@@ -228,15 +228,15 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
 
     // pass 1: vertices
     char anyComplex = 0;
-    for (unsigned i = 0; i < shape->unk00; ++i) {
-        char* page = ((char**)shape->unk18)[i >> 8];
+    for (unsigned i = 0; i < shape->nVerts; ++i) {
+        char* page = ((char**)shape->vpages)[i >> 8];
         Struct_140e97080_e* e = &((Struct_140e97080_e*)page)[(unsigned char)i];
         void* o = FmtObj((char*)out);
         char* p = out->unk08 + (unsigned)(*(unsigned*)&((Struct_140e97080_ret*)(Fmt((char*)out)))->unk04 * i);
         ((SetXYFn)Vf(o, 0x08))(o, p, scale * ((float*)e)[0], scale * ((float*)e)[1], 0);
-        int flags = e->unk08;
+        int flags = e->flags;
         unsigned style = flags & kIdx;
-        int nStyles = shape->unk100;
+        int nStyles = shape->nStyles;
         char solid;
         if ((int)style >= nStyles || !shape->unkF8[style].unk00)
             solid = 1;
@@ -283,7 +283,7 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
     uint64_t tmp0[2], tmp1[2], tmp2[2];
     for (unsigned t = 0; t < shape->unkB8; ++t) {
         unsigned* tri = (unsigned*)&((Struct_140e97080_t_el*)(((char**)shape->unkD0)[t >> 8]))[(unsigned char)t];
-        char** vpages = (char**)shape->unk18;
+        char** vpages = (char**)shape->vpages;
         unsigned* e0 = (unsigned*)ARRAY_ELEMENT(Struct_140e97080_tri_el, (vpages[tri[0] >> 8]), (unsigned char)tri[0]);
         unsigned* e1 = (unsigned*)ARRAY_ELEMENT(Struct_140e97080_tri_el_b, (vpages[tri[1] >> 8]), (unsigned char)tri[1]);
         unsigned* e2 = (unsigned*)ARRAY_ELEMENT(Struct_140e97080_tri_el_c, (vpages[tri[2] >> 8]), (unsigned char)tri[2]);

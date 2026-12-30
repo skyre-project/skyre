@@ -42,7 +42,7 @@ namespace {
 // Struct_140de85f0_firstNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de85f0_firstNode {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long slotCount;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140de85f0_firstNode) == 0x18, "Struct_140de85f0_firstNode layout");
@@ -51,7 +51,7 @@ namespace {
 // Struct_140de85f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as GFxAmpViewStats by the code it comes from or goes to, field names from there)
 struct Struct_140de85f0_self {
     unsigned char _pad_0[0x60];
-    long long unk60;  // 60
+    long long firstNode;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x8];
     unsigned char ViewLock_cs[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
@@ -97,7 +97,7 @@ namespace {
 // Struct_140de9a10_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de9a10_head {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140de9a10_head) == 0x18, "Struct_140de9a10_head layout");
@@ -155,11 +155,11 @@ void GFxAmpViewStats::ClearAmpSourceLineStats() {
     SKD_FN(140de85f0);
     Struct_140de85f0_self* self /* src: GUESS (medium) */ = (Struct_140de85f0_self*)this;
     EnterCriticalSection((LPCRITICAL_SECTION)&self->ViewLock_cs);
-    Struct_140de85f0_firstNode* firstNode = (Struct_140de85f0_firstNode*)self->unk60;  // src: GUESS (medium)
-    long long* nodePtr = &self->unk60;  // src: GUESS (medium)
+    Struct_140de85f0_firstNode* firstNode = (Struct_140de85f0_firstNode*)self->firstNode;  // src: GUESS (medium)
+    long long* nodePtr = &self->firstNode;  // src: GUESS (medium)
     unsigned __int64 slot = 0;  // src: GUESS (medium)
     if (firstNode) {
-        unsigned __int64 slotCount = firstNode->unk08;  // src: GUESS (low)
+        unsigned __int64 slotCount = firstNode->slotCount;  // src: GUESS (low)
         unsigned __int64* freeProbe = (unsigned __int64*)&firstNode->unk10;  // src: GUESS (medium)
         do {
             // 0xFFFFFFFFFFFFFFFE marks a slot that is already on the free list
@@ -236,7 +236,7 @@ void GFxAmpViewStats::CollectTimingStats(long long param /* src: GUESS (low) */)
     head = (Struct_140de9a10_head*)this->FunctionTimingMap;
     slot = 0;
     if (head) {
-        count = head->unk08;
+        count = head->count;
         entry = (unsigned long long*)&head->unk10;
         do {
             if (*entry != 0xFFFFFFFFFFFFFFFEull)

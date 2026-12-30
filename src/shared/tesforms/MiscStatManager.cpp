@@ -81,7 +81,7 @@ namespace {
 struct Struct_14024a600_record {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int arVal;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14024a600_record) == 0x18, "Struct_14024a600_record layout");
@@ -259,7 +259,7 @@ bool MiscStatManager::GetValue(u64* astrID /* name src: FO4_PDB */, unsigned int
         Struct_14024a600_record* record = (Struct_14024a600_record*)((*(char**)&MiscStatsA) + ((unsigned long long)index << 5));  // src: GUESS (medium) 0x20-byte stride
         found = record->unk00 == *astrID;
         if (record->unk00 == *astrID) {
-            *arVal = record->unk10;
+            *arVal = record->arVal;
             count = g_MiscStatManager_KillSDM_BSTArrayBase;
         }
     }

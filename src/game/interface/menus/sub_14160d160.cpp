@@ -26,7 +26,7 @@ namespace {
 // Struct_14160d160_last2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160d160_last2 {
     unsigned char _pad_0[0xA8];
-    float unkA8;  // A8
+    float fval;  // A8  src: GUESS (low)
     unsigned char _pad_AC[0x2C];
     void* unkD8;  // D8
 };
@@ -52,7 +52,7 @@ struct Struct_14160d160_owner {
     void* unk30;                        // 30
     void* unk38;                        // 38
     unsigned char _pad_40[0x10];
-    int unk50;  // 50
+    int fval;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14160d160_owner) == 0x58, "Struct_14160d160_owner layout");
@@ -261,13 +261,13 @@ extern "C" bool sub_14160d160(Struct_14160d160_owner* owner /* src: GUESS (low) 
         }
 
         Struct_14160d160_last2* last2 = (Struct_14160d160_last2*)*(char**)((u64)owner->unk28 + ((((u64)owner->unk30 - (u64)owner->unk28) >> 3) * 8) - 8);
-        float fval = owner->unk50;
-        if (fval != last2->unkA8) {
+        float fval = owner->fval;
+        if (fval != last2->fval) {
             void* p = last2->unkD8;
             if (p)
                 GRefCountNTSImpl_Release(p);
             last2->unkD8 = 0;
-            last2->unkA8 = fval;
+            last2->fval = fval;
         }
 
         Struct_14160d160_last3* last3 = (Struct_14160d160_last3*)*(char**)((u64)owner->unk28 + ((((u64)owner->unk30 - (u64)owner->unk28) >> 3) * 8) - 8);

@@ -55,8 +55,8 @@ namespace {
 // Struct_1410c68d0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c68d0_c {
     unsigned char _pad_0[0x28];
-    Struct_1410c68d0_cRbA* unk28;       // 28
-    Struct_1410c68d0_cRbB* unk30;       // 30
+    Struct_1410c68d0_cRbA* cRbA;       // 28  src: GUESS (low)
+    Struct_1410c68d0_cRbB* cRbB;       // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410c68d0_c) == 0x38, "Struct_1410c68d0_c layout");
 }
@@ -181,8 +181,8 @@ extern "C" Struct_14106df60* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rigid
                     __int64 cOffset = 0;
                     do {
                         Struct_1410c68d0_c* c = (Struct_1410c68d0_c*)*(char**)((char*)constraints->data + cOffset);
-                        Struct_1410c68d0_cRbB_2* cRbA = (Struct_1410c68d0_cRbB_2*)c->unk28;
-                        Struct_1410c68d0_cRbB_2* cRbB = (Struct_1410c68d0_cRbB_2*)c->unk30;
+                        Struct_1410c68d0_cRbB_2* cRbA = (Struct_1410c68d0_cRbB_2*)c->cRbA;
+                        Struct_1410c68d0_cRbB_2* cRbB = (Struct_1410c68d0_cRbB_2*)c->cRbB;
                         if ((char*)cRbA == matchedRB && (char*)cRbB == parentRB) {
                             if (matchedConstraint) {
                                 hkErrStream_ctor(&stream.vtbl, buf, 0x200);

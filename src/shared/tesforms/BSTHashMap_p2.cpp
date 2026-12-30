@@ -41,7 +41,7 @@ struct Struct_1407c7eb0_table {
     unsigned int unk0C;                 // 0C
     char* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* buffer;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407c7eb0_table) == 0x28, "Struct_1407c7eb0_table layout");
 }
@@ -83,7 +83,7 @@ __int64 BSTHashMap::Construct_1407c7eb0(clib::BSTScatterTable* src /* src: GUESS
     } else {
         buffer = 0;
     }
-    table->unk20 = buffer;
+    table->buffer = buffer;
     if (count) {
         if (buffer) {
             int remaining = table->unk04;  // src: GUESS (medium) slot count to clear

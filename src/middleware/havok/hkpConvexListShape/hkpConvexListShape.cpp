@@ -51,7 +51,7 @@ namespace {
 // Struct_140b45890_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b45890_v9 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -95,7 +95,7 @@ namespace {
 // Struct_140b45890_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b45890_v16 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -254,7 +254,7 @@ void* hkpConvexListShape::castRayWithCollectorImpl_140b45890(void* collector /* 
     if ((char*)unk08 < (char*)Value->unk18) {
         unk08->unk00 = str_TtrcShpCollect;
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
     char* b = (char*)&self->unk28;
@@ -272,12 +272,12 @@ void* hkpConvexListShape::castRayWithCollectorImpl_140b45890(void* collector /* 
     }
     void* result = TlsGetValue((hkMonitorStream_m_instance));
     Struct_140b45890_v16* monitorStream = (Struct_140b45890_v16*)result;
-    Struct_140b45890_v17* monitorEntry = (Struct_140b45890_v17*)monitorStream->unk08;
+    Struct_140b45890_v17* monitorEntry = (Struct_140b45890_v17*)monitorStream->monitorEntry;
     if ((char*)monitorEntry < (char*)monitorStream->unk18) {
         monitorEntry->unk00 = str_Et;
         result = (void*)__rdtsc();
         monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
-        monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return result;
 }

@@ -23,7 +23,7 @@ namespace {
 // Struct_140d6cc80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6cc80_a1 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long size;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_140d6cc80_a1) == 0x18, "Struct_140d6cc80_a1 layout");
@@ -34,7 +34,7 @@ extern "C" void GArrayDataBase_GASString_Reserve(long long* self, long long phea
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 extern "C" long long sub_140d6cc80(Struct_140d6cc80_a1* self /* src: GUESS (medium) */, long long* itemHandle /* src: GUESS (medium) */) {
-    unsigned long long oldSize = self->unk08;
+    unsigned long long oldSize = self->size;
     unsigned long long newSize = oldSize + 1;
     if (newSize < oldSize) {
         Obj** p = (Obj**)self->unk00 + (oldSize - 1);
@@ -57,7 +57,7 @@ extern "C" long long sub_140d6cc80(Struct_140d6cc80_a1* self /* src: GUESS (medi
         }
     }
     long long data = self->unk00;
-    self->unk08 = newSize;
+    self->size = newSize;
     Struct_140d6cc80_item* item = (Struct_140d6cc80_item*)*itemHandle;
     ((long long*)data)[newSize - 1] = (long long)item;
     ++(item->unk10);

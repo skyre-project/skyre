@@ -132,7 +132,7 @@ namespace {
 // Struct_1414df610_v22: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414df610_v22 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int valueType;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned long long unk18;  // 18
 };
@@ -345,8 +345,8 @@ namespace {
 // Struct_1414e0a70_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e0a70_cur {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned long long unk10;           // 10
+    long long fnData;                    // 08  src: GUESS (low)
+    unsigned long long nextChain;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414e0a70_cur) == 0x18, "Struct_1414e0a70_cur layout");
 }
@@ -362,7 +362,7 @@ namespace {
 // Struct_1414e0a70_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e0a70_head {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long sentinel;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e0a70_head) == 0x18, "Struct_1414e0a70_head layout");
 }
@@ -399,12 +399,12 @@ namespace {
 // Struct_1414e0a70_stateTbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e0a70_stateTbl {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
+    unsigned int capacity;                 // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* sen;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414e0a70_stateTbl) == 0x30, "Struct_1414e0a70_stateTbl layout");
 }
@@ -481,7 +481,7 @@ struct Struct_1414e1310_table {
     unsigned char _pad_21[0x17];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int count;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x34];
     void* unk80;  // 80
 };
@@ -518,7 +518,7 @@ namespace {
 // Struct_1414c7ac0_chunkList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c7ac0_chunkList {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
+    int count;                          // 0C  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
@@ -530,7 +530,7 @@ namespace {
 // Struct_1414c7ac0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::LinkerProcessor at the same offsets
 struct Struct_1414c7ac0_container {
-    void* unk00;                        // 00
+    void* list;                        // 00  src: GUESS (low)
     void* vm;                        // 08
 };
 static_assert(sizeof(Struct_1414c7ac0_container) == 0x10, "Struct_1414c7ac0_container layout");
@@ -539,10 +539,10 @@ namespace {
 // Struct_1414c7ac0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c7ac0_list {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long nextHead;           // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     void* unk30;                        // 30
     int unk38;                          // 38
@@ -706,7 +706,7 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
         if (cursor) {
             BSFixedString_assign_b11e0((char**)&variableName, (char**)cursor);
             BSFixedString_assign_b11e0((char**)&typeName, &((Struct_1414df610_v22_2*)cursor)->unk08);
-            valueType = cursor->unk10;
+            valueType = cursor->valueType;
         }
         unsigned hash;
         u64 linkedType = 0;
@@ -1164,9 +1164,9 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
         }
         Struct_1414e0a70_stateTbl* stateTbl = (Struct_1414e0a70_stateTbl*)slot[1];
         if (stateTbl) {
-            savedCap = stateTbl->unk0C;
+            savedCap = stateTbl->capacity;
             cap = savedCap;
-            stateTbl->unk0C = 0;
+            stateTbl->capacity = 0;
             localTable.cap = savedCap;
             unsigned int fc = stateTbl->unk10;
             stateTbl->unk10 = 0;
@@ -1174,12 +1174,12 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
             unsigned int lf = stateTbl->unk14;
             stateTbl->unk14 = 0;
             localTable.lastFree = lf;
-            void* sen = stateTbl->unk18;
-            stateTbl->unk18 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_22;
+            void* sen = stateTbl->sen;
+            stateTbl->sen = BSTScatterTableKernel_QTerminatorAddr_deadbeef_22;
             localTable.sentinel = sen;
-            savedEntries = stateTbl->unk28;
+            savedEntries = stateTbl->entries;
             entries = savedEntries;
-            stateTbl->unk28 = 0;
+            stateTbl->entries = 0;
             localTable.entries = entries;
         } else {
         missing_state:
@@ -1266,7 +1266,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
         do {
             if ((unsigned long long)cur >= limit)
                 break;
-            if (cur->unk10)
+            if (cur->nextChain)
                 found = 1;
             else
                 ++cur;
@@ -1283,7 +1283,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
             Struct_1414a1170* fnData = 0;
             if (cur) {
                 BSFixedString_assign_b11e0((char**)&fnName, (char**)cur);
-                fnData = (Struct_1414a1170*)cur->unk08;
+                fnData = (Struct_1414a1170*)cur->fnData;
             }
 
             if (BSScript_LinkerProcessor_ConvertState_guard > *tlsEpoch) {
@@ -1370,23 +1370,23 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
         skip_link:
             Struct_1414e0a70_j* nextCur = (Struct_1414e0a70_j*)cur;
             if (cur) {
-                Struct_1414e0a70_nextChain* nextChain = (Struct_1414e0a70_nextChain*)cur->unk10;
+                Struct_1414e0a70_nextChain* nextChain = (Struct_1414e0a70_nextChain*)cur->nextChain;
                 if (nextChain) {
                     if ((void*)nextChain == localTable.sentinel) {
                         unsigned int nextHash = 0;
                         BSCRC32_CRC_8Bytes(&nextHash, *(unsigned long long*)cur);
                         Struct_1414e0a70_head* head = &((Struct_1414e0a70_head*)savedEntries)[(nextHash & (savedCap - 1))];
                         if ((unsigned long long)head != (unsigned long long)cur) {
-                            for (Struct_1414e0a70_j* j = (Struct_1414e0a70_j*)head->unk10; (unsigned long long)j != (unsigned long long)cur; j = (Struct_1414e0a70_j*)j->unk10)
+                            for (Struct_1414e0a70_j* j = (Struct_1414e0a70_j*)head->sentinel; (unsigned long long)j != (unsigned long long)cur; j = (Struct_1414e0a70_j*)j->unk10)
                                 head = (Struct_1414e0a70_head*)j;
-                            *(void**)&head->unk10 = localTable.sentinel;
+                            *(void**)&head->sentinel = localTable.sentinel;
                         }
                         nextChain = (Struct_1414e0a70_nextChain*)cur;
                         nextCur = (Struct_1414e0a70_j*)((unsigned long long)cur + 0x18ULL);
                     } else {
-                        BSFixedString_assign_b11e0((char**)cur, (char**)cur->unk10);
-                        cur->unk08 = nextChain->unk08;
-                        cur->unk10 = nextChain->unk10;
+                        BSFixedString_assign_b11e0((char**)cur, (char**)cur->nextChain);
+                        cur->fnData = nextChain->unk08;
+                        cur->nextChain = nextChain->unk10;
                         if ((unsigned long long)nextChain < (unsigned long long)cur)
                             nextCur = (Struct_1414e0a70_j*)((unsigned long long)cur + 0x18ULL);
                     }
@@ -1444,7 +1444,7 @@ unsigned char BSScript__LinkerProcessor::ConvertFunction(void* aUnlinkedClass__p
     if (aUnlinkedClass->unk20) {
         char found = 0;  // src: GUESS (medium) loop exit flag
         unsigned int index = 0;  // src: GUESS (medium) loop index
-        unsigned int count = aUnlinkedClass->unk48;  // src: GUESS (medium) entry count
+        unsigned int count = aUnlinkedClass->count;  // src: GUESS (medium) entry count
         do {
             if (index >= count)
                 break;
@@ -1520,7 +1520,7 @@ void BSScript__LinkerProcessor::Destruct_1414c7ac0() {
     if (chunkList) {
         u64 entry = chunkList->unk28;  // src: GUESS (medium)
         if (entry) {
-            int count = chunkList->unk0C;  // src: GUESS (medium)
+            int count = chunkList->count;  // src: GUESS (medium)
             if (count) {
                 // release each chunk entry that still holds a sub-object
                 do {
@@ -1537,17 +1537,17 @@ void BSScript__LinkerProcessor::Destruct_1414c7ac0() {
             ((void (*)(ScrapHeap* heap, void* p))ScrapHeap_Deallocate)((ScrapHeap*)chunkList->unk20, (void*)entry);
             chunkList->unk28 = 0;
         }
-        chunkList->unk0C = 0;
+        chunkList->count = 0;
         chunkList->unk10 = 0;
         ((void (*)(ScrapHeap* heap, void* p))ScrapHeap_Deallocate)((ScrapHeap*)((Struct_1414c7ac0_chunkList_b*)chunkList)[-1].unk00, (char*)chunkList - 8);
     }
 
     // second sub-block: intrusive list rooted at container->list
-    Struct_1414c7ac0_list* list = (Struct_1414c7ac0_list*)container->unk00;  // src: GUESS (medium)
+    Struct_1414c7ac0_list* list = (Struct_1414c7ac0_list*)container->list;  // src: GUESS (medium)
     if (list) {
         u64 next;  // src: GUESS (low)
         if (list->unk38) {
-            u64* headLink = &list->unk08;  // src: GUESS (medium)
+            u64* headLink = &list->next;  // src: GUESS (medium)
             do {
                 BSFixedString_Release(list->unk30);
                 *(u64*)&list->unk30 += 8;
@@ -1570,10 +1570,10 @@ void BSScript__LinkerProcessor::Destruct_1414c7ac0() {
                 }
             } while ((list->unk38)-- != 1);
         } else {
-            next = list->unk08;
+            next = list->next;
         }
 
-        u64* sentinel = &list->unk08;  // src: GUESS (medium)
+        u64* sentinel = &list->next;  // src: GUESS (medium)
         if (next) {
             u64 nextEntry;  // src: GUESS (low)
             // drain the remaining list nodes back to the sentinel
@@ -1598,13 +1598,13 @@ void BSScript__LinkerProcessor::Destruct_1414c7ac0() {
         list->unk30 = nullptr;
 
         // third sub-block: release the singly linked head chain at list+0x20
-        if (list->unk20) {
+        if (list->nextHead) {
             u64 nextHead;  // src: GUESS (low)
             do {
-                u64 head = list->unk20;  // src: GUESS (medium)
+                u64 head = list->nextHead;  // src: GUESS (medium)
                 nextHead = ((Struct_1414c7ac0_block*)head)->unk100;
                 ((fn_2b)DeallocateFromScrapHeap)((char*)list, head);
-                list->unk20 = nextHead;
+                list->nextHead = nextHead;
             } while (nextHead);
         }
         ScrapHeapAllocator_Dtor(list);

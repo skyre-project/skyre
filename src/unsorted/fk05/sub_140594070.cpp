@@ -39,11 +39,11 @@ namespace {
 // Struct_140594070_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140594070_v3 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int code;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x1C];
     Struct_140594070_unk38_el* unk38;  // 38
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int count;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140594070_v3) == 0x50, "Struct_140594070_v3 layout");
@@ -142,7 +142,7 @@ struct FunctorGuard {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140594070(Opaque_140594070_a1* a1, ArgHolder holder /* src: GUESS (medium) */) {
     Struct_140594070_v3* payload = (Struct_140594070_v3*)holder.ptr;
-    int code = payload->unk18;
+    int code = payload->code;
     bool isHandled;
     switch (code) {
     case 0:
@@ -169,7 +169,7 @@ extern "C" bool sub_140594070(Opaque_140594070_a1* a1, ArgHolder holder /* src: 
 
     if (code == 0) {
         LocalArray arr;
-        unsigned int count = payload->unk48;
+        unsigned int count = payload->count;
         for (unsigned int i = 0; i < count; ++i) {
             Struct_140594070_entry* entry = (Struct_140594070_entry*)(payload->unk38)[(uint64_t)i].unk00;
             const char* str = (const char*)entry->unk38;

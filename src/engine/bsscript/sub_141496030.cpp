@@ -34,7 +34,7 @@ namespace {
 // Struct_141496030_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141496030_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141496030_prev) == 0x18, "Struct_141496030_prev layout");
 }
@@ -50,7 +50,7 @@ struct Struct_141496030_freeNode {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    Struct_141496030_freeNode* unk10;  // 10
+    Struct_141496030_freeNode* nextOfHead;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141496030_freeNode) == 0x18, "Struct_141496030_freeNode layout");
 }
@@ -61,7 +61,7 @@ struct Struct_141496030_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_141496030_node* unk10;  // 10
+    Struct_141496030_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141496030_node) == 0x18, "Struct_141496030_node layout");
 }
@@ -119,7 +119,7 @@ top:
                 node->unk08 = *value;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->sentinel);
         freeCount = self->free;
         freeNode = 0;
@@ -143,14 +143,14 @@ top:
             nextOfHead = (char*)head->unk10;
             BSFixedString_ctor_b1040(freeNode, key);
             freeNode->unk08 = *value;
-            *(char**)&freeNode->unk10 = nextOfHead;
+            *(char**)&freeNode->nextOfHead = nextOfHead;
             head->unk10 = freeNode;
         } else {
-            for (it = (Struct_141496030_it*)prev->unk10; (char*)it != (char*)head; it = (Struct_141496030_it*)it->unk10)
+            for (it = (Struct_141496030_it*)prev->freeNode; (char*)it != (char*)head; it = (Struct_141496030_it*)it->unk10)
                 prev = (Struct_141496030_prev*)it;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)head));
-            *(char**)&freeNode->unk10 = (char*)head->unk10;
-            prev->unk10 = (char*)freeNode;
+            *(char**)&freeNode->nextOfHead = (char*)head->unk10;
+            prev->freeNode = (char*)freeNode;
             sentinel = (Struct_141496030_freeNode*)*(char**)&self->sentinel;
             BSFixedString_ctor_b1040(head, key);
             head->unk08 = *value;

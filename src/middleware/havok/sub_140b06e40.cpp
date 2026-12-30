@@ -8,7 +8,7 @@ namespace {
 // Struct_140b06e40_mod: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b06e40_mod {
     unsigned char _pad_0[0x48];
-    unsigned char unk48;  // 48
+    unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
@@ -16,7 +16,7 @@ struct Struct_140b06e40_mod {
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
     unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkB0;                // B0
+    unsigned char resultIsDelta;                // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b06e40_mod) == 0xB1, "Struct_140b06e40_mod layout");
 }
@@ -28,7 +28,7 @@ extern "C" char DAT_1419df580[];
 extern "C" void* sub_140b06e40(hkbComputeRotationToTargetModifier* self /* src: GUESS (high) */, Struct_140b06e40_mod* mod /* name src: FO4_PDB */) {
     hkbNode_ctor((void**)self, (char*)mod);
     (*(void**)self) = hkbModifier_vftable;
-    *(unsigned char*)&self->enable = mod->unk48;
+    *(unsigned char*)&self->enable = mod->enable;
     (*(void**)self) = hkbComputeRotationToTargetModifier_vftable;
     (*(__m128*)(unsigned char*)&self->rotationOut) = *(__m128*)mod->unk50;
     (*(__m128*)(unsigned char*)&self->targetPosition) = *(__m128*)mod->unk60;
@@ -36,6 +36,6 @@ extern "C" void* sub_140b06e40(hkbComputeRotationToTargetModifier* self /* src: 
     (*(__m128*)(unsigned char*)&self->currentRotation) = *(__m128*)mod->unk80;
     (*(__m128*)(unsigned char*)&self->localAxisOfRotation) = *(__m128*)mod->unk90;
     (*(__m128*)(unsigned char*)&self->localFacingDirection) = *(__m128*)mod->unkA0;
-    *(unsigned char*)&self->resultIsDelta = mod->unkB0;
+    *(unsigned char*)&self->resultIsDelta = mod->resultIsDelta;
     return self;
 }

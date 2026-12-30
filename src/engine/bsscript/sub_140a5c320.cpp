@@ -10,7 +10,7 @@ namespace {
 // Struct_140a5c320_arg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a5c320_arg {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float firstFloat;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a5c320_arg) == 0xC, "Struct_140a5c320_arg layout");
 }
@@ -61,23 +61,23 @@ extern "C" char sub_140a5c320(NativeLatentFunction5* nativeFunc /* src: GUESS (m
     float firstFloat = 0, f1 = 0, f2 = 0;  // src: GUESS (low)
     if (argCount > 1) {
         Struct_140a5c320_arg* arg = (Struct_140a5c320_arg*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 1, frameId);  // src: GUESS (low)
-        if (norm(*(unsigned*)arg) == 4) firstFloat = arg->unk08;
+        if (norm(*(unsigned*)arg) == 4) firstFloat = arg->firstFloat;
         argCount = frame->size;
     }
     if (argCount > 2) {
         Struct_140a5c320_arg* arg = (Struct_140a5c320_arg*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 2, frameId);  // src: GUESS (low)
-        if (norm(*(unsigned*)arg) == 4) f1 = arg->unk08;
+        if (norm(*(unsigned*)arg) == 4) f1 = arg->firstFloat;
         argCount = frame->size;
     }
     if (argCount > 3) {
         Struct_140a5c320_arg* arg = (Struct_140a5c320_arg*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 3, frameId);  // src: GUESS (low)
-        if (norm(*(unsigned*)arg) == 4) f2 = arg->unk08;
+        if (norm(*(unsigned*)arg) == 4) f2 = arg->firstFloat;
         argCount = frame->size;
     }
     bool flag = false;  // src: GUESS (low)
     if (argCount > 4) {
         Struct_140a5c320_arg* arg = (Struct_140a5c320_arg*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 4, frameId);  // src: GUESS (low)
-        if (norm(*(unsigned*)arg) == 5) flag = *(unsigned long long*)&arg->unk08 != 0;
+        if (norm(*(unsigned*)arg) == 5) flag = *(unsigned long long*)&arg->firstFloat != 0;
     }
     Handler handler = (Handler)(((Struct_140a5c320_nativeFunc*)nativeFunc)->unk50);  // src: GUESS (medium) (handler slot past the known header fields)
     long long target = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(object, context);  // Variable::GetObjectOfType  // src: GUESS (low)

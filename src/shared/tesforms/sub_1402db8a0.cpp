@@ -56,7 +56,7 @@ struct Struct_1402db8a0_self {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    long long unk20;  // 20
+    long long tableBase;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402db8a0_self) == 0x28, "Struct_1402db8a0_self layout");
 }
@@ -67,7 +67,7 @@ struct Struct_1402db8a0_ctx {
     void* unk00;                        // 00
     void* unk08;                        // 08
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* scrapOwner;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402db8a0_ctx) == 0x20, "Struct_1402db8a0_ctx layout");
 }
@@ -100,7 +100,7 @@ extern "C" __int64 sub_1402db8a0(Struct_1402db8a0_self* self /* src: GUESS (medi
     unsigned __int64 endAddr = 0;  // src: GUESS (medium) table end, base + count * 16
     __int64* cur = 0;  // src: GUESS (medium) current entry cursor
     __int64* end = 0;  // src: GUESS (medium) one past last entry
-    __int64 tableBase = self->unk20;  // src: GUESS (high) table pointer at +0x20
+    __int64 tableBase = self->tableBase;  // src: GUESS (high) table pointer at +0x20
     if (tableBase) {
         endAddr = tableBase + 0x10 * self->unk04;
         char found = 0;  // src: GUESS (medium) set once a live entry is seen
@@ -125,7 +125,7 @@ extern "C" __int64 sub_1402db8a0(Struct_1402db8a0_self* self /* src: GUESS (medi
             *(char*)ctx->unk00 = 0;
             *(unsigned*)ctx->unk08 = ReleaseCachedSlotEntry(ctx->unk10, &held.p, ctx->unk00, self);
             if (*(char*)ctx->unk00) {
-                Struct_1402db8a0_scrapOwner* scrapOwner = (Struct_1402db8a0_scrapOwner*)ctx->unk18;  // src: GUESS (medium) owner of the scrap array
+                Struct_1402db8a0_scrapOwner* scrapOwner = (Struct_1402db8a0_scrapOwner*)ctx->scrapOwner;  // src: GUESS (medium) owner of the scrap array
                 ScrapFn scrapFn;  // src: GUESS (low) allocator functor for scrap insert
                 scrapFn.vf = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 scrapFn.owner = (char*)scrapOwner;

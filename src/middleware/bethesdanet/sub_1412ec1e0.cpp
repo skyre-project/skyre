@@ -31,11 +31,11 @@ static_assert(offsetof(Struct_1412ec1e0_context, data) == 0x8, "Struct_1412ec1e0
 struct Struct_1412ec1e0_fileChunk {
     unsigned char _pad_0[0x38];
     unsigned long long unk38;           // 38  // src: GUESS (confidence: low) (bytes in this chunk, added to the bytes done)
-    unsigned long long unk40;           // 40  // src: SHAPE (compared with a sentinel global and with zero)
+    unsigned long long next;           // 40  // src: SHAPE (compared with a sentinel global and with zero); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412ec1e0_fileChunk) == 0x48, "Struct_1412ec1e0_fileChunk layout");
 static_assert(offsetof(Struct_1412ec1e0_fileChunk, unk38) == 0x38, "Struct_1412ec1e0_fileChunk unk38");
-static_assert(offsetof(Struct_1412ec1e0_fileChunk, unk40) == 0x40, "Struct_1412ec1e0_fileChunk unk40");
+static_assert(offsetof(Struct_1412ec1e0_fileChunk, next) == 0x40, "Struct_1412ec1e0_fileChunk unk40");
 
 // Struct_1412ec1e0_control: the reference-count block the callback parameters hold; src: SHAPE (use count and weak count, the vtable's slot 0 disposes, slot 1 frees)
 struct Struct_1412ec1e0_control {
@@ -73,7 +73,7 @@ namespace {
 
 // True when the chunk is the last one: its next field is the sentinel and the chunk has no bytes, or its next field is null.
 __forceinline bool IsLastChunk(Struct_1412ec1e0_fileChunk* chunk) {
-    unsigned long long next = chunk->unk40;
+    unsigned long long next = chunk->next;
     if (next == kInt64_0xFFFFFFFFFFFFFFFF)
         return chunk->unk38 == 0;
     return next == 0;

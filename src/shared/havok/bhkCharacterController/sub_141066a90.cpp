@@ -45,7 +45,7 @@ namespace {
 // Struct_141066a90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141066a90_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entryOwner;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141066a90_entry) == 0x18, "Struct_141066a90_entry layout");
 }
@@ -125,7 +125,7 @@ extern "C" void sub_141066a90(BSFadeNode* self /* src: GUESS (medium) */, Opaque
     for (idx = 0; idx < rec.count; ++idx) {
         Struct_141066a90_entry* entry = (Struct_141066a90_entry*)((unsigned long long*)arrData[1])[idx];  // src: GUESS (medium)
         if (entry) {
-            hkpWorldObject* entryOwner = (hkpWorldObject*)entry->unk10;  // src: GUESS (medium)
+            hkpWorldObject* entryOwner = (hkpWorldObject*)entry->entryOwner;  // src: GUESS (medium)
             if (entryOwner) {
                 bhkNiCollisionObject* entryHolder = (bhkNiCollisionObject*)*hkpWorldObject_GetProperty_47d80(&refsB, entryOwner, 2);  // src: GUESS (medium)
                 if (entryHolder) {

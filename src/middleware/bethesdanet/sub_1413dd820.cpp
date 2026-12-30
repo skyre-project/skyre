@@ -12,7 +12,7 @@ struct Struct_1413dd820_a1 {
     void* unk168;                       // 168
     unsigned char _pad_170[0x20];
     unsigned long long unk190;          // 190
-    char* unk198;                       // 198
+    char* mgr;                       // 198  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413dd820_a1) == 0x1A0, "Struct_1413dd820_a1 layout");
 }
@@ -67,7 +67,7 @@ extern "C" void sub_1413dd820(Struct_1413dd820_a1* self /* src: GUESS (medium) *
         (*(void (**)(void*, unsigned long long))(*(char**)self + 0x28))(
             self, 0x2000000000015ULL);
 
-        Struct_1412dd9e0* mgr = (Struct_1412dd9e0*)self->unk198;
+        Struct_1412dd9e0* mgr = (Struct_1412dd9e0*)self->mgr;
         if (mgr) {
             void* cs1 = &mgr->unk10;
             lock_cs(cs1);

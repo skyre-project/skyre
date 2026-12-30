@@ -21,7 +21,7 @@ namespace {
 // Struct_1410ee110_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ee110_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* body;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
     unsigned char unk40;  // 40
     unsigned char _pad_41[0xF];
@@ -31,7 +31,7 @@ struct Struct_1410ee110_self {
     unsigned char _pad_61[0xF];
     float unk70;                        // 70
     float unk74;                        // 74
-    float unk78;                        // 78
+    float angle;                        // 78  src: GUESS (low)
     char unk7C;                         // 7C
     unsigned char _pad_7D[0x3];
 };
@@ -70,7 +70,7 @@ extern "C" void sub_1410ee110(Struct_1410ee110_self* self, hkStepInfo* stepInfo)
     __m128 axisStore;  // rsp+0x20
     __m128 out;  // rsp+0x30
 
-    Struct_1410ee110_body* body = (Struct_1410ee110_body*)self->unk30;
+    Struct_1410ee110_body* body = (Struct_1410ee110_body*)self->body;
     __m128 fwd = _mm_loadu_ps((float*)&self->unk50);
     __m128 q = _mm_loadu_ps((float*)&body->unk1E0);
     __m128 w = _mm_shuffle_ps(q, q, 0xFF);
@@ -116,7 +116,7 @@ extern "C" void sub_1410ee110(Struct_1410ee110_self* self, hkStepInfo* stepInfo)
     } else if (!(cosA > 0.0f)) {
         angle = *(float*)kFloat_3p141593;
     }
-    self->unk78 = angle;
+    self->angle = angle;
 
     out = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(flat, flat, 0xD2), _mm_shuffle_ps(fwdWs, fwdWs, 0xC9)),
                      _mm_mul_ps(_mm_shuffle_ps(flat, flat, 0xC9), _mm_shuffle_ps(fwdWs, fwdWs, 0xD2)));
@@ -128,7 +128,7 @@ extern "C" void sub_1410ee110(Struct_1410ee110_self* self, hkStepInfo* stepInfo)
     unsigned sc = ((unsigned*)&out)[ic] >> 31;
     if (((sa ^ sc) & 1) != 0) {
         angle = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(angle), sign));
-        self->unk78 = angle;
+        self->angle = angle;
     }
 
     float dt = stepInfo->invDeltaTime;

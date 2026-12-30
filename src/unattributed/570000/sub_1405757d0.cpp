@@ -5,17 +5,17 @@ namespace {
 // Struct_1405757d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405757d0_self {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* ownedChild;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405757d0_self) == 0x40, "Struct_1405757d0_self layout");
 }
 extern "C" long long sub_1405757d0(Struct_1405757d0_self* self) {
-    void* ownedChild = self->unk38;  // src: GUESS (medium) object held at +0x38
+    void* ownedChild = self->ownedChild;  // src: GUESS (medium) object held at +0x38
     long long vfuncResult = 0;  // src: GUESS (medium) return value of the virtual call
     if (ownedChild) {
         // Vtable slot 0x20 is called with a flag saying the child is not self.
         vfuncResult = (*(long long (**)(void*, bool))(*(char**)ownedChild + 0x20))(ownedChild, ownedChild != self);
-        self->unk38 = 0;
+        self->ownedChild = 0;
     }
     return vfuncResult;  // src: GUESS (low)
 }

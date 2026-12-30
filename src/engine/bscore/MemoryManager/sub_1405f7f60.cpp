@@ -20,7 +20,7 @@ namespace {
 struct Struct_1405f7f60_cur {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_1405f7f60_cur* unk10;  // 10
+    Struct_1405f7f60_cur* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f7f60_cur) == 0x18, "Struct_1405f7f60_cur layout");
 }
@@ -32,7 +32,7 @@ extern "C" unsigned char sub_1405f7f60(Struct_1405f7f60_self* self, int key /* s
     Struct_1405f7f60_cur* cur = (Struct_1405f7f60_cur*)self->unk00;  // src: GUESS (medium)
     if (cur) {
         while (*(int*)cur->unk00 != key) {
-            cur = cur->unk10;
+            cur = cur->next;
             if (!cur)
                 goto notfound;
         }

@@ -37,7 +37,7 @@ namespace {
 // Struct_140b0db30_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0db30_p0 {
     unsigned char _pad_0[0x50];
-    long long unk50;  // 50
+    long long charSetup;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b0db30_p0) == 0x58, "Struct_140b0db30_p0 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140b0db30_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0db30_p1 {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long skelRef;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b0db30_p1) == 0x48, "Struct_140b0db30_p1 layout");
 }
@@ -86,8 +86,8 @@ extern "C" void sub_140b0db30(__m128* self, void** context /* src: GUESS (medium
     __m128 splatScalar = _mm_shuffle_ps(rotQuat, rotQuat, 0xFF);
 
     Struct_140b0db30_p0* charRoot = (Struct_140b0db30_p0*)*context;
-    Struct_140b0db30_p1* charSetup = (Struct_140b0db30_p1*)charRoot->unk50;
-    Struct_140b0db30_p2* skelRef = (Struct_140b0db30_p2*)charSetup->unk40;
+    Struct_140b0db30_p1* charSetup = (Struct_140b0db30_p1*)charRoot->charSetup;
+    Struct_140b0db30_p2* skelRef = (Struct_140b0db30_p2*)charSetup->skelRef;
     __m128 upAxis = *(__m128*)&skelRef->unk30[0];
 
     __m128 rotationProducts = _mm_mul_ps(rotQuat, upAxis);

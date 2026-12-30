@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140822070_slot) == 0x10, "Struct_140822070_slot layo
 namespace {
 // Struct_140822070_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140822070_refPtr {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140822070_refPtr) == 0x8, "Struct_140822070_refPtr layout");
 }
@@ -78,7 +78,7 @@ extern "C" unsigned sub_140822070(clib::BSTArray<void>* arr /* src: GUESS (mediu
         Functor allocFunctor((char*)arr);  // src: GUESS (medium) allocator functor passed to the find helper
         idx = BSTArrayBase_AddUninitialized(&arr->size, &allocFunctor, arr->capacity, 12);
         if (idx != 0xffffffffu) {
-            TESObjectREFR* cachedRef = (TESObjectREFR*)(refPtr->unk00);  // src: GUESS (low)
+            TESObjectREFR* cachedRef = (TESObjectREFR*)(refPtr->ref);  // src: GUESS (low)
             RefGuard refGuard((char*)cachedRef);  // src: GUESS (medium) keeps cachedRef alive for this block
             Struct_140822070_slot* slot = (Struct_140822070_slot*)((Struct_140822070_data_el*)arr->data)[(size_t)idx].unk00;  // src: GUESS (medium)
             slot->unk00 = 0;
@@ -101,6 +101,6 @@ extern "C" unsigned sub_140822070(clib::BSTArray<void>* arr /* src: GUESS (mediu
             ((Struct_140822070_slot_2*)slot)->unk04 = id;
         }
     }
-    RelRef(refPtr->unk00);
+    RelRef(refPtr->ref);
     return idx;
 }

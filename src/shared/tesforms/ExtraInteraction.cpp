@@ -24,7 +24,7 @@ struct Opaque_14018c280_p;
 namespace {
 // Struct_14018c280_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018c280_ref {
-    void* unk00;  // 00
+    void* interaction;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018c280_ref) == 0x8, "Struct_14018c280_ref layout");
 }
@@ -86,9 +86,9 @@ ExtraInteraction* ExtraInteraction::Construct_14018c280(void* ref__p) {
     Struct_14018c280_ref* ref = (Struct_14018c280_ref*)ref__p;
     this->next = nullptr;
     *(void**)this = vtbl_1417ed5f0;
-    *(void**)&this->interaction = ref->unk00;
+    *(void**)&this->interaction = ref->interaction;
     _ReadWriteBarrier();
-    Opaque_14018c280_p* p = (Opaque_14018c280_p*)ref->unk00;
+    Opaque_14018c280_p* p = (Opaque_14018c280_p*)ref->interaction;
     if (p) {
         _InterlockedIncrement((volatile long*)((Struct_14018c280_p*)p)->unk08);
     }

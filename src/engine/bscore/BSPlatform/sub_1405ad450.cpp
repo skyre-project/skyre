@@ -19,12 +19,12 @@ namespace {
 struct Struct_1405ad450_entry {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* description;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned long long unk28;           // 28
-    void* unk30;                        // 30
+    void* label;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ad450_entry) == 0x38, "Struct_1405ad450_entry layout");
 }
@@ -104,18 +104,18 @@ extern "C" void sub_1405ad450(Opaque_1405ad450_a1* a1, int mode /* src: GUESS (m
             recName = 0;
             recNameLen = 0;
             const char* name = str_Empty_19;  // src: GUESS (medium)
-            if (entry->unk08)
-                name = (const char*)entry->unk08;
+            if (entry->name)
+                name = (const char*)entry->name;
             BSString_Set_0d710(&recNameStr, name, 0);
             recDesc = 0;
             recDescLen = 0;
             const char* desc = str_Empty_19;  // src: GUESS (medium)
-            if (entry->unk18)
-                desc = (const char*)entry->unk18;
+            if (entry->description)
+                desc = (const char*)entry->description;
             BSString_Set_0d710(&recDescStr, desc, 0);
             const char* label = str_Empty_19;  // src: GUESS (low)
-            if (entry->unk30)
-                label = (const char*)entry->unk30;
+            if (entry->label)
+                label = (const char*)entry->label;
             sub_141275e80(table, &rec, entry->unk28, label);
         }
         sub_1405f5e20(g_pRequester, 0xdb, table);

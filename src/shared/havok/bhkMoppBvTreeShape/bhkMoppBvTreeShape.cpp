@@ -132,7 +132,7 @@ namespace {
 // Struct_1410b2af0_subobject: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b2af0_subobject {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* refObject;                        // 10  src: GUESS (low)
     float unk18;                        // 18
     unsigned char _pad_1C[0x4];
 };
@@ -156,7 +156,7 @@ struct Struct_1410b2d60_scaledShape {
     void* unk00;                        // 00
     unsigned short unk08;               // 08
     unsigned char _pad_A[0x66];
-    void* unk70;  // 70
+    void* moppCode;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b2d60_scaledShape) == 0x78, "Struct_1410b2d60_scaledShape layout");
 }
@@ -165,9 +165,9 @@ namespace {
 // Struct_1410b2d60_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b2d60_rec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    float unk18;                        // 18
+    void* ownerNode;                        // 08  src: GUESS (low)
+    void* moppCode;                        // 10  src: GUESS (low)
+    float scale;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410b2d60_rec) == 0x20, "Struct_1410b2d60_rec layout");
@@ -494,7 +494,7 @@ long long bhkMoppBvTreeShape::CopyMembers(bhkMoppBvTreeShape* destShape /* src: 
     char scratch;  // src: GUESS (low) out-param for the vtable call
     // Slot 0x2F returns a subobject; the caller scales its cached float by other->0x68.
     Struct_1410b2af0_subobject* subobject = (Struct_1410b2af0_subobject*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
-    Opaque_1410b2af0_refObject* refObject = (Opaque_1410b2af0_refObject*)subobject->unk10;  // src: GUESS (medium) hkRefPtr at +0x10
+    Opaque_1410b2af0_refObject* refObject = (Opaque_1410b2af0_refObject*)subobject->refObject;  // src: GUESS (medium) hkRefPtr at +0x10
     subobject->unk18 = ((Struct_1410b2af0_other*)other)->unk68 * subobject->unk18;
     if (refObject)
         hkReferencedObject_AddReference((char*)refObject);
@@ -571,17 +571,17 @@ long long bhkMoppBvTreeShape::Init(void* input /* src: GUESS (medium) */) {
     TagScope_1410b2d60 tag;  // src: GUESS (low)
     Struct_1410b2d60_rec* rec = (Struct_1410b2d60_rec*)input;  // src: GUESS (medium)
     RefObj* ownedRef = 0;  // src: GUESS (medium) [retyped ownedRef -> RefObj: GUESS (confidence: medium), read off the code]
-    hkpMoppCode* moppCode = (hkpMoppCode*)rec->unk10;  // src: GUESS (medium)
+    hkpMoppCode* moppCode = (hkpMoppCode*)rec->moppCode;  // src: GUESS (medium)
     if (!moppCode) {
         char buf[48];  // src: GUESS (low)
         hkpMoppCompilerInput_ctor(buf);
-        Struct_1410b2d60_owner* owner = (Struct_1410b2d60_owner*)rec->unk08;  // src: GUESS (medium)
+        Struct_1410b2d60_owner* owner = (Struct_1410b2d60_owner*)rec->ownerNode;  // src: GUESS (medium)
         char* ctx = owner ? (char*)&owner->unk20 : 0;  // src: GUESS (low)
         ownedRef = (RefObj*)hkpMoppUtility_buildCode(ctx, buf, 0);
-        moppCode = (hkpMoppCode*)rec->unk10;
+        moppCode = (hkpMoppCode*)rec->moppCode;
         if (!moppCode) moppCode = (hkpMoppCode*)ownedRef;
     }
-    float scale = rec->unk18;  // src: GUESS (medium)
+    float scale = rec->scale;  // src: GUESS (medium)
     float invScale = 1.0f / scale;  // src: GUESS (medium)
     __m128 scaleVec = _mm_set_ss(scale);  // src: GUESS (low)
     __m128 invScaleVec = _mm_set_ss(invScale);  // src: GUESS (low)
@@ -607,12 +607,12 @@ long long bhkMoppBvTreeShape::Init(void* input /* src: GUESS (medium) */) {
     hkMemoryAllocator* alloc2 = tls2->heap;  // src: GUESS (medium)
     Struct_1410b2d60_scaledShape* scaledShape = (Struct_1410b2d60_scaledShape*)alloc2->blockAlloc(0x80u);  // src: GUESS (medium)
     scaledShape->unk08 = 0x80;
-    hkpMoppBvTreeShape_ctor_41320(scaledShape, rec->unk08, codeBuf);
+    hkpMoppBvTreeShape_ctor_41320(scaledShape, rec->ownerNode, codeBuf);
     scaledShape->unk00 = hkScaledMoppBvTreeShape_vftable;
-    scaledShape->unk70 = moppCode;
+    scaledShape->moppCode = moppCode;
     if (moppCode) moppCode->AddReference();
 
-    hkpShape* ownerNode = (hkpShape*)rec->unk08;  // src: GUESS (medium)
+    hkpShape* ownerNode = (hkpShape*)rec->ownerNode;  // src: GUESS (medium)
     if (ownerNode && (int)ownerNode->type == 0x10 && ((Struct_1410b2670_body*)ownerNode)->unk44 == 6) {
         hkpMeshWeldingUtility_computeWeldingInfo((hkpTriSampledHeightFieldCollection*)ownerNode, (hkpTriSampledHeightFieldBvTreeShape*)scaledShape, 0, true, false);
         Struct_141068740* rigidBody = (Struct_141068740*)ownerNode->userData;  // src: GUESS (low)

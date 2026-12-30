@@ -9,7 +9,7 @@ namespace {
 // Struct_1405ec390_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ec390_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1405ec390_list) == 0x18, "Struct_1405ec390_list layout");
@@ -29,9 +29,9 @@ extern "C" void sub_1405ec390(Struct_1405ec390_list* list /* src: GUESS (medium)
                 operator_delete_sized(node, 0x48);
             }
             // list->tail: detach and free the next node in the chain
-            LinkedNodeListEntry* next = (LinkedNodeListEntry*)list->unk08;  // src: GUESS (medium)
+            LinkedNodeListEntry* next = (LinkedNodeListEntry*)list->next;  // src: GUESS (medium)
             if (next) {
-                list->unk08 = next->next;
+                list->next = next->next;
                 list->unk00 = next->unk00;
                 next->next = 0;
                 sub_1403f0b00(next, 0, 0);

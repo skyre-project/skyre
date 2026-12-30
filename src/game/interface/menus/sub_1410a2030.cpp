@@ -7,7 +7,7 @@ namespace {
 // Struct_1410a2030_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a2030_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short overrideIndex;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410a2030_self) == 0x10, "Struct_1410a2030_self layout");
@@ -19,7 +19,7 @@ extern "C" long long sub_1410a2030(Struct_1410a2030_self* self /* src: GUESS (me
     unsigned int overrideIndex;  // src: GUESS (medium)
     char* handler;  // src: GUESS (medium)
     try {
-        overrideIndex = self->unk08;
+        overrideIndex = self->overrideIndex;
         // Per-thread context at TLS slot; its +0x58 field holds the dispatch handler.
         handler = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
         if ((unsigned short)overrideIndex != 0xFFFF)

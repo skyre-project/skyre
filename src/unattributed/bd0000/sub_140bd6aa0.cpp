@@ -11,7 +11,7 @@ struct Struct_140bd6aa0_keyMap {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* buckets;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd6aa0_keyMap) == 0xA0, "Struct_140bd6aa0_keyMap layout");
 }
@@ -33,7 +33,7 @@ struct Struct_140bd6aa0_node {
     unsigned long long unk00;           // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd6aa0_node) == 0x18, "Struct_140bd6aa0_node layout");
 }
@@ -47,17 +47,17 @@ extern "C" char sub_140bd6aa0(Struct_140bd6aa0_self* self /* src: GUESS (medium)
     Struct_140bd6aa0_keyMap* keyMap = (Struct_140bd6aa0_keyMap*)self->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
-    char* buckets = (char*)keyMap->unk98;  // src: GUESS (medium)
+    char* buckets = (char*)keyMap->buckets;  // src: GUESS (medium)
     if (!buckets)
         return 0;
     // bucket index is the CRC masked by (count - 1)
     unsigned long long bucketIdx = (unsigned long long)(unsigned)(keyMap->unk7C - 1) & (unsigned long long)hash;  // src: GUESS (medium)
     Struct_140bd6aa0_node* node = (Struct_140bd6aa0_node*)(buckets + (bucketIdx * 3) * 8);  // src: GUESS (medium)
-    if (!node->unk10)
+    if (!node->next)
         return 0;
     // walk the collision chain until the key matches or the chain sentinel is reached
     while (node->unk00 != *key) {
-        node = (Struct_140bd6aa0_node*)node->unk10;
+        node = (Struct_140bd6aa0_node*)node->next;
         if ((char*)node == (char*)keyMap->unk88)
             return 0;
     }

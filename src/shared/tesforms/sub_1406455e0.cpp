@@ -6,9 +6,9 @@ namespace {
 // Struct_1406455e0_other: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406455e0_other {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* otherList;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int otherCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1406455e0_other) == 0x40, "Struct_1406455e0_other layout");
@@ -18,9 +18,9 @@ namespace {
 // Struct_1406455e0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406455e0_owner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* ownerList;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1406455e0_owner) == 0x28, "Struct_1406455e0_owner layout");
@@ -31,13 +31,13 @@ extern "C" void sub_1406455e0(Struct_1406455e0_owner* ownerp /* src: GUESS (medi
     Struct_1406455e0_owner* owner = ownerp;  // src: GUESS (medium)
     Struct_1406455e0_other* other = otherp;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
-    unsigned count = owner->unk20;  // src: GUESS (medium)
+    unsigned count = owner->count;  // src: GUESS (medium)
     unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
     if (count) {
         while (foundIdx == 0xFFFFFFFF) {
             foundIdx = i;
             u64 idx = i++;  // src: GUESS (medium)
-            if (((void**)owner->unk10)[idx] != other)
+            if (((void**)owner->ownerList)[idx] != other)
                 foundIdx = 0xFFFFFFFF;
             if (i >= count) {
                 if (foundIdx == 0xFFFFFFFF)
@@ -45,16 +45,16 @@ extern "C" void sub_1406455e0(Struct_1406455e0_owner* ownerp /* src: GUESS (medi
                 break;
             }
         }
-        char* ownerList = (char*)owner->unk10;  // src: GUESS (medium)
+        char* ownerList = (char*)owner->ownerList;  // src: GUESS (medium)
         if (count == 1) {
             if (ownerList)
-                owner->unk20 = 0;
+                owner->count = 0;
         } else {
-            BSTArrayBase_MoveItems(&owner->unk20, ownerList, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
-            --owner->unk20;
+            BSTArrayBase_MoveItems(&owner->count, ownerList, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
+            --owner->count;
         }
 
-        unsigned otherCount = other->unk38;  // src: GUESS (medium)
+        unsigned otherCount = other->otherCount;  // src: GUESS (medium)
         unsigned j = 0;  // src: GUESS (medium)
         unsigned foundIdx2 = 0xFFFFFFFF;  // src: GUESS (medium)
         while (j < otherCount) {
@@ -62,16 +62,16 @@ extern "C" void sub_1406455e0(Struct_1406455e0_owner* ownerp /* src: GUESS (medi
                 break;
             foundIdx2 = j;
             u64 idx2 = j++;  // src: GUESS (medium)
-            if (((void**)other->unk28)[idx2] != owner)
+            if (((void**)other->otherList)[idx2] != owner)
                 foundIdx2 = 0xFFFFFFFF;
         }
-        char* otherList = (char*)other->unk28;  // src: GUESS (medium)
+        char* otherList = (char*)other->otherList;  // src: GUESS (medium)
         if (otherCount == 1) {
             if (otherList)
-                other->unk38 = 0;
+                other->otherCount = 0;
         } else {
-            BSTArrayBase_MoveItems(&other->unk38, otherList, foundIdx2, foundIdx2 + 1, otherCount - foundIdx2 - 1, 8);
-            --other->unk38;
+            BSTArrayBase_MoveItems(&other->otherCount, otherList, foundIdx2, foundIdx2 + 1, otherCount - foundIdx2 - 1, 8);
+            --other->otherCount;
         }
     }
 }

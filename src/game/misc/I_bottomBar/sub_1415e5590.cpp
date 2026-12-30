@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1415e5590_entry) == 0x68, "Struct_1415e5590_entry la
 namespace {
 // Struct_1415e5590_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e5590_child {
-    void* unk00;  // 00
+    void* childObj;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e5590_child) == 0x8, "Struct_1415e5590_child layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1415e5590_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e5590_self {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* childArr;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
     unsigned int unk88;  // 88
     unsigned char _pad_8C[0x4];
@@ -42,7 +42,7 @@ extern "C" void sub_1415e5590(Struct_1415e5590_self* self /* src: GUESS (medium)
     unsigned int arrIdx = 0;  // src: GUESS (medium)
     if (self->unk88 == 0) return;
     for (;;) {
-        char* childArr = (char*)self->unk78;  // src: GUESS (medium)
+        char* childArr = (char*)self->childArr;  // src: GUESS (medium)
         size_t byteOff = (size_t)arrIdx * 8;  // src: GUESS (medium)
         Struct_1415e5590_entry* entry = (Struct_1415e5590_entry*)*(char**)(childArr + byteOff);  // src: GUESS (medium)
         unsigned int childCount = ((int64_t)entry->unk60 - (int64_t)entry->unk58) >> 3;  // src: GUESS (medium)
@@ -51,7 +51,7 @@ extern "C" void sub_1415e5590(Struct_1415e5590_self* self /* src: GUESS (medium)
             for (;;) {
                 Struct_1415e5590_child* child = (Struct_1415e5590_child*)(*(char* (**)(void*, unsigned int))(*(char**)entry + 0xE0))(entry, childIdx);  // src: GUESS (medium)
                 if (child) {
-                    UI_Button3* childObj = (UI_Button3*)(child->unk00);  // src: GUESS (medium)
+                    UI_Button3* childObj = (UI_Button3*)(child->childObj);  // src: GUESS (medium)
                     if (childObj) {
                         if (childObj->unk50 == 1) {
                             UI_Text3* nameObj = childObj->unk68;  // src: GUESS (low)
@@ -71,7 +71,7 @@ extern "C" void sub_1415e5590(Struct_1415e5590_self* self /* src: GUESS (medium)
                         }
                     }
                 }
-                childArr = (char*)self->unk78;
+                childArr = (char*)self->childArr;
                 entry = (Struct_1415e5590_entry*)*(char**)(childArr + byteOff);
                 childCount = ((int64_t)entry->unk60 - (int64_t)entry->unk58) >> 3;
                 ++childIdx;

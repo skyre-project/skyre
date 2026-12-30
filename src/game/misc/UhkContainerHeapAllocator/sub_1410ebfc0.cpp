@@ -21,7 +21,7 @@ namespace {
 // Struct_1410ebfc0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ebfc0_prev {
     unsigned char _pad_0[0xE10];
-    long long unkE10;  // E10
+    long long next;  // E10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ebfc0_prev) == 0xE18, "Struct_1410ebfc0_prev layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1410ebfc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ebfc0_node {
     unsigned char _pad_0[0xE08];
-    void* unkE08;                       // E08
+    void* prev;                       // E08  src: GUESS (low)
     void* unkE10;                       // E10
 };
 static_assert(sizeof(Struct_1410ebfc0_node) == 0xE18, "Struct_1410ebfc0_node layout");
@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1410ebfc0_node) == 0xE18, "Struct_1410ebfc0_node lay
 namespace {
 // Struct_1410ebfc0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ebfc0_list {
-    long long unk00;                    // 00
+    long long next;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -48,22 +48,22 @@ static_assert(sizeof(Struct_1410ebfc0_list) == 0x18, "Struct_1410ebfc0_list layo
 }
 extern "C" char DAT_1420bce08[];
 extern "C" long long sub_1410ebfc0(Struct_1410ebfc0_list* list /* src: GUESS (medium) */) {
-    if (list->unk00) {
+    if (list->next) {
         do {
-            Struct_1410ebfc0_node* node = (Struct_1410ebfc0_node*)list->unk00;  // src: GUESS (medium)
-            Struct_1410ebfc0_prev* prev = (Struct_1410ebfc0_prev*)node->unkE08;  // src: GUESS (medium)
+            Struct_1410ebfc0_node* node = (Struct_1410ebfc0_node*)list->next;  // src: GUESS (medium)
+            Struct_1410ebfc0_prev* prev = (Struct_1410ebfc0_prev*)node->prev;  // src: GUESS (medium)
             long long next = (long long)node->unkE10;  // src: GUESS (medium)
             // unlink node from the list: fix predecessor or list head
             if (prev)
-                prev->unkE10 = next;
+                prev->next = next;
             else
-                list->unk00 = next;
+                list->next = next;
             Struct_1410ebfc0_next* nextNode = (Struct_1410ebfc0_next*)node->unkE10;  // src: GUESS (medium)
             if (nextNode)
-                *(long long*)&nextNode->unkE08 = (long long)node->unkE08;
+                *(long long*)&nextNode->unkE08 = (long long)node->prev;
             // free the node through the allocator's vtable slot 2 (size 0xE20)
             ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->blockFree)(hkContainerHeapAllocator_s_alloc, node, 0xE20);
-        } while (list->unk00);
+        } while (list->next);
         list->unk08 = 0;
         list->unk10 = 0;
         return 0;

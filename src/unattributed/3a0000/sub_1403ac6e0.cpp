@@ -36,7 +36,7 @@ namespace {
 struct Struct_1403ac6e0_self {
     Struct_1403ac6e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    unsigned int unk20;  // 20
+    unsigned int processed;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     void* unk28;  // 28
     unsigned char _pad_30[0x8];
@@ -99,12 +99,12 @@ LABEL_16:
         result = self->unk38;
         if ((unsigned int)result) {
             result = (unsigned int)(result - 1);
-            self->unk20 = result;
+            self->processed = result;
         } else {
-            self->unk20 = 0;
+            self->processed = 0;
         }
     } else {
-        self->unk20 = processed;
+        self->processed = processed;
     }
     return result;  // src: GUESS (low)
 }

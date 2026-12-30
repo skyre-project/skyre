@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140ddc6a0_unkF0) == 0x500, "Struct_140ddc6a0_unkF0 l
 namespace {
 // Struct_140ddc6a0_sSf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddc6a0_sSf {
-    char* unk00;  // 00
+    char* sSfStr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140ddc6a0_sSf) == 0x18, "Struct_140ddc6a0_sSf layout
 namespace {
 // Struct_140ddc6a0_sWin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddc6a0_sWin {
-    char* unk00;  // 00
+    char* sWinStr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -183,7 +183,7 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
 
     mgr = ((Struct_140ddc6a0_unkF0*)ctx->unkF0)->unk4F8;
     Struct_140ddc6a0_sSf* sSf = (Struct_140ddc6a0_sSf*)GASStringManager_CreateConstStringNode(mgr, "Scaleform Windows", 0x11, 0);
-    const char* sSfStr = sSf->unk00;
+    const char* sSfStr = sSf->sSfStr;
     ++sSf->unk10;
     unsigned long long gstrSf;
     GString_ctor_fc860((void**)&gstrSf, sSfStr);
@@ -243,7 +243,7 @@ extern "C" void** sub_140ddc6a0(void** out, Struct_140ddcc60* ctx) {
     GString_Clear(&temp);
     mgr = ((Struct_140ddc6a0_unkF0*)ctx->unkF0)->unk4F8;
     Struct_140ddc6a0_sWin* sWin = (Struct_140ddc6a0_sWin*)GASStringManager_CreateConstStringNode(mgr, "Windows", 7, 0);
-    const char* sWinStr = sWin->unk00;
+    const char* sWinStr = sWin->sWinStr;
     ++sWin->unk10;
     unsigned long long gstrWin;
     GString_ctor_fc860((void**)&gstrWin, sWinStr);

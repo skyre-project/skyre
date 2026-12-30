@@ -24,9 +24,9 @@ namespace {
 // Struct_140941680_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140941680_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char type;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0x19D];
-    unsigned int unk1B8;  // 1B8
+    unsigned int mask;  // 1B8  src: GUESS (low)
     unsigned char _pad_1BC[0x4];
 };
 static_assert(sizeof(Struct_140941680_form) == 0x1C0, "Struct_140941680_form layout");
@@ -96,10 +96,10 @@ extern "C" void sub_140941680(char* slotTable /* src: GUESS (medium) */, void** 
     if (!entryRef)
         return;
     Struct_140941680_form* form = (Struct_140941680_form*)*entryRef;
-    unsigned char type = form->unk1A;
+    unsigned char type = form->type;
 
     if (type == 0x1a) {
-        unsigned mask = form->unk1B8;
+        unsigned mask = form->mask;
         bool worn;
         float r;
         if (!skipWorn && ItemChange_GetWorn((char*)entryRef)) {

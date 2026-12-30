@@ -71,7 +71,7 @@ struct Struct_141582c10_entry {
     unsigned char unk90[0xB8];          // 90  src: SHAPE (embedded object: address only)
     int unk148;                         // 148
     unsigned char _pad_14C[0x14];
-    int unk160;  // 160
+    int countB;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141582c10_entry) == 0x164, "Struct_141582c10_entry layout");
 }
@@ -257,7 +257,7 @@ void ImageSpaceEffectGetHit::Setup(ImageSpaceManager* mgr__p /* src: GUESS (medi
     char* list = ((Struct_141582c10_data*)mgr->effects.data)->unk140;  // src: GUESS (low)
     Struct_141582c10_entry* entry = (Struct_141582c10_entry*)(list - 0x90);  // src: GUESS (low)
     if (!list) entry = 0;
-    int countB = entry->unk160;  // src: GUESS (low)
+    int countB = entry->countB;  // src: GUESS (low)
     int countA = entry->unk148 - 1;  // src: GUESS (low)
     {
         TagScope tag(0x21);  // src: GUESS (low) allocation tag for the index arrays

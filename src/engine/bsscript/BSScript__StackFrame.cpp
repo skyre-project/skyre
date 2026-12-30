@@ -188,7 +188,7 @@ namespace {
 // Struct_14149cf60_v37: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149cf60_v37 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int parentMode;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     void* unk20;  // 20
     unsigned char _pad_28[0x28];
@@ -245,7 +245,7 @@ struct Struct_14149d500_st {
     unsigned char _pad_0[0x18];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    char* unk20;  // 20
+    char* pages;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14149d500_st) == 0x28, "Struct_14149d500_st layout");
 }
@@ -822,7 +822,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
             if (isFrameFound)
                 break;
             uintptr_t tableBase = (uintptr_t)&frameTable->unk20;
-            if (frameTable->unk18 >= 0)
+            if (frameTable->parentMode >= 0)
                 tableBase = (uintptr_t)frameTable->unk20;
             unsigned int* blockHeader = *(unsigned int**)(tableBase + 0x10ULL * tableIndex);
             isFrameFound = (uintptr_t)frame >= (uintptr_t)(blockHeader + 1) && (uintptr_t)frame < (uintptr_t)blockHeader + *blockHeader + 4;
@@ -842,7 +842,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
             bool need_search = true;
             if (tableIndex < parentCount) {
                 uintptr_t parentBase = (uintptr_t)&parentTable->unk20;
-                if (parentTable->unk18 >= 0)
+                if (parentTable->parentMode >= 0)
                     parentBase = (uintptr_t)parentTable->unk20;
                 unsigned int* parentHeader = *(unsigned int**)(parentBase + 0x10ULL * tableIndex);
                 if ((uintptr_t)frame >= (uintptr_t)(parentHeader + 1) && (uintptr_t)frame < (uintptr_t)parentHeader + *parentHeader + 4) {
@@ -857,7 +857,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
                         if (isParentFound)
                             break;
                         uintptr_t searchBase = (uintptr_t)&parentTable->unk20;
-                        if (parentTable->unk18 >= 0)
+                        if (parentTable->parentMode >= 0)
                             searchBase = (uintptr_t)parentTable->unk20;
                         unsigned int* searchHeader = *(unsigned int**)(searchBase + 0x10ULL * blockIndex);
                         isParentFound = (uintptr_t)frame >= (uintptr_t)(searchHeader + 1) && (uintptr_t)frame < (uintptr_t)searchHeader + *searchHeader + 4;
@@ -869,7 +869,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
                 }
             }
 
-            int parentMode = parentTable->unk18;
+            int parentMode = parentTable->parentMode;
             uintptr_t* parentSlots = (uintptr_t*)&parentTable->unk20;
             uintptr_t parentData = (uintptr_t)&parentTable->unk20;
             if (parentMode >= 0)
@@ -1236,9 +1236,9 @@ after_type:
                 unsigned int ph = pageHint;
                 unsigned int off = 0;
                 ((__int64 (*)(char* a1, unsigned __int64 a2, int a3, unsigned int* a4, unsigned int* a5))BSScript_Stack_CalculateVariablePosition)((char*)st, (unsigned long long)frame, i, &ph, &off);
-                char* pages = (char*)&st->unk20;
+                char* pages = (char*)&st->pages;
                 if (st->unk18 >= 0)
-                    pages = st->unk20;
+                    pages = st->pages;
                 char* page = *(char**)(pages + 0x10ULL * ph);
                 ((void (*)(unsigned long long* dst, unsigned long long* src))BSScript_Variable_Assign)((unsigned long long*)(page + off + 4), (unsigned long long*)&v);
                 BSScript_Variable_Cleanup(&v);
@@ -1263,9 +1263,9 @@ after_type:
                 unsigned int ph = pageHint;
                 unsigned int off = 0;
                 ((__int64 (*)(char* a1, unsigned __int64 a2, int a3, unsigned int* a4, unsigned int* a5))BSScript_Stack_CalculateVariablePosition)((char*)st, (unsigned long long)frame, idx, &ph, &off);
-                char* pages = (char*)&st->unk20;
+                char* pages = (char*)&st->pages;
                 if (st->unk18 >= 0)
-                    pages = st->unk20;
+                    pages = st->pages;
                 char* page = *(char**)(pages + 0x10ULL * ph);
                 u64* dstVar = (u64*)(page + off + 4);
                 varsMatch = (readVar.a == *dstVar);

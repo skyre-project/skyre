@@ -117,7 +117,7 @@ namespace {
 struct Struct_1401fb910_node {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fb910_node) == 0x18, "Struct_1401fb910_node layout");
 }
@@ -153,7 +153,7 @@ namespace {
 struct Struct_1401fba60_cursor {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fba60_cursor) == 0x18, "Struct_1401fba60_cursor layout");
 }
@@ -334,14 +334,14 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
             if (buckets != 0) {
                 unsigned long long bucketIndex = (((Struct_1401fb790*)this)->unk0C - 1u) & (unsigned int)hashValue;  // src: GUESS (medium)
                 Struct_1401fb910_node* node = &((Struct_1401fb910_node*)buckets)[bucketIndex];  // src: GUESS (medium)
-                if (node->unk10 != 0) {
+                if (node->next != 0) {
                     do {
                         if ((void*)node->unk00 == entry) {
                             entry = (Struct_1401fb910_entry*)node->unk08;
                             found = true;
                             break;
                         }
-                        node = (Struct_1401fb910_node*)node->unk10;
+                        node = (Struct_1401fb910_node*)node->next;
                     } while ((long long*)node != (long long*)((Struct_1401fb790*)this)->unk18);
                 }
             }
@@ -391,14 +391,14 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
             if (bucketTable != 0) {
                 unsigned long long bucketIndex = (((Struct_1401fb790*)this)->unk0C - 1u) & (unsigned int)hash;  // src: GUESS (medium)
                 Struct_1401fba60_cursor* cursor = &((Struct_1401fba60_cursor*)bucketTable)[bucketIndex];  // src: GUESS (medium)
-                if (cursor->unk10 != 0) {
+                if (cursor->next != 0) {
                     do {
                         if ((void*)cursor->unk00 == entry) {
                             result = (Struct_1401fa3f0*)cursor->unk08;
                             found = true;
                             break;
                         }
-                        cursor = (Struct_1401fba60_cursor*)cursor->unk10;
+                        cursor = (Struct_1401fba60_cursor*)cursor->next;
                     } while ((long long*)cursor != (long long*)((Struct_1401fb790*)this)->unk18);
                 }
             }

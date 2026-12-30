@@ -16,7 +16,7 @@ namespace {
 // Struct_140cf9030_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf9030_entry {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf9030_entry) == 0x18, "Struct_140cf9030_entry layout");
 }
@@ -83,7 +83,7 @@ void Scaleform__MemoryHeap::VisitChildHeaps(char* visitor /* src: GUESS (medium)
     while ((char*)entry != endMarker) {
         // visitor vtable slot 1 invoked once per list node, under the lock
         (*(void (**)(void*, void*, void*))(*(char**)visitor + 8))(visitor, self, entry);
-        entry = (Struct_140cf9030_entry*)entry->unk10;
+        entry = (Struct_140cf9030_entry*)entry->next;
     }
     LeaveCriticalSection((LPCRITICAL_SECTION)&self->heapLock);
 }

@@ -6,7 +6,7 @@ namespace {
 // Struct_14179a630_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14179a630_i {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14179a630_i) == 0x10, "Struct_14179a630_i layout");
 }
@@ -20,8 +20,8 @@ extern "C" void* sub_14179a630() {
     Struct_14179a630_i* i = (Struct_14179a630_i*)g_QueueObjectForDeferredProcessing_ptr_2;
     char* result;
     while (i) {
-        result = (char*)&i->unk08;
-        i = (Struct_14179a630_i*)i->unk08;
+        result = (char*)&i->next;
+        i = (Struct_14179a630_i*)i->next;
         *(void**)result = 0;
         char* queueNode = (char*)g_QueueObjectForDeferredProcessing_ptr_2;
         if (queueNode) {

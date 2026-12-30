@@ -15,7 +15,7 @@ namespace {
 // Struct_141192780_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141192780_v9 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
     Struct_141192780_v9_unk10* unk10;   // 10
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
@@ -47,7 +47,7 @@ extern "C" long long sub_141192780(long long a1, long long root, long long visit
                         (void*)visitor, cat,
                         unk08->unk10->unk28,
                         alignedStart, end - alignedStart);
-                unk08 = (Struct_141192780_v9*)unk08->unk08;
+                unk08 = (Struct_141192780_v9*)unk08->next;
             } while (unk08 != unk38);
             unk38 = (Struct_141192780_v9*)unk38->unk38;
         } while (unk38);

@@ -6,7 +6,7 @@
 namespace {
 // Struct_1415e52f0_nameStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e52f0_nameStr {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -19,7 +19,7 @@ struct Struct_1415e52f0_data {
     unsigned char _pad_0[0x50];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x14];
-    void* unk68;  // 68
+    void* nameHolder;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e52f0_data) == 0x70, "Struct_1415e52f0_data layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1415e52f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e52f0_self {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* containers;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
     unsigned int unk88;  // 88
     unsigned char _pad_8C[0x4];
@@ -51,7 +51,7 @@ extern "C" char sub_1415e52f0(Struct_1415e52f0_self* self /* src: GUESS (medium)
     Struct_1415e52f0_entry* match = 0;  // src: GUESS (medium)
     if (self->unk88 == 0) return 0;
     for (;;) {
-        char* containers = (char*)self->unk78;  // src: GUESS (medium)
+        char* containers = (char*)self->containers;  // src: GUESS (medium)
         unsigned long long offset = 8 * index;  // src: GUESS (medium)
         unsigned entryIndex = 0;  // src: GUESS (medium)
         if ((unsigned)((*(long long*)(*(char**)(containers + offset) + 0x60) - *(long long*)(*(char**)(containers + offset) + 0x58)) >> 3)) {
@@ -64,10 +64,10 @@ extern "C" char sub_1415e52f0(Struct_1415e52f0_self* self /* src: GUESS (medium)
                     if (data) {
                         if (data->unk50 == 1) {
                             Struct_1415e52f0_nameStr* nameStr;  // src: GUESS (medium)
-                            char* nameHolder = (char*)data->unk68;  // src: GUESS (medium)
+                            char* nameHolder = (char*)data->nameHolder;  // src: GUESS (medium)
                             if (nameHolder) {
                                 nameStr = (Struct_1415e52f0_nameStr*)(nameHolder + 0x58);
-                                if (nameStr->unk18 >= 0x10) nameStr = (Struct_1415e52f0_nameStr*)nameStr->unk00;
+                                if (nameStr->unk18 >= 0x10) nameStr = (Struct_1415e52f0_nameStr*)nameStr->next;
                             } else {
                                 nameStr = (Struct_1415e52f0_nameStr*)str_Empty_19;
                             }
@@ -75,7 +75,7 @@ extern "C" char sub_1415e52f0(Struct_1415e52f0_self* self /* src: GUESS (medium)
                         }
                     }
                 }
-                containers = (char*)self->unk78;
+                containers = (char*)self->containers;
                 if (++entryIndex >= (unsigned)((*(long long*)(*(char**)(containers + offset) + 0x60) - *(long long*)(*(char**)(containers + offset) + 0x58)) >> 3))
                     break;
             }

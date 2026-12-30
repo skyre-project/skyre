@@ -27,9 +27,9 @@ namespace {
 struct Struct_1405169f0_globalObj {
     unsigned char _pad_0[0x110];
     unsigned char unk110[0x8];          // 110
-    void* unk118;                       // 118
+    void* slotArray;                       // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short slotCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1405169f0_globalObj) == 0x128, "Struct_1405169f0_globalObj layout");
@@ -90,19 +90,19 @@ void BGSTerrainManager::UnloadAll(bool resetState /* src: GUESS (medium) */, uns
             NiPointer_NiNode_BGSTerrainManager_spTreeNode->DetachAllChildren();
             Struct_1405169f0_globalObj* globalObj = (Struct_1405169f0_globalObj*)NiPointer_NiNode_BGSTerrainManager_spTreeNode;  // src: GUESS (low)
             BSTSmartPointerArray_Shrink(&globalObj->unk110);
-            unsigned short slotCount = globalObj->unk122;  // src: GUESS (low)
+            unsigned short slotCount = globalObj->slotCount;  // src: GUESS (low)
             if (slotCount) {
                 unsigned short lastIdx = slotCount;  // src: GUESS (low)
-                Opaque_1405169f0_slotArray* slotArray = (Opaque_1405169f0_slotArray*)globalObj->unk118;  // src: GUESS (low)
+                Opaque_1405169f0_slotArray* slotArray = (Opaque_1405169f0_slotArray*)globalObj->slotArray;  // src: GUESS (low)
                 do {
                     if (F_(long long, slotArray, 8ll * lastIdx - 8)) break;
-                    slotCount = globalObj->unk122 - 1;
+                    slotCount = globalObj->slotCount - 1;
                     lastIdx = slotCount;
-                    globalObj->unk122 = slotCount;
+                    globalObj->slotCount = slotCount;
                 } while (slotCount);
             }
-            for (unsigned i = 0; i < (unsigned)slotCount; slotCount = globalObj->unk122) {  // src: GUESS (low)
-                Struct_1405169f0_entry* entry = (Struct_1405169f0_entry*)(F_(char*, globalObj->unk118, 8ull * i));  // src: GUESS (low)
+            for (unsigned i = 0; i < (unsigned)slotCount; slotCount = globalObj->slotCount) {  // src: GUESS (low)
+                Struct_1405169f0_entry* entry = (Struct_1405169f0_entry*)(F_(char*, globalObj->slotArray, 8ull * i));  // src: GUESS (low)
                 if (entry) entry->unk38 = i;
                 ++i;
             }

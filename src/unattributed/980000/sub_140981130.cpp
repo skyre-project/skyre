@@ -15,7 +15,7 @@ struct Struct_140981130_visited {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* buckets;                        // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
 };
@@ -27,7 +27,7 @@ namespace {
 struct Struct_140981130_entry {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140981130_entry) == 0x18, "Struct_140981130_entry layout");
 }
@@ -40,15 +40,15 @@ extern "C" unsigned int sub_140981130(BGSSkillPerkTreeNode* node /* src: GUESS (
     unsigned result = 1;  // src: GUESS (medium)
     unsigned nodeHash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&nodeHash, (unsigned long long)node);
-    char* buckets = (char*)visited->unk28;  // src: GUESS (medium)
+    char* buckets = (char*)visited->buckets;  // src: GUESS (medium)
     if (buckets) {
         // Hash-set lookup: node already visited means nothing more to add.
         Struct_140981130_entry* entry = (Struct_140981130_entry*)(buckets + 0x18ULL * (nodeHash & (unsigned)(visited->unk0C - 1)));  // src: GUESS (medium)
-        if (entry->unk10) {
+        if (entry->next) {
             for (;;) {
                 if (entry->unk00 == (unsigned long long)node)
                     return 1;
-                entry = (Struct_140981130_entry*)entry->unk10;
+                entry = (Struct_140981130_entry*)entry->next;
                 if ((unsigned long long*)entry == (unsigned long long*)visited->unk18)
                     break;
             }

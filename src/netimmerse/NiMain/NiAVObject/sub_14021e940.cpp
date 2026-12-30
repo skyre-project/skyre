@@ -18,7 +18,7 @@ namespace {
 // Struct_14021e940_sentinel: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14021e940_sentinel {
     long long unk00;                    // 00
-    void* unk08;                        // 08
+    void* sentinel;                        // 08  src: GUESS (low)
     long long unk10;                    // 10
     long long unk18;                    // 18
     long long unk20;                    // 20
@@ -32,7 +32,7 @@ extern "C" char* sub_14021e940(Struct_14021e940_record* record /* src: GUESS (lo
     Struct_14021e940_sentinel* sentinel = (Struct_14021e940_sentinel*)&record->unk28;  // src: GUESS (low) self-linked list head at +0x28
     record->unk20 = 0;
     sentinel->unk00 = 0;
-    sentinel->unk08 = sentinel;
+    sentinel->sentinel = sentinel;
     sentinel->unk10 = 0;
     sentinel->unk18 = 0;
     sentinel->unk20 = 0;

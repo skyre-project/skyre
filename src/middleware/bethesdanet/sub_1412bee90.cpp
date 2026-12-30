@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1412bee90_blk) == 0x18, "Struct_1412bee90_blk layout
 namespace {
 // Struct_1412bee90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bee90_a1 {
-    char* unk00;                        // 00
+    char* platform;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
@@ -90,7 +90,7 @@ extern "C" uint64_t sub_1412bee90(Struct_1412bee90_a1* owner /* src: GUESS (medi
     Arg3Guard guard{callback};
     uint64_t result = 0xFFFFFFFFFFFFFFFFull;
 
-    char* platform = owner->unk00;
+    char* platform = owner->platform;
     if (platform && platform[0xA] != 0 && owner->unk18 > 0) {
         void** arr = (void**)owner->unk08;
         void* service = arr[0];

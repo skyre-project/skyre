@@ -8,7 +8,7 @@ namespace {
 struct Struct_14133bf30_rbx {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    char* ref;                        // 40  src: GUESS (low)
     unsigned char unk48[0x680];         // 48  src: SHAPE (embedded object: address only)
     unsigned char unk6C8[0x8];          // 6C8  src: SHAPE (embedded object: address only)
 };
@@ -23,10 +23,10 @@ extern "C" void sub_14133bf30(_Ref_count_obj* p) {
     Struct_14133bf30_rbx* rbx = (Struct_14133bf30_rbx*)&p->unk10;
     BSTArray_dtor_85690(&rbx->unk6C8);
     bnet_SearchParams_dtor(&rbx->unk48);
-    char* heldRef = rbx->unk40;
+    char* heldRef = rbx->ref;
     if (heldRef) {
         (*(void (**)(void*, bool))(*(char**)heldRef + 0x20))(heldRef, heldRef != (char*)&rbx->unk08);
-        rbx->unk40 = 0;
+        rbx->ref = 0;
     }
     ((void (*)(void*))BSFixedString_Release)(rbx);
 }

@@ -6,7 +6,7 @@
 namespace {
 // Struct_140ee3760_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee3760_out {
-    void* unk00;  // 00
+    void* prev;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee3760_out) == 0x8, "Struct_140ee3760_out layout");
 }
@@ -27,7 +27,7 @@ struct Guard {
 }
 extern "C" void** sub_140ee3760(NiTObjectArray* self, Struct_140ee3760_out* out /* src: GUESS (high) */, unsigned idx /* src: GUESS (high) */) {
     if (idx >= self->_freeIdx) {
-        out->unk00 = 0;
+        out->prev = 0;
         return (void**)out;
     }
     void** elems = (void**)self->_data;  // src: GUESS (medium) element array base
@@ -39,16 +39,16 @@ extern "C" void** sub_140ee3760(NiTObjectArray* self, Struct_140ee3760_out* out 
     Guard guard;
     guard.p = obj;  // src: GUESS (medium) keeps a ref alive until return
     Struct_140ee3760_out* slot = (Struct_140ee3760_out*)(elems + idx);  // src: GUESS (medium) slot that held the element
-    Opaque_140ee3760_prev* prev = (Opaque_140ee3760_prev*)slot->unk00;  // src: GUESS (medium) old occupant of the slot
+    Opaque_140ee3760_prev* prev = (Opaque_140ee3760_prev*)slot->prev;  // src: GUESS (medium) old occupant of the slot
     if (prev) {
-        slot->unk00 = 0;
+        slot->prev = 0;
         ni_dec(prev);
     }
     if (obj) self->_size -= 1;
     unsigned short newCount = self->_freeIdx - 1;  // src: GUESS (medium) count after removal
     if (idx == newCount) self->_freeIdx = newCount;
-    out->unk00 = obj;
+    out->prev = obj;
     if (obj) ni_inc(obj);
-    out->unk00 = obj;
+    out->prev = obj;
     return (void**)out;
 }

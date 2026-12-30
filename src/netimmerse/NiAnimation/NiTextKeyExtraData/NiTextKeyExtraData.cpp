@@ -23,7 +23,7 @@ struct Struct_140f88ad0_a0_el {
 namespace {
 // Struct_140f88ad0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f88ad0_block {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f88ad0_block) == 0x10, "Struct_140f88ad0_block layout");
@@ -154,7 +154,7 @@ unsigned long long NiTextKeyExtraData::LoadBinary_140f88ad0(NiStream* stream /* 
         unsigned i = 0;  // src: GUESS (medium) element index
         char* keys;  // src: GUESS (medium) element array base
         if (block) {
-            block->unk00 = count;
+            block->count = count;
             keys = (char*)&block->unk08;
             EHVectorConstructorIterator(keys, i + 0x10, count, sub_140f88f40,
                                         reinterpret_cast<void(__cdecl*)(void*)>(BSFixedString_Release_AtOffset_0x8));

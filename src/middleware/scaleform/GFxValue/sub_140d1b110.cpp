@@ -76,9 +76,9 @@ static_assert(sizeof(Struct_140d1b110_v18) == 0x18, "Struct_140d1b110_v18 layout
 namespace {
 // Struct_140d1b110_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1b110_a3 {
-    long long unk00;                    // 00
+    long long keyNode;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long frame;                    // 10  src: GUESS (low)
     long long unk18;                    // 18
 };
 static_assert(sizeof(Struct_140d1b110_a3) == 0x20, "Struct_140d1b110_a3 layout");
@@ -88,7 +88,7 @@ namespace {
 // Struct_140d1b110_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1b110_hdr {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long capacity;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1b110_hdr) == 0x10, "Struct_140d1b110_hdr layout");
 }
@@ -107,7 +107,7 @@ namespace {
 struct Struct_140d1b110_v12 {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    Struct_140d1b110_v12_unk18* unk18;  // 18
+    Struct_140d1b110_v12_unk18* keyNode;  // 18  src: GUESS (low)
     long long unk20;                    // 20
     long long unk28;                    // 28
     char unk30;                         // 30
@@ -136,7 +136,7 @@ extern "C" void sub_140d1b110(long long* self, long long pmemAddr /* src: GUESS 
     long long n;
     Struct_140d1b110_hdr* hdr = (Struct_140d1b110_hdr*)*self;
     if (hdr) {
-        long long cap = hdr->unk08;
+        long long cap = hdr->capacity;
         if (5 * hdr->unk00 <= (unsigned long long)(4 * cap + 4))
             goto L6;
         n = 2 * cap + 2;
@@ -146,14 +146,14 @@ extern "C" void sub_140d1b110(long long* self, long long pmemAddr /* src: GUESS 
     GHash_GASString_GASFunctionRef_SetRawCapacity(self, pmemAddr, n);
 L6:
     hdr = (Struct_140d1b110_hdr*)*self;
-    long long slotIndex = hdr->unk08 & hashValue;
+    long long slotIndex = hdr->capacity & hashValue;
     ++hdr->unk00;
     Struct_140d1b110_v11* tableData = (Struct_140d1b110_v11*)*self;
     Struct_140d1b110_v12* unk00 = (Struct_140d1b110_v12*)((Struct_140d1b110_v11_el*)tableData)[slotIndex].unk00;
     if (unk00->unk10 == -2) {
         unk00->unk10 = -1;
-        Struct_140d1b110_v13* keyNode = (Struct_140d1b110_v13*)key->unk00;
-        *(long long*)&unk00->unk18 = (long long)keyNode;
+        Struct_140d1b110_v13* keyNode = (Struct_140d1b110_v13*)key->keyNode;
+        *(long long*)&unk00->keyNode = (long long)keyNode;
         ++keyNode->unk10;
         unk00->unk30 = 0;
         Struct_140d1b110_v14* unk08 = (Struct_140d1b110_v14*)key->unk08;
@@ -161,7 +161,7 @@ L6:
         if (unk08)
             unk08->unk10 = (unk08->unk10 + 1) & 0x8FFFFFFFu;
         unk00->unk28 = 0;
-        long long localFrame = key->unk10;
+        long long localFrame = key->frame;
         if (localFrame)
             GASFunctionRefBase_SetLocalFrame((char*)&unk00->unk20, (char*)localFrame, key->unk18 & 1);
     } else {
@@ -172,17 +172,17 @@ L6:
             unk10 = unk08 & (unk10 + 1);
             freeEntry = (Struct_140d1b110_v18*)((Struct_140d1b110_v11_el*)tableData)[unk10].unk00;
         } while (freeEntry->unk10 != -2);
-        unsigned long long naturalIndex = (unsigned long long)unk00->unk18->unk14 & (unsigned long long)unk08;
+        unsigned long long naturalIndex = (unsigned long long)unk00->keyNode->unk14 & (unsigned long long)unk08;
         if (naturalIndex == (unsigned long long)slotIndex) {
             GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(&freeEntry->unk10, &unk00->unk10);
-            Struct_140d1b110_v20* storedNode = (Struct_140d1b110_v20*)key->unk00;
+            Struct_140d1b110_v20* storedNode = (Struct_140d1b110_v20*)key->keyNode;
             ++storedNode->unk10;
-            Struct_140d1b110_v21* unk18 = (Struct_140d1b110_v21*)unk00->unk18;
+            Struct_140d1b110_v21* unk18 = (Struct_140d1b110_v21*)unk00->keyNode;
             int old = unk18->unk10;
             unk18->unk10 = old - 1;
             if (old == 1)
                 GASStringNode_ReleaseNode(unk18);
-            *(long long*)&unk00->unk18 = (long long)storedNode;
+            *(long long*)&unk00->keyNode = (long long)storedNode;
             GASFunctionRefBase_Assign(&unk00->unk20, &key->unk08);
             unk00->unk10 = unk10;
         } else {
@@ -194,14 +194,14 @@ L6:
             }
             GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(&freeEntry->unk10, &unk00->unk10);
             *chainLink = unk10;
-            Struct_140d1b110_v25* saved = (Struct_140d1b110_v25*)key->unk00;
+            Struct_140d1b110_v25* saved = (Struct_140d1b110_v25*)key->keyNode;
             ++saved->unk10;
-            Struct_140d1b110_v21* unk18 = (Struct_140d1b110_v21*)unk00->unk18;
+            Struct_140d1b110_v21* unk18 = (Struct_140d1b110_v21*)unk00->keyNode;
             int old = unk18->unk10;
             unk18->unk10 = old - 1;
             if (old == 1)
                 GASStringNode_ReleaseNode(unk18);
-            *(long long*)&unk00->unk18 = (long long)saved;
+            *(long long*)&unk00->keyNode = (long long)saved;
             GASFunctionRefBase_Assign(&unk00->unk20, &key->unk08);
             unk00->unk10 = -1;
         }

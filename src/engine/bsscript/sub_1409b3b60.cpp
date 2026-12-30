@@ -21,9 +21,9 @@ struct Struct_1409b3b60_tbl {
     unsigned char unk50[0x4];           // 50  src: SHAPE (embedded object: address only)
     unsigned int unk54;                 // 54
     unsigned char _pad_58[0x8];
-    void* unk60;  // 60
+    void* sentinel;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x8];
-    void* unk70;  // 70
+    void* entries;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b3b60_tbl) == 0x78, "Struct_1409b3b60_tbl layout");
 }
@@ -158,12 +158,12 @@ extern "C" void sub_1409b3b60(clib::SkyrimScript__FragmentSystem* self /* src: G
         unsigned hash;
         BSCRC32_CRC_4Bytes(&hash, key);
 
-        ScatterEntry* entries = (ScatterEntry*)tbl->unk70;
+        ScatterEntry* entries = (ScatterEntry*)tbl->entries;
         if (entries) {
             unsigned mask = tbl->unk54 - 1;
             ScatterEntry* cur = entries + (hash & mask);
             if (cur->next != nullptr) {
-                ScatterEntry* sentinel = (ScatterEntry*)tbl->unk60;
+                ScatterEntry* sentinel = (ScatterEntry*)tbl->sentinel;
                 do {
                     if (cur->key == key) {
                         EntryNode* found = cur->value;

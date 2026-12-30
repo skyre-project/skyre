@@ -6,7 +6,7 @@ namespace {
 // Struct_140ecc1d0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecc1d0_node {
     unsigned char _pad_0[0x258];
-    long long unk258;                   // 258
+    long long extraWord;                   // 258  src: GUESS (low)
     long long unk260;                   // 260
 };
 static_assert(sizeof(Struct_140ecc1d0_node) == 0x268, "Struct_140ecc1d0_node layout");
@@ -52,7 +52,7 @@ L29a:
     ((unsigned*)node)[0] = header[0];
     ((unsigned*)node)[1] = header[1];
     ((unsigned*)node)[2] = header[2];
-    node->unk258 = extraWord;
+    node->extraWord = extraWord;
     node->unk260 = payload;
     ((unsigned*)node)[0xff] = 1;
     // bump the node count stored at +0x1c

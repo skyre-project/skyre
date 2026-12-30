@@ -57,7 +57,7 @@ namespace {
 // Struct_1410b8620_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b8620_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1410b8620_rtti* unk08;  // 08
+    Struct_1410b8620_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b8620_rtti) == 0x10, "Struct_1410b8620_rtti layout");
 }
@@ -211,7 +211,7 @@ extern "C" void* sub_1410b8620(bhkRefObject* body /* src: GUESS (medium) */, flo
             isType = true;
             break;
         }
-        rtti = rtti->unk08;
+        rtti = rtti->next;
     }
     bhkRefObject* casted = isType ? body : nullptr;  // src: GUESS (low)
     if (casted)

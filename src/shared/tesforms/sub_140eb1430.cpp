@@ -30,7 +30,7 @@ namespace {
 // Struct_140eb1430_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb1430_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int crcCS;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb1430_entry) == 0xC, "Struct_140eb1430_entry layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140eb1430_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb1430_found {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int crcCS;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb1430_found) == 0xC, "Struct_140eb1430_found layout");
 }
@@ -176,7 +176,7 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
                 Struct_140eb1430_cur* cur = (Struct_140eb1430_cur*)entry;
                 if (casRetry)
                     break;
-                if ((entry->unk08 >> 0xf & 1) == 0) {
+                if ((entry->crcCS >> 0xf & 1) == 0) {
                     long long* entryStr = (long long*)entry + 3;
                     long long* q = entryStr;
                     long long diff = (long long)str - (long long)entryStr;
@@ -205,12 +205,12 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
             if (prevMatch == 0) {
                 if (entry == 0)
                     goto LAB_166b;
-                crcCS = entry->unk08;
+                crcCS = entry->crcCS;
                 do {
                     lockPtr = lockA;
                     if (0x7ffe < (crcCS & 0x7fff))
                         break;
-                    exchResult = _InterlockedCompareExchange((long*)&entry->unk08, crcCS + 1, crcCS);
+                    exchResult = _InterlockedCompareExchange((long*)&entry->crcCS, crcCS + 1, crcCS);
                     casRetry = exchResult != crcCS;
                     crcCS = exchResult;
                 } while (casRetry);
@@ -230,7 +230,7 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
     Struct_140eb1430_found* found;
     for (found = (Struct_140eb1430_found*)((long long**)t)[(unsigned long long)crcCI]; found != 0;
          found = (Struct_140eb1430_found*)*(long long*)found) {
-        if ((found->unk08 >> 0xf & 1) == 0) {
+        if ((found->crcCS >> 0xf & 1) == 0) {
             long long* q = (long long*)found + 3;
             long long diff = (long long)str - (long long)q;
             char cv;
@@ -257,11 +257,11 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
         }
     }
     if (found != 0) {
-        crcCS = found->unk08;
+        crcCS = found->crcCS;
         do {
             if (0x7ffe < (crcCS & 0x7fff))
                 goto LAB_18a1;
-            exchResult = _InterlockedCompareExchange((long*)&found->unk08, crcCS + 1, crcCS);
+            exchResult = _InterlockedCompareExchange((long*)&found->crcCS, crcCS + 1, crcCS);
             casRetry = exchResult != crcCS;
             crcCS = exchResult;
         } while (casRetry);
@@ -275,7 +275,7 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
         bool matched = false;
         for (entry = (Struct_140eb1430_entry*)((long long**)scanTable)[(unsigned long long)crcCS];
              entry != 0; entry = (Struct_140eb1430_entry*)*(long long*)entry) {
-            if ((entry->unk08 >> 0xf & 1) == 0) {
+            if ((entry->crcCS >> 0xf & 1) == 0) {
                 long long* q = (long long*)entry + 3;
                 long long diff = (long long)str - (long long)q;
                 char cv;
@@ -289,7 +289,7 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
                 } while (cv != '\0');
                 if ((char)lv == cv) {
                     if (entry != 0) {
-                        crcCS = entry->unk08;
+                        crcCS = entry->crcCS;
                         matched = true;
                     }
                     break;
@@ -303,7 +303,7 @@ extern "C" void sub_140eb1430(s64* dst /* src: GUESS (high) */, Struct_140eb1430
                 lockPtr = lockC;
                 if (0x7ffe < (crcCS & 0x7fff))
                     break;
-                exchResult = _InterlockedCompareExchange((long*)&entry->unk08, crcCS + 1, crcCS);
+                exchResult = _InterlockedCompareExchange((long*)&entry->crcCS, crcCS + 1, crcCS);
                 casRetry = exchResult == crcCS;
                 crcCS = exchResult;
                 if (casRetry)

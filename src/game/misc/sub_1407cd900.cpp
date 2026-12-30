@@ -29,7 +29,7 @@ struct Struct_1407cd900_target {
     unsigned char _pad_0[0x48];
     unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
     unsigned char unk58[0xD0];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk128;                // 128
+    unsigned int formHandle;                // 128  src: GUESS (low)
     unsigned char unk12C[0x4];          // 12C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407cd900_target) == 0x130, "Struct_1407cd900_target layout");
@@ -150,7 +150,7 @@ extern "C" char sub_1407cd900(float zOffset /* src: GUESS (low) */, Actor* refr 
             *(uint64_t*)&offset.x = 0;
             offset.z = z;
             refr->TESObjectREFR::SetAngle(&offset.x);
-            unsigned formHandle = target->unk128;  // src: GUESS (medium)
+            unsigned formHandle = target->formHandle;  // src: GUESS (medium)
             Guard20 effectGuard;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&formHandle, &effectGuard.p);
             TESObjectREFR* effect = (TESObjectREFR*)(effectGuard.p);  // src: GUESS (medium)

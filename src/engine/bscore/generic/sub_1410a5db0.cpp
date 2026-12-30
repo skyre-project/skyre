@@ -8,7 +8,7 @@ namespace {
 // Struct_1410a5db0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a5db0_tls {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* allocator;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a5db0_tls) == 0x60, "Struct_1410a5db0_tls layout");
 }
@@ -38,7 +38,7 @@ extern "C" _A0x422024b4__Clear1nTracksFilter* sub_1410a5db0(_A0x422024b4__Clear1
     unsigned int size = (storedSize == 0xFFFF) ? 0x50u : (unsigned int)storedSize;  // src: GUESS (low)
     // per-thread context lookup for the allocator
     Struct_1410a5db0_tls* tls = (Struct_1410a5db0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-    void* allocator = tls->unk58;  // src: GUESS (low)
+    void* allocator = tls->allocator;  // src: GUESS (low)
     (*(void (**)(void*, __int64, unsigned int))(*(char**)allocator + 0x10))(allocator, (__int64)self, size);
     return self;  // src: GUESS (low)
 }

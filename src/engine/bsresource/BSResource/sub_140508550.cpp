@@ -12,10 +12,10 @@ namespace {
 // Struct_140508550_taskEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140508550_taskEntry {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
+    int stateWord;                          // 0C  src: GUESS (low)
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* ref;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140508550_taskEntry) == 0x28, "Struct_140508550_taskEntry layout");
 }
@@ -68,7 +68,7 @@ struct FixedStr {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struct_140508550_taskEntry* taskEntry /* src: GUESS (medium) */) {
     int64_t mgr = ioManager;  // src: GUESS (medium)
-    long stateWord = taskEntry->unk0C;  // src: GUESS (medium)
+    long stateWord = taskEntry->stateWord;  // src: GUESS (medium)
     bool casWon = false;  // src: GUESS (low)
     long oldState;  // src: GUESS (medium)
     int stateBits;  // src: GUESS (medium)
@@ -80,7 +80,7 @@ extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struc
             stateBits = stateWord & 0x70000000;
             if ((stateWord & 0x08000000) == 0)
                 break;
-            long prev = _InterlockedCompareExchange(reinterpret_cast<volatile long*>((int64_t)&taskEntry->unk0C), stateWord & 0xF7FFFFFF, stateWord);
+            long prev = _InterlockedCompareExchange(reinterpret_cast<volatile long*>((int64_t)&taskEntry->stateWord), stateWord & 0xF7FFFFFF, stateWord);
             stateWord = prev;
             casWon = (prev == oldState);
             if (casWon)
@@ -89,7 +89,7 @@ extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struc
         if (((stateBits - 0x10000000) & 0xEFFFFFFF) == 0) {
             newWord = static_cast<unsigned int>(stateWord) | 0x80000000u;
             long expected = stateWord & 0x7FFFFFFF;
-            long prev = _InterlockedCompareExchange(reinterpret_cast<volatile long*>((int64_t)&taskEntry->unk0C), newWord, expected);
+            long prev = _InterlockedCompareExchange(reinterpret_cast<volatile long*>((int64_t)&taskEntry->stateWord), newWord, expected);
             stateWord = prev;
             if (prev == expected)
                 break;
@@ -110,7 +110,7 @@ extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struc
         if (stateBits == 0x10000000) {
             releaseState = BSResource_ResolveEntryRef((void*)mgr, taskEntry, (const void*)handle, (void*)*reinterpret_cast<int64_t*>(mgr + 0x160), &held.p);  // src: GUESS (low)
         } else {
-            RefObj* ref = (RefObj*)taskEntry->unk20;  // src: GUESS (low)
+            RefObj* ref = (RefObj*)taskEntry->ref;  // src: GUESS (low)
             RefObj* refCopy = ref;  // src: GUESS (low)
             if (ref) {
                 long observedCount = ref->refCount;
@@ -122,7 +122,7 @@ extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struc
                 ref = refCopy;
             }
             BSTSmartPointer_CompareExchange_51e20(
-                &taskEntry->unk20,
+                &taskEntry->ref,
                 &refCopy,
                 &held.p);
             if (ref) {
@@ -176,12 +176,12 @@ extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struc
     }
 
     if (releaseState) {
-        long cur = taskEntry->unk0C;
+        long cur = taskEntry->stateWord;
         long prev;
         do {
             prev = cur;
             cur = _InterlockedCompareExchange(
-                reinterpret_cast<volatile long*>((int64_t)&taskEntry->unk0C),
+                reinterpret_cast<volatile long*>((int64_t)&taskEntry->stateWord),
                 (cur & 0x07FFFFFF) | 0x50000000,
                 cur);
         } while (cur != prev);
@@ -190,7 +190,7 @@ extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struc
         do {
             prev = newWord;
             newWord = _InterlockedCompareExchange(
-                reinterpret_cast<volatile long*>((int64_t)&taskEntry->unk0C),
+                reinterpret_cast<volatile long*>((int64_t)&taskEntry->stateWord),
                 (newWord & 0x07FFFFFFu) | 0x38000000u,
                 newWord);
         } while (newWord != prev && !casWon);

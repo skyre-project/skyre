@@ -18,7 +18,7 @@ struct Struct_140432b90_self {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140432b90_self) == 0x20, "Struct_140432b90_self layout");
@@ -36,7 +36,7 @@ struct Struct_140433050_self {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140433050_self) == 0x20, "Struct_140433050_self layout");
@@ -57,7 +57,7 @@ bool BSFaceGenManager::CreateFaceGenHead(void* self__p, BSFaceGenNiNode* ctx /* 
     SKD_FN(140432b90);
     Struct_140432b90_self* self = (Struct_140432b90_self*)self__p;
     TagScope tag(0x51);  // src: GUESS (low) allocation-tag scope guard
-    unsigned count = self->unk18;  // src: GUESS (medium) array length at +0x18
+    unsigned count = self->count;  // src: GUESS (medium) array length at +0x18
     if (count) {
         void** entry = (void**)self->unk08;  // src: GUESS (medium) array base at +8
         void** end = entry + count;  // src: GUESS (medium)
@@ -77,7 +77,7 @@ void BSFaceGenManager::PrepareHeadForShaders(void* self__p, BSFaceGenNiNode* b /
     Struct_140433050_self* self = (Struct_140433050_self*)self__p;
     TagScope tag(0x51);
     if (b) {
-        unsigned count = self->unk18;  // src: GUESS (medium)
+        unsigned count = self->count;  // src: GUESS (medium)
         if (count) {
             void** entry = (void**)self->unk08;  // src: GUESS (medium)
             void** end = entry + count;  // src: GUESS (medium)

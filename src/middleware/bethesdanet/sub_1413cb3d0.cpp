@@ -39,7 +39,7 @@ struct Struct_1413cb3d0_a1 {
     unsigned char _pad_130[0x18];
     unsigned char unk148[0x28];         // 148  src: SHAPE (embedded object: address only)
     char* unk170;                       // 170
-    void* unk178;                       // 178
+    void* rep;                       // 178  src: GUESS (medium)
     void* unk180;                       // 180
 };
 static_assert(sizeof(Struct_1413cb3d0_a1) == 0x188, "Struct_1413cb3d0_a1 layout");
@@ -188,7 +188,7 @@ extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* self /* src: GUESS (medium) 
     bnet_Operation_ctor(reinterpret_cast<void**>((char*)&self->unk148), reinterpret_cast<void**>(&copy_a2));
 
     self->unk170 = source->ptr;
-    self->unk178 = source->rep;
+    self->rep = source->rep;
     source->ptr = nullptr;
     source->rep = nullptr;
 

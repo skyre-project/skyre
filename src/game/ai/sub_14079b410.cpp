@@ -6,7 +6,7 @@ namespace {
 struct Struct_14079b410_self {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int allocCapacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -43,7 +43,7 @@ extern "C" bool sub_14079b410(Struct_14079b410_self* self, unsigned int newCount
     if (newCount == curCount)
         goto done;
     {
-        unsigned int allocCap = self->unk10;  // src: GUESS (medium)
+        unsigned int allocCap = self->allocCapacity;  // src: GUESS (medium)
         if (newCount <= allocCap) {
             if (newCount < curCount) {
                 // Shrinking within existing capacity.

@@ -218,7 +218,7 @@ static_assert(sizeof(Struct_140d7dcb0_v39) == 0x18, "Struct_140d7dcb0_v39 layout
 namespace {
 // Struct_140d7dcb0_v41: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7dcb0_v41 {
-    unsigned long long unk00;           // 00
+    unsigned long long slotIndex;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -238,9 +238,9 @@ struct Struct_140d7dcb0_v5 {
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    Struct_140d7dcb0_v50* unk20;        // 20
-    Struct_140d7dcb0_v39* unk28;        // 28
+    void* pimport;                        // 18  src: GUESS (low)
+    Struct_140d7dcb0_v50* fontList;        // 20  src: GUESS (low)
+    Struct_140d7dcb0_v39* fontData;        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7dcb0_v5) == 0x30, "Struct_140d7dcb0_v5 layout");
 }
@@ -407,7 +407,7 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
     *(void**)&A->pFrameBindData = frameData;
     unsigned unk28 = reloadedBindData->LoadFlags;
     if ((unk28 & 0x100000) == 0) {
-        Struct_140d82580* pimport = (Struct_140d82580*)(frameData->unk18);
+        Struct_140d82580* pimport = (Struct_140d82580*)(frameData->pimport);
         unsigned index = 0;
         if (frameData->unk0C) {
             for (;;) {
@@ -538,7 +538,7 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
     GFxResourceBinding* unk30 = (GFxResourceBinding*)&((GFxMovieDefImpl__BindTaskData*)reloadedBindData)->ResourceBinding_pHeap;
     char* bindingBase = (char*)(void*)reloadedBindData->pHeap;
     unsigned innerIndex = 0;
-    Struct_140d7dcb0_v39* fontData = frameData->unk28;
+    Struct_140d7dcb0_v39* fontData = frameData->fontData;
     char* savedBindingBase = bindingBase;
     while (innerIndex < frameData->unk10) {
         void* unk00 = fontData->unk00;
@@ -561,11 +561,11 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                         unsigned long long slotIndex = naturalIndex;
                         unsigned long long wordOffset = naturalIndex + 2 * (naturalIndex + 1);
                         Struct_140d7dcb0_v41* tableEntry = (Struct_140d7dcb0_v41*)(&((unsigned long long*)packedImages)[wordOffset]);
-                        if (tableEntry->unk00 == 0xFFFFFFFFFFFFFFFEULL || tableEntry->unk08 != naturalIndex) {
+                        if (tableEntry->slotIndex == 0xFFFFFFFFFFFFFFFEULL || tableEntry->unk08 != naturalIndex) {
                             doReg = true;
                         } else {
                             while (tableEntry->unk08 != naturalIndex || tableEntry->unk10 != fontData->unk10) {
-                                slotIndex = tableEntry->unk00;
+                                slotIndex = tableEntry->slotIndex;
                                 if (slotIndex == 0xFFFFFFFFFFFFFFFFULL) {
                                     doReg = true;
                                     break;
@@ -602,7 +602,7 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
         arr[0] = 0;
         arr[1] = 0;
         arr[2] = 0;
-        Struct_140d7dcb0_v50* fontList = frameData->unk20;
+        Struct_140d7dcb0_v50* fontList = frameData->fontList;
         do {
             unsigned char frozen = unk30->Frozen;
             unsigned unk10 = fontList->unk10;

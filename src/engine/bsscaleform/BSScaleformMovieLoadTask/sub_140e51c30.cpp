@@ -36,7 +36,7 @@ struct Struct_140e51c30_newObj {
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
+    void* allocator;                        // 30  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
     unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
@@ -78,7 +78,7 @@ extern "C" void* sub_140e51c30(Struct_140e505a0* owner /* src: GUESS (low) */) {
         newObj->unk20 = 0x64;
         newObj->unk24 = 0x64;
         newObj->unk28 = 1;
-        newObj->unk30 = allocator;
+        newObj->allocator = allocator;
         newObj->unk38 = 1;
         GFxValue_ctor_fcc30(&newObj->unk40, (GMemoryHeap*)allocator);
         GFxValue_ctor_fcc30(&created->unk50, (GMemoryHeap*)allocator);  // src: GUESS (low)

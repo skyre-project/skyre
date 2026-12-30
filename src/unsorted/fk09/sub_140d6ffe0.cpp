@@ -22,7 +22,7 @@ struct Struct_140d6ffe0_a1 {
     unsigned char unk25;                // 25
     unsigned char unk26;                // 26
     unsigned char _pad_27[0x1];
-    void* unk28;                        // 28
+    void* buffer;                        // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned char unk34;                // 34
     unsigned char _pad_35[0x3];
@@ -47,7 +47,7 @@ extern "C" void* sub_140d6ffe0(Struct_140d6ffe0_a1* object /* src: GUESS (low) *
     object->unk24 = (object->unk24 & 0xA0u) | 0x20u;
     object->unk26 = (unk26 & 0xF1u) | 1u;
     object->unk25 = 0;
-    object->unk28 = nullptr;
+    object->buffer = nullptr;
     object->unk30 = (object->unk30 & 0xFFFFFFEAu) | 0xAu;
     object->unk34 = (object->unk34 & 0xFEu) | 2u;
 
@@ -56,7 +56,7 @@ extern "C" void* sub_140d6ffe0(Struct_140d6ffe0_a1* object /* src: GUESS (low) *
     object->unk00 = vtbl_141a2d0e0;
     object->unk18 = vtbl_141a2d160;
     char* buf = (char*)&object->unk5C;
-    object->unk28 = buf;
+    object->buffer = buf;
     object->unk38 = val;
     *buf = 0;
 

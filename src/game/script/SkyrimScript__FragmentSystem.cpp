@@ -202,7 +202,7 @@ struct Struct_1409b2a80_slot {
     unsigned int unk0C;        // 0C  two 32-bit counters, start empty
     unsigned int unk10;        // 10
     unsigned int unk14;        // 14
-    void* unk18;               // 18  the entry's name
+    void* name;               // 18  the entry's name  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned long long unk28;  // 28
     unsigned long long unk30;  // 30
@@ -212,7 +212,7 @@ static_assert(sizeof(Struct_1409b2a80_slot) == 0x38, "Struct_1409b2a80_slot layo
 // sub_1409b2a80: one entry: the name is set first, then the counters and links start empty
 __forceinline void InitSlot_1409b2a80(char* base, void* name) {
     Struct_1409b2a80_slot* slot = (Struct_1409b2a80_slot*)base;
-    slot->unk18 = name;
+    slot->name = name;
     slot->unk0C = 0;
     slot->unk10 = 0;
     slot->unk14 = 0;

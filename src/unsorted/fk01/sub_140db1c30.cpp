@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140db1c30_thisPtr) == 0x50, "Struct_140db1c30_thisPt
 namespace {
 // Struct_140db1c30_searchNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db1c30_searchNode {
-    void* unk00;  // 00
+    void* searchStr;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db1c30_searchNode) == 0x8, "Struct_140db1c30_searchNode layout");
 }
@@ -106,7 +106,7 @@ extern "C" void sub_140db1c30(GASFnCall* fn) {
         return;
     }
 
-    char* searchStr = (char*)searchNode->unk00;
+    char* searchStr = (char*)searchNode->searchStr;
     char* thisStrObj = thisPtr ? (char*)&thisPtr->unk48 : (char*)0x68;
     int i = 0;
     int start = 0;

@@ -7,7 +7,7 @@ namespace {
 // Struct_141079410_hkBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079410_hkBody {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long rootRigidBody;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141079410_hkBody) == 0x18, "Struct_141079410_hkBody layout");
 }
@@ -37,7 +37,7 @@ extern "C" long long sub_141079410(char* unusedArg /* src: GUESS (high) */, NiNo
     if (!bodyPtr)
         bodyEntry = 0;
     if (bodyEntry && (hkBody = (Struct_141079410_hkBody*)*(long long*)bodyEntry) != 0)
-        rootRigidBody = hkBody->unk10;
+        rootRigidBody = hkBody->rootRigidBody;
     else
     L9:
         rootRigidBody = 0;

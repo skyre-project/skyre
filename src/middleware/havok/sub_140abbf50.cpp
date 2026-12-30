@@ -8,10 +8,10 @@
 namespace {
 // Struct_140abbf50_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abbf50_v8 {
-    unsigned long long unk00;           // 00
+    unsigned long long activeBlocks;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long numBlockElements;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140abbf50_v8) == 0x20, "Struct_140abbf50_v8 layout");
 }
@@ -71,14 +71,14 @@ extern "C" unsigned long long sub_140abbf50(hkFreeList* self) {
         numBlockElements = ((unsigned long long)object + (long long)requestedBytes - unk10) / self->elementSize;
         object->unk10 = unk10;
     }
-    object->unk18 = numBlockElements;
+    object->numBlockElements = numBlockElements;
     *(unsigned long long*)&self->top = object->unk10;
-    *(unsigned long long*)&self->blockEnd = object->unk10 + self->elementSize * object->unk18;
-    object->unk00 = (unsigned long long)self->activeBlocks;
+    *(unsigned long long*)&self->blockEnd = object->unk10 + self->elementSize * object->numBlockElements;
+    object->activeBlocks = (unsigned long long)self->activeBlocks;
     unsigned long long reloadedElementSize = self->elementSize;
     *(unsigned long long*)&self->activeBlocks = (unsigned long long)object;
-    self->totalNumElements += object->unk18;
-    self->numFreeElements += object->unk18 - 1;
+    self->totalNumElements += object->numBlockElements;
+    self->numFreeElements += object->numBlockElements - 1;
     unsigned long long result = (unsigned long long)self->top;
     *(unsigned long long*)&self->top = result + reloadedElementSize;
     return result;

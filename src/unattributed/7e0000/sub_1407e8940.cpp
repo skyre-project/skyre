@@ -17,7 +17,7 @@ namespace {
 // Struct_1407e8940_best: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e8940_best {
     int unk00;                          // 00
-    float unk04;                        // 04
+    float priority;                        // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e8940_best) == 0x8, "Struct_1407e8940_best layout");
 }
@@ -65,12 +65,12 @@ extern "C" long long sub_1407e8940(long long ignored /* src: GUESS (low) */, lon
         ++count;
         elem = (Struct_1407e8940_elem*)cur->elem;
         cur = cur->next;
-        if (!best || elem->unk04 < best->unk04 || best->unk00 == key)
+        if (!best || elem->unk04 < best->priority || best->unk00 == key)
             best = (Struct_1407e8940_best*)elem;
     } while (nextLink);
     if (best && count >= 2) {
         best->unk00 = key;
-        best->unk04 = priority;
+        best->priority = priority;
     } else {
     L14:
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -78,7 +78,7 @@ extern "C" long long sub_1407e8940(long long ignored /* src: GUESS (low) */, lon
         best = (Struct_1407e8940_best*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);
         created = (char*)best;
         best->unk00 = key;
-        best->unk04 = priority;
+        best->priority = priority;
         if (head->elem) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

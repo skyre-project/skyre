@@ -79,7 +79,7 @@ namespace {
 struct Struct_14109e250_a2 {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    char* sceneNode;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109e250_a2) == 0x48, "Struct_14109e250_a2 layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_14109e250_refChild: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109e250_refChild {
     unsigned char _pad_0[0x10];
-    Struct_14109e250_matchData* unk10;  // 10
+    Struct_14109e250_matchData* matchData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -133,7 +133,7 @@ static_assert(sizeof(Struct_14109e250_refChild) == 0x28, "Struct_14109e250_refCh
 namespace {
 // Struct_14109e250_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14109e250_a1 {
-    void* unk00;                        // 00
+    void* manager;                        // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -219,7 +219,7 @@ __forceinline bool IsKindOf(void* obj, const void* targetRtti) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (medium) */, Struct_14109e250_a2* nodeInfo /* src: GUESS (medium) */) {
-    char* sceneNode = nodeInfo->unk40;  // src: GUESS (medium) (object at nodeInfo+0x40 used as scene node)
+    char* sceneNode = nodeInfo->sceneNode;  // src: GUESS (medium) (object at nodeInfo+0x40 used as scene node)
     if (!sceneNode)
         return 0;
 
@@ -247,7 +247,7 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (
         }
     }
 
-    Struct_14109e250_matchData* matchData = refMatch->unk10;  // src: GUESS (low) (data of matched child)
+    Struct_14109e250_matchData* matchData = refMatch->matchData;  // src: GUESS (low) (data of matched child)
     entry = (Struct_14109e250_entry*)new Obj60();
 
     BSFixedString_assign_b11e0(&((Struct_14109e250_entry_2*)entry)->unk10, (char**)&nodeInfo->unk10);
@@ -302,7 +302,7 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* collector /* src: GUESS (
         } while (i < rigidBody->constraints.size);
     }
 
-    Struct_14109e250_manager* manager = (Struct_14109e250_manager*)collector->unk00;  // src: GUESS (medium) (node manager from collector)
+    Struct_14109e250_manager* manager = (Struct_14109e250_manager*)collector->manager;  // src: GUESS (medium) (node manager from collector)
     AllocFunctorNoDtor listAlloc;
     listAlloc.vt = &vtbl_1417e16e8;
     listAlloc.alloc = manager;

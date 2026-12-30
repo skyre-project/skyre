@@ -7,7 +7,7 @@ struct Struct_140e8deb0_a1 {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long table;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e8deb0_a1) == 0x20, "Struct_140e8deb0_a1 layout");
 }
@@ -22,7 +22,7 @@ extern "C" unsigned int sub_140e8deb0(Struct_140e8deb0_a1* vertexList /* src: GU
     }
     unsigned long long lo = (unsigned char)cur;
     unsigned int r = *vertex;
-    char** table = (char**)vertexList->unk18;
+    char** table = (char**)vertexList->table;
     ((unsigned int*)table[p])[lo] = r;
     vertexList->unk00++;
     return r;

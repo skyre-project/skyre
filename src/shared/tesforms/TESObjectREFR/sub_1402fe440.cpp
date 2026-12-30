@@ -49,7 +49,7 @@ struct Struct_1402fe440_skinInst {
     unsigned char _pad_20[0x30];
     unsigned long long unk50;  // 50
     unsigned char _pad_58[0x2];
-    unsigned short unk5A;  // 5A
+    unsigned short count;  // 5A  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1402fe440_skinInst) == 0x60, "Struct_1402fe440_skinInst layout");
@@ -89,7 +89,7 @@ extern "C" char sub_1402fe440(TESObjectREFR* arRefr /* name src: FO4_PDB */, cha
         found = (uintptr_t)NiDynamicCast(NiControllerManager_ms_RTTI, ((Struct_1402fe440_found*)found)->unk18);
         skinInst = (Struct_1402fe440_skinInst*)found;
         if (found && (skinInst->unk10 & 8)) {
-            count = skinInst->unk5A;
+            count = skinInst->count;
             goto LABEL_10;
         }
     } else {

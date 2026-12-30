@@ -6,7 +6,7 @@
 namespace {
 // Struct_140a935a0_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a935a0_v1 {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -22,7 +22,7 @@ extern "C" void sub_140a935a0(Struct_140a92fa0* self /* src: GUESS (medium) */) 
         void* stream = std_write_78a60(self->unk08, 0xA);
         unsigned long long unk10 = unk28->unk10;
         if (unk28->unk18 >= 0x10)
-            unk28 = (Struct_140a935a0_v1*)unk28->unk00;
+            unk28 = (Struct_140a935a0_v1*)unk28->next;
         std_Insert_string(stream, unk28, unk10);
     }
 }

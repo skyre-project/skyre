@@ -8,9 +8,9 @@
 namespace {
 // Struct_1412be3a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be3a0_a2 {
-    char* unk00;  // 00
+    char* elems;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1412be3a0_a2) == 0x18, "Struct_1412be3a0_a2 layout");
@@ -41,9 +41,9 @@ struct CtlGuard {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_1412be3a0(void* self /* src: GUESS (medium) */, Struct_1412be3a0_a2* requests /* src: GUESS (medium) */) {
-    char* elems = requests->unk00;
+    char* elems = requests->elems;
     if (elems) {
-        unsigned cnt = requests->unk10;
+        unsigned cnt = requests->count;
         if (cnt) {
             unsigned k = cnt;
             char* e = elems;
@@ -53,7 +53,7 @@ extern "C" unsigned sub_1412be3a0(void* self /* src: GUESS (medium) */, Struct_1
             } while (--k);
         }
         BSTArrayHeapAllocator_Deallocate((void**)requests);
-        requests->unk10 = 0;
+        requests->count = 0;
     }
     char* owner = *(char**)self;
     if (!owner || !owner[0xa])

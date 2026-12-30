@@ -9,7 +9,7 @@ namespace {
 // Struct_140c46c50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c46c50_self {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int size;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140c46c50_self) == 0x10, "Struct_140c46c50_self layout");
@@ -20,7 +20,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void sub_140c46c50(Struct_140c46c50_self* vec /* src: GUESS (medium) */, int size /* src: GUESS (medium) */) {
     Struct_140c46c50_self* self = vec;
     int newQuads = (size + 3) >> 2;
-    int oldQuads = (self->unk08 + 3) >> 2;
+    int oldQuads = (self->size + 3) >> 2;
     if (oldQuads == newQuads)
         goto L4;
     if (self->unk0C < 0) {
@@ -35,7 +35,7 @@ extern "C" void sub_140c46c50(Struct_140c46c50_self* vec /* src: GUESS (medium) 
             goto L9;
     } else if (newQuads <= oldQuads) {
     L4:
-        self->unk08 = size;
+        self->size = size;
         return;
     }
     {
@@ -45,5 +45,5 @@ extern "C" void sub_140c46c50(Struct_140c46c50_self* vec /* src: GUESS (medium) 
         self->unk0C = 0x80000000;
     }
 L9:
-    self->unk08 = size;
+    self->size = size;
 }

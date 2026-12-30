@@ -59,7 +59,7 @@ namespace {
 struct Struct_1408e1eb0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    Struct_1408e1eb0_node* unk10;       // 10
+    Struct_1408e1eb0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e1eb0_node) == 0x18, "Struct_1408e1eb0_node layout");
 }
@@ -72,7 +72,7 @@ struct Struct_1408e1eb0_self {
     unsigned char _pad_50[0x8];
     void* unk58;  // 58
     unsigned char _pad_60[0x8];
-    void* unk68;  // 68
+    void* buckets;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408e1eb0_self) == 0x70, "Struct_1408e1eb0_self layout");
 }
@@ -149,13 +149,13 @@ unsigned long long CombatNavmeshSearch::GetOrAddNode(void* owner__p, void* extra
                                  | (unsigned long long)owner->unk08;
     unsigned bucketHash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&bucketHash, hashKey);
-    char* buckets = (char*)self->unk68;  // src: GUESS (medium)
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium)
     if (buckets) {
         Struct_1408e1eb0_node* bucketHead = (Struct_1408e1eb0_node*)(buckets + 0x18ULL * (bucketHash & (unsigned int)(self->unk4C - 1)));  // src: GUESS (medium)
-        if (bucketHead->unk10) {
+        if (bucketHead->next) {
             Struct_1408e1eb0_node* node = bucketHead;  // src: GUESS (medium)
             while (node->unk00 != hashKey) {
-                node = node->unk10;
+                node = node->next;
                 if ((unsigned long long*)node == (unsigned long long*)self->unk58)
                     return 0;
             }

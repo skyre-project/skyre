@@ -8,7 +8,7 @@ namespace {
 // Struct_1405edc00_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405edc00_listHead {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long nextNode;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405edc00_listHead) == 0x10, "Struct_1405edc00_listHead layout");
 }
@@ -40,11 +40,11 @@ extern "C" void sub_1405edc00(char* self /* src: GUESS (medium) */) {
                     FreeBlockAndNull(node);
                     operator_delete_sized(node, 0x40);
                 }
-                Struct_1405edc00_listHead* nextNode = (Struct_1405edc00_listHead*)listHead->unk08;  // src: GUESS (medium) following node
+                Struct_1405edc00_listHead* nextNode = (Struct_1405edc00_listHead*)listHead->nextNode;  // src: GUESS (medium) following node
                 if (nextNode) {
-                    listHead->unk08 = nextNode->unk08;
+                    listHead->nextNode = nextNode->nextNode;
                     listHead->unk00 = nextNode->unk00;
-                    nextNode->unk08 = 0;
+                    nextNode->nextNode = 0;
                     BSSimpleList_Clear_ece80(nextNode);
                     operator_delete_sized(nextNode, 0x10);
                 } else {

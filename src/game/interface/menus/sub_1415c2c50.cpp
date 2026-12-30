@@ -18,7 +18,7 @@ namespace {
 // Struct_1415c2c50_imgObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c2c50_imgObj {
     Struct_1415c2c50_unk00* unk00;      // 00
-    bool unk08;                         // 08
+    bool showSale;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1415c2c50_imgObj) == 0x10, "Struct_1415c2c50_imgObj layout");
@@ -28,12 +28,12 @@ namespace {
 // Struct_1415c2c50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c2c50_self {
     unsigned char _pad_0[0x60];
-    Struct_1415c2c50_imgObj* unk60;     // 60
-    Struct_1415c2c50_imgObj* unk68;     // 68
-    float unk70;                        // 70
-    float unk74;                        // 74
+    Struct_1415c2c50_imgObj* textObj;     // 60  src: GUESS (low)
+    Struct_1415c2c50_imgObj* imgObj;     // 68  src: GUESS (low)
+    float baseValue;                        // 70  src: GUESS (low)
+    float salePrice;                        // 74  src: GUESS (low)
     bool unk78;                         // 78
-    bool unk79;                         // 79
+    bool showSale;                         // 79  src: GUESS (low)
     unsigned char _pad_7A[0x6];
 };
 static_assert(sizeof(Struct_1415c2c50_self) == 0x80, "Struct_1415c2c50_self layout");
@@ -95,10 +95,10 @@ extern "C" char vtbl_141b59880[];
 
 extern "C" void sub_1415c2c50(Struct_1415c2c50_self* self /* src: GUESS (medium) */, float baseValue /* src: GUESS (medium) */, float salePrice /* src: GUESS (medium) */, bool showSale /* src: GUESS (medium) */) {
     // Cached inputs at +0x70/+0x74/+0x79; skip the rebuild when nothing changed.
-    if (baseValue != self->unk70 || salePrice != self->unk74 || self->unk79 != showSale) {
-        self->unk70 = baseValue;
-        self->unk74 = salePrice;
-        self->unk79 = showSale;
+    if (baseValue != self->baseValue || salePrice != self->salePrice || self->showSale != showSale) {
+        self->baseValue = baseValue;
+        self->salePrice = salePrice;
+        self->showSale = showSale;
 
         char buffer[128];  // src: GUESS (medium)
         int pct = (1.0f - (salePrice / baseValue)) * 100.0f;  // src: GUESS (medium)
@@ -114,18 +114,18 @@ extern "C" void sub_1415c2c50(Struct_1415c2c50_self* self /* src: GUESS (medium)
         } while (saleText[len]);
         std_string_append_14530(&s, saleText, len);
 
-        UI_Text_SetText((UI_Text*)self->unk60, &s);
+        UI_Text_SetText((UI_Text*)self->textObj, &s);
 
-        Struct_1415c2c50_imgObj* textObj = self->unk60;  // src: GUESS (medium)
+        Struct_1415c2c50_imgObj* textObj = self->textObj;  // src: GUESS (medium)
         if (textObj->unk00 == (void*)vtbl_141b599b8) {
-            textObj->unk08 = showSale;
+            textObj->showSale = showSale;
         } else {
             (*(void (**)(char*, unsigned int))(textObj->unk00)->unk28)((char*)textObj, showSale);
         }
 
-        Struct_1415c2c50_imgObj* imgObj = self->unk68;  // src: GUESS (medium)
+        Struct_1415c2c50_imgObj* imgObj = self->imgObj;  // src: GUESS (medium)
         if (imgObj->unk00 == (void*)vtbl_141b59880) {
-            imgObj->unk08 = showSale;
+            imgObj->showSale = showSale;
         } else {
             (*(void (**)(char*, unsigned int))(imgObj->unk00)->unk28)((char*)imgObj, showSale);
         }

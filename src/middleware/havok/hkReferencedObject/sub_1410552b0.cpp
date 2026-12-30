@@ -17,7 +17,7 @@ namespace {
 // Struct_1410552b0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410552b0_v6 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long shape;                    // 08  src: GUESS (low)
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x3E0];         // 20  src: SHAPE (embedded object: address only)
     long long unk400;                   // 400
@@ -75,7 +75,7 @@ extern "C" unsigned int sub_1410552b0(Struct_1410552b0_a1* self /* src: GUESS (m
     *unk28 = (long long)&unk20->unk20;
     ++self->unk38;
     unk20->unk00 = 0;
-    unk20->unk08 = 0;
+    unk20->shape = 0;
     if ((long long)unk20 != (long long)object) {
         volatile long* unk00 = (volatile long*)unk20->unk00;
         long long newNode = object->unk00;
@@ -89,10 +89,10 @@ extern "C" unsigned int sub_1410552b0(Struct_1410552b0_a1* self /* src: GUESS (m
         long long unk08 = object->unk08;
         if (unk08)
             hkReferencedObject_AddReference((char*)unk08);
-        long long oldShape = unk20->unk08;
+        long long oldShape = unk20->shape;
         if (oldShape)
             hkReferencedObject_RemoveReference((RefObj*)oldShape);
-        unk20->unk08 = object->unk08;
+        unk20->shape = object->unk08;
         __m128i t = _mm_loadu_si128((const __m128i*)((long long*)object + 2));
         _mm_storeu_si128((__m128i*)&unk20->unk10, t);
     }

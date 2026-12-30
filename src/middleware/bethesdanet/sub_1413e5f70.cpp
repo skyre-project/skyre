@@ -10,7 +10,7 @@ struct Struct_1413e5f70_self {
     char* text;  // 00
     unsigned char _pad_8[0x8];
     char* unk10;                        // 10
-    long long unk18;                    // 18
+    long long length;                    // 18  src: GUESS (low)
     unsigned char unk20[0xFA0];         // 20  src: SHAPE (embedded object: address only)
     char unkFC0;                        // FC0
     unsigned char _pad_FC1[0x7];
@@ -28,7 +28,7 @@ extern "C" void sub_1413e5f70(Struct_1413e5f70_self* self, const char* s) {
         return;
     if (*s == 0)
         return;
-    long long len = self->unk18;
+    long long len = self->length;
     if (len != 0) {
         char* p = self->text;
         if (self->unk10 == p)

@@ -55,7 +55,7 @@ struct Opaque_140a77b60_newRec;
 namespace {
 // Struct_140a77b60_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a77b60_src {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -97,7 +97,7 @@ extern "C" char* sub_140a77b60(Struct_140a77b60_panel* panel /* src: GUESS (medi
         Opaque_140a77b60_newRec* newRec = (Opaque_140a77b60_newRec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
         Struct_140a77b60_rec* rec = (Struct_140a77b60_rec*)newRec;  // src: GUESS (medium)
         if (rec) {
-            void** entries = (void**)src->unk00;  // src: GUESS (medium)
+            void** entries = (void**)src->entries;  // src: GUESS (medium)
             Opaque_140a77b60_entry* entry = (Opaque_140a77b60_entry*)entries[entryIndex];  // src: GUESS (medium)
             BSFixedString_ctor_b1040(rec, entry);
             BSFixedString_ctor_b1040(&rec->unk08, ((Struct_140a77b60_entry*)entry)->unk08);

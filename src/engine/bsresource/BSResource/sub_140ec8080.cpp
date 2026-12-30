@@ -41,7 +41,7 @@ namespace {
 struct Struct_140ec8080_entry {
     unsigned char _pad_0[0xC];
     int unk0C;                          // 0C
-    unsigned int unk10;                 // 10
+    unsigned int flagsA;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
     void* unk20;  // 20
 };
@@ -68,7 +68,7 @@ namespace {
 struct Struct_140ec8080_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0xA8];          // 08
-    void* unkB0;                        // B0
+    void* resA;                        // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec8080_self) == 0xB8, "Struct_140ec8080_self layout");
 }
@@ -133,7 +133,7 @@ extern "C" void sub_140ec8080(Struct_140ec8080_self* self /* src: GUESS (medium)
             unsigned slot = F_(unsigned, cursorBase, 4 * (unsigned long long)lastIndex + 0x80);  // src: GUESS (low)
             if (slot < (block->unk3FC & 0x7fffffffu)) {
                 cursorBase->currentPage = F_(void*, block, 8 * (unsigned long long)slot);
-                Struct_140ec8080_entry* entry = (Struct_140ec8080_entry*)self->unkB0;  // src: GUESS (medium) -- current entry of the index
+                Struct_140ec8080_entry* entry = (Struct_140ec8080_entry*)self->resA;  // src: GUESS (medium) -- current entry of the index
                 if (entry->unk0C < 0) {
                     *(unsigned int*)&entry->unk0C = bits | (((unsigned)mode * 3u) << 30) | 0x80000000u;
                     volatile long* newOwner = (volatile long*)*owner;  // src: GUESS (medium) -- refcounted owner being swapped in
@@ -144,12 +144,12 @@ extern "C" void sub_140ec8080(Struct_140ec8080_self* self /* src: GUESS (medium)
                         if (oldOwner && _InterlockedExchangeAdd(oldOwner, -1) == 1) BSResource_ArchiveStream_dtor_ca520((char*)oldOwner, 1);
                     }
                     if (mode && flagB)
-                        entry->unk10 = flagsA | 0x80000000u;
+                        entry->flagsA = flagsA | 0x80000000u;
                     else
-                        entry->unk10 = flagsA;
+                        entry->flagsA = flagsA;
                 } else {
                     TagScope tag(8);
-                    Struct_140ec8080_resA* resA = (Struct_140ec8080_resA*)self->unkB0;  // src: GUESS (medium)
+                    Struct_140ec8080_resA* resA = (Struct_140ec8080_resA*)self->resA;  // src: GUESS (medium)
                     Struct_140ec8080_refCounted* refCounted = (Struct_140ec8080_refCounted*)(resA->unk20);  // src: GUESS (low)
                     if (refCounted) {
                         int observed = refCounted->unk10;  // src: GUESS (low)
@@ -162,7 +162,7 @@ extern "C" void sub_140ec8080(Struct_140ec8080_self* self /* src: GUESS (medium)
                         if ((next & 0xfffff000) == 0) ((PolymorphicObject*)refCounted)->DeletingDtor(1);
                     }
                     BSFixedString_Release(&resA->unk18);
-                    Rec* r = (Rec*)self->unkB0;  // src: GUESS (medium)
+                    Rec* r = (Rec*)self->resA;  // src: GUESS (medium)
                     __assume(r != 0);
                     new (r) Rec(key, owner, flagsA, bits, nameStr, mode, flagB);
                 }
@@ -173,5 +173,5 @@ extern "C" void sub_140ec8080(Struct_140ec8080_self* self /* src: GUESS (medium)
     TagScope tag(8);
     Holder h;
     h.p = new Rec(key, owner, flagsA, bits, nameStr, mode, flagB);
-    BTree_InsertIntoBlockList(((Struct_140ec8080_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk10, cursorBase, &h, &self->unkB0, 0);
+    BTree_InsertIntoBlockList(((Struct_140ec8080_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk10, cursorBase, &h, &self->resA, 0);
 }

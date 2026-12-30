@@ -11,7 +11,7 @@ namespace {
 // Struct_1412a4600_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a4600_a2 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412a4600_a2) == 0x40, "Struct_1412a4600_a2 layout");
 }
@@ -147,18 +147,18 @@ extern "C" uint64_t sub_1412a4600(char* accountKey /* src: GUESS (medium) */, St
                 v7[0] = (uint64_t)vtbl_141ad7e58;
                 uint64_t* r15 = v7 + 9;
                 r15[7] = 0;
-                uint64_t unk38 = callback->unk38;
+                uint64_t unk38 = callback->function;
                 if (unk38) {
                     if (unk38 != (uint64_t)callback) {
                         r15[7] = unk38;
-                        callback->unk38 = 0;
+                        callback->function = 0;
                     } else {
                         r15[7] = (*(uint64_t(__fastcall**)(uint64_t, uint64_t*))(*(uint64_t*)unk38 + 8))(unk38, r15);
-                        uint64_t function = callback->unk38;
+                        uint64_t function = callback->function;
                         if (function) {
                             bool dl = (function != (uint64_t)callback);
                             (*(void(__fastcall**)(uint64_t, bool))(*(uint64_t*)function + 0x20))(function, dl);
-                            callback->unk38 = 0;
+                            callback->function = 0;
                         }
                     }
                 }

@@ -8,9 +8,9 @@
 namespace {
 // Struct_1409f2020_listA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f2020_listA {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409f2020_listA) == 0x18, "Struct_1409f2020_listA layout");
@@ -51,8 +51,8 @@ extern "C" void sub_1409f2020(BSTEventSource* self, s64 entry /* src: GUESS (med
     unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
     if (self->notifying) {
         Struct_1409f2020_listA* listA = (Struct_1409f2020_listA*)&self->pendingRegisters;  // src: GUESS (medium)
-        unsigned count = listA->unk10;  // src: GUESS (medium)
-        long long* items = (long long*)listA->unk00;  // src: GUESS (medium)
+        unsigned count = listA->count;  // src: GUESS (medium)
+        long long* items = (long long*)listA->items;  // src: GUESS (medium)
         if (count) {
             for (unsigned i = 0; i < count && foundIdx == 0xFFFFFFFFu; ++i)  // src: GUESS (medium)
                 foundIdx = (items[i] == entry) ? i : foundIdx;

@@ -54,7 +54,7 @@ namespace {
 // Struct_140bb3360_childData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3360_childData {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int boneCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140bb3360_childData) == 0x40, "Struct_140bb3360_childData layout");
@@ -82,7 +82,7 @@ namespace {
 // Struct_140bb3280_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb3280_obj {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int size;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140bb3280_obj) == 0x10, "Struct_140bb3280_obj layout");
@@ -175,7 +175,7 @@ long long BSBoneSwitchGenerator::getChildren(Opaque_140bb3280_context* context /
         if (count < doubledCap) allocCount = doubledCap;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)obj, allocCount, 0x10);
     }
-    obj->unk08 = size;
+    obj->size = size;
     char* headRecord = (char*)this->defaultGenerator;  // src: GUESS (low)
     long long ret = 0;
     s64 index = 0;  // src: GUESS (medium)
@@ -227,7 +227,7 @@ bool BSBoneSwitchGenerator::isValid(Opaque_140bb3360_report* report /* src: GUES
             Struct_140bb3360_childData* childData;  // src: GUESS (low) child's bone-weight owner
             if (child && child->unk30 && (childData = (Struct_140bb3360_childData*)child->unk38) != 0) {
                 if (!arr.count) {
-                    int boneCount = childData->unk38;  // src: GUESS (medium) number of bones
+                    int boneCount = childData->boneCount;  // src: GUESS (medium) number of bones
                     int cap = arr.cap & 0x3fffffff;
                     if (cap < boneCount) {
                         int newCap = boneCount;  // src: GUESS (medium) grow to at least double capacity

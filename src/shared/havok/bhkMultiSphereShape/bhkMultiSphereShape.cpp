@@ -47,7 +47,7 @@ struct Struct_1410b09a0_record {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    int packedSize;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b09a0_record) == 0x18, "Struct_1410b09a0_record layout");
 }
@@ -71,7 +71,7 @@ namespace {
 struct Struct_1410b0830_buffer {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    int unk10;                          // 10
+    int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410b0830_buffer) == 0x18, "Struct_1410b0830_buffer layout");
@@ -313,8 +313,8 @@ __int64 bhkMultiSphereShape::CopyMembers(bhkShape* context /* src: GUESS (low) (
     Struct_1410b0830_buffer* buffer = (Struct_1410b0830_buffer*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low) (buffer pointer at +8, count at +0x10)
     float scale = ((Struct_1410b0830_scaleInfo*)scaleInfo)->unk68;  // src: GUESS (medium) (scale factor compared against 1.0)
     if (scale != 1.0f) {  // skip the work when no scaling is needed
-        __int64 count = buffer->unk10;  // src: GUESS (medium) (entry count)
-        if (buffer->unk10) {
+        __int64 count = buffer->count;  // src: GUESS (medium) (entry count)
+        if (buffer->count) {
             __m128 scaleVec = _mm_shuffle_ps(_mm_set_ss(scale), _mm_set_ss(scale), 0);  // src: GUESS (medium) (scale broadcast to all lanes)
             __int64 offset = 0x10 * count;  // src: GUESS (medium) (byte offset of the current entry)
             do {
@@ -359,13 +359,13 @@ void bhkMultiSphereShape::ReleaseSerializedData(char doRelease /* src: GUESS (me
         Struct_1410b09a0_record* record = (Struct_1410b09a0_record*)this->serializable;  // src: GUESS (medium)
         if (record) {
             record->unk10 = 0;
-            int packedSize = record->unk14;  // src: GUESS (low)
+            int packedSize = record->packedSize;  // src: GUESS (low)
             if (packedSize >= 0) {
                 ((void (*)(char*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     hkContainerHeapAllocator_s_alloc, record->unk08, ((unsigned)packedSize & 0x3fffffff) << 4);
             }
             record->unk08 = 0;
-            record->unk14 = 0x80000000;
+            record->packedSize = 0x80000000;
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high)

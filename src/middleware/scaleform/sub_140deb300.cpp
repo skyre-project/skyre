@@ -7,7 +7,7 @@ namespace {
 // Struct_140deb300_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140deb300_self {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long capacity;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140deb300_self) == 0x18, "Struct_140deb300_self layout");
 }
@@ -22,7 +22,7 @@ extern "C" void sub_140deb300(Struct_140deb300_self* self, void* val /* src: GUE
         if (buffer) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, buffer);
             *slot = 0;
-            self->unk10 = 0;
+            self->capacity = 0;
             return;
         }
     } else {
@@ -30,11 +30,11 @@ extern "C" void sub_140deb300(Struct_140deb300_self* self, void* val /* src: GUE
         unsigned long long sz = 8 * capacity;
         if (buffer) {
             *slot = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, buffer, sz);
-            self->unk10 = capacity;
+            self->capacity = capacity;
             return;
         }
         int flag = 2;
         *slot = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, val, sz, &flag);
     }
-    self->unk10 = capacity;
+    self->capacity = capacity;
 }

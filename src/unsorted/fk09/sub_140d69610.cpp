@@ -24,7 +24,7 @@ namespace {
 // Struct_140d69610_sc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d69610_sc {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* emptyStr;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x508];
     char* unk520;  // 520
 };
@@ -101,7 +101,7 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
             GASValue_DropRefs(res);
         }
         res->unk00 = 5;
-        Struct_140d69610_emptyStr* emptyStr = (Struct_140d69610_emptyStr*)sc->unk10;
+        Struct_140d69610_emptyStr* emptyStr = (Struct_140d69610_emptyStr*)sc->emptyStr;
         res->unk08 = emptyStr;
         ++emptyStr->unk10;
     } else {

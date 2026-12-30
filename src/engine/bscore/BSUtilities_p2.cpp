@@ -70,7 +70,7 @@ namespace {
 // Struct_140fde200_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fde200_node {
     unsigned char _pad_0[0x8];
-    Struct_140fde200_node* unk08;  // 08
+    Struct_140fde200_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fde200_node) == 0x10, "Struct_140fde200_node layout");
 }
@@ -415,7 +415,7 @@ long long BSUtilities::GetTextureName(void* self__p) {
     bool found = false;  // src: GUESS (high)
     if (node) {
         while ((char*)node != NiSourceTexture_ms_RTTI) {
-            node = node->unk08;
+            node = node->next;
             if (!node)
                 break;
         }

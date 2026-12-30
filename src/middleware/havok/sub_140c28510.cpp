@@ -37,9 +37,9 @@ namespace {
 // Struct_140c28510_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c28510_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* userData;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned char unk28;  // 28
+    unsigned char disableWelding;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x17];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0x4];
@@ -49,7 +49,7 @@ struct Struct_140c28510_a2 {
     void* unk58;                        // 58
     int unk60;                          // 60
     unsigned char _pad_64[0x4];
-    unsigned char unk68;  // 68
+    unsigned char weldingType;  // 68  src: GUESS (medium)
     unsigned char _pad_69[0x3];
     float unk6C;  // 6C
 };
@@ -72,8 +72,8 @@ extern "C" hkpStorageMeshShape* sub_140c28510(hkpStorageMeshShape* storageMeshSh
     storageMeshShape->storage.size = 0;
     storageMeshShape->storage.capacityAndFlags = 0x80000000u;
     (*(__m128*)&storageMeshShape->scaling.x) = *(__m128*)((Struct_140c28510_a2_2*)savedSrc)->unk30;
-    *(void**)&storageMeshShape->userData = savedSrc->unk10;
-    *(unsigned char*)&storageMeshShape->disableWelding = savedSrc->unk28;
+    *(void**)&storageMeshShape->userData = savedSrc->userData;
+    *(unsigned char*)&storageMeshShape->disableWelding = savedSrc->disableWelding;
     for (; index < savedSrc->unk50; ++index)
         hkpStorageMeshShape_addSubpart(storageMeshShape, (savedSrc->unk48)[index].unk00);
     int capacity = storageMeshShape->weldingInfo.capacityAndFlags & 0x3fffffff;
@@ -95,6 +95,6 @@ extern "C" hkpStorageMeshShape* sub_140c28510(hkpStorageMeshShape* storageMeshSh
             --unk60;
         } while (unk60);
     }
-    storageMeshShape->weldingType = savedSrc->unk68;
+    storageMeshShape->weldingType = savedSrc->weldingType;
     return storageMeshShape;
 }

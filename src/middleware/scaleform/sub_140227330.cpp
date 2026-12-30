@@ -4,7 +4,7 @@
 namespace {
 // Struct_140227330_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140227330_cell {
-    void* unk00;  // 00
+    void* cellRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140227330_cell) == 0x8, "Struct_140227330_cell layout");
 }
@@ -22,7 +22,7 @@ extern "C" long long sub_140227330(GridCellArray* self, unsigned int rowIndex /*
         result = (long long)self->cells;
         cell = &((Struct_140227330_cell*)result)[(unsigned long long)idx];
     }
-    void* cellRef = cell->unk00;
+    void* cellRef = cell->cellRef;
     if (cellRef) {
         TESObjectCELL_Detach((char*)cellRef, true);
         return ((long long (*)(void*, unsigned int, unsigned int))(*(GridCellArray_vtbl**)(self))->ClearItem)(self, rowIndex, colIndex);

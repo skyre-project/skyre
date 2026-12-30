@@ -34,7 +34,7 @@ namespace {
 // Struct_140be3950_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be3950_entry {
     unsigned char _pad_0[0xA];
-    short unk0A;  // 0A
+    short flagWord;  // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140be3950_entry) == 0x10, "Struct_140be3950_entry layout");
@@ -44,7 +44,7 @@ namespace {
 // Struct_140be3950_visitor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be3950_visitor {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* auxPtr;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be3950_visitor) == 0x10, "Struct_140be3950_visitor layout");
 }
@@ -66,7 +66,7 @@ namespace {
 struct Struct_140be3950_state {
     unsigned char _pad_0[0x50];
     void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* sinkPtr;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be3950_state) == 0x60, "Struct_140be3950_state layout");
 }
@@ -91,7 +91,7 @@ extern "C" char sub_140be3950(_A0x3d37f7d5__CompileExpressionFunctor* unusedArg 
     (void)((void*)unusedArg);
     AllocF f;
     long long count = stateMachine->states.size;  // src: GUESS (high) (loop bound over states)
-    Opaque_140be3950_auxPtr* auxPtr = (Opaque_140be3950_auxPtr*)visitor->unk08;  // src: GUESS (low) (stored in each record)
+    Opaque_140be3950_auxPtr* auxPtr = (Opaque_140be3950_auxPtr*)visitor->auxPtr;  // src: GUESS (low) (stored in each record)
     f.vt = &vtbl_1417efb40;
     f.ctx = scrapOwner;
     BSTArrayBase_SetAllocSize(&scrapOwner->unk18, &f, scrapOwner->unk10, count, 0x18);
@@ -101,12 +101,12 @@ extern "C" char sub_140be3950(_A0x3d37f7d5__CompileExpressionFunctor* unusedArg 
         s64 index = 0;  // src: GUESS (high) (loop counter)
         do {
             Struct_140be3950_state* state = (Struct_140be3950_state*)((char**)stateMachine->states.data)[index];  // src: GUESS (medium) (StateInfo entry)
-            Opaque_140be3950_sinkPtr* sinkPtr = (Opaque_140be3950_sinkPtr*)state->unk58;  // src: GUESS (low) (record first pointer)
+            Opaque_140be3950_sinkPtr* sinkPtr = (Opaque_140be3950_sinkPtr*)state->sinkPtr;  // src: GUESS (low) (record first pointer)
             Struct_140be3950_subObj* subObj = (Struct_140be3950_subObj*)state->unk50;  // src: GUESS (medium) (sub-object to visit)
             if (subObj)
                 hkbBehaviorLinkingUtils_compileExpressionConditions(visitor, &subObj->unk10);
             if (sinkPtr) {
-                short flagWord = entry->unk0A;  // src: GUESS (low) (record word)
+                short flagWord = entry->flagWord;  // src: GUESS (low) (record word)
                 f.vt = &vtbl_1417efb40;
                 f.ctx = scrapOwner;
                 unsigned slot = BSTArrayBase_AddUninitialized(&scrapOwner->unk18, &f,  // src: GUESS (low)

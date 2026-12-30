@@ -6,7 +6,7 @@ namespace {
 // Struct_141237c20_in: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141237c20_in {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short vertex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_141237c20_in) == 0x10, "Struct_141237c20_in layout");
@@ -23,7 +23,7 @@ char* BSNavmeshVertHandle::Construct_141237c20(void* source /* src: GUESS (low) 
     BSNavmeshVertHandle* out /* src: GUESS (medium) */ = this;
     Struct_141237c20_in* in /* src: GUESS (medium) */ = (Struct_141237c20_in*)source;
     out->navMeshInfo = BSNavmesh_QNavmeshInfo((char*)in->unk00);  // src: GUESS (low)
-    out->vertex = in->unk08;
+    out->vertex = in->vertex;
     return (char*)out;  // src: GUESS (low)
 }
 

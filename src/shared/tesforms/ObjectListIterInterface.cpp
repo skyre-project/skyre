@@ -30,7 +30,7 @@ struct Struct_140451680_p {
     unsigned char _pad_0[0x20];
     Struct_140451680_unk20_el* unk20;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140451680_p) == 0x38, "Struct_140451680_p layout");
@@ -57,7 +57,7 @@ void** ObjectListIterInterface::End(void** out) {
     SKD_FN(140451680);
     ObjectListIterInterface* self = this;
     Struct_140451680_p* p = (Struct_140451680_p*)self->objList;
-    uint32_t count = p->unk30;
+    uint32_t count = p->count;
     if (!count) {
         *out = nullptr;
         return out;

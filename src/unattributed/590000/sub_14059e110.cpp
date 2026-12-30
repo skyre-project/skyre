@@ -14,7 +14,7 @@ namespace {
 struct Struct_14059e110_header {
     int unk00;                          // 00
     int unk04;                          // 04
-    void* unk08;                        // 08
+    void* buffer;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14059e110_header) == 0x10, "Struct_14059e110_header layout");
 }
@@ -30,17 +30,17 @@ extern "C" void* sub_14059e110(int w /* src: GUESS (medium) */, int h /* src: GU
     Struct_14059e110_header* header = (Struct_14059e110_header*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) header block
     s64 i = 0;  // src: GUESS (medium) byte index for fill loop
     if (header) {
-        header->unk08 = 0;
+        header->buffer = 0;
         header->unk00 = w;
         header->unk04 = h;
         int size = 4 * h * w;  // src: GUESS (medium) byte count, 4 bytes per pixel
         if (size > 0) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            header->unk08 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)(long long)size, 0, 0);  // src: GUESS (low)
+            header->buffer = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)(long long)size, 0, 0);  // src: GUESS (low)
             if (size > 0LL) {
                 do {
-                    *((char*)header->unk08 + i) = rand();
+                    *((char*)header->buffer + i) = rand();
                     ++i;
                 } while (i < size);
             }
@@ -49,7 +49,7 @@ extern "C" void* sub_14059e110(int w /* src: GUESS (medium) */, int h /* src: GU
         header = 0;
     }
     if (src) {
-        Opaque_14059e110_buffer* buffer = (Opaque_14059e110_buffer*)header->unk08;  // src: GUESS (medium) pixel data pointer
+        Opaque_14059e110_buffer* buffer = (Opaque_14059e110_buffer*)header->buffer;  // src: GUESS (medium) pixel data pointer
         if (buffer)
             crt_memcpy(buffer, src, (unsigned long long)(long long)(4 * h * w));
     }

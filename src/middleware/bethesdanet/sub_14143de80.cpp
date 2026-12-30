@@ -21,14 +21,14 @@ static_assert(sizeof(Struct_14143de80_answer) == 0x1E38, "Struct_14143de80_answe
 // Struct_14143de80_operation: the pending operation the request hands on; src: SHAPE (class not known)
 struct Struct_14143de80_operation {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80  // src: GUESS (confidence: medium) (owned result data)
+    void* list;                        // 80  // src: GUESS (confidence: medium) (owned result data); name src: GUESS (low)
     void* (*unk88)(void*);              // 88  // src: GUESS (confidence: medium) (deleter of unk80)
     unsigned long long unk90;           // 90  // src: GUESS (confidence: medium) (result code)
     unsigned char _pad_98[0x4C8 - 0x98];
     unsigned char unk4C8;  // 4C8 // src: GUESS (confidence: medium) (has data)
     unsigned char _pad_4C9[0x7];
 };
-static_assert(offsetof(Struct_14143de80_operation, unk80) == 0x80, "unk80");
+static_assert(offsetof(Struct_14143de80_operation, list) == 0x80, "unk80");
 static_assert(offsetof(Struct_14143de80_operation, unk88) == 0x88, "unk88");
 static_assert(offsetof(Struct_14143de80_operation, unk90) == 0x90, "unk90");
 static_assert(offsetof(Struct_14143de80_operation, unk4C8) == 0x4C8, "unk4C8");
@@ -176,8 +176,8 @@ extern "C" Struct_14143de80_result* sub_14143de80(Struct_14143de80_self* self /*
     Struct_14143de80_operation* operation = self->unk23028;
     void* (*oldDeleter)(void*) = operation->unk88;
     operation->unk88 = Delete_FixedVector_3cb30;
-    void* oldData = operation->unk80;
-    operation->unk80 = list;
+    void* oldData = operation->list;
+    operation->list = list;
     if (oldDeleter)
         oldDeleter(oldData);
     operation->unk4C8 = 1;

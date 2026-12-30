@@ -20,7 +20,7 @@ namespace {
 // Struct_1410f3000_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f3000_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* gridData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410f3000_a1) == 0x18, "Struct_1410f3000_a1 layout");
 }
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1410f3000_a1) == 0x18, "Struct_1410f3000_a1 layout")
 namespace {
 // Struct_1410f3000_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410f3000_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     int unk20;                          // 20
     int unk24;                          // 24
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1410f3000_node) == 0x28, "Struct_1410f3000_node layo
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char* sub_1410f3000(Struct_1410f3000_a1* gridCtx /* src: GUESS (medium) */, unsigned char* hitFlag /* src: GUESS (medium) */, __m128* pointIn /* src: GUESS (medium) */) {
-    __m128* gridData = (__m128*)gridCtx->unk10;
+    __m128* gridData = (__m128*)gridCtx->gridData;
     __m128 v = _mm_mul_ps(_mm_sub_ps(*pointIn, gridData[0x10]), gridData[0x11]);
     float X = _mm_cvtss_f32(v);
     float Y = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 1));
@@ -72,7 +72,7 @@ extern "C" unsigned char* sub_1410f3000(Struct_1410f3000_a1* gridCtx /* src: GUE
             *hitFlag = 1;
             return hitFlag;
         }
-        node = (Struct_1410f3000_node*)node->unk00;
+        node = (Struct_1410f3000_node*)node->next;
     } while (node);
     *hitFlag = 0;
     return hitFlag;

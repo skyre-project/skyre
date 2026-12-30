@@ -25,11 +25,11 @@ namespace {
 // Struct_1401c6630_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c6630_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401c6630_self) == 0x28, "Struct_1401c6630_self layout");
 }
@@ -40,9 +40,9 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401c6630(Struct_1401c6630_self* self /* src: GUESS (medium) */) {
     try {
-        Struct_1401c6630_entries* entries = (Struct_1401c6630_entries*)self->unk20;  // src: GUESS (medium)
+        Struct_1401c6630_entries* entries = (Struct_1401c6630_entries*)self->entries;  // src: GUESS (medium)
         if (entries) {
-            unsigned count = self->unk04;  // src: GUESS (medium)
+            unsigned count = self->count;  // src: GUESS (medium)
             if (count) {
                 do {
                     --count;
@@ -53,18 +53,18 @@ extern "C" void sub_1401c6630(Struct_1401c6630_self* self /* src: GUESS (medium)
                     }
                     ++entries;
                 } while (count);
-                entries = (Struct_1401c6630_entries*)self->unk20;
+                entries = (Struct_1401c6630_entries*)self->entries;
             }
             // One-time init of the game allocator (MemoryManager::OneTimeInit) before first use.
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // MemoryManager::Deallocate(buffer, aligned = false)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(entries, false);
-            *(long long*)&self->unk04 = 0;
-            self->unk20 = 0;
+            *(long long*)&self->count = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->count = 0;
             self->unk0C = 0;
         }
     } catch (...) { throw; }

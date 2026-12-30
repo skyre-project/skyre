@@ -88,7 +88,7 @@ namespace {
 // Struct_141060680_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141060680_entry {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* body;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141060680_entry) == 0x18, "Struct_141060680_entry layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_141060680_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141060680_body {
     unsigned char _pad_0[0x20];
-    Struct_141060680_shape* unk20;  // 20
+    Struct_141060680_shape* shape;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x88];
     unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
 };
@@ -123,7 +123,7 @@ namespace {
 // Struct_141060680_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141060680_shape {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int type;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     float unk20;  // 20
     unsigned char _pad_24[0xC];
@@ -136,8 +136,8 @@ static_assert(sizeof(Struct_141060680_shape) == 0x48, "Struct_141060680_shape la
 namespace {
 // Struct_141060680_bodies: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141060680_bodies {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* pBody;                        // 00  src: GUESS (low)
+    int numBodies;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141060680_bodies) == 0x10, "Struct_141060680_bodies layout");
@@ -250,7 +250,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
     skel->localFrames.size = 0;
     skel->localFrames.capacityAndFlags = 0x80000000;
 
-    const int numBodies = bodies->unk08;
+    const int numBodies = bodies->numBodies;
     const int totalBones = numBodies + ((Struct_141060680_nubs*)nubs)->unk18;
 
     int cap = parentIndices->capAndFlags & 0x3FFFFFFF;
@@ -339,7 +339,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
     char msgBuf[0x200];  // rbp+0
 
     int idx = 0;
-    if (bodies->unk08 > 0) {
+    if (bodies->numBodies > 0) {
         intptr_t i = 0;
         intptr_t poseOffset = 0;
         s64 boneOffset = 0;
@@ -350,7 +350,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 unsigned int j = 0;
                 intptr_t k = 0;
                 if (idx > 0) {
-                    void** pBody = (void**)bodies->unk00;
+                    void** pBody = (void**)bodies->pBody;
                     while (*pBody != other) {
                         ++j;
                         ++k;
@@ -363,11 +363,11 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
             }
         parent_done:
             ((int16_t*)parentIndices->data)[i] = parentIdx;
-            Struct_141060680_body* body = (Struct_141060680_body*)((void**)bodies->unk00)[i];
+            Struct_141060680_body* body = (Struct_141060680_body*)((void**)bodies->pBody)[i];
 
             for (unsigned int m = 0; m < ((Struct_141060680_nubs*)nubs)->unk18; ++m) {
                 Struct_141060680_entry* entry = (Struct_141060680_entry*)*(char**)(((Struct_141060680_nubs*)nubs)->unk08 + 8LL * m);
-                if ((char*)body == entry->unk10) {
+                if ((char*)body == entry->body) {
                     if (nubParents.arr.size == (nubParents.arr.capAndFlags & 0x3FFFFFFF))
                         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &nubParents.arr, 4);
                     ((int*)nubParents.arr.data)[nubParents.arr.size] = idx;
@@ -379,7 +379,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
             if (parentIdx < 0) {
                 hkQsTransform_SetFromMatrix((char*)((Struct_141060680_data_el*)refPose->data)[idx].unk00, bodyXf);
             } else {
-                Struct_141060680_parentBody* parentBody = (Struct_141060680_parentBody*)((void**)bodies->unk00)[parentIdx];
+                Struct_141060680_parentBody* parentBody = (Struct_141060680_parentBody*)((void**)bodies->pBody)[parentIdx];
                 hkQsTransform_SetFromMatrix((char*)&childQs, bodyXf);
                 hkQsTransform_SetFromMatrix((char*)&parentQs, (char*)&parentBody->unk170);
 
@@ -460,7 +460,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
             ++i;
             poseOffset += 0x30;
             boneOffset += 0x10;
-        } while (idx < bodies->unk08);
+        } while (idx < bodies->numBodies);
         extraCount = ((Struct_141060680_nubs*)nubs)->unk18;
     }
 
@@ -470,13 +470,13 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
         unsigned int k = 0;
         do {
             Struct_141060680_entry* entry = (Struct_141060680_entry*)*(char**)(((Struct_141060680_nubs*)nubs)->unk08 + 8LL * k);
-            Struct_141060680_body* body = (Struct_141060680_body*)entry->unk10;
+            Struct_141060680_body* body = (Struct_141060680_body*)entry->body;
             int parentBone = ((int*)nubParents.arr.data)[(int)k];
-            Struct_141060680_shape* shape = body->unk20;
+            Struct_141060680_shape* shape = body->shape;
             if (shape) {
                 const __m128 zero = _mm_setzero_ps();
                 __m128 nub = zero;
-                int type = shape->unk18;
+                int type = shape->type;
                 if (type == 5) {  // capsule: far end of the segment plus the radius
                     hkQsTransform_SetFromMatrix((char*)&childQs, (char*)((Struct_141060680_body_2*)body)->unk170);
                     __m128 diff = _mm_sub_ps(_mm_loadu_ps((float*)&shape->unk30), ld((char*)&shape->unk40));
@@ -494,7 +494,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                     __m128 rad = _mm_load_ss(&shape->unk20);
                     rad = _mm_shuffle_ps(rad, rad, 0);
                     nub = _mm_add_ps(diff, _mm_mul_ps(_mm_mul_ps(inv, diff), rad));
-                    type = shape->unk18;
+                    type = shape->type;
                 }
                 if (type == 4) {
                     float diameter = shape->unk20 + shape->unk20;

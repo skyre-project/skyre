@@ -1375,7 +1375,7 @@ namespace {
 // Struct_1411bfa50_mesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411bfa50_mesh {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     void* unk28;  // 28
 };
@@ -2849,7 +2849,7 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t
 
     Struct_1411bfa50_mesh* mesh = (Struct_1411bfa50_mesh*)edge_ref->mesh;
     uint16_t* tri_ptr = (uint16_t*)&((Struct_1411bfa50_unk28_el*)mesh->unk28)[(uint64_t)edge_ref->tri];
-    float* verts = (float*)mesh->unk10;
+    float* verts = (float*)mesh->verts;
 
     uint64_t offsetA = (uint64_t)tri_ptr[0] * 3;
     uint64_t offsetB = (uint64_t)tri_ptr[1] * 3;

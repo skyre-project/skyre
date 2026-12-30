@@ -5,16 +5,16 @@ namespace {
 // Struct_14064aab0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064aab0_self {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* linked;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14064aab0_self) == 0x40, "Struct_14064aab0_self layout");
 }
 extern "C" void sub_14064aab0(Struct_14064aab0_self* self) {
-    char* linked = (char*)self->unk38;  // src: GUESS (medium) (object held at +0x38)
+    char* linked = (char*)self->linked;  // src: GUESS (medium) (object held at +0x38)
     if (linked) {
         bool notSelf = linked != (char*)self;  // src: GUESS (medium) (flag passed to vtable slot 0x20)
         // Vtable slot 0x20 is called with the flag, then the link is cleared.
         (*(void (**)(void*, bool))(*(char**)linked + 0x20))(linked, notSelf);
-        self->unk38 = 0;
+        self->linked = 0;
     }
 }

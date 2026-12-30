@@ -9,7 +9,7 @@ namespace {
 struct Struct_1409caa60_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* incoming;                        // 08  src: GUESS (low)
     Struct_1409caa60_node* unk10;       // 10
 };
 static_assert(sizeof(Struct_1409caa60_node) == 0x18, "Struct_1409caa60_node layout");
@@ -34,7 +34,7 @@ namespace {
 // ConstructEntry_1409caa60: fills a slot with a key, a value (taking a reference on it) and its chain link.
 void ConstructEntry_1409caa60(Struct_1409caa60_node* slot, const unsigned& key, volatile long* const& value, Struct_1409caa60_node* next) {
     slot->unk00 = key;
-    slot->unk08 = (void*)value;
+    slot->incoming = (void*)value;
     if (value)
         _InterlockedIncrement(value);
     slot->unk10 = next;
@@ -43,12 +43,12 @@ void ConstructEntry_1409caa60(Struct_1409caa60_node* slot, const unsigned& key, 
 // AssignValue_1409caa60: replaces the value of an existing entry; the old value is released when its count reaches zero.
 void AssignValue_1409caa60(Struct_1409caa60_node* slot, volatile long* const& value) {
     volatile long* incoming = value;
-    volatile long* current = (volatile long*)slot->unk08;
+    volatile long* current = (volatile long*)slot->incoming;
     if (incoming == current)
         return;
     if (incoming)
         _InterlockedIncrement(incoming);
-    slot->unk08 = (void*)incoming;
+    slot->incoming = (void*)incoming;
     if (current && _InterlockedDecrement(current) == 0) {
         Struct_1409caa60_oldValue* old = (Struct_1409caa60_oldValue*)current;
         BSTArray_dtor_cac50((char*)&old->unk08);

@@ -13,7 +13,7 @@
 namespace {
 // Struct_140fff490_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fff490_elem {
-    int unk00;  // 00
+    int level;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
@@ -35,7 +35,7 @@ struct Struct_140fff490_arr {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fff490_arr) == 0x18, "Struct_140fff490_arr layout");
@@ -106,7 +106,7 @@ struct Obj : Mid {
 namespace {
 // Struct_140fff970_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fff970_entry {
-    unsigned int unk00;  // 00
+    unsigned int keyVal;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
@@ -120,7 +120,7 @@ struct Struct_140fff970_entries {
     char* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fff970_entries) == 0x18, "Struct_140fff970_entries layout");
@@ -173,7 +173,7 @@ struct Struct_140fff310_dstArr {
     char* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fff310_dstArr) == 0x18, "Struct_140fff310_dstArr layout");
@@ -244,20 +244,20 @@ inline void ReadWord_fff490(NiBinaryStream* binStream, void* value) {
 // the LOD table as an array of 0x10-byte entries: grows or shrinks it to the given size
 inline void Resize_fff490(Struct_140fff490_arr* arr, unsigned count) {
     bool resized = true;
-    if (count == arr->unk10) {
+    if (count == arr->count) {
         resized = true;
     } else if (count > arr->unk08) {
         resized = arr->unk08 == 0 ? BSTArrayHeapAllocator_Allocate((void**)arr, count, 0x10)
-                                  : BSTArrayHeapAllocator_Reallocate((void**)arr, count, arr->unk10, 0, 0, 0x10);
+                                  : BSTArrayHeapAllocator_Reallocate((void**)arr, count, arr->count, 0, 0, 0x10);
         if (resized)
-            BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, arr->unk10, count - arr->unk10);
-    } else if (count < arr->unk10) {
-        sub_140fffef0(arr, count, arr->unk10 - count);
+            BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, arr->count, count - arr->count);
+    } else if (count < arr->count) {
+        sub_140fffef0(arr, count, arr->count - count);
     } else {
-        BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, arr->unk10, count - arr->unk10);
+        BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, arr->count, count - arr->count);
     }
     if (resized)
-        arr->unk10 = count;
+        arr->count = count;
 }
 // one bone's level and name
 struct BoneEntry_fff490 {
@@ -286,7 +286,7 @@ void BSBoneLODExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) */) th
             ReadWord_fff490(stream->iStr, &entry.level);
             stream->LoadFixedString((long long*)&entry.name);
             Struct_140fff490_elem* elem = &((Struct_140fff490_elem*)arr->unk00)[(size_t)index];
-            elem->unk00 = entry.level;
+            elem->level = entry.level;
             BSFixedString_assign_b11e0((char**)&elem->unk08, (char**)&entry.name);
         }
     }
@@ -368,7 +368,7 @@ void BSBoneLODExtraData::AddBoneLODData(unsigned int key /* src: GUESS (medium) 
     HandleGuard g((void* const*)src);  // src: GUESS (medium) (guard holding the copied handle)
     Struct_140fff970_entries* entries = (Struct_140fff970_entries*)&self->boneLODA;  // src: GUESS (medium) (sorted entry block at +0x18)
     unsigned int index = 0xFFFFFFFF;  // src: GUESS (medium)
-    int count = entries->unk10;  // src: GUESS (medium)
+    int count = entries->count;  // src: GUESS (medium)
     int lo = 0;  // src: GUESS (medium)
     if (count) {
         int hi = count - 1;  // src: GUESS (medium)
@@ -404,10 +404,10 @@ insert: {
     SearchFunctor f;  // src: GUESS (medium) (functor for the helper call)
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = (char*)entries;
-    if (BSTArrayBase_InsertUninitialized(&entries->unk10, &f, entries->unk00,
+    if (BSTArrayBase_InsertUninitialized(&entries->count, &f, entries->unk00,
                                          entries->unk08, index, 16)) {
         Struct_140fff970_entry* entry = (Struct_140fff970_entry*)(entries->unk00 + 0x10 * (size_t)index);  // src: GUESS (medium)
-        entry->unk00 = keyVal;
+        entry->keyVal = keyVal;
         BSFixedString_ctor_b1040(&entry->unk08, &g.h);
     }
 }
@@ -450,7 +450,7 @@ void BSBoneLODExtraData::MergeSortedKeyStringPairs(NiExtraData* dstSet /* src: G
             Entry tmp2(tmp1);  // src: GUESS (low) copy used for insertion
 
             unsigned int idx = 0xFFFFFFFF;  // src: GUESS (medium) insertion index
-            int count = dstArr->unk10;  // src: GUESS (medium) element count
+            int count = dstArr->count;  // src: GUESS (medium) element count
             if (!count) {
                 idx = 0;
             } else {
@@ -484,7 +484,7 @@ void BSBoneLODExtraData::MergeSortedKeyStringPairs(NiExtraData* dstSet /* src: G
         insert_elem: {
             HeapAlloc functor(((char*)dstArr));  // src: GUESS (low) allocator wrapper for the array
             bool ok = BSTArrayBase_InsertUninitialized(  // src: GUESS (medium) insert result
-                &dstArr->unk10,
+                &dstArr->count,
                 &functor.vt,
                 dstArr->unk00,
                 dstArr->unk08,

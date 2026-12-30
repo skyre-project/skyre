@@ -31,7 +31,7 @@ namespace {
 // Struct_1414c11e0_entryNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c11e0_entryNode {
     unsigned char _pad_0[0x8];
-    Struct_1414c11e0_entryNode* unk08;  // 08
+    Struct_1414c11e0_entryNode* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
@@ -46,8 +46,8 @@ namespace {
 struct Struct_1414c11e0_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* stack;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c11e0_bucket) == 0x18, "Struct_1414c11e0_bucket layout");
 }
@@ -178,9 +178,9 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             char* bucketTable = (char*)vm->allRunningStacks.entries;  // src: GUESS (medium)
             if (bucketTable) {
                 Struct_1414c11e0_bucket* bucket = (Struct_1414c11e0_bucket*)(bucketTable + 0x18ULL * (hash & (vm->allRunningStacks.capacity - 1)));  // src: GUESS (medium)
-                for (bool done = (bucket->unk10 == nullptr); !done; done = ((char*)bucket == (char*)vm->allRunningStacks.sentinel)) {  // src: GUESS (medium)
+                for (bool done = (bucket->next == nullptr); !done; done = ((char*)bucket == (char*)vm->allRunningStacks.sentinel)) {  // src: GUESS (medium)
                     if (bucket->unk00 == stackId) {
-                        volatile long* newStack = (volatile long*)bucket->unk08;  // src: GUESS (medium)
+                        volatile long* newStack = (volatile long*)bucket->stack;  // src: GUESS (medium)
                         if (newStack != sp.p) {
                             volatile long* oldStack = sp.p;  // src: GUESS (medium)
                             if (newStack) {
@@ -221,7 +221,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                         }
                         goto next_iter;
                     }
-                    bucket = (Struct_1414c11e0_bucket*)bucket->unk10;
+                    bucket = (Struct_1414c11e0_bucket*)bucket->next;
                 }
             }
             char msg2[1024];  // src: GUESS (medium)
@@ -292,7 +292,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                     Opaque_1414c11e0_obj* obj = (Opaque_1414c11e0_obj*)*(void**)BSScript_Variable_AsObjectReference((unsigned int*)&entryNode->unk28);  // src: GUESS (low)
                     if (obj)
                         BSScript_Object_UnlockForRunning(obj, stackData);
-                    entryNode = entryNode->unk08;
+                    entryNode = entryNode->next;
                     BSScript_Stack_PopFrame(stackData);
                 }
                 unsigned long long nextState[2];  // src: GUESS (low)

@@ -20,7 +20,7 @@ struct Struct_14027b300_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027b300_node) == 0x18, "Struct_14027b300_node layout");
 }
@@ -46,7 +46,7 @@ extern "C" bool sub_14027b300(clib::BSTScatterTable* table /* src: GUESS (medium
     if (buckets) {
         unsigned long long bucketIndex = hash & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
         Struct_14027b300_node* node = (Struct_14027b300_node*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium)
-        if (node->unk10 != nullptr) {
+        if (node->next != nullptr) {
             Struct_14027b300_prev* prev = 0;  // src: GUESS (medium)
             // the key is read once, after the hash call; the loop compares against this copy
             unsigned int searchKey = *key;
@@ -54,14 +54,14 @@ extern "C" bool sub_14027b300(clib::BSTScatterTable* table /* src: GUESS (medium
                 if (node->unk00 == searchKey) {
                     *outValue = node->unk08;
                     found = true;
-                    Struct_14027b300_next* next = (Struct_14027b300_next*)node->unk10;  // src: GUESS (medium)
+                    Struct_14027b300_next* next = (Struct_14027b300_next*)node->next;  // src: GUESS (medium)
                     char* end = (char*)table->sentinel;  // src: GUESS (medium)
                     if ((char*)next == end) {
                         if (prev)
                             prev->unk10 = end;
-                        node->unk10 = 0;
+                        node->next = 0;
                     } else {
-                        node->unk10 = 0;
+                        node->next = 0;
                         // memcpy_s copies the link into the slot; a missing link zeroes the slot and raises EINVAL (0x16)
                         memcpy_s(node, sizeof(*node), next, sizeof(*next));
                         next->unk10 = 0;
@@ -69,7 +69,7 @@ extern "C" bool sub_14027b300(clib::BSTScatterTable* table /* src: GUESS (medium
                     ++table->free;
                 } else {
                     prev = (Struct_14027b300_prev*)node;
-                    node = (Struct_14027b300_node*)node->unk10;
+                    node = (Struct_14027b300_node*)node->next;
                 }
             } while (!found && (char*)node != (char*)table->sentinel);
         }

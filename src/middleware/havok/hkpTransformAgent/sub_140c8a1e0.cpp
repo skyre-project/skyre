@@ -12,7 +12,7 @@ namespace {
 // Struct_140c8a1e0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8a1e0_shape {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long shape;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
     unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
 };
@@ -40,7 +40,7 @@ extern "C" void sub_140c8a1e0(hkpTransformAgent* transformAgent /* src: GUESS (h
     TempCdBody tempBody;
     tempBody.m_motion = transform;
     tempBody.m_parent = bodyA;
-    tempBody.m_shape = shape->unk28;
+    tempBody.m_shape = shape->shape;
     tempBody.m_shapeKey = 0;
 
     subAgent->getClosestPoints((hkpCdBody*)&tempBody, bodyB, collisionInput, pointCollector);

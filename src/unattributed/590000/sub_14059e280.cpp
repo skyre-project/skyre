@@ -34,7 +34,7 @@ namespace {
 struct Struct_14059e280_slotTable {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* slotEntries;                        // 08  src: GUESS (low)
     long unk10;                         // 10
 };
 static_assert(sizeof(Struct_14059e280_slotTable) == 0x18, "Struct_14059e280_slotTable layout");
@@ -50,7 +50,7 @@ extern "C" void* sub_14059e280(Struct_14059e280_self* self /* src: GUESS (medium
     if (slotIndex < slotTable->unk00) {
         // vfunc at +8 allocates the per-thread object for this index
         slot = (Opaque_14059e280_slot*)(*(void* (**)(void*, unsigned))(self->unk00)->unk08)(self, slotIndex);
-        char* slotEntries = (char*)slotTable->unk08;  // src: GUESS (medium)
+        char* slotEntries = (char*)slotTable->slotEntries;  // src: GUESS (medium)
         *(void**)(slotEntries + (size_t)slotIndex * 16 + 8) = slot;
         *(unsigned*)(slotEntries + (size_t)slotIndex * 16) = GetCurrentThreadId();
         TlsSetValue(slotTable->unk04, slot);

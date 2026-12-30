@@ -58,7 +58,7 @@ namespace {
 // Struct_140bcc7e0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcc7e0_v21 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short transformOffset;  // 14  src: GUESS (low)
     unsigned char _pad_16[0x1E];
     short unk34;  // 34
 };
@@ -118,7 +118,7 @@ namespace {
 // Struct_140bcc7e0_v35_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcc7e0_v35_base {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* mirroredPoseData;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bcc7e0_v35_base) == 0x48, "Struct_140bcc7e0_v35_base layout");
 }
@@ -318,7 +318,7 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
                                 Obj51 output(poseOutput.p0, (unsigned char)isRagdollInWorld);
                                 *(unsigned short*)&self->unk240 = BShkbAnimationGraph_BlendPoses((char*)self, self->interpolationAmounts[0], &output, interpolates);
                                 Struct_140bcc7e0_v21* ptr = (Struct_140bcc7e0_v21*)output.ptr;
-                                intptr_t transformOffset = ptr->unk14;
+                                intptr_t transformOffset = ptr->transformOffset;
                                 transform.r0 = _mm_loadu_ps((const float*)((char*)ptr + transformOffset));
                                 transform.r1 = _mm_loadu_ps((const float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->unk10[0]);
                                 transform.r2 = _mm_loadu_ps((const float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->unk20[0]);
@@ -358,7 +358,7 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
         *(unsigned long long*)&self->interpolationAmounts = 0x3F800000ULL;
         bool isSet = false;
         Struct_140bcc7e0_v35_base* v35_base = (Struct_140bcc7e0_v35_base*)self->characterInstance.unk50;
-        Struct_140bcc7e0_v35* mirroredPoseData = (Struct_140bcc7e0_v35*)v35_base->unk40;
+        Struct_140bcc7e0_v35* mirroredPoseData = (Struct_140bcc7e0_v35*)v35_base->mirroredPoseData;
         if (mirroredPoseData && mirroredPoseData->unk88 && (void*)self->characterInstance.unk40) {
             char* lockWorld = hkbContext_getWorld(context);
             {

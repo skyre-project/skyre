@@ -37,7 +37,7 @@ namespace {
 struct Struct_1401f8320_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401f8320_list) == 0x18, "Struct_1401f8320_list layout");
@@ -131,10 +131,10 @@ bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name
         BGSMultiTechniqueAttach_PerformMultiAttach(newObj, (char*)arData);
         Struct_1401f8320_list* list = (Struct_1401f8320_list*)*arpAttachObjsA;  // src: GUESS (medium)
         char** it = 0;  // src: GUESS (low)
-        if (list->unk10)
+        if (list->count)
             it = (char**)list->unk00;
         for (;;) {
-            unsigned long long count = (unsigned int)list->unk10;  // src: GUESS (low)
+            unsigned long long count = (unsigned int)list->count;  // src: GUESS (low)
             char** end = count ? (char**)list->unk00 + count : 0;  // src: GUESS (low)
             if (it == end)
                 break;

@@ -152,7 +152,7 @@ namespace {
 // Struct_140e3ea10_para: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3ea10_para {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long length;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     Struct_140e3ea10_pf* unk18;         // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
@@ -383,7 +383,7 @@ namespace {
 // Struct_140e426f0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e426f0_result {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long endOffset;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e426f0_result) == 0x40, "Struct_140e426f0_result layout");
 }
@@ -391,7 +391,7 @@ namespace {
 // Struct_140e426f0_indexPair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e426f0_indexPair {
     Struct_140e426f0_unk00* unk00;      // 00
-    long long unk08;                    // 08
+    long long index;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e426f0_indexPair) == 0x10, "Struct_140e426f0_indexPair layout");
 }
@@ -399,7 +399,7 @@ namespace {
 // Struct_140e426f0_prevEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e426f0_prevEntry {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long length;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
     long long unk38;  // 38
 };
@@ -433,7 +433,7 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
         ++counter;
         Struct_140e3ea10_para* para = (Struct_140e3ea10_para*)((char**)list->unk00)[idx];
         if (counter == last) {
-            u64 len = para->unk08;
+            u64 len = para->length;
             if (len == 0)
                 goto next;
             uint16_t* t = (uint16_t*)para->unk00;
@@ -510,7 +510,7 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
             it.pos = 0;
             int* cur = nullptr;
 
-            if ((u64)para->unk08 != 0) {
+            if ((u64)para->length != 0) {
                 do {
                     RunIt* r;
                     {
@@ -783,13 +783,13 @@ long long GFxStyledText::InsertStyledTextEntry(void* indexPair__p, Struct_140e42
     // indexPair[0] is the backing array header, indexPair[1] the requested index
     if (!indexPair->unk00)
         return AppendNode_3c060(this, (char*)name);
-    long long index = indexPair->unk08;  // src: GUESS (high)
+    long long index = indexPair->index;  // src: GUESS (high)
     if (index < 0 || index >= indexPair->unk00->unk08)
         return AppendNode_3c060(this, (char*)name);
     unsigned long long endOffset = 0;  // src: GUESS (low)
     if (index) {
         Struct_140e426f0_prevEntry* prevEntry = (Struct_140e426f0_prevEntry*)*(long long**)((long long)((this->Paragraphs)) + 8 * index - 8);  // src: GUESS (medium)
-        unsigned long long prevLen = prevEntry->unk08;  // src: GUESS (low)
+        unsigned long long prevLen = prevEntry->length;  // src: GUESS (low)
         long long prevBase = prevEntry->unk38;  // src: GUESS (low)
         if (prevLen) {
             unsigned long long lastPos = prevLen - 1;  // src: GUESS (low)
@@ -823,6 +823,6 @@ long long GFxStyledText::InsertStyledTextEntry(void* indexPair__p, Struct_140e42
     }
     ((long long*)*slots)[index] = newEntryInit;
     Struct_140e426f0_result* result = (Struct_140e426f0_result*)((long long*)*slots)[index];  // src: GUESS (medium)
-    result->unk38 = endOffset;
+    result->endOffset = endOffset;
     return (long long)result;
 }

@@ -35,7 +35,7 @@ namespace {
 // Struct_1411a3b60_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a3b60_d {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* buffer;                        // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
@@ -61,7 +61,7 @@ extern "C" void sub_1411a3b60(Struct_1411a3b60_png* png, Struct_1411a3b60_info* 
                     Struct_1411a3b60_d* d = &((Struct_1411a3b60_d*)dst)[(info->unkE8 + i)];
                     strncpy((char*)d, (char*)(p - 2), 5);
                     void* buf = png_malloc_warn(png, (int)*p);
-                    d->unk08 = buf;
+                    d->buffer = buf;
                     if (buf == 0) {
                         png_warning_a16f0(png, "Out of memory processing unknown chunk.");
                     } else {

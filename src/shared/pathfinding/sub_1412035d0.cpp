@@ -7,7 +7,7 @@ namespace {
 struct Struct_1412035d0_node {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412035d0_node) == 0x10, "Struct_1412035d0_node layout");
 }
@@ -21,7 +21,7 @@ extern "C" bool sub_1412035d0(clib::BSTScatterTable* hashMap /* src: GUESS (medi
     if (buckets) {
         // bucket index = hash & (capacity - 1); capacity is a power of two
         Struct_1412035d0_node* node = &((Struct_1412035d0_node*)buckets)[(unsigned long long)(hash & (hashMap->capacity - 1))];  // src: GUESS (medium) (chain head node, 16-byte entries)
-        if (node->unk08) {
+        if (node->next) {
             // the key is read once; the chain is walked until a hit or the sentinel
             const unsigned wanted = *key;
             do {
@@ -29,7 +29,7 @@ extern "C" bool sub_1412035d0(clib::BSTScatterTable* hashMap /* src: GUESS (medi
                     *outValue = node->unk04;
                     found = true;
                 } else {
-                    node = (Struct_1412035d0_node*)node->unk08;
+                    node = (Struct_1412035d0_node*)node->next;
                 }
             } while (!found && (char*)node != (char*)hashMap->sentinel);
         }

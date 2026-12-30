@@ -19,12 +19,12 @@ namespace {
 // Struct_140ef2450_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef2450_self {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* stream;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef2450_self) == 0x2A0, "Struct_140ef2450_self layout");
 }
 extern "C" int sub_140ef2450(Struct_140ef2450_self* self /* src: GUESS (medium) */, Opaque_140ef2450_input* input /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
-    Struct_140ef2450_stream* stream = (Struct_140ef2450_stream*)self->unk298;  // src: GUESS (medium) (sub-object at 0x298 that receives the read)
+    Struct_140ef2450_stream* stream = (Struct_140ef2450_stream*)self->stream;  // src: GUESS (medium) (sub-object at 0x298 that receives the read)
     int elementSize = 2;  // src: GUESS (medium) (value passed by pointer to callee)
     int bytesRead = (((int (*)(char*, void*, unsigned int, int*, int))stream->unk10))((char*)stream, input, count + count, &elementSize, 1);  // src: GUESS (low)
     stream->unk08 += bytesRead;

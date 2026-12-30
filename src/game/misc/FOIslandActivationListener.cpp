@@ -72,7 +72,7 @@ namespace {
 // Struct_1403fcdc0_classCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fcdc0_classCursor {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fcdc0_classCursor) == 0x10, "Struct_1403fcdc0_classCursor layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_1403fd240_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fd240_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fd240_entry) == 0x10, "Struct_1403fd240_entry layout");
 }
@@ -93,7 +93,7 @@ namespace {
 // Struct_1403fd240_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fd240_node {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* refNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403fd240_node) == 0x18, "Struct_1403fd240_node layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_1403fcd50_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fcd50_entry {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char state;  // 160  src: GUESS (low)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_1403fcd50_entry) == 0x168, "Struct_1403fcd50_entry layout");
@@ -195,7 +195,7 @@ long long FOIslandActivationListener::ProcessEntryList(hkpSimulationIsland* cont
                 result = (long long)container->entities.unk00;
                 Struct_1403fcd50_entry* entry = (Struct_1403fcd50_entry*)((long long*)result)[index];  // src: GUESS (medium)
                 if (entry) {
-                    unsigned char state = entry->unk160;  // src: GUESS (medium)
+                    unsigned char state = entry->state;  // src: GUESS (medium)
                     // states 4, 5 and 7 are skipped
                     if ((unsigned char)(state - 4) > 1u && state != 7) {
                         result = HandleActiveDynamicEntity((long long)entry, 1);
@@ -248,7 +248,7 @@ void FOIslandActivationListener::ProcessIslandEntities(hkpSimulationIsland* owne
                 Struct_1403fcdc0_classCursor* classCursor = (Struct_1403fcdc0_classCursor*)((bhkRigidBody*)collNode)->GetRTTI();  // src: GUESS (low)
                 if (classCursor) {
                     while ((char*)classCursor != bhkRigidBody_ms_RTTI) {
-                        classCursor = (Struct_1403fcdc0_classCursor*)classCursor->unk08;
+                        classCursor = (Struct_1403fcdc0_classCursor*)classCursor->next;
                         if (!classCursor) {
                             collNode = 0;
                             break;
@@ -367,7 +367,7 @@ void FOIslandActivationListener::entityAddedCallback(hkpWorldObject* self /* src
             Struct_1403fcdc0* slot = (Struct_1403fcdc0*)hkpWorldObject_GetProperty_47d80(&keyStorage, self, 2);
             Struct_1403fd240_node* node = (Struct_1403fd240_node*)slot->unk00;
             if (node)
-                refNode = (Opaque_1403fd240_refNode*)node->unk10;
+                refNode = (Opaque_1403fd240_refNode*)node->refNode;
             else
                 refNode = 0;
             selected = 0;
@@ -388,7 +388,7 @@ void FOIslandActivationListener::entityAddedCallback(hkpWorldObject* self /* src
                             entry = (Struct_1403fd240_entry*)((NiObject*)container)->GetRTTI();
                             if (entry) {
                                 while ((char*)entry != bhkRigidBody_ms_RTTI) {
-                                    entry = (Struct_1403fd240_entry*)entry->unk08;
+                                    entry = (Struct_1403fd240_entry*)entry->next;
                                     if (!entry)
                                         goto LABEL_21;
                                 }

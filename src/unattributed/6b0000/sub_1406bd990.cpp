@@ -45,7 +45,7 @@ namespace {
 // Struct_1406bd990_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bd990_inner {
     unsigned char _pad_0[0x10];
-    Struct_1406bd990_shape* unk10;  // 10
+    Struct_1406bd990_shape* shape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406bd990_inner) == 0x18, "Struct_1406bd990_inner layout");
 }
@@ -70,7 +70,7 @@ extern "C" bool sub_1406bd990(Obj* obj /* src: GUESS (medium) */, Struct_14069e0
                     if (*(char**)hkObj) {
                         Struct_1406bd990_inner* inner = (Struct_1406bd990_inner*)*(char**)(*(char**)hkObj + 0x10);  // src: GUESS (low)
                         if (inner) {
-                            Struct_1406bd990_shape_2* shape = (Struct_1406bd990_shape_2*)inner->unk10;  // src: GUESS (low)
+                            Struct_1406bd990_shape_2* shape = (Struct_1406bd990_shape_2*)inner->shape;  // src: GUESS (low)
                             if (shape) {
                                 if (shape->unk18 == 5) {
                                     char chain[64];  // src: GUESS (low)

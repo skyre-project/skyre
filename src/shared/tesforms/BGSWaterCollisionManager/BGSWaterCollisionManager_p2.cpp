@@ -61,7 +61,7 @@ namespace {
 // Struct_140526fb0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140526fb0_obj {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x34];
     unsigned int unk4C;  // 4C
     unsigned char _pad_50[0x150];
@@ -218,7 +218,7 @@ void BGSWaterCollisionManager::ApplyCurrent(float deltaTime /* src: GUESS (low) 
     __m128 scale;  // src: GUESS (medium)
 
     if (obj) {
-        world = obj->unk10;
+        world = obj->world;
         if (world) {
             pos = *(__m128*)obj->unk1A0;
             scaleVec = *(__m128*)obj->unk230;

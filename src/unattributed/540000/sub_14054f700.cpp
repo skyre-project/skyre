@@ -17,7 +17,7 @@ namespace {
 struct Struct_14054f700_container {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14054f700_container) == 0x18, "Struct_14054f700_container layout");
@@ -32,10 +32,10 @@ extern "C" __int64 sub_14054f700(Struct_14054f690* self /* src: GUESS (medium) *
     Struct_14054f700_container* container = (Struct_14054f700_container*)((Struct_14054f700_self*)self)->unk08;  // src: GUESS (medium) (container at self+8)
     void** cur = 0;  // src: GUESS (medium) (iterator over entries)
     unsigned count;  // src: GUESS (medium) (entry count at container+0x10)
-    if (container->unk10)
+    if (container->count)
         cur = (void**)container->unk00;
     for (;;) {
-        count = container->unk10;
+        count = container->count;
         void** endPtr = count ? ((void**)container->unk00 + count) : 0;  // src: GUESS (medium) (one past last entry)
         if (cur == endPtr)
             break;
@@ -46,7 +46,7 @@ extern "C" __int64 sub_14054f700(Struct_14054f690* self /* src: GUESS (medium) *
     void** data = (void**)container->unk00;  // src: GUESS (medium) (entry buffer)
     if (data) {
         if (count) {
-            unsigned long long remaining = (unsigned int)container->unk10;  // src: GUESS (medium) (loop counter)
+            unsigned long long remaining = (unsigned int)container->count;  // src: GUESS (medium) (loop counter)
             do {
                 if (*data)
                     hkReferencedObject_RemoveReference((RefObj*)*data);
@@ -55,7 +55,7 @@ extern "C" __int64 sub_14054f700(Struct_14054f690* self /* src: GUESS (medium) *
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(container);
-        container->unk10 = 0;
+        container->count = 0;
     }
     __int64 teardownResult = sub_1405513f0(container);  // src: GUESS (low) (teardown return value)
     BGSSynchronizedAnimationManager_pInstance = 0;

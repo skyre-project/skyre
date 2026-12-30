@@ -11,7 +11,7 @@ struct Struct_140cd2320_sentinel;
 namespace {
 // Struct_140cd2320_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd2320_listHead {
-    Struct_140cd2320_sentinel* unk00;  // 00
+    Struct_140cd2320_sentinel* sentinel;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd2320_listHead) == 0x8, "Struct_140cd2320_listHead layout");
 }
@@ -38,7 +38,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS (medium) */) {
-    Struct_140cd2320_head* head = (Struct_140cd2320_head*)listHead->unk00;  // src: GUESS (medium)
+    Struct_140cd2320_head* head = (Struct_140cd2320_head*)listHead->sentinel;  // src: GUESS (medium)
     if (head) {
         void** node = (void**)head->unk00;  // src: GUESS (medium)
         if (node != (void**)head) {
@@ -50,18 +50,18 @@ extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS 
                     MemoryManager_Instance_cbuffer.Deallocate(node, false);
                 } catch (...) { throw; }
                 node = next;
-                head = (Struct_140cd2320_head*)listHead->unk00;
-            } while (next != (void**)listHead->unk00);
+                head = (Struct_140cd2320_head*)listHead->sentinel;
+            } while (next != (void**)listHead->sentinel);
         }
         head->unk08 = head;
-        *(void**)listHead->unk00 = listHead->unk00;
-        Struct_140cd2320_sentinel* sentinel = listHead->unk00;  // src: GUESS (low)
+        *(void**)listHead->sentinel = listHead->sentinel;
+        Struct_140cd2320_sentinel* sentinel = listHead->sentinel;  // src: GUESS (low)
         if (sentinel) {
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             try {
                 MemoryManager_Instance_cbuffer.Deallocate(sentinel, false);
             } catch (...) { throw; }
-            listHead->unk00 = 0;
+            listHead->sentinel = 0;
         }
     }
 }

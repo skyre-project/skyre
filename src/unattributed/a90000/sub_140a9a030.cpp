@@ -13,7 +13,7 @@ namespace {
 struct Struct_140a9a030_strm {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned int avail;                 // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
     unsigned char _pad_20[0x8];
     Struct_140a9a030_ds* unk28;  // 28
@@ -37,7 +37,7 @@ struct Struct_140a9a030_ds {
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    unsigned int length;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a9a030_ds) == 0x30, "Struct_140a9a030_ds layout");
@@ -124,8 +124,8 @@ extern "C" int sub_140a9a030(Struct_140a97980* self, int flush) {
             self->unk84 = self->unk94;
             Struct_140a9a030_ds* ds = strm->unk28;
             bi_flush_Thunk(ds);
-            u32 len = ds->unk28;
-            u32 avail = strm->unk18;
+            u32 len = ds->length;
+            u32 avail = strm->avail;
             if (len > avail) {
                 len = avail;
             }
@@ -134,9 +134,9 @@ extern "C" int sub_140a9a030(Struct_140a97980* self, int flush) {
                 *(char**)&strm->unk10 += len;
                 *(char**)&ds->unk20 += len;
                 strm->unk1C += len;
-                strm->unk18 -= len;
-                ds->unk28 -= len;
-                if ((u32)ds->unk28 == 0) {
+                strm->avail -= len;
+                ds->length -= len;
+                if ((u32)ds->length == 0) {
                     ds->unk20 = ds->unk10;
                 }
             }

@@ -82,7 +82,7 @@ namespace {
 struct Struct_1410d9310_subObj2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    Struct_1410d9310_hdr* unk40;  // 40
+    Struct_1410d9310_hdr* hdr;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d9310_subObj2) == 0x48, "Struct_1410d9310_subObj2 layout");
 }
@@ -134,8 +134,8 @@ extern "C" char* sub_1410d9310(char* outFlag /* src: GUESS (medium) */, Struct_1
                     if (type == 0xB) {
                         Struct_1410d9310_subObj2* subObj2 = (Struct_1410d9310_subObj2*)*(char**)&((Struct_1410d9310_unk00*)elem->unk00)->unk18;
                         int64_t idx64 = idx;
-                        data[slot + 1] = (uint64_t)((char*)&((Struct_1410d9310_unk40_el*)((Struct_1410d9310_unk40_h*)subObj2->unk40)->unk30)[idx64]);
-                        Struct_1410d9310_hdr* hdr = subObj2->unk40;
+                        data[slot + 1] = (uint64_t)((char*)&((Struct_1410d9310_unk40_el*)((Struct_1410d9310_unk40_h*)subObj2->hdr)->unk30)[idx64]);
+                        Struct_1410d9310_hdr* hdr = subObj2->hdr;
                         int prod = (int)(int16_t)idx64 * (int)hdr->unk0A;
                         uint64_t off2 = (uint64_t)hdr->unk06 << 5;
                         data[slot + 2] = (uint64_t)((char*)hdr + (int64_t)prod + 0x30 + off2);

@@ -8,7 +8,7 @@ struct Struct_1414f4370_self {
     void* unk28;  // 28
     unsigned char _pad_30[0xC];
     int unk3C;                          // 3C
-    int unk40;                          // 40
+    int index;                          // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1414f4370_self) == 0x48, "Struct_1414f4370_self layout");
@@ -20,7 +20,7 @@ extern "C" char DAT_1420d6b7c[];
 // passes the vtable slot 0x30 test, along with the count of passing entries.
 extern "C" void sub_1414f4370(Struct_1414f4370_self* self /* src: GUESS (low) */) {
     int index = 0;  // src: GUESS (medium)
-    self->unk40 = -1;
+    self->index = -1;
     self->unk3C = 0;
     if (g_BSGraphics_SetWireframeMode_flag[0]) {
         ptrdiff_t offset = 0;  // src: GUESS (medium)
@@ -29,7 +29,7 @@ extern "C" void sub_1414f4370(Struct_1414f4370_self* self /* src: GUESS (low) */
             if (entry) {
                 if ((*(unsigned char (**)(void*))(*(char**)entry + 0x30))(entry)) {
                     ++self->unk3C;
-                    self->unk40 = index;
+                    self->index = index;
                 }
             }
             ++index;

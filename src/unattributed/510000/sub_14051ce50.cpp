@@ -8,7 +8,7 @@ struct Struct_14051ce50_record {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14051ce50_record) == 0x18, "Struct_14051ce50_record layout");
@@ -20,7 +20,7 @@ struct Struct_14051ce50_srcRecord {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051ce50_srcRecord) == 0x14, "Struct_14051ce50_srcRecord layout");
 }
@@ -54,8 +54,8 @@ extern "C" __int64* sub_14051ce50(__int64* result /* src: GUESS (medium) */, Str
         Struct_14051ce50_record* record = (Struct_14051ce50_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
         if (record) {
             Struct_14051ce50_srcRecord* srcRecord = (Struct_14051ce50_srcRecord*)srcHolder->unk00;  // src: GUESS (medium)
-            unsigned count = srcRecord->unk10;  // src: GUESS (medium)
-            record->unk10 = count;
+            unsigned count = srcRecord->count;  // src: GUESS (medium)
+            record->count = count;
             if (count <= 1) {
                 // Small counts are stored inline in the record, no separate buffer.
                 record->unk08 = srcRecord->unk08;
@@ -63,7 +63,7 @@ extern "C" __int64* sub_14051ce50(__int64* result /* src: GUESS (medium) */, Str
                 sub_14051d230(record, count);
                 Opaque_14051ce50_buffer* buffer = (Opaque_14051ce50_buffer*)record->unk00;  // src: GUESS (medium)
                 *(void**)&record->unk08 = buffer;
-                unsigned byteSize = 4 * record->unk10;  // src: GUESS (medium)
+                unsigned byteSize = 4 * record->count;  // src: GUESS (medium)
                 crt_memcpy_s_0c240(buffer, byteSize, *(const void**)&srcRecord->unk08, byteSize);
             }
         } else {

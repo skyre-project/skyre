@@ -47,9 +47,9 @@ namespace {
 // Struct_1410d6d90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d6d90_a1 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* world;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x20];
-    char* unk40;                        // 40
+    char* arrBase;                        // 40  src: GUESS (low)
     int unk48;                          // 48
     unsigned char _pad_4C[0x4];
     unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
@@ -61,7 +61,7 @@ namespace {
 // Struct_1410d6d90_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d6d90_cur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -119,7 +119,7 @@ struct Struct_1410d6d90_a3 {
     unsigned char _pad_4[0xC];
     void* unk10;                        // 10
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* agent;                        // 20  src: GUESS (low)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1410d6d90_a3) == 0x30, "Struct_1410d6d90_a3 layout");
@@ -176,11 +176,11 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = str_TtSimpleTOI;
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
-    Struct_1410d6d90_world* world = (Struct_1410d6d90_world*)sim->unk18;
+    Struct_1410d6d90_world* world = (Struct_1410d6d90_world*)sim->world;
     ++world->unkF8;
 
     HkInplaceArray2 arr1;
@@ -188,7 +188,7 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */
     arr1.m_size = 0;
     arr1.m_capacityAndFlags = 0x80000002;
 
-    void* agent = toi->unk20;
+    void* agent = toi->agent;
     (*(void(__fastcall**)(void*, char*, float, HkInplaceArray2*))(*(uint64_t*)agent + 0x90))(
         agent, (char*)toi, timeFraction, &arr1);
 
@@ -210,7 +210,7 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */
             if (idx >= 0) {
                 int64_t offset = 0x90LL * i;
                 do {
-                    char* base = sim->unk40;
+                    char* base = sim->arrBase;
                     Struct_1410d6d90_e0* e0 = (Struct_1410d6d90_e0*)((Struct_1410d6d90_base*)((char*)base + offset))->unk10;
                     if ((char*)e0 == (char*)entity || ((Struct_1410d6d90_base*)((char*)base + offset))->unk18 == (char*)entity) {
                         if (e0->unk160 == 5) {
@@ -222,7 +222,7 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */
 
                         int newCount = --sim->unk48;
                         if (newCount != idx) {
-                            char* arrBase = sim->unk40;
+                            char* arrBase = sim->arrBase;
                             uint64_t* dst = (uint64_t*)(arrBase + offset);
                             int64_t diff = ((char*)&((Struct_1410d6d90_arrBase_el*)arrBase)[newCount]) - (char*)dst;
                             int64_t qwords = 0x12;
@@ -249,7 +249,7 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */
     if (ent->unk160 == 5) {
         ent = (Struct_1410d6d90_ent*)toi->unk18;
     }
-    void* ag2 = toi->unk20;
+    void* ag2 = toi->agent;
     (*(void(__fastcall**)(void*, void*, char*))(*(uint64_t*)ag2 + 0x40))(
         ag2, ent->unk130, (char*)&toi->unk28);
 
@@ -272,7 +272,7 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */
             &hkContainerHeapAllocator_s_alloc, arr1.m_data, (arr1.m_capacityAndFlags & 0x3FFFFFFF) << 3);
     }
 
-    hkpWorld* w = (hkpWorld*)sim->unk18;
+    hkpWorld* w = (hkpWorld*)sim->world;
     if (--w->criticalOperationsLockCount == 0 && w->blockExecutingPendingOperations == 0) {
         if (w->pendingOperationsCount != 0) {
             hkpWorld_executePendingOperations((char*)w);

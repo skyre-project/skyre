@@ -6,8 +6,8 @@ namespace {
 // Struct_141093390_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141093390_self {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int width;                          // 10  src: GUESS (low)
+    int innerCount;                          // 14  src: GUESS (low)
     float unk18;                        // 18
     float unk1C;                        // 1C
     unsigned char _pad_20[0x10];
@@ -20,14 +20,14 @@ static_assert(sizeof(Struct_141093390_self) == 0x40, "Struct_141093390_self layo
 extern "C" float* sub_141093390(Struct_141093390_self* self /* src: GUESS (medium) */) {
     float* cursor = (float*)self->unk30;  // src: GUESS (medium) grid data pointer, advanced while scanning
     if (cursor) {
-        int width = self->unk10;  // src: GUESS (low) outer loop count
+        int width = self->width;  // src: GUESS (low) outer loop count
         float minValue = *cursor;  // src: GUESS (medium) running minimum
         float maxValue = *cursor;  // src: GUESS (medium) running maximum
         if (width > 0) {
             s64 outerCount = (unsigned)width;  // src: GUESS (medium) outer loop counter
             do {
-                if (self->unk14 > 0) {
-                    s64 innerCount = (unsigned)self->unk14;  // src: GUESS (medium) inner loop counter [retyped innerCount -> s64: GUESS (confidence: low), read off the code]
+                if (self->innerCount > 0) {
+                    s64 innerCount = (unsigned)self->innerCount;  // src: GUESS (medium) inner loop counter [retyped innerCount -> s64: GUESS (confidence: low), read off the code]
                     do {
                         float sample = *cursor++;  // src: GUESS (medium) current grid value
                         maxValue = sample > maxValue ? sample : maxValue;

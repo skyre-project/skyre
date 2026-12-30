@@ -6,7 +6,7 @@ namespace {
 // Struct_141220410_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141220410_a1 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x308];
@@ -44,7 +44,7 @@ struct Entry {
 extern "C" void sub_141220410(Struct_141220410_a1* entryStore /* src: GUESS (medium) */) {
     Entry* p = (Entry*)entryStore->unk318;
     if (p) {
-        uint32_t count = entryStore->unk04;
+        uint32_t count = entryStore->count;
         if (count) {
             do {
                 --count;
@@ -54,11 +54,11 @@ extern "C" void sub_141220410(Struct_141220410_a1* entryStore /* src: GUESS (med
                 ++p;
             } while (count);
         }
-        *(uint64_t*)&entryStore->unk04 = 0;
+        *(uint64_t*)&entryStore->count = 0;
         entryStore->unk318 = nullptr;
         entryStore->unk0C = 0;
     } else {
-        *(uint64_t*)&entryStore->unk04 = 0;
+        *(uint64_t*)&entryStore->count = 0;
         entryStore->unk0C = 0;
     }
 }

@@ -63,11 +63,11 @@ namespace {
 struct Struct_140a74320_otherBytes {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x18];  // +28
-    void* unk40;  // 40
+    void* name;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     void* unk50;  // 50
     unsigned char _pad_58[0x8];
-    unsigned int unk60;  // 60
+    unsigned int count;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
     unsigned long long unk68;           // 68
     unsigned long long unk70;           // 70
@@ -164,8 +164,8 @@ Rec* Rec::Construct_140a74320(const Rec* other /* src: GUESS (high) */) {
     self->unk40 = 0;
     self->unk48 = 0;
     const char* name = str_Empty_19;  // src: GUESS (medium) (string default when source is empty)
-    if (otherBytes->unk40)
-        name = (const char*)otherBytes->unk40;
+    if (otherBytes->name)
+        name = (const char*)otherBytes->name;
     BSString_Set_0d710(&self->unk40, name, 0);
     BSTArrayHeapAllocator_ctor(&self->unk50);
     BSTArrayBase_ctor(&self->unk60);
@@ -173,9 +173,9 @@ Rec* Rec::Construct_140a74320(const Rec* other /* src: GUESS (high) */) {
     void* hdrB[2];  // src: GUESS (low) (array header, vtable + owner pointer)
     hdrA[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     hdrA[1] = &self->unk50;
-    BSTArrayBase_InitialReserve(&self->unk60, hdrA, otherBytes->unk60, 8);
+    BSTArrayBase_InitialReserve(&self->unk60, hdrA, otherBytes->count, 8);
     hdrA[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    unsigned count = otherBytes->unk60;  // src: GUESS (medium) (element count of source array)
+    unsigned count = otherBytes->count;  // src: GUESS (medium) (element count of source array)
     if (count) {
         void** it = (void**)otherBytes->unk50;  // src: GUESS (medium) (source element cursor)
         void** endIt = it + count;  // src: GUESS (medium) (one past last source element)

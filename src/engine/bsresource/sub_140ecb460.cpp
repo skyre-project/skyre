@@ -60,7 +60,7 @@ namespace {
 // Struct_140ecb460_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecb460_node {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int count;  // 3FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ecb460_node) == 0x400, "Struct_140ecb460_node layout");
 }
@@ -100,7 +100,7 @@ extern "C" bool sub_140ecb460(BTreeBlockNode* self, char* pathEntries /* src: GU
     do {
         Struct_140ecb460_node* node = (Struct_140ecb460_node*)((Struct_140ecb460_pathEntries_el*)pathEntries)[(unsigned long long)level].unk00;  // src: GUESS (medium)
         unsigned slot = ((unsigned*)((Struct_140ecb460_pathEntries_h*)pathEntries)->unk80)[(unsigned long long)level];  // src: GUESS (medium) (insert position)
-        unsigned count = node->unk3FC;  // src: GUESS (medium) (entry count, split at 0x32)
+        unsigned count = node->count;  // src: GUESS (medium) (entry count, split at 0x32)
         unsigned nextLevelIdx = level;  // src: GUESS (low)
         if (count < 0x32) {
             // node has room: shift and insert directly
@@ -109,7 +109,7 @@ extern "C" bool sub_140ecb460(BTreeBlockNode* self, char* pathEntries /* src: GU
             *(unsigned*)&((Struct_140ecb460_unk04_el*)(((Struct_140ecb460_node_2*)node)->unk04))[(unsigned long long)slot].unk00 = sepKey.a >> 32;
             *(unsigned*)&((Struct_140ecb460_unk08_el*)(((Struct_140ecb460_node_2*)node)->unk08))[(unsigned long long)slot].unk00 = sepKey.b;
             ((void**)(((Struct_140ecb460_node_2*)node)->unk258))[(unsigned long long)(slot + 1)] = carryChild;
-            node->unk3FC = count + 1;
+            node->count = count + 1;
         L55d:
             pending = false;
         } else {

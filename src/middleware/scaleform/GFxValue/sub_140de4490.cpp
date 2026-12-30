@@ -120,7 +120,7 @@ struct Struct_140de4490_v12 {
     unsigned char _pad_14[0xC];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    GASObject* unk30;  // 30
+    GASObject* prototype;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x38];
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
@@ -247,7 +247,7 @@ extern "C" GASFunctionRef* sub_140de4490(GASFunctionRef* src /* src: GUESS (medi
         filterProto->unk84 = 0;
         filterProto->unk90 = 0x3F800000;
         GRenderer_Cxform_ctor((char*)&filterProto->unk94);
-        if (filterProto->unk30 == nullptr) {
+        if (filterProto->prototype == nullptr) {
             Struct_140de4490_vt* vt = (Struct_140de4490_vt*)filterProto->unk20;
             *(unsigned char*)&flagWord = 3;
             *(unsigned char*)&valueHolder = 0xA;
@@ -263,7 +263,7 @@ extern "C" GASFunctionRef* sub_140de4490(GASFunctionRef* src /* src: GUESS (medi
         if (prototype) {
             prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
         }
-        GASObject* old30 = filterProto->unk30;
+        GASObject* old30 = filterProto->prototype;
         if (old30) {
             int rc = old30->RefCount;
             if ((rc & 0x3FFFFFF) != 0) {
@@ -271,7 +271,7 @@ extern "C" GASFunctionRef* sub_140de4490(GASFunctionRef* src /* src: GUESS (medi
                 GRefCountBaseGC_323_ReleaseInternal((char*)old30);
             }
         }
-        *(unsigned long long*)&filterProto->unk30 = (unsigned long long)prototype;
+        *(unsigned long long*)&filterProto->prototype = (unsigned long long)prototype;
         Struct_140de4490_sub* sub = (Struct_140de4490_sub*)&filterProto->unk108;
         sub->unk18 = 0;
         sub->unk08 = 0;

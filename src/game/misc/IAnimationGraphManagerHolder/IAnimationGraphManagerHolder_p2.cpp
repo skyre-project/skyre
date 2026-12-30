@@ -97,7 +97,7 @@ struct Struct_1406b7f70_node {
     unsigned char _pad_8[0x38];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* childArray;                        // 48  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
@@ -250,9 +250,9 @@ __int64 IAnimationGraphManagerHolder::VisitChildRefs(void* ctx /* src: GUESS (lo
         for (idx = 0; idx < node->unk50; visitResult = sub_1405560e0((char*)ctx, ARRAY_ELEMENT(void*, childArray, idx++))) {
             if (visitResult != 1)
                 break;
-            childArray = (char*)&node->unk48;
+            childArray = (char*)&node->childArray;
             if (node->unk40 >= 0)
-                childArray = (char*)node->unk48;
+                childArray = (char*)node->childArray;
         }
         Struct_1406b7f70_lockOwner* lockOwner = guardObj;  // src: GUESS (medium)
         if (lockOwner) {

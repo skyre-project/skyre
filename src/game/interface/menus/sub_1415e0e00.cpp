@@ -15,8 +15,8 @@ struct Struct_1415e0e00_params {
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float posX;                        // 28  src: GUESS (low)
+    float posY;                        // 2C  src: GUESS (low)
     unsigned int unk30;                 // 30
 };
 static_assert(sizeof(Struct_1415e0e00_params) == 0x34, "Struct_1415e0e00_params layout");
@@ -26,8 +26,8 @@ extern "C" void* DAT_14369ade0;
 
 extern "C" long long sub_1415e0e00(Struct_1415e0e00_params* params /* src: GUESS (medium) */) {
     // floats at +0x28/+0x2c are re-stored into the copied block at slots 10 and 11
-    float posX = params->unk28;  // src: GUESS (low)
-    float posY = params->unk2C;  // src: GUESS (low)
+    float posX = params->posX;  // src: GUESS (low)
+    float posY = params->posY;  // src: GUESS (low)
     unsigned int displayArgs[13];  // src: GUESS (medium) (local copy passed to BeginDisplay)
     displayArgs[0] = params->unk00;
     displayArgs[1] = params->unk04;

@@ -38,9 +38,9 @@ namespace {
 // Struct_140c291e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c291e0_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* userData;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned char unk28;  // 28
+    unsigned char disableWelding;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0xCF];
     int unkF8;  // F8
     unsigned char _pad_FC[0x4];
@@ -53,7 +53,7 @@ struct Struct_140c291e0_a2 {
     long long unk120;                   // 120
     int unk128;                         // 128
     unsigned char _pad_12C[0x4];
-    unsigned char unk130;  // 130
+    unsigned char weldingType;  // 130  src: GUESS (medium)
     unsigned char _pad_131[0xB];
     float unk13C;  // 13C
 };
@@ -87,8 +87,8 @@ extern "C" hkpStorageExtendedMeshShape* sub_140c291e0(hkpStorageExtendedMeshShap
     self->shapestorage.data = 0;
     self->shapestorage.size = 0;
     self->shapestorage.capacityAndFlags = 0x80000000;
-    *(void**)&self->userData = object->unk10;
-    *(unsigned char*)&self->disableWelding = object->unk28;
+    *(void**)&self->userData = object->userData;
+    *(unsigned char*)&self->disableWelding = object->disableWelding;
     for (; innerIndex < object->unk108; ++innerIndex)
         hkpStorageExtendedMeshShape_addTrianglesSubpart((char*)self, (char*)(object->unk100)[innerIndex].unk00);
     if (object->unk118 > 0) {
@@ -120,7 +120,7 @@ extern "C" hkpStorageExtendedMeshShape* sub_140c291e0(hkpStorageExtendedMeshShap
             --unk128;
         } while (unk128);
     }
-    self->weldingType = object->unk130;
+    self->weldingType = object->weldingType;
     hkpExtendedMeshShape_recalcAabbExtents((char*)self, unk128, unk120);
     return self;
 }

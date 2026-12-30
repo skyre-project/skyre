@@ -34,7 +34,7 @@ struct Struct_140d3db60_v13 {
     unsigned char _pad_C[0x4];
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* loadStates;                        // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     void* unk30;                        // 30
@@ -120,7 +120,7 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
         styleSheetLoader->unk14 = 0;
         if (loadStates)
             RefCountImpl_AddRef(loadStates);
-        styleSheetLoader->unk18 = loadStates;
+        styleSheetLoader->loadStates = loadStates;
         GString_ctor_fc640(&styleSheetLoader->unk20, &fileName);
         GString_ctor_fc640(&styleSheetLoader->unk28, &pqueueEntry->unk10);
         if (unkC0)

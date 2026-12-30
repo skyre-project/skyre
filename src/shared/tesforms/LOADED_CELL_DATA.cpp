@@ -13,7 +13,7 @@ struct Struct_1402d06c0_InitMap_map {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* buckets;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
 };
 static_assert(sizeof(Struct_1402d06c0_InitMap_map) == 0x20, "Struct_1402d06c0_InitMap_map layout");
@@ -82,7 +82,7 @@ inline void InitMap(char* mapArg /* src: GUESS (medium) */,
     map->unk08 = 0x25;  // 0x25 buckets
     map->unk18 = 0;
     void* buckets = (void*)crt_NiMalloc(0x128);  // src: GUESS (medium)
-    map->unk10 = buckets;
+    map->buckets = buckets;
     crt_memset(buckets, 0, 8ULL * map->unk08);
     map->unk00 = vtbl;  // final vtable once initialised
 }

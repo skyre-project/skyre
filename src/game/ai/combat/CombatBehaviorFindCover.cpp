@@ -113,7 +113,7 @@ namespace {
 // Struct_1408d3930_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d3930_p1 {
     unsigned char _pad_0[0x20];
-    Struct_1408d3930_p2* unk20;  // 20
+    Struct_1408d3930_p2* procRoot;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3930_p1) == 0x28, "Struct_1408d3930_p1 layout");
 }
@@ -131,9 +131,9 @@ namespace {
 // Struct_1408d3930_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d3930_entry {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int offset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3930_entry) == 0x18, "Struct_1408d3930_entry layout");
 }
@@ -277,7 +277,7 @@ void CombatBehaviorFindCover::Update() {
                     if (state->unk00->unk14 == 5) {  // src: GUESS (confidence: low) (read off the code: member Struct_1408d3930_rec*)
                         Struct_140882010* tls = (Struct_140882010*)tls_6a0;  // src: GUESS (medium)
                         Struct_1408d3930_p1* tlsRoot = (Struct_1408d3930_p1*)tls->unk158;  // src: GUESS (low)
-                        Struct_1408d3930_p2* procRoot = tlsRoot->unk20;  // src: GUESS (low)
+                        Struct_1408d3930_p2* procRoot = tlsRoot->procRoot;  // src: GUESS (low)
                         Struct_1408d3930* owner = (Struct_1408d3930*)procRoot->unk18;  // src: GUESS (medium)
                         float threshold = AITimer_fTimer;  // src: GUESS (low)
                         unsigned long long key = (unsigned long long)g_CombatBlackboardKey_AITimeStamp_3;  // src: GUESS (medium)
@@ -291,14 +291,14 @@ void CombatBehaviorFindCover::Update() {
                         if (table) {
                             unsigned mask = owner->unk0C - 1;  // src: GUESS (medium)
                             Struct_1408d3930_entry* entry = &((Struct_1408d3930_entry*)table)[(hash & mask)];  // src: GUESS (medium)
-                            if (entry->unk10 != nullptr) {
+                            if (entry->next != nullptr) {
                                 while (true) {
                                     if (entry->unk00 == key) {
-                                        offset = entry->unk08;
+                                        offset = entry->offset;
                                         found24 = offset;
                                         goto found;
                                     }
-                                    entry = (Struct_1408d3930_entry*)entry->unk10;
+                                    entry = (Struct_1408d3930_entry*)entry->next;
                                     if ((char*)entry == (char*)owner->unk18) {
                                         break;
                                     }

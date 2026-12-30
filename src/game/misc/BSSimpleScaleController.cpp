@@ -25,7 +25,7 @@ namespace {
 // Struct_1407384e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407384e0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407384e0_node) == 0x10, "Struct_1407384e0_node layout");
 }
@@ -91,7 +91,7 @@ bool BSSimpleScaleController::TargetIsRequiredType() {
     Struct_1407384e0_node* node = (Struct_1407384e0_node*)list->GetRTTI();  // src: GUESS (medium) first node from vcall
     if (!node) return 0;
     while ((char*)node != NiAVObject_ms_RTTI) {  // sentinel marks end of list
-        node = (Struct_1407384e0_node*)node->unk08;  // src: GUESS (medium) next pointer
+        node = (Struct_1407384e0_node*)node->next;  // src: GUESS (medium) next pointer
         if (!node) return 0;
     }
     return 1;

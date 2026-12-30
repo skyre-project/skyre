@@ -31,7 +31,7 @@ struct Struct_1406314b0_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1406314b0_entry* unk10;      // 10
+    Struct_1406314b0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406314b0_entry) == 0x18, "Struct_1406314b0_entry layout");
 }
@@ -53,13 +53,13 @@ extern "C" void sub_1406314b0(clib::BSTScatterTable* self, int key /* src: GUESS
     BSCRC32_CRC_4Bytes(&hash, key);
     if (self->entries != nullptr) {
         Struct_1406314b0_entry* entry = &((Struct_1406314b0_entry*)self->entries)[(unsigned long long)((self->capacity - 1u) & hash)];  // src: GUESS (high) bucket node walk
-        if (entry->unk10 != nullptr) {
+        if (entry->next != nullptr) {
             do {
                 if (entry->unk00 == key) {
                     vec = (Struct_1406314b0_vec*)entry->unk08;
                     goto found;
                 }
-                entry = entry->unk10;
+                entry = entry->next;
             } while ((char*)entry != (char*)self->sentinel);
         }
     }

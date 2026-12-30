@@ -16,7 +16,7 @@ struct Opaque_140552030_elem;
 namespace {
 // Struct_140552030_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140552030_array {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -28,8 +28,8 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void** sub_140552030(Struct_140552030_array* array /* src: GUESS (medium) */, Struct_140552030_outSlot* outSlot /* src: GUESS (medium) */, s64* endPtr /* src: GUESS (medium) */) {
-    void** elements = (void**)array->unk00;  // src: GUESS (medium)
-    unsigned int index = (*endPtr - (long long)array->unk00) >> 3;  // src: GUESS (medium)
+    void** elements = (void**)array->elements;  // src: GUESS (medium)
+    unsigned int index = (*endPtr - (long long)array->elements) >> 3;  // src: GUESS (medium)
     unsigned int removedIndex = index;  // src: GUESS (medium)
     int hasResult;  // src: GUESS (low)
     if (array->unk10 == 1) {
@@ -48,11 +48,11 @@ extern "C" void** sub_140552030(Struct_140552030_array* array /* src: GUESS (med
         if (elem)
             hkReferencedObject_RemoveReference((RefObj*)elem);
         elements[index] = 0;
-        BSTArrayBase_MoveItems(&array->unk10, array->unk00, index, (int)index + 1, array->unk10 - (int)index - 1, 8);
+        BSTArrayBase_MoveItems(&array->unk10, array->elements, index, (int)index + 1, array->unk10 - (int)index - 1, 8);
         hasResult = --array->unk10;
     }
     if (hasResult)
-        outSlot->unk00 = &((unsigned long long*)array->unk00)[(unsigned long long)removedIndex];
+        outSlot->unk00 = &((unsigned long long*)array->elements)[(unsigned long long)removedIndex];
     else
         outSlot->unk00 = 0;
     return (void**)outSlot;  // src: GUESS (low)

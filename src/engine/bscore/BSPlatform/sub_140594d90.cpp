@@ -6,7 +6,7 @@ namespace {
 // Struct_140594d90_opts: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140594d90_opts {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140594d90_opts) == 0x10, "Struct_140594d90_opts layout");
 }
@@ -46,8 +46,8 @@ extern "C" void sub_140594d90(char* unused /* src: GUESS (low) */, Struct_140594
         const char* name;  // src: GUESS (medium) name, falls back to default
         GetCreationClubContentIds(arr.v);
         name = str_Empty_19;
-        if (opts->unk08)
-            name = (const char*)opts->unk08;
+        if (opts->name)
+            name = (const char*)opts->name;
         BNETRequester_SearchContentList(g_pRequester, 5, arr.v, name);
         elem = (char*)arr.v[0];
         if (elem) {
@@ -64,5 +64,5 @@ extern "C" void sub_140594d90(char* unused /* src: GUESS (low) */, Struct_140594
             guard.v[0] = 0;
         }
     }
-    FreeBlockAndNull(&opts->unk08);
+    FreeBlockAndNull(&opts->name);
 }

@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140a935f0_a1) == 0x28, "Struct_140a935f0_a1 layout")
 namespace {
 // Struct_140a935f0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a935f0_v1 {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -30,6 +30,6 @@ extern "C" void* sub_140a935f0(Struct_140a935f0_a1* self /* src: GUESS (medium) 
     void* stream = std_write_78a60(self->unk18, 0xA);
     unsigned long long unk10 = comment->unk10;
     if (comment->unk18 >= 0x10)
-        comment = (Struct_140a935f0_v1*)comment->unk00;
+        comment = (Struct_140a935f0_v1*)comment->next;
     return std_Insert_string(stream, (char*)comment, unk10);
 }

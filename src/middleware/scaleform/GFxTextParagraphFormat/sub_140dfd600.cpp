@@ -7,12 +7,12 @@ namespace {
 struct Struct_140dfd600_srcData {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    unsigned short unk10;               // 10
-    unsigned short unk12;               // 12
-    unsigned short unk14;               // 14
-    unsigned short unk16;               // 16
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short blockIndent;               // 10  src: GUESS (medium)
+    unsigned short indent;               // 12  src: GUESS (medium)
+    unsigned short leading;               // 14  src: GUESS (medium)
+    unsigned short leftMargin;               // 16  src: GUESS (medium)
+    unsigned short rightMargin;               // 18  src: GUESS (medium)
+    unsigned short presentMask;               // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140dfd600_srcData) == 0x20, "Struct_140dfd600_srcData layout");
@@ -21,12 +21,12 @@ extern "C" void GFxTextParagraphFormat_CopyTabStops(void*, long long);  // 140df
 extern "C" unsigned* sub_140dfd600(GFxTextParagraphFormat* dst /* src: GUESS (medium) */, Struct_140dfd600_srcData* srcData /* src: GUESS (medium) */) {
     *(unsigned*)dst = 1;
     dst->pTabStops = 0;
-    dst->BlockIndent = srcData->unk10;
-    dst->Indent = srcData->unk12;
-    dst->Leading = srcData->unk14;
-    dst->LeftMargin = srcData->unk16;
-    dst->RightMargin = srcData->unk18;
-    dst->PresentMask = srcData->unk1A;
+    dst->BlockIndent = srcData->blockIndent;
+    dst->Indent = srcData->indent;
+    dst->Leading = srcData->leading;
+    dst->LeftMargin = srcData->leftMargin;
+    dst->RightMargin = srcData->rightMargin;
+    dst->PresentMask = srcData->presentMask;
     GFxTextParagraphFormat_CopyTabStops(dst, srcData->unk08);  // SetCountedPayload (known name); src: GUESS (low)
     return (unsigned*)dst;  // src: GUESS (low)
 }

@@ -7,7 +7,7 @@ namespace {
 struct Struct_141339780_self {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* ctl;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141339780_self) == 0x18, "Struct_141339780_self layout");
 }
@@ -25,10 +25,10 @@ extern "C" void** sub_141339780(Struct_141339780_self* self, void** out, void** 
     };
     Tmp t;
     Src sp;
-    volatile long* ctl = (volatile long*)self->unk10;
+    volatile long* ctl = (volatile long*)self->ctl;
     if (ctl) {
         _InterlockedIncrement(ctl + 2);
-        ctl = (volatile long*)self->unk10;
+        ctl = (volatile long*)self->ctl;
     }
     sp.p = self->unk08;
     sp.c = ctl;

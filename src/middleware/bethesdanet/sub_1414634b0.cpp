@@ -20,7 +20,7 @@ namespace {
 struct Struct_1414634b0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    char* unk20;  // 20
+    char* controlBlock;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x18];
     void* unk40;                        // 40
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
@@ -45,7 +45,7 @@ extern "C" void* sub_1414634b0(Struct_1414634b0_a1* result, char flags) {
     if (release)
         release(result->unk40);
     result->unk40 = nullptr;
-    Struct_1414634b0_v6* controlBlock = (Struct_1414634b0_v6*)result->unk20;
+    Struct_1414634b0_v6* controlBlock = (Struct_1414634b0_v6*)result->controlBlock;
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
             (**(void (***)(void*))controlBlock)(controlBlock);

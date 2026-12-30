@@ -67,7 +67,7 @@ namespace {
 // Struct_140c31270_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c31270_a3 {
     unsigned char _pad_0[0xC];
-    short unk0C;  // 0C
+    short count;  // 0C  src: GUESS (low)
     unsigned char _pad_E[0x6];
     unsigned char unk14[0x10];          // 14  src: SHAPE (embedded object: address only)
     unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
@@ -138,7 +138,7 @@ namespace {
 struct Struct_140c31270_shapeB {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x48];          // 28  src: SHAPE (embedded object: address only)
-    int unk70;                          // 70
+    int numShapes;                          // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c31270_shapeB) == 0x74, "Struct_140c31270_shapeB layout");
 }
@@ -158,9 +158,9 @@ namespace {
 struct Struct_140c31270_a1 {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long overrideBodyA;           // 10  src: GUESS (medium)
+    unsigned long long inputRef;           // 18  src: GUESS (low)
+    unsigned long long childMgr;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
     float unk70;  // 70
     unsigned char _pad_74[0x4];
@@ -171,9 +171,9 @@ static_assert(sizeof(Struct_140c31270_a1) == 0x78, "Struct_140c31270_a1 layout")
 namespace {
 // Struct_140c31270_bodyA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c31270_bodyA {
-    unsigned long long unk00;  // 00
+    unsigned long long shapeA;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long motionA;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c31270_bodyA) == 0x18, "Struct_140c31270_bodyA layout");
 }
@@ -193,7 +193,7 @@ namespace {
 // Struct_140c31270_streamTls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c31270_streamTls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long stream;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -204,7 +204,7 @@ namespace {
 // Struct_140c31270_timerTls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c31270_timerTls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -282,12 +282,12 @@ extern "C" void hkAgent1nMachine_Process(void* a1, void* a2, uint64_t a3, void* 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* pairInput /* src: GUESS (medium) */, hkpAgent3ProcessInput* entry /* src: GUESS (medium) */, Struct_140c31270_a3* cache /* src: GUESS (medium) */, __m128* normalOut /* src: GUESS (medium) */, Struct_140c2f410* output /* src: GUESS (medium) */) {
     Struct_140c31270_timerTls* timerTls = (Struct_140c31270_timerTls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c31270_curTimer* curTimer = (Struct_140c31270_curTimer*)timerTls->unk08;
+    Struct_140c31270_curTimer* curTimer = (Struct_140c31270_curTimer*)timerTls->timer;
     if ((uint64_t)curTimer < timerTls->unk18) {
         curTimer->unk00 = "LtCvxLst";
         curTimer->unk10 = "StTim";
         curTimer->unk08 = __rdtsc();
-        timerTls->unk08 = (uint64_t)&curTimer->unk18;
+        timerTls->timer = (uint64_t)&curTimer->unk18;
     }
 
     Struct_140c31270_shapeB* shapeB = (Struct_140c31270_shapeB*)*(uint64_t*)pairInput->unk08;
@@ -310,11 +310,11 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* pairInput /* src: GUESS (
         __m128 aabbFirst = ((const __m128*)pairInput)[3];
         __m128 aabbMid = ((const __m128*)pairInput)[4];
         __m128 aabbLast = ((const __m128*)pairInput)[5];
-        mgrLocal.childMgr = (void*)pairInput->unk20;
+        mgrLocal.childMgr = (void*)pairInput->childMgr;
         localInput.bodyA = pairInput->unk00;
         localInput.bodyB = pairInput->unk08;
-        localInput.overrideBodyA = pairInput->unk10;
-        uint64_t inputRef = pairInput->unk18;
+        localInput.overrideBodyA = pairInput->overrideBodyA;
+        uint64_t inputRef = pairInput->inputRef;
         localInput.bTransform = v13;
         float linTime = *(const float*)&pairInput->unk70;
         localInput.input = inputRef;
@@ -352,11 +352,11 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* pairInput /* src: GUESS (
                 break;
         }
 
-        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, pairInput->unk00, pairInput->unk08, output, (void*)pairInput->unk20);
-        hkPredGskAgent3_cleanup((char*)entry, (unsigned char*)cache, (void*)pairInput->unk20, output->unk08);
+        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, pairInput->unk00, pairInput->unk08, output, (void*)pairInput->childMgr);
+        hkPredGskAgent3_cleanup((char*)entry, (unsigned char*)cache, (void*)pairInput->childMgr, output->unk08);
         ((unsigned char*)cache)[0xB] &= ~0x20u;
 
-        Struct_140c31270_v24* cacheSlot = (Struct_140c31270_v24*)&cache->unk0C;
+        Struct_140c31270_v24* cacheSlot = (Struct_140c31270_v24*)&cache->count;
         if (cacheSlot != nullptr) {
             cacheSlot->unk00 = 0;
             cacheSlot->unk10 = 0;
@@ -370,33 +370,33 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* pairInput /* src: GUESS (
 
     LABEL_15:
         Struct_140c31270_streamTls* streamTls = (Struct_140c31270_streamTls*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140c31270_curStream* curStream = (Struct_140c31270_curStream*)streamTls->unk08;
+        Struct_140c31270_curStream* curStream = (Struct_140c31270_curStream*)streamTls->stream;
         if ((uint64_t)curStream < streamTls->unk18) {
             curStream->unk00 = "StStream";
             curStream->unk08 = __rdtsc();
-            streamTls->unk08 = (uint64_t)&curStream->unk10;
+            streamTls->stream = (uint64_t)&curStream->unk10;
         }
 
-        int16_t count = cache->unk0C;
-        cache->unk0C = count - 1;
+        int16_t count = cache->count;
+        cache->count = count - 1;
         if (count >= 0)
             goto LABEL_20;
 
-        cache->unk0C = 0x19;
+        cache->count = 0x19;
         hkTransform_setMulInverseMul_a4460(transformBuf, (const __m128*)((Struct_140c31270_unk00*)pairInput->unk00)->unk10, (const __m128*)((Struct_140c31270_unk00*)pairInput->unk08)->unk10);
 
         Struct_140c31270_bodyA* bodyA = (Struct_140c31270_bodyA*)pairInput->unk00;
-        rayInput.shapeA = bodyA->unk00;
+        rayInput.shapeA = bodyA->shapeA;
         uint64_t curShapeB = *(uint64_t*)pairInput->unk08;
         rayInput.transform = transformBuf;
         rayInput.shapeB = curShapeB;
-        rayInput.motionA = bodyA->unk10;
-        rayInput.tolerance = ((Struct_140c31270_unk18*)pairInput->unk18)->unk10;
+        rayInput.motionA = bodyA->motionA;
+        rayInput.tolerance = ((Struct_140c31270_unk18*)pairInput->inputRef)->unk10;
 
         if (!(uint32_t)hkpGsk_getClosestPoint((__int64)&rayInput, (unsigned char*)cache, normalOut, &hitOut)) {
         LABEL_20:
             *(uint32_t*)&((Struct_140c31270_a4*)normalOut)->unk0C = 0xFEFFFFEEu;
-            int64_t numShapes = shapeB->unk70;
+            int64_t numShapes = shapeB->numShapes;
             hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             int32_t allocSize = (4 * numShapes + 0x83) & ~0x7F;
             uint8_t* buf = (uint8_t*)lifo->stack.cur;
@@ -437,10 +437,10 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* pairInput /* src: GUESS (
             break;
         }
 
-        hkAgent1nMachine_Destroy((unsigned long long*)&cache->unk14, *(char**)pairInput->unk18, pairInput->unk20, (long long)output->unk08);
+        hkAgent1nMachine_Destroy((unsigned long long*)&cache->unk14, *(char**)pairInput->inputRef, pairInput->childMgr, (long long)output->unk08);
         ((unsigned char*)cache)[0xB] |= 0x20u;
-        *(uint32_t*)&cache->unk0C = 0;
-        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, pairInput->unk00, pairInput->unk08, output, (void*)pairInput->unk20);
+        *(uint32_t*)&cache->count = 0;
+        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, pairInput->unk00, pairInput->unk08, output, (void*)pairInput->childMgr);
     }
 
     ((unsigned char*)cache)[0xB] |= 0x40u;

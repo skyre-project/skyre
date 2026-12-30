@@ -26,7 +26,7 @@ struct Struct_14030ebe0_e {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030ebe0_e) == 0x18, "Struct_14030ebe0_e layout");
 }
@@ -66,7 +66,7 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* obj) {
         char* base = ((char*)this->cellMap.entries);  // src: GUESS (medium)
         if (base) {
             Struct_14030ebe0_e* e = (Struct_14030ebe0_e*)(base + 0x18ull * ((unsigned)h & (this->cellMap.capacity - 1)));  // src: GUESS (medium)
-            for (bool z = e->unk10 == nullptr; !z; z = ((char*)e == ((char*)this->cellMap.sentinel))) {  // src: GUESS (low)
+            for (bool z = e->next == nullptr; !z; z = ((char*)e == ((char*)this->cellMap.sentinel))) {  // src: GUESS (low)
                 if (e->unk00 == key) {
                     if (((char*)obj) == (char*)e->unk08) {
                         BSCRC32_CRC_4Bytes(&h, key);
@@ -98,7 +98,7 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* obj) {
                     }
                     break;
                 }
-                e = (Struct_14030ebe0_e*)e->unk10;
+                e = (Struct_14030ebe0_e*)e->next;
             }
         }
     }

@@ -56,17 +56,17 @@ namespace {
 // Struct_14063d300_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063d300_self {
     unsigned char _pad_0[0x2C];
-    int unk2C;  // 2C
+    int count;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x4];
     int unk34;  // 34
     unsigned char _pad_38[0x10];
-    void* unk48;  // 48
+    void* entries;  // 48  src: GUESS (low)
     unsigned char _pad_50[0xC];
     int unk5C;  // 5C
     unsigned char _pad_60[0x4];
     int unk64;  // 64
     unsigned char _pad_68[0x10];
-    void* unk78;  // 78
+    void* items;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x90];
     void* unk110;  // 110
     unsigned char _pad_118[0x15];
@@ -97,9 +97,9 @@ extern "C" void sub_14063d300(Struct_14063d300_self* self /* src: GUESS (high) *
         if (_InterlockedExchangeAdd((volatile long*)&slot->unk08, -1) == 1)
             ((PolymorphicObject*)slot)->DeletingDtor(1);
     }
-    Struct_14063d300_entries* entries = (Struct_14063d300_entries*)self->unk48;  // src: GUESS (medium) pointer array
+    Struct_14063d300_entries* entries = (Struct_14063d300_entries*)self->entries;  // src: GUESS (medium) pointer array
     if (entries) {
-        int count = self->unk2C;  // src: GUESS (medium) element count
+        int count = self->count;  // src: GUESS (medium) element count
         if (count) {
             do {
                 --count;
@@ -111,16 +111,16 @@ extern "C" void sub_14063d300(Struct_14063d300_self* self /* src: GUESS (high) *
                 ++entries;
             } while (count);
         }
-        entries = (Struct_14063d300_entries*)self->unk48;
+        entries = (Struct_14063d300_entries*)self->entries;
         // Lazily initialise the memory manager before freeing the array.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-        self->unk48 = 0;
+        self->entries = 0;
     }
-    *(long long*)&self->unk2C = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14063d300_self)
+    *(long long*)&self->count = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14063d300_self)
     self->unk34 = 0;
-    Struct_14063d300_items* items = (Struct_14063d300_items*)self->unk78;  // src: GUESS (medium) pointer array
+    Struct_14063d300_items* items = (Struct_14063d300_items*)self->items;  // src: GUESS (medium) pointer array
     if (items) {
         int count2 = self->unk5C;  // src: GUESS (medium) element count
         if (count2) {
@@ -134,11 +134,11 @@ extern "C" void sub_14063d300(Struct_14063d300_self* self /* src: GUESS (high) *
                 ++items;
             } while (count2);
         }
-        items = (Struct_14063d300_items*)self->unk78;
+        items = (Struct_14063d300_items*)self->items;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(items, false);
-        self->unk78 = 0;
+        self->items = 0;
     }
     *(long long*)&self->unk5C = 0;
     self->unk64 = 0;

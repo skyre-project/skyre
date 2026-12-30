@@ -7,7 +7,7 @@ namespace {
 // Struct_140ec1910_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec1910_holder {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int size;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ec1910_holder) == 0x10, "Struct_140ec1910_holder layout");
@@ -22,7 +22,7 @@ extern "C" u64* sub_140ec1910(Struct_140ec1910_holder* holder /* src: GUESS (low
     // Init guard: the MM singleton must be set up before its heap is fetched.
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned int size = holder->unk08;  // src: GUESS (medium)
+    unsigned int size = holder->size;  // src: GUESS (medium)
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
     u64* block = heap->Allocate(size, 8);  // src: GUESS (medium)
     holder->unk00 = block;

@@ -43,7 +43,7 @@ namespace {
 // Struct_140b8d310_row: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b8d310_row {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float biasTerm;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned char unk10;                // 10
     unsigned char unk11;                // 11
@@ -80,7 +80,7 @@ struct Struct_140b8d310_a3 {
     unsigned short unk04;               // 04
     unsigned short unk06;               // 06
     unsigned char _pad_8[0x2];
-    unsigned char unk0A;  // 0A
+    unsigned char stride;  // 0A  src: GUESS (low)
     unsigned char _pad_B[0x25];
     unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
@@ -148,7 +148,7 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* contactData /* sr
     char* ctx1 = (char*)solverQuery->bodyB;
     Struct_140b8d310_prev* prev = 0;
     Struct_140b8d310_row* row = (Struct_140b8d310_row*)&((Struct_140b8d310_unk30_el*)(&rowsIn->unk30))[(unsigned long long)rowsIn->unk06];
-    unsigned long long stride = rowsIn->unk0A;
+    unsigned long long stride = rowsIn->stride;
     int last = (int)rowsIn->unk04 - 1;
     int i = last;
 
@@ -200,7 +200,7 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* contactData /* sr
                         float sum = obj1->unk22C + obj0->unk22C;
                         *(float*)row = ((1.0f / (sum + 1.0e-10f)) * -0.2f) * separatingVelocity * (velScale + 1.0f);
                         float biasTerm = ((velScale * separatingVelocity) * solverQuery->substepDeltaTime) * -1.3f;
-                        row->unk04 = biasTerm;
+                        row->biasTerm = biasTerm;
                         if (velScale > 0.0f)
                             *(float*)&row->unk18 = biasTerm + vec->unk1C;
                         else

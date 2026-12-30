@@ -35,7 +35,7 @@ struct Struct_1402e2230_ctx {
     char unk00;  // 00
     unsigned char _pad_1[0x1F];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* buffer;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e2230_ctx) == 0x30, "Struct_1402e2230_ctx layout");
 }
@@ -70,7 +70,7 @@ void bhkNiCollisionObject::SaveGame(Struct_1402e2230* saveCtx /* src: GUESS (low
     SKD_FN(1402e2230);
     Struct_1402e2230_ctx* ctx = (Struct_1402e2230_ctx*)saveCtx->unk10;  // src: GUESS (medium) (save context block)
     bhkWorldObject* obj = this->body;  // src: GUESS (medium) (body object of this collision object)
-    BGSSaveGameBuffer* buf = (BGSSaveGameBuffer*)ctx->unk28;  // src: GUESS (medium) (passed to SaveDataEndian)
+    BGSSaveGameBuffer* buf = (BGSSaveGameBuffer*)ctx->buffer;  // src: GUESS (medium) (passed to SaveDataEndian)
     if (!obj) {
         return;
     }

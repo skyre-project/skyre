@@ -54,7 +54,7 @@ namespace {
 // Struct_140b0aee0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b0aee0_arr {
     Struct_140b0aee0_unk00_el* unk00;   // 00
-    int unk08;                          // 08
+    int size;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140b0aee0_arr) == 0x10, "Struct_140b0aee0_arr layout");
@@ -72,7 +72,7 @@ extern "C" void sub_140b0aee0(hkbFootIkModifier* self) {
         int dbl = cap + cap;
         hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, arr, (int)n < dbl ? dbl : (int)n, 0x20);
     }
-    long long size = arr->unk08;
+    long long size = arr->size;
     Struct_140b0aee0_p* p = (Struct_140b0aee0_p*)(arr->unk00)[size].unk00;
     int add = (int)n - (int)size;
     if (add > 0) {
@@ -84,7 +84,7 @@ extern "C" void sub_140b0aee0(hkbFootIkModifier* self) {
             }
         }
     }
-    arr->unk08 = n;
+    arr->size = n;
     for (long long i = 0; i < n; ++i) {
         arr->unk00[i].unk10 = 0;
         Struct_140b0aee0_t* t = (Struct_140b0aee0_t*)((Struct_140b0aee0_data_el*)self->legs.data)[i].unk00;

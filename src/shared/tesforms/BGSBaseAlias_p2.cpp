@@ -112,7 +112,7 @@ struct Struct_1403dffb0_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dffb0_node) == 0x18, "Struct_1403dffb0_node layout");
 }
@@ -246,14 +246,14 @@ unsigned int BGSBaseAlias::FindValue_1403dffb0() {
     Struct_1403dffb0_node* table = (Struct_1403dffb0_node*)g_BGSRefAlias_KillSDM_ptr;  // 24-byte nodes
     if (table) {
         Struct_1403dffb0_node* node = &table[hash & ((unsigned int)g_BGSRefAlias_KillSDM_qword - 1)];
-        if (node->unk10) {
+        if (node->next) {
             bool found = false;
             do {
                 if (node->unk00 == (unsigned long long)key) {
                     result = node->unk08;
                     found = true;
                 } else {
-                    node = (Struct_1403dffb0_node*)node->unk10;
+                    node = (Struct_1403dffb0_node*)node->next;
                 }
             } while (!found && (void*)node != (void*)g_BGSLocAlias_dtor_92450_pScatterEntry);
         }

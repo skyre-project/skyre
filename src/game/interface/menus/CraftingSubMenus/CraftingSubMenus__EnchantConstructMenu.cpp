@@ -127,7 +127,7 @@ struct Opaque_140926150_mem;
 namespace {
 // Struct_140923350_userEvent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140923350_userEvent {
-    void* unk00;  // 00
+    void* eventId;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140923350_userEvent) == 0x8, "Struct_140923350_userEvent layout");
 }
@@ -355,9 +355,9 @@ namespace {
 // Struct_140920860_craftData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140920860_craftData {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int craftType;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* itemPair;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140920860_craftData) == 0x20, "Struct_140920860_craftData layout");
 }
@@ -431,7 +431,7 @@ namespace {
 // Struct_140921de0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140921de0_target {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* linked;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140921de0_target) == 0xB8, "Struct_140921de0_target layout");
 }
@@ -441,7 +441,7 @@ struct Struct_140921de0_entry {
     unsigned char _pad_0[0xC];
     char unk0C;  // 0C
     unsigned char _pad_D[0xB];
-    void* unk18;  // 18
+    void* form;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140921de0_entry) == 0x20, "Struct_140921de0_entry layout");
 }
@@ -464,7 +464,7 @@ struct Struct_1409221c0_name;
 namespace {
 // Struct_1409221c0_name: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409221c0_name {
-    Struct_1409221c0_name* unk00;  // 00
+    Struct_1409221c0_name* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409221c0_name) == 0x8, "Struct_1409221c0_name layout");
 }
@@ -484,10 +484,10 @@ namespace {
 // Struct_1409221c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409221c0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* menu;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    unsigned int count;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1409221c0_self) == 0x38, "Struct_1409221c0_self layout");
@@ -500,7 +500,7 @@ struct Struct_140926d40_entry {
     unsigned char _pad_0[0xC];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    int unk20;  // 20
+    int sliderMaxMagnitude;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140926d40_entry) == 0x28, "Struct_140926d40_entry layout");
@@ -603,7 +603,7 @@ bool CraftingSubMenus__EnchantConstructMenu::ProcessUserEvent(void* userEvent__p
         return false;
     }
 
-    Opaque_140923350_eventId* eventId = (Opaque_140923350_eventId*)userEvent->unk00;  // src: GUESS (medium)
+    Opaque_140923350_eventId* eventId = (Opaque_140923350_eventId*)userEvent->eventId;  // src: GUESS (medium)
     UserEvents* uiStrings = g_pUserEvents;  // src: GUESS (medium)
 
     // Exit-confirm message: fires once, guarded by flag at 0x21c.
@@ -800,7 +800,7 @@ unsigned char CraftingSubMenus__EnchantConstructMenu::UpdateInterface() {
         unsigned index2 = this->highlightIndex;  // src: GUESS (medium)
         if (index2 < this->listEntries.size) {
             Struct_140923350_userEvent* item = (Struct_140923350_userEvent*)((void**)this->listEntries.data)[(size_t)index2];  // src: GUESS (low)
-            ((void (*)(void*, void*))((void**)item->unk00)[1])(item, this);
+            ((void (*)(void*, void*))((void**)item->eventId)[1])(item, this);
             goto L18;
         }
     }
@@ -894,14 +894,14 @@ void CraftingSubMenus__EnchantConstructMenu::CraftItem() {
     if (!craftData || !self_->selected.soulGem || !self_->selected.effects.size || !self_->craftItemPreview)
         return;
 
-    InventoryEntryData* itemPair = (InventoryEntryData*)craftData->unk18;  // src: GUESS (medium)
+    InventoryEntryData* itemPair = (InventoryEntryData*)craftData->itemPair;  // src: GUESS (medium)
     InventoryChanges* inv = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)g_pPlayer);  // src: GUESS (low)
     EnchantmentItem* enchObj = 0;  // src: GUESS (low)
 
     if (inv) {
         InventoryEntryData* ownerSlotPtr = (InventoryEntryData*)itemPair->extraLists;  // src: GUESS (low)
         BaseExtraList* ownerRef = (BaseExtraList*)(ownerSlotPtr ? (char*)ownerSlotPtr->object : nullptr);  // src: GUESS (medium)
-        int craftType = craftData->unk0C;  // src: GUESS (medium)
+        int craftType = craftData->craftType;  // src: GUESS (medium)
         if (craftType == 1) {
             enchObj = (EnchantmentItem*)BGSCreatedObjectManager_AddWeaponEnchantment((__int64)BGSCreatedObjectManager_pInstance, (__int64)&menu->unk1B8);
         } else if (craftType == 4) {
@@ -1017,12 +1017,12 @@ long long CraftingSubMenus__EnchantConstructMenu::DisenchantSelectedItem() {
     if ((unsigned)index < this->listEntries.size) {
         Struct_140921de0_entry* entry = (Struct_140921de0_entry*)*(char**)((char*)this->listEntries.data + 8 * index);  // src: GUESS (medium) entry from array at 0x118
         if (entry->unk0C & 0xa) {
-            InventoryEntryData* form = (InventoryEntryData*)entry->unk18;  // src: GUESS (medium) form stored in entry
+            InventoryEntryData* form = (InventoryEntryData*)entry->form;  // src: GUESS (medium) form stored in entry
             Struct_140921de0_target* target = (Struct_140921de0_target*)form->GetEnchantment();  // src: GUESS (medium) enchantment of form
             index = (unsigned long long)target;
             if (target) {
                 const float value = MagicItem_CalculateTotalGoldValue((MagicItem*)target, 0);
-                char* linked = target->unkB0;  // src: GUESS (low) linked object, preferred when set
+                char* linked = target->linked;  // src: GUESS (low) linked object, preferred when set
                 if (linked)
                     target = (Struct_140921de0_target*)linked;
                 TESForm_SetPlayerKnows((TESForm*)target, true);
@@ -1083,20 +1083,20 @@ void CraftingSubMenus__EnchantConstructMenu::EndItemRename() {
     SKD_FN(1409221c0);
     Struct_1409221c0_self* enchantMenu /* src: GUESS (medium) */ = (Struct_1409221c0_self*)this;
     Struct_1409221c0_self* self = enchantMenu;  // src: GUESS (high)
-    unsigned count = self->unk30;  // src: GUESS (medium)
+    unsigned count = self->count;  // src: GUESS (medium)
     if (count) {
-        CraftingSubMenus__EnchantConstructMenu* menu = (CraftingSubMenus__EnchantConstructMenu*)self->unk18;  // src: GUESS (medium)
+        CraftingSubMenus__EnchantConstructMenu* menu = (CraftingSubMenus__EnchantConstructMenu*)self->menu;  // src: GUESS (medium)
         Struct_1409221c0_entryA* entryA = (Struct_1409221c0_entryA*)self->unk28;  // src: GUESS (medium)
         if (entryA->unk10 && count > 1) {
             Struct_1409221c0_name* nameA = (Struct_1409221c0_name*)entryA->unk28;  // src: GUESS (medium)
             // flag 0x40 means the field is an indirection to the string data
             if (entryA->unk20 & 0x40)
-                nameA = nameA->unk00;
+                nameA = nameA->next;
             if (BSScaleformManager_pInstance->IsValidName((char*)nameA)) {
                 Struct_1409221c0_entryA* entryB = (Struct_1409221c0_entryA*)self->unk28;  // src: GUESS (medium)
                 Struct_1409221c0_name* name = (Struct_1409221c0_name*)entryB->unk28;  // src: GUESS (medium)
                 if (entryB->unk20 & 0x40)
-                    name = name->unk00;
+                    name = name->next;
                 if (name) {
                     ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&menu->customName, (const char*)name, 0);
                     menu->RenameItem_Impl((char*)menu->craftItemPreview, 0, name);
@@ -1143,7 +1143,7 @@ long long CraftingSubMenus__EnchantConstructMenu::SliderClose() {
             Struct_140926d40_entry* entry = (Struct_140926d40_entry*)((char**)owner->listEntries)[owner->sliderEnchantmentIndex];  // src: GUESS (low) entry from owner's table indexed by +0x200
             if (entry->unk0C == 0x10) {
                 // push owner's current value into the entry before refreshing
-                entry->unk20 = owner->sliderMaxMagnitude;
+                entry->sliderMaxMagnitude = owner->sliderMaxMagnitude;
                 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(owner);
             }
         }

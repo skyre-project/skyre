@@ -23,7 +23,7 @@ namespace {
 struct Struct_141307a70_v4 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    char* unk10;                        // 10
+    char* weakBlock;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141307a70_v4) == 0x18, "Struct_141307a70_v4 layout");
 }
@@ -51,7 +51,7 @@ extern "C" void** sub_141307a70(void** out /* src: GUESS (medium) */, void* payl
         out[0] = unk10;
         out[1] = obj;
         if (unk10) {
-            Struct_141307a70_v5* weakBlock = (Struct_141307a70_v5*)unk10->unk10;
+            Struct_141307a70_v5* weakBlock = (Struct_141307a70_v5*)unk10->weakBlock;
             if (!weakBlock || weakBlock->unk08 == 0) {
                 if (obj) {
                     _InterlockedIncrement((volatile long*)&obj->unk08);
@@ -60,8 +60,8 @@ extern "C" void** sub_141307a70(void** out /* src: GUESS (medium) */, void* payl
                         _InterlockedIncrement((volatile long*)&obj->unk0C);
                 }
                 unk10->unk08 = unk10;
-                volatile Struct_141307a70_v6* oldWeakBlock = (Struct_141307a70_v6*)unk10->unk10;
-                unk10->unk10 = (char*)obj;
+                volatile Struct_141307a70_v6* oldWeakBlock = (Struct_141307a70_v6*)unk10->weakBlock;
+                unk10->weakBlock = (char*)obj;
                 if (oldWeakBlock && _InterlockedExchangeAdd((volatile long*)&oldWeakBlock->unk0C, -1) == 1)
                     (*(void (**)(volatile long*))(*(char**)oldWeakBlock + 8))(&oldWeakBlock->unk00);
                 if (obj) {

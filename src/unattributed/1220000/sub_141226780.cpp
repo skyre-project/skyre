@@ -17,7 +17,7 @@ namespace {
 struct Struct_141226780_self {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* records;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x70];
     unsigned unk80;  // 80
 };
@@ -39,9 +39,9 @@ extern "C" unsigned sub_141226780(Struct_141226780_self* self /* src: GUESS (low
         slotIndex = BSTArrayBase_AddUninitialized(&self->unk80, allocArgs,  // src: GUESS (low)
                                                   self->unk00 & 0x7FFFFFFFu, 0xCu);
         if (slotIndex != 0xFFFFFFFFu) {
-            char* records = (char*)&self->unk08;  // src: GUESS (medium)
+            char* records = (char*)&self->records;  // src: GUESS (medium)
             if ((int)self->unk00 >= 0)
-                records = (char*)self->unk08;
+                records = (char*)self->records;
             unsigned long long recordOffset = 3ull * (unsigned long long)slotIndex;  // src: GUESS (medium)
             ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->unk00 = x;
             ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->unk04 = y;

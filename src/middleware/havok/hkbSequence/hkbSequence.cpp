@@ -30,7 +30,7 @@ namespace {
 // Struct_140b1a2c0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b1a2c0_v6 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* eventIdMap;                        // 18  src: GUESS (low)
     char unk20;                         // 20
     unsigned char _pad_21[0x7];
 };
@@ -242,9 +242,9 @@ void* hkbSequence::Update_1a2c0(void** contextPtr /* src: GUESS (medium) */, flo
         void* unk18 = 0;
         this->time = value + this->time;
         if (eventIdMap) {
-            unk18 = eventQueue->unk18;
+            unk18 = eventQueue->eventIdMap;
             unk20 = eventQueue->unk20 != 0;
-            eventQueue->unk18 = eventIdMap;
+            eventQueue->eventIdMap = eventIdMap;
             eventQueue->unk20 = 1;
         }
         int innerIndex = 0;
@@ -296,7 +296,7 @@ void* hkbSequence::Update_1a2c0(void** contextPtr /* src: GUESS (medium) */, flo
         }
         result = hkbBehaviorGraph_copyVariablesToMembersRoot(((Struct_140b1a2c0_a2*)(*(char**)contextPtr))->unk58, (void*)contextPtr, 0);
         if (this->eventIdMap) {
-            eventQueue->unk18 = unk18;
+            eventQueue->eventIdMap = unk18;
             eventQueue->unk20 = (char)unk20;
         }
     }

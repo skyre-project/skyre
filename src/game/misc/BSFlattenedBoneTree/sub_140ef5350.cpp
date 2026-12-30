@@ -16,8 +16,8 @@ namespace {
 // Struct_140ef5350_p2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef5350_p2 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* rootNode;                        // 08  src: GUESS (low)
+    int index;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ef5350_p2) == 0x18, "Struct_140ef5350_p2 layout");
@@ -31,8 +31,8 @@ extern "C" unsigned long long sub_140ef5350(NiNode* rootNode /* src: GUESS (low)
     if (rootNode == 0) return 0;
     NiNode* nodeBase = rootNode;  // src: GUESS (medium) -- same object as rootNode, viewed as bytes
     if ((void*)self->name.data == *(void**)searchRecord->unk00) {
-        searchRecord->unk08 = rootNode;
-        searchRecord->unk10 = -1;
+        searchRecord->rootNode = rootNode;
+        searchRecord->index = -1;
         found = 1;
     } else {
         Opaque_140ef5350_head* head = (Opaque_140ef5350_head*)self->GetRTTI();  // src: GUESS (medium) -- list head from vtable slot 2
@@ -49,8 +49,8 @@ extern "C" unsigned long long sub_140ef5350(NiNode* rootNode /* src: GUESS (low)
                     index = -1;
                     target = resolved;
                 }
-                searchRecord->unk08 = target;
-                searchRecord->unk10 = index;
+                searchRecord->rootNode = target;
+                searchRecord->index = index;
                 found = 1;
             }
         }

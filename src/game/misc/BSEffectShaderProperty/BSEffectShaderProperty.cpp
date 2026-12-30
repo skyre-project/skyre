@@ -63,7 +63,7 @@ namespace {
 // Struct_141529790_matBytes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141529790_matBytes {
     unsigned char _pad_0[0x6C];
-    float unk6C;  // 6C
+    float floatValue;  // 6C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141529790_matBytes) == 0x70, "Struct_141529790_matBytes layout");
 }
@@ -471,7 +471,7 @@ void BSEffectShaderProperty::SaveBinary(NiStream* stream /* src: GUESS (high) */
     matBytes = (Struct_141529790_matBytes*)this->material;
     NiBinaryStream* outStream3 = streamBase->oStr;  // src: GUESS (medium)
     dataSize = 4;
-    float floatValue = matBytes->unk6C;  // src: GUESS (medium)
+    float floatValue = matBytes->floatValue;  // src: GUESS (medium)
     int written1 = (((int (*)(void*, void*, unsigned int, int*, int))outStream3->_writeFn))(outStream3, &floatValue, 4, &dataSize, 1);  // src: GUESS (medium)
     dataSize = 4;
     *(int*)&outStream3->_absoluteCurrentPos += written1;

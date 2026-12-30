@@ -50,7 +50,7 @@ namespace {
 // Struct_1404050e0_firstEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404050e0_firstEntry {
     unsigned char _pad_0[0x10];
-    Struct_1404050e0_secondLevel* unk10;  // 10
+    Struct_1404050e0_secondLevel* secondLevel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404050e0_firstEntry) == 0x18, "Struct_1404050e0_firstEntry layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1404050e0_secondLevel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404050e0_secondLevel {
     unsigned char _pad_0[0x10];
-    Struct_1404050e0_leafObj* unk10;  // 10
+    Struct_1404050e0_leafObj* leafObj;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404050e0_secondLevel) == 0x18, "Struct_1404050e0_secondLevel layout");
 }
@@ -72,7 +72,7 @@ namespace {
 struct Struct_1404050e0_leafObj {
     Struct_1404050e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int leafType;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     Struct_1404050e0_unk20* unk20;  // 20
     unsigned char _pad_28[0x30];
@@ -97,11 +97,11 @@ extern "C" void sub_1404050e0(Struct_1404050e0_self* self /* src: GUESS (high) *
             if (refBody) {
                 Struct_1404050e0_firstEntry* firstEntry = (Struct_1404050e0_firstEntry*)*(char**)refBody;  // src: GUESS (low)
                 if (firstEntry) {
-                    Struct_1404050e0_secondLevel* secondLevel = firstEntry->unk10;  // src: GUESS (low)
+                    Struct_1404050e0_secondLevel* secondLevel = firstEntry->secondLevel;  // src: GUESS (low)
                     if (secondLevel) {
-                        Struct_1404050e0_leafObj* leafObj = secondLevel->unk10;  // src: GUESS (low)
+                        Struct_1404050e0_leafObj* leafObj = secondLevel->leafObj;  // src: GUESS (low)
                         if (leafObj) {
-                            int leafType = leafObj->unk18;  // src: GUESS (low)
+                            int leafType = leafObj->leafType;  // src: GUESS (low)
                             // type tag 0x18 jumps straight into the outB accumulation
                             if (leafType == 0x18)
                                 goto L15;

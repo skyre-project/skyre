@@ -20,12 +20,12 @@ struct alignas(16) Struct_140b69a10_motion {
     unsigned char _pad_0[0x70];
     Struct_140b69a10_vec4 unk70;  // 70  src: GUESS (low) (reference point the position is measured from)
     unsigned char _pad_80[0x5C];
-    unsigned int unkDC;                 // DC  src: GUESS (low) (32-bit value copied out as the index)
+    unsigned int index;                 // DC  src: GUESS (low) (32-bit value copied out as the index); name src: GUESS (low)
     Struct_140b69a10_vec4 unkE0;        // E0  src: GUESS (low) (per-axis vector dotted with the direction)
     Struct_140b69a10_vec4 unkF0;        // F0  src: GUESS (low) (per-axis scale of the cross product term)
 };
 static_assert(sizeof(Struct_140b69a10_motion) == 0x100, "Struct_140b69a10_motion layout");
-static_assert(offsetof(Struct_140b69a10_motion, unkDC) == 0xDC, "Struct_140b69a10_motion::unkDC offset");
+static_assert(offsetof(Struct_140b69a10_motion, index) == 0xDC, "Struct_140b69a10_motion::unkDC offset");
 }  // namespace
 
 extern "C" unsigned int* sub_140b69a10(
@@ -52,6 +52,6 @@ extern "C" unsigned int* sub_140b69a10(
     const float cross = c2 + (c1 + c0);
 
     *projected = cross + dot;
-    *index = self->unkDC;
+    *index = self->index;
     return index;
 }

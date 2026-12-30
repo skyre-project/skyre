@@ -19,7 +19,7 @@ namespace {
 // Struct_1403672a0_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403672a0_threadBlock {
     unsigned char _pad_0[0x620];
-    void* unk620;  // 620
+    void* quest;  // 620  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403672a0_threadBlock) == 0x628, "Struct_1403672a0_threadBlock layout");
 }
@@ -35,7 +35,7 @@ extern "C" char sub_1403672a0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     Opaque_1403672a0_tlsArray* tlsArray = (Opaque_1403672a0_tlsArray*)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1403672a0_threadBlock* threadBlock = (Struct_1403672a0_threadBlock*)((char**)tlsArray)[tlsSlot];  // src: GUESS (low)
     // thread block slot 0x620 holds the quest pointer being checked
-    TESQuest* quest = (TESQuest*)threadBlock->unk620;  // src: GUESS (low)
+    TESQuest* quest = (TESQuest*)threadBlock->quest;  // src: GUESS (low)
     if (quest && (*(unsigned char*)&quest->data.flags & 1) && !(*(unsigned char*)&quest->data.flags & 0x80) && !quest->promoteTask) {
         if (reference)
             quest->ForceRefIntoAlias(aliasId, reference);  // src: GUESS (low)

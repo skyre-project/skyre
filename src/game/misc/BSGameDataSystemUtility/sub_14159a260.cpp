@@ -7,7 +7,7 @@
 namespace {
 // Struct_14159a260_filterEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14159a260_filterEntry {
-    void* unk00;                        // 00
+    void* filterPat;                        // 00  src: GUESS (low)
     unsigned short unk08;               // 08
     unsigned char _pad_A[0x6];
 };
@@ -47,7 +47,7 @@ extern "C" bool sub_14159a260(const char* str /* src: GUESS (high) */) {
             do {
                 Struct_14159a260_filterEntry* filterEntry = (Struct_14159a260_filterEntry*)(g_ReleaseStaticEntryTable_BSTArrayHeapAllocator + 0x10ULL * patIdx);  // src: GUESS (medium)
                 uint16_t filterLen16 = filterEntry->unk08;  // src: GUESS (medium)
-                const char* filterPat = (const char*)filterEntry->unk00;  // src: GUESS (medium)
+                const char* filterPat = (const char*)filterEntry->filterPat;  // src: GUESS (medium)
                 size_t filterLen;  // src: GUESS (medium)
                 if (filterLen16 == 0xFFFFu) {
                     filterLen = -1;

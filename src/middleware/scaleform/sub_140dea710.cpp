@@ -42,7 +42,7 @@ namespace {
 // Struct_140dea710_tableData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dea710_tableData {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long mask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dea710_tableData) == 0x10, "Struct_140dea710_tableData layout");
 }
@@ -142,7 +142,7 @@ extern "C" void* sub_140dea710(int64_t self /* src: GUESS (medium) */, uint32_t 
             goto insert_new;
 
         {
-            uint64_t mask = tableData->unk08;
+            uint64_t mask = tableData->mask;
             uint64_t bucket = hash & mask;
             int64_t cur = bucket;
             Struct_140dea710_entry* entry = (Struct_140dea710_entry*)&((Struct_140dea710_tableData_el*)tableData)[bucket].unk10[0];

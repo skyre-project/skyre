@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1414ac460_obj_2) == 0x10, "Struct_1414ac460_obj_2 la
 namespace {
 // Struct_1414ac460_rawBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ac460_rawBlock {
-    unsigned long long unk00;           // 00
+    unsigned long long heap;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1414ac460_rawBlock) == 0x10, "Struct_1414ac460_rawBlock layout");
@@ -54,7 +54,7 @@ extern "C" void** sub_1414ac460(BSScript__Internal__ReadableTypeTable* slot /* s
     Struct_1414ac460_obj* obj = (Struct_1414ac460_obj*)rawBlock;  // src: GUESS (medium)
     if (rawBlock) {
         // allocation header stores the owning heap; object starts after it
-        rawBlock->unk00 = (u64)heap;
+        rawBlock->heap = (u64)heap;
         obj = (Struct_1414ac460_obj*)&rawBlock->unk08;
     }
     if (obj) {

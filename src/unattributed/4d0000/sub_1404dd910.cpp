@@ -23,7 +23,7 @@ namespace {
 // Struct_1404dd910_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404dd910_node {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* childArray;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x2];
     unsigned short unk22;  // 22
     unsigned char _pad_24[0x4];
@@ -49,7 +49,7 @@ extern "C" bool sub_1404dd910(Struct_1404dd910_node* node /* src: GUESS (medium)
         do {
             if (index >= node->unk22)
                 break;
-            char* childArray = (char*)node->unk18;  // src: GUESS (medium)
+            char* childArray = (char*)node->childArray;  // src: GUESS (medium)
             unsigned int childId;  // src: GUESS (medium)
             if (childArray)
                 childId = *(unsigned int*)(childArray + 4 * index);

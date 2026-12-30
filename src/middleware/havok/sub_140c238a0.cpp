@@ -19,10 +19,10 @@ namespace {
 // Struct_140c238a0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c238a0_ctx {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float scale;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* bodyA;                        // 30  src: GUESS (low)
+    void* bodyB;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c238a0_ctx) == 0x40, "Struct_140c238a0_ctx layout");
 }
@@ -32,8 +32,8 @@ namespace {
 struct Struct_140c238a0_r {
     float unk00;  // 00
     unsigned char _pad_4[0x2C];
-    unsigned int unk30;                 // 30
-    float unk34;                        // 34
+    unsigned int tagWord;                 // 30  src: GUESS (low)
+    float bound;                        // 34  src: GUESS (low)
     unsigned char _pad_38[0x8];
     unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
 };
@@ -45,10 +45,10 @@ extern "C" float DAT_141b5be28;  // 1.0
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char* sub_140c238a0(const __m128* in, Struct_140c238a0_ctx* ctx, void** out) {
-    const __m128* bodyB = (const __m128*)ctx->unk38;
-    const __m128* bodyA = (const __m128*)ctx->unk30;
+    const __m128* bodyB = (const __m128*)ctx->bodyB;
+    const __m128* bodyA = (const __m128*)ctx->bodyA;
     __m128* row = (__m128*)*out;
-    float scale = ctx->unk20;
+    float scale = ctx->scale;
 
     row[0] = in[2];
     __m128 n = in[2];
@@ -92,9 +92,9 @@ extern "C" char* sub_140c238a0(const __m128* in, Struct_140c238a0_ctx* ctx, void
     unsigned tagWord = *(unsigned*)&((Struct_140c238a0_a0*)in)->unk30;
     float bound = ((Struct_140c238a0_a0*)in)->unk34;
     float first = r->unk00 + kFloat_1p192093em7;
-    r->unk30 = tagWord;
+    r->tagWord = tagWord;
     char* next = (char*)&r->unk40;
-    r->unk34 = bound;
+    r->bound = bound;
     r->unk00 = first;
     *(unsigned char*)r = 7;
     *out = next;

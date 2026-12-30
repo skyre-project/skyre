@@ -11,7 +11,7 @@ namespace {
 // Struct_140346aa0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140346aa0_head {
     unsigned char _pad_0[0x8];
-    Struct_140346aa0_head* unk08;  // 08
+    Struct_140346aa0_head* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140346aa0_head) == 0x10, "Struct_140346aa0_head layout");
 }
@@ -44,10 +44,10 @@ extern "C" void sub_140346aa0(Struct_140346aa0_head* head /* src: GUESS (medium)
     long long value = *src;  // src: GUESS (high)
     if (!value) return;
     Struct_140346aa0_tail* tail = (Struct_140346aa0_tail*)head;  // src: GUESS (high)
-    Struct_140346aa0_head* node = head->unk08;  // src: GUESS (high)
+    Struct_140346aa0_head* node = head->next;  // src: GUESS (high)
     while (node) {
         tail = (Struct_140346aa0_tail*)node;
-        node = node->unk08;
+        node = node->next;
     }
     if (tail->unk00) {
         if (callback) {

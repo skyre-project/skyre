@@ -39,7 +39,7 @@ namespace {
 struct Struct_1415c39c0_ctlA {
     void* unk00;  // 00
     unsigned char _pad_8[0xA8];
-    char* unkB0;  // B0
+    char* slotA;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c39c0_ctlA) == 0xB8, "Struct_1415c39c0_ctlA layout");
 }
@@ -49,7 +49,7 @@ namespace {
 struct Struct_1415c39c0_ctlA2 {
     void* unk00;  // 00
     unsigned char _pad_8[0xC];
-    float unk14;                        // 14
+    float pivotX;                        // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -61,7 +61,7 @@ namespace {
 struct Struct_1415c39c0_slotA {
     unsigned char _pad_0[0x8];
     float unk08;                        // 08
-    float unk0C;                        // 0C
+    float pyB;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c39c0_slotA) == 0x10, "Struct_1415c39c0_slotA layout");
 }
@@ -133,11 +133,11 @@ void DownloadProgressBar::Init() {
     V16 vec;  // src: GUESS (medium)
     Struct_1415c39c0_slotA* slotA = (Struct_1415c39c0_slotA*)find(0xb);  // src: GUESS (low)
     Struct_1415c39c0_ctlA* ctlA = (Struct_1415c39c0_ctlA*)this->unk58;  // src: GUESS (medium)
-    *(unsigned char**)&ctlA->unkB0 = (unsigned char*)slotA;
+    *(unsigned char**)&ctlA->slotA = (unsigned char*)slotA;
     float zero = kFloat_50;  // src: GUESS (low)
     float px = zero, py = zero, pz = zero;  // src: GUESS (low)
     if (slotA) {
-        pz = slotA->unk0C;
+        pz = slotA->pyB;
         py = slotA->unk08;
     }
     vec.z = 0;
@@ -150,7 +150,7 @@ void DownloadProgressBar::Init() {
     *(unsigned char**)&ctlB->unkB0 = (unsigned char*)slotB;
     float pyB = zero;  // src: GUESS (low)
     if (slotB) {
-        pyB = slotB->unk0C;
+        pyB = slotB->pyB;
         px = slotB->unk08;
     }
     vec.z = 0;
@@ -179,7 +179,7 @@ void DownloadProgressBar::Init() {
     Struct_1415c39c0_ctlA2* ctlA2 = (Struct_1415c39c0_ctlA2*)this->unk58;  // src: GUESS (low)
     if (ctlA2->unk00 == (void*)vtbl_141b59880) {
         *(u64*)((Struct_1415c39c0_ctlA2_2*)ctlA2)->unk0C = 0;
-        ctlA2->unk14 = pivotX;
+        ctlA2->pivotX = pivotX;
         ctlA2->unk18 = 0x428C0000;
     } else
         ((VF40*)ctlA2->unk00)[8](ctlA2, &vec);

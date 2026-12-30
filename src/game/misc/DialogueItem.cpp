@@ -157,7 +157,7 @@ struct Struct_1405ec8e0_rec {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
     int unk10;                          // 10
-    int unk14;                          // 14
+    int flags;                          // 14  src: GUESS (low)
     long long unk18;                    // 18
     unsigned char _pad_20[0x10];
     long long unk30;  // 30
@@ -371,7 +371,7 @@ void DialogueItem::DumpResponses(__int64 ctx /* src: GUESS (low) */, __int64 unu
                 else
                     object = 0;
             }
-            int flags = rec->unk14;  // src: GUESS (medium)
+            int flags = rec->flags;  // src: GUESS (medium)
             int value10 = rec->unk10;  // src: GUESS (medium)
             char* name = rec->unk00 ? (char*)rec->unk00 : str_Empty_19;  // src: GUESS (medium)
             const char* ownerName = (const char*)TESObjectREFR_GetBaseFullName((char*)list[7]);  // src: GUESS (medium)

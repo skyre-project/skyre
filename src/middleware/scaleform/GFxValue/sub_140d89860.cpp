@@ -60,7 +60,7 @@ namespace {
 struct Struct_140d89860_ed {
     unsigned char _pad_0[0x38];
     unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long endPos;           // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d89860_ed) == 0x48, "Struct_140d89860_ed layout");
 }
@@ -92,7 +92,7 @@ namespace {
 struct Struct_140d89860_tf {
     Struct_140d89860_unk00* unk00;  // 00
     unsigned char _pad_8[0x110];
-    Struct_140d89860_tf_unk118* unk118;  // 118
+    Struct_140d89860_tf_unk118* doc;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x50];
     void* unk170;  // 170
 };
@@ -125,7 +125,7 @@ extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
     if ((unk170 && *unk170) || (*(int*)(uint32_t*)&fnCall->NArgs) < 1)
         return;
 
-    Struct_140d89860_doc* doc = (Struct_140d89860_doc*)tf->unk118;
+    Struct_140d89860_doc* doc = (Struct_140d89860_doc*)tf->doc;
     if (!doc->unk180)
         return;
 
@@ -135,15 +135,15 @@ extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
     long long str;
     GASValue_ToStringImpl(arg, &str, ctx, -1, 0);
 
-    Struct_140d89860_docInner* docInner = tf->unk118->unk10;
+    Struct_140d89860_docInner* docInner = tf->doc->unk10;
     void* cb38 = docInner->unk38;
     void* cb30 = docInner->unk30;
 
     unsigned int len = GASString_GetLength(&str);
     unsigned long long len64 = len;
 
-    Struct_140d89860_ed* ed = ((Struct_140d89860_unk180*)tf->unk118->unk180)->unk10;
-    unsigned long long endPos = ed->unk40;
+    Struct_140d89860_ed* ed = ((Struct_140d89860_unk180*)tf->doc->unk180)->unk10;
+    unsigned long long endPos = ed->endPos;
     unsigned long long pos38 = ed->unk38;
     unsigned long long startPos = endPos;
     if (pos38 < endPos)
@@ -154,23 +154,23 @@ extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
     unsigned short wbuf[1024];
     if (len < 0x400) {
         GUTF8Util_DecodeString(wbuf, *(const char**)str, -1);
-        GDocView_ReplaceTextA((char*)tf->unk118, wbuf, startPos, endPos, -1);
+        GDocView_ReplaceTextA((char*)tf->doc, wbuf, startPos, endPos, -1);
     } else {
         GMemoryHeap* heap = GMemory_pGlobalHeap;
         unsigned short* dynBuf = (unsigned short*)heap->vtbl->Alloc_A(heap, 2ULL * (len64 + 1), 0);
         GUTF8Util_DecodeString(dynBuf, *(const char**)str, -1);
-        GDocView_ReplaceTextA((char*)tf->unk118, dynBuf, startPos, endPos, -1);
+        GDocView_ReplaceTextA((char*)tf->doc, dynBuf, startPos, endPos, -1);
         heap = GMemory_pGlobalHeap;
         heap->vtbl->Free(heap, dynBuf);
     }
 
     unsigned long long newPos = startPos + len64;
-    GFxTextEditorKit_SetCursorPos(tf->unk118->unk180, newPos, false);
+    GFxTextEditorKit_SetCursorPos(tf->doc->unk180, newPos, false);
 
     if (cb30)
-        GFxTextDocView_SetParagraphFormat((char*)tf->unk118, cb30, startPos, newPos);
+        GFxTextDocView_SetParagraphFormat((char*)tf->doc, cb30, startPos, newPos);
     if (cb38)
-        GFxTextDocView_SetTextFormat((char*)tf->unk118, cb38, startPos, newPos);
+        GFxTextDocView_SetTextFormat((char*)tf->doc, cb38, startPos, newPos);
 
     Struct_140d89860_root* root = (Struct_140d89860_root*)(*(char* (**)(char*))(tf->unk00)->unkA8)((char*)tf);
     if (root)

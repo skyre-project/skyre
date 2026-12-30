@@ -40,7 +40,7 @@ namespace {
 // Struct_1408a9550_subCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a9550_subCtx {
     unsigned char _pad_0[0x1A0];
-    float unk1A0;  // 1A0
+    float speedBase;  // 1A0  src: GUESS (low)
     unsigned char _pad_1A4[0x4];
 };
 static_assert(sizeof(Struct_1408a9550_subCtx) == 0x1A8, "Struct_1408a9550_subCtx layout");
@@ -225,7 +225,7 @@ void CombatBehaviorDiveBomb::Enter() {
     float crossRight = nz * g_BSCubeMapCamera_SetFace_float_7;
 
     Struct_1408a9550_subCtx* subCtx = (Struct_1408a9550_subCtx*)*(char**)(*(char**)(((Struct_1408a9550_tls_6a0*)tls_6a0)->unk158 + 0x20) + 0x10);  // src: GUESS (medium)
-    float speedBase = subCtx->unk1A0;  // src: GUESS (low)
+    float speedBase = subCtx->speedBase;  // src: GUESS (low)
     float speedScaled = fCombatDiveBombOffsetPercent * speedBase;  // src: GUESS (low)
 
     Opaque_1408a9550_rngState* rngState = (Opaque_1408a9550_rngState*)GetSharedRandomGenerator();  // src: GUESS (medium)

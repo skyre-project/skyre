@@ -10,7 +10,7 @@ namespace {
 // Struct_1415a8950_cookieBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a8950_cookieBlock {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int flags;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415a8950_cookieBlock) == 0x8, "Struct_1415a8950_cookieBlock layout");
 }
@@ -20,11 +20,11 @@ extern "C" long long crt_CxxFrameHandler3(void* a, void* b, void* c, void* d);  
 
 extern "C" long long sub_1415a8950(Struct_1415a8950_cookieBlock* ehRecord /* src: GUESS (low) */, Opaque_1415a8950_frame* frame /* src: GUESS (low) */, Opaque_1415a8950_ctx* ctx /* src: GUESS (low) */, Struct_1415a88d4* dispContext /* src: GUESS (low) */) {
     Struct_1415a8950_cookieBlock* cookieBlock = (Struct_1415a8950_cookieBlock*)dispContext->unk38;  // src: GUESS (medium)
-    crt_GSHandlerCheckCommon(frame, dispContext, &cookieBlock->unk04);
-    unsigned flags = ehRecord->unk04;  // src: GUESS (medium)
+    crt_GSHandlerCheckCommon(frame, dispContext, &cookieBlock->flags);
+    unsigned flags = ehRecord->flags;  // src: GUESS (medium)
     unsigned action = (unsigned)((flags & 0x66) != 0) + 1u;  // src: GUESS (low)
     // Flagged cookie bits select the C++ frame handler path.
-    if (action & cookieBlock->unk04)
+    if (action & cookieBlock->flags)
         return crt_CxxFrameHandler3(ehRecord, frame, ctx, dispContext);
     return 1;
 }

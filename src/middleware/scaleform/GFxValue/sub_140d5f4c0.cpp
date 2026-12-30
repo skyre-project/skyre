@@ -10,7 +10,7 @@ namespace {
 struct Struct_140d5f4c0_result {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x13];
-    int unk14;  // 14
+    int searchDepth;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x48];
     unsigned char unk60;                // 60
     unsigned char unk61;                // 61
@@ -59,7 +59,7 @@ extern "C" char* sub_140d5f4c0(char* removeTag /* src: GUESS (medium) */, unsign
             long long halfCount = unk30 >> 1;
             long long middleIndex = halfCount + insertPosition;
             result = (Struct_140d5f4c0_result*)unk28[middleIndex];
-            if (searchDepth >= result->unk14) {
+            if (searchDepth >= result->searchDepth) {
                 insertPosition = middleIndex + 1;
                 unk30 = unk30 + (-1LL - halfCount);
             } else {
@@ -101,7 +101,7 @@ extern "C" char* sub_140d5f4c0(char* removeTag /* src: GUESS (medium) */, unsign
     if (!object->unk60) {
         result = (Struct_140d5f4c0_result*)GFxTimelineSnapshot_Add(object, searchDepth);
         result->unk61 |= 2;
-        result->unk14 = searchDepth;
+        result->searchDepth = searchDepth;
         result->unk60 = 3;
     }
     return (char*)result;

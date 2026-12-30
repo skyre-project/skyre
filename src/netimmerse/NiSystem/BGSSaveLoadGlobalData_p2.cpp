@@ -9,7 +9,7 @@ namespace {
 // Struct_14061e300_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061e300_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061e300_node) == 0x10, "Struct_14061e300_node layout");
 }
@@ -20,7 +20,7 @@ struct Struct_14061e300_record {
     float unk14;  // 14
     unsigned char _pad_18[0x8];
     float unk20;                        // 20
-    int unk24;                          // 24
+    int flags;                          // 24  src: GUESS (low)
     unsigned long long unk28;           // 28
 };
 static_assert(sizeof(Struct_14061e300_record) == 0x30, "Struct_14061e300_record layout");
@@ -50,14 +50,14 @@ void BGSSaveLoadGlobalData::SaveEffects(BGSSaveGameBuffer* buf /* src: GUESS (me
                         buf->SaveDataEndian(&value14, 4);
                         float value20Inverted = g_Main_OnIdle_float - record->unk20;  // src: GUESS (low)
                         buf->SaveDataEndian(&value20Inverted, 4);
-                        int flags = record->unk24;  // src: GUESS (low)
+                        int flags = record->flags;  // src: GUESS (low)
                         buf->SaveDataEndian(&flags, 4);
                         buf->WriteTag3(record->unk28);
                         ++count;
                     }
                 }
             }
-            node = (Struct_14061e300_node*)node->unk08;
+            node = (Struct_14061e300_node*)node->next;
         } while (node);
     }
     // Patch the reserved count slot now that the number of entries is known.

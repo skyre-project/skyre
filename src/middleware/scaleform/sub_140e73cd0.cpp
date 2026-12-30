@@ -20,10 +20,10 @@ struct Struct_140e73cd0_v11 {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* resource;                        // 10  src: GUESS (low)
+    void* imageCreator;                        // 18  src: GUESS (low)
+    void* heapOverride;                        // 20  src: GUESS (low)
+    void* fileOpener;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e73cd0_v11) == 0x30, "Struct_140e73cd0_v11 layout");
 }
@@ -46,29 +46,29 @@ extern "C" void* sub_140e73cd0(void* object /* src: GUESS (low) */, Struct_140e7
         keyObj->unk00 = GRefCountImplCore_vftable;
         keyObj->unk00 = DAT_141a3fe78;
         keyObj->unk08 = 1;
-        keyObj->unk10 = 0;
-        keyObj->unk18 = 0;
-        keyObj->unk28 = 0;
+        keyObj->resource = 0;
+        keyObj->imageCreator = 0;
+        keyObj->fileOpener = 0;
         if (fileOpener) {
             ++fileOpener->unk08;
-            void* unk28 = keyObj->unk28;
+            void* unk28 = keyObj->fileOpener;
             if (unk28)
                 GRefCountNTSImpl_Release(unk28);
         }
-        keyObj->unk28 = fileOpener;
+        keyObj->fileOpener = fileOpener;
         if (resource)
             RefCountImpl_AddRef(resource);
-        void* unk10 = keyObj->unk10;
+        void* unk10 = keyObj->resource;
         if (unk10)
             RefCountImpl_Release(unk10);
-        keyObj->unk10 = resource;
+        keyObj->resource = resource;
         if (imageCreator)
             RefCountImpl_AddRef(imageCreator);
-        void* unk18 = keyObj->unk18;
+        void* unk18 = keyObj->imageCreator;
         if (unk18)
             RefCountImpl_Release(unk18);
-        keyObj->unk18 = imageCreator;
-        keyObj->unk20 = heapOverride;
+        keyObj->imageCreator = imageCreator;
+        keyObj->heapOverride = heapOverride;
     } else {
         keyObj = 0;
     }

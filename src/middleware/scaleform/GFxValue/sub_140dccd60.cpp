@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140dccd60_v7) == 0x10, "Struct_140dccd60_v7 layout")
 namespace {
 // Struct_140dccd60_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dccd60_a1 {
-    long long unk00;  // 00
+    long long name;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     long long unk10;  // 10
 };
@@ -54,7 +54,7 @@ namespace {
 // Struct_140dccd60_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dccd60_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCountBits;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dccd60_v8) == 0x18, "Struct_140dccd60_v8 layout");
@@ -68,19 +68,19 @@ extern "C" long long sub_140dccd60(Struct_140dccd60_a1* self /* src: GUESS (medi
     char* h = (char*)object->unk00;
     Struct_140dccd60_v4* unk00 = (Struct_140dccd60_v4*)*(char**)h;
     ++unk00->unk10;
-    Struct_140dccd60_v5* previousName = (Struct_140dccd60_v5*)self->unk00;
+    Struct_140dccd60_v5* previousName = (Struct_140dccd60_v5*)self->name;
     if (--previousName->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)previousName);
-    self->unk00 = (long long)unk00;
+    self->name = (long long)unk00;
     Struct_140dccd60_v7* unk08 = (Struct_140dccd60_v7*)object->unk08;
     Struct_140dccd60_v8* newObject = (Struct_140dccd60_v8*)unk08->unk08;
     if (newObject)
-        newObject->unk10 = (newObject->unk10 + 1) & 0x8fffffffu;
+        newObject->refCountBits = (newObject->refCountBits + 1) & 0x8fffffffu;
     Struct_140dccd60_v8* unk10 = (Struct_140dccd60_v8*)self->unk10;
     if (unk10) {
-        unsigned refCountBits = unk10->unk10;
+        unsigned refCountBits = unk10->refCountBits;
         if (refCountBits & 0x3ffffffu) {
-            unk10->unk10 = refCountBits - 1;
+            unk10->refCountBits = refCountBits - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk10);
         }
     }

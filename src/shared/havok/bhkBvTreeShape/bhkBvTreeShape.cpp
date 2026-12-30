@@ -61,7 +61,7 @@ namespace {
 // Struct_14108a390_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108a390_owner {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sharedRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108a390_owner) == 0x18, "Struct_14108a390_owner layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_14108a0e0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108a0e0_child {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long grandChild;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108a0e0_child) == 0x18, "Struct_14108a0e0_child layout");
 }
@@ -226,7 +226,7 @@ __int64 bhkBvTreeShape::CopyMembers(bhkMoppBvTreeShape* moppShape /* src: GUESS 
     Struct_14108a0e0_info* info = (Struct_14108a0e0_info*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low)
     Struct_14108a0e0_child* child = (Struct_14108a0e0_child*)info->unk08;  // src: GUESS (low)
     if (child) {
-        bhkShape* grandChild = (bhkShape*)child->unk10;  // src: GUESS (low)
+        bhkShape* grandChild = (bhkShape*)child->grandChild;  // src: GUESS (low)
         if (grandChild) {
             if (!((unsigned char (*)(__int64, __int64))(*(bhkShape_vtbl**)grandChild)->CanShare)((__int64)grandChild, context)) {
                 info->unk08 = ((Struct_14108a0e0_context*)(grandChild->CreateClone((void*)context)))->unk10;
@@ -264,7 +264,7 @@ void bhkBvTreeShape::AddOrReleaseReference(char addRef /* src: GUESS (medium) */
             if (innerObj) {
                 Struct_14108a390_owner* owner = (Struct_14108a390_owner*)(innerObj - 0x20);  // src: GUESS (low) (base adjust by 0x20)
                 if (owner) {
-                    Struct_14108a390_sharedRef* sharedRef = (Struct_14108a390_sharedRef*)owner->unk10;  // src: GUESS (low) (refcounted at +0x10)
+                    Struct_14108a390_sharedRef* sharedRef = (Struct_14108a390_sharedRef*)owner->sharedRef;  // src: GUESS (low) (refcounted at +0x10)
                     if (sharedRef)
                         _InterlockedIncrement((volatile long*)&sharedRef->unk08);
                 }

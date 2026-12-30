@@ -35,7 +35,7 @@ struct Struct_141383eb0_p {
     unsigned char _pad_0[0x100];
     unsigned short unk100;  // 100
     unsigned char _pad_102[0x2];
-    unsigned int unk104;  // 104
+    unsigned int ebp;  // 104  src: GUESS (low)
     unsigned char _pad_108[0x828];
 };
 static_assert(sizeof(Struct_141383eb0_p) == 0x930, "Struct_141383eb0_p layout");
@@ -58,7 +58,7 @@ extern "C" void* sub_141383eb0(char* dest /* src: GUESS (medium) */, Struct_1413
         do {
             Struct_141383eb0_v6* endpoint = (Struct_141383eb0_v6*)(dest + 0x448LL * (int)i);
             if (*((char*)((Struct_141383eb0_p_2*)p)->unk108)) {
-                unsigned int ebp = p->unk104;
+                unsigned int ebp = p->ebp;
                 unsigned short r14 = p->unk100;
                 unsigned long long n = bnet_StringLength(p);
                 FixedStringW_Assign_84e20(&endpoint->unk220, p, n + 1);

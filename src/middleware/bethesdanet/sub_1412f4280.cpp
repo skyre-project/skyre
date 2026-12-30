@@ -9,7 +9,7 @@ struct Struct_1412f4280_a {
     char* unk18;                        // 18
     unsigned char _pad_20[0x8];
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long capacity;           // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412f4280_a) == 0x38, "Struct_1412f4280_a layout");
 }
@@ -20,7 +20,7 @@ extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 // Clears a string-like object: frees heap buffer if capacity >= 16, resets to SSO empty, then calls sub_14010d6a0(this+8).
 extern "C" void sub_1412f4280(Struct_1412f4280_a* a) {
-    uint64_t cap = a->unk30;
+    uint64_t cap = a->capacity;
     if (cap >= 0x10) {
         char* p = a->unk18;
         if (cap + 1 >= 0x1000) {
@@ -33,7 +33,7 @@ extern "C" void sub_1412f4280(Struct_1412f4280_a* a) {
         ((void (*)(void*))operator_delete_sized)(p);
     }
     a->unk28 = 0;
-    a->unk30 = 0xF;
+    a->capacity = 0xF;
     *((char*)&a->unk18) = 0;
     FreeBlockAndNull((void**)&a->unk08);
 }

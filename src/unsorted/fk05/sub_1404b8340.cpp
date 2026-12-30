@@ -18,7 +18,7 @@ namespace {
 struct Struct_1404b8340_prop {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x160];
-    void* unk168;  // 168
+    void* link;  // 168  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404b8340_prop) == 0x170, "Struct_1404b8340_prop layout");
 }
@@ -82,7 +82,7 @@ extern "C" int sub_1404b8340(NiObject* object /* src: GUESS (medium) */, Handler
         if (prop) {
             Opaque_1404b8340_rtti* rtti = (Opaque_1404b8340_rtti*)(*(void* (**)(void*))((uintptr_t)prop->unk00 + 0x10))(prop);
             if (rtti == (void*)NiMeshParticleSystem_ms_RTTI) {
-                ControllerLink* link = (ControllerLink*)prop->unk168;
+                ControllerLink* link = (ControllerLink*)prop->link;
                 if (link) {
                     void* targetName = BSPSysHavokUpdateModifier_HavokUpdateModTagS;
                     BSPSysHavokUpdateModifier* item;  // src: GUESS (confidence: low) (read off the code: item -> BSPSysHavokUpdateModifier*)

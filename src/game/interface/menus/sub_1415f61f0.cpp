@@ -56,7 +56,7 @@ struct Opaque_1415f61f0_val;
 namespace {
 // Struct_1415f61f0_s2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f61f0_s2 {
-    Struct_1415f61f0_s2* unk00;  // 00
+    Struct_1415f61f0_s2* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -183,7 +183,7 @@ extern "C" void sub_1415f61f0(u64* menu /* src: GUESS (medium) */) {
     u64 item = *(u64*)(arr + idx * 8);  // src: GUESS (medium) (selected item)
     const Struct_1415f61f0_s2* itemName = (Struct_1415f61f0_s2*)(((Struct_1415f61f0_item*)item)->unk58 + 0x58);  // src: GUESS (low) (item name string)
     if ((u64)itemName->unk18 >= 0x10)
-        itemName = itemName->unk00;
+        itemName = itemName->next;
 
     u64 len2 = -1;
     do {

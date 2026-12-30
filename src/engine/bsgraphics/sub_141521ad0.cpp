@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_141521ad0_state) == 0x20, "Struct_141521ad0_state la
 namespace {
 // Struct_141521ad0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141521ad0_ctx {
-    void* unk00;                        // 00
+    void* procContext;                        // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -96,7 +96,7 @@ struct Struct_141521ad0_procCtx {
     unsigned char _pad_0[0x150];
     int unk150;  // 150
     unsigned char _pad_154[0xC];
-    int unk160;                         // 160
+    int flagsVal;                         // 160  src: GUESS (low)
     int unk164;                         // 164
 };
 static_assert(sizeof(Struct_141521ad0_procCtx) == 0x168, "Struct_141521ad0_procCtx layout");
@@ -116,8 +116,8 @@ namespace {
 struct Struct_141521ad0_ref {
     Struct_141521ad0_unk00* unk00;  // 00
     unsigned char _pad_8[0x120];
-    Struct_141521ad0_ref_unk128* unk128;  // 128
-    Struct_141521ad0_link* unk130;        // 130
+    Struct_141521ad0_ref_unk128* geom;  // 128  src: GUESS (low)
+    Struct_141521ad0_link* link;        // 130  src: GUESS (low)
     void* unk138;                         // 138
     unsigned char _pad_140[0x10];
     char unk150;  // 150
@@ -148,21 +148,21 @@ extern "C" int sub_141521ad0(Struct_141521ad0_ctx* ctx /* src: GUESS (low) */, N
             }
             if (!ctx->unk08 || hasTarget) {
                 Struct_141521ad0_ref* ref = (Struct_141521ad0_ref*)vc38((char*)child);  // src: GUESS (low)
-                Struct_141521ad0_procCtx* procCtx = (Struct_141521ad0_procCtx*)ctx->unk00;  // src: GUESS (low)
-                Struct_141521ad0_link* link = ref->unk130;  // src: GUESS (low)
+                Struct_141521ad0_procCtx* procCtx = (Struct_141521ad0_procCtx*)ctx->procContext;  // src: GUESS (low)
+                Struct_141521ad0_link* link = ref->link;  // src: GUESS (low)
                 if (!link ||
                     (char*)BSDismemberSkinInstance_ms_RTTI != (char*)((NiObject*)link)->GetRTTI() ||
                     link->unk98) {
-                    Opaque_141521ad0_geom* geom = (Opaque_141521ad0_geom*)ref->unk128;  // src: GUESS (low)
+                    Opaque_141521ad0_geom* geom = (Opaque_141521ad0_geom*)ref->geom;  // src: GUESS (low)
                     if (geom) {
                         // dispatch only for objects with a bound/attached state or type 0xB
-                        if (ref->unk138 || ref->unk130 ||
+                        if (ref->unk138 || ref->link ||
                             ((char* (*)(void*))(*(const NiObject_vtbl**)((char*)ref))->AsParticlesGeom)((char*)ref) ||  // class: GUESS (confidence: medium) (read, not recorded)
                             (unsigned char)ref->unk150 == 0xB) {
                             ((void (*)(char*, char*, char*, int))g_BSShaderManager_Initialize_data_2[procCtx->unk150])((char*)procCtx, (char*)ref, (char*)geom, 0);
-                            int flagsVal = procCtx->unk160;  // src: GUESS (low)
+                            int flagsVal = procCtx->flagsVal;  // src: GUESS (low)
                             if (flagsVal) {
-                                Struct_141521ad0_state* state = ref->unk128->unk70;  // src: GUESS (low)
+                                Struct_141521ad0_state* state = ref->geom->unk70;  // src: GUESS (low)
                                 if (state) {
                                     if (flagsVal == 0xFFFF)
                                         state->unk1C = 0;

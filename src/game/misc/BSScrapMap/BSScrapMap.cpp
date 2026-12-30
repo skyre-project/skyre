@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140304050_next) == 0x8, "Struct_140304050_next layou
 namespace {
 // Struct_140304110_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140304110_next {
-    Struct_140304110_next* unk00;  // 00
+    Struct_140304110_next* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140304110_next) == 0x8, "Struct_140304110_next layout");
 }
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140304110_next) == 0x8, "Struct_140304110_next layou
 namespace {
 // Struct_14031f2b0_current: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14031f2b0_current {
-    Struct_14031f2b0_current* unk00;  // 00
+    Struct_14031f2b0_current* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031f2b0_current) == 0x8, "Struct_14031f2b0_current layout");
 }
@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_14031f2b0_current) == 0x8, "Struct_14031f2b0_current
 namespace {
 // Struct_14061e7c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061e7c0_entry {
-    Struct_14061e7c0_entry* unk00;  // 00
+    Struct_14061e7c0_entry* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061e7c0_entry) == 0x8, "Struct_14061e7c0_entry layout");
 }
@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_14061e7c0_entry) == 0x8, "Struct_14061e7c0_entry lay
 namespace {
 // Struct_14086f060_current: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086f060_current {
-    Struct_14086f060_current* unk00;  // 00
+    Struct_14086f060_current* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086f060_current) == 0x8, "Struct_14086f060_current layout");
 }
@@ -202,7 +202,7 @@ void** BSScrapMap::Destruct_TESObjectREFR() {
         Struct_140304110_next* next = (Struct_140304110_next*)*ARRAY_ELEMENT(char*, this->buckets, bucket);  // src: GUESS (medium) chain walk cursor
         while (next) {
             Struct_140304110_next* node = next;  // src: GUESS (medium) entry being torn down
-            next = next->unk00;
+            next = next->next;
             // virtual slots 4 and 6 of the scrap map's vtable, called per entry
             ((void (*)(char*, char*))(*(const BSMapBase_vtbl**)this)->ClearValue)((char*)this, (char*)node);
             ((void (*)(char*, char*))(*(const BSMapBase_vtbl**)this)->DeleteItem)((char*)this, (char*)node);
@@ -271,7 +271,7 @@ void** BSScrapMap::Destruct_BGSTextureSet() {
         Struct_14031f2b0_current* node = (Struct_14031f2b0_current*)*ARRAY_ELEMENT(char*, this->buckets, bucketIndex);  // src: GUESS (medium)
         while (node) {
             Struct_14031f2b0_current* current = node;  // src: GUESS (medium)
-            node = node->unk00;
+            node = node->next;
             // vtable slots 0x20 and 0x30 run per-entry teardown before the chain link is dropped
             ((void (*)(char*, char*))(*(const BSMapBase_vtbl**)this)->ClearValue)((char*)this, (char*)current);
             ((void (*)(char*, char*))(*(const BSMapBase_vtbl**)this)->DeleteItem)((char*)this, (char*)current);
@@ -316,7 +316,7 @@ void** BSScrapMap::Destruct_TESGlobal() {
         Struct_14061e7c0_entry* node = (Struct_14061e7c0_entry*)((char**)this->buckets)[(unsigned long long)bucketIdx];  // src: GUESS (medium)
         while (node) {
             Struct_14061e7c0_entry* entry = node;  // src: GUESS (medium)
-            node = node->unk00;
+            node = node->next;
             // vfn +0x20 / +0x30 release the node's contents, then the node itself.
             (*(void (**)(void*, void*))(*(char**)this + 0x20))(this, entry);
             (*(void (**)(void*, void*))(*(char**)this + 0x30))(this, entry);
@@ -351,7 +351,7 @@ void** BSScrapMap::Destruct_14086f060() {
         Struct_14086f060_current* node = (Struct_14086f060_current*)((void**)this->buckets)[bucketIndex];  // src: GUESS (medium) head of bucket chain
         while (node) {
             Struct_14086f060_current* current = node;  // src: GUESS (medium) node being released this pass
-            node = node->unk00;
+            node = node->next;
             // vtable slots 0x20 and 0x30: per-node virtual release steps
             (*(void (**)(char*, void**))(*(char**)this + 0x20))((char*)this, (void**)current);
             (*(void (**)(char*, void**))(*(char**)this + 0x30))((char*)this, (void**)current);

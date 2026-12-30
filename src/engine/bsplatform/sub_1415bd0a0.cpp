@@ -37,7 +37,7 @@ struct Struct_1415bd0a0_src {
     unsigned char _pad_88[0x8];
     unsigned int unk90;  // 90
     unsigned char _pad_94[0x4];
-    void* unk98;  // 98
+    void* defaultStr;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x8];
     unsigned long long unkA8;           // A8
     unsigned long long unkB0;           // B0
@@ -125,8 +125,8 @@ extern "C" MarketplaceContentEntry* sub_1415bd0a0(MarketplaceContentEntry* self 
         str80 = (const char*)src->unk80;
     BSString_Set_0d710(((Struct_1415bd0a0_self*)self)->unk80, str80, 0);
     self->unk90 = src->unk90;
-    if (src->unk98)
-        defaultStr = (const char*)src->unk98;
+    if (src->defaultStr)
+        defaultStr = (const char*)src->defaultStr;
     BSString_Set_0d710(((Struct_1415bd0a0_self*)self)->unk98, defaultStr, 0);
     self->unkA8 = src->unkA8;
     int copied = 0;  // src: GUESS (medium) loop counter

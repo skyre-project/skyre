@@ -103,7 +103,7 @@ namespace {
 // Struct_14110afd0_v30: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110afd0_v30 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -204,11 +204,11 @@ extern "C" long long sub_14110afd0(__m128i* solverIn /* src: GUESS (low) */, Opa
         *(unsigned int*)savedUnk18 = 0u;
     }
     Struct_14110afd0_v30* monitorStream = (Struct_14110afd0_v30*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110afd0_v31* timerCommand = (Struct_14110afd0_v31*)monitorStream->unk08;
+    Struct_14110afd0_v31* timerCommand = (Struct_14110afd0_v31*)monitorStream->timerCommand;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
         timerCommand->unk00 = "lt";
         timerCommand->unk08 = __rdtsc();
-        monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     return hkJobQueue_finishJobAndGetNextJob(object, oldJob, oldJob, nullptr);
 }

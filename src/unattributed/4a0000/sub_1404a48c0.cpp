@@ -14,7 +14,7 @@ namespace {
 // Struct_1404a48c0_locData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a48c0_locData {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char locType;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
     unsigned int packDataUID;  // 10  // src: FO4_PDB (confidence: medium) (PackageLocation::uiPackDataUID)
 };
@@ -57,11 +57,11 @@ __forceinline unsigned int GetRadius(const char* self) {
 }  // namespace
 
 extern "C" void sub_1404a48c0(const Struct_1404a48c0_locData* locData /* src: GUESS (medium) */, BSStr* outStr /* src: GUESS (high) */, TESPackage* owner /* src: GUESS (low) */) {
-    int locType = (const signed char)locData->unk08;  // src: GUESS (high)
+    int locType = (const signed char)locData->locType;  // src: GUESS (high)
     switch (locType) {
     case 0: {
         unsigned int handle = BSUntypedPointerHandle_16_10_hNull;
-        if ((const char)locData->unk08 == 0)
+        if ((const char)locData->locType == 0)
             handle = locData->packDataUID;
         RefGuard ref;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
@@ -82,7 +82,7 @@ extern "C" void sub_1404a48c0(const Struct_1404a48c0_locData* locData /* src: GU
     case 1: {
         const char* cellName;
         void* cell;
-        if ((const char)locData->unk08 == 1 && (cell = *(void* const*)((const char*)locData + 0x10)) != nullptr)
+        if ((const char)locData->locType == 1 && (cell = *(void* const*)((const char*)locData + 0x10)) != nullptr)
             cellName = (*(const char* (**)(void*))(*(char**)cell + 0x190))(cell);
         else
             cellName = "(none)";

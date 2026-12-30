@@ -39,7 +39,7 @@ struct Struct_14042dd50_tbl {
     unsigned char _pad_0[0x14];
     int unk14;  // 14
     unsigned char _pad_18[0x4];
-    int unk1C;  // 1C
+    int expected;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042dd50_tbl) == 0x20, "Struct_14042dd50_tbl layout");
 }
@@ -78,10 +78,10 @@ extern "C" bool sub_14042dd50(Struct_14042dd50_self* self /* src: GUESS (high) *
         Struct_14042dd50_tbl* tbl = (Struct_14042dd50_tbl*)&self->unk40;  // src: GUESS (medium)
         unsigned spins = 0;  // src: GUESS (medium)
         entry = nullptr;
-        long expected = tbl->unk1C;  // src: GUESS (medium)
+        long expected = tbl->expected;  // src: GUESS (medium)
         for (;;) {
             long cur = expected & 0x7FFFFFFF;  // src: GUESS (medium)
-            long prev = _InterlockedCompareExchange((volatile long*)&tbl->unk1C, cur + 1, cur);  // src: GUESS (medium)
+            long prev = _InterlockedCompareExchange((volatile long*)&tbl->expected, cur + 1, cur);  // src: GUESS (medium)
             bool zf = (cur == prev);
             expected = prev;
             if (zf)
@@ -106,7 +106,7 @@ extern "C" bool sub_14042dd50(Struct_14042dd50_self* self /* src: GUESS (high) *
             }
         }
         _mm_mfence();
-        _InterlockedDecrement((volatile long*)&tbl->unk1C);
+        _InterlockedDecrement((volatile long*)&tbl->expected);
         if (!entry) {
             Guard g;
             long long resolved = 0;  // src: GUESS (medium)

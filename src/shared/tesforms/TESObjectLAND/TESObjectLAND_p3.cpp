@@ -285,7 +285,7 @@ namespace {
 // Struct_1402aee30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402aee30_entry {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402aee30_entry) == 0xF8, "Struct_1402aee30_entry layout");
 }
@@ -514,9 +514,9 @@ namespace {
 // Struct_1402b3740_quadNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b3740_quadNode {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float posX;                        // 6C  src: GUESS (low)
+    float posY;                        // 70  src: GUESS (low)
+    float posZ;                        // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402b3740_quadNode) == 0x78, "Struct_1402b3740_quadNode layout");
 }
@@ -1264,8 +1264,8 @@ void TESObjectLAND::UpdateCullState() {
             }
         }
         Struct_1402aee30_entry* entry = (Struct_1402aee30_entry*)((char**)this->loadedData)[(size_t)entryIndex];  // src: GUESS (medium)
-        unsigned int flags = entry->unkF4;  // src: GUESS (medium)
-        entry->unkF4 = visible ? (flags | 1u) : (flags & 0xfffffffeu);
+        unsigned int flags = entry->flags;  // src: GUESS (medium)
+        entry->flags = visible ? (flags | 1u) : (flags & 0xfffffffeu);
     }
 }
 
@@ -1633,9 +1633,9 @@ void* TESObjectLAND::MakeLandTriStrips(uint8_t quad /* src: GUESS (medium) quadr
             float posY = (float)(landData[0x126F] << 12) + 2048.0f;  // src: GUESS (medium) world Y
             float posZ = *(float*)&landData[0x1270];  // src: GUESS (medium) world Z
             Struct_1402b3740_quadNode* quadNode = (Struct_1402b3740_quadNode*)*(char**)((char*)landData + 8 * (size_t)quad + 0x4860);  // src: GUESS (medium) node for this quad
-            quadNode->unk6C = posX;
-            quadNode->unk70 = posY;
-            quadNode->unk74 = posZ;
+            quadNode->posX = posX;
+            quadNode->posY = posY;
+            quadNode->posZ = posZ;
         }
     }
     return *(void**)((char*)self->loadedData + 8 * (size_t)quad + 0x4860);

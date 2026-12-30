@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14156c4a0_self) == 0x8, "Struct_14156c4a0_self layou
 namespace {
 // Struct_14156c4a0_header: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156c4a0_header {
-    unsigned long long unk00;           // 00
+    unsigned long long allocBytes;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -108,7 +108,7 @@ extern "C" void sub_14156c4a0(Struct_14156c4a0_self* self, const char* fmt, ...)
         Struct_14156c4a0_header* header = (Struct_14156c4a0_header*)crt_NiMalloc(allocBytes);  // src: GUESS (medium) refcounted header; NotifyGlobalDispatcherWithId
         capacity = 0;
         text = reinterpret_cast<char*>((uint64_t*)header + 3);
-        header->unk00 = allocBytes;
+        header->allocBytes = allocBytes;
         header->unk08 = 1;
         header->unk10 = 0;
         if (text != nullptr)

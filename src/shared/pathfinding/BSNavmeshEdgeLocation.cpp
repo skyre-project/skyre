@@ -15,7 +15,7 @@ namespace {
 // Struct_141237e80_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141237e80_src {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short triangle;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -36,7 +36,7 @@ char* BSNavmeshEdgeLocation::Construct_141237e80(void* src__p) {
     BSNavmeshEdgeLocation* dst /* src: GUESS (medium) */ = (BSNavmeshEdgeLocation*)this;
     Struct_141237e80_src* src /* src: GUESS (medium) */ = (Struct_141237e80_src*)src__p;
     (*(unsigned long long*)&dst->navMesh) = BSNavmesh_QNavmeshInfo((char*)src->unk00);  // src: GUESS (low)
-    dst->triangle = src->unk08;
+    dst->triangle = src->triangle;
     (*(unsigned int*)&dst->edgeIndex) = src->unk10;
     // Zero the tail fields first, then fill them; the barrier keeps the zeroing from being optimized away.
     (*(unsigned long long*)&dst->location.x) = 0;

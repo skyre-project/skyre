@@ -517,7 +517,7 @@ struct Struct_1402846b0_payload {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int outFlags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402846b0_payload) == 0x18, "Struct_1402846b0_payload layout");
@@ -654,7 +654,7 @@ namespace {
 // Struct_140284a90_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140284a90_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0x25];
     unsigned char unk40;  // 40
 };
@@ -1592,7 +1592,7 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
                                                 if (payload) {
                                                     payload->unk08 = 0;
                                                     payload->unk00 = AutoDoorFadeCallback_vftable;
-                                                    payload->unk10 = outFlags;
+                                                    payload->outFlags = outFlags;
                                                 } else {
                                                     payloadOrNull = 0;
                                                 }
@@ -1749,7 +1749,7 @@ bool TESObjectDOOR::HasRandomTeleport(void* form__p) {
     Struct_140284a90_form* form = (Struct_140284a90_form*)form__p;
     if (!form)
         return false;
-    uint8_t formType = form->unk1A;
+    uint8_t formType = form->formType;
     if (formType == 0x3C) {
         if ((form->unk40 & 1) == 0)
             return false;

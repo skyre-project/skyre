@@ -13,7 +13,7 @@ namespace {
 // Struct_140e42450_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e42450_arr {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long count;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e42450_arr) == 0x10, "Struct_140e42450_arr layout");
 }
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140e42450_arr) == 0x10, "Struct_140e42450_arr layout
 namespace {
 // Struct_140e42450_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e42450_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
 };
@@ -54,7 +54,7 @@ extern "C" GFxTextSpanRecord* sub_140e42450(ScaleformStyledTextBuffer* owner /* 
     Cur c;
     GFxTextParagraph_GetIteratorAt(owner, &c, aux);
     Struct_140e42450_arr* arr = (Struct_140e42450_arr*)c.arr;
-    unsigned long long count = arr->unk08;  // src: GUESS (medium) element count of the chunk array
+    unsigned long long count = arr->count;  // src: GUESS (medium) element count of the chunk array
     GFxTextSpanRecord* result = 0;
     if (c.pos < count) {
         long long base;
@@ -62,7 +62,7 @@ extern "C" GFxTextSpanRecord* sub_140e42450(ScaleformStyledTextBuffer* owner /* 
             base = arr->unk00;
         } else {
             Struct_140e42450_entry* entry = (Struct_140e42450_entry*)(c.tbl[0] + c.idx * 0x18);  // src: GUESS (medium) chunk table entry
-            count = entry->unk00;
+            count = entry->count;
             base = arr->unk00;
             if (count <= c.pos) {
                 Struct_140e42450* rec = (Struct_140e42450*)GFxTextParagraph_StyledTextRun_Set(&c, base + count * 2, count, entry->unk08, (void*)entry->unk10);  // src: GUESS (medium) resolved record

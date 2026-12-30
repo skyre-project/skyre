@@ -23,16 +23,16 @@ namespace {
 struct Struct_1405fd110_node {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* nodeName;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
+    void* defaultName;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     void* unk30;                        // 30
     void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* payloadRef;                        // 40  src: GUESS (low)
+    void* nextNode;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fd110_node) == 0x50, "Struct_1405fd110_node layout");
 }
@@ -55,7 +55,7 @@ extern "C" char sub_1405fd110(int key /* src: GUESS (medium) */, const char* nam
     long long outPair[2];  // src: GUESS (low)
     for (;;) {
         if (node->unk00 == key) {
-            const char* nodeName = (char*)node->unk08;  // src: GUESS (medium)
+            const char* nodeName = (char*)node->nodeName;  // src: GUESS (medium)
             const char* cmpName = str_Empty_19;  // src: GUESS (medium)
             if (nodeName)
                 cmpName = nodeName;
@@ -63,19 +63,19 @@ extern "C" char sub_1405fd110(int key /* src: GUESS (medium) */, const char* nam
                 break;
         }
         prev = node;
-        node = (Struct_1405fd110_node*)node->unk48;
+        node = (Struct_1405fd110_node*)node->nextNode;
         if (!node)
             return 0;
     }
     Opaque_1405fd110_payload* payload = (Opaque_1405fd110_payload*)node->unk38;  // src: GUESS (low)
     if (payload) {
-        Struct_1405fd110_payloadRef* payloadRef = (Struct_1405fd110_payloadRef*)node->unk40;  // src: GUESS (low)
+        Struct_1405fd110_payloadRef* payloadRef = (Struct_1405fd110_payloadRef*)node->payloadRef;  // src: GUESS (low)
         _mm_storeu_si128((__m128i*)outPair, _mm_setzero_si128());
         if (payloadRef) {
             // take a reference on the shared control block before copying it out
             _InterlockedIncrement((volatile long*)&payloadRef->unk08);
             payload = (Opaque_1405fd110_payload*)node->unk38;
-            payloadRef = (Struct_1405fd110_payloadRef*)node->unk40;
+            payloadRef = (Struct_1405fd110_payloadRef*)node->payloadRef;
         }
         outPair[0] = (long long)payload;
         outPair[1] = (long long)payloadRef;
@@ -83,15 +83,15 @@ extern "C" char sub_1405fd110(int key /* src: GUESS (medium) */, const char* nam
     } else {
         BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, node->unk30);
     }
-    Struct_1405fd110_node* nextNode = (Struct_1405fd110_node*)node->unk48;  // src: GUESS (medium)
+    Struct_1405fd110_node* nextNode = (Struct_1405fd110_node*)node->nextNode;  // src: GUESS (medium)
     if (prev)
-        prev->unk48 = nextNode;
+        prev->nextNode = nextNode;
     else
         *head = (long long)nextNode;
     outInfo[0] = node->unk18;
     outInfo[1] = node->unk1C;
-    if (node->unk20)
-        defaultName = (char*)node->unk20;
+    if (node->defaultName)
+        defaultName = (char*)node->defaultName;
     BSString_Set_0d710(outInfo + 2, defaultName, 0);
     BNETRequester_DeleteRequest(node, 1);
     return 1;

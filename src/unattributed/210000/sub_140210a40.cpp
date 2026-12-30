@@ -9,7 +9,7 @@ namespace {
 // Struct_140210a40_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140210a40_newNode {
     unsigned char _pad_0[0x1F0];
-    long long unk1F0;                   // 1F0
+    long long rightChild;                   // 1F0  src: GUESS (low)
     unsigned char unk1F8[0x204];        // 1F8  src: SHAPE (embedded object: address only)
     unsigned int unk3FC;                // 3FC
 };
@@ -54,13 +54,13 @@ extern "C" long long sub_140210a40(Struct_140210a40_newNode* newNode /* src: GUE
             BTreeNode_CopyKeysAndChildren((char*)newNode, 0, (char*)node, 0x20, insertPos - 0x20);
             ((long long*)newNode)[insertPos - 0x20] = upKey;
             copyStart = insertPos - 0x1f;
-            (&newNode->unk1F0)[rightIdx] = rightChild;
+            (&newNode->rightChild)[rightIdx] = rightChild;
             needTail = rightIdx < 0x1f;
         }
         if (needTail) BTreeNode_CopyKeysAndChildren((char*)newNode, copyStart, (char*)node, copyStart + 0x1f, 0x1f - copyStart);
     }
     newNode->unk3FC = 0x1f;
     node->entryCount = 0x1f;
-    newNode->unk1F0 = newRightChild;
+    newNode->rightChild = newRightChild;
     return ret;  // src: GUESS (low)
 }

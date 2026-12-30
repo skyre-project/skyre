@@ -61,8 +61,8 @@ namespace {
 // Struct_1407e1dc0_refData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e1dc0_refData {
     unsigned char _pad_0[0xE8];
-    float unkE8;                        // E8
-    unsigned int unkEC;                 // EC
+    float angleDeg;                        // E8  src: GUESS (low)
+    unsigned int radiusBits;                 // EC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e1dc0_refData) == 0xF0, "Struct_1407e1dc0_refData layout");
 }
@@ -104,8 +104,8 @@ struct Struct_1407e27e0_base {
     unsigned char _pad_81[0x3];
     float unk84;  // 84
     unsigned char _pad_88[0x60];
-    float unkE8;                        // E8
-    unsigned int unkEC;                 // EC
+    float ang;                        // E8  src: GUESS (low)
+    unsigned int collisionSphereRadius;                 // EC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e27e0_base) == 0xF0, "Struct_1407e27e0_base layout");
 }
@@ -146,7 +146,7 @@ namespace {
 // Struct_1407e20a0_hk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e20a0_hk {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (low)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_1407e20a0_hk) == 0x168, "Struct_1407e20a0_hk layout");
@@ -166,7 +166,7 @@ namespace {
 // Struct_1407e20a0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e20a0_owner {
     unsigned char _pad_0[0x18];
-    Struct_1407e20a0_rigidBody* unk18;  // 18
+    Struct_1407e20a0_rigidBody* rigidBody;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e20a0_owner) == 0x20, "Struct_1407e20a0_owner layout");
 }
@@ -176,7 +176,7 @@ namespace {
 struct Struct_1407e20a0_rigidBody {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_1407e20a0_hk* unk10;  // 10
+    Struct_1407e20a0_hk* bodyInfo;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e20a0_rigidBody) == 0x18, "Struct_1407e20a0_rigidBody layout");
 }
@@ -185,7 +185,7 @@ namespace {
 // Struct_1407e20a0_w: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e20a0_w {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* cellWorld;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e20a0_w) == 0x438, "Struct_1407e20a0_w layout");
 }
@@ -224,7 +224,7 @@ struct Struct_1407e20a0_hitEntry {
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x14];
-    Struct_1407e20a0_hitCollidable* unk30;  // 30
+    Struct_1407e20a0_hitCollidable* hitCollidable;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e20a0_hitEntry) == 0x38, "Struct_1407e20a0_hitEntry layout");
 }
@@ -335,8 +335,8 @@ namespace {
 // Struct_1407e3300_dataPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e3300_dataPtr {
     unsigned char _pad_0[0xE8];
-    float unkE8;                        // E8
-    unsigned int unkEC;                 // EC
+    float angleDeg;                        // E8  src: GUESS (low)
+    unsigned int radiusBits;                 // EC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e3300_dataPtr) == 0xF0, "Struct_1407e3300_dataPtr layout");
 }
@@ -568,11 +568,11 @@ void ConeProjectile::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (high) */) {
     }
     Struct_1407e1dc0_refData* refData = (Struct_1407e1dc0_refData*)this->data.objectReference;  // src: GUESS (low)
     float tangent = 0.0f;  // src: GUESS (medium)
-    float angleDeg = refData->unkE8;  // src: GUESS (medium)
+    float angleDeg = refData->angleDeg;  // src: GUESS (medium)
     if (angleDeg > 0.0f)
         tangent = crt_tanf(angleDeg * kFloat_0p01745329);
     this->coneAngleTangent = tangent;
-    unsigned int radiusBits = refData->unkEC;  // src: GUESS (medium)
+    unsigned int radiusBits = refData->radiusBits;  // src: GUESS (medium)
     *(unsigned int*)&this->initialCollisionSphereRadius = radiusBits;
     return;  // src: GUESS (low)
 }
@@ -668,12 +668,12 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
                 continue;
         }
         Struct_1407e20a0_hitEntry* hitEntry = (Struct_1407e20a0_hitEntry*)(((Struct_1407e20a0_hitList*)hitList)->unk10 + off);  // src: GUESS (high)
-        Struct_1407e20a0_hitCollidable* hitCollidable = hitEntry->unk30;  // src: GUESS (medium)
+        Struct_1407e20a0_hitCollidable* hitCollidable = hitEntry->hitCollidable;  // src: GUESS (medium)
         Struct_1407e20a0_rigidBody* rigidBody = 0;  // src: GUESS (medium)
         if (hitCollidable->unk28 == 1) {
             Struct_1407e20a0_owner* owner = (Struct_1407e20a0_owner*)((char*)hitCollidable + (long long)hitCollidable->unk20);
             if (owner)
-                rigidBody = owner->unk18;
+                rigidBody = owner->rigidBody;
         }
         if (!actor) {
             unsigned found = 0xffffffffu;
@@ -711,7 +711,7 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
         } else {
             Struct_1407e20a0_w* w = (Struct_1407e20a0_w*)((char* (*)(char*))(*(const bhkRigidBody_vtbl**)((char*)rigidBody))->GetWorld1)((char*)rigidBody);  // class: GUESS (confidence: medium) (read, not recorded)
             if (w)
-                cellWorld = (bhkWorld*)w->unk430;
+                cellWorld = (bhkWorld*)w->cellWorld;
             actorPath = actor != 0;
         }
 
@@ -746,14 +746,14 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
         }
         bool impulseApplied = false;  // src: GUESS (medium)
         int motionType;  // src: GUESS (medium)
-        Struct_1407e20a0_hk* hk = rigidBody->unk10;  // src: GUESS (medium)
+        Struct_1407e20a0_hk* hk = rigidBody->bodyInfo;  // src: GUESS (medium)
         if (hk)
-            motionType = hk->unk160;
+            motionType = hk->motionType;
         else
             motionType = 5;
         bool movable = IsDynamicMotionType(&motionType);
         if (!movable) {
-            Struct_1407e20a0_hk2* bodyInfo = (Struct_1407e20a0_hk2*)rigidBody->unk10;
+            Struct_1407e20a0_hk2* bodyInfo = (Struct_1407e20a0_hk2*)rigidBody->bodyInfo;
             Struct_1407e20a0_cd* cd = (Struct_1407e20a0_cd*)(bodyInfo ? (char*)&bodyInfo->unk20 : (char*)0);
             unsigned l = (bodyInfo && cd) ? (cd->unk2C & 0x7f) : 0;
             movable = (unsigned char)l == 0x14;
@@ -855,11 +855,11 @@ void ConeProjectile::Handle3DLoaded() {
     f |= 0x800000;
     this->flags = f;
     float t = 0.0f;  // src: GUESS (medium) tan of cone angle
-    float ang = base->unkE8;  // src: GUESS (medium) cone angle in degrees
+    float ang = base->ang;  // src: GUESS (medium) cone angle in degrees
     if (ang > 0.0f)
         t = crt_tanf(ang * kFloat_0p01745329);
     this->coneAngleTangent = t;
-    *(unsigned int*)&this->initialCollisionSphereRadius = base->unkEC;
+    *(unsigned int*)&this->initialCollisionSphereRadius = base->collisionSphereRadius;
     if (this->collisions.data) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->collisions);
         this->collisions.size = 0;
@@ -899,13 +899,13 @@ ConeProjectile* ConeProjectile::DeletingDtor(unsigned int freeMemory /* src: GUE
 unsigned int ConeProjectile::InitializeCollisionRadiusData() {
     SKD_FN(1407e3300);
     Struct_1407e3300_dataPtr* dataPtr = (Struct_1407e3300_dataPtr*)this->data.objectReference;  // src: GUESS (low) pointer stored at the OBJ_REFR slot
-    float angleDeg = dataPtr->unkE8;  // src: GUESS (medium)
+    float angleDeg = dataPtr->angleDeg;  // src: GUESS (medium)
     float tangent = 0.0f;  // src: GUESS (medium)
     if (angleDeg > 0.0f)
         tangent = crt_tanf(angleDeg * 0.017453292f);
     this->coneAngleTangent = tangent;
     // radius is copied as raw bits: the 0x1EC member is float, but the copy stays integer-typed
-    unsigned int radiusBits = dataPtr->unkEC;  // src: GUESS (medium) raw float bits, copied as integer
+    unsigned int radiusBits = dataPtr->radiusBits;  // src: GUESS (medium) raw float bits, copied as integer
     *(unsigned int*)&this->initialCollisionSphereRadius = radiusBits;
     return radiusBits;  // src: GUESS (low)
 }

@@ -71,7 +71,7 @@ namespace {
 // Struct_1409092d0_v40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409092d0_v40 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* messageString;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409092d0_v40) == 0x20, "Struct_1409092d0_v40 layout");
 }
@@ -121,7 +121,7 @@ namespace {
 // Struct_14090b9d0_baseForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090b9d0_baseForm {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int baseId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14090b9d0_baseForm) == 0x18, "Struct_14090b9d0_baseForm layout");
 }
@@ -142,8 +142,8 @@ struct Struct_1409092d0_v35 {
     unsigned char _pad_0[0x18];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* scriptStream;                        // 20  src: GUESS (low)
+    int actionCode;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1409092d0_v35) == 0x30, "Struct_1409092d0_v35 layout");
@@ -372,7 +372,7 @@ struct Struct_14090a2d0_cmd {
     unsigned char _pad_0[0x38];
     char* unk38;  // 38
     unsigned char _pad_40[0x78];
-    char* unkB8;  // B8
+    char* foreachStr;  // B8  src: GUESS (low)
     unsigned char _pad_C0[0x40];
 };
 static_assert(sizeof(Struct_14090a2d0_cmd) == 0x100, "Struct_14090a2d0_cmd layout");
@@ -507,7 +507,7 @@ struct Struct_14090aeb0_r {
     unsigned char _pad_0[0xC8];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x2C];
-    void* unkF8;  // F8
+    void* proc;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14090aeb0_r) == 0x100, "Struct_14090aeb0_r layout");
 }
@@ -675,7 +675,7 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
         Struct_1409092d0_v35* messageData = (Struct_1409092d0_v35*)*(char**)&message->data;
         if (!messageData)
             return result;
-        int actionCode = messageData->unk28;
+        int actionCode = messageData->actionCode;
         if (actionCode == 0) {
             this->ProcessConsoleLog();
             return 0;
@@ -691,7 +691,7 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
         }
         int followingAction = nextAction - 1;
         if (followingAction == 0) {
-            NiBinaryStream* scriptStream = (NiBinaryStream*)messageData->unk20;
+            NiBinaryStream* scriptStream = (NiBinaryStream*)messageData->scriptStream;
             if (!scriptStream)
                 return 0;
             ConsoleLogPrinter printer;
@@ -873,7 +873,7 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
         Struct_1409092d0_v40* messageBody = (Struct_1409092d0_v40*)*(char**)&message->data;  // kept char*: types/BSUIMessageData.h clashes with this file's local BSString
         if (!messageBody || isMinimized)
             return 2;
-        Opaque_1409092d0_v41* messageString = (Opaque_1409092d0_v41*)messageBody->unk18;  // BSUIMessageData::fixedStr
+        Opaque_1409092d0_v41* messageString = (Opaque_1409092d0_v41*)messageBody->messageString;  // BSUIMessageData::fixedStr
         UserEvents* idHolder = g_pUserEvents;
         int* pHandle;
         int v59_h;
@@ -1018,7 +1018,7 @@ long long Console::SetSelectedRef_Impl(int* selectedHandleIn /* src: GUESS (low)
         if (selected) {
             Struct_14090b9d0_baseForm* baseForm = ((Struct_14090b9d0_selected*)selected)->unk40;  // src: GUESS (low)
             if (baseForm)
-                baseId = baseForm->unk14;
+                baseId = baseForm->baseId;
             else
                 baseId = 0;
             refId = ((Struct_14090b9d0_selected*)selected)->unk14;
@@ -1194,7 +1194,7 @@ void Console::ExecuteQueuedCommand() {
         char* queueEnd = (char*)&((Struct_CompileState_unk70_el*)queueBase)[(uintptr_t)queueCount];  // src: GUESS (medium)
         // Each queued command is a 0x100-byte slot.
         for (Struct_14090a2d0_cmd* cmd = (Struct_14090a2d0_cmd*)queueBase; (char*)cmd != queueEnd; ++cmd) {  // src: GUESS (medium)
-            const char* foreachStr = cmd->unkB8;  // src: GUESS (medium)
+            const char* foreachStr = cmd->foreachStr;  // src: GUESS (medium)
             if (!foreachStr) {
                 RefGuard ref;
                 BSPointerHandleManagerInterface_GetSmartPointer(&Console_hPickRef, &ref.p);
@@ -1214,7 +1214,7 @@ void Console::ExecuteQueuedCommand() {
                     } while (idx < strlen(cmdText));
                 }
 
-                const char* s = cmd->unkB8;  // src: GUESS (medium)
+                const char* s = cmd->foreachStr;  // src: GUESS (medium)
                 if (s && (unsigned int)strlen(s) != 0 && !Script_CompilePartialScript(((Struct_14090a2d0_cmd_2*)cmd)->unk80, (*(char**)&g_Console_ptr), 0, nullptr)) {
                     ((float (*)(void* a, const char* b, ...))ConsoleLog_PrintLine)(g_pConsoleLog, "Invalid ForEach command");
                 } else {
@@ -1440,8 +1440,8 @@ void Console::DisplayRef(void* refSlot__p) {
                 Opaque_14090aeb0_act* act = (Opaque_14090aeb0_act*)((((char*)r)[0x1A] == 0x3E) ? (char*)r : nullptr);  // src: GUESS (medium)
                 if (act && (r->unkC8 & 0x3C000) != 0) {
                     unsigned hTmp = 0;  // src: GUESS (low)
-                    unsigned* hTest = AIProcess_GetOccupiedFurniture(r->unkF8, &hTmp);  // src: GUESS (low)
-                    AIProcess* proc = (AIProcess*)(r->unkF8);  // src: GUESS (medium)
+                    unsigned* hTest = AIProcess_GetOccupiedFurniture(r->proc, &hTmp);  // src: GUESS (low)
+                    AIProcess* proc = (AIProcess*)(r->proc);  // src: GUESS (medium)
                     if (*hTest == 0) {
                         int idx = proc->GetCurrentFurnitureMarkerID_1407253c0();  // src: GUESS (medium)
                         FormatString_27190(&line, "Furniture 'UNKNOWN' (UNKNOWN) index %d", idx);
@@ -1453,7 +1453,7 @@ void Console::DisplayRef(void* refSlot__p) {
                         TESObjectREFR* furnitureRef = (TESObjectREFR*)furn2.p;  // src: GUESS (medium)
                         if (furnitureRef) {
                             int formId = furnitureRef->formID;  // src: GUESS (medium)
-                            int idx = AIProcess_GetFurnitureIndex(r->unkF8);  // src: GUESS (medium)
+                            int idx = AIProcess_GetFurnitureIndex(r->proc);  // src: GUESS (medium)
                             const char* formName = GetFormName(furnitureRef);  // src: GUESS (medium)
                             FormatString_27190(&line, "Furniture '%s' (%08x) index %d", formName, formId, idx);
                             DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);

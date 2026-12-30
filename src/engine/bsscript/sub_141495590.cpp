@@ -34,7 +34,7 @@ struct Struct_141495590_owner {
     unsigned char _pad_0[0x10];
     char* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int flags;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
     char* unk30;  // 30
 };
@@ -72,7 +72,7 @@ extern "C" unsigned int sub_141495590(BSScript__ObjectTypeInfo* node /* src: GUE
             if (child) {
                 // recurse into the child before emitting this node's records
                 result = sub_141495590((BSScript__ObjectTypeInfo*)child, buf, mode);
-                flags = owner->unk20;
+                flags = owner->flags;
             }
         }
         Struct_141495590_src* src = (Struct_141495590_src*)ARRAY_ELEMENT(Struct_141495590_unk30_el, owner->unk30, (unsigned int)((unsigned char)flags >> 2));  // src: GUESS (medium)

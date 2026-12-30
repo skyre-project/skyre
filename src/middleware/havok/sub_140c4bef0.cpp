@@ -26,11 +26,11 @@ struct Struct_140c4bef0_header {
     unsigned short unk18;               // 18
     unsigned short unk1A;               // 1A
     unsigned short unk1C;               // 1C
-    unsigned short unk1E;               // 1E
-    unsigned short unk20;               // 20
-    unsigned short unk22;               // 22
-    unsigned short unk24;               // 24
-    unsigned short unk26;               // 26
+    unsigned short staticIndices;               // 1E  src: GUESS (low)
+    unsigned short dynamicA;               // 20  src: GUESS (low)
+    unsigned short staticValues;               // 22  src: GUESS (low)
+    unsigned short dynamicB;               // 24  src: GUESS (low)
+    unsigned short dynamicC;               // 26  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c4bef0_header) == 0x28, "Struct_140c4bef0_header layout");
 
@@ -85,8 +85,8 @@ __forceinline void SampleFrame(const Struct_140c4bef0_header* header, hkQsTransf
     const unsigned char* data = (const unsigned char*)header;
 
     int numStatic = header->unk10 + header->unkC;
-    int staticIndices = header->unk1E;
-    int staticValues = header->unk22;
+    int staticIndices = header->staticIndices;
+    int staticValues = header->staticValues;
     ScatterStaticFloats((unsigned int*)pose, (const unsigned short*)(data + staticIndices), (const unsigned int*)(data + staticValues), numStatic);
     int nextIndices = staticIndices + numStatic * 2;
     int nextValues = staticValues + numStatic * 4;
@@ -95,9 +95,9 @@ __forceinline void SampleFrame(const Struct_140c4bef0_header* header, hkQsTransf
                         (const unsigned int*)(data + ((nextValues + header->unkE * 6 + 15) & ~15)), header->unk12);
 
     int numDynamic = header->unk18 + header->unk14;
-    int dynamicA = header->unk20;
-    int dynamicB = header->unk24;
-    int dynamicC = header->unk26;
+    int dynamicA = header->dynamicA;
+    int dynamicB = header->dynamicB;
+    int dynamicC = header->dynamicC;
     hkaQuantizedAnimation_ScatterFloats_Thunk(pose, data + dynamicA, data + dynamicB, data + dynamicC, frame, numDynamic);
     int nextA = dynamicA + numDynamic * 2;
     hkaQuantizedAnimation_ScatterRotations(pose, data + nextA, frame + numDynamic * 2, header->unk16);

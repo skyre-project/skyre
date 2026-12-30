@@ -88,7 +88,7 @@ namespace {
 struct Struct_14040eed0_subData {
     unsigned char _pad_0[0x28];
     unsigned int unk28;                 // 28
-    float unk2C;                        // 2C
+    float particleDensity;                        // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14040eed0_subData) == 0x30, "Struct_14040eed0_subData layout");
 }
@@ -185,7 +185,7 @@ namespace {
 struct Struct_14040f470_actorData {
     unsigned char _pad_0[0x28];
     unsigned int unk28;                 // 28
-    float unk2C;                        // 2C
+    float scale;                        // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14040f470_actorData) == 0x30, "Struct_14040f470_actorData layout");
 }
@@ -407,7 +407,7 @@ void Precipitation::Update(float deltaTime /* src: GUESS (low) */) {
             *(uint32_t*)&this->lastParticleDensity = prev84;
             Struct_14040eed0_subData* subData = (Struct_14040eed0_subData*)*(char**)&currSub->data.data;  // src: GUESS (medium)
             Precipitation_fCurrentCubeSize = subData->unk28;
-            float particleDensity = subData->unk2C;  // src: GUESS (medium)
+            float particleDensity = subData->particleDensity;  // src: GUESS (medium)
             this->currentParticleDensity = particleDensity;
             float absV2c = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(particleDensity), *(__m128*)kMask_AllA));  // src: GUESS (low)
             if (absV2c <= kFloat_0p0001) {
@@ -693,7 +693,7 @@ long long Precipitation::CreatePrecip(void* outRef__p, BGSShaderParticleGeometry
     Struct_14040f470_outRef* outRef /* src: GUESS (low) */ = (Struct_14040f470_outRef*)outRef__p;
     Struct_14040f470_actorData* actorData = (Struct_14040f470_actorData*)*(char**)&actorRef->data.data;  // src: GUESS (low)
     *outValue = actorData->unk28;
-    float rawScale = actorData->unk2C;  // src: GUESS (medium)
+    float rawScale = actorData->scale;  // src: GUESS (medium)
     *outScale = rawScale;
     // Near-zero scale falls back to 1.0 so the division-free path stays valid.
     if (fabsf(rawScale) <= kFloat_0p0001)

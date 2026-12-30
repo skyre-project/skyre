@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140a89760_a1) == 0x70, "Struct_140a89760_a1 layout")
 namespace {
 // Struct_140a89760_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a89760_a2 {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -44,6 +44,6 @@ extern "C" unsigned long long* sub_140a89760(Struct_140a89760_a1* self, Struct_1
     }
     unsigned long long n = key->unk10;
     if (key->unk18 >= 0x10)
-        key = (Struct_140a89760_a2*)key->unk00;
+        key = (Struct_140a89760_a2*)key->next;
     return (unsigned long long*)std_Insert_string(table->unk18, key, n);
 }

@@ -41,8 +41,8 @@ namespace {
 // Struct_14019c710_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14019c710_record {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* beginPtr;                        // 08  src: GUESS (low)
+    void* endPtr;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
     void* unk20;  // 20
@@ -272,8 +272,8 @@ void* SynchronizedQueue::AllocateRecord(int index /* src: GUESS (medium) */) {
     Opaque_14019c710_endPtr* endPtr = (Opaque_14019c710_endPtr*)(&((unsigned long long*)this->interfaceSlots)[(unsigned long long)(unsigned)(slot + 1)]);  // src: GUESS (medium)
     Opaque_14019c710_beginPtr* beginPtr = (Opaque_14019c710_beginPtr*)(&((unsigned long long*)this->interfaceSlots)[(unsigned long long)slot]);  // src: GUESS (medium)
     record->unk00 = this;
-    record->unk08 = beginPtr;
-    record->unk10 = endPtr;
+    record->beginPtr = beginPtr;
+    record->endPtr = endPtr;
     record->unk18 = 0;
     record->unk20 = 0;
     return record;  // src: GUESS (low)

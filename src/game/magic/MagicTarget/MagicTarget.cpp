@@ -67,7 +67,7 @@ struct Struct_1405d2080_eff {
     unsigned char _pad_0[0x34];
     unsigned int unk34;  // 34
     unsigned char _pad_38[0x8];
-    Struct_1405d2080_magicItem* unk40;  // 40
+    Struct_1405d2080_magicItem* magicItem;  // 40  src: GUESS (low)
     void* unk48;                        // 48
     char* unk50;                        // 50
     void* unk58;                        // 58
@@ -84,7 +84,7 @@ struct Struct_1405d2080_other {
     char* unk40;                        // 40
     void* unk48;                        // 48
     unsigned char _pad_50[0x18];
-    char* unk68;  // 68
+    char* spell;  // 68  src: GUESS (low)
     unsigned char _pad_70[0xC];
     unsigned int unk7C;  // 7C
 };
@@ -163,7 +163,7 @@ static_assert(sizeof(Struct_1405d1da0_p2) == 0x18, "Struct_1405d1da0_p2 layout")
 namespace {
 // Struct_1405d0db0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d0db0_node {
-    void* unk00;                                  // 00
+    void* activeEffect;                                  // 00  src: GUESS (low)
     Struct_1405d0db0_node* postUpdateDispelList;  // 08  // src: FO4_PDB (confidence: high) (MagicTarget::pPostUpdateDispelList)
 };
 static_assert(sizeof(Struct_1405d0db0_node) == 0x10, "Struct_1405d0db0_node layout");
@@ -379,7 +379,7 @@ namespace {
 // Struct_1405d0ff0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d0ff0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d0ff0_node) == 0x10, "Struct_1405d0ff0_node layout");
 }
@@ -450,7 +450,7 @@ namespace {
 // Struct_1405d2d40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d2d40_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d2d40_node) == 0x10, "Struct_1405d2d40_node layout");
 }
@@ -468,7 +468,7 @@ namespace {
 // Struct_1405d2da0_rdi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d2da0_rdi {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d2da0_rdi) == 0x10, "Struct_1405d2da0_rdi layout");
 }
@@ -486,7 +486,7 @@ namespace {
 // Struct_1405d3000_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d3000_cursor {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d3000_cursor) == 0x10, "Struct_1405d3000_cursor layout");
 }
@@ -539,7 +539,7 @@ namespace {
 // Struct_1405d2710_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d2710_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d2710_node) == 0x10, "Struct_1405d2710_node layout");
 }
@@ -607,8 +607,8 @@ void MagicTarget::Dispel(TESBoundObject* key /* src: GUESS (medium) */, unsigned
     if (key != 0) {
         Struct_1405d0db0_node* node = (Struct_1405d0db0_node*)this->GetActiveEffectList();  // src: GUESS (medium) list head from vslot 7
         void** nextNode = 0;  // src: GUESS (medium) list link
-        while (node != 0 && ((nextNode = (void**)node->postUpdateDispelList) != 0 || node->unk00 != 0)) {
-            ActiveEffect* activeEffect = (ActiveEffect*)(node->unk00);  // src: GUESS (medium) list payload
+        while (node != 0 && ((nextNode = (void**)node->postUpdateDispelList) != 0 || node->activeEffect != 0)) {
+            ActiveEffect* activeEffect = (ActiveEffect*)(node->activeEffect);  // src: GUESS (medium) list payload
             node = (Struct_1405d0db0_node*)nextNode;
             // skip effects flagged 0x12 and effects whose source doesn't match key
             if (activeEffect != 0 && (((activeEffect->flags >> 0x12) & 1) == 0) && activeEffect->source == key) {
@@ -657,8 +657,8 @@ bool MagicTarget::Dispel(SpellItem* key /* src: GUESS (medium) */, int* id /* sr
 void MagicTarget::Dispel(int ownerKey /* src: GUESS (low) */, Actor* filter /* src: GUESS (low) */) {
     SKD_FN(1405d12d0);
     Struct_1405d0db0_node* cursor = (Struct_1405d0db0_node*)this->GetActiveEffectList();  // src: GUESS (medium) list head from vslot7
-    while (cursor != 0 && (cursor->postUpdateDispelList != 0 || cursor->unk00 != 0)) {
-        ActiveEffect* node = (ActiveEffect*)cursor->unk00;  // src: GUESS (medium) list entry payload
+    while (cursor != 0 && (cursor->postUpdateDispelList != 0 || cursor->activeEffect != 0)) {
+        ActiveEffect* node = (ActiveEffect*)cursor->activeEffect;  // src: GUESS (medium) list entry payload
         bool passesFilter = (filter == 0) || node->IsCaster(filter);  // src: GUESS (medium) optional filter test
         // skip null nodes, nodes flagged 0x12, nodes owned by another key, and failed filters
         if (!(node == 0 || ((node->flags >> 0x12) & 1) != 0 ||
@@ -780,11 +780,11 @@ bool MagicTarget::HasMagicEffectWithKeyword(BGSKeyword* keyword /* src: GUESS (m
     // target's vtable slot 7 (+0x38) returns the first list node; no header for the target class yet
     Struct_1405d0db0_node* node = (Struct_1405d0db0_node*)this->GetActiveEffectList();  // src: GUESS (medium)
     if (node) {
-        int walkResult = node->unk00 != 0;  // src: GUESS (low)
+        int walkResult = node->activeEffect != 0;  // src: GUESS (low)
         do {
             if (walkResult != 1)
                 break;
-            walkResult = ((MagicTarget__ForEachActiveEffectVisitor*)&f)->Accept((ActiveEffect*)node->unk00);
+            walkResult = ((MagicTarget__ForEachActiveEffectVisitor*)&f)->Accept((ActiveEffect*)node->activeEffect);
             node = node->postUpdateDispelList;
         } while (node);
     }
@@ -896,7 +896,7 @@ void MagicTarget::UpdateTarget(float delta) {
                     ActiveEffect_UpdateEffect((Effect*)eff, delta);
                 }
                 if (!(unsigned char)wasInactive && (eff->unk7C & 0x40000u) != 0) {
-                    Struct_1405d2080_magicItem* magicItem = eff->unk40;  // src: GUESS (medium) (spell/magic item of effect)
+                    Struct_1405d2080_magicItem* magicItem = eff->magicItem;  // src: GUESS (medium) (spell/magic item of effect)
                     char* target = eff->unk50;  // src: GUESS (medium) (effect target)
                     eff->unk7C |= 0x80000000u;
 
@@ -930,7 +930,7 @@ void MagicTarget::UpdateTarget(float delta) {
                                     MagicItem* otherItem = (MagicItem*)(other ? other->unk40 : nullptr);  // src: GUESS (medium) (scanned effect's magic item)
                                     if (otherItem &&
                                         (unsigned int)otherItem->GetSpellType() == 10) {
-                                        if (other->unk68 == (char*)magicItem) {
+                                        if (other->spell == (char*)magicItem) {
                                             found = true;
                                         }
                                     }
@@ -991,7 +991,7 @@ void MagicTarget::UpdateTarget(float delta) {
             node = nextNode;
             if (eff &&
                 (eff->unk7C & 0x40000u) == 0 &&
-                (void*)eff->unk40 == spell &&
+                (void*)eff->magicItem == spell &&
                 (handle == (BSUntypedPointerHandle_16_10_hNull) || eff->unk34 == handle)) {
                 if (!source ||
                     ((void*)source->source == eff->unk58 &&
@@ -1104,7 +1104,7 @@ bool MagicTarget::CheckAddiction(char* spell /* src: GUESS (medium) */) {
                 Struct_1405d2080_other* item = (Struct_1405d2080_other*)node->item;
                 MagicItem* obj40 = (MagicItem*)(item ? item->unk40 : nullptr);
                 if (obj40 && obj40->GetSpellType() == 0xA) {
-                    if (item->unk68 == spell)
+                    if (item->spell == spell)
                         found = true;
                 }
                 node = node->next;
@@ -1145,7 +1145,7 @@ bool MagicTarget::CheckAddiction(char* spell /* src: GUESS (medium) */) {
         Struct_1405d2080_other* item = (Struct_1405d2080_other*)node->item;
         node = next;
         if (item && (void*)item->unk40 == nextSpell) {
-            item->unk68 = spell;
+            item->spell = spell;
             ((ActiveEffect*)item)->EvaluateConditions(0.0f, true);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
@@ -1174,12 +1174,12 @@ void MagicTarget::VisitEffects(SkyrimVM__EffectEventRelayFunctor* visitor) {
     SKD_FN(1405d2ed0);
     Struct_1405d0db0_node* node = (Struct_1405d0db0_node*)(void**)this->GetActiveEffectList();  // src: GUESS (medium) list head from vf[0x38]
     int status;  // src: GUESS (medium) visitor return code, 1 = keep going
-    if (node == 0 || node->unk00 == 0)
+    if (node == 0 || node->activeEffect == 0)
         status = 0;
     else
         status = 1;  // src: GUESS (low)
     while (node != 0 && status == 1) {
-        status = visitor->Accept((ActiveEffect*)node->unk00);
+        status = visitor->Accept((ActiveEffect*)node->activeEffect);
         node = node->postUpdateDispelList;
     }
 }
@@ -1253,9 +1253,9 @@ void MagicTarget::DispelQueuedSpells() {
         ownerRef = (char*)pendingNode->unk00;
         effectNode = (Struct_1405d0db0_node*)this->GetActiveEffectList();
         while (effectNode) {
-            if ((!effectNode->postUpdateDispelList && !effectNode->unk00) || !keepScanning)
+            if ((!effectNode->postUpdateDispelList && !effectNode->activeEffect) || !keepScanning)
                 break;
-            activeEffect = (ActiveEffect*)effectNode->unk00;
+            activeEffect = (ActiveEffect*)effectNode->activeEffect;
             effectNode = effectNode->postUpdateDispelList;
             if (activeEffect && (activeEffect->flags & 0x40000) == 0 && (char*)activeEffect->spell == ownerRef && (dispelFormId == BSUntypedPointerHandle_16_10_hNull || (int)activeEffect->caster == dispelFormId)) {
                 if (!matchRef || ((char*)matchRef->source == (char*)activeEffect->source && (cmpRet = EffectItem_Compare(activeEffect->effect, matchRef->effect), keepScanning = cmpRet != 0, !cmpRet))) {
@@ -1285,11 +1285,11 @@ long long MagicTarget::Dispel_1405d0ff0(char* matchAt48 /* src: GUESS (low) */, 
     node = (Struct_1405d0ff0_node*)result;
     if (result) {
         do {
-            result = (long long)node->unk08;
+            result = (long long)node->next;
             if (!result && !node->unk00)
                 break;
             entry = (ActiveEffect*)node->unk00;
-            node = (Struct_1405d0ff0_node*)node->unk08;
+            node = (Struct_1405d0ff0_node*)node->next;
             if (entry) {
                 result = entry->flags >> 0x12;
                 // Skip entries flagged 0x40000 and entries whose 0x40 field does not match.
@@ -1394,7 +1394,7 @@ long long MagicTarget::FindEffect(long long key0 /* src: GUESS (low) */, s64 key
             break;
         if ((long long)entry->unk40 == key0 && (long long)entry->unk48 == key1)
             result = (long long)node->unk00;
-        node = (Struct_1405d2d40_node*)node->unk08;
+        node = (Struct_1405d2d40_node*)node->next;
     } while (!result);
     return result;
 }
@@ -1414,7 +1414,7 @@ char* MagicTarget::FindEffect_1405d2da0(int archetype /* src: GUESS (medium) */,
         Struct_1405d2da0_rbx* rbx = (Struct_1405d2da0_rbx*)rdi->unk00;
         if (rbx && *(int*)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)rbx)) + 0xC0) == archetype && (includeInactive || (rbx->unk7C & 0x8000) == 0))
             rsi = (char*)rbx;
-        rdi = (Struct_1405d2da0_rdi*)rdi->unk08;
+        rdi = (Struct_1405d2da0_rdi*)rdi->next;
     } while (rdi);
     return rsi;
 }
@@ -1446,10 +1446,10 @@ bool MagicTarget::ResetEffectElapsedTime(char* key /* src: GUESS (low) */, Actor
     Struct_1405d3000_node* node;  // src: GUESS (medium)
     do {
         // stop when the cursor or both of its links are null
-        if (!cursor || (!cursor->unk08 && !cursor->unk00))
+        if (!cursor || (!cursor->next && !cursor->unk00))
             break;
         node = (Struct_1405d3000_node*)cursor->unk00;
-        cursor = (Struct_1405d3000_cursor*)cursor->unk08;
+        cursor = (Struct_1405d3000_cursor*)cursor->next;
         // match: not flagged at bit 18 of +0x7c, key at +0x40, optional filter and other-name check
         if (node && !((node->unk7C >> 18) & 1) && (char*)node->unk40 == key && (!filter || ActiveEffect_IsCaster((ActiveEffect*)node, filter)) && (!other || !((bool (*)(Effect* a, const Effect* b))EffectItem_Compare)((Effect*)node->unk48, (const Effect*)other->unk48))) {
             // clear the matched node's +0x70 field
@@ -1469,7 +1469,7 @@ long long MagicTarget::EvaluateSpellConditions() {
     Struct_1405d2710_node* node = (Struct_1405d2710_node*)retval;  // src: GUESS (low)
     while (node) {
         void** item = (void**)node->unk00;  // src: GUESS (medium)
-        node = (Struct_1405d2710_node*)node->unk08;
+        node = (Struct_1405d2710_node*)node->next;
         if (item) {
             retval = (*(long long (**)(void*, float, bool))(*(char**)item + 0x28))(item, 0.0f, true);  // retail: xmm1 = 0.0, r8b = 1 (rdx was only the vtable base); was (v4, vtbl, true, xmm3=0) (2026-11-12)
         }

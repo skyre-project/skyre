@@ -22,36 +22,36 @@ static_assert(sizeof(Struct_140288a60_unk00) == 0x1C, "Struct_140288a60_unk00 la
 namespace {
 // Struct_140288a60_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140288a60_src {
-    unsigned char unk00;  // 00
+    unsigned char animationType;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x3];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned char unk0C;                // 0C
+    unsigned int speed;                 // 04  src: GUESS (medium)
+    unsigned int reach;                 // 08  src: GUESS (medium)
+    unsigned char flags;                // 0C  src: GUESS (medium)
     unsigned char _pad_D[0xF];
     float unk1C;                        // 1C
     unsigned char unk20;                // 20
     unsigned char _pad_21[0xF];
-    unsigned char unk30;                // 30
-    unsigned char unk31;                // 31
+    unsigned char baseVATSToHitChance;                // 30  src: GUESS (medium)
+    unsigned char attackAnimation;                // 31  src: GUESS (medium)
     unsigned char unk32;                // 32
-    unsigned char unk33;                // 33
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
+    unsigned char embeddedWeaponAV;                // 33  src: GUESS (medium)
+    unsigned int minRange;                 // 34  src: GUESS (medium)
+    unsigned int maxRange;                 // 38  src: GUESS (medium)
+    unsigned int hitBehavior;                 // 3C  src: GUESS (medium)
     unsigned short unk40;               // 40
     unsigned char _pad_42[0x2];
-    unsigned int unk44;                 // 44
+    unsigned int animationAttackMult;                 // 44  src: GUESS (medium)
     float unk48;                        // 48
     unsigned char _pad_4C[0x4];
     float unk50;                        // 50
     float unk54;                        // 54
     float unk58;                        // 58
-    unsigned int unk5C;                 // 5C
+    unsigned int damageToWeaponMult;                 // 5C  src: GUESS (medium)
     float unk60;                        // 60
     unsigned char _pad_64[0xC];
-    unsigned int unk70;  // 70
+    unsigned int skill;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0xC];
-    unsigned int unk80;  // 80
+    unsigned int resistance;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_140288a60_src) == 0x88, "Struct_140288a60_src layout");
@@ -146,22 +146,22 @@ extern "C" char* sub_140288a60(Struct_140288a60_self* self /* src: GUESS (medium
             ((Struct_140288a60_unk00*)self->rangedData)->unk18 = (const uint8_t)src->unk32;
         }
     }
-    self->speed = src->unk04;
-    self->reach = src->unk08;
-    self->minRange = src->unk34;
-    self->maxRange = src->unk38;
-    self->animationAttackMult = src->unk44;
-    self->damageToWeaponMult = src->unk5C;
+    self->speed = src->speed;
+    self->reach = src->reach;
+    self->minRange = src->minRange;
+    self->maxRange = src->maxRange;
+    self->animationAttackMult = src->animationAttackMult;
+    self->damageToWeaponMult = src->damageToWeaponMult;
     self->staggerValue = 0x3f800000;
-    self->hitBehavior = src->unk3C;
-    self->skill = src->unk70;
-    self->resistance = src->unk80;
+    self->hitBehavior = src->hitBehavior;
+    self->skill = src->skill;
+    self->resistance = src->resistance;
     self->flags2 = src->unk40;
-    self->baseVATSToHitChance = src->unk30;
-    self->attackAnimation = src->unk31;
-    self->embeddedWeaponAV = src->unk33;
-    self->animationType = src->unk00;
-    self->flags = src->unk0C;
+    self->baseVATSToHitChance = src->baseVATSToHitChance;
+    self->attackAnimation = src->attackAnimation;
+    self->embeddedWeaponAV = src->embeddedWeaponAV;
+    self->animationType = src->animationType;
+    self->flags = src->flags;
     self->unk37 = src->unk20;
     return (char*)self;  // src: GUESS (low)
 }

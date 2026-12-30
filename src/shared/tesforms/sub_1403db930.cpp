@@ -48,7 +48,7 @@ namespace {
 struct Struct_1403db930_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403db930_list) == 0x18, "Struct_1403db930_list layout");
@@ -62,7 +62,7 @@ struct Struct_1403db930_owner {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* buckets;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x30];
     unsigned char unkD0[0x1];  // D0 only its address is used: extent unknown
 };
@@ -74,7 +74,7 @@ namespace {
 struct Struct_1403db930_bucket {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403db930_bucket) == 0x10, "Struct_1403db930_bucket layout");
 }
@@ -84,7 +84,7 @@ namespace {
 struct Struct_1403db930_node {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403db930_node) == 0x18, "Struct_1403db930_node layout");
 }
@@ -95,7 +95,7 @@ struct Struct_1403db930_entry {
     Struct_1403db930_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
     Struct_1403db930_owner* unk10;      // 10
-    unsigned int unk18;                 // 18
+    unsigned int formId;                 // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
 };
 static_assert(sizeof(Struct_1403db930_entry) == 0x20, "Struct_1403db930_entry layout");
@@ -135,7 +135,7 @@ struct LockRel {
 }
 
 extern "C" long long sub_1403db930(Struct_1403db930_list* list /* src: GUESS (low) */) {
-    unsigned count = list->unk10;  // src: GUESS (medium)
+    unsigned count = list->count;  // src: GUESS (medium)
     if (count) {
         char** p = (char**)list->unk00;
         char** last = p + count;  // src: GUESS (medium)
@@ -152,21 +152,21 @@ extern "C" long long sub_1403db930(Struct_1403db930_list* list /* src: GUESS (lo
                             char* table = g_BGSRefAlias_ptr_6;  // src: GUESS (low)
                             if (table) {
                                 Struct_1403db930_node* node = ARRAY_ELEMENT(Struct_1403db930_node, table, (hash & (g_BGSRefAlias_int_6 - 1)));  // src: GUESS (low)
-                                if (node->unk10) {
+                                if (node->next) {
                                     char* sentinel = g_BGSRefAlias_ptr_5;  // src: GUESS (low)
                                     for (;;) {
                                         if (node->unk00 == (void*)entry) {
                                             hasFlag = node->unk08 != 0;
                                             break;
                                         }
-                                        node = (Struct_1403db930_node*)node->unk10;
+                                        node = (Struct_1403db930_node*)node->next;
                                         if ((char*)node == sentinel) break;
                                     }
                                 }
                             }
                         }
                         if (hasFlag) {
-                            unsigned formId = entry->unk18;  // src: GUESS (low)
+                            unsigned formId = entry->formId;  // src: GUESS (low)
                             Struct_1403db930_owner* owner = entry->unk10;  // src: GUESS (low)
                             char* lock = (char*)&owner->unkD0;  // src: GUESS (medium)
                             BSReadWriteLock_LockForRead((unsigned*)lock);
@@ -175,16 +175,16 @@ extern "C" long long sub_1403db930(Struct_1403db930_list* list /* src: GUESS (lo
                             unsigned handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
                             unsigned hashKey;  // src: GUESS (low)
                             BSCRC32_CRC_4Bytes(&hashKey, formId);
-                            char* buckets = (char*)owner->unk98;  // src: GUESS (low)
+                            char* buckets = (char*)owner->buckets;  // src: GUESS (low)
                             if (buckets) {
                                 Struct_1403db930_bucket* bucket = ARRAY_ELEMENT(Struct_1403db930_bucket, buckets, (hashKey & (owner->unk7C - 1)));  // src: GUESS (low)
-                                bool atEnd = bucket->unk08 == 0;  // src: GUESS (low)
+                                bool atEnd = bucket->next == 0;  // src: GUESS (low)
                                 while (!atEnd) {
                                     if (bucket->unk00 == formId) {
                                         handle = bucket->unk04;
                                         break;
                                     }
-                                    bucket = (Struct_1403db930_bucket*)bucket->unk08;
+                                    bucket = (Struct_1403db930_bucket*)bucket->next;
                                     atEnd = (char*)bucket == (char*)owner->unk88;
                                 }
                             }

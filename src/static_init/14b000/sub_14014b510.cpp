@@ -11,7 +11,7 @@ struct Struct_14014b510_a1 {
     unsigned char _pad_0[0x30];
     char* unk30;                        // 30
     unsigned char _pad_38[0x48];
-    int unk80;                          // 80
+    int index;                          // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_14014b510_a1) == 0x88, "Struct_14014b510_a1 layout");
@@ -22,7 +22,7 @@ extern "C" char DAT_142076030[];
 extern "C" char sub_14014b510(Struct_14014b510_a1* form /* src: GUESS (medium) */, BGSKeyword* keyword) {
   char result = BGSKeywordForm_HasKeyword_d89e0((char*)form, keyword);
   if (!result) {
-    int idx = form->unk80;
+    int idx = form->index;
     if (((Struct_g_EffectItem_GetScript_data_el*)g_EffectItem_GetScript_data)[(long long)idx].unk00 == 4) {
       TESForm* v = (TESForm*)form->unk30;
       if (!v || v->formType != 4)

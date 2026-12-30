@@ -82,7 +82,7 @@ namespace {
 // Struct_140480dd0_reservedActor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140480dd0_reservedActor {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int actorFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140480dd0_reservedActor) == 0xCC, "Struct_140480dd0_reservedActor layout");
 }
@@ -170,7 +170,7 @@ struct Struct_140481120_execState {
     unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
     void* unk28;                        // 28
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int flags;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x30];
     unsigned char unk6C[0x41];          // 6C  src: SHAPE (embedded object: address only)
     char unkAD;                         // AD
@@ -409,7 +409,7 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GU
                     if (((Struct_140480dd0_reservedRef*)reservedRef)->unk1A == 0x3E)
                         reservedActor = (Struct_140480dd0_reservedActor*)reservedRef;
                     if (reservedActor) {
-                        unsigned actorFlags = reservedActor->unkC8;  // src: GUESS (medium)
+                        unsigned actorFlags = reservedActor->actorFlags;  // src: GUESS (medium)
                         if ((actorFlags & 0x3C000) == 0xC000 || (actorFlags & 0x3C000) == 0x1C000)
                             Actor_StopInteractingQuick((long long*)actor, 1);
                     }
@@ -529,7 +529,7 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                                 TESFurniture* baseObj = (TESFurniture*)(self_->data.objectReference);  // src: GUESS (medium)
                                 if (TESObjectACTI_GetCanInteract(baseObj, candidate) && self_->IsAnOwner((long long*)candidate, 1, 0)) {
                                     if (TESFurniture_CanSleepOn(baseObj)) {
-                                        if (TestBit(execState->unk38, 1)) {
+                                        if (TestBit(execState->flags, 1)) {
                                             Entry e;
                                             e.h = handle;
                                             e.type = 1;
@@ -539,7 +539,7 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                                             execState->unkAE = 1;
                                         }
                                     } else if (TESFurniture_IsSpecial(baseObj)) {
-                                        if (TestBit(execState->unk38, 6)) {
+                                        if (TestBit(execState->flags, 6)) {
                                             Entry e;
                                             e.h = handle;
                                             e.type = 6;
@@ -548,7 +548,7 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                                             FindOrAppendKeyedElement((char*)&execState->unk10, &e);
                                         }
                                     } else {
-                                        unsigned flags = execState->unk38;
+                                        unsigned flags = execState->flags;
                                         if (TestBit(flags, 4)) {
                                             Entry e;
                                             e.h = handle;
@@ -557,7 +557,7 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                                             SetFlagOnRef(&e.h);
                                             FindOrAppendKeyedElement((char*)&execState->unk10, &e);
                                             execState->unkAD = 1;
-                                            flags = *(unsigned char*)&execState->unk38;
+                                            flags = *(unsigned char*)&execState->flags;
                                         }
                                         if (flags & 1) {
                                             Entry e;
@@ -573,7 +573,7 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                             }
                         }
                     } else if (baseFormType == 0x2f) {
-                        if (TestBit(execState->unk38, 3)) {
+                        if (TestBit(execState->flags, 3)) {
                             if (self_->IsAnOwner((long long*)candidate, 1, 0)) {
                                 if (BGSIdleCollection_HasIdleForActor((char*)((Struct_140481120_objectReference*)self_->data.objectReference)->unk58, candidate, self_)) {
                                     Entry e;

@@ -13,9 +13,9 @@ struct Struct_140bc40b0_slot {
 namespace {
 // Struct_140bc40b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc40b0_self {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bc40b0_self) == 0x18, "Struct_140bc40b0_self layout");
@@ -25,8 +25,8 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 // Removes a run of refcounted entries starting at startIdx, then shifts the tail down.
 extern "C" void sub_140bc40b0(Struct_140bc40b0_self* self, int startIdx /* src: GUESS (medium) */, unsigned int removeCount /* src: GUESS (medium) */) {
-    unsigned int size = self->unk10;  // src: GUESS (medium)
-    long long* items = (long long*)self->unk00;  // src: GUESS (medium)
+    unsigned int size = self->size;  // src: GUESS (medium)
+    long long* items = (long long*)self->items;  // src: GUESS (medium)
     if (removeCount == size) {
         // Removing everything: release all entries and clear the count.
         if (items) {
@@ -45,7 +45,7 @@ extern "C" void sub_140bc40b0(Struct_140bc40b0_self* self, int startIdx /* src: 
                     --remaining;
                 } while (remaining);
             }
-            self->unk10 = 0;
+            self->size = 0;
         }
     } else {
         long long* slot = &items[startIdx];  // src: GUESS (medium)
@@ -60,10 +60,10 @@ extern "C" void sub_140bc40b0(Struct_140bc40b0_self* self, int startIdx /* src: 
                 ++slot;
                 --remaining;
             } while (remaining);
-            size = self->unk10;
-            items = (long long*)self->unk00;
+            size = self->size;
+            items = (long long*)self->items;
         }
-        BSTArrayBase_MoveItems(&self->unk10, items, startIdx, startIdx + (int)removeCount, size - startIdx - removeCount, 8);
-        self->unk10 -= removeCount;
+        BSTArrayBase_MoveItems(&self->size, items, startIdx, startIdx + (int)removeCount, size - startIdx - removeCount, 8);
+        self->size -= removeCount;
     }
 }

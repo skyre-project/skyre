@@ -34,7 +34,7 @@ namespace {
 // Struct_14021f1d0_extraData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021f1d0_extraData {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021f1d0_extraData) == 0x30, "Struct_14021f1d0_extraData layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_14021f1d0_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021f1d0_iter {
     unsigned char _pad_0[0x8];
-    Struct_14021f1d0_iter* unk08;  // 08
+    Struct_14021f1d0_iter* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021f1d0_iter) == 0x10, "Struct_14021f1d0_iter layout");
 }
@@ -103,7 +103,7 @@ bool BSFadeNode::sub_14021f1d0(int flags /* src: GUESS (medium) */) {
     if (iter) {
         // walk the list looking for the marker object
         while ((char*)iter != bhkRigidBody_ms_RTTI) {
-            iter = iter->unk08;
+            iter = iter->next;
             if (!iter) goto done;
         }
         found = true;
@@ -133,7 +133,7 @@ done:
     }
     Struct_14021f1d0_extra* extra = (Struct_14021f1d0_extra*)target->referencedObject;  // src: GUESS (low)
     Struct_14021f1d0_extraData* extraData = (Struct_14021f1d0_extraData*)(extra ? (unsigned char*)&extra->unk20 : 0);  // src: GUESS (low)
-    if (extraData) oldFlags = extraData->unk2C;
+    if (extraData) oldFlags = extraData->flags;
     HavokCollidableRecord* ext = target->GetCollidable();  // src: GUESS (low)
     if (ext)
         ext->collisionFilterInfo = ((unsigned)flags << 8) | (oldFlags & 0xFFFFE088) | 8;

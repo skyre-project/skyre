@@ -18,7 +18,7 @@ struct Struct_14120de60_bucketHead {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_14120de60_bucketHead* unk10;  // 10
+    Struct_14120de60_bucketHead* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120de60_bucketHead) == 0x18, "Struct_14120de60_bucketHead layout");
 }
@@ -41,7 +41,7 @@ struct Struct_14120de60_self {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* bucketArray;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120de60_self) == 0x30, "Struct_14120de60_self layout");
 }
@@ -62,8 +62,8 @@ namespace {
 // Struct_14120de60_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120de60_cache {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* slotTable;                        // 08  src: GUESS (low)
+    unsigned int index;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14120de60_cache) == 0x18, "Struct_14120de60_cache layout");
@@ -71,43 +71,43 @@ static_assert(sizeof(Struct_14120de60_cache) == 0x18, "Struct_14120de60_cache la
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
 extern "C" bool sub_14120de60(Struct_14120de60_cache* cache /* src: GUESS (medium) */, Struct_14120de60_candidate* keyIn /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
-    unsigned cachedIndex = cache->unk10;  // src: GUESS (high) cached slot index
+    unsigned cachedIndex = cache->index;  // src: GUESS (high) cached slot index
     if (cachedIndex != 0xFFFFFFFFu) {
         // Cache hit path: only the slot immediately after the cached one is tried.
         bool result = false;  // src: GUESS (high) match flag for the next-slot probe
-        Struct_14120de60_slotTable* slotTable = (Struct_14120de60_slotTable*)cache->unk08;  // src: GUESS (medium) slot table
+        Struct_14120de60_slotTable* slotTable = (Struct_14120de60_slotTable*)cache->slotTable;  // src: GUESS (medium) slot table
         if (cachedIndex < slotTable->unk18 - 1) {
             cachedIndex++;
             Struct_14120de60_candidate* candidate = (Struct_14120de60_candidate*)&((Struct_14120de60_unk08_el*)slotTable->unk08)[(unsigned long long)cachedIndex];  // src: GUESS (medium) candidate entry
             result = (keyIn->unk00 == candidate->unk00) &&
                      (keyIn->unk08 == candidate->unk08);
             if (result) {
-                cache->unk10 = cachedIndex;
+                cache->index = cachedIndex;
                 return result;
             }
         }
         // Miss: invalidate the cached index.
-        cache->unk10 = 0xFFFFFFFFu;
+        cache->index = 0xFFFFFFFFu;
         return result;
     }
     Struct_14120de60_self* self = (Struct_14120de60_self*)cache->unk00;  // src: GUESS (medium) owning hash map
     unsigned keyHash;  // src: GUESS (medium) hash output of the key
     BSCRC32_CRC_8Bytes(&keyHash, key);
     unsigned char found = 0;  // src: GUESS (medium) search result flag
-    char* bucketArray = (char*)self->unk28;  // src: GUESS (medium) bucket array
+    char* bucketArray = (char*)self->bucketArray;  // src: GUESS (medium) bucket array
     if (bucketArray) {
         // Bucket index is hash masked by (bucket count - 1); each bucket is 0x18 bytes.
         Struct_14120de60_bucketHead* bucketHead = &((Struct_14120de60_bucketHead*)bucketArray)[((unsigned long long)(self->unk0C - 1) & (unsigned long long)keyHash)];  // src: GUESS (medium) bucket head
-        if (bucketHead->unk10) {
+        if (bucketHead->next) {
             // Walk the chain until the key matches or the chain sentinel is reached.
             Struct_14120de60_bucketHead* node = bucketHead;  // src: GUESS (medium) chain node
             while (node->unk00 != key) {
-                node = node->unk10;
+                node = node->next;
                 if ((char*)node == (char*)self->unk18)
                     return false;
             }
             found = 1;
-            cache->unk10 = node->unk08;
+            cache->index = node->unk08;
         }
     }
     return found;  // src: GUESS (low)

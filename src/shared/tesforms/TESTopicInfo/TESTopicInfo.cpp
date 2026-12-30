@@ -27,7 +27,7 @@ namespace {
 // Struct_1403f22c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f22c0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* unlinked;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f22c0_node) == 0x10, "Struct_1403f22c0_node layout");
 }
@@ -36,8 +36,8 @@ namespace {
 // Struct_1403f1b90_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f1b90_bucket {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    unsigned long long ref;           // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f1b90_bucket) == 0x18, "Struct_1403f1b90_bucket layout");
 }
@@ -47,7 +47,7 @@ namespace {
 struct Struct_1403f22c0_bucket {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f22c0_bucket) == 0x18, "Struct_1403f22c0_bucket layout");
 }
@@ -431,13 +431,13 @@ void TESTopicInfo::InitItemImpl() {
         BSCRC32_CRC_8Bytes(&hashKey, (uint64_t)this);
         if (g_TESTopicInfo_InitItemImpl_ptr_3) {
             Struct_1403f1b90_bucket* bucket = &((Struct_1403f1b90_bucket*)g_TESTopicInfo_InitItemImpl_ptr_3)[(hashKey & (g_TESTopicInfo_InitItemImpl_int - 1))];  // src: GUESS (low)
-            if (bucket->unk10) {
+            if (bucket->next) {
                 while ((char*)bucket->unk00 != (char*)this) {
-                    bucket = (Struct_1403f1b90_bucket*)bucket->unk10;
+                    bucket = (Struct_1403f1b90_bucket*)bucket->next;
                     if ((char*)bucket == (char*)g_TESTopicInfo_InitItemImpl_ptr_2)
                         goto LABEL_9;
                 }
-                found = bucket->unk08;
+                found = bucket->ref;
             }
         }
     LABEL_9:
@@ -575,13 +575,13 @@ void TESTopicInfo::InitItemImpl() {
         BSCRC32_CRC_8Bytes(&hashKey2, (uint64_t)this);
         if (g_pEntry_2) {
             Struct_1403f1b90_bucket* bucket2 = &((Struct_1403f1b90_bucket*)g_pEntry_2)[(hashKey2 & (g_TESTopicInfo_KillSDM_int - 1))];  // src: GUESS (low)
-            if (bucket2->unk10) {
+            if (bucket2->next) {
                 while ((char*)bucket2->unk00 != (char*)this) {
-                    bucket2 = (Struct_1403f1b90_bucket*)bucket2->unk10;
+                    bucket2 = (Struct_1403f1b90_bucket*)bucket2->next;
                     if ((char*)bucket2 == (char*)g_pEntry)
                         goto LABEL_64;
                 }
-                cachedRef = bucket2->unk08;
+                cachedRef = bucket2->ref;
             }
         }
     LABEL_64:;
@@ -611,13 +611,13 @@ void TESTopicInfo::InitItemImpl() {
     BSCRC32_CRC_8Bytes(&hashKey3, (uint64_t)this);
     if (g_TESTopicInfo_ptr) {
         Struct_1403f1b90_bucket* bucket3 = &((Struct_1403f1b90_bucket*)g_TESTopicInfo_ptr)[(hashKey3 & (g_TESTopicInfo_int - 1))];  // src: GUESS (low)
-        if (bucket3->unk10) {
+        if (bucket3->next) {
             while ((char*)bucket3->unk00 != (char*)this) {
-                bucket3 = (Struct_1403f1b90_bucket*)bucket3->unk10;
+                bucket3 = (Struct_1403f1b90_bucket*)bucket3->next;
                 if ((char*)bucket3 == (char*)g_TESTopicInfo_InitItemImpl_ptr)
                     goto LABEL_83;
             }
-            cachedRef2 = bucket3->unk08;
+            cachedRef2 = bucket3->ref;
         }
     }
 LABEL_83:
@@ -664,21 +664,21 @@ void TESTopicInfo::ClearData() {
                 BSCRC32_CRC_8Bytes((unsigned*)&key, (unsigned long long)this);
                 if (g_TESTopicInfo_KillSDM_ptr) {
                     bucket = &((Struct_1403f22c0_bucket*)g_TESTopicInfo_KillSDM_ptr)[((g_TESTopicInfo_KillSDM_qword - 1) & *(unsigned*)&key)];
-                    if (bucket->unk10) {
+                    if (bucket->next) {
                         void* sent = g_TESTopic_RebuildRandomizedChainList_pBucketEntry;  // src: GUESS (low) sentinel end of bucket chain
                         while ((char*)bucket->unk00 != (char*)this) {
-                            bucket = (Struct_1403f22c0_bucket*)bucket->unk10;
+                            bucket = (Struct_1403f22c0_bucket*)bucket->next;
                             if (bucket == sent) goto LABEL_13;
                         }
                         node = (Struct_1403f22c0_node*)bucket->unk08;
                     }
                 }
             LABEL_13:
-                unlinked = (Struct_1403f22c0_node*)node->unk08;
+                unlinked = (Struct_1403f22c0_node*)node->unlinked;
                 if (unlinked) {
-                    node->unk08 = unlinked->unk08;
+                    node->unlinked = unlinked->unlinked;
                     node->unk00 = unlinked->unk00;
-                    unlinked->unk08 = 0;
+                    unlinked->unlinked = 0;
                     unlinked->unk00 = 0;
                     operator_delete_sized(unlinked, 0x10);
                 } else {

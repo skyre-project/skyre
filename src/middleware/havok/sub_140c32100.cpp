@@ -146,7 +146,7 @@ struct Struct_140c32100_a1 {
     Struct_140c32100_firstColl* unk00;  // 00
     Struct_140c32100_firstColl* unk08;  // 08
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* world;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c32100_a1) == 0x20, "Struct_140c32100_a1 layout");
 }
@@ -278,7 +278,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
 
     timerBeginTwo(str_LtCollColl3, str_StInit);
 
-    uint8_t* world = (uint8_t*)collPair->unk18;
+    uint8_t* world = (uint8_t*)collPair->world;
     Struct_140c32100* collA = (Struct_140c32100*)collPair->unk00;
     Struct_140c32100* collB = (Struct_140c32100*)collPair->unk08;
     uint8_t* filter = *(uint8_t**)world;
@@ -342,7 +342,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
         } else {
             lifo->cur = next;
         }
-        count1 = hkAabbUtil_sweepOffsetAabb((Struct_140c32100*)(collPair->unk00), collPair->unk10, shapes, collPair->unk18, list1, cap, rawBytes);
+        count1 = hkAabbUtil_sweepOffsetAabb((Struct_140c32100*)(collPair->unk00), collPair->unk10, shapes, collPair->world, list1, cap, rawBytes);
         secondColl = (Struct_140c32100*)collPair->unk08;
         firstColl = collPair->unk00;
         secondShape = shapeFirst;
@@ -352,14 +352,14 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
         void* queryShape;
         if (dirFlag) {
             hkTransform_setInverse(rot142, (uint8_t*)collPair + 0x30);
-            qCount = hkBvTreeAgent3_calcAabbAndQueryTree(collPair->unk00, collPair->unk08, rot142, (uint8_t*)collPair + 0x80, collPair->unk18, nullptr, hits, 0x800);
+            qCount = hkBvTreeAgent3_calcAabbAndQueryTree(collPair->unk00, collPair->unk08, rot142, (uint8_t*)collPair + 0x80, collPair->world, nullptr, hits, 0x800);
             secondColl = (Struct_140c32100*)collPair->unk00;
             firstColl = collPair->unk08;
             queryShape = savedA3;
             secondShape = savedA2;
         } else {
             vec141 = _mm_xor_ps(*(__m128*)&((Struct_140c32100_a1_b*)collPair)->unk80[0], kMask_SSS0);
-            qCount = hkBvTreeAgent3_calcAabbAndQueryTree(collPair->unk08, collPair->unk00, (uint8_t*)collPair + 0x30, &vec141, collPair->unk18, nullptr, hits, 0x800);
+            qCount = hkBvTreeAgent3_calcAabbAndQueryTree(collPair->unk08, collPair->unk00, (uint8_t*)collPair + 0x30, &vec141, collPair->world, nullptr, hits, 0x800);
             secondColl = (Struct_140c32100*)collPair->unk08;
             firstColl = collPair->unk00;
             queryShape = shapes;
@@ -379,7 +379,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
 
         timerSplit(str_StConvertHitlist);
 
-        int64_t useCcd = *(int32_t*)&((Struct_140c32100_x70*)(*(uint8_t**)&((Struct_140c32100_unk18*)collPair->unk18)->unk70))->unk10;
+        int64_t useCcd = *(int32_t*)&((Struct_140c32100_x70*)(*(uint8_t**)&((Struct_140c32100_unk18*)collPair->world)->unk70))->unk10;
         if ((int32_t)useCcd != 0) {
             Struct_140c32100_root* root = (Struct_140c32100_root*)firstColl;
             for (Struct_140c32100_p* p = (Struct_140c32100_p*)firstColl->unk18; p != nullptr; p = (Struct_140c32100_p*)p->unk18) {
@@ -393,7 +393,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
             for (int64_t i = 0; i < count1; ++i) {
                 uint32_t key = hits[i];
                 void* childShape = (*(void*(__fastcall**)(void*, uint32_t, void*))(*(uint64_t*)queryShape + 0x28))(queryShape, key, buf154);
-                float tolerance = ((hkpProcessCollisionInput*)collPair->unk18)->tolerance;
+                float tolerance = ((hkpProcessCollisionInput*)collPair->world)->tolerance;
                 (*(void(__fastcall**)(void*, void*, float, AabbPair*))(*(uint64_t*)childShape + 0x38))(
                     childShape, firstColl->unk10, tolerance, &aabb);
 
@@ -466,7 +466,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
                     minv = aabb.minv;
                 }
 
-                __m128* ws = (__m128*)collPair->unk18;
+                __m128* ws = (__m128*)collPair->world;
                 __m128 maxClamp = hkVector4Util_hkAabbUint32MaxVal;
                 __m128 minClamp = kVec4_Zero_copy2;
 
@@ -516,7 +516,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
         } else {
             lifo->cur = next;
         }
-        count2 = hkAabbUtil_sweepOffsetAabb(secondColl, nullptr, secondShape, collPair->unk18, list2, cap, rawBytes);
+        count2 = hkAabbUtil_sweepOffsetAabb(secondColl, nullptr, secondShape, collPair->world, list2, cap, rawBytes);
     } else {
         count2 = 0;
         n2Plus4 = 4;

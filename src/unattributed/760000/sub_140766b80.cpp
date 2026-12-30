@@ -30,7 +30,7 @@ namespace {
 // Struct_140766b80_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766b80_listHead {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140766b80_listHead) == 0x10, "Struct_140766b80_listHead layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140766b80_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766b80_candidate {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* currentChild;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140766b80_candidate) == 0x18, "Struct_140766b80_candidate layout");
 }
@@ -79,7 +79,7 @@ extern "C" unsigned int sub_140766b80(NiObject* node /* src: GUESS (medium) */, 
                     found = true;
                     break;
                 }
-                listHead = (Struct_140766b80_listHead*)listHead->unk08;
+                listHead = (Struct_140766b80_listHead*)listHead->next;
                 if (!listHead) break;
             }
         }
@@ -96,7 +96,7 @@ extern "C" unsigned int sub_140766b80(NiObject* node /* src: GUESS (medium) */, 
         Struct_140766b80_candidateChild* candidateChild = (Struct_140766b80_candidateChild*)candidate->referencedObject;  // src: GUESS (medium)
         if (candidateChild) candidateKey = bhkRigidBody_GetInverseMass((char*)&candidateChild->unk150);
         current = best->unk00;
-        Struct_140766b80_currentChild* currentChild = (Struct_140766b80_currentChild*)current->unk10;  // src: GUESS (medium)
+        Struct_140766b80_currentChild* currentChild = (Struct_140766b80_currentChild*)current->currentChild;  // src: GUESS (medium)
         if (currentChild) currentKey = bhkRigidBody_GetInverseMass((char*)&currentChild->unk150);
         if (candidateKey > currentKey) *(char**)&best->unk00 = (char*)candidate;
     }

@@ -27,7 +27,7 @@ namespace {
 // Struct_140b4a520_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4a520_a1 {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float radius;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4a520_a1) == 0x20, "Struct_140b4a520_a1 layout");
 }
@@ -57,7 +57,7 @@ extern "C" hkpTriangleShape* sub_140b4a520(Struct_140b4a520_a1* self, unsigned i
     unsigned int row = key >> 16;
 
     if (buffer) {
-        buffer->radius = self->unk1C;
+        buffer->radius = self->radius;
         *(__m128*)((Struct_140b4a520_a3*)buffer)->unk60 = _mm_setzero_ps();
         *(unsigned int*)&buffer->memSizeAndFlags = 0x1FFFF;
         buffer->userData = 0;

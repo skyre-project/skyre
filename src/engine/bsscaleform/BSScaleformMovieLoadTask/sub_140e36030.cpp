@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140e36030_entries_el) == 0x18, "Struct_140e36030_ent
 namespace {
 // Struct_140e36030_descriptor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e36030_descriptor {
-    long long unk00;                    // 00
+    long long entries;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_140e36030_descriptor) == 0x10, "Struct_140e36030_descriptor layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_140e36030_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e36030_obj {
     unsigned char _pad_0[0x5E];
-    short unk5E;  // 5E
+    short flagValue;  // 5E  src: GUESS (low)
     unsigned char _pad_60[0x2];
     unsigned short unk62;  // 62
     unsigned char _pad_64[0x4];
@@ -39,7 +39,7 @@ extern "C" __int64 BSScaleform_ParseFloat(float* out, __int64 a, __int64 b);  //
 extern "C" __int64 sub_140e36030(__int64 unusedCtx /* src: GUESS (high) */, Struct_140e36030_descriptor* objects /* src: GUESS (medium) */, Struct_140e36030_descriptor* descriptor /* src: GUESS (medium) */) {
     u64 i = 0;  // src: GUESS (high)
     __int64 result = 0;
-    Struct_140e36030_entries_el* entries = (Struct_140e36030_entries_el*)descriptor->unk00;  // src: GUESS (medium)
+    Struct_140e36030_entries_el* entries = (Struct_140e36030_entries_el*)descriptor->entries;  // src: GUESS (medium)
     // Entry 0 must be type 2; otherwise the check falls through to entry 1.
     if (*(int*)entries != 2 || (result = 1, (unsigned long long)descriptor->unk08 >= 2)) {
         if (((int*)entries)[6 * result] == 3) {
@@ -51,11 +51,11 @@ extern "C" __int64 sub_140e36030(__int64 unusedCtx /* src: GUESS (high) */, Stru
                 if (objects->unk08) {
                     s64 flagValue = outFloat;  // src: GUESS (medium)
                     do {
-                        result = objects->unk00;
-                        Struct_140e36030_obj* obj = (Struct_140e36030_obj*)*(__int64*)(objects->unk00 + 8 * i);  // src: GUESS (medium)
+                        result = objects->entries;
+                        Struct_140e36030_obj* obj = (Struct_140e36030_obj*)*(__int64*)(objects->entries + 8 * i);  // src: GUESS (medium)
                         i++;
                         obj->unk62 |= 0x10;
-                        obj->unk5E = flagValue;
+                        obj->flagValue = flagValue;
                     } while (i < (unsigned long long)objects->unk08);
                 }
             }

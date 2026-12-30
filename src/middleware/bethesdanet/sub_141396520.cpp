@@ -24,7 +24,7 @@ namespace {
 struct Struct_141396520_self {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    Struct_141396520_ctrl* unk10;       // 10
+    Struct_141396520_ctrl* ctrl;       // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141396520_self) == 0x18, "Struct_141396520_self layout");
 }
@@ -61,7 +61,7 @@ extern "C" void* sub_141396520(Struct_141396520_self* self, void* source /* src:
         Locked L;
         L.p = 0;
         L.cb = 0;
-        Struct_141396520_ctrl* ctrl = self->unk10;
+        Struct_141396520_ctrl* ctrl = self->ctrl;
         if (ctrl) {
             int v = *(volatile int*)&ctrl->unk08;
             while (v) {

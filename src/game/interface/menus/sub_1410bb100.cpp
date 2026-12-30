@@ -9,7 +9,7 @@ namespace {
 // Struct_1410bb100_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bb100_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short overrideIndex;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410bb100_self) == 0x10, "Struct_1410bb100_self layout");
@@ -28,7 +28,7 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" long long sub_1410bb100(Struct_1410bb100_self* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
     try {
-        unsigned short overrideIndex = self->unk08;  // src: GUESS (medium)
+        unsigned short overrideIndex = self->overrideIndex;  // src: GUESS (medium)
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
         hkMemoryAllocator* obj = tls->heap;  // src: GUESS (medium)
         // 0xFFFF means "no override", so the caller's index is kept

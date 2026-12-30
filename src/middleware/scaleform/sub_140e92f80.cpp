@@ -17,7 +17,7 @@ namespace {
 struct Struct_140e92f80_a1 {
     unsigned char _pad_0[0x278];
     unsigned char unk278[0x18];         // 278  src: SHAPE (embedded object: address only)
-    char* unk290;                       // 290
+    char* blk;                       // 290  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e92f80_a1) == 0x298, "Struct_140e92f80_a1 layout");
 }
@@ -64,6 +64,6 @@ extern "C" char* sub_140e92f80(Struct_140e92f80_a1* self, int style /* src: GUES
     *(Q2*)&((Struct_140e92f80_monotonePage*)((char*)monotonePage + pageOffset))->unk10[0] = chainStyle;
 
     unsigned long long old = (unk278->unk00)++;
-    char* blk = self->unk290;
+    char* blk = self->blk;
     return ((char**)blk)[old >> 6] + 0x20ULL * (old & 0x3F);
 }

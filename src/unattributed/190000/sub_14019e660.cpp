@@ -17,7 +17,7 @@ namespace {
 struct Struct_14019e660_node_2 {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019e660_node_2) == 0x18, "Struct_14019e660_node_2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_14019e660_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019e660_bucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019e660_bucket) == 0x18, "Struct_14019e660_bucket layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_14019e660_chain_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019e660_chain_cur {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019e660_chain_cur) == 0x18, "Struct_14019e660_chain_cur layout");
 }
@@ -102,7 +102,7 @@ inline void e27b_release(char* obj /* src: GUESS (medium) */) {
 extern "C" long long* sub_14019e660(clib::BSTScatterTableBody* hash_table /* src: GUESS (medium) */, Struct_14019e660_iter_out* iter_out /* src: GUESS (medium) */, Struct_14019e660_iter* iter /* src: GUESS (medium) */) {
     Struct_14019e660_node_2* node = (Struct_14019e660_node_2*)iter->unk00;  // src: GUESS (medium)
     if (node != nullptr) {
-        Struct_14019e660_next* next = (Struct_14019e660_next*)node->unk10;  // src: GUESS (medium)
+        Struct_14019e660_next* next = (Struct_14019e660_next*)node->next;  // src: GUESS (medium)
         if (next != nullptr) {
             Struct_14019e660_released_node* released_node;  // src: GUESS (medium) entry whose value is released / link cleared
             if ((char*)next == (char*)hash_table->sentinel) {
@@ -110,12 +110,12 @@ extern "C" long long* sub_14019e660(clib::BSTScatterTableBody* hash_table /* src
                 BSCRC32_CRC_4Bytes(&key_hash, *(unsigned int*)node);
                 Struct_14019e660_bucket* bucket = &((Struct_14019e660_bucket*)hash_table->entries)[(unsigned long long)((hash_table->capacity - 1u) & key_hash)];  // src: GUESS (medium)
                 if ((char*)bucket != (char*)node) {
-                    Struct_14019e660_chain_cur* chain_cur = (Struct_14019e660_chain_cur*)bucket->unk10;  // src: GUESS (medium)
+                    Struct_14019e660_chain_cur* chain_cur = (Struct_14019e660_chain_cur*)bucket->sentinel;  // src: GUESS (medium)
                     while ((char*)chain_cur != (char*)node) {
                         bucket = (Struct_14019e660_bucket*)chain_cur;
-                        chain_cur = (Struct_14019e660_chain_cur*)chain_cur->unk10;
+                        chain_cur = (Struct_14019e660_chain_cur*)chain_cur->next;
                     }
-                    bucket->unk10 = (char*)hash_table->sentinel;
+                    bucket->sentinel = (char*)hash_table->sentinel;
                 }
                 released_node = (Struct_14019e660_released_node*)node;
                 ++node;
@@ -128,7 +128,7 @@ extern "C" long long* sub_14019e660(clib::BSTScatterTableBody* hash_table /* src
                     node->unk08 = (char*)new_value;
                     e27b_release(old_value);
                 }
-                node->unk10 = next->unk10;
+                node->next = next->unk10;
                 released_node = (Struct_14019e660_released_node*)next;
                 if ((char*)next < (char*)node) ++node;
             }
@@ -140,7 +140,7 @@ extern "C" long long* sub_14019e660(clib::BSTScatterTableBody* hash_table /* src
         bool found = false;  // src: GUESS (high)
         do {
             if ((char*)node >= (char*)iter->unk08) break;
-            if (node->unk10 != nullptr)
+            if (node->next != nullptr)
                 found = true;
             else
                 ++node;

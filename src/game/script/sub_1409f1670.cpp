@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1409f1670_childSlot) == 0x8, "Struct_1409f1670_child
 namespace {
 // Struct_1409f1670_dstSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f1670_dstSlot {
-    Struct_1409f1670_childElem* unk00;  // 00
+    Struct_1409f1670_childElem* keyElem;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409f1670_dstSlot) == 0x8, "Struct_1409f1670_dstSlot layout");
 }
@@ -61,8 +61,8 @@ extern "C" unsigned sub_1409f1670(clib::BSTArray<void>* heap /* src: GUESS (medi
     if (index < (count >> 1)) {
         Struct_1409f1670_dstSlot* slot = (Struct_1409f1670_dstSlot*)((void**)(heap->data) + index);  // src: GUESS (medium)
         if (slot) {
-            savedElem = slot->unk00;
-            keyElem = slot->unk00;
+            savedElem = slot->keyElem;
+            keyElem = slot->keyElem;
         } else {
             keyElem = 0;
             *_errno() = 0x16;
@@ -89,7 +89,7 @@ extern "C" unsigned sub_1409f1670(clib::BSTArray<void>* heap /* src: GUESS (medi
                     if (index != origIndex) {
                         dstSlot = (Struct_1409f1670_dstSlot*)(((void**)heap->data) + index);
                         if (dstSlot) {
-                            dstSlot->unk00 = savedElem;
+                            dstSlot->keyElem = savedElem;
                         } else {
                             *_errno() = 0x16;
                             _invalid_parameter_noinfo();

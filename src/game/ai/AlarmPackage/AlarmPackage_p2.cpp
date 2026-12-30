@@ -33,7 +33,7 @@ struct Node {
 namespace {
 // Struct_1407b81c0_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b81c0_listHead {
-    void* unk00;                        // 00
+    void* crime;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_1407b81c0_listHead) == 0x10, "Struct_1407b81c0_listHead layout");
@@ -71,7 +71,7 @@ long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS
     if (!key)
         goto L14;
     firstNode = this->crimesNext;
-    if (!firstNode && !listHead->unk00)
+    if (!firstNode && !listHead->crime)
         goto L14;
     cur = (Struct_14017f600*)listHead;
     prev = listHead;
@@ -85,11 +85,11 @@ long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS
     }
     if ((Struct_1407b81c0_listHead*)cur == listHead) {
         if (!firstNode) {
-            listHead->unk00 = 0;
+            listHead->crime = 0;
             goto L14;
         }
         this->crimesNext = firstNode->next;
-        listHead->unk00 = firstNode->crime;
+        listHead->crime = firstNode->crime;
         firstNode->next = 0;
         BSSimpleList_RemoveAll_7f600((Struct_14017f600*)firstNode, 0, 0);
         result = operator_delete_sized(firstNode, 0x10);
@@ -100,7 +100,7 @@ long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS
         result = operator_delete_sized(cur, 0x10);
     }
 L14:
-    if (!listHead->unk08 && !listHead->unk00)
+    if (!listHead->unk08 && !listHead->crime)
         return (long long)0 + (actor->EndInterruptPackage(0), 0);  // list empty: end the interrupt package
     return result;
 }

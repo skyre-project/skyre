@@ -259,7 +259,7 @@ namespace {
 // Struct_1408b47f0_moduleData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b47f0_moduleData {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* context;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b47f0_moduleData) == 0x28, "Struct_1408b47f0_moduleData layout");
 }
@@ -267,7 +267,7 @@ namespace {
 // Struct_1408b47f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b47f0_threadData {
     unsigned char _pad_0[0x158];
-    Struct_1408b47f0_moduleData* unk158;  // 158
+    Struct_1408b47f0_moduleData* moduleData;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b47f0_threadData) == 0x160, "Struct_1408b47f0_threadData layout");
 }
@@ -275,7 +275,7 @@ namespace {
 // Struct_1408b47f0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b47f0_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b47f0_threadData* unk6A0;  // 6A0
+    Struct_1408b47f0_threadData* threadData;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b47f0_tlsBlock) == 0x6A8, "Struct_1408b47f0_tlsBlock layout");
 }
@@ -325,7 +325,7 @@ namespace {
 // Struct_1408b4fc0_procCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4fc0_procCtx {
     unsigned char _pad_0[0x158];
-    Struct_1408b4fc0_procSub* unk158;  // 158
+    Struct_1408b4fc0_procSub* procSub;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4fc0_procCtx) == 0x160, "Struct_1408b4fc0_procCtx layout");
 }
@@ -333,7 +333,7 @@ namespace {
 // Struct_1408b4fc0_procSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4fc0_procSub {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* actorData;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4fc0_procSub) == 0x28, "Struct_1408b4fc0_procSub layout");
 }
@@ -341,7 +341,7 @@ namespace {
 // Struct_1408b4fc0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4fc0_threadData {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b4fc0_procCtx* unk6A0;  // 6A0
+    Struct_1408b4fc0_procCtx* procContext;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4fc0_threadData) == 0x6A8, "Struct_1408b4fc0_threadData layout");
 }
@@ -349,11 +349,11 @@ namespace {
 // Struct_1408b4fc0_actorData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b4fc0_actorData {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int actorFormId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    long long unkD0;  // D0
+    long long actorHandle;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4fc0_actorData) == 0xD8, "Struct_1408b4fc0_actorData layout");
 }
@@ -387,7 +387,7 @@ namespace {
 // Struct_1408b4710_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4710_tls {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b4710_ctx* unk6A0;  // 6A0
+    Struct_1408b4710_ctx* context;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4710_tls) == 0x6A8, "Struct_1408b4710_tls layout");
 }
@@ -467,7 +467,7 @@ namespace {
 // Struct_1408b4860_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b4860_state {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int targetId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -524,7 +524,7 @@ struct Struct_1408b4a00_cache {
     unsigned char _pad_0[0x8];
     Struct_1408b4a00_unk08* unk08;  // 08
     unsigned char _pad_10[0x1C];
-    unsigned int unk2C;  // 2C
+    unsigned int expectedKey;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4a00_cache) == 0x30, "Struct_1408b4a00_cache layout");
 }
@@ -608,7 +608,7 @@ namespace {
 // Struct_1408b4c40_threadLocals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4c40_threadLocals {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b4c40_blk* unk6A0;  // 6A0
+    Struct_1408b4c40_blk* blk;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4c40_threadLocals) == 0x6A8, "Struct_1408b4c40_threadLocals layout");
 }
@@ -648,7 +648,7 @@ namespace {
 // Struct_1408b4dd0_ctxA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4dd0_ctxA {
     unsigned char _pad_0[0x158];
-    Struct_1408b4dd0_ctxB* unk158;  // 158
+    Struct_1408b4dd0_ctxB* ctxB;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4dd0_ctxA) == 0x160, "Struct_1408b4dd0_ctxA layout");
 }
@@ -659,7 +659,7 @@ namespace {
 // Struct_1408b4dd0_ctxB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4dd0_ctxB {
     unsigned char _pad_0[0x20];
-    Struct_1408b4dd0_ctxC* unk20;  // 20
+    Struct_1408b4dd0_ctxC* ctxC;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4dd0_ctxB) == 0x28, "Struct_1408b4dd0_ctxB layout");
 }
@@ -667,7 +667,7 @@ namespace {
 // Struct_1408b4dd0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4dd0_tlsSlot {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b4dd0_ctxA* unk6A0;  // 6A0
+    Struct_1408b4dd0_ctxA* ctxA;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4dd0_tlsSlot) == 0x6A8, "Struct_1408b4dd0_tlsSlot layout");
 }
@@ -686,11 +686,11 @@ namespace {
 // Struct_1408b4dd0_ctxC: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b4dd0_ctxC {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    Struct_1408b4dd0_handleObj* unkD0;  // D0
+    Struct_1408b4dd0_handleObj* handleObj;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4dd0_ctxC) == 0xD8, "Struct_1408b4dd0_ctxC layout");
 }
@@ -699,9 +699,9 @@ namespace {
 struct Struct_1408b4dd0_target {
     Struct_1408b4dd0_unk00* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;  // 28
+    void* targetOwner;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    float unk38;  // 38
+    float score;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1408b4dd0_target) == 0x40, "Struct_1408b4dd0_target layout");
@@ -866,9 +866,9 @@ __int64 CombatBehaviorContextMagic::GetTarget(__int64 value /* src: GUESS (low) 
     CombatBehaviorTreeNode* target = self->parent;  // src: GUESS (medium) object at self+0x10
     unsigned int tlsIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium) TLS slot index
     Struct_1408b47f0_tlsBlock* tlsBlock = (Struct_1408b47f0_tlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned __int64)tlsIndex * 8);  // src: GUESS (medium) per-thread block
-    Struct_1408b47f0_threadData* threadData = tlsBlock->unk6A0;  // src: GUESS (low)
-    Struct_1408b47f0_moduleData* moduleData = threadData->unk158;  // src: GUESS (low)
-    Opaque_1408b47f0_ctx* ctx = (Opaque_1408b47f0_ctx*)moduleData->unk20;  // src: GUESS (low) TLS module pointer passed as arg
+    Struct_1408b47f0_threadData* threadData = tlsBlock->threadData;  // src: GUESS (low)
+    Struct_1408b47f0_moduleData* moduleData = threadData->moduleData;  // src: GUESS (low)
+    Opaque_1408b47f0_ctx* ctx = (Opaque_1408b47f0_ctx*)moduleData->context;  // src: GUESS (low) TLS module pointer passed as arg
     ((CombatMagicCaster*)target)->GetMagicTarget((char*)value, (char*)ctx);
     return value;  // src: GUESS (low) returned unchanged
 }
@@ -912,16 +912,16 @@ long long CombatBehaviorContextMagic::LoadGame(BGSLoadGameBuffer* stream /* src:
     SKD_FN(1408b4fc0);
     Struct_1408b4fc0* outSlots /* src: GUESS (medium) */ = (Struct_1408b4fc0*)this;
     Struct_1408b4fc0_threadData* threadData = (Struct_1408b4fc0_threadData*)*(char**)(__readgsqword(0x58) + 8ull * (unsigned long long)(*(unsigned int*)&g_tls_index));  // src: GUESS (medium)
-    Struct_1408b4fc0_procCtx* procCtx = threadData->unk6A0;  // src: GUESS (low)
-    Struct_1408b4fc0_procSub* procSub = procCtx->unk158;  // src: GUESS (low)
-    Struct_1408b4fc0_actorData* actorData = (Struct_1408b4fc0_actorData*)procSub->unk20;  // src: GUESS (low)
+    Struct_1408b4fc0_procCtx* procCtx = threadData->procContext;  // src: GUESS (low)
+    Struct_1408b4fc0_procSub* procSub = procCtx->procSub;  // src: GUESS (low)
+    Struct_1408b4fc0_actorData* actorData = (Struct_1408b4fc0_actorData*)procSub->actorData;  // src: GUESS (low)
     long long actorHandle;  // src: GUESS (medium)
     int actorFormId;  // src: GUESS (medium)
     if (actorData->unkC8) {
-        actorHandle = actorData->unkD0;
+        actorHandle = actorData->actorHandle;
         actorFormId = 0;
     } else {
-        actorFormId = actorData->unk28;
+        actorFormId = actorData->actorFormId;
         actorHandle = 0;
     }
     int handleKey = actorFormId;  // src: GUESS (medium)
@@ -983,7 +983,7 @@ void CombatBehaviorContextMagic::ReleaseCast() {
     MagicCaster_StartCast((MagicCaster*)self->magicCaster);
     char* obj = (char*)self->unk10;  // src: GUESS (medium) member at +0x10 whose vtable slot 0x58 is called
     Struct_1408b4710_tls* tls = (Struct_1408b4710_tls*)*(char**)(__readgsqword(0x58) + g_tls_index * 8);  // src: GUESS (low) per-thread slot lookup
-    Struct_1408b4710_ctx* ctx = tls->unk6A0;  // src: GUESS (low) thread-local context object
+    Struct_1408b4710_ctx* ctx = tls->context;  // src: GUESS (low) thread-local context object
     Opaque_1408b4710_arg* arg = (Opaque_1408b4710_arg*)(ctx->unk158)->unk20;  // src: GUESS (low) argument passed to the teardown call
     (*(void (**)(void*, void*))(*(char**)obj + 0x58))(obj, arg);
     CombatProjectileAimController* owned = (CombatProjectileAimController*)self->unk18;  // src: GUESS (medium) optional owned object, released by tail call
@@ -1028,7 +1028,7 @@ unsigned char CombatBehaviorContextMagic::CheckStartCast() {
         target = (Actor*)state->unkD0;
         targetId = 0;
     } else {
-        targetId = state->unk28;
+        targetId = state->targetId;
         target = 0;
     }
     unsigned handleId = targetId;  // src: GUESS (low) handle passed by address
@@ -1076,7 +1076,7 @@ unsigned char CombatBehaviorContextMagic::CheckDetection() {
     RefGuard_1408b4a00 g = {guardRef};
     Struct_1408b4a00_cache* cache = (Struct_1408b4a00_cache*)((Struct_1408b4a00_unk158*)tlsSlot->unk00->unk158)->unk20;  // src: GUESS (medium) cached object
     if (ref) {
-        unsigned expectedKey = cache->unk2C;  // src: GUESS (medium) key stored in cache
+        unsigned expectedKey = cache->expectedKey;  // src: GUESS (medium) key stored in cache
         unsigned key;  // src: GUESS (medium) key of the resolved reference
         if (*ref->GetHandle(&key) == expectedKey)
             matched = cache->unk08->unk07;
@@ -1123,7 +1123,7 @@ float CombatBehaviorContextMagic::CalcDualCastMagicChance() {
     float scale = fCombatMagicDualCastChance;  // src: GUESS (medium)
     CombatMagicCaster* obj = (CombatMagicCaster*)self->unk10;  // src: GUESS (low)
     Struct_1408b4c40_threadLocals* threadLocals = (Struct_1408b4c40_threadLocals*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    Struct_1408b4c40_blk* blk = threadLocals->unk6A0;  // src: GUESS (low)
+    Struct_1408b4c40_blk* blk = threadLocals->blk;  // src: GUESS (low)
     Struct_1408b4c40_sub* sub = blk->unk158;  // src: GUESS (low)
     Opaque_1408b4c40_arg* arg = (Opaque_1408b4c40_arg*)sub->unk20;  // src: GUESS (low)
     float queryValue = obj->CalcCastMagicChance(arg);  // src: GUESS (low)
@@ -1138,17 +1138,17 @@ bool CombatBehaviorContextMagic::CheckDualCastCost() {
     RefGuard_1408b4dd0 guard;  // src: GUESS (medium) (releases the handle on return)
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS base read from gs:[58])
     Struct_1408b4dd0_tlsSlot* tlsSlot = (Struct_1408b4dd0_tlsSlot*)tlsBlock[g_tls_index];  // src: GUESS (low) (per-thread slot)
-    Struct_1408b4dd0_ctxA* ctxA = tlsSlot->unk6A0;  // src: GUESS (low)
-    Struct_1408b4dd0_ctxB* ctxB = ctxA->unk158;  // src: GUESS (low)
-    Struct_1408b4dd0_ctxC* ctxC = ctxB->unk20;  // src: GUESS (low)
+    Struct_1408b4dd0_ctxA* ctxA = tlsSlot->ctxA;  // src: GUESS (low)
+    Struct_1408b4dd0_ctxB* ctxB = ctxA->ctxB;  // src: GUESS (low)
+    Struct_1408b4dd0_ctxC* ctxC = ctxB->ctxC;  // src: GUESS (low)
 
     unsigned int handleId;  // src: GUESS (medium) (handle id half)
     Struct_1408b4dd0_handleObj* handleObj;  // src: GUESS (medium) (handle object half)
     if (ctxC->unkC8) {
-        handleObj = ctxC->unkD0;
+        handleObj = ctxC->handleObj;
         handleId = 0;
     } else {
-        handleId = ctxC->unk28;
+        handleId = ctxC->handleId;
         handleObj = 0;
     }
     struct {
@@ -1170,8 +1170,8 @@ bool CombatBehaviorContextMagic::CheckDualCastCost() {
     guard.p = resolved;
 
     Struct_1408b4dd0_target* target = args->unk00;  // src: GUESS (low)
-    MagicItem* targetOwner = (MagicItem*)target->unk28;  // src: GUESS (low)
-    float score = target->unk38;  // src: GUESS (medium) (compared against 1.0f)
+    MagicItem* targetOwner = (MagicItem*)target->targetOwner;  // src: GUESS (low)
+    float score = target->score;  // src: GUESS (medium) (compared against 1.0f)
     if (targetOwner) {
         if (score == 1.0f) {
             Opaque_1408b4dd0_ctxArg* ctxArg = (Opaque_1408b4dd0_ctxArg*)(*(void* (**)(void*))(target->unk00)->unk60)(target);  // src: GUESS (low)

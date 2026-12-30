@@ -27,7 +27,7 @@ struct Struct_140ef5080_srcTree {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x18];
-    long long unk28;  // 28
+    long long slots;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef5080_srcTree) == 0x30, "Struct_140ef5080_srcTree layout");
 }
@@ -81,10 +81,10 @@ extern "C" long long sub_140ef5080(long long srcObj /* src: GUESS (medium) */, l
         Struct_140ef5080_slot* cursor = 0;  // src: GUESS (medium) -- next live source slot
         dstTree->unk14 = count;
         unsigned long long liveEnd = 0;  // src: GUESS (medium) -- end of source slot range
-        long long srcSlots = srcTree->unk28;  // src: GUESS (medium) -- source slot array
+        long long srcSlots = srcTree->slots;  // src: GUESS (medium) -- source slot array
         if (srcSlots) {
             char found = 0;  // src: GUESS (low) -- set once a live slot is hit
-            cursor = (Struct_140ef5080_slot*)srcTree->unk28;
+            cursor = (Struct_140ef5080_slot*)srcTree->slots;
             liveEnd = srcSlots + 0x18LL * srcTree->unk0C;
             do {
                 if ((unsigned long long)cursor >= liveEnd)

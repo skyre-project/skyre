@@ -64,7 +64,7 @@ namespace {
 // Struct_1407ebb80_motionData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ebb80_motionData {
     unsigned char _pad_0[0xF0];
-    float unkF0;  // F0
+    float speed;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ebb80_motionData) == 0xF4, "Struct_1407ebb80_motionData layout");
 }
@@ -358,7 +358,7 @@ void GrenadeProjectile::UpdateImpl(float dt /* src: GUESS (high) */) {
     }
 
     Struct_1407ebb80_motionData* motionData = (Struct_1407ebb80_motionData*)this->data.objectReference;  // src: GUESS (low)
-    float speed = motionData->unkF0;  // src: GUESS (low)
+    float speed = motionData->speed;  // src: GUESS (low)
     float absSpeed = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(speed), kMask_AllA));  // src: GUESS (medium)
     // near-zero speed falls back to one of two constants chosen by a virtual check
     if (absSpeed <= kFloat_0p0001) {

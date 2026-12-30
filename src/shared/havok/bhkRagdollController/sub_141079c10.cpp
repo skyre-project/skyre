@@ -25,7 +25,7 @@ namespace {
 // Struct_141079c10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079c10_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* ref;                        // 08  src: GUESS (low)
     Struct_141079c10_node* unk10;       // 10
 };
 static_assert(sizeof(Struct_141079c10_node) == 0x18, "Struct_141079c10_node layout");
@@ -71,12 +71,12 @@ top:
         do {
             if ((char*)node->unk00 == *key) {
                 // same key found: swap in the new refcounted value
-                oldRef = (NiRefObject*)node->unk08;
+                oldRef = (NiRefObject*)node->ref;
                 newRef2 = *value;
                 if (oldRef != newRef2) {
                     if (newRef2)
                         _InterlockedIncrement((volatile long*)&newRef2->_refCount);
-                    node->unk08 = newRef2;
+                    node->ref = newRef2;
                     if (oldRef && !_InterlockedDecrement((volatile long*)&oldRef->_refCount))
                         oldRef->DeleteThis();
                 }

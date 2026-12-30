@@ -165,7 +165,7 @@ struct Struct_141268e00_v3 {
     unsigned char unk1C8[0x8];          // 1C8
     unsigned int unk1D0;                // 1D0
     unsigned char _pad_1D4[0x4];
-    unsigned int unk1D8;  // 1D8
+    unsigned int count;  // 1D8  src: GUESS (low)
     unsigned char _pad_1DC[0x4];
     Struct_141268e00_unk1E0_el* unk1E0;  // 1E0
     unsigned int unk1E8;                 // 1E8
@@ -179,7 +179,7 @@ struct Struct_141268e00_v3 {
     unsigned char _pad_20C[0x4C];
     unsigned char unk258;  // 258
     unsigned char _pad_259[0x7];
-    void* unk260;                       // 260
+    void* text;                       // 260  src: GUESS (low)
     unsigned short unk268;              // 268
     unsigned short unk26A;              // 26A
     unsigned char _pad_26C[0x4];
@@ -359,7 +359,7 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
         int** unk1C8 = (int**)&info->unk1C8;
         do {
             int categoryFlag = BSPlatform_GetPlatformFlag(*unkD50);
-            uint32_t count = info->unk1D8;
+            uint32_t count = info->count;
             int* cur = count ? *unk1C8 : nullptr;
             for (;;) {
                 int* end = count ? (*unk1C8 + count) : nullptr;
@@ -367,7 +367,7 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                     IAllocatorFunctor fn;
                     fn.vtbl = vtbl_1417e16e8;
                     fn.array = &info->unk1C8;
-                    unsigned idx = BSTArrayBase_AddUninitialized(&info->unk1D8, &fn, info->unk1D0, 4u);
+                    unsigned idx = BSTArrayBase_AddUninitialized(&info->count, &fn, info->unk1D0, 4u);
                     fn.vtbl = vtbl_1417e1408;
                     if (idx != 0xFFFFFFFFu)
                         (*unk1C8)[idx] = categoryFlag;
@@ -467,7 +467,7 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                 info->unk105 = ret_val;
                 if (unk1410[3] != 0) {
                     *(uint16_t*)&info->unk258 = 0;
-                    BSString_Set_0d710((BSStr*)&info->unk260, str_Empty_19, 0);
+                    BSString_Set_0d710((BSStr*)&info->text, str_Empty_19, 0);
                     BSString_Set_0d710((BSStr*)&info->unk270, str_Empty_19, 0);
                     info->unk280 = 0;
                     info->unk288 = 0;
@@ -487,20 +487,20 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                         curLen = len;
                     }
                     uint32_t bufferSize = curLen + 1;
-                    char* unk260 = (char*)info->unk260;
+                    char* unk260 = (char*)info->text;
                     uint16_t unk26A = info->unk26A;
                     char* destText = unk260;
                     if (bufferSize > unk26A) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         void* v50 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bufferSize, 0, false);
-                        info->unk260 = v50;
+                        info->text = v50;
                         uint32_t allocatedSize = v50 ? bufferSize : 0;
                         unk26A = (allocatedSize <= 0xFFFFu) ? (uint16_t)allocatedSize : 0xFFFFu;
                         info->unk26A = unk26A;
                         if (unk26A < bufferSize)
                             bufferSize = unk26A;
-                        destText = (char*)info->unk260;
+                        destText = (char*)info->text;
                     }
                     uint32_t copyCount = (bufferSize > curLen) ? curLen : (bufferSize - 1);
                     if (destText) {
@@ -518,7 +518,7 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                                 } else if (destText != sourceText) {
                                     crt_memcpy_s_74d70(destText, unk26A, sourceText, copyCount);
                                 }
-                                ((char*)info->unk260)[copyCount] = 0;
+                                ((char*)info->text)[copyCount] = 0;
                                 info->unk268 = (copyCount <= 0xFFFFu) ? (uint16_t)copyCount : 0xFFFFu;
                             } else {
                                 info->unk268 = 0;
@@ -528,11 +528,11 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                                 *destText = 0;
                                 info->unk268 = 0;
                             } else {
-                                info->unk260 = 0;
+                                info->text = 0;
                                 *(uint32_t*)&info->unk268 = 0;
                             }
                         }
-                        if (unk260 != (char*)info->unk260 && unk260) {
+                        if (unk260 != (char*)info->text && unk260) {
                             if (MemoryManager_Instance_uiinitFence != 2)
                                 MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                             MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, unk260, false);

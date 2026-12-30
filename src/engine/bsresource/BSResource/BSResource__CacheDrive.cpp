@@ -60,7 +60,7 @@ struct Struct_140ed7f90_drive {
     unsigned char _pad_0[0x68];
     char* unk68;  // 68
     unsigned char _pad_70[0x4];
-    unsigned int unk74;                 // 74
+    unsigned int pending;                 // 74  src: GUESS (low)
     unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140ed7f90_drive) == 0x80, "Struct_140ed7f90_drive layout");
@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_140ed7f90_source_unk00) == 0x10, "Struct_140ed7f90_s
 namespace {
 // Struct_140ed7f90_source: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed7f90_source {
-    Struct_140ed7f90_source_unk00* unk00;  // 00
+    Struct_140ed7f90_source_unk00* task;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed7f90_source) == 0x8, "Struct_140ed7f90_source layout");
 }
@@ -307,9 +307,9 @@ unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mod
             *(void**)impl = BSResource_CacheDrive_Impl_vftable;
             impl->owner = owner;
             impl->exitSema = CreateSemaphoreA(nullptr, 0, 1, nullptr);
-            impl->task = source->unk00;
-            if (source->unk00)
-                _InterlockedIncrement((volatile long*)&source->unk00->unk08);
+            impl->task = source->task;
+            if (source->task)
+                _InterlockedIncrement((volatile long*)&source->task->unk08);
             impl->state = 0;
             impl->initialTargetPriority = mode;
             impl->currentPriority = 0;
@@ -339,7 +339,7 @@ unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mod
         }
         Struct_140ed7f90_drive* drive = (Struct_140ed7f90_drive*)owner->impl;  // src: GUESS (medium)
         BSThread_Initialize((BSThread*)drive, 0x4000);
-        unsigned int pending = drive->unk74;  // src: GUESS (low)
+        unsigned int pending = drive->pending;  // src: GUESS (low)
         if (pending != 0xFFFFFFFF) {
             char* obj = drive->unk68;  // src: GUESS (low)
             (*(void (**)(char*, unsigned int, char*))(*(char**)obj + 8))(obj, pending, (char*)&drive->unk78);

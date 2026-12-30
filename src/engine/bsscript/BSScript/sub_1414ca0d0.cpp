@@ -12,8 +12,8 @@ namespace {
 // Struct_1414ca0d0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ca0d0_bucket {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    Struct_1414ca0d0_bucket* unk10;     // 10
+    void* entryRefs;                        // 08  src: GUESS (low)
+    Struct_1414ca0d0_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ca0d0_bucket) == 0x18, "Struct_1414ca0d0_bucket layout");
 }
@@ -32,14 +32,14 @@ extern "C" unsigned char sub_1414ca0d0(clib::BSTScatterTable* self, u64* key /* 
         // bucket count is a power of two, so the mask selects a bucket
         unsigned long long bucketIdx = hash & (unsigned)(self->capacity - 1);  // src: GUESS (medium)
         Struct_1414ca0d0_bucket* bucket = &((Struct_1414ca0d0_bucket*)buckets)[bucketIdx];  // src: GUESS (medium)
-        if (bucket->unk10 != nullptr) {
+        if (bucket->next != nullptr) {
             Struct_1414ca0d0_bucket* node = bucket;  // src: GUESS (medium)
             while (node->unk00 != (unsigned long long)*key) {
-                node = node->unk10;
+                node = node->next;
                 if ((char*)node == (char*)self->sentinel)
                     return 0;
             }
-            volatile long* entryRefs = (volatile long*)node->unk08;  // src: GUESS (medium)
+            volatile long* entryRefs = (volatile long*)node->entryRefs;  // src: GUESS (medium)
             volatile long* oldRefs = *ref;  // src: GUESS (medium)
             if (entryRefs != oldRefs) {
                 if (entryRefs)

@@ -5,7 +5,7 @@
 namespace {
 // Struct_140586290_outInterface: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140586290_outInterface {
-    void* unk00;  // 00
+    void* steamFriends;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140586290_outInterface) == 0x8, "Struct_140586290_outInterface layout");
 }
@@ -19,6 +19,6 @@ extern "C" __declspec(dllimport) void* SteamInternal_FindOrCreateUserInterface(u
 extern "C" void* sub_140586290(Struct_140586290_outInterface* outInterface /* src: GUESS (medium) */) {
     unsigned int hSteamUser = SteamAPI_GetHSteamUser();  // src: GUESS (high)
     Opaque_140586290_steamFriends* steamFriends = (Opaque_140586290_steamFriends*)SteamInternal_FindOrCreateUserInterface(hSteamUser, "SteamFriends017");  // src: GUESS (high)
-    outInterface->unk00 = steamFriends;
+    outInterface->steamFriends = steamFriends;
     return steamFriends;  // src: GUESS (low)
 }

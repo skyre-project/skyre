@@ -8,9 +8,9 @@ namespace {
 struct Struct_140f01c20_mapState {
     unsigned long long unk00;             // 00
     unsigned long long startPosInStream;  // 08  // src: FO4_PDB (confidence: medium) (BSResource::StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::uiStartPosInStream)
-    unsigned long long unk10;             // 10
+    unsigned long long rangeEnd;             // 10  src: GUESS (low)
     unsigned long long posInStream;       // 18  // src: FO4_PDB (confidence: medium) (BSResource::StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::uiPosInStream)
-    unsigned int unk20;                   // 20
+    unsigned int chunk;                   // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned long long unk28;           // 28
     unsigned int unk30;                 // 30
@@ -36,7 +36,7 @@ extern "C" unsigned int sub_140f01c20(Struct_140f01c20_mapState* mapState /* src
 
     // Flag bit 0 marks this range as in use.
     mapState->unk30 |= 1u;
-    rangeEnd = mapState->unk10;
+    rangeEnd = mapState->rangeEnd;
     rangeBegin = mapState->startPosInStream;
     status = 0;
     if (rangeEnd != rangeBegin && addr >= rangeBegin && addr < rangeEnd) goto LABEL_16;
@@ -47,7 +47,7 @@ extern "C" unsigned int sub_140f01c20(Struct_140f01c20_mapState* mapState /* src
         rc = (*(int (**)(void*, unsigned long long, int, unsigned long long*))(*(char**)mapState->unk00 + 0x40))((void*)mapState->unk00, delta, 1, &mapState->posInStream);
         if (rc) return rc;
     }
-    chunk = mapState->unk20;
+    chunk = mapState->chunk;
     sizeAligned = *outSize + 0xFFF;
     committedOut = 0;
     chunkAligned = sizeAligned & 0xFFFFF000u;
@@ -59,17 +59,17 @@ extern "C" unsigned int sub_140f01c20(Struct_140f01c20_mapState* mapState /* src
         base = mapState->posInStream;
         mapState->startPosInStream = base;
         mapState->posInStream = base + committed;
-        mapState->unk10 = base + committed;
+        mapState->rangeEnd = base + committed;
     }
     if (status) return status;
 LABEL_16:
     begin = mapState->startPosInStream;
-    end = mapState->unk10;
+    end = mapState->rangeEnd;
     if (begin >= end || begin > addr || addr >= end) {
         *outSize = 0;
     } else {
         outAddr->totalSize = addr + mapState->unk28 - begin;
-        *outSize = *(unsigned int*)&mapState->unk10 - (unsigned int)addr;
+        *outSize = *(unsigned int*)&mapState->rangeEnd - (unsigned int)addr;
     }
     return status;  // src: GUESS (low)
 }

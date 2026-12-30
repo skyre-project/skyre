@@ -202,7 +202,7 @@ namespace {
 // Struct_141564a80_psCbSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141564a80_psCbSlot {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* pData;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564a80_psCbSlot) == 0x10, "Struct_141564a80_psCbSlot layout");
 }
@@ -1323,17 +1323,17 @@ void BSImagespaceShader::SetupGeometry() {
     MappedSubresource mapped;
     if (vsCbSlot->unk00) {
         ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, MappedSubresource*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, vsCbSlot->unk00, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
-        vsCbSlot->unk08 = mapped.pData;
+        vsCbSlot->pData = mapped.pData;
     }
 
     Struct_141564a80_psCbSlot* psCbSlot = (Struct_141564a80_psCbSlot*)(stateB + 0x30);  // src: GUESS (medium)
     if (psCbSlot->unk00) {
         ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, MappedSubresource*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, psCbSlot->unk00, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
-        psCbSlot->unk08 = mapped.pData;
+        psCbSlot->pData = mapped.pData;
     }
 
     uintptr_t off0 = stateA->unk50;  // src: GUESS (low)
-    char* dst0 = (char*)vsCbSlot->unk08;  // src: GUESS (low)
+    char* dst0 = (char*)vsCbSlot->pData;  // src: GUESS (low)
     ((Struct_141564a80_dst0*)(&((unsigned int*)dst0)[off0]))->unk08 = invHalfW;
     ((Struct_141564a80_dst0*)(&((unsigned int*)dst0)[off0]))->unk0C = invHalfH;
     ((Struct_141564a80_dst0*)(&((unsigned int*)dst0)[off0]))->unk00 = 0;
@@ -1343,7 +1343,7 @@ void BSImagespaceShader::SetupGeometry() {
     if (this->vsConstantNames.size > 1u) {
         uint32_t* src = (uint32_t*)((Struct_141564a80_DAT_143698a80*)BSImagespaceShader_GetImagespaceFXMacros_pCurrentParam)->unk30;
         do {
-            uint32_t* dst = (uint32_t*)vsCbSlot->unk08;
+            uint32_t* dst = (uint32_t*)vsCbSlot->pData;
             intptr_t s = vsSrcOffset;
             vsSrcOffset += 4;
             uintptr_t k = vsIdx++;
@@ -1360,7 +1360,7 @@ void BSImagespaceShader::SetupGeometry() {
         int samplerSrcOffset = 0;  // src: GUESS (low)
         uint32_t* src = (uint32_t*)((Struct_141564a80_DAT_143698a80*)BSImagespaceShader_GetImagespaceFXMacros_pCurrentParam)->unk40;
         do {
-            uint32_t* dst = (uint32_t*)psCbSlot->unk08;
+            uint32_t* dst = (uint32_t*)psCbSlot->pData;
             intptr_t s = samplerSrcOffset;
             samplerSrcOffset += 4;
             uintptr_t k = samplerIdx++;

@@ -28,7 +28,7 @@ namespace {
 // Struct_140f6ecb0_segKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6ecb0_segKey {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float lastValue;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f6ecb0_segKey) == 0x8, "Struct_140f6ecb0_segKey layout");
 }
@@ -140,7 +140,7 @@ float NiFloatKey::GenInterp(float sampleTime /* src: GUESS (medium) */, char* ke
 done:
     Struct_140f6ecb0_segKey* segKey = (Struct_140f6ecb0_segKey*)(keys + (unsigned int)(keyStride * segIndex));  // src: GUESS (medium) key at segment start
     if (nextIndex >= keyCount) {
-        float lastValue = segKey->unk04;  // src: GUESS (medium) value past end
+        float lastValue = segKey->lastValue;  // src: GUESS (medium) value past end
         *cachedIndex = segIndex;
         return lastValue;  // src: GUESS (low)
     }

@@ -32,11 +32,11 @@ static_assert(sizeof(Struct_1414c8470_raw) == 0x10, "Struct_1414c8470_raw layout
 namespace {
 // Struct_1414c8470_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c8470_ctx {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long stream;           // 00  src: GUESS (low)
+    unsigned long long listener;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long log;           // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     unsigned char unk30;                // 30
     unsigned char _pad_31[0x7];
@@ -122,27 +122,27 @@ extern "C" unsigned int sub_1414c8470(Struct_1414c8470_ctx* ctx /* src: GUESS (l
     }
 
     // Object handle is only valid while the stored state flag is set.
-    bool stateOk = (ctx->unk30 != 0) && (BSStorage_Write_unsigned_int64((void*)ctx->unk00, handle) == 0);  // src: GUESS (low)
+    bool stateOk = (ctx->unk30 != 0) && (BSStorage_Write_unsigned_int64((void*)ctx->stream, handle) == 0);  // src: GUESS (low)
     ctx->unk30 = stateOk;
 
     bool registerOk = false;  // src: GUESS (low)
     if (stateOk) {
         BSScript__IVMSaveLoadInterface* vm = (BSScript__IVMSaveLoadInterface*)ctx->unk18;  // src: GUESS (low)
         Opaque_1414c8470_mgr* mgr = (Opaque_1414c8470_mgr*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)vm)->GetWritableStringTable)(vm);
-        if (BSScript_Internal_WritableStringTable_WriteStringCI(mgr, (void*)ctx->unk00, &scriptName.data)) {
+        if (BSScript_Internal_WritableStringTable_WriteStringCI(mgr, (void*)ctx->stream, &scriptName.data)) {
             registerOk = true;
         }
     }
     ctx->unk30 = registerOk;
 
-    void* listener = (void*)ctx->unk08;  // src: GUESS (low)
-    bool listenerOk = registerOk && ((BSScript__IHandleReaderWriter*)listener)->WriteHandle((BSStorage*)ctx->unk00, ctx->unk28);  // src: GUESS (low)
+    void* listener = (void*)ctx->listener;  // src: GUESS (low)
+    bool listenerOk = registerOk && ((BSScript__IHandleReaderWriter*)listener)->WriteHandle((BSStorage*)ctx->stream, ctx->unk28);  // src: GUESS (low)
     ctx->unk30 = listenerOk;
 
     uint8_t written = 0;  // src: GUESS (low)
     if (listenerOk) {
         uint8_t byteVal = flag;
-        SaveStorageWrapper* stream = (SaveStorageWrapper*)ctx->unk00;
+        SaveStorageWrapper* stream = (SaveStorageWrapper*)ctx->stream;
         if (stream->useStreamBuffer && stream->streamBuffer) {
             if (BSStorage_PrepareStreamBuffer((Stream*)stream, 1) == 0) {
                 BSMemStorage* buf = (BSMemStorage*)stream->streamBuffer;
@@ -171,7 +171,7 @@ extern "C" unsigned int sub_1414c8470(Struct_1414c8470_ctx* ctx /* src: GUESS (l
             "Failed to write object table entry for script %s attached to %s to save game",
             (const char*)scriptName.data,
             (const char*)targetName.data);
-        void* log = (void*)ctx->unk20;  // src: GUESS (low)
+        void* log = (void*)ctx->log;  // src: GUESS (low)
         (*(void (**)(void*, char*, uint64_t))(*(uintptr_t*)log + 0x18))(log, buffer, 2);
     }
 

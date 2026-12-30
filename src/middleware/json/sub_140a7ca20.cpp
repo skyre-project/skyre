@@ -8,7 +8,7 @@ struct Struct_140a7ca20_self {
     char* message;  // 10
     unsigned char _pad_18[0x8];
     unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long capacity;           // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a7ca20_self) == 0x30, "Struct_140a7ca20_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void _invalid_parameter_noinfo_noreturn();
 
 extern "C" void sub_140a7ca20(Struct_140a7ca20_self* self) {
-    unsigned long long cap = self->unk28;
+    unsigned long long cap = self->capacity;
     if (cap >= 0x10) {
         char* p = self->message;
         if (cap + 1 >= 0x1000) {
@@ -28,6 +28,6 @@ extern "C" void sub_140a7ca20(Struct_140a7ca20_self* self) {
         ((void (*)(void*))operator_delete_sized)(p);
     }
     self->unk20 = 0;
-    self->unk28 = 0xF;
+    self->capacity = 0xF;
     ((char*)self)[0x10] = 0;
 }

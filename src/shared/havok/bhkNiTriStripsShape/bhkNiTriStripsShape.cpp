@@ -79,7 +79,7 @@ struct Struct_14108a470_itemArray {
     float unk04;                        // 04
     unsigned char unk08[0x10];          // 08
     unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int size;                 // 1C  src: GUESS (low)
     unsigned char _pad_20[0x4];
     unsigned int unk24;  // 24
 };
@@ -94,7 +94,7 @@ struct Struct_14108a770_strips {
     unsigned char unk08[0x8];           // 08
     Struct_14108a770_unk10_el* unk10;   // 10
     unsigned char _pad_18[0x4];
-    unsigned int unk1C;  // 1C
+    unsigned int count;  // 1C  src: GUESS (low)
     unsigned char _pad_20[0x10];
     unsigned int unk30;                 // 30
     unsigned int unk34;                 // 34
@@ -273,7 +273,7 @@ namespace {
 // Struct_14108b2e0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108b2e0_table {
     unsigned char _pad_0[0xB0];
-    void* unkB0;  // B0
+    void* buckets;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108b2e0_table) == 0xB8, "Struct_14108b2e0_table layout");
 }
@@ -348,7 +348,7 @@ void bhkNiTriStripsShape::LoadBinary(NiStream* niStream /* src: GUESS (high) */)
                 (char*)s, &item.val, 4, &sz, 1);
             s->_absoluteCurrentPos += rb;
 
-            unsigned int curSize = itemArray->unk1C;  // src: GUESS (low)
+            unsigned int curSize = itemArray->size;  // src: GUESS (low)
             if (curSize >= itemArray->unk18) {
                 NiTLargeObjectArray_SetSize((char*)&itemArray->unk08, curSize + itemArray->unk24);
             }
@@ -427,7 +427,7 @@ void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     Struct_14108a770_strips* strips = (Struct_14108a770_strips*)this->CreateCinfo((bool*)&lockByte);  // src: GUESS (low)
 
     TempStripsArray tempArr;
-    int count = strips->unk1C;
+    int count = strips->count;
     for (int idx = 0; idx < count; ++idx) {
         __int64* elem = (__int64*)(strips->unk10)[(unsigned int)idx].unk00;
         unsigned int curSize = tempArr.m_uiSize;
@@ -438,7 +438,7 @@ void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     }
 
     unsigned int clearIdx = 0;
-    if (strips->unk1C != 0) {
+    if (strips->count != 0) {
         do {
             char* elem = (char*)(strips->unk10)[clearIdx].unk00;
             NiRefObject* ptr = (NiRefObject*)*(void**)elem;
@@ -450,10 +450,10 @@ void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
             }
             *(unsigned int*)(elem + 8) = 0;
             ++clearIdx;
-        } while (clearIdx < strips->unk1C);
+        } while (clearIdx < strips->count);
     }
 
-    *(unsigned long long*)&strips->unk1C = 0;
+    *(unsigned long long*)&strips->count = 0;
     NiTLargeObjectArray_SetSize((char*)&strips->unk08, 0);
     strips->unk04 = kFloat_0p005;
 
@@ -678,7 +678,7 @@ unsigned int bhkNiTriStripsShape::QSubMaterial_14108b2e0(unsigned int index) {
     Struct_14108b2e0_table* table = (Struct_14108b2e0_table*)this->referencedObject;
     void** slot;
     if (table) {
-        BucketSlot* buckets = (BucketSlot*)table->unkB0;
+        BucketSlot* buckets = (BucketSlot*)table->buckets;
         slot = &buckets[(uint64_t)index >> 20].ptr;
     } else {
         slot = &(*(void**)&g_bhkNiTriStripsShape_pNiRefObject);

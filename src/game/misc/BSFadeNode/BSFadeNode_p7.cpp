@@ -8,7 +8,7 @@ struct Struct_141061340_node {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_141061340_node) == 0x128, "Struct_141061340_node layout");
@@ -27,7 +27,7 @@ unsigned int BSFadeNode::sub_141061340(void* context /* src: GUESS (low) */) {
     // vt[3] yields the child-list owner node for this object
     Struct_141061340_node* node = (Struct_141061340_node*)(char*)this->AsNode();
     if (node == 0) return ret;
-    unsigned short childCount = node->unk122;  // src: GUESS (medium)
+    unsigned short childCount = node->childCount;  // src: GUESS (medium)
     if (childCount == 0) return ret;
     unsigned int idx = 0;  // src: GUESS (high)
     u64 byteOff = 0;  // src: GUESS (high)

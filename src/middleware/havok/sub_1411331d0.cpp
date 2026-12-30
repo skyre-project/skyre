@@ -49,7 +49,7 @@ struct Struct_1411331d0_a1 {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
     int unk18;                          // 18
-    int unk1C;                          // 1C
+    int numLeaves;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411331d0_a1) == 0x20, "Struct_1411331d0_a1 layout");
 }
@@ -82,7 +82,7 @@ extern "C" void* sub_141134cf0(void* a, void* b, int c);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1411331d0(Struct_1411331d0_a1* self, Struct_1411331d0_a2* volumes /* src: GUESS (medium) */, long long* userDatas /* src: GUESS (medium) */, int numLeaves /* src: GUESS (medium) */, ArrData* leavesOut /* src: GUESS (medium) */) {
     void* result = _AddressOfReturnAddress();
-    self->unk1C = numLeaves;
+    self->numLeaves = numLeaves;
     if (numLeaves) {
         int leafCapacity = leavesOut->cap & 0x3fffffff;
         if (leafCapacity < numLeaves) {

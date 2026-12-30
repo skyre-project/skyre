@@ -27,10 +27,10 @@ struct ProcessLists;
 namespace {
 // Struct_14064b980_formArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14064b980_formArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* elemData;                        // 00  src: GUESS (low)
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14064b980_formArray) == 0x18, "Struct_14064b980_formArray layout");
@@ -400,7 +400,7 @@ namespace {
 // Struct_14064c1d0_shooterPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064c1d0_shooterPtr {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* parentCell;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064c1d0_shooterPtr) == 0x68, "Struct_14064c1d0_shooterPtr layout");
 }
@@ -640,10 +640,10 @@ long long ChainExplosion::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name s
     Struct_14064b980_formArray* formArray = (Struct_14064b980_formArray*)&this->pastTargets;  // src: GUESS (medium)
     bool resizeFailed = false;  // src: GUESS (medium)
     if (count) {
-        unsigned curCount = formArray->unk10;  // src: GUESS (medium)
+        unsigned curCount = formArray->count;  // src: GUESS (medium)
         ret = curCount;
         if (count != curCount) {
-            unsigned capacity = formArray->unk08;  // src: GUESS (medium)
+            unsigned capacity = formArray->capacity;  // src: GUESS (medium)
             if (count > capacity) {
                 bool grown;  // src: GUESS (low)
                 if (capacity)
@@ -654,7 +654,7 @@ long long ChainExplosion::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name s
                     resizeFailed = true;
             }
             if (!resizeFailed && count > curCount) {
-                char* elemData = (char*)formArray->unk00;  // src: GUESS (medium)
+                char* elemData = (char*)formArray->elemData;  // src: GUESS (medium)
                 unsigned toAdd = count - curCount;  // src: GUESS (medium)
                 char* dst = elemData + 4ull * curCount;  // src: GUESS (medium)
                 ret = 0;
@@ -667,13 +667,13 @@ long long ChainExplosion::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name s
         }
     }
     if (!resizeFailed)
-        formArray->unk10 = count;
+        formArray->count = count;
 
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
         unsigned long long byteOff = 0;  // src: GUESS (medium)
         do {
-            apLoadGameBuffer->LoadFormID_140442b40((unsigned int*)((char*)formArray->unk00 + byteOff));
+            apLoadGameBuffer->LoadFormID_140442b40((unsigned int*)((char*)formArray->elemData + byteOff));
             byteOff += 4;
             --remaining;
         } while (remaining);
@@ -888,7 +888,7 @@ void ChainExplosion::LaunchProjectile() {
     if (targetPtr) {
         launchData.parentCell = targetPtr->parentCell;
     } else if (shooterPtr) {
-        launchData.parentCell = shooterPtr->unk60;
+        launchData.parentCell = shooterPtr->parentCell;
     } else {
         launchData.parentCell = nullptr;
     }

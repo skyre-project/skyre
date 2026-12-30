@@ -15,7 +15,7 @@ namespace {
 // Struct_140cc1470_h: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc1470_h {
     Struct_140cc1470_ptr* unk00;        // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140cc1470_h) == 0x10, "Struct_140cc1470_h layout");
@@ -41,11 +41,11 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, struct ArrData* d, int el
 extern "C" unsigned __int64 sub_140cc1470(Struct_140cc1470_p* self) {
     Struct_140cc1470_p* p = self;
     Struct_140cc1470_h* h = (Struct_140cc1470_h*)&p->unkA0;
-    if (h->unk08 == (h->unk0C & 0x3fffffff))
+    if (h->index == (h->unk0C & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (struct ArrData*)h, 8);
-    long long idx = h->unk08;
+    long long idx = h->index;
     Struct_140cc1470_ptr* ptr = &h->unk00[idx];
-    h->unk08 = idx + 1;
+    h->index = idx + 1;
     ptr->unk00 = p->unk6C - p->unk68;
     unsigned r = p->unk70 - p->unk78 - p->unk68;
     ptr->unk04 = r;

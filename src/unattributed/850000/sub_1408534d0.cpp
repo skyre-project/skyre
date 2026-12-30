@@ -20,7 +20,7 @@ struct Struct_1408534d0_bucketTable {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    Struct_1408534d0_entry* unk28;  // 28
+    Struct_1408534d0_entry* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408534d0_bucketTable) == 0x30, "Struct_1408534d0_bucketTable layout");
 }
@@ -30,8 +30,8 @@ namespace {
 struct Struct_1408534d0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    Struct_1408534d0_entry* unk10;      // 10
+    long long mask;                    // 08  src: GUESS (low)
+    Struct_1408534d0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408534d0_entry) == 0x18, "Struct_1408534d0_entry layout");
 }
@@ -42,7 +42,7 @@ struct Struct_1408534d0_self {
     unsigned char _pad_0[0x18];
     volatile unsigned long unk18;  // 18
     unsigned char _pad_1C[0x4];
-    Struct_1408534d0_bucketTable* unk20;  // 20
+    Struct_1408534d0_bucketTable* bucketTable;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408534d0_self) == 0x28, "Struct_1408534d0_self layout");
 }
@@ -78,15 +78,15 @@ extern "C" void sub_1408534d0(Struct_1408534d0_self* self /* src: GUESS (low) */
         key = BSUntypedPointerHandle_16_10_hNull;
         keyValue = key;
     }
-    Struct_1408534d0_bucketTable* bucketTable = self->unk20;  // src: GUESS (medium)
+    Struct_1408534d0_bucketTable* bucketTable = self->bucketTable;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
-    Struct_1408534d0_entry* buckets = bucketTable->unk28;  // src: GUESS (medium)
+    Struct_1408534d0_entry* buckets = bucketTable->buckets;  // src: GUESS (medium)
     if (buckets) {
         u64 bucketIdx = hash & (bucketTable->unk0C - 1);  // src: GUESS (medium)
         Struct_1408534d0_entry* entry = &buckets[bucketIdx];  // src: GUESS (medium)
-        for (bool done = entry->unk10 == nullptr; !done; done = (char*)entry == (char*)bucketTable->unk18) {  // src: GUESS (medium) chain-walk termination flag
+        for (bool done = entry->next == nullptr; !done; done = (char*)entry == (char*)bucketTable->unk18) {  // src: GUESS (medium) chain-walk termination flag
             if (entry->unk00 == key) {
-                s64 mask = entry->unk08;  // src: GUESS (medium) bit mask of hit
+                s64 mask = entry->mask;  // src: GUESS (medium) bit mask of hit
                 s64 bit = 1LL << *bitIndex;  // src: GUESS (medium)
                 if ((bit & mask) != 0) {
                     newMask = mask & ~bit;
@@ -94,7 +94,7 @@ extern "C" void sub_1408534d0(Struct_1408534d0_self* self /* src: GUESS (low) */
                 }
                 break;
             }
-            entry = entry->unk10;
+            entry = entry->next;
         }
     }
 }

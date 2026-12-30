@@ -22,7 +22,7 @@ namespace {
 // Struct_1406bbab0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406bbab0_target {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* targetData;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406bbab0_target) == 0x28, "Struct_1406bbab0_target layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_1406bbab0_dataNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406bbab0_dataNode_2 {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int flagsWord;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406bbab0_dataNode_2) == 0x50, "Struct_1406bbab0_dataNode_2 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1406bbab0_rttiPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bbab0_rttiPtr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406bbab0_rttiPtr) == 0x10, "Struct_1406bbab0_rttiPtr layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_1406bbab0_rttiPtr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bbab0_rttiPtr2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406bbab0_rttiPtr2) == 0x10, "Struct_1406bbab0_rttiPtr2 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1406bbab0_targetData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bbab0_targetData {
     unsigned char _pad_0[0x10];
-    Struct_1406bbab0_dataNode* unk10;  // 10
+    Struct_1406bbab0_dataNode* dataNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406bbab0_targetData) == 0x18, "Struct_1406bbab0_targetData layout");
 }
@@ -82,7 +82,7 @@ extern "C" long long sub_1406bbab0(Opaque_1406bbab0_ctx* ctx /* src: GUESS (low)
         bool found;  // src: GUESS (medium)
         if (rttiPtr) {
             while ((char*)rttiPtr != bhkSPCollisionObject_ms_RTTI) {
-                rttiPtr = (Struct_1406bbab0_rttiPtr*)rttiPtr->unk08;
+                rttiPtr = (Struct_1406bbab0_rttiPtr*)rttiPtr->next;
                 if (!rttiPtr)
                     goto L5;
             }
@@ -93,13 +93,13 @@ extern "C" long long sub_1406bbab0(Opaque_1406bbab0_ctx* ctx /* src: GUESS (low)
         }
         Struct_1406bbab0_target* target = (Struct_1406bbab0_target*)(found ? ((char*)colObj) : 0);  // src: GUESS (medium)
         if (target) {
-            Struct_1406bbab0_targetData* targetData = (Struct_1406bbab0_targetData*)target->unk20;  // src: GUESS (low)
+            Struct_1406bbab0_targetData* targetData = (Struct_1406bbab0_targetData*)target->targetData;  // src: GUESS (low)
             if (targetData) {
-                Struct_1406bbab0_dataNode_2* dataNode = (Struct_1406bbab0_dataNode_2*)targetData->unk10;  // src: GUESS (low)
+                Struct_1406bbab0_dataNode_2* dataNode = (Struct_1406bbab0_dataNode_2*)targetData->dataNode;  // src: GUESS (low)
                 unsigned flagsWord = 0;  // src: GUESS (low)
                 char* dataAddr = dataNode ? (char*)((Struct_1406bbab0_dataNode_3*)dataNode)->unk20 : 0;  // src: GUESS (low)
                 if (dataNode)
-                    flagsWord = dataNode->unk4C;
+                    flagsWord = dataNode->flagsWord;
                 if ((flagsWord & 0x7F) == 0x1E) {
                     NiCollisionObject* oldRef = self->collisionObject;  // src: GUESS (medium)
                     if (oldRef) {
@@ -120,7 +120,7 @@ extern "C" long long sub_1406bbab0(Opaque_1406bbab0_ctx* ctx /* src: GUESS (low)
         bool found2;  // src: GUESS (medium)
         if (rttiPtr2) {
             while ((char*)rttiPtr2 != fBS2HkScaleSC) {
-                rttiPtr2 = (Struct_1406bbab0_rttiPtr2*)rttiPtr2->unk08;
+                rttiPtr2 = (Struct_1406bbab0_rttiPtr2*)rttiPtr2->next;
                 if (!rttiPtr2)
                     goto L25;
             }

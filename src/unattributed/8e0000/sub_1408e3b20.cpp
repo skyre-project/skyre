@@ -32,9 +32,9 @@ namespace {
 // Struct_1408e3b20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e3b20_self {
     unsigned char _pad_0[0x8];
-    Struct_1408e3b20_items* unk08;  // 08
+    Struct_1408e3b20_items* items;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408e3b20_self) == 0x20, "Struct_1408e3b20_self layout");
@@ -43,8 +43,8 @@ static_assert(sizeof(Struct_1408e3b20_self) == 0x20, "Struct_1408e3b20_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_1408e3b20(Struct_1408e3b20_self* self, int startIdx /* src: GUESS (medium) */, unsigned int removeCount /* src: GUESS (medium) */) {
-    unsigned int oldCount = self->unk18;  // src: GUESS (medium)
-    char** items = (char**)self->unk08;  // src: GUESS (medium)
+    unsigned int oldCount = self->count;  // src: GUESS (medium)
+    char** items = (char**)self->items;  // src: GUESS (medium)
     if (removeCount == oldCount) {
         if (items) {
             if (oldCount) {
@@ -60,7 +60,7 @@ extern "C" void sub_1408e3b20(Struct_1408e3b20_self* self, int startIdx /* src: 
                     --remainingItems;
                 } while (remainingItems);
             }
-            self->unk18 = 0;
+            self->count = 0;
         }
     } else {
         char** removePtr = items + startIdx;  // src: GUESS (medium)
@@ -76,11 +76,11 @@ extern "C" void sub_1408e3b20(Struct_1408e3b20_self* self, int startIdx /* src: 
                 ++removePtr;
                 --removeRemaining;
             } while (removeRemaining);
-            oldCount = self->unk18;
-            items = (char**)self->unk08;
+            oldCount = self->count;
+            items = (char**)self->items;
         }
         // shift the tail down over the removed range
-        BSTArrayBase_MoveItems(&self->unk18, items, startIdx, startIdx + removeCount, (int)oldCount - startIdx - removeCount, 8);
-        self->unk18 -= removeCount;
+        BSTArrayBase_MoveItems(&self->count, items, startIdx, startIdx + removeCount, (int)oldCount - startIdx - removeCount, 8);
+        self->count -= removeCount;
     }
 }

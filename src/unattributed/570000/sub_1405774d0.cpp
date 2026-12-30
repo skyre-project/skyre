@@ -44,7 +44,7 @@ struct Struct_1405774d0_record {
     unsigned char _pad_1C[0x4];
     void* unk20;                        // 20
     void* unk28;                        // 28
-    int unk30;                          // 30
+    int flags;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
     unsigned char unk38[0x38];          // 38
     void* unk70;                        // 70
@@ -71,7 +71,7 @@ extern "C" char* sub_1405774d0(Struct_1405774d0_record* record /* src: GUESS (me
         _InterlockedIncrement((volatile long*)&ctrlBlock->unk08);
     record->unk20 = refPair->unk00;
     record->unk28 = refPair->unk08;
-    record->unk30 = flags;
+    record->flags = flags;
     record->unk70 = 0;
     char* functor = (char*)owner->unk38;  // src: GUESS (low)
     if (functor)

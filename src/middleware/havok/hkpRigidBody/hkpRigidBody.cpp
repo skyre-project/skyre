@@ -158,7 +158,7 @@ namespace {
 // Struct_1403fca90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fca90_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fca90_entry) == 0x10, "Struct_1403fca90_entry layout");
 }
@@ -412,7 +412,7 @@ NiCollisionObject* hkpRigidBody::Getbhk() {
     if (!entry)
         return nullptr;
     while ((char*)entry != fBS2HkScaleSC) {
-        entry = (Struct_1403fca90_entry*)entry->unk08;  // src: GUESS (low) +8 holds the next link in the chain
+        entry = (Struct_1403fca90_entry*)entry->next;  // src: GUESS (low) +8 holds the next link in the chain
         if (!entry)
             return nullptr;
     }

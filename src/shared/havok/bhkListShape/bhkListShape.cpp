@@ -147,7 +147,7 @@ struct Struct_1410b4580_arr {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
     int unk10;                          // 10
-    unsigned int unk14;                 // 14
+    unsigned int capacity;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b4580_arr) == 0x18, "Struct_1410b4580_arr layout");
 }
@@ -180,7 +180,7 @@ namespace {
 // Struct_1410b47c0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b47c0_child {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long linkObj;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b47c0_child) == 0x18, "Struct_1410b47c0_child layout");
 }
@@ -219,12 +219,12 @@ namespace {
 // Struct_1410b47c0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b47c0_rec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    void* buffer;                        // 08  src: GUESS (low)
+    int elemCount;                          // 10  src: GUESS (low)
+    int capB;                          // 14  src: GUESS (low)
     long long unk18;                    // 18
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int countA;                          // 20  src: GUESS (low)
+    int capA;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b47c0_rec) == 0x28, "Struct_1410b47c0_rec layout");
 }
@@ -477,13 +477,13 @@ void bhkListShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     Struct_1410b4580_arr* arr = (Struct_1410b4580_arr*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
     int count = NiStream_GetNumberOfLinkIDs(stream);  // src: GUESS (medium)
     arr->unk10 = 0;
-    int cap = arr->unk14;  // src: GUESS (medium)
+    int cap = arr->capacity;  // src: GUESS (medium)
     if (cap >= 0) {
         unsigned bufBytes = (cap & 0x3fffffff) * 8;  // src: GUESS (low)
         ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, arr->unk08, bufBytes);
     }
     arr->unk08 = 0;
-    arr->unk14 = 0x80000000u;
+    arr->capacity = 0x80000000u;
     bool zero = count == 0;  // src: GUESS (low)
     if (count > 0) {
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&arr->unk08, count, 8);
@@ -504,7 +504,7 @@ void bhkListShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
                 }
                 void* src = extra->referencedObject;  // src: GUESS (medium)
                 int c = arr->unk10;  // src: GUESS (medium)
-                if (c == (int)(arr->unk14 & 0x3FFFFFFFu)) {
+                if (c == (int)(arr->capacity & 0x3FFFFFFFu)) {
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&arr->unk08, 8);
                     c = arr->unk10;
                 }
@@ -569,23 +569,23 @@ long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
         slf_v16_t2& savedCapA = *reinterpret_cast<slf_v16_t2*>(slf_v16 + 0x8 + 0xc);
         static_assert(sizeof(slf_v16_t2) <= 0x4, "slf_extend: savedCapA overruns its retail slot");
         savedCapA = 0x80000000;
-        char* buf = (char*)rec->unk08;  // src: GUESS (medium)
-        rec->unk08 = 0;
+        char* buf = (char*)rec->buffer;  // src: GUESS (medium)
+        rec->buffer = 0;
         // slf_extend: savedBufPtr [rsp+0x48] = record slf_v16 + 0x10 (retail); was a stand-alone local outside the record
         using slf_v16_t3 = long long;
         slf_v16_t3& savedBufPtr = *reinterpret_cast<slf_v16_t3*>(slf_v16 + 0x8 + 0x10);
         static_assert(sizeof(slf_v16_t3) <= 0x8, "slf_extend: savedBufPtr overruns its retail slot");
         savedBufPtr = (long long)buf;
-        int elemCount = rec->unk10;
+        int elemCount = rec->elemCount;
         int elemCountSaved = elemCount;
-        rec->unk10 = 0;
+        rec->elemCount = 0;
         // slf_extend: savedCountB [rsp+0x50] = record slf_v16 + 0x18 (retail); was a stand-alone local outside the record
         using slf_v16_t4 = int;
         slf_v16_t4& savedCountB = *reinterpret_cast<slf_v16_t4*>(slf_v16 + 0x8 + 0x18);
         static_assert(sizeof(slf_v16_t4) <= 0x4, "slf_extend: savedCountB overruns its retail slot");
         savedCountB = elemCountSaved;
-        int savedCapB = rec->unk14;
-        rec->unk14 = 0x80000000;
+        int savedCapB = rec->capB;
+        rec->capB = 0x80000000;
         // slf_extend: savedCapCopy [rsp+0x54] = record slf_v16 + 0x1c (retail); was a stand-alone local outside the record
         using slf_v16_t5 = int;
         slf_v16_t5& savedCapCopy = *reinterpret_cast<slf_v16_t5*>(slf_v16 + 0x8 + 0x1c);
@@ -594,16 +594,16 @@ long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
         long long savedDataPtr = rec->unk18;
         rec->unk18 = savedPtrA;
         savedPtrA = savedDataPtr;
-        int t = rec->unk20;
-        rec->unk20 = savedCountA;
+        int t = rec->countA;
+        rec->countA = savedCountA;
         savedCountA = t;
-        t = rec->unk24;
-        rec->unk24 = savedCapA;
+        t = rec->capA;
+        rec->capA = savedCapA;
         savedCapA = t;
         if (stream->saveLittleEndian != 1) {
             int swapCount = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
             ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->unk18);
-            ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->unk08);
+            ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->buffer);
         }
         unsigned writeCount = elemCount;
         NiBinaryStream* out = stream->oStr;  // src: GUESS (medium)
@@ -613,7 +613,7 @@ long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
             Struct_1410b47c0_child* child = (Struct_1410b47c0_child*)*(char**)(buf + 8LL * (int)i);  // src: GUESS (low)
             NiObject* linkObj;
             if (child)
-                linkObj = (NiObject*)child->unk10;
+                linkObj = (NiObject*)child->linkObj;
             else
                 linkObj = 0;
             stream->SaveLinkID(linkObj);
@@ -623,7 +623,7 @@ long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
         if (stream->saveLittleEndian != 1) {
             int swapCountB = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
             ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->unk18);
-            ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->unk08);
+            ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->buffer);
         }
         savedCountA = 0;
         if (savedCapA >= 0)

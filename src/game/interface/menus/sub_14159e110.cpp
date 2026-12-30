@@ -9,7 +9,7 @@ namespace {
 // Struct_14159e110_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14159e110_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int languageId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14159e110_self) == 0x10, "Struct_14159e110_self layout");
@@ -29,37 +29,37 @@ extern "C" char DAT_141b524b0[];
 
 extern "C" __int64 sub_14159e110(Struct_14159e110_self* self /* src: GUESS (medium) */) {
     // self+8 holds a language id; 0x14 means it has not been resolved yet
-    s64 languageId = self->unk08;  // src: GUESS (medium) [retyped languageId -> s64: GUESS (confidence: low), read off the code]
+    s64 languageId = self->languageId;  // src: GUESS (medium) [retyped languageId -> s64: GUESS (confidence: low), read off the code]
     if ((unsigned int)languageId == 0x14) {
         const char* defaultLanguage = sLanguage_General;  // src: GUESS (high)
         if (!_stricmp(sLanguage_General, str_english))
             goto LABEL_18;
         if (!_stricmp(defaultLanguage, str_spanish)) {
-            self->unk08 = 5;
+            self->languageId = 5;
             return 5;
         }
         if (!_stricmp(defaultLanguage, str_french)) {
-            self->unk08 = 2;
+            self->languageId = 2;
             return 2;
         }
         if (!_stricmp(defaultLanguage, str_german)) {
-            self->unk08 = 4;
+            self->languageId = 4;
             return 4;
         }
         if (!_stricmp(defaultLanguage, str_italian)) {
-            self->unk08 = 3;
+            self->languageId = 3;
             return 3;
         }
         if (!_stricmp(defaultLanguage, str_polish)) {
-            self->unk08 = 7;
+            self->languageId = 7;
             return 7;
         }
         if (!_stricmp(defaultLanguage, str_russian)) {
-            self->unk08 = 0xC;
+            self->languageId = 0xC;
             return 0xC;
         }
         if (!_stricmp(defaultLanguage, str_chinese)) {
-            self->unk08 = 0xE;
+            self->languageId = 0xE;
             return 0xE;
         }
         {
@@ -69,7 +69,7 @@ extern "C" __int64 sub_14159e110(Struct_14159e110_self* self /* src: GUESS (medi
             LABEL_18:
                 languageId = 1;
         }
-        self->unk08 = languageId;
+        self->languageId = languageId;
     }
     return languageId;  // src: GUESS (low)
 }

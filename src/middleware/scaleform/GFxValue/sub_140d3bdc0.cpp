@@ -38,7 +38,7 @@ struct Struct_140d3bdc0_v6 {
     unsigned char _pad_8[0x8E];
     unsigned char unk96;  // 96
     unsigned char _pad_97[0x39];
-    Struct_140d3bdc0_v7* unkD0;  // D0
+    Struct_140d3bdc0_v7* characterHandle;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3bdc0_v6) == 0xD8, "Struct_140d3bdc0_v6 layout");
 }
@@ -52,7 +52,7 @@ extern "C" void sub_140d3bdc0(GFxDisplayList* self, GASObjectInterface__MemberVi
     for (; i < unk08; ++i) {
         Struct_140d3bdc0_v6* object = (Struct_140d3bdc0_v6*)((long long*)self->DisplayObjectArray)[i];
         if ((object->unk96 >> 7) & 1) {
-            Struct_140d3bdc0_v7* characterHandle = object->unkD0;
+            Struct_140d3bdc0_v7* characterHandle = object->characterHandle;
             if (!characterHandle) {
                 characterHandle = (Struct_140d3bdc0_v7*)GFxASCharacter_CreateCharacterHandle((long long*)(((long long*)self->DisplayObjectArray)[i]));
                 if (!characterHandle)

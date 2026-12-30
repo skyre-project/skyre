@@ -54,7 +54,7 @@ struct Struct_1404678e0_ref {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0xE4];
-    char* unkF8;  // F8
+    char* refExtra;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404678e0_ref) == 0x100, "Struct_1404678e0_ref layout");
 }
@@ -90,7 +90,7 @@ struct Struct_140467540_mgr {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* table;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140467540_mgr) == 0x1A8, "Struct_140467540_mgr layout");
 }
@@ -99,8 +99,8 @@ namespace {
 // Struct_140467540_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140467540_entry {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    Struct_140467540_entry* unk10;      // 10
+    unsigned long long fac;           // 08  src: GUESS (low)
+    Struct_140467540_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140467540_entry) == 0x18, "Struct_140467540_entry layout");
 }
@@ -346,17 +346,17 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
         Struct_140467540_mgr* mgr = (Struct_140467540_mgr*)BSTSingletonImplicit_QInstance();
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, str.data);
-        char* table = (char*)mgr->unk1A0;
+        char* table = (char*)mgr->table;
         if (table) {
             unsigned mask = mgr->unk0C - 1;
             Struct_140467540_entry* entry = (Struct_140467540_entry*)(table + 0x18ULL * (hash & mask));
-            if (entry->unk10) {
+            if (entry->next) {
                 while (entry->unk00 != str.data) {
-                    entry = entry->unk10;
+                    entry = entry->next;
                     if ((unsigned long long*)entry == (unsigned long long*)mgr->unk18)
                         goto found_done;
                 }
-                void* fac = (void*)entry->unk08;
+                void* fac = (void*)entry->fac;
                 if (fac)
                     obj = (IAIWorldLocation*)(*(void* (**)(void*))(*(char**)fac + 8))(fac);
             }
@@ -495,7 +495,7 @@ int BGSProcedureEscortExecState::CleanUp(void** owner /* src: GUESS (low) */) {
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(cur, (char**)&ref);
         RefHold guard(((char*)ref));  // src: GUESS (low)
         if (ref && !((ref->unk10 >> 11) & 1)) {
-            AIProcess* refExtra = (AIProcess*)ref->unkF8;  // src: GUESS (low)
+            AIProcess* refExtra = (AIProcess*)ref->refExtra;  // src: GUESS (low)
             if (refExtra) {
                 long long refInfo = (long long)refExtra->GetPackageThatIsRunning();  // src: GUESS (low)
                 if (refInfo) {

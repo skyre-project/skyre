@@ -42,7 +42,7 @@ namespace {
 // Struct_1408ebce0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ebce0_parent {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* ref;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ebce0_parent) == 0x120, "Struct_1408ebce0_parent layout");
 }
@@ -86,7 +86,7 @@ void CombatPathT_Landing_Location::LoadGame_1408ebc50(BGSLoadGameBuffer* r /* sr
 unsigned int CombatPathT_Landing_Location::SubmitPathRequest() {
     SKD_FN(1408ebce0);
     Struct_1408ebce0_parent* parent = (Struct_1408ebce0_parent*)this->request;  // src: GUESS (medium)
-    BSPathingRequest* ref = (BSPathingRequest*)parent->unk118;  // src: GUESS (medium)
+    BSPathingRequest* ref = (BSPathingRequest*)parent->ref;  // src: GUESS (medium)
     if (ref) {
         _InterlockedIncrement((volatile long*)&ref->_refCount);
         parent = (Struct_1408ebce0_parent*)this->request;

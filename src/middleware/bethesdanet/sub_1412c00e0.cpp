@@ -14,15 +14,15 @@ static_assert(sizeof(Struct_1412c00e0_a1) == 0x28, "Struct_1412c00e0_a1 layout")
 namespace {
 // Struct_1412c00e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c00e0_a2 {
-    void* unk00;                        // 00
+    void* limit;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0xC];
-    void* unk28;  // 28
+    void* label;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* description;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412c00e0_a2) == 0x40, "Struct_1412c00e0_a2 layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1412c00e0_a2) == 0x40, "Struct_1412c00e0_a2 layout")
 namespace {
 // Struct_1412c00e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c00e0_a3 {
-    void* unk00;                        // 00
+    void* limit;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
@@ -62,18 +62,18 @@ extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* owner /* src: GUESS 
     void* items[2];
     unsigned v19[4];
     BSPlatform_ContentQueryParams_Reset((char*)a3);
-    void* limit = query->unk00;
+    void* limit = query->limit;
     if (!limit) limit = (void*)1;
-    a3->unk00 = limit;
+    a3->limit = limit;
     a3->unk08 = query->unk08;
     a3->unk10 = query->unk10;
     a3->unk14 = query->unk14;
     a3->unk18 = query->unk18;
     const char* label = str_Empty_19;
-    if (query->unk28) label = (const char*)query->unk28;
+    if (query->label) label = (const char*)query->label;
     BSString_Set_0d710((BSStr*)&a3->unk28, label, 0);
     const char* description = str_Empty_19;
-    if (query->unk38) description = (const char*)query->unk38;
+    if (query->description) description = (const char*)query->description;
     BSString_Set_0d710((BSStr*)&a3->unk38, description, 0);
     BSTArrayHeapAllocator_ctor((char*)items);
     BSTArrayBase_ctor((char*)v19);

@@ -64,7 +64,7 @@ namespace {
 // Struct_14110ac40_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110ac40_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long startTime;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -115,7 +115,7 @@ namespace {
 struct Struct_14110ac40_t {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* endRec;                        // 20  src: GUESS (low)
     Struct_14110ac40_t_unk28* unk28;    // 28
     Struct_14110ac40_t_unk30* unk30;    // 30
 };
@@ -135,7 +135,7 @@ static_assert(sizeof(Struct_14110ac40_v20) == 0x20, "Struct_14110ac40_v20 layout
 namespace {
 // Struct_14110ac40_v23: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110ac40_v23 {
-    void* unk00;  // 00
+    void* endRec;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];
     unsigned short unk28;  // 28
     unsigned char _pad_2A[0x6];
@@ -147,7 +147,7 @@ namespace {
 // Struct_14110ac40_v27: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110ac40_v27 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long stopTime;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -174,13 +174,13 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
 
     if (o->unkB0 > 0) {
         Struct_14110ac40_Value* Value = (Struct_14110ac40_Value*)TlsGetValue(hkMonitorStream_m_instance);
-        unsigned long long startTime = Value->unk08;
+        unsigned long long startTime = Value->startTime;
         if (startTime < Value->unk18) {
             Struct_14110ac40_p* p = (Struct_14110ac40_p*)startTime;
             p->unk00 = str_LtIntegrate;
             p->unk10 = str_StConstraintCallbacks;
             p->unk08 = __rdtsc();
-            Value->unk08 = startTime + 0x18;
+            Value->startTime = startTime + 0x18;
         }
         int cnt = 0;
         if (o->unkB0 > 0) {
@@ -196,13 +196,13 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
                 q[9] = t->unk30->unk30;
                 if ((*(unsigned char*)&conRec->unk22 & 9) != 0) {
                     Struct_14110ac40_v20* chainEnd = (Struct_14110ac40_v20*)((char**)conRec)[3];
-                    char* ii = (char*)t->unk20;
+                    char* ii = (char*)t->endRec;
                     for (; chainEnd->unk00 >= 0x1A; chainEnd = (Struct_14110ac40_v20*)chainEnd->unk18);
                     hkSimpleContactConstraintData_fireCallbacks(t->unk18, loc, chainEnd, 2);
-                    Struct_14110ac40_v22* endRec = (Struct_14110ac40_v22*)t->unk20;
+                    Struct_14110ac40_v22* endRec = (Struct_14110ac40_v22*)t->endRec;
                     if (ii != (char*)endRec) {
                         Struct_14110ac40_v23* slotRec = (Struct_14110ac40_v23*)((Struct_14110ac40_unkA8*)((char*)o->unkA8 + off))->unk08;
-                        slotRec->unk00 = endRec;
+                        slotRec->endRec = endRec;
                         slotRec->unk28 = endRec->unk10;
                     }
                 }
@@ -222,12 +222,12 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
         o->unkA8 = 0;
         o->unkB0 = 0;
         Struct_14110ac40_v27* stopRec = (Struct_14110ac40_v27*)TlsGetValue(hkMonitorStream_m_instance);
-        unsigned long long stopTime = stopRec->unk08;
+        unsigned long long stopTime = stopRec->stopTime;
         if (stopTime < stopRec->unk18) {
             Struct_14110ac40_p2* markRec = (Struct_14110ac40_p2*)stopTime;
             markRec->unk00 = str_lt;
             markRec->unk08 = __rdtsc();
-            stopRec->unk08 = stopTime + 0x10;
+            stopRec->stopTime = stopTime + 0x10;
         }
     }
     return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, jobIn, jobIn, 0);

@@ -16,7 +16,7 @@ namespace {
 // Struct_1412fd640_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fd640_a1 {
     unsigned char _pad_0[0xB7B8];
-    int unkB7B8;  // B7B8
+    int timeoutMs;  // B7B8  src: GUESS (low)
     unsigned char _pad_B7BC[0x4];
     unsigned char unkB7C0[0x8];  // B7C0  src: SHAPE (embedded object: address only)
 };
@@ -50,7 +50,7 @@ extern "C" bool sub_1412fd640(Struct_1412fd640_a1* self /* src: GUESS (medium) *
         }
         if ((*(bool (**)(void*))(*(char**)waiter + 0x30))(waiter))
             break;
-        int64_t timeoutMs = self->unkB7B8;
+        int64_t timeoutMs = self->timeoutMs;
         xtime wakeTime;
         if (timeoutMs > 0) {
             volatile int64_t ticks = crt_Xtime_get_ticks();

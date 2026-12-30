@@ -13,7 +13,7 @@ namespace {
 // Struct_1415f8750_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f8750_entry {
     unsigned char _pad_0[0xA0];
-    Struct_1415f8750_entryData* unkA0;  // A0
+    Struct_1415f8750_entryData* entryData;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f8750_entry) == 0xA8, "Struct_1415f8750_entry layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1415f8750_entryData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f8750_entryData {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* targetName;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x50];
     unsigned char unkD8;  // D8
     unsigned char _pad_D9[0x7];
@@ -86,9 +86,9 @@ extern "C" void sub_1415f8750(LoadOrder* self /* src: GUESS (medium) */, Struct_
             const char* targetName /* src: GUESS (medium) */ = str_Empty_19;
             char* srcName /* src: GUESS (medium) */ = (char*)src->unk80;
             Struct_1415f8750_entry* entry /* src: GUESS (medium) */ = (Struct_1415f8750_entry*)((char**)list->entries.data)[index];
-            Struct_1415f8750_entryData* entryData /* src: GUESS (medium) */ = entry->unkA0;
-            if (entryData->unk80)
-                targetName = entryData->unk80;
+            Struct_1415f8750_entryData* entryData /* src: GUESS (medium) */ = entry->entryData;
+            if (entryData->targetName)
+                targetName = entryData->targetName;
             const char* cmpName /* src: GUESS (medium) */ = str_Empty_19;
             if (srcName)
                 cmpName = (const char*)src->unk80;
@@ -101,7 +101,7 @@ extern "C" void sub_1415f8750(LoadOrder* self /* src: GUESS (medium) */, Struct_
         {
             // Matched entry: copy the flag byte, then update its flags via the entry's handler.
             Struct_1415f8750_entry* entry /* src: GUESS (medium) */ = (Struct_1415f8750_entry*)((char**)list->entries.data)[index];
-            Struct_1415f8750_entryData* entryData /* src: GUESS (medium) */ = entry->unkA0;
+            Struct_1415f8750_entryData* entryData /* src: GUESS (medium) */ = entry->entryData;
             entryData->unkD8 = src->unkD8;
             unsigned long long flags /* src: GUESS (medium) */ = src->unkE1;
             Struct_1415f8750_entry2* entry2 /* src: GUESS (medium) */ = (Struct_1415f8750_entry2*)((char**)list->entries.data)[index];

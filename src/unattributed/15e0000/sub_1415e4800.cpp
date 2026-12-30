@@ -7,10 +7,10 @@ struct Struct_1415e4800_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x38];          // 08
-    void* unk40;                        // 40
+    void* ownedObj;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* nextEntry;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e4800_entry) == 0x60, "Struct_1415e4800_entry layout");
 }
@@ -34,13 +34,13 @@ extern "C" __int64 sub_1415e4800(unsigned* id /* src: GUESS (low) */) {
         Struct_1415e4800_entry* prevEntry = 0;  // src: GUESS (medium) (predecessor in chain)
         while ((unsigned int*)entry->unk50 != id) {
             prevEntry = entry;
-            entry = (Struct_1415e4800_entry*)entry->unk58;
+            entry = (Struct_1415e4800_entry*)entry->nextEntry;
             if (!entry) return count;
         }
         if (prevEntry) {
-            prevEntry->unk58 = entry->unk58;
+            prevEntry->nextEntry = entry->nextEntry;
         } else {
-            char* nextEntry = (char*)entry->unk58;  // src: GUESS (medium) (next entry in chain)
+            char* nextEntry = (char*)entry->nextEntry;  // src: GUESS (medium) (next entry in chain)
             if (nextEntry) {
                 table[tableIdx] = nextEntry;
             } else if (count == 1) {
@@ -51,12 +51,12 @@ extern "C" __int64 sub_1415e4800(unsigned* id /* src: GUESS (low) */) {
                 --g_TESFileContainer_KillAll_BSTArrayBase;
             }
         }
-        entry->unk58 = 0;
-        char* ownedObj = (char*)entry->unk40;  // src: GUESS (low) (owned sub-object)
+        entry->nextEntry = 0;
+        char* ownedObj = (char*)entry->ownedObj;  // src: GUESS (low) (owned sub-object)
         if (ownedObj) {
             bool freeFlag = ownedObj != (char*)&entry->unk08;  // src: GUESS (low) (whether object is embedded in entry)
             (*(void (**)(void*, bool))(*(char**)ownedObj + 0x20))(ownedObj, freeFlag);
-            entry->unk40 = 0;
+            entry->ownedObj = 0;
         }
         return ((__int64 (*)(void*, unsigned))operator_delete_sized)(entry, 0x60);
     }

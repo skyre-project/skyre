@@ -54,8 +54,8 @@ static_assert(sizeof(Struct_140df9bd0_v14) == 0x10, "Struct_140df9bd0_v14 layout
 namespace {
 // Struct_140df9bd0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df9bd0_a2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* name;                        // 00  src: GUESS (low)
+    unsigned int flags;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140df9bd0_a2) == 0x10, "Struct_140df9bd0_a2 layout");
@@ -112,10 +112,10 @@ extern "C" void GString_CompareNoCase();  // 140cfe2f0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140df9bd0(void* self, Struct_140df9bd0_a2* key /* src: GUESS (medium) */) {
     if (!*(void**)self) return 0;
-    const char* name = (const char*)key->unk00;
+    const char* name = (const char*)key->name;
     unsigned long long len = 0xFFFFFFFFFFFFFFFFull;
     do { ++len; } while (name[len]);
-    unsigned int flags = key->unk08;
+    unsigned int flags = key->flags;
     unsigned long long idx = ((Struct_140df9bd0_self*)(*(char**)self))->unk08 &
                              (GString_BernsteinHashFunctionCIS(name, len, 0x1505) ^ (flags & 3));
     long long unk00 = idx;

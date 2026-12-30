@@ -13,7 +13,7 @@ namespace {
 struct Struct_141562af0_node {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    int unk10;                          // 10
+    int nodeValue;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141562af0_node) == 0x18, "Struct_141562af0_node layout");
@@ -48,7 +48,7 @@ extern "C" unsigned int sub_141562af0(Struct_141562af0* list /* src: GUESS (low)
     if (node) {
         node->unk00 = 0;
         node->unk08 = payload;
-        node->unk10 = nodeValue;
+        node->nodeValue = nodeValue;
         newNode = node;
     } else {
         newNode = nullptr;

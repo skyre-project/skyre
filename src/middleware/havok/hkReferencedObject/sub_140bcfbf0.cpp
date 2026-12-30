@@ -13,7 +13,7 @@ struct Struct_140bcfbf0_a2 {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int nameCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bcfbf0_a2) == 0x20, "Struct_140bcfbf0_a2 layout");
@@ -25,7 +25,7 @@ struct Struct_140bcfbf0_v13 {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcfbf0_v13) == 0x18, "Struct_140bcfbf0_v13 layout");
 }
@@ -57,7 +57,7 @@ extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfb
     unsigned char result = 0;
     if (self->projectDBData) {
         unsigned long long currentClipName = clipName;
-        unsigned unk18 = eventNames->unk18;
+        unsigned unk18 = eventNames->nameCount;
         // ONE BSScrapArray (retail rsp0-0x60): {ScrapHeap, data} v19 +0, capacity v20 +0x10, size v21 +0x18 (retail
         // passes array+0x18 to 0970/09f0/0a20; sub_140bdfd10 gets &v19 and reads the size there). They were three
         // separate locals.
@@ -95,7 +95,7 @@ extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfb
         BSTArrayBase_InitialReserve(reloadedSize, (void***)arrayFunctor, unk18, 4);
         arrayFunctor[0] = (unsigned long long)BSTArrayBase_IAllocatorFunctor_vftable;
         nameIndex = 0;
-        nameCount = eventNames->unk18;
+        nameCount = eventNames->nameCount;
         if (nameCount) {
             do {
                 eventName = &((unsigned long long*)eventNames->unk08)[nameIndex];
@@ -104,9 +104,9 @@ extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfb
                 unkC8 = (unsigned long long)projectData->unkC8;
                 if (unkC8) {
                     unkAC = &((Struct_140bcfbf0_v13*)unkC8)[(hashValue & (unsigned)(projectData->unkAC - 1))];
-                    if (unkAC->unk10) {
+                    if (unkAC->next) {
                         while (unkAC->unk00 != *eventName) {
-                            unkAC = (Struct_140bcfbf0_v13*)unkAC->unk10;
+                            unkAC = (Struct_140bcfbf0_v13*)unkAC->next;
                             if ((unsigned long long)unkAC == (unsigned long long)projectData->unkB8)
                                 goto LABEL_10;
                         }
@@ -121,7 +121,7 @@ extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfb
                 }
             LABEL_10:
                 nameIndex = (unsigned)(nameIndex + 1);
-                nameCount = eventNames->unk18;
+                nameCount = eventNames->nameCount;
             } while ((unsigned)nameIndex < nameCount);
             result = 0;
             currentClipName = saved;

@@ -9,7 +9,7 @@ struct Struct_140300390_parent {
     unsigned char _pad_0[0x1A];
     unsigned char unk1A;  // 1A
     unsigned char _pad_1B[0xC5];
-    int unkE0;  // E0
+    int thresholdValue;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140300390_parent) == 0xE4, "Struct_140300390_parent layout");
 }
@@ -35,7 +35,7 @@ extern "C" void sub_140300390(Struct_140300390_self* self /* src: GUESS (high) *
     if (parent) {
         char* subObject = (char*)&self->unk70;  // src: GUESS (medium) sub-object at +0x70
         ExtraTimeLeft* extra = (ExtraTimeLeft*)BaseExtraList_GetExtraByType(subObject, 0x27);  // src: GUESS (low)
-        float thresholdValue = parent->unkE0;  // src: GUESS (medium) parent value compared against new value
+        float thresholdValue = parent->thresholdValue;  // src: GUESS (medium) parent value compared against new value
         if (extra) {
             if (value == thresholdValue)
                 ExtraDataList_RemoveExtra(subObject, extra, true);

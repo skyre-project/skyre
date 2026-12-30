@@ -6,7 +6,7 @@ namespace {
 struct Struct_140e87270_out {
     unsigned char _pad_0[0x2];
     short unk02;                        // 02
-    unsigned int unk04;                 // 04
+    unsigned int packedValue;                 // 04  src: GUESS (low)
     unsigned int unk08;                 // 08
 };
 static_assert(sizeof(Struct_140e87270_out) == 0xC, "Struct_140e87270_out layout");
@@ -15,5 +15,5 @@ extern "C" void sub_140e87270(void* unusedArg /* src: GUESS (low) */, Struct_140
     out->unk08 = 0;
     *(short*)out = (short)(int)x;
     out->unk02 = (short)(int)value1;
-    out->unk04 = packedValue;
+    out->packedValue = packedValue;
 }

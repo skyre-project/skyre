@@ -24,7 +24,7 @@ struct Struct_140d70e00_a1 {
     unsigned long long unk18;           // 18
     void* unk20;                        // 20
     unsigned char _pad_28[0x18];
-    unsigned long long unk40;           // 40
+    unsigned long long count;           // 40  src: GUESS (low)
     void* unk48;                        // 48
     unsigned char _pad_50[0x10];
     unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
@@ -92,7 +92,7 @@ extern "C" void sub_140d70e00(Struct_140d70e00_a1* queue /* src: GUESS (medium) 
         handler.ctx = (*(uint64_t (**)(void*))(*(uintptr_t*)obj + 0x18))(obj);
     }
 
-    uint64_t count = queue->unk40;
+    uint64_t count = queue->count;
     bool advanceHead = true;
     uint64_t idx = queue->unk0C;
     queue->unk18 = ~0ULL;

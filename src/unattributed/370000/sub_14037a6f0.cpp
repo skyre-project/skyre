@@ -20,7 +20,7 @@ namespace {
 // Struct_14037a6f0_actorData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14037a6f0_actorData {
     unsigned char _pad_0[0x1FC];
-    float unk1FC;  // 1FC
+    float preprocessedValue;  // 1FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14037a6f0_actorData) == 0x200, "Struct_14037a6f0_actorData layout");
 }
@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_14037a6f0_flagEntry) == 0x18, "Struct_14037a6f0_flag
 namespace {
 // Struct_14037a6f0_settingNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14037a6f0_settingNode {
-    unsigned long long unk00;           // 00
+    unsigned long long setting;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_14037a6f0_settingNode) == 0x10, "Struct_14037a6f0_settingNode layout");
@@ -78,9 +78,9 @@ extern "C" char sub_14037a6f0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 if (settingNode) {
                     do {
                         nextNode = (unsigned long long**)&settingNode->unk08;
-                        if (!settingNode->unk08 && !settingNode->unk00)
+                        if (!settingNode->unk08 && !settingNode->setting)
                             break;
-                        setting = (Struct_14037a6f0_flagEntry*)settingNode->unk00;
+                        setting = (Struct_14037a6f0_flagEntry*)settingNode->setting;
                         if (!_stricmp((const char*)setting->unk10, "bUseFaceGenPreprocessedHeads:General")) {
                             flagEntry = setting;
                             if (!setting)
@@ -96,7 +96,7 @@ extern "C" char sub_14037a6f0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 // Force the flag off while the reset runs, then restore it.
                 if (flagEntry)
                     flagEntry->unk08 = 0;
-                npcData->unk1FC = preprocessedValue;
+                npcData->preprocessedValue = preprocessedValue;
                 Actor_DoReset3D(actor, true);
                 if (flagEntry)
                     flagEntry->unk08 = savedFlag;

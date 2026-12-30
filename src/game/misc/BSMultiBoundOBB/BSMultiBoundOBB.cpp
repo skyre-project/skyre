@@ -60,7 +60,7 @@ namespace {
 struct Struct_140fd0410_planes {
     unsigned char _pad_0[0x2];
     unsigned char unk02[0x5E];          // 02  src: SHAPE (embedded object: address only)
-    int unk60;                          // 60
+    int mask;                          // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd0410_planes) == 0x64, "Struct_140fd0410_planes layout");
 }
@@ -453,7 +453,7 @@ char BSMultiBoundOBB::CompletelyWithinFrustum_140fd0410(void* frustum /* src: GU
     memset(corners, 0, sizeof(corners));
     this->GetVertices(corners);
     for (int plane = 0; plane < 6; ++plane) {  // src: GUESS (medium) plane index
-        long mask = planes->unk60;  // src: GUESS (medium) active-plane bitmask
+        long mask = planes->mask;  // src: GUESS (medium) active-plane bitmask
         if (!_bittest(&mask, plane))
             continue;
         float* planeEq = (float*)((Struct_140fd0410_planes_el*)planes)[plane].unk00;  // src: GUESS (medium) plane equation block

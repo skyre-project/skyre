@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140891df0_otherRef) == 0x10, "Struct_140891df0_other
 namespace {
 // Struct_140891df0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140891df0_self {
-    void* unk00;                        // 00
+    void* otherRef;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     unsigned char _pad_10[0x18];
     unsigned char unk28[0x1];  // 28 only its address is used: extent unknown
@@ -34,7 +34,7 @@ extern "C" void sub_140891df0(Struct_140891df0_self* self /* src: GUESS (high) *
         if (prevCount == 1)
             refObj->DeleteThis();  // last reference: destroy via slot 1
     }
-    Struct_140891df0_otherRef* otherRef = (Struct_140891df0_otherRef*)self->unk00;  // src: GUESS (medium)
+    Struct_140891df0_otherRef* otherRef = (Struct_140891df0_otherRef*)self->otherRef;  // src: GUESS (medium)
     if (otherRef) {
         long prevCount = _InterlockedExchangeAdd((volatile long*)&otherRef->unk08, -1);  // src: GUESS (high)
         if (prevCount == 1)

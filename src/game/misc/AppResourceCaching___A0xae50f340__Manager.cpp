@@ -24,8 +24,8 @@ namespace {
 // Struct_14063d780_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063d780_bucket {
     unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int lastDirPriority;                 // 04  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063d780_bucket) == 0x10, "Struct_14063d780_bucket layout");
 }
@@ -93,15 +93,15 @@ BSEventNotifyControl AppResourceCaching___A0xae50f340__Manager::ProcessEvent(Str
         char* bucketTable = (char*)this->directoryMapEntries;  // src: GUESS (medium)
         if (bucketTable) {
             Struct_14063d780_bucket* bucket = (Struct_14063d780_bucket*)(bucketTable + 0x10ULL * (hash & (this->directoryMapCapacity - 1)));  // src: GUESS (medium)
-            if (bucket->unk08) {
+            if (bucket->next) {
                 while (bucket->unk00 != hash) {
-                    bucket = (Struct_14063d780_bucket*)bucket->unk08;
+                    bucket = (Struct_14063d780_bucket*)bucket->next;
                     if ((char*)bucket == (char*)this->directoryMapSentinel) {
                         this->isElement = 0;
                         goto LABEL_10;
                     }
                 }
-                this->lastDirPriority = bucket->unk04;
+                this->lastDirPriority = bucket->lastDirPriority;
                 foundEntry = 1;
             }
         }

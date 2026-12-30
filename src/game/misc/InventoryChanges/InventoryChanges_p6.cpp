@@ -31,8 +31,8 @@ static_assert(sizeof(Struct_14023d080_cEntry) == 0x10, "Struct_14023d080_cEntry 
 namespace {
 // Struct_14023d080_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14023d080_curNode {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long foundEntry;                    // 00  src: GUESS (low)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023d080_curNode) == 0x10, "Struct_14023d080_curNode layout");
 }
@@ -274,15 +274,15 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
 
         if (node) {
             while (searching) {
-                if (node->unk00 && *(void**)node->unk00 == targetForm)
+                if (node->foundEntry && *(void**)node->foundEntry == targetForm)
                     searching = false;
                 else
-                    node = (Struct_14023d080_curNode*)node->unk08;
+                    node = (Struct_14023d080_curNode*)node->next;
                 if (!node)
                     break;
             }
             if (node)
-                foundEntry = (InvEntry*)node->unk00;
+                foundEntry = (InvEntry*)node->foundEntry;
         }
 
         if (foundEntry) {
@@ -449,8 +449,8 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
         }
     }
 
-    for (Struct_14023d080_curNode* curNode = (Struct_14023d080_curNode*)srcChanges->unk00; curNode; curNode = (Struct_14023d080_curNode*)curNode->unk08) {
-        if (!curNode->unk00)
+    for (Struct_14023d080_curNode* curNode = (Struct_14023d080_curNode*)srcChanges->unk00; curNode; curNode = (Struct_14023d080_curNode*)curNode->next) {
+        if (!curNode->foundEntry)
             break;
 
         InvEntry* newEntry = new InvEntry();
@@ -458,7 +458,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
             newEntry->list = new ListNode();
         }
 
-        InvEntry* srcEntry = (InvEntry*)curNode->unk00;
+        InvEntry* srcEntry = (InvEntry*)curNode->foundEntry;
         if (!srcEntry || srcEntry->countDelta <= 0) {
             destroy_entry(newEntry);
             continue;

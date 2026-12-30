@@ -19,7 +19,7 @@ namespace {
 // Struct_140911ac0_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140911ac0_args {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long argList;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned long long unk28;  // 28
 };
@@ -271,7 +271,7 @@ struct RefRelease {
 void ContainerMenu::ZoomItemModel() {
     SKD_FN(140911ac0);
     Struct_140911ac0_args* args /* src: GUESS (low) */ = (Struct_140911ac0_args*)this;
-    Struct_140911ac0_argList* argList = (Struct_140911ac0_argList*)args->unk18;  // src: GUESS (low)
+    Struct_140911ac0_argList* argList = (Struct_140911ac0_argList*)args->argList;  // src: GUESS (low)
     double direction = *reinterpret_cast<double*>((uintptr_t)args->unk28 + 0x10);  // src: GUESS (medium)
     GFxValue val(direction);  // src: GUESS (medium)
 

@@ -29,7 +29,7 @@ struct Struct_14030e960_self {
     unsigned char _pad_0[0x64];
     unsigned int unk64;  // 64
     unsigned char _pad_68[0x18];
-    long long unk80;  // 80
+    long long table;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14030e960_self) == 0x88, "Struct_14030e960_self layout");
 }
@@ -51,13 +51,13 @@ extern "C" long long sub_14030e960(Struct_14030e960_self* self /* src: GUESS (hi
     long long result = 0;  // src: GUESS (medium)
     Struct_14030e960_entry_2* entry = 0;  // src: GUESS (medium)
     unsigned long long entryEnd = 0;  // src: GUESS (medium)
-    Struct_14030e960_entry* table = (Struct_14030e960_entry*)self->unk80;  // src: GUESS (medium)
+    Struct_14030e960_entry* table = (Struct_14030e960_entry*)self->table;  // src: GUESS (medium)
     int hasEntry = 1;  // src: GUESS (low)
     unsigned long long scanEnd;  // src: GUESS (medium)
     if (table) {
         entryEnd = (unsigned long long)table + 0x18ULL * self->unk64;
         unsigned char foundValid = 0;  // src: GUESS (medium)
-        entry = (Struct_14030e960_entry_2*)self->unk80;
+        entry = (Struct_14030e960_entry_2*)self->table;
         do {
             if ((unsigned long long)entry >= entryEnd)
                 break;

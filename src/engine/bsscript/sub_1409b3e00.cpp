@@ -21,9 +21,9 @@ struct Struct_1409b3e00_bucketBase {
     unsigned char unk50[0x4];           // 50  src: SHAPE (embedded object: address only)
     unsigned int unk54;                 // 54
     unsigned char _pad_58[0x8];
-    void* unk60;  // 60
+    void* sentinel;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x8];
-    void* unk70;  // 70
+    void* table;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b3e00_bucketBase) == 0x78, "Struct_1409b3e00_bucketBase layout");
 }
@@ -177,11 +177,11 @@ extern "C" void sub_1409b3e00(clib::SkyrimScript__FragmentSystem* map /* src: GU
     unsigned int hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
 
-    BucketEntry* table = (BucketEntry*)bucketBase->unk70;
+    BucketEntry* table = (BucketEntry*)bucketBase->table;
     if (table) {
         unsigned int mask = bucketBase->unk54 - 1;
         BucketEntry* entry = &table[hash & mask];
-        BucketEntry* sentinel = (BucketEntry*)bucketBase->unk60;
+        BucketEntry* sentinel = (BucketEntry*)bucketBase->sentinel;
         for (bool empty = (entry->next == nullptr); !empty; empty = (entry == sentinel)) {
             if (entry->key == key) {
                 MainItem* found = entry->val;

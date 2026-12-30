@@ -767,9 +767,9 @@ namespace {
 // Struct_140657930_ringBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140657930_ringBuf {
     unsigned char _pad_0[0x1808];
-    int unk1808;                        // 1808
+    int readIndex;                        // 1808  src: GUESS (low)
     int unk180C;                        // 180C
-    int unk1810;                        // 1810
+    int writeIndex;                        // 1810  src: GUESS (low)
     unsigned char _pad_1814[0x4];
 };
 static_assert(sizeof(Struct_140657930_ringBuf) == 0x1818, "Struct_140657930_ringBuf layout");
@@ -2027,8 +2027,8 @@ void Main::DrawWorld_UpdateWater() {
     lightNode->disableLightUpdate = savedLightUpdate;
 
     Struct_140657930_ringBuf* queue = (Struct_140657930_ringBuf*)BGSAutoWater_pInstance;  // src: GUESS (medium)
-    uint32_t writeIndex = queue->unk1810;  // src: GUESS (low)
-    uint32_t readIndex = queue->unk1808;  // src: GUESS (low)
+    uint32_t writeIndex = queue->writeIndex;  // src: GUESS (low)
+    uint32_t readIndex = queue->readIndex;  // src: GUESS (low)
     uint32_t readLow = (uint8_t)readIndex;  // src: GUESS (low)
     uint32_t writeLow = (uint8_t)writeIndex;  // src: GUESS (low)
     int pendingSigned = writeLow - readLow + 0x100;  // src: GUESS (low)
@@ -2041,15 +2041,15 @@ void Main::DrawWorld_UpdateWater() {
     size_t remaining = (uint32_t)pendingSigned;  // src: GUESS (low)
     do {
         Struct_140657930_ringBuf* ringBuf = (Struct_140657930_ringBuf*)BGSAutoWater_pInstance;  // src: GUESS (low)
-        int32_t slot = ringBuf->unk1808;  // src: GUESS (low)
+        int32_t slot = ringBuf->readIndex;  // src: GUESS (low)
         uint32_t* item;  // src: GUESS (medium)
-        if (slot == ringBuf->unk1810) {
+        if (slot == ringBuf->writeIndex) {
         empty_queue:
             item = nullptr;
         } else {
-            while (slot != _InterlockedCompareExchange((volatile long*)&ringBuf->unk1808, slot + 1, slot)) {
-                slot = ringBuf->unk1808;
-                if (slot == ringBuf->unk1810)
+            while (slot != _InterlockedCompareExchange((volatile long*)&ringBuf->readIndex, slot + 1, slot)) {
+                slot = ringBuf->readIndex;
+                if (slot == ringBuf->writeIndex)
                     goto empty_queue;
             }
             item = *(uint32_t**)&((Struct_140657930_ringBuf_a*)ringBuf)->unk1008[(uint8_t)slot];
@@ -2057,7 +2057,7 @@ void Main::DrawWorld_UpdateWater() {
             for (int32_t cursor = ringBuf->unk180C;  // src: GUESS (low)
                  *(uint64_t*)&((Struct_140657930_ringBuf_a*)ringBuf)->unk1008[(uint8_t)ringBuf->unk180C] == 0;
                  cursor = ringBuf->unk180C) {
-                if (ringBuf->unk180C == ringBuf->unk1808)
+                if (ringBuf->unk180C == ringBuf->readIndex)
                     break;
                 if (cursor != _InterlockedCompareExchange((volatile long*)&ringBuf->unk180C, cursor + 1, cursor))
                     break;

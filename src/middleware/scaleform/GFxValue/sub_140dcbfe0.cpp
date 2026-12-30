@@ -33,7 +33,7 @@ namespace {
 // Struct_140dcbfe0_curTbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcbfe0_curTbl {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long mask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dcbfe0_curTbl) == 0x10, "Struct_140dcbfe0_curTbl layout");
 }
@@ -51,10 +51,10 @@ namespace {
 // Struct_140dcbfe0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcbfe0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* prev;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int pPrev;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140dcbfe0_node) == 0x20, "Struct_140dcbfe0_node layout");
@@ -64,7 +64,7 @@ namespace {
 // Struct_140dcbfe0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcbfe0_table {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long mask;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140dcbfe0_table) == 0x18, "Struct_140dcbfe0_table layout");
@@ -82,7 +82,7 @@ extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRef
     __m128i it;
 
     if (table) {
-        uint64_t mask = table->unk08;
+        uint64_t mask = table->mask;
         uint64_t idx = 0;
         int64_t* pEntry = (int64_t*)&table->unk10;
         do {
@@ -116,17 +116,17 @@ extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRef
         } else {
             uint32_t newRc = rc;
             if ((int32_t)rc < 0 && (rc & 0x8000000) == 0) {
-                uint32_t slot = node->unk18;
+                uint32_t slot = node->pPrev;
                 if ((uint64_t)(slot + 1) == prcc->unk10) {
                     GArrayPagedBase_GRefCountBaseGC_323_Resize(&prcc->unk10, slot);
                 } else {
                     uint64_t* page = ((uint64_t**)prcc->unk28)[((uint64_t)slot >> 10)];
                     page[slot & 0x3FF] = (prcc->unk30 * 2) | 1;
-                    prcc->unk30 = node->unk18;
+                    prcc->unk30 = node->pPrev;
                 }
                 newRc = node->unk10 & 0x7FFFFFFF;
                 if ((newRc & 0x8000000) == 0) {
-                    node->unk18 = 0xFFFFFFFF;
+                    node->pPrev = 0xFFFFFFFF;
                 }
             }
             newRc |= 0x4000000;
@@ -134,8 +134,8 @@ extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRef
             if ((newRc & 0x8000000) == 0) {
                 GRefCountBaseGC_323* head = prcc->pLastPtr;
                 GRefCountBaseGC_323* prev = (GRefCountBaseGC_323*)(char*)head->pNext;
-                *(uint64_t*)&node->unk18 = (unsigned long long)prev->pPrev;
-                node->unk08 = (char*)prev;
+                *(uint64_t*)&node->pPrev = (unsigned long long)prev->pPrev;
+                node->prev = (char*)prev;
                 head = prcc->pLastPtr;
                 prev = (GRefCountBaseGC_323*)(char*)head->pNext;
                 *(char**)(unsigned long long*)&prev->pPrev = (char*)node;
@@ -147,7 +147,7 @@ extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRef
         }
 
         Struct_140dcbfe0_curTbl* curTbl = (Struct_140dcbfe0_curTbl*)*iterTable;
-        uint64_t mask = curTbl->unk08;
+        uint64_t mask = curTbl->mask;
         if (idx <= (int64_t)mask && (uint64_t)(++idx) <= mask) {
             int64_t* pEntry = (int64_t*)&((Struct_140dcbfe0_curTbl_el*)curTbl)[idx].unk10[0];
             do {

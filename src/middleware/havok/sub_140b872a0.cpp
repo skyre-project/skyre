@@ -11,7 +11,7 @@ namespace {
 // Struct_140b872a0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b872a0_v6 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -44,7 +44,7 @@ namespace {
 // Struct_140b872a0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b872a0_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -66,18 +66,18 @@ extern "C" void* sub_140b872a0(hkpDynamicsContactMgr* manager, hkpConstraintOwne
         if ((unsigned long long)unk08 < Value->unk18) {
             unk08->unk00 = str_TtClrSurfVel;
             unsigned long long timeStamp = __rdtsc();
-            unk08->unk08 = timeStamp;
+            unk08->timeStamp = timeStamp;
             Value->unk08 = (unsigned long long)&unk08->unk10;
         }
         hkpWorldConstraintUtil_removeAndDeleteModifier(instance, constraintOwner, 0x1D);
         result = (Struct_140b872a0_result*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b872a0_result* savedResult = result;
-        Struct_140b872a0_v9* monitorEntry = (Struct_140b872a0_v9*)result->unk08;
+        Struct_140b872a0_v9* monitorEntry = (Struct_140b872a0_v9*)result->monitorEntry;
         if ((unsigned long long)monitorEntry < result->unk18) {
             monitorEntry->unk00 = str_Et;
             result = (Struct_140b872a0_result*)__rdtsc();
             monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
-            savedResult->unk08 = (unsigned long long)&monitorEntry->unk10;
+            savedResult->monitorEntry = (unsigned long long)&monitorEntry->unk10;
         }
     }
     return result;

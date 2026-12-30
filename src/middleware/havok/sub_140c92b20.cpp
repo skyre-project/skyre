@@ -32,10 +32,10 @@ namespace {
 // Struct_140c92b20_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c92b20_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* listener;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* xfA;                        // 28  src: GUESS (low)
+    void* xfB;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c92b20_a1) == 0x38, "Struct_140c92b20_a1 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140c92b20_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c92b20_a3 {
     unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char idB;                // 01  src: GUESS (medium)
     unsigned short unk02;               // 02
     unsigned char _pad_4[0x4];
 };
@@ -78,7 +78,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
         uint8_t c0 = fcp->unk00;
         int64_t idx = lastIdx;
         do {
-            if (featureBytes[idx * 4] == c0 && featureBytes[idx * 4 + 1] == fcp->unk01) {
+            if (featureBytes[idx * 4] == c0 && featureBytes[idx * 4 + 1] == fcp->idB) {
                 return;
             }
             --idx;
@@ -88,7 +88,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
     ContactQuery q;
     float tmpDist;
     q.idA = fcp->unk00;
-    q.idB = fcp->unk01;
+    q.idB = fcp->idB;
     q.negSign = 0.0f;
     q.ptA = _mm_setzero_ps();
     q.ptB = _mm_setzero_ps();
@@ -110,12 +110,12 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
         const __m128* xf;
         __m128 x, y, z;
         if (code <= 2) {
-            xf = (const __m128*)boxPair->unk30;
+            xf = (const __m128*)boxPair->xfB;
             y = _mm_shuffle_ps(ptB, ptB, 0x55);
             x = _mm_shuffle_ps(ptB, ptB, 0x00);
             z = _mm_shuffle_ps(ptB, ptB, 0xAA);
         } else {
-            xf = (const __m128*)boxPair->unk28;
+            xf = (const __m128*)boxPair->xfA;
             y = _mm_shuffle_ps(ptA, ptA, 0x55);
             x = _mm_shuffle_ps(ptA, ptA, 0x00);
             z = _mm_shuffle_ps(ptA, ptA, 0xAA);
@@ -165,7 +165,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
     if (q.idA <= 2) {
         uint32_t c = fcp->unk00;
         ((int32_t*)&out[2])[0] = fcp->unk02;
-        const __m128* xfB = (const __m128*)boxPair->unk30;
+        const __m128* xfB = (const __m128*)boxPair->xfB;
         __m128 y = _mm_shuffle_ps(ptB, ptB, 0x55);
         __m128 x = _mm_shuffle_ps(ptB, ptB, 0x00);
         __m128 z = _mm_shuffle_ps(ptB, ptB, 0xAA);
@@ -174,7 +174,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
         ns = _mm_shuffle_ps(ns, ns, 0x00);
         __m128 zw = _mm_add_ps(_mm_mul_ps(z, xfB[2]), xfB[3]);
         out[0] = _mm_add_ps(xy, zw);
-        const __m128* xfA = (const __m128*)boxPair->unk28;
+        const __m128* xfA = (const __m128*)boxPair->xfA;
         __m128 s = _mm_sub_ps(kVec4_Zero, ns);
         s = _mm_shuffle_ps(s, s, 0x00);
         out[1] = _mm_mul_ps(s, xfA[c]);
@@ -186,24 +186,24 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
         if (q.idA <= 6) {
             int c = (int)fcp->unk00 - 4;
             ((int32_t*)&out[2])[0] = w;
-            const __m128* xfA = (const __m128*)boxPair->unk28;
+            const __m128* xfA = (const __m128*)boxPair->xfA;
             __m128 xy = _mm_add_ps(_mm_mul_ps(y, xfA[1]), _mm_mul_ps(x, xfA[0]));
             __m128 ns = _mm_load_ss(&q.negSign);
             ns = _mm_shuffle_ps(ns, ns, 0x00);
             __m128 zw = _mm_add_ps(_mm_mul_ps(z, xfA[2]), xfA[3]);
             out[0] = _mm_add_ps(xy, zw);
-            const __m128* xfB = (const __m128*)boxPair->unk30;
+            const __m128* xfB = (const __m128*)boxPair->xfB;
             __m128 s = _mm_sub_ps(kVec4_Zero, ns);
             s = _mm_shuffle_ps(s, s, 0x00);
             out[1] = _mm_mul_ps(s, xfB[c]);
         } else {
             ((int32_t*)&out[2])[0] = w;
-            const __m128* xfA = (const __m128*)boxPair->unk28;
+            const __m128* xfA = (const __m128*)boxPair->xfA;
             out[0] = _mm_add_ps(
                 _mm_add_ps(_mm_mul_ps(y, xfA[1]), _mm_mul_ps(x, xfA[0])),
                 _mm_add_ps(_mm_mul_ps(z, xfA[2]), xfA[3]));
             __m128 n = q.normal;
-            const __m128* xfA2 = (const __m128*)boxPair->unk28;
+            const __m128* xfA2 = (const __m128*)boxPair->xfA;
             __m128 ny = _mm_shuffle_ps(n, n, 0x55);
             __m128 nx = _mm_shuffle_ps(n, n, 0x00);
             __m128 nz = _mm_shuffle_ps(n, n, 0xAA);
@@ -228,7 +228,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
         }
     }
 
-    void* listener = boxPair->unk18;
+    void* listener = boxPair->listener;
     typedef uint16_t(__fastcall * VFunc)(void*, uint64_t, uint64_t, uint64_t, void*, uint64_t, __m128*);
     VFunc fn = *(VFunc*)&((Struct_140c92b20_listener*)(*(char**)listener))->unk18[0];
     uint16_t id = fn(

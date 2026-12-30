@@ -35,7 +35,7 @@ namespace {
 // Struct_1415879d0_shadowMapDataBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415879d0_shadowMapDataBase {
     unsigned char _pad_0[0x48];
-    Struct_1415879d0_shadowMapState* unk48;  // 48
+    Struct_1415879d0_shadowMapState* shadowMapState;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415879d0_shadowMapDataBase) == 0x50, "Struct_1415879d0_shadowMapDataBase layout");
 }
@@ -54,7 +54,7 @@ namespace {
 struct Struct_1415879d0_shadowMapState {
     unsigned char _pad_0[0x160];
     unsigned int unk160;                // 160
-    int unk164;                         // 164
+    int shadowBit;                         // 164  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415879d0_shadowMapState) == 0x168, "Struct_1415879d0_shadowMapState layout");
 }
@@ -274,7 +274,7 @@ void BSShadowFrustumLight::Accumulate(void* globalShadowLightCount__p /* src: GU
     int shadowMaskChannel = (int)shadowMaskChannel__p;
     Struct_1415879d0_shadowMapDataBase* shadowMapDataBase = (Struct_1415879d0_shadowMapDataBase*)this->shadowMapDataList.data;  // src: GUESS (medium)
     unsigned int shadowIndex = *globalShadowLightCount;  // src: GUESS (medium)
-    Struct_1415879d0_shadowMapState* shadowMapState = shadowMapDataBase->unk48;  // src: GUESS (low)
+    Struct_1415879d0_shadowMapState* shadowMapState = shadowMapDataBase->shadowMapState;  // src: GUESS (low)
     shadowMapState->unk160 = shadowIndex + 1;
     int shadowBit;  // src: GUESS (medium)
     // one bit per shadow index; indices above 30 yield 0
@@ -282,7 +282,7 @@ void BSShadowFrustumLight::Accumulate(void* globalShadowLightCount__p /* src: GU
         shadowBit = 0;
     else
         shadowBit = 1u << shadowIndex;
-    shadowMapState->unk164 = shadowBit;
+    shadowMapState->shadowBit = shadowBit;
     this->ProcessCullingPasses(this->shadowMapDataList.data, globalShadowLightCount, 0, shadowMaskChannel + 0xd);
 }
 

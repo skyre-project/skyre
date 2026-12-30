@@ -8,7 +8,7 @@ namespace {
 // Struct_140ec6750_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec6750_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* sampled;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec6750_self) == 0x20, "Struct_140ec6750_self layout");
 }
@@ -17,8 +17,8 @@ extern "C" void sub_140ec6750(Struct_140ec6750_self* self /* src: GUESS (medium)
     int* accounted = 0;  // src: GUESS (medium) (last CAS result already ref-counted)
     int* sampled;  // src: GUESS (medium) (value at self+0x18 before the CAS)
     do {
-        sampled = (int*)self->unk18;
-        int* casResult = (int*)_InterlockedCompareExchange64((volatile long long*)&self->unk18, *src, (long long)sampled);  // src: GUESS (medium) (CAS result)
+        sampled = (int*)self->sampled;
+        int* casResult = (int*)_InterlockedCompareExchange64((volatile long long*)&self->sampled, *src, (long long)sampled);  // src: GUESS (medium) (CAS result)
         if (casResult != accounted) {
             int* toRelease = accounted;  // src: GUESS (medium) (previous accounted block)
             AddRef(casResult);

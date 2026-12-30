@@ -6,7 +6,7 @@ namespace {
 struct Struct_140c05560_block {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    int unk10;                          // 10
+    int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140c05560_block) == 0x18, "Struct_140c05560_block layout");
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140c05560_cur) == 0x8, "Struct_140c05560_cur layout"
 }
 // sub_140c05560: iterate count entries at a1+8, advancing each by byte[+3] up to a bound (last: a1->word0, else +0x3C0).
 extern "C" void sub_140c05560(Struct_140c05560_block* block /* src: GUESS (low) */) {
-    long long count = block->unk10;  // src: GUESS (medium)
+    long long count = block->count;  // src: GUESS (medium)
     s64 index = 0;  // src: GUESS (medium)
     if (count > 0) {
         unsigned long long* entry = (unsigned long long*)block->unk08;  // src: GUESS (medium)

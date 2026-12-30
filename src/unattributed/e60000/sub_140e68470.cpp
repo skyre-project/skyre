@@ -9,8 +9,8 @@ namespace {
 // Struct_140e68470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e68470_self {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float scale;                        // 10  src: GUESS (low)
+    float inv;                        // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e68470_self) == 0x18, "Struct_140e68470_self layout");
 }
@@ -42,6 +42,6 @@ extern "C" void sub_140e68470(Struct_140e68470_self* self /* src: GUESS (medium)
         scale = *(const float*)kFloat_32766 / (m + _mm_cvtss_f32(maxAbs));
         inv = one / scale;
     }
-    self->unk10 = scale;
-    self->unk14 = inv;
+    self->scale = scale;
+    self->inv = inv;
 }

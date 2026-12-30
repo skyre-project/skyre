@@ -9,7 +9,7 @@ namespace {
 // Struct_140b1c160_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1c160_a3 {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
+    float frequency;                        // 40  src: GUESS (low)
     float unk44;                        // 44
 };
 static_assert(sizeof(Struct_140b1c160_a3) == 0x48, "Struct_140b1c160_a3 layout");
@@ -21,7 +21,7 @@ extern "C" void sub_140b1c160(hkbBlendingTransitionEffect* self, float duration 
         self->timeRemaining = duration - *(const float*)&self->timeInTransition;
         break;
     case 1: {
-        float frequency = syncInfo->unk40;
+        float frequency = syncInfo->frequency;
         if (frequency == 0.0f) {
             self->timeRemaining = 0.0f;
         } else {
@@ -30,12 +30,12 @@ extern "C" void sub_140b1c160(hkbBlendingTransitionEffect* self, float duration 
         break;
     }
     case 2: {
-        if (syncInfo->unk40 == 0.0f) {
+        if (syncInfo->frequency == 0.0f) {
             self->timeRemaining = 0.0f;
         } else {
             float timeRemaining = duration - *(const float*)&self->timeInTransition;
             self->timeRemaining = timeRemaining;
-            float syncTimeRemaining = (1.0f / syncInfo->unk40) - syncInfo->unk44;
+            float syncTimeRemaining = (1.0f / syncInfo->frequency) - syncInfo->unk44;
             self->timeRemaining = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(syncTimeRemaining), _mm_set_ss(timeRemaining)));
         }
         break;

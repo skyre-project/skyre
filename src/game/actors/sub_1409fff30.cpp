@@ -27,7 +27,7 @@ namespace {
 // Struct_1409fff30_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409fff30_ent {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int flags;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_1409fff30_ent) == 0x68, "Struct_1409fff30_ent layout");
@@ -49,7 +49,7 @@ extern "C" long long sub_1409fff30(BSScript__Internal__VirtualMachine* self /* s
 
     char* tbl = (char*)g_ActorValueList_ctor_pTable;  // src: GUESS (low) actor value info table
     Struct_1409fff30_ent* ent = (Struct_1409fff30_ent*)((char**)((Struct_1409fff30_tbl_h*)tbl)->unk08)[(long long)id];  // src: GUESS (low) actor value info entry
-    unsigned flags = ent->unk60;  // src: GUESS (low) flag word
+    unsigned flags = ent->flags;  // src: GUESS (low) flag word
     if ((unsigned char)(flags >> 14) & 1)
         return SkyrimScript_LogAVError(actorValueName->unk00, "cannot be modified in scripts", self, extra);
 

@@ -56,7 +56,7 @@ namespace {
 // Struct_140dfafd0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfafd0_entries {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long maxIndex;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140dfafd0_entries) == 0x18, "Struct_140dfafd0_entries layout");
@@ -88,7 +88,7 @@ long long Scaleform__GFx__FontManager::CleanCache() {
     unsigned long long index = 0;  // src: GUESS (medium)
     long long* cursor;  // src: GUESS (medium)
     if (entries) {
-        unsigned long long maxIndex = entries->unk08;  // src: GUESS (medium)
+        unsigned long long maxIndex = entries->maxIndex;  // src: GUESS (medium)
         char* probe = (char*)&entries->unk10;  // src: GUESS (medium)
         do {
             if (*(long long*)probe != -2) break;  // -2 marks an empty slot

@@ -14,7 +14,7 @@ namespace {
 // Struct_141052750_ext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141052750_ext {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short flags;  // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_141052750_ext) == 0x20, "Struct_141052750_ext layout");
@@ -37,7 +37,7 @@ namespace {
 struct Struct_141052750_obj {
     Struct_141052750_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    Struct_141052750_ext* unk40;  // 40
+    Struct_141052750_ext* ext;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141052750_obj) == 0x48, "Struct_141052750_obj layout");
 }
@@ -46,15 +46,15 @@ extern "C" __int64 sub_141052750(unsigned char enable /* src: GUESS (medium) */,
 
 extern "C" __int64 sub_141052750(unsigned char enable /* src: GUESS (medium) */, Struct_141052750_obj* obj /* src: GUESS (medium) */) {
     Struct_141052750_obj* self = obj;
-    Struct_141052750_ext* ext = self->unk40;  // src: GUESS (medium)
+    Struct_141052750_ext* ext = self->ext;  // src: GUESS (medium)
     if (ext) {
         // set or clear bit 0x20 of the 16-bit flags at +0x18
-        unsigned short flags = ext->unk18;  // src: GUESS (medium)
+        unsigned short flags = ext->flags;  // src: GUESS (medium)
         if (enable)
             flags = flags | 0x20;
         else
             flags = flags & 0xFFDF;
-        ext->unk18 = flags;
+        ext->flags = flags;
     }
     __int64 result = (*(__int64 (**)(void*))(obj->unk00)->unk18)(obj);
     Struct_141052750_node* node = (Struct_141052750_node*)result;  // src: GUESS (medium)

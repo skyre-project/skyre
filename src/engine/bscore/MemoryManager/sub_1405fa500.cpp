@@ -48,8 +48,8 @@ namespace {
 // Struct_1405fa500_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fa500_record {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int nameLength;                          // 20  src: GUESS (low)
+    int recFlags;                          // 24  src: GUESS (low)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405fa500_record) == 0x30, "Struct_1405fa500_record layout");
@@ -106,8 +106,8 @@ extern "C" void sub_1405fa500(int kind /* src: GUESS (low) */, void* source /* s
         nameArg = name;
         LegalDocumentListRequestResponse_Create(result, &o, &nameArg, &pathField, extra);
         Struct_1405fa500_record* record = (Struct_1405fa500_record*)result[0];  // src: GUESS (medium)
-        record->unk20 = nameLen;
-        record->unk24 = recFlags;
+        record->nameLength = nameLen;
+        record->recFlags = recFlags;
         if (pathChars)
             srcName = pathChars;
         BSString_Set_0d710(&record->unk28, srcName, 0);

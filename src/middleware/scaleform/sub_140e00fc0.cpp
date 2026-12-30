@@ -9,11 +9,11 @@ namespace {
 struct Struct_140e00fc0_a2 {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int message;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long hwnd;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e00fc0_a2) == 0x28, "Struct_140e00fc0_a2 layout");
 }
@@ -51,11 +51,11 @@ extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* movieRoot /* src: GUESS (med
     if (imeEvent->unk04 == 1)
         return 0;
 
-    uint64_t hwnd = imeEvent->unk20;
+    uint64_t hwnd = imeEvent->hwnd;
     if (static_cast<uint16_t>(reinterpret_cast<uintptr_t>(GetKeyboardLayout(0))) != 0x0412)
         return 0;
 
-    uint32_t msg = imeEvent->unk08;
+    uint32_t msg = imeEvent->message;
     RefObj* tf = nullptr;
 
     switch (msg) {

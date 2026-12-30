@@ -16,7 +16,7 @@ namespace {
 struct Struct_140c2ea00_a2 {
     unsigned char _pad_0[0x2];
     unsigned char unk02[0x1F];          // 02  src: SHAPE (embedded object: address only)
-    unsigned char unk21;                // 21
+    unsigned char count;                // 21  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2ea00_a2) == 0x22, "Struct_140c2ea00_a2 layout");
 }
@@ -26,7 +26,7 @@ extern "C" void SmallU32Array_RemoveSwapLast(void* a2, unsigned int idx, unsigne
 extern "C" void sub_140c2ea00(Struct_140c2ea00_a1* self /* src: GUESS (medium) */, Struct_140c2ea00_a2* object /* src: GUESS (low) */, unsigned short shapeKey /* src: GUESS (medium) */) {
     unsigned int innerIndex = 0;
     long long keyPos = 0;
-    long long cnt = object->unk21;
+    long long cnt = object->count;
     if (cnt > 0) {
         for (unsigned short* i = (unsigned short*)&object->unk02; *i != shapeKey; i += 2) {
             innerIndex = innerIndex + 1;

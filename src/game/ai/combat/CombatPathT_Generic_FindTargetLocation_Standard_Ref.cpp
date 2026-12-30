@@ -68,7 +68,7 @@ struct Struct_14085ea10_request {
     unsigned int unk12C;                // 12C
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x4];
-    void* unk138;                       // 138
+    void* ref;                       // 138  src: GUESS (low)
     void* unk140;                       // 140
     unsigned char unk148[0x8];          // 148  src: SHAPE (embedded object: address only)
 };
@@ -92,7 +92,7 @@ struct Struct_14085eb50_clone {
     unsigned int unk12C;                // 12C
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x4];
-    void* unk138;                       // 138
+    void* shared;                       // 138  src: GUESS (low)
     void* unk140;                       // 140
     unsigned char unk148[0x8];          // 148  src: SHAPE (embedded object: address only)
 };
@@ -114,7 +114,7 @@ struct Struct_14085eb50_srcReq {
     unsigned int unk12C;                // 12C
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x4];
-    void* unk138;                       // 138
+    void* shared;                       // 138  src: GUESS (low)
     void* unk140;                       // 140
 };
 static_assert(sizeof(Struct_14085eb50_srcReq) == 0x148, "Struct_14085eb50_srcReq layout");
@@ -323,11 +323,11 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdatePathingRequest_
         request->unk128 = this->unk50;
         request->unk12C = this->unk54;
         request->unk130 = this->unk58;
-        request->unk138 = (void*)this->unk60;
+        request->ref = (void*)this->unk60;
         NiRefObject* ref = (NiRefObject*)*(void**)&this->unk60;  // ((char*)this): GUESS (medium) shared object copied into request
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->_refCount);
-        request->unk138 = ref;
+        request->ref = ref;
         request->unk140 = (void*)this->unk68;
         _mm_storeu_si128((__m128i*)&request->unk148, _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));
     } else {
@@ -376,13 +376,13 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::CloneRequest_14085eb5
         clone->unk128 = srcReq->unk128;
         clone->unk12C = srcReq->unk12C;
         clone->unk130 = srcReq->unk130;
-        clone->unk138 = srcReq->unk138;
+        clone->shared = srcReq->shared;
         {
             // Refcounted pointer at +0x138: take a reference on the shared object (refcount at +8).
-            Struct_14085eb50_shared* shared = (Struct_14085eb50_shared*)srcReq->unk138;  // src: GUESS (low)
+            Struct_14085eb50_shared* shared = (Struct_14085eb50_shared*)srcReq->shared;  // src: GUESS (low)
             if (shared)
                 _InterlockedIncrement((volatile long*)&shared->unk08);
-            clone->unk138 = shared;
+            clone->shared = shared;
         }
         clone->unk140 = srcReq->unk140;
         *(__m128i*)&clone->unk148 = *(__m128i*)((Struct_14085eb50_srcReq_2*)srcReq)->unk148;

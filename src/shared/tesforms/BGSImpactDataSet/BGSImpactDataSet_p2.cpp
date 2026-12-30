@@ -17,7 +17,7 @@ namespace {
 struct Struct_14031e680_node {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031e680_node) == 0x18, "Struct_14031e680_node layout");
 }
@@ -49,9 +49,9 @@ BGSImpactData* BGSImpactDataSet::GetImpactData(BGSMaterialType* key /* src: GUES
     if (buckets) {
         unsigned long long bucketIdx = (this->impactMap.capacity - 1U) & hash[0];  // src: GUESS (high)
         Struct_14031e680_node* node = &((Struct_14031e680_node*)buckets)[bucketIdx];  // src: GUESS (medium)
-        if (node->unk10 != 0) {
+        if (node->next != 0) {
             while (node->unk00 != (long long)key) {
-                node = (Struct_14031e680_node*)node->unk10;
+                node = (Struct_14031e680_node*)node->next;
                 if ((long long*)node == ((long long*)this->impactMap.sentinel)) return nullptr;
             }
             value = (BGSImpactData*)node->unk08;

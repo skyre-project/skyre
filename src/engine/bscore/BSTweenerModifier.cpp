@@ -32,7 +32,7 @@ namespace {
 // Struct_140bbc1b0_tlsCur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbc1b0_tlsCur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int tlsRet;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbc1b0_tlsCur) == 0xC, "Struct_140bbc1b0_tlsCur layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140bbc1b0_tlsBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bbc1b0_tlsBlock {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long tlsCur;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -166,11 +166,11 @@ void* BSTweenerModifier::Clone() {
 void* BSTweenerModifier::modify(hkbContext* unusedArg /* src: FO4_PDB */ /* src: GUESS (low) */, void* inOut /* name src: FO4_PDB */) {
     SKD_FN(140bbc1b0);
     Struct_140bbc1b0_tlsBlock* tlsBlock = (Struct_140bbc1b0_tlsBlock*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) (TLS block pointer)
-    Struct_140bbc1b0_cur* cur = (Struct_140bbc1b0_cur*)tlsBlock->unk08;  // src: GUESS (medium) (TLS record cursor)
+    Struct_140bbc1b0_cur* cur = (Struct_140bbc1b0_cur*)tlsBlock->tlsCur;  // src: GUESS (medium) (TLS record cursor)
     if ((unsigned long long)cur < tlsBlock->unk18) {
         cur->unk00 = str_TtBSTweenerModifier;
         cur->unk08 = __rdtsc();
-        tlsBlock->unk08 = (unsigned long long)&cur->unk10;
+        tlsBlock->tlsCur = (unsigned long long)&cur->unk10;
     }
     float denom = this->duration;  // src: GUESS (medium) (divisor for the progress ratio)
     __m128 blend = _mm_setzero_ps();  // src: GUESS (medium) (clamped blend factor)
@@ -195,12 +195,12 @@ void* BSTweenerModifier::modify(hkbContext* unusedArg /* src: FO4_PDB */ /* src:
     }
     void* tlsRet = TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) (TLS block, reused for exit record)
     Struct_140bbc1b0_tlsBlock* tlsRecord = (Struct_140bbc1b0_tlsBlock*)tlsRet;  // src: GUESS (medium) (TLS record block)
-    Struct_140bbc1b0_tlsCur* tlsCur = (Struct_140bbc1b0_tlsCur*)tlsRecord->unk08;  // src: GUESS (medium) (TLS record cursor)
+    Struct_140bbc1b0_tlsCur* tlsCur = (Struct_140bbc1b0_tlsCur*)tlsRecord->tlsCur;  // src: GUESS (medium) (TLS record cursor)
     if ((unsigned long long)tlsCur < tlsRecord->unk18) {
         *(void**)tlsCur = str_Et;
         tlsRet = (void*)__rdtsc();
-        tlsCur->unk08 = (unsigned)(unsigned long long)tlsRet;
-        tlsRecord->unk08 = (unsigned long long)tlsCur + 0x10;
+        tlsCur->tlsRet = (unsigned)(unsigned long long)tlsRet;
+        tlsRecord->tlsCur = (unsigned long long)tlsCur + 0x10;
     }
     return tlsRet;  // src: GUESS (low)
 }

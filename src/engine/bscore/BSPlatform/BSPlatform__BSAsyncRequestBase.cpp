@@ -10,7 +10,7 @@ namespace {
 struct Struct_1412b2020_src {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    long long unk30;                    // 30
+    long long creationTimeMs;                    // 30  src: GUESS (medium)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
@@ -61,7 +61,7 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncFileReque
         // base sub-object copy at +8
         BaseInit b((char*)&self->operationProxy[0], (char*)&src->unk08);
     }
-    self->creationTimeMs = src->unk30;
+    self->creationTimeMs = src->creationTimeMs;
     BSFixedString_ctor_b1090((long long*)&self->name, (long long*)&src->unk38);
     self->unk40 = src->unk40;
     return dst;

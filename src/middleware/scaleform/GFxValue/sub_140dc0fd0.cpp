@@ -19,7 +19,7 @@ struct Struct_140dc0fd0_a5 {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
     unsigned char _pad_14[0xBC];
-    long long unkD0;  // D0
+    long long characterHandle;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc0fd0_a5) == 0xD8, "Struct_140dc0fd0_a5 layout");
 }
@@ -51,7 +51,7 @@ extern "C" char GASAsBroadcaster_BroadcastMessageWithCallback(GASEnvironment* se
 
 extern "C" char sub_140dc0fd0(long long rootBase /* src: GUESS (medium) */, GASEnvironment* environment, int mouseIndex, int button, Struct_140dc0fd0_a5* ptarget) {
     if (ptarget) {
-        Struct_140dc0fd0_v9* characterHandle = (Struct_140dc0fd0_v9*)ptarget->unkD0;
+        Struct_140dc0fd0_v9* characterHandle = (Struct_140dc0fd0_v9*)ptarget->characterHandle;
         if (!characterHandle)
             characterHandle = (Struct_140dc0fd0_v9*)GFxASCharacter_CreateCharacterHandle((long long*)ptarget);
         Struct_140dc0fd0_v10* unk18 = (Struct_140dc0fd0_v10*)characterHandle->unk18;

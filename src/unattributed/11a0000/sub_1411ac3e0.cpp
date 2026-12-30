@@ -8,7 +8,7 @@ namespace {
 struct Struct_1411ac3e0_png_ptr {
     unsigned char _pad_0[0x14C];
     unsigned int unk14C;                // 14C
-    unsigned int unk150;                // 150
+    unsigned int flags;                // 150  src: GUESS (low)
     unsigned char _pad_154[0x4];
     unsigned char unk158[0x10];         // 158
     void* unk168;                       // 168
@@ -28,12 +28,12 @@ struct Struct_1411ac3e0_png_ptr {
     unsigned int unk1CC;                // 1CC
     unsigned int unk1D0;                // 1D0
     unsigned int unk1D4;                // 1D4
-    unsigned int unk1D8;                // 1D8
+    unsigned int height;                // 1D8  src: GUESS (low)
     unsigned char _pad_1DC[0x4];
     unsigned int unk1E0;                // 1E0
-    unsigned int unk1E4;                // 1E4
+    unsigned int rowbytes;                // 1E4  src: GUESS (low)
     unsigned char _pad_1E8[0x50];
-    unsigned int unk238;  // 238
+    unsigned int crc;  // 238  src: GUESS (low)
     unsigned char _pad_23C[0x17];
     unsigned char unk253;  // 253
     unsigned char _pad_254[0x1];
@@ -138,7 +138,7 @@ extern "C" void sub_1411ac3e0(
     png_ptr->unk418 = filter_type;
     png_ptr->unk458 = compression_type;
     png_ptr->unk1D4 = width;
-    png_ptr->unk1D8 = height;
+    png_ptr->height = height;
 
     uint8_t channels = png_ptr->unk25A;  // src: GUESS (high) read back from the case above
     uint8_t pixel_depth = bit_depth * channels;  // src: GUESS (high) bits per pixel
@@ -150,7 +150,7 @@ extern "C" void sub_1411ac3e0(
         rowbytes = width * ((uint32_t)pixel_depth >> 3);
     else
         rowbytes = (width * (uint32_t)pixel_depth + 7) >> 3;
-    png_ptr->unk1E4 = rowbytes;
+    png_ptr->rowbytes = rowbytes;
 
     png_ptr->unk1E0 = width;
     png_ptr->unk258 = bit_depth;
@@ -181,7 +181,7 @@ extern "C" void sub_1411ac3e0(
     png_write_data_a1850((char*)png_ptr, buf, (size_t)13);
 
     // Write the CRC of type + data, big-endian.
-    uint32_t crc = png_ptr->unk238;  // src: GUESS (medium) running chunk CRC
+    uint32_t crc = png_ptr->crc;  // src: GUESS (medium) running chunk CRC
     length_crc_buf[0] = (crc >> 24) & 0xff;
     length_crc_buf[1] = (crc >> 16) & 0xff;
     length_crc_buf[2] = (crc >> 8) & 0xff;
@@ -202,7 +202,7 @@ extern "C" void sub_1411ac3e0(
     }
 
     // Apply application-set defaults only where the user did not set the flag.
-    uint32_t flags = png_ptr->unk150;  // src: GUESS (medium) user-set option bits
+    uint32_t flags = png_ptr->flags;  // src: GUESS (medium) user-set option bits
     if (!(flags & 0x01)) {
         if (png_ptr->unk255 != 0x08)
             png_ptr->unk1D0 = 1;

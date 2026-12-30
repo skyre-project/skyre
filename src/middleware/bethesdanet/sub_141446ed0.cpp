@@ -7,7 +7,7 @@ struct Struct_141446ed0_p {
     unsigned char _pad_0[0x68];
     void* unk68;  // 68
     unsigned char _pad_70[0x4];
-    int unk74;                          // 74
+    int err;                          // 74  src: GUESS (low)
     unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141446ed0_p) == 0x80, "Struct_141446ed0_p layout");
@@ -20,17 +20,17 @@ extern "C" __declspec(dllimport) unsigned long GetLastError(void);
 extern "C" void sub_141446ed0(Struct_141446ed0_p* p) {
     int err = bnet_WinHttp_ReadHeaders(p->unk68, &p->unk78);
     if (err) {
-        if (p->unk74)
+        if (p->err)
             return;
-        p->unk74 = err;
+        p->err = err;
         bnet_WinHttpDownloadRequest_CloseRequestHandle((char*)p);
         return;
     }
     if (!WinHttpQueryDataAvailable(p->unk68, nullptr)) {
         err = GetLastError();
-        if (!p->unk74) {
+        if (!p->err) {
             if (err) {
-                p->unk74 = err;
+                p->err = err;
                 bnet_WinHttpDownloadRequest_CloseRequestHandle((char*)p);
             }
         }

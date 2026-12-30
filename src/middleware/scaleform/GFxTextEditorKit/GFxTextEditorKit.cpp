@@ -112,9 +112,9 @@ static_assert(sizeof(Struct_140e52cb0_doc) == 0x18, "Struct_140e52cb0_doc layout
 namespace {
 // Struct_140e52cb0_para: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e52cb0_para {
-    unsigned long long unk00;  // 00
+    unsigned long long text;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x30];
-    unsigned long long unk38;  // 38
+    unsigned long long basePos;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e52cb0_para) == 0x40, "Struct_140e52cb0_para layout");
 }
@@ -364,7 +364,7 @@ void GFxTextEditorKit::OnMouseDown(float x /* src: GUESS (medium) */, float y /*
     unsigned long long startOff = offInPara;  // src: GUESS (medium) (selection start offset)
 
     if (dblClick) {
-        uint16_t* text = (uint16_t*)para->unk00;  // src: GUESS (medium) (paragraph characters)
+        uint16_t* text = (uint16_t*)para->text;  // src: GUESS (medium) (paragraph characters)
         if (offInPara != 0) {
             uint16_t* p = text + (offInPara - 1);  // src: GUESS (medium) (scan cursor, moves backward)
             do {
@@ -389,7 +389,7 @@ void GFxTextEditorKit::OnMouseDown(float x /* src: GUESS (medium) */, float y /*
         endOff = len;
     }
 
-    unsigned long long basePos = para->unk38;  // src: GUESS (medium) (paragraph base position)
+    unsigned long long basePos = para->basePos;  // src: GUESS (medium) (paragraph base position)
     unsigned long long finalEnd = basePos + endOff;  // src: GUESS (medium) (absolute selection end)
     GFxTextEditorKit_SetCursorPos((ScaleformTextEditState*)((Struct_140e52cb0*)this), finalEnd, ((*(uint8_t*)&((Struct_140e52cb0*)this)->unk88 >> 1) & 1) != 0);
     GFxTextDocView_SetSelection((char*)((Struct_140e52cb0*)this)->unk10, basePos + startOff, finalEnd);

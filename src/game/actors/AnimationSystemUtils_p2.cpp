@@ -82,7 +82,7 @@ namespace {
 // Struct_1405485a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405485a0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -236,7 +236,7 @@ bool AnimationSystemUtils::GetTranslationFromClipData(void* self__p, float* accu
     accum[2] = g_HighProcessData_ctor_float_2;
     if (idx < self->unk18) {
         do {
-            char* entries = (char*)self->unk08;  // src: GUESS (medium)
+            char* entries = (char*)self->entries;  // src: GUESS (medium)
             unsigned long long entryOffset = (unsigned long long)idx << 5;  // src: GUESS (medium)
             if (0.0f < ((Struct_1405485a0_entries*)((char*)entries + entryOffset))->unk14) {
                 Struct_1405485a0_ref* ref = (Struct_1405485a0_ref*)*(unsigned long long**)&((Struct_1405485a0_entries*)((char*)entries + entryOffset))->unk08;  // src: GUESS (medium)
@@ -247,7 +247,7 @@ bool AnimationSystemUtils::GetTranslationFromClipData(void* self__p, float* accu
                         vec = (float*)((ref->unk00 & 0xfffffffffffffffeULL) + (unsigned long long)((unsigned)ref->unk08 - 1) * 0xc);
                     else {
                         vec = GetNiPoint3_ZERO(ref);
-                        entries = (char*)self->unk08;
+                        entries = (char*)self->entries;
                     }
                     float weight = ((Struct_1405485a0_entries*)((char*)entries + entryOffset))->unk14;  // src: GUESS (medium)
                     float dx = weight * vec[0];  // src: GUESS (medium)

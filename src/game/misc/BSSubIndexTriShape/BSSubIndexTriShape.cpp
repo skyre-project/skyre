@@ -205,7 +205,7 @@ namespace {
 // Struct_140ff6da0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff6da0_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff6da0_rtti) == 0x10, "Struct_140ff6da0_rtti layout");
 }
@@ -449,7 +449,7 @@ BSDistantObjectLargeRefExtraData* BSSubIndexTriShape::BSSubIndexTriShape_GetDist
                 found = true;
                 break;
             }
-            rtti = (Struct_140ff6da0_rtti*)rtti->unk08;  // walk to parent RTTI
+            rtti = (Struct_140ff6da0_rtti*)rtti->next;  // walk to parent RTTI
             if (!rtti) break;
         }
     }

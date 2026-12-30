@@ -28,7 +28,7 @@ namespace {
 // Struct_140b49a00_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b49a00_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int size;                          // 08  src: GUESS (medium)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140b49a00_a3) == 0x10, "Struct_140b49a00_a3 layout");
@@ -62,7 +62,7 @@ extern "C" void sub_140b49a00(hkpTriSampledHeightFieldBvTreeShape* bvShape /* sr
     hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb((unsigned char*)&flag, box, (char*)bvShape->childContainer.childShape, &xmin, &xmax, &ymin, &ymax);
     if (!(unsigned char)flag) return;
     char* shape = (char*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)bvShape->childContainer.childShape);
-    int savedSize = outList->unk08;
+    int savedSize = outList->size;
     if ((char)bvShape->wantAabbRejectionTest == 0) {
         for (unsigned int x = xmin; x <= xmax; ++x) {
             if (ymin <= ymax) {
@@ -112,6 +112,6 @@ extern "C" void sub_140b49a00(hkpTriSampledHeightFieldBvTreeShape* bvShape /* sr
             if (savedSize >= n) n = savedSize;
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, outList, n, 4);
         }
-        outList->unk08 = savedSize;
+        outList->size = savedSize;
     }
 }

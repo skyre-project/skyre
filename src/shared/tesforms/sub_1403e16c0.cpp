@@ -22,9 +22,9 @@ namespace {
 // Struct_1403e16c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e16c0_node {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int nodeKey;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    char* unk18;                        // 18
+    char* context;                        // 18  src: GUESS (low)
     char* unk20;                        // 20
 };
 static_assert(sizeof(Struct_1403e16c0_node) == 0x28, "Struct_1403e16c0_node layout");
@@ -34,7 +34,7 @@ namespace {
 // Struct_1403e16c0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e16c0_cursor {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e16c0_cursor) == 0x10, "Struct_1403e16c0_cursor layout");
 }
@@ -54,17 +54,17 @@ extern "C" void sub_1403e16c0(Struct_1403e16c0_owner* owner /* src: GUESS (mediu
             Struct_1403e16c0_node* node = (Struct_1403e16c0_node*)cursor->unk00;  // src: GUESS (medium) list node
             if (node) {
                 TESCondition_InitItem(node, ctx);
-                uint32_t nodeKey = node->unk08;  // src: GUESS (medium) key stored at node+8
-                node->unk18 = (char*)ctx;
+                uint32_t nodeKey = node->nodeKey;  // src: GUESS (medium) key stored at node+8
+                node->context = (char*)ctx;
                 node->unk20 = (char*)owner;
                 if (nodeKey) {
                     TESFile* ctxObj = TESForm_GetFile(ctx, -1);  // src: GUESS (low)
                     TESForm_AddCompileIndex((TESForm*)&nodeKey, ctxObj);
                     TESForm* form = TESForm_GetFormByNumericID(nodeKey);  // src: GUESS (medium) form looked up by key
-                    *(void**)&node->unk08 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESQuest_TypeDescriptor, 0);
+                    *(void**)&node->nodeKey = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESQuest_TypeDescriptor, 0);
                 }
             }
-            cursor = (Struct_1403e16c0_cursor*)cursor->unk08;
+            cursor = (Struct_1403e16c0_cursor*)cursor->next;
         } while (cursor);
     }
 }

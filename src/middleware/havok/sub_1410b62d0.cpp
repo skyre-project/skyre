@@ -38,7 +38,7 @@ namespace {
 // Struct_1410b62d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b62d0_a3 {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b62d0_a3) == 0x6C, "Struct_1410b62d0_a3 layout");
 }
@@ -137,7 +137,7 @@ extern "C" void sub_1410b62d0(hkBallSocketChainCinfo* cinfoIn /* src: GUESS (low
         } while (n);
     }
 
-    float scale = cloneOpts->unk68;
+    float scale = cloneOpts->scale;
     if (scale != kFloat_1_copy10) {
         int i = 0;
         if (dataOut->unk38 > 0) {

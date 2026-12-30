@@ -12,7 +12,7 @@ struct Struct_140c85a30_v7 {
     unsigned short unk08;               // 08
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* mgr;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned short unk1C;               // 1C
     unsigned char _pad_1E[0x2];
@@ -33,7 +33,7 @@ extern "C" void* sub_140c85a30(void* bodyA /* src: GUESS (medium) */, void* a2, 
     Struct_140c85a30_v7* newAgent = (Struct_140c85a30_v7*)obj->blockAlloc(0x38);
     newAgent->unk08 = 0xFFFF;
     newAgent->unk0A = 1;
-    newAgent->unk10 = mgr;
+    newAgent->mgr = mgr;
     newAgent->unk00 = hkpCapsuleTriangleAgent_vftable;
     newAgent->unk1C = 0xFFFF;
     newAgent->unk18 = -1;

@@ -18,7 +18,7 @@ namespace {
 // Struct_141439420_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141439420_rec {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
+    unsigned long long count;           // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
 };
 static_assert(sizeof(Struct_141439420_rec) == 0x40, "Struct_141439420_rec layout");
@@ -51,7 +51,7 @@ extern "C" int sub_141439420(char* root /* src: GUESS (medium) */, char* path /*
         Struct_141439420_rec* rec = (Struct_141439420_rec*)node;
         long long first = outVec[0];
         unsigned long long cur = rec->unk38;
-        unsigned long long count = rec->unk30;
+        unsigned long long count = rec->count;
         unsigned long long cap;
         if (first == outVec[1])
             cap = 10;
@@ -67,7 +67,7 @@ extern "C" int sub_141439420(char* root /* src: GUESS (medium) */, char* path /*
             }
         }
 
-        if (cur != rec->unk38 + 0x48ULL * rec->unk30) {
+        if (cur != rec->unk38 + 0x48ULL * rec->count) {
             do {
                 unsigned long long* last = (unsigned long long*)outVec[1];
                 entry = cur;

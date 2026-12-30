@@ -61,7 +61,7 @@ struct Struct_14032c330_resolution {
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
+    unsigned int alternateSoundFormID;                 // 10  src: GUESS (medium)
     unsigned int unk14;                 // 14
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -430,7 +430,7 @@ bool BGSStandardSoundDef::DoResolve(void* resolution__p /* src: GUESS (high) */)
         idx = (rngValue + 1) % total;
 
     this->lastResolvedTo = idx;
-    resolution->unk10 = this->alternateSoundFormID;
+    resolution->alternateSoundFormID = this->alternateSoundFormID;
 
     char* table = (char*)this->soundFiles.data;
     size_t off = (size_t)idx * 3;

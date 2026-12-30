@@ -10,7 +10,7 @@ namespace {
 // Struct_14058a840_exc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058a840_exc {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* message;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14058a840_exc) == 0x20, "Struct_14058a840_exc layout");
 }
@@ -60,7 +60,7 @@ struct Tmp {
 
 extern "C" long long sub_14058a840(Struct_14058a840_exc* exc /* src: GUESS (high) */, unsigned char ch /* src: GUESS (high) */, Str* out /* src: GUESS (medium) destination std::string */) {
     try {
-        const char* msg = (const char*)exc->unk18;  // src: GUESS (medium) what() text
+        const char* msg = (const char*)exc->message;  // src: GUESS (medium) what() text
         if (!msg) msg = str_Empty_19;
         size_t len = -1;  // src: GUESS (medium) strlen counter
         do { ++len; } while (msg[len]);

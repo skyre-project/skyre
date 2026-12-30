@@ -24,14 +24,14 @@ struct Struct_140240130_self {
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140240130_self) == 0x28, "Struct_140240130_self layout");
 }
 struct MemoryManager;
 extern "C" void EmptyFunction_41190(void*, void*);  // 140241190
 extern "C" void sub_140240130(Struct_140240130_self* self) {
-    Struct_140240130_entries* entries = (Struct_140240130_entries*)self->unk20;  // src: GUESS (medium)
+    Struct_140240130_entries* entries = (Struct_140240130_entries*)self->entries;  // src: GUESS (medium)
     if (entries == 0) {
         *(long long*)&self->unk04 = 0;
         self->unk0C = 0;
@@ -47,12 +47,12 @@ extern "C" void sub_140240130(Struct_140240130_self* self) {
                 }
                 entries = (Struct_140240130_entries*)&entries->unk10;
             } while (remaining != 0);
-            entries = (Struct_140240130_entries*)self->unk20;
+            entries = (Struct_140240130_entries*)self->entries;
         }
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entries, 0);
         *(long long*)&self->unk04 = 0;
-        self->unk20 = 0;
+        self->entries = 0;
         self->unk0C = 0;
     }
 }

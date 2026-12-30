@@ -28,12 +28,12 @@ static_assert(sizeof(Struct_14127b3a0_DAT_1431e0138) == 0x14, "Struct_14127b3a0_
 namespace {
 // Struct_14127b3a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127b3a0_a1 {
-    void* unk00;                        // 00
+    void* backend;                        // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long poolSize;           // 18  src: GUESS (low)
+    unsigned long long chunkSize;           // 20  src: GUESS (low)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x3C];
     unsigned long long unk68;           // 68
@@ -67,17 +67,17 @@ struct FuncImpl {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_14127b3a0(Struct_14127b3a0_a1* self /* src: GUESS (medium) */, void* backend /* src: GUESS (medium) */) {
     try {
-        self->unk00 = backend;
+        self->backend = backend;
         self->unk08 = 0;
         self->unk10 = 0;
         unsigned int poolSize = DAT_1420d4fb0;
         if (!poolSize)
             poolSize = 0x3200000;
-        self->unk18 = poolSize;
+        self->poolSize = poolSize;
         unsigned int chunkSize = DAT_1420d4fc8;
         if (!chunkSize)
             chunkSize = 0x100000;
-        self->unk20 = chunkSize;
+        self->chunkSize = chunkSize;
         self->unk28 = 0xFFFFFFFFu;
         self->unk68 = 0;
         self->unk70 = 0;

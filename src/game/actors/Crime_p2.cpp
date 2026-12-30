@@ -161,7 +161,7 @@ struct Struct_1407b72f0_self {
     unsigned char _pad_4[0x24];
     void* unk28;  // +28
     unsigned char _pad_30[0x8];
-    int unk38;  // 38
+    int count;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x30];
     unsigned char lock[0x4];  // 6C  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (Crime::Lock)
 };
@@ -191,7 +191,7 @@ void Crime::RemoveActorKnowList(int* key /* src: GUESS (medium) */) {
     SKD_FN(1407b72f0);
     Struct_1407b72f0_self* self /* src: GUESS (high) */ = (Struct_1407b72f0_self*)this;
     LockN guard(((char*)&self->lock));  // src: GUESS (medium)
-    unsigned count = self->unk38;  // src: GUESS (high) (array count at +0x38 per header comment)
+    unsigned count = self->count;  // src: GUESS (high) (array count at +0x38 per header comment)
     if (count != 0) {
         unsigned found = 0xffffffffu;  // src: GUESS (medium) (index of first match, 0xffffffff = none)
         unsigned i = 0;  // src: GUESS (high) (loop index over the array)
@@ -205,10 +205,10 @@ void Crime::RemoveActorKnowList(int* key /* src: GUESS (medium) */) {
         if (found != 0xffffffffu) {
         remove:
             if (count == 1) {
-                if (self->unk28 != 0) self->unk38 = 0;
+                if (self->unk28 != 0) self->count = 0;
             } else {
-                BSTArrayBase_MoveItems(&self->unk38, self->unk28, found, found + 1, count - found - 1, 4);
-                self->unk38 += -1;
+                BSTArrayBase_MoveItems(&self->count, self->unk28, found, found + 1, count - found - 1, 4);
+                self->count += -1;
             }
             self->unk00 += -1;
         }

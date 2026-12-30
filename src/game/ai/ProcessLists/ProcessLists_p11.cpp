@@ -50,8 +50,8 @@ namespace {
 // Struct_14077c950_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077c950_entry {
     void* unk00;                        // 00
-    float unk08;                        // 08
-    unsigned char unk0C;                // 0C
+    float priority;                        // 08  src: GUESS (low)
+    unsigned char runMovement;                // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_14077c950_entry) == 0x10, "Struct_14077c950_entry layout");
@@ -231,8 +231,8 @@ void ProcessLists::RunActorUpdates(float priority /* src: GUESS (low) */, Opaque
                 releaseRef((TESObjectREFR*)oldRef);
         }
         float scale = appTimer_2;  // src: GUESS (medium)
-        singletonEntry->unk08 = VATS_GetPlayerUpdateMult(VATS_pInstance) * scale;
-        singletonEntry->unk0C = this->runMovement;
+        singletonEntry->priority = VATS_GetPlayerUpdateMult(VATS_pInstance) * scale;
+        singletonEntry->runMovement = this->runMovement;
         BSJobs_JobList_AddJob((char**)visitor, (void*)sub_140789380, (void*)(unsigned long long)singletonIndex);
         if (singleton)
             releaseRef(singleton);
@@ -266,8 +266,8 @@ void ProcessLists::RunActorUpdates(float priority /* src: GUESS (low) */, Opaque
                     if (oldEntryRef)
                         releaseRef((TESObjectREFR*)oldEntryRef);
                 }
-                entry->unk08 = priority;
-                entry->unk0C = this->runMovement;
+                entry->priority = priority;
+                entry->runMovement = this->runMovement;
                 BSJobs_JobList_AddJob((char**)visitor, (void*)sub_140789320, (void*)newIndex);
             }
             if (process)

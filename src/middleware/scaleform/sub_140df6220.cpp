@@ -11,17 +11,17 @@ namespace {
 // Struct_140df6220_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxExporterInfoImpl at the same offsets
 struct Struct_140df6220_a1 {
-    unsigned int unk00;  // 00
+    unsigned int combined;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned short unk18;               // 18
+    unsigned short version;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x2];
-    unsigned int unk1C;                 // 1C
+    unsigned int flags;                 // 1C  src: GUESS (low)
     unsigned long long Prefix;           // 20
     unsigned long long SWFName;           // 28
     void* unk30;                        // 30
-    unsigned long long unk38;           // 38
+    unsigned long long outCount;           // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df6220_a1) == 0x40, "Struct_140df6220_a1 layout");
 }
@@ -173,8 +173,8 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* exportInfo /* src: GUESS (med
         s2,
         flags);
 
-    exportInfo->unk00 = combined;
-    exportInfo->unk18 = ver;
+    exportInfo->combined = combined;
+    exportInfo->version = ver;
 
     uintptr_t prefixRaw = (str1 & ~3ULL) + 0xC;
     const char* str = prefixRaw ? (const char*)prefixRaw : str_Empty_19;
@@ -184,12 +184,12 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* exportInfo /* src: GUESS (med
     const char* swfName = swfNameRaw ? (const char*)swfNameRaw : str_Empty_19;
     BSFixedString_Set(&exportInfo->SWFName, swfName);
 
-    exportInfo->unk1C = flags;
+    exportInfo->flags = flags;
     exportInfo->unk10 = (exportInfo->SWFName & ~3ULL) + 0xC;
     exportInfo->unk08 = (exportInfo->Prefix & ~3ULL) + 0xC;
 
     GArrayData_Resize_f6770((unsigned long long*)&exportInfo->unk30, finalSize);
-    uint64_t outCount = exportInfo->unk38;
+    uint64_t outCount = exportInfo->outCount;
     for (uint64_t i = 0; i < outCount; ++i) {
         ((uint32_t*)exportInfo->unk30)[i] = finalData[i];
     }

@@ -63,7 +63,7 @@ namespace {
 // Struct_140d2ff80_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2ff80_node {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long probeIndex;                    // 10  src: GUESS (low)
     long long unk18;                    // 18
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
@@ -112,9 +112,9 @@ L6: {
     ++*(long long*)*tableRef;
     Struct_140d2ff80_base* base = (Struct_140d2ff80_base*)*tableRef;
     Struct_140d2ff80_node* node = &((Struct_140d2ff80_node*)base)[idx];
-    long long k = node->unk10;
+    long long k = node->probeIndex;
     if (k == -2) {
-        node->unk10 = -1;
+        node->probeIndex = -1;
         _mm_storeu_si128((__m128i*)&node->unk20,
                          _mm_loadu_si128((__m128i*)key->unk00));
         result = GArray_GASValue_ctor(&node->unk30, key->unk08);
@@ -135,7 +135,7 @@ L6: {
             _mm_storeu_si128((__m128i*)&node->unk20,
                              _mm_loadu_si128((__m128i*)key->unk00));
             result = GArrayBase_GArrayData_assign(&node->unk30, key->unk08);
-            node->unk10 = probeIdx;
+            node->probeIndex = probeIdx;
         } else {
             long long* linkRef = (long long*)&((Struct_140d2ff80_unk10_el*)(((Struct_140d2ff80_base_2*)base)->unk10))[homeIdx];
             long long i = *linkRef;
@@ -152,7 +152,7 @@ L6: {
             _mm_storeu_si128((__m128i*)&node->unk20,
                              _mm_loadu_si128((__m128i*)key->unk00));
             result = GArrayBase_GArrayData_assign(&node->unk30, key->unk08);
-            node->unk10 = -1;
+            node->probeIndex = -1;
         }
         node->unk18 = idx;
     }

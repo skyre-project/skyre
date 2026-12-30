@@ -16,7 +16,7 @@ namespace {
 // Struct_140434e90_stateRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140434e90_stateRef {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int state;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140434e90_stateRef) == 0x10, "Struct_140434e90_stateRef layout");
 }
@@ -35,11 +35,11 @@ void BSFaceGenModelMeshData::Destruct_140434e90() {
     Struct_140434e90_manager* manager = (Struct_140434e90_manager*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (medium) global manager used for the queue call
     Struct_140434e90_stateRef* stateRef = (Struct_140434e90_stateRef*)self->tri;  // src: GUESS (medium) ref whose +0xc word is a state field
     if (stateRef) {
-        int state = stateRef->unk0C;  // src: GUESS (medium) current state word
+        int state = stateRef->state;  // src: GUESS (medium) current state word
         for (;;) {
             if (state == 0x30000001) {
                 // claim the entry: 0x30000001 -> 0x40000000 and queue it
-                int observed = _InterlockedCompareExchange((volatile long*)&stateRef->unk0C, 0x40000000, 0x30000001);  // src: GUESS (medium) value seen by the CAS
+                int observed = _InterlockedCompareExchange((volatile long*)&stateRef->state, 0x40000000, 0x30000001);  // src: GUESS (medium) value seen by the CAS
                 if (observed == 0x30000001) {
                     BSResource_EntryQueue_Push_2ee60(&manager->unk1F8, stateRef, manager->unk228 + 1);
                     break;
@@ -48,7 +48,7 @@ void BSFaceGenModelMeshData::Destruct_140434e90() {
                 continue;
             }
             // release one count from the state word
-            int observed = _InterlockedCompareExchange((volatile long*)&stateRef->unk0C, state - 1, state);  // src: GUESS (medium) value seen by the CAS
+            int observed = _InterlockedCompareExchange((volatile long*)&stateRef->state, state - 1, state);  // src: GUESS (medium) value seen by the CAS
             if (observed == state) break;
             state = observed;
         }

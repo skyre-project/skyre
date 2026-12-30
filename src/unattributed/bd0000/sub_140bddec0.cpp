@@ -8,7 +8,7 @@ namespace {
 struct Struct_140bddec0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bddec0_node) == 0x18, "Struct_140bddec0_node layout");
 }
@@ -25,9 +25,9 @@ extern "C" unsigned char sub_140bddec0(clib::BSTScatterTable* self, u64* key /* 
         // bucket index: mask hash by (capacity - 1)
         unsigned long long bucketIdx = (self->capacity - 1u) & hash;  // src: GUESS (medium)
         Struct_140bddec0_node* node = &((Struct_140bddec0_node*)table)[bucketIdx];
-        if (node->unk10 != 0) {
+        if (node->next != 0) {
             while (node->unk00 != *key) {
-                node = (Struct_140bddec0_node*)node->unk10;
+                node = (Struct_140bddec0_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)self->sentinel) return 0;
             }
             int* value = (int*)node->unk08;  // src: GUESS (medium)

@@ -48,15 +48,15 @@ namespace {
 // Struct_140880070_combatState3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140880070_combatState3 {
     unsigned char _pad_0[0x8];
-    Struct_140880070_subState* unk08;  // 08
+    Struct_140880070_subState* subState;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int targetHandle;                 // 28  src: GUESS (low)
+    unsigned int actorHandle;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    Struct_140880070_targetRef* unkD0;  // D0
-    void* unkD8;                        // D8
+    Struct_140880070_targetRef* targetRef;  // D0  src: GUESS (low)
+    void* actorRef;                        // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140880070_combatState3) == 0xE0, "Struct_140880070_combatState3 layout");
 }
@@ -133,13 +133,13 @@ namespace {
 // Struct_140880320_subA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140880320_subA {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int handleA;                 // 28  src: GUESS (low)
+    unsigned int handleB;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* refA;                        // D0  src: GUESS (low)
+    void* refB;                        // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140880320_subA) == 0xE0, "Struct_140880320_subA layout");
 }
@@ -204,10 +204,10 @@ void CombatBehaviorBlock::Enter() {
     Struct_140880070_targetRef* targetRef;  // src: GUESS (medium)
     unsigned int targetHandle;  // src: GUESS (medium)
     if (combatState->unkC8 != 0) {
-        targetRef = combatState->unkD0;
+        targetRef = combatState->targetRef;
         targetHandle = 0;
     } else {
-        targetHandle = combatState->unk28;
+        targetHandle = combatState->targetHandle;
         targetRef = nullptr;
     }
 
@@ -230,10 +230,10 @@ void CombatBehaviorBlock::Enter() {
     char* actorRef;  // src: GUESS (medium)
     unsigned int actorHandle;  // src: GUESS (medium)
     if (combatState2->unkC8 != 0) {
-        actorRef = (char*)combatState2->unkD8;
+        actorRef = (char*)combatState2->actorRef;
         actorHandle = 0;
     } else {
-        actorHandle = combatState2->unk2C;
+        actorHandle = combatState2->actorHandle;
         actorRef = nullptr;
     }
 
@@ -251,7 +251,7 @@ void CombatBehaviorBlock::Enter() {
     holder2.ptr = actorRef;
 
     Struct_140880070_combatState3* combatState3 = (combatCtx->unk158)->unk20;  // src: GUESS (medium)
-    Struct_140880070_subState* subState = combatState3->unk08;  // src: GUESS (low)
+    Struct_140880070_subState* subState = combatState3->subState;  // src: GUESS (low)
 
     float negThresh = fCombatBlockMaxTargetRetreatVelocity;  // src: GUESS (low) negated range threshold
     float distSq;  // src: GUESS (medium) squared distance to target
@@ -301,10 +301,10 @@ void CombatBehaviorBlock::Update() {
     char* refA;  // src: GUESS (low)
     unsigned int handleA;  // src: GUESS (low)
     if (subA->unkC8 != 0) {
-        refA = (char*)subA->unkD0;
+        refA = (char*)subA->refA;
         handleA = 0;
     } else {
-        handleA = subA->unk28;
+        handleA = subA->handleA;
         refA = nullptr;
     }
 
@@ -326,10 +326,10 @@ void CombatBehaviorBlock::Update() {
     Actor* refB;  // src: GUESS (low) [retyped refB -> Actor: GUESS (confidence: medium), read off the code]
     unsigned int handleB;  // src: GUESS (low)
     if (subB->unkC8 != 0) {
-        refB = (Actor*)subB->unkD8;
+        refB = (Actor*)subB->refB;
         handleB = 0;
     } else {
-        handleB = subB->unk2C;
+        handleB = subB->handleB;
         refB = nullptr;
     }
 

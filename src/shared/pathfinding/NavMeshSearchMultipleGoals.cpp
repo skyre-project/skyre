@@ -42,7 +42,7 @@ namespace {
 // Struct_1404f0bd0_mesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f0bd0_mesh {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     long long unk28;  // 28
 };
@@ -53,7 +53,7 @@ namespace {
 struct Struct_1404f0bd0_scrapArr {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -71,7 +71,7 @@ namespace {
 // Struct_1404f0bd0_gm: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404f0bd0_gm {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* gVerts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     long long unk28;  // 28
 };
@@ -89,8 +89,8 @@ static_assert(sizeof(Struct_1404f0bd0_startLoc) == 0x10, "Struct_1404f0bd0_start
 namespace {
 // Struct_1404f0bd0_startRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404f0bd0_startRef {
-    Struct_1404f0bd0_mesh* unk00;       // 00
-    unsigned short unk08;               // 08
+    Struct_1404f0bd0_mesh* mesh;       // 00  src: GUESS (low)
+    unsigned short triIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1404f0bd0_startRef) == 0x10, "Struct_1404f0bd0_startRef layout");
@@ -219,13 +219,13 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
     Struct_1404f0bd0_startRef* startRef /* src: GUESS (medium) */ = (Struct_1404f0bd0_startRef*)startRef__p;
     NavMeshSearchContext* self = (NavMeshSearchContext*)pathCtx;
     Struct_1404f0bd0_startLoc* startLoc = (Struct_1404f0bd0_startLoc*)&self->startNavMesh;
-    Struct_1404f0bd0_mesh* mesh = startRef->unk00;
+    Struct_1404f0bd0_mesh* mesh = startRef->mesh;
     startLoc->unk00 = mesh;
-    unsigned short triIdx = startRef->unk08;
+    unsigned short triIdx = startRef->triIndex;
     self->startTriangle = triIdx;
 
     unsigned short* tri = (unsigned short*)(mesh->unk28 + ((unsigned long long)triIdx << 4));
-    float* verts = (float*)mesh->unk10;
+    float* verts = (float*)mesh->verts;
     unsigned long long startOffsetA = 3ULL * tri[0];
     unsigned long long startOffsetB = 3ULL * tri[1];
     unsigned long long startOffsetC = 3ULL * tri[2];
@@ -268,7 +268,7 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
     Struct_1404f0bd0_scrapArr* scrapArr = (Struct_1404f0bd0_scrapArr*)&self->goalKeys;
     unsigned int* pSize = (unsigned int*)&scrapArr->unk18;
     unsigned int req = *pSize + count;
-    unsigned int cap = scrapArr->unk10;
+    unsigned int cap = scrapArr->capacity;
     if (req > cap) {
         IAllocatorFunctorNoReset func(((char*)scrapArr));
         BSTArrayBase_SetAllocSize(pSize, (void***)&func, cap, req, 4);
@@ -291,7 +291,7 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
                     unsigned int idx;
                     {
                         IAllocatorFunctor func(((char*)scrapArr));
-                        idx = BSTArrayBase_AddUninitialized(pSize, &func, scrapArr->unk10, 4);
+                        idx = BSTArrayBase_AddUninitialized(pSize, &func, scrapArr->capacity, 4);
                     }
                     ((unsigned int*)scrapArr->unk08)[idx] = packedGoal;
                     Struct_1404f0bd0_gm* gm = goalMesh.p;
@@ -300,7 +300,7 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
                         unsigned short gt = goalTri;
                         self->firstGoalTriangle = gt;
                         unsigned short* gTriPtr = (unsigned short*)(gm->unk28 + ((unsigned long long)gt << 4));
-                        float* gVerts = (float*)gm->unk10;
+                        float* gVerts = (float*)gm->gVerts;
                         unsigned long long goalOffsetA = 3ULL * gTriPtr[0];
                         unsigned long long goalOffsetB = 3ULL * gTriPtr[1];
                         unsigned long long goalOffsetC = 3ULL * gTriPtr[2];
@@ -316,7 +316,7 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
                     unsigned int idx;
                     {
                         IAllocatorFunctor func(((char*)scrapArr));
-                        idx = BSTArrayBase_AddUninitialized(pSize, &func, scrapArr->unk10, 4);
+                        idx = BSTArrayBase_AddUninitialized(pSize, &func, scrapArr->capacity, 4);
                     }
                     ((unsigned int*)scrapArr->unk08)[idx] = 0xFFFFFFFF;
                 }
@@ -324,7 +324,7 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
                 unsigned int idx;
                 {
                     IAllocatorFunctor func(((char*)scrapArr));
-                    idx = BSTArrayBase_AddUninitialized(pSize, &func, scrapArr->unk10, 4);
+                    idx = BSTArrayBase_AddUninitialized(pSize, &func, scrapArr->capacity, 4);
                 }
                 ((unsigned int*)scrapArr->unk08)[idx] = 0xFFFFFFFF;
             }

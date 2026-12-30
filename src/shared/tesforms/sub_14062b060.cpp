@@ -26,7 +26,7 @@ namespace {
 // Struct_14062b060_homeOfOccupant: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062b060_homeOfOccupant {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14062b060_homeOfOccupant) == 0x18, "Struct_14062b060_homeOfOccupant layout");
 }
@@ -50,7 +50,7 @@ struct Struct_14062b060_freeSlot {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_14062b060_freeSlot* unk10;   // 10
+    Struct_14062b060_freeSlot* nextNode;   // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14062b060_freeSlot) == 0x18, "Struct_14062b060_freeSlot layout");
 }
@@ -140,14 +140,14 @@ extern "C" bool sub_14062b060(clib::BSTScatterTableBody* self /* src: GUESS (med
                     nextNode = (char*)bucket->unk10;
                     freeSlot->unk00 = *keyPtr;
                     BSFixedString_ctor_b1040((void**)&freeSlot->unk08, (void* const*)valueSrc);
-                    *(char**)&freeSlot->unk10 = nextNode;
+                    *(char**)&freeSlot->nextNode = nextNode;
                     *(char**)&bucket->unk10 = (char*)freeSlot;
                 } else {
-                    for (walk = (Struct_14062b060_walk*)homeOfOccupant->unk10; (char*)walk != (char*)bucket; walk = (Struct_14062b060_walk*)walk->unk10)
+                    for (walk = (Struct_14062b060_walk*)homeOfOccupant->freeSlot; (char*)walk != (char*)bucket; walk = (Struct_14062b060_walk*)walk->unk10)
                         homeOfOccupant = (Struct_14062b060_homeOfOccupant*)walk;
                     *(Pair16*)freeSlot = *(Pair16*)bucket;
-                    *(unsigned long long*)&freeSlot->unk10 = (unsigned long long)bucket->unk10;
-                    homeOfOccupant->unk10 = (char*)freeSlot;
+                    *(unsigned long long*)&freeSlot->nextNode = (unsigned long long)bucket->unk10;
+                    homeOfOccupant->freeSlot = (char*)freeSlot;
                     savedNextFree = (char*)self->sentinel;
                     bucket->unk00 = *keyPtr;
                     BSFixedString_ctor_b1040((void**)&bucket->unk08, (void* const*)valueSrc);

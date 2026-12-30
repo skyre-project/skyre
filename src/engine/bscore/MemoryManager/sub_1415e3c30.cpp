@@ -29,7 +29,7 @@ namespace {
 // Struct_1415e3c30_treeHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3c30_treeHead {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* treeCur;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e3c30_treeHead) == 0x10, "Struct_1415e3c30_treeHead layout");
 }
@@ -77,7 +77,7 @@ extern "C" UIImageTextureSlot* sub_1415e3c30(unsigned long long key) {
     }
     Struct_1415e3c30_treeHead* treeHead = (Struct_1415e3c30_treeHead*)*g_pTreeNode;  // src: GUESS (medium)
     char* lowerBound = (char*)treeHead;  // src: GUESS (medium)
-    Struct_1415e3c30_treeCur* treeCur = (Struct_1415e3c30_treeCur*)treeHead->unk08;  // src: GUESS (medium)
+    Struct_1415e3c30_treeCur* treeCur = (Struct_1415e3c30_treeCur*)treeHead->treeCur;  // src: GUESS (medium)
     Struct_1415e3c30_found* found;  // src: GUESS (medium)
     // descend the RB-tree until a leaf (is-nil flag at +0x19) is reached
     if (treeCur->unk19 == 0) {

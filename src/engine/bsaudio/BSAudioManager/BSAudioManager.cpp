@@ -32,8 +32,8 @@ namespace {
 // Struct_140ccb170_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ccb170_rec {
     unsigned char _pad_0[0x4C];
-    int unk4C;                          // 4C
-    int unk50;                          // 50
+    int seqId;                          // 4C  src: GUESS (low)
+    int soundType;                          // 50  src: GUESS (low)
     unsigned char _pad_54[0x54];
     int unkA8;  // A8
     unsigned char _pad_AC[0x4];
@@ -59,8 +59,8 @@ void BSAudioManager::GetSoundHandleByFile(int* out, void* initData /* src: GUESS
     // fresh sequence id for this record
     int seqId /* src: GUESS (high) */ = _InterlockedExchangeAdd(&g_BSAudioManager_int_3, 1) + 1;
     Struct_140ccb170_rec* rec /* src: GUESS (medium) */ = (Struct_140ccb170_rec*)(char*)((BSXAudio2Audio*)tPlatformInstanceS)->GetGameSound(initData);
-    rec->unk50 = soundType;
-    rec->unk4C = seqId;
+    rec->soundType = soundType;
+    rec->seqId = seqId;
     rec->unkA8 = extra;
     out[0] = seqId;
     ((Struct_140ccb170_out*)out)->unk04 = 0;
@@ -68,7 +68,7 @@ void BSAudioManager::GetSoundHandleByFile(int* out, void* initData /* src: GUESS
     // this+0x58 is stateMap
     SetInitialMapEntry(seqId, soundType, StateMapRWLock, &this->stateMap);
     Opaque_140ccb170_tmpSlot* tmpSlot /* src: GUESS (low) */ = 0;
-    this->ComposeMessage(0x19, rec->unk4C, 0, rec, (NiAVObject**)&tmpSlot, (int*)NiPoint3_ZERO);
+    this->ComposeMessage(0x19, rec->seqId, 0, rec, (NiAVObject**)&tmpSlot, (int*)NiPoint3_ZERO);
 }
 
 // sub_140ccb290  name: BSAudioManager::GetSoundHandleByName  // src: COMMONLIB (CommonLibSSE-po3)

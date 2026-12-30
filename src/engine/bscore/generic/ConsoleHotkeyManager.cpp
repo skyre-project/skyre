@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_14090df60_DAT_14219e5c0) == 0x164, "Struct_14090df60
 namespace {
 // Struct_14090df60_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090df60_listHead {
-    void* unk00;  // 00
+    void* nodeHead;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14090df60_listHead) == 0x8, "Struct_14090df60_listHead layout");
 }
@@ -45,9 +45,9 @@ struct Struct_14090df60_flaggedNode {
     unsigned char _pad_0[0x8];
     int unk08;                          // 08
     int unk0C;                          // 0C
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int nodeType;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     float unk28;                        // 28
     float unk2C;                        // 2C
@@ -83,7 +83,7 @@ BSEventNotifyControl ConsoleHotkeyManager::ProcessEvent(void* listHead__p) {
         return BSEventNotifyControl::kContinue;
     if (ControlMap_pInstance->byTextEntryCount > 0)
         return BSEventNotifyControl::kContinue;
-    Struct_14090df60_flaggedNode* nodeHead = (Struct_14090df60_flaggedNode*)listHead->unk00;  // src: GUESS (medium)
+    Struct_14090df60_flaggedNode* nodeHead = (Struct_14090df60_flaggedNode*)listHead->nodeHead;  // src: GUESS (medium)
     Struct_14090df60_flaggedNode* scanNode = nodeHead;  // src: GUESS (medium)
     int typeFlags = 0;  // src: GUESS (medium)
     // First pass: OR together a bit per matching node type over the live nodes.
@@ -92,7 +92,7 @@ BSEventNotifyControl ConsoleHotkeyManager::ProcessEvent(void* listHead__p) {
         if (!scanNode->unk0C)
             flaggedNode = scanNode;
         if (flaggedNode && flaggedNode->unk28 != 0.0f && flaggedNode->unk2C >= 0.0f && !flaggedNode->unk08) {
-            int nodeType = flaggedNode->unk20;  // src: GUESS (medium)
+            int nodeType = flaggedNode->nodeType;  // src: GUESS (medium)
             if (nodeType == g_Console_InitModifierKeyCodes_int || nodeType == g_Console_InitModifierKeyCodes_int_4) {
                 typeFlags |= 1;
             } else if (nodeType == g_Console_InitModifierKeyCodes_int_2 || nodeType == g_Console_InitModifierKeyCodes_int_5) {
@@ -101,7 +101,7 @@ BSEventNotifyControl ConsoleHotkeyManager::ProcessEvent(void* listHead__p) {
                 typeFlags |= 4;
             }
         }
-        scanNode = (Struct_14090df60_flaggedNode*)scanNode->unk10;
+        scanNode = (Struct_14090df60_flaggedNode*)scanNode->next;
     }
     char anyDispatched = 0;  // src: GUESS (medium)
     if (nodeHead) {
@@ -120,7 +120,7 @@ BSEventNotifyControl ConsoleHotkeyManager::ProcessEvent(void* listHead__p) {
                         unsigned int prevIndex = entryIndex;  // src: GUESS (low)
                         if (matchIndex != -1)
                             break;
-                        bool matches = entryPtr[-1] == targetNode->unk20 && entryPtr[0] == typeFlags && entryPtr[-2] == targetNode->unk08;  // src: GUESS (medium)
+                        bool matches = entryPtr[-1] == targetNode->nodeType && entryPtr[0] == typeFlags && entryPtr[-2] == targetNode->unk08;  // src: GUESS (medium)
                         ++entryIndex;
                         entryPtr += 12;
                         matchIndex = matches ? (int)prevIndex : -1;
@@ -137,7 +137,7 @@ BSEventNotifyControl ConsoleHotkeyManager::ProcessEvent(void* listHead__p) {
                     }
                 }
             }
-            nodeHead = (Struct_14090df60_flaggedNode*)nodeHead->unk10;
+            nodeHead = (Struct_14090df60_flaggedNode*)nodeHead->next;
         } while (nodeHead);
     }
     return (BSEventNotifyControl)(anyDispatched != 0);

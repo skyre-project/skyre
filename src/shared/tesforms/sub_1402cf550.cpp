@@ -18,7 +18,7 @@ struct Struct_1402cf550_self {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* table;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cf550_self) == 0x28, "Struct_1402cf550_self layout");
 }
@@ -72,7 +72,7 @@ struct RefPtr {
 extern "C" int sub_1402cf550(Struct_1402cf550_self* self /* src: GUESS (medium) */, char*** matchCtx /* src: GUESS (low) */) {
     char** cur = 0;  // src: GUESS (medium) current table slot
     char** end = 0;  // src: GUESS (medium) end of table slots
-    char** table = (char**)self->unk20;  // src: GUESS (medium) scatter table slot array
+    char** table = (char**)self->table;  // src: GUESS (medium) scatter table slot array
     if (table) {
         end = table + 2 * (unsigned long long)self->unk04;
         bool ok = false;  // src: GUESS (high) found a non-empty slot

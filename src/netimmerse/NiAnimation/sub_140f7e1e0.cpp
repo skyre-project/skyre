@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140f7e1e0_unk00) == 0x20, "Struct_140f7e1e0_unk00 la
 namespace {
 // Struct_140f7e1e0_valueRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7e1e0_valueRef {
-    void* unk00;  // 00
+    void* refVal;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f7e1e0_valueRef) == 0x8, "Struct_140f7e1e0_valueRef layout");
 }
@@ -57,7 +57,7 @@ struct Opaque_140f7dc10_inner;
 namespace {
 // Struct_140f7e1e0_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7e1e0_newNode {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -92,14 +92,14 @@ extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (me
     long long returnValue = 0;  // src: GUESS (low)
     if (node) {
         while (!(*(unsigned char (**)(char*, void*, char*))(self->unk00)->unk10)((char*)self, key, (char*)node->unk08)) {
-            node = (Struct_140f7e1e0_newNode*)node->unk00;
+            node = (Struct_140f7e1e0_newNode*)node->next;
             if (!node)
                 goto LABEL_4;
         }
         if (!self->_copy)
             node->unk08 = key;
         Struct_140f7e1e0_oldValue* oldValue = (Struct_140f7e1e0_oldValue*)node->unk10;  // src: GUESS (medium)
-        Struct_140f7e1e0_newValue* newValue = (Struct_140f7e1e0_newValue*)valueRef->unk00;  // src: GUESS (medium)
+        Struct_140f7e1e0_newValue* newValue = (Struct_140f7e1e0_newValue*)valueRef->refVal;  // src: GUESS (medium)
         returnValue = (long long)newValue;
         if ((char*)oldValue != (char*)newValue) {
             if (newValue)
@@ -111,7 +111,7 @@ extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (me
                     returnValue = ((long long (*)(char*))(*(const NiRefObject_vtbl**)oldValue)->DeleteThis)((char*)oldValue);
             }
         }
-        char* value = (char*)valueRef->unk00;  // src: GUESS (medium)
+        char* value = (char*)valueRef->refVal;  // src: GUESS (medium)
         if (value && _InterlockedExchangeAdd((volatile long*)(value + 8), -1) == 1)
             return ((long long (*)(char*))(*(const NiRefObject_vtbl**)value)->DeleteThis)(value);
     } else {
@@ -121,23 +121,23 @@ extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (me
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_140f7e1e0_newNode* newNode = (Struct_140f7e1e0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL, 0, false);  // src: GUESS (medium)
         if (newNode) {
-            newNode->unk00 = 0;
+            newNode->next = 0;
             newNode->unk08 = 0;
             newNode->unk10 = 0;
         } else {
             newNode = nullptr;
         }
-        Struct_140f7e1e0_refVal* refVal = (Struct_140f7e1e0_refVal*)valueRef->unk00;  // src: GUESS (medium)
+        Struct_140f7e1e0_refVal* refVal = (Struct_140f7e1e0_refVal*)valueRef->refVal;  // src: GUESS (medium)
         char* refHolder = (char*)refVal;  // src: GUESS (low)
         if (refVal)
             _InterlockedIncrement((volatile long*)&refVal->unk08);
         refHolder = (char*)refVal;
         (*(void (**)(char*, char**, void*, char**))(self->unk00)->unk18)((char*)self, (char**)newNode, key, &refHolder);
-        newNode->unk00 = *(char**)(self->ppkHashTable + bucketOffset);
+        newNode->next = *(char**)(self->ppkHashTable + bucketOffset);
         returnValue = self->ppkHashTable;
         *(char**)(returnValue + bucketOffset) = (char*)newNode;
         ++self->allocator;
-        char* value = (char*)valueRef->unk00;  // src: GUESS (medium)
+        char* value = (char*)valueRef->refVal;  // src: GUESS (medium)
         if (value) {
             if (_InterlockedExchangeAdd((volatile long*)(value + 8), -1) == 1)
                 return ((long long (*)(char*))(*(const NiRefObject_vtbl**)value)->DeleteThis)(value);

@@ -17,7 +17,7 @@ namespace {
 // Struct_1410b5c90_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b5c90_a2 {
     unsigned char _pad_0[0x2A0];
-    char* unk2A0;  // 2A0
+    char* secondStream;  // 2A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b5c90_a2) == 0x2A8, "Struct_1410b5c90_a2 layout");
 }
@@ -37,12 +37,12 @@ extern "C" void hkConstraintCinfo_SaveBinary(void* self, void* serializer);  // 
 extern "C" int sub_1410b5c90(hkBallAndSocketConstraintCinfo* self /* src: GUESS (medium) */, Struct_1410b5c90_a2* stream /* src: GUESS (medium) */) {
     hkConstraintCinfo_SaveBinary(self, stream);
     Struct_1410b5c90_v4* unk08 = (Struct_1410b5c90_v4*)self->unk08;
-    Struct_1410b5c90_v5* unk2A0 = (Struct_1410b5c90_v5*)stream->unk2A0;
+    Struct_1410b5c90_v5* unk2A0 = (Struct_1410b5c90_v5*)stream->secondStream;
     int componentSize = 0x10;
     int bytesWritten = (((int (*)(void*, void*, int, int*, int))unk2A0->unk18))(unk2A0, (char*)&unk08->unk30, 0x10, &componentSize, 1);
     componentSize = 0x10;
     unk2A0->unk08 += bytesWritten;
-    Struct_1410b5c90_v5* secondStream = (Struct_1410b5c90_v5*)stream->unk2A0;
+    Struct_1410b5c90_v5* secondStream = (Struct_1410b5c90_v5*)stream->secondStream;
     int result = (((int (*)(void*, void*, int, int*, int))secondStream->unk18))(secondStream, (char*)&unk08->unk40, 0x10, &componentSize, 1);
     secondStream->unk08 += result;
     return result;

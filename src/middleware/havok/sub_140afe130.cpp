@@ -102,7 +102,7 @@ struct Struct_140afe130_cursor {
     unsigned char unk3C[0x8];           // 3C  src: SHAPE (embedded object: address only)
     unsigned char unk44[0x8];           // 44  src: SHAPE (embedded object: address only)
     unsigned short unk4C;               // 4C
-    unsigned short unk4E;               // 4E
+    unsigned short flagValue;               // 4E  src: GUESS (low)
     unsigned char _pad_50[0x30];
 };
 static_assert(sizeof(Struct_140afe130_cursor) == 0x80, "Struct_140afe130_cursor layout");
@@ -140,7 +140,7 @@ namespace {
 // Struct_140afe130_monCur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afe130_monCur2 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -151,7 +151,7 @@ namespace {
 // Struct_140afe130_monCurEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afe130_monCurEnd {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -182,7 +182,7 @@ namespace {
 // Struct_140afe130_mon: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afe130_mon {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* monCur;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -204,7 +204,7 @@ namespace {
 // Struct_140afe130_monCur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afe130_monCur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
 };
@@ -215,7 +215,7 @@ namespace {
 // Struct_140afe130_monEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afe130_monEnd {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* monCurEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -225,8 +225,8 @@ static_assert(sizeof(Struct_140afe130_monEnd) == 0x20, "Struct_140afe130_monEnd 
 namespace {
 // Struct_140afe130_val: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afe130_val {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long valFirst;                    // 00  src: GUESS (low)
+    long long valSecond;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140afe130_val) == 0x10, "Struct_140afe130_val layout");
 }
@@ -275,13 +275,13 @@ extern "C" void hkJobQueue_addJob_f9700(void* cs, __int64 job, unsigned priority
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) */, void* jobQueue /* src: GUESS (low) */, void* waiter /* src: GUESS (low) */, char flagValue /* src: GUESS (low) */) {
     Struct_140afe130_mon* mon = (Struct_140afe130_mon*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140afe130_monCur* monCur = (Struct_140afe130_monCur*)mon->unk08;
+    Struct_140afe130_monCur* monCur = (Struct_140afe130_monCur*)mon->monCur;
     if ((uintptr_t)monCur < (uintptr_t)mon->unk18) {
         monCur->unk00 = "LtgenerateMultiThreading";
         monCur->unk10 = "Stadd jobs";
         unsigned __int64 tsc = __rdtsc();
-        monCur->unk08 = tsc;
-        mon->unk08 = (void*)((uintptr_t)monCur + 0x18);
+        monCur->tsc = tsc;
+        mon->monCur = (void*)((uintptr_t)monCur + 0x18);
     }
 
     unsigned int count = jobSet->unk08 & 0x7FFFFFFFu;
@@ -315,8 +315,8 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) *
             char* item = (char*)cursor - 0x2C;
             Struct_140afe130_val* val = (Struct_140afe130_val*)*(__int64**)&((Struct_140afe130_a1_el*)(*(__int64*)jobSet))[curIdx].unk08;
             if (item != nullptr) {
-                __int64 valFirst = val->unk00;
-                __int64 valSecond = val->unk08;
+                __int64 valFirst = val->valFirst;
+                __int64 valSecond = val->valSecond;
                 Struct_140afe130_v26* nodeRef = (Struct_140afe130_v26*)*(__int64*)&((Struct_140afe130_curIdx*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)jobSet))[curIdx].unk00))->unk58;
                 *(void**)item = nullptr;
                 *(unsigned*)((char*)cursor - 0x24) = 0;
@@ -365,7 +365,7 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) *
                 *(__int64*)cursor->unk1C = valSecond;
                 *(__int64*)cursor->unk24 = valFirst;
                 *(__int64*)cursor->unk44 = 0;
-                cursor->unk4E = 0x0101u;
+                cursor->flagValue = 0x0101u;
 
                 int cap = *(int*)cursor & 0x3FFFFFFF;
                 if (cap < reqCount) {
@@ -380,7 +380,7 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) *
                     (char*)(uintptr_t)(unsigned)(8 * ((Struct_140afe130_unk98*)nodeRef->unk98)->unk08));
             }
 
-            *(char*)&cursor->unk4E = flagValue;
+            *(char*)&cursor->flagValue = flagValue;
 
             HkJob job;
             job.size = 0x20;
@@ -414,7 +414,7 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) *
     if ((uintptr_t)monCur2 < (uintptr_t)mon2->unk18) {
         monCur2->unk00 = "StprocessAllJobs";
         unsigned __int64 tsc = __rdtsc();
-        monCur2->unk08 = tsc;
+        monCur2->tsc = tsc;
         mon2->unk08 = &monCur2->unk10;
     }
 
@@ -488,13 +488,13 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) *
 
     Struct_140afe130_monEnd* monEnd = (Struct_140afe130_monEnd*)TlsGetValue(hkMonitorStream_m_instance);
     void* result = monEnd;
-    Struct_140afe130_monCurEnd* monCurEnd = (Struct_140afe130_monCurEnd*)monEnd->unk08;
+    Struct_140afe130_monCurEnd* monCurEnd = (Struct_140afe130_monCurEnd*)monEnd->monCurEnd;
     if ((uintptr_t)monCurEnd < (uintptr_t)monEnd->unk18) {
         monCurEnd->unk00 = "lt";
         unsigned __int64 tsc = __rdtsc();
         result = (void*)tsc;
-        monCurEnd->unk08 = tsc;
-        monEnd->unk08 = &monCurEnd->unk10;
+        monCurEnd->tsc = tsc;
+        monEnd->monCurEnd = &monCurEnd->unk10;
     }
     return result;
 }

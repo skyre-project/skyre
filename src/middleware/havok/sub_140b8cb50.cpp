@@ -24,7 +24,7 @@ namespace {
 // Struct_140b8cb50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b8cb50_a1 {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;               // 04
+    unsigned short numContactPoints;               // 04  src: GUESS (medium)
     unsigned short unk06;               // 06
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
@@ -41,7 +41,7 @@ extern "C" long long sub_140b8cb50(Struct_140b8cb50_a1* object /* src: GUESS (lo
     _mm_store_ps((float*)&object->unk20, t1);
     char* unk30 = (char*)((Struct_140b8cb50_a2*)simpleContactConstraintAtom)->unk30;
     int index = 0;
-    object->unk04 = simpleContactConstraintAtom->numContactPoints;
+    object->numContactPoints = simpleContactConstraintAtom->numContactPoints;
     char* srcCursor = (char*)(0x20LL * object->unk06) + (long long)object + 0x30;
     char* sourceProperties = (char*)(0x20LL * simpleContactConstraintAtom->numReservedContactPoints) + (long long)simpleContactConstraintAtom + 0x30;
     long long result = simpleContactConstraintAtom->contactPointPropertiesStriding;

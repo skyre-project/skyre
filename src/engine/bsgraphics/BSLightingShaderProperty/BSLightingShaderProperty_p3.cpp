@@ -24,7 +24,7 @@ struct Struct_1415195d0_material {
     unsigned char _pad_8[0x40];
     void* unk48;  // 48
     unsigned char _pad_50[0x10];
-    void* unk60;  // 60
+    void* defaultTex;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x8];
     unsigned int unk70;  // 70
     unsigned char _pad_74[0x14];
@@ -77,11 +77,11 @@ void BSLightingShaderProperty::UpdateMaterialFromShaderFlags(NiObjectNET* node /
         }
         material->unk70 = 3;
     }
-    if (Any(self->flags, 0x200000000000000ull) && !material->unk60) {
+    if (Any(self->flags, 0x200000000000000ull) && !material->defaultTex) {
         char* defaultTex = g_pNiSourceTexture_5;  // src: GUESS (medium) (global default texture object)
         if (defaultTex) {
             _InterlockedIncrement((volatile long*)&((NiRefObject*)defaultTex)->_refCount);
-            material->unk60 = defaultTex;
+            material->defaultTex = defaultTex;
         }
     }
     if (Any(self->flags, 1) && 0.0f >= ((BSLightingShaderMaterialBase*)self->material)->specularPower) material->unk88 = 1.0f;

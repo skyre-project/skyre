@@ -195,7 +195,7 @@ namespace {
 // Struct_14123b4c0_pair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123b4c0_pair {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int pairScale;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14123b4c0_pair) == 0x10, "Struct_14123b4c0_pair layout");
@@ -223,9 +223,9 @@ namespace {
 // Struct_14123b4c0_skeleton: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14123b4c0_skeleton {
     unsigned char _pad_0[0x8];
-    Struct_14123b4c0_skeleton_unk08* unk08;  // 08
+    Struct_14123b4c0_skeleton_unk08* bones;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int boneCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14123b4c0_skeleton) == 0x20, "Struct_14123b4c0_skeleton layout");
@@ -297,7 +297,7 @@ struct Struct_14123bfb0_list {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14123bfb0_list) == 0x20, "Struct_14123bfb0_list layout");
@@ -366,19 +366,19 @@ long long BSPathSmootherPOVSearch::CreatePathingNodes(void* pairs__p, void* skel
     Struct_14123b4c0_pairs* pairs /* src: GUESS (low) */ = (Struct_14123b4c0_pairs*)pairs__p;
     Struct_14123b4c0_skeleton* skeleton /* src: GUESS (medium) */ = (Struct_14123b4c0_skeleton*)skeleton__p;
     void* obj = self->nodeGenerator;  // src: GUESS (medium)
-    (*(void (**)(void*, void*, void*))(*(char**)obj + 0x8))(obj, &skeleton->unk08->unk10, ((char*)NiPoint3_ZERO));
+    (*(void (**)(void*, void*, void*))(*(char**)obj + 0x8))(obj, &skeleton->bones->unk10, ((char*)NiPoint3_ZERO));
     obj = self->nodeGenerator;
-    (*(void (**)(void*, void*, void*))(*(char**)obj + 0x18))(obj, &skeleton->unk08->unk10, &skeleton->unk08->unk38);
-    int boneCount = skeleton->unk18;  // src: GUESS (medium)
+    (*(void (**)(void*, void*, void*))(*(char**)obj + 0x18))(obj, &skeleton->bones->unk10, &skeleton->bones->unk38);
+    int boneCount = skeleton->boneCount;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (medium)
     unsigned int next = 0;  // src: GUESS (medium)
     if (boneCount != 1) {
         do {
-            char* bones = (char*)skeleton->unk08;  // src: GUESS (medium)
+            char* bones = (char*)skeleton->bones;  // src: GUESS (medium)
             next = i + 1;
             Struct_14123b4c0_pair* pair = &pairs->unk08[(unsigned long long)next];  // src: GUESS (medium)
             long long offA = 0x60LL * i;  // src: GUESS (medium)
-            int pairScale = pair->unk08;  // src: GUESS (low)
+            int pairScale = pair->pairScale;  // src: GUESS (low)
             unsigned int buf[5];  // src: GUESS (low)
             buf[0] = *(unsigned int*)(bones + offA + 0x8);
             buf[1] = *(unsigned int*)(bones + offA + 0xC);
@@ -391,13 +391,13 @@ long long BSPathSmootherPOVSearch::CreatePathingNodes(void* pairs__p, void* skel
             obj = self->nodeGenerator;
             (*(void (**)(void*, void*, void*))(*(char**)obj + 0x18))(
                 obj, bones + 0x60LL * next + 0x10, bones + 0x60LL * next + 0x38);
-            boneCount = skeleton->unk18;
+            boneCount = skeleton->boneCount;
             i = next;
         } while (next < (unsigned int)(boneCount - 1));
     }
     obj = self->nodeGenerator;
     return (*(long long (**)(void*, void*, void*))(*(char**)obj + 0x8))(
-        obj, 0x60LL * (unsigned int)(boneCount - 1) + (char*)((Struct_14123b4c0_unk08*)skeleton->unk08)->unk38, ((char*)NiPoint3_ZERO));
+        obj, 0x60LL * (unsigned int)(boneCount - 1) + (char*)((Struct_14123b4c0_unk08*)skeleton->bones)->unk38, ((char*)NiPoint3_ZERO));
 }
 
 // sub_14123e0b0  name: BSPathSmootherPOVSearch::~BSPathSmootherPOVSearch  // src: GUESS (confidence: high) (calls the class destructor, then frees 0x2f8 bytes when flags&1 is set)
@@ -420,7 +420,7 @@ void BSPathSmootherPOVSearch::CheckAndAddNodeConnections(void* list__p, unsigned
     SKD_FN(14123bfb0);
     Struct_14123bfb0_list* list /* src: GUESS (medium) */ = (Struct_14123bfb0_list*)list__p;
     Opaque_14123bfb0_arg5* resultArray /* src: GUESS (low) */ = (Opaque_14123bfb0_arg5*)arg5__p;
-    unsigned entryCount = list->unk18;  // src: GUESS (medium)
+    unsigned entryCount = list->entryCount;  // src: GUESS (medium)
     unsigned failureCount = 0;  // src: GUESS (medium)
     unsigned index = startIndex;  // src: GUESS (medium)
     if (startIndex < entryCount) {

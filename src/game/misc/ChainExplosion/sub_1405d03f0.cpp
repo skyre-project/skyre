@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1405d03f0_newObj) == 0x2C, "Struct_1405d03f0_newObj 
 namespace {
 // Struct_1405d03f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d03f0_entry {
-    unsigned int unk00;  // 00
+    unsigned int entryFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -50,7 +50,7 @@ extern "C" bool sub_1405d03f0(unsigned* aHandle /* name src: FO4_PDB */, char** 
             *spSmartPointerOut = (char*)newObj;
             RelRef(oldObj);
         }
-        unsigned entryFlags = entry->unk00;  // src: GUESS (medium)
+        unsigned entryFlags = entry->entryFlags;  // src: GUESS (medium)
         if (((entryFlags >> 0x1a) & 1) && (entryFlags & 0x3f00000) == (handleValue & 0x3f00000) && (((Struct_1405d03f0_spSmartPointerOut*)(*spSmartPointerOut))->unk28 >> 0xb) == index) goto end;
         *aHandle = 0;
         char* obj = *spSmartPointerOut;  // src: GUESS (medium)

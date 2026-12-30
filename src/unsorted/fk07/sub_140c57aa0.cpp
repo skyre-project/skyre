@@ -43,7 +43,7 @@ namespace {
 struct Struct_140c57aa0_self {
     unsigned char _pad_0[0x30];
     unsigned char unk30[0xC8];          // 30  src: SHAPE (embedded object: address only)
-    unsigned int unkF8;                 // F8
+    unsigned int shift;                 // F8  src: GUESS (low)
     unsigned char _pad_FC[0x4];
     Struct_140c57aa0_self_unk100* unk100;  // 100
     int unk108;                            // 108
@@ -58,9 +58,9 @@ namespace {
 struct Struct_140c57aa0_block {
     unsigned char _pad_0[0x1];
     unsigned char unk01;                // 01
-    unsigned short unk02;               // 02
+    unsigned short stride;               // 02  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* indices;                        // 08  src: GUESS (low)
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
     void* unk18;  // 18
@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_140c57aa0_block) == 0x20, "Struct_140c57aa0_block la
 }
 
 extern "C" void* sub_140c57aa0(Struct_140c57aa0_self* self, int handle) {
-    unsigned int shift = self->unkF8;
+    unsigned int shift = self->shift;
     int blockIdx = (handle & 0x7FFFFFFFu) >> (32 - shift);
     unsigned int elemIdx = (unsigned int)handle & (0xFFFFFFFFu >> shift);
 
@@ -84,8 +84,8 @@ extern "C" void* sub_140c57aa0(Struct_140c57aa0_self* self, int handle) {
         block = (Struct_140c57aa0_block*)((Struct_140c57aa0_unk110_el*)self->unk110)[blockIdx].unk00;
     }
 
-    char* indices = (char*)block->unk08;
-    int stride = (int16_t)block->unk02;
+    char* indices = (char*)block->indices;
+    int stride = (int16_t)block->stride;
     if (!indices || stride <= 0) {
         return nullptr;
     }

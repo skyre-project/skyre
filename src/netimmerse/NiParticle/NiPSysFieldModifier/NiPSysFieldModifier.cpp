@@ -16,7 +16,7 @@ namespace {
 struct Struct_140fc11c0_chainNode {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc11c0_chainNode) == 0x18, "Struct_140fc11c0_chainNode layout");
 }
@@ -177,9 +177,9 @@ long long NiPSysFieldModifier::ProcessClone(NiCloningProcess* table /* src: GUES
     if (bucketTable) {
         unsigned long long bucketIndex = hash & (table->cloneMap.capacity - 1);  // src: GUESS (medium)
         node = (Struct_140fc11c0_chainNode*)(bucketTable + 0x18 * bucketIndex);
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140fc11c0_chainNode*)node->unk10;
+                node = (Struct_140fc11c0_chainNode*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)table->cloneMap.sentinel)
                     goto LABEL_7;
             }
@@ -191,9 +191,9 @@ LABEL_7:
     if (secondKey) {
         BSCRC32_CRC_8Bytes(&hash, secondKey);
         bucketTable = (unsigned long long)table->cloneMap.entries;
-        if (bucketTable && (chainNode = (Struct_140fc11c0_chainNode*)(bucketTable + 0x18 * (unsigned long long)(hash & (table->cloneMap.capacity - 1))), chainNode->unk10)) {
+        if (bucketTable && (chainNode = (Struct_140fc11c0_chainNode*)(bucketTable + 0x18 * (unsigned long long)(hash & (table->cloneMap.capacity - 1))), chainNode->next)) {
             while (chainNode->unk00 != secondKey) {
-                chainNode = (Struct_140fc11c0_chainNode*)chainNode->unk10;
+                chainNode = (Struct_140fc11c0_chainNode*)chainNode->next;
                 if ((unsigned long long*)chainNode == (unsigned long long*)table->cloneMap.sentinel)
                     goto LABEL_12;
             }

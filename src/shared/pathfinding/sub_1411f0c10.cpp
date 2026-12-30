@@ -8,7 +8,7 @@ struct Struct_1411f0c10_base {
     unsigned char _pad_0[0x24];
     unsigned int unk24;  // 24
     unsigned char _pad_28[0x18];
-    unsigned long long unk40;  // 40
+    unsigned long long entryBase;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f0c10_base) == 0x48, "Struct_1411f0c10_base layout");
 }
@@ -18,7 +18,7 @@ extern "C" void sub_1411f0c10(Struct_1411f0c10_base* self /* src: GUESS (high) *
     unsigned long long* entryEnd = 0;  // src: GUESS (medium)
     unsigned long long entryEndBound = 0;  // src: GUESS (medium)
     int visitResult = 1;  // src: GUESS (medium)
-    unsigned long long entryBase = base->unk40;  // src: GUESS (medium)
+    unsigned long long entryBase = base->entryBase;  // src: GUESS (medium)
     if (entryBase) {
         entry = (unsigned long long*)entryBase;
         entryEndBound = entryBase + 0x18ULL * base->unk24;

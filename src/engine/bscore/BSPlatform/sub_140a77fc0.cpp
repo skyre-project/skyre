@@ -18,7 +18,7 @@ namespace {
 struct Struct_140a77fc0_keyCopy {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* keyName;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a77fc0_keyCopy) == 0x10, "Struct_140a77fc0_keyCopy layout");
 }
@@ -129,7 +129,7 @@ extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium)
             const char* entryAlias = entry->unk28 ? (const char*)entry->unk28 : str_Empty_19;  // src: GUESS (low)
             BSString_Set_0d710(&aliasText, entryAlias, 0);
             const char* entryNameStr = String2 ? String2 : str_Empty_19;  // src: GUESS (low)
-            char* keyName = (char*)keyCopy->unk08;  // src: GUESS (medium)
+            char* keyName = (char*)keyCopy->keyName;  // src: GUESS (medium)
             const char* keyNameStr = keyName ? (const char*)keyName : str_Empty_19;  // src: GUESS (medium)
             bool namesMatch = entryNameStr ? (_stricmp(keyNameStr, entryNameStr) == 0) : (keyName == 0);  // src: GUESS (medium)
             bool entryMatches = namesMatch && (keyCopy->unk00 == recIds[0]);  // src: GUESS (medium)

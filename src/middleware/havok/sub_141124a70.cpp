@@ -15,7 +15,7 @@ struct Struct_141124a70_a4 {
     short unk16;                        // 16
     unsigned char _pad_18[0x8];
     long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long rcHandle;                    // 28  src: GUESS (low)
     long long unk30;                    // 30
     long long unk38;                    // 38
     long long unk40;                    // 40
@@ -98,10 +98,10 @@ extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, 
             jobIn->unk30 = 0;
             jobIn->unk12 = 1;
             jobIn->unk60 = 0;
-            jobIn->unk28 = rcHandle;
+            jobIn->rcHandle = rcHandle;
         }
         jobIn->unk00 = 0;
-        jobIn->unk28 = (long long)data->unk18;
+        jobIn->rcHandle = (long long)data->unk18;
         jobIn->unk38 = data->unk28;
         jobIn->unk20 = data->unk10;
         jobIn->unk40 = data->unk30;

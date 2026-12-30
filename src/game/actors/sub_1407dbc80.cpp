@@ -52,7 +52,7 @@ namespace {
 struct Struct_1407dbc80_recordBase {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* recordData;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x98];
     int unkA8;  // A8
     unsigned char _pad_AC[0x4];
@@ -81,9 +81,9 @@ extern "C" char* sub_1407dbc80(Struct_1407dbc80_self* self /* src: GUESS (medium
     args[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_vftable;
     args[1] = recordBase;
     if (BSTArrayBase_InitialReserve(&recordBase->unkA8, args, 5, 0x20)) {
-        recordData = (Struct_1407dbc80_recordData*)&recordBase->unk08;
+        recordData = (Struct_1407dbc80_recordData*)&recordBase->recordData;
         if (recordBase->unk00 >= 0)
-            recordData = (Struct_1407dbc80_recordData*)recordBase->unk08;
+            recordData = (Struct_1407dbc80_recordData*)recordBase->recordData;
         // Zero the entry block: each 0x20-byte stride clears its fields and stores the default in the 4-byte slots.
         recordData->unk00 = 0;
         recordData->unk08 = 0;

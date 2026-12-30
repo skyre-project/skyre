@@ -99,7 +99,7 @@ namespace {
 // Struct_140427c80_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140427c80_refObj {
     unsigned char _pad_0[0x58];
-    Struct_140427c80_stateObj* unk58;  // 58
+    Struct_140427c80_stateObj* stateObj;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140427c80_refObj) == 0x60, "Struct_140427c80_refObj layout");
 }
@@ -168,7 +168,7 @@ bool BSFaceGenDB__TRI__DBTraits::IsReleasable(Struct_14042d8f0* self, void* ref_
     Struct_140427c80_ref* ref /* src: GUESS (high) */ = (Struct_140427c80_ref*)ref__p;
     Struct_140427c80_refObj* refObj = ref->unk00;  // src: GUESS (medium) -- object the ref slot points to
     if (!refObj) return true;
-    Struct_140427c80_stateObj* stateObj = refObj->unk58;  // src: GUESS (medium) -- sub-object at +0x58
+    Struct_140427c80_stateObj* stateObj = refObj->stateObj;  // src: GUESS (medium) -- sub-object at +0x58
     if (!stateObj) return true;
     // +0x08 holds a state field; 1 is the value this predicate tests for
     return stateObj->unk08 == 1;

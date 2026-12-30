@@ -84,7 +84,7 @@ struct Struct_141594640_entry {
     unsigned char unk08[0x200];         // 08
     void* unk208;                       // 208
     void* unk210;                       // 210
-    int unk218;                         // 218
+    int code;                         // 218  src: GUESS (low)
     int unk21C;                         // 21C
 };
 static_assert(sizeof(Struct_141594640_entry) == 0x220, "Struct_141594640_entry layout");
@@ -107,7 +107,7 @@ namespace {
 struct Struct_1415948a0_entry {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    float unk10;  // 10
+    float accum;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1415948a0_entry) == 0x18, "Struct_1415948a0_entry layout");
@@ -830,7 +830,7 @@ LABEL_7:
         entry->unk00 = 0;
         entry->unk208 = data0;
         entry->unk210 = data1;
-        entry->unk218 = code;
+        entry->code = code;
         entry->unk21C = data2;
         entry->unk00 = RtlCaptureStackBackTrace(4, g_BSSystemMonitor_SendClientMemOpMessage_int, (PVOID*)&entry->unk08, nullptr);
         BSTLocklessQueue_PtrMultiProdCons_Add(((unsigned char*)&((BSSystemMonitor*)queue)->unk880F0), entry);
@@ -922,8 +922,8 @@ long long BSSystemMonitor::StopTimer(int aeTimerC /* name src: FO4_PDB */) {
     SKD_FN(1415948a0);
     Struct_1415948a0_entry* entry = &((Struct_1415948a0_entry*)TimerAS)[(long long)aeTimerC];  // src: GUESS (medium) entry in 24-byte table
     s64 delta = BSPrecisionTimer_GetTimer() - entry->unk00;  // src: GUESS (medium) elapsed since stored timestamp [retyped delta -> s64: GUESS (confidence: low), read off the code]
-    float accum = (float)delta * BSPrecisionTimer_fFrequencyMSRecip + entry->unk10;  // src: GUESS (medium) running scaled total
-    entry->unk10 = accum;
+    float accum = (float)delta * BSPrecisionTimer_fFrequencyMSRecip + entry->accum;  // src: GUESS (medium) running scaled total
+    entry->accum = accum;
     if (!aeTimerC) {
         float accumCopy = accum;  // src: GUESS (medium) copy passed by pointer to sub_141596a30
         return BSTEventSource_BSSysMonFrameCaptured_Notify(FrameCapturedEventSource, &accumCopy);

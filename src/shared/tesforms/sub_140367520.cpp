@@ -16,7 +16,7 @@ namespace {
 // Struct_140367520_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140367520_tlsBlock {
     unsigned char _pad_0[0x620];
-    void* unk620;  // 620
+    void* quest;  // 620  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140367520_tlsBlock) == 0x628, "Struct_140367520_tlsBlock layout");
 }
@@ -29,7 +29,7 @@ extern "C" bool sub_140367520(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     if (!Script_ParseParameters(apParameters, (char*)data, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &aliasID))
         return false;
     Struct_140367520_tlsBlock* tlsBlock = (Struct_140367520_tlsBlock*)(((unsigned long long*)__readgsqword(0x58))[g_tls_index]);  // src: GUESS (medium) TLS block (retail: mov rax,[gs:58+idx*8]; mov rbx,[rax+0x620])
-    TESQuest* quest = (TESQuest*)tlsBlock->unk620;  // src: GUESS (medium) active quest from TLS slot
+    TESQuest* quest = (TESQuest*)tlsBlock->quest;  // src: GUESS (medium) active quest from TLS slot
     if (quest && (*(unsigned char*)&quest->data.flags & 1) && !((*(unsigned char*)&quest->data.flags >> 7) & 1) && quest->promoteTask == nullptr) {
         BGSBaseAlias* alias = quest->GetRefAlias(aliasID);  // src: GUESS (medium) alias looked up by ID
         if ((alias->flags >> 1) & 1)

@@ -14,7 +14,7 @@ struct Struct_1406bb650_dstList {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406bb650_dstList) == 0x20, "Struct_1406bb650_dstList layout");
@@ -25,7 +25,7 @@ namespace {
 struct Struct_1406bb650_srcList {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406bb650_srcList) == 0x18, "Struct_1406bb650_srcList layout");
@@ -56,7 +56,7 @@ extern "C" int sub_1406bb650(_A0xafcbe69d__AliasAddPackagesToListFunc* self /* s
     Struct_1406bb650_srcList* srcList = (Struct_1406bb650_srcList*)sub_1406c0a60(source);  // src: GUESS (medium)
     if (!srcList) return 1;
     unsigned foundIndex = 0xFFFFFFFF;  // src: GUESS (medium)
-    unsigned srcCount = srcList->unk10;  // src: GUESS (medium)
+    unsigned srcCount = srcList->count;  // src: GUESS (medium)
     u64 i = 0;  // src: GUESS (medium)
     if (!srcCount) return 1;
     while (foundIndex == 0xFFFFFFFF) {
@@ -72,7 +72,7 @@ extern "C" int sub_1406bb650(_A0xafcbe69d__AliasAddPackagesToListFunc* self /* s
     self->unk18 = 1;
     Struct_1406bb650_dstList* dstList = (Struct_1406bb650_dstList*)*(char**)&self->unk08;  // src: GUESS (medium)
     Struct_1406bb650_srcList* srcView = (Struct_1406bb650_srcList*)sub_1406c0a60(source);  // src: GUESS (medium)
-    unsigned srcCount2 = srcView->unk10;  // src: GUESS (medium)
+    unsigned srcCount2 = srcView->count;  // src: GUESS (medium)
     if (srcCount2) {
         void** it = (void**)srcView->unk00;  // src: GUESS (medium)
         void** end = it + srcCount2;  // src: GUESS (medium)
@@ -81,7 +81,7 @@ extern "C" int sub_1406bb650(_A0xafcbe69d__AliasAddPackagesToListFunc* self /* s
                 Opaque_1406bb650_entry* entry = (Opaque_1406bb650_entry*)*it;  // src: GUESS (medium)
                 if (entry) {
                     unsigned dstIndex = 0xFFFFFFFF;  // src: GUESS (medium)
-                    unsigned dstCount = dstList->unk18;  // src: GUESS (medium)
+                    unsigned dstCount = dstList->count;  // src: GUESS (medium)
                     u64 j = 0;  // src: GUESS (medium)
                     if (dstCount) {
                         while (dstIndex == 0xFFFFFFFF) {

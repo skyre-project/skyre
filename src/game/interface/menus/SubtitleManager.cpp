@@ -66,7 +66,7 @@ struct Struct_140984080_handleArray {
     unsigned char _pad_0[0x8];
     void* subtitlePriorityArray;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned char unk20[0x8];  // +20
     int currentSpeakerHandle;  // 28  // src: FO4_PDB (confidence: medium) (SubtitleManager::hCurrentSpeaker)
@@ -137,16 +137,16 @@ namespace {
 // Struct_140984530_asChar2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140984530_asChar2 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140984530_asChar2) == 0x48, "Struct_140984530_asChar2 layout");
 }
 namespace {
 // Struct_140984530_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140984530_entry {
-    unsigned int unk00;  // 00
+    unsigned int currentSpeakerHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* text;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     float unk18;                        // 18
     unsigned char unk1C;                // 1C
@@ -329,10 +329,10 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
     BSAutoLock_BSSpinLock_ctor(lockGuard, (void*)&handleArray->unk20[0]);
     charActor = 0;
     cursor = nullptr;
-    if (handleArray->unk18)
+    if (handleArray->count)
         cursor = (int*)handleArray->subtitlePriorityArray;
     while (1) {
-        count = handleArray->unk18;
+        count = handleArray->count;
         endCursor = (unsigned int)count ? (long long)handleArray->subtitlePriorityArray + 0x20 * count : 0;
         if (cursor == (int*)endCursor)
             break;
@@ -501,11 +501,11 @@ bool SubtitleManager::DisplayNextSubtitle() {
             unsigned int fallbackId = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
             res = false;
             notifier->currentSpeakerHandle = fallbackId;
-        } else if (entry->unk00 != notifier->currentSpeakerHandle) {
+        } else if (entry->currentSpeakerHandle != notifier->currentSpeakerHandle) {
             const char* defStr = str_Empty_19;  // src: GUESS (medium)
             if (bGeneralSubtitles_Interface != 0) {
                 BSStr str;  // src: GUESS (medium)
-                const char* src = (const char*)entry->unk08;  // src: GUESS (medium)
+                const char* src = (const char*)entry->text;  // src: GUESS (medium)
                 BSString_Set_0d710(&str, src ? src : defStr, 0);
 
                 if (bShowSubtitleSpeakerName_Interface != 0) {
@@ -515,14 +515,14 @@ bool SubtitleManager::DisplayNextSubtitle() {
                         speakerName = (const char*)TESObjectREFR_GetDisplayFullName((long long)ref);
                     } else {
                         Struct_140984530_asChar2* asChar2 = (Struct_140984530_asChar2*)((ref->formType == FormType::kActorCharacter) ? ((char*)ref) : nullptr);  // src: GUESS (low)
-                        TESNPC* baseForm = (TESNPC*)asChar2->unk40;  // src: GUESS (low)
+                        TESNPC* baseForm = (TESNPC*)asChar2->baseForm;  // src: GUESS (low)
                         if (baseForm) {
                             speakerName = baseForm->GetShortName();
                         }
                     }
 
                     if (!IsStringBlank((const unsigned char*)speakerName)) {
-                        const char* text = (const char*)entry->unk08;  // src: GUESS (medium)
+                        const char* text = (const char*)entry->text;  // src: GUESS (medium)
                         FormatString_27190(&str, "<font color='#%.6X'>%s</font>: %s", iSubtitleSpeakerNameColor_Interface, speakerName, text ? text : defStr);
                     }
                 }
@@ -539,13 +539,13 @@ bool SubtitleManager::DisplayNextSubtitle() {
 
             if (bDialogueSubtitles_Interface != 0) {
                 MenuTopicManager* unkGlobal = MenuTopicManager_pInstance;  // src: GUESS (medium)
-                if (*(unsigned char*)&unkGlobal->menuOpen != 0 && unkGlobal->speaker == entry->unk00) {
-                    char* s = (char*)entry->unk08;  // src: GUESS (low)
+                if (*(unsigned char*)&unkGlobal->menuOpen != 0 && unkGlobal->speaker == entry->currentSpeakerHandle) {
+                    char* s = (char*)entry->text;  // src: GUESS (low)
                     DialogueMenuUtils_ShowDialogueText(s ? s : (char*)defStr);
                 }
             }
 
-            notifier->currentSpeakerHandle = entry->unk00;
+            notifier->currentSpeakerHandle = entry->currentSpeakerHandle;
         }
     }
 

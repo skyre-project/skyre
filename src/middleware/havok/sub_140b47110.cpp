@@ -14,7 +14,7 @@ namespace {
 // Struct_140b47110_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b47110_cur {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -25,7 +25,7 @@ namespace {
 // Struct_140b47110_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b47110_curEnd {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -101,7 +101,7 @@ extern "C" void* sub_140b47110(
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = "TtrcHeightFild";
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
@@ -666,7 +666,7 @@ DONE:
     Struct_140b47110_curEnd* curEnd = (Struct_140b47110_curEnd*)tlsEnd->unk08;
     if ((uint64_t)curEnd < tlsEnd->unk18) {
         uint64_t tsc = __rdtsc();
-        curEnd->unk08 = tsc;
+        curEnd->tsc = tsc;
         curEnd->unk00 = str_Et;
         tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
         return &curEnd->unk10;

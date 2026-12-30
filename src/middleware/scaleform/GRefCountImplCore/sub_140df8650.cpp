@@ -7,7 +7,7 @@ namespace {
 // Struct_140df8650_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df8650_tail {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* pimportData;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df8650_tail) == 0x30, "Struct_140df8650_tail layout");
 }
@@ -44,7 +44,7 @@ extern "C" void sub_140df8650(Struct_140df8650* self, Struct_140df8650_a2* pimpo
         self->unk350 += 1;
     } else {
         Struct_140df8650_tail* tail = (Struct_140df8650_tail*)unk38->unk108;
-        tail->unk28 = pimportData;
+        tail->pimportData = pimportData;
         unk38->unk108 = pimportData;
         self->unk350 += 1;
     }

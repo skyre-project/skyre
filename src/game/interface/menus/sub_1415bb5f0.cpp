@@ -31,8 +31,8 @@ struct Struct_1415bb5f0_viewport {
     int unk04;                          // 04
     int unk08;                          // 08
     int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int width;                          // 10  src: GUESS (low)
+    int height;                          // 14  src: GUESS (low)
     int unk18;                          // 18
     int unk1C;                          // 1C
     int unk20;                          // 20
@@ -66,9 +66,9 @@ extern "C" __int64 sub_1415bb5f0(Struct_1415bb5f0_viewport* viewport /* src: GUE
     ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk04 = viewport->unk04;
     ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk08 = viewport->unk08;
     ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk0C = viewport->unk0C;
-    width = viewport->unk10;
+    width = viewport->width;
     ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk10 = width;
-    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk14 = viewport->unk14;
+    ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk14 = viewport->height;
     ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk18 = viewport->unk18;
     ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk1C = viewport->unk1C;
     ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk20 = viewport->unk20;
@@ -77,13 +77,13 @@ extern "C" __int64 sub_1415bb5f0(Struct_1415bb5f0_viewport* viewport /* src: GUE
     ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk30 = slot30;
     ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk28 = viewport->unk28;
     ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk2C = viewport->unk2C;
-    height = viewport->unk14;
+    height = viewport->height;
     // Wide aspect (>= 2:1): clamp width to a 16:9 fit and centre it.
-    if ((float)((float)viewport->unk10 / height) >= 2.0f) {
+    if ((float)((float)viewport->width / height) >= 2.0f) {
         fitted = (int)(float)(height * 1.7777778f);
         ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk10 = fitted;
         ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk28 = (float)fitted * 0.00026041668f;
-        ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk08 = viewport->unk10 / 2 - fitted / 2;
+        ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk08 = viewport->width / 2 - fitted / 2;
     } else {
         ((Struct_1415bb5f0_DAT_1420db890*)g_MenuManager_UpdateViewportLayout_vector_4)->unk28 = (float)width * 0.00026041668f;
     }

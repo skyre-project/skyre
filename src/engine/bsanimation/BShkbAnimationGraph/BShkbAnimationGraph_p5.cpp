@@ -51,9 +51,9 @@ namespace {
 // Struct_140bca110_newOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bca110_newOwner {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    Struct_140bca110_ownerData* unk28;  // 28
+    Struct_140bca110_ownerData* ownerData;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bca110_newOwner) == 0x30, "Struct_140bca110_newOwner layout");
 }
@@ -103,7 +103,7 @@ struct Struct_140bd5770_owner {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* buckets;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd5770_owner) == 0xA0, "Struct_140bd5770_owner layout");
 }
@@ -111,9 +111,9 @@ namespace {
 // Struct_140bd5770_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd5770_node {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd5770_node) == 0x18, "Struct_140bd5770_node layout");
 }
@@ -127,7 +127,7 @@ struct Struct_140bd5830_owner {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* buckets;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd5830_owner) == 0xA0, "Struct_140bd5830_owner layout");
 }
@@ -135,9 +135,9 @@ namespace {
 // Struct_140bd5830_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd5830_node {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd5830_node) == 0x18, "Struct_140bd5830_node layout");
 }
@@ -182,7 +182,7 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
     if (newOwner) {
         if (!oldOwner) {
             ownerCount = 1;
-            BShkbHkxDB__DBData* newOwnerData = (BShkbHkxDB__DBData*)newOwner->unk28;  // src: GUESS (medium)
+            BShkbHkxDB__DBData* newOwnerData = (BShkbHkxDB__DBData*)newOwner->ownerData;  // src: GUESS (medium)
             if (newOwnerData) {
                 newOwnerData->PlatformPrepare();
                 newOwner = (Struct_140bca110_newOwner*)*ownerRef;
@@ -196,7 +196,7 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
             }
         } else if (oldOwner == newOwner) {
             ++ownerCount;
-            Struct_140bca110_ownerData* ownerData = newOwner->unk28;  // src: GUESS (medium)
+            Struct_140bca110_ownerData* ownerData = newOwner->ownerData;  // src: GUESS (medium)
             ownerId = ownerData ? ownerData->unk20 : 0;
         } else {
             changed = 0;
@@ -214,7 +214,7 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
                 BSResource_DecRefAndRelease((void*)prevOwner);
             }
         } else {
-            Struct_140bca110_ownerData* ownerData = oldOwner->unk28;  // src: GUESS (medium)
+            Struct_140bca110_ownerData* ownerData = oldOwner->ownerData;  // src: GUESS (medium)
             ownerId = ownerData ? ownerData->unk20 : 0;
         }
     }
@@ -272,15 +272,15 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
     slot->unk18 = ownerCount;
     if (releasedRef) {
         Struct_140bca110_pool* pool = (Struct_140bca110_pool*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
-        long refCount = releasedRef->unk0C;  // src: GUESS (medium)
+        long refCount = releasedRef->refCount;  // src: GUESS (medium)
         do {
             for (;;) {
                 long refCountSnap = refCount;  // src: GUESS (medium)
                 if (refCount == 0x30000001) break;
-                refCount = _InterlockedCompareExchange((volatile long*)&releasedRef->unk0C, refCount - 1, refCount);
+                refCount = _InterlockedCompareExchange((volatile long*)&releasedRef->refCount, refCount - 1, refCount);
                 if (refCount == refCountSnap) return changed;
             }
-            refCount = _InterlockedCompareExchange((volatile long*)&releasedRef->unk0C, 0x40000000, 0x30000001);
+            refCount = _InterlockedCompareExchange((volatile long*)&releasedRef->refCount, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
         BSResource_EntryQueue_Push_c8620(&pool->unk1F8, releasedRef, pool->unk228 + 1);
     }
@@ -312,22 +312,22 @@ char BShkbAnimationGraph::GetVariableValue_140bd5770(u64* key_ptr /* src: GUESS 
     Struct_140bd5770_owner* owner = (Struct_140bd5770_owner*)self->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key_ptr);
-    char* buckets = (char*)owner->unk98;  // src: GUESS (medium)
+    char* buckets = (char*)owner->buckets;  // src: GUESS (medium)
     if (!buckets)
         return 0;
     // Bucket entries are 0x18 bytes; walk the collision chain from the masked hash slot.
     Struct_140bd5770_node* node = (Struct_140bd5770_node*)(buckets + 0x18ULL * (hash & (unsigned)(owner->unk7C - 1)));  // src: GUESS (medium)
-    if (!node->unk10)
+    if (!node->next)
         return 0;
     while (node->unk00 != *key_ptr) {
-        node = (Struct_140bd5770_node*)node->unk10;
+        node = (Struct_140bd5770_node*)node->next;
         if ((char*)node == (char*)owner->unk88)
             return 0;
     }
-    int index = node->unk08;  // src: GUESS (medium)
+    int index = node->index;  // src: GUESS (medium)
     if (index < 0 || index >= valueSet->count)
         return 0;
-    *out_value = ((unsigned*)valueSet->data)[node->unk08];
+    *out_value = ((unsigned*)valueSet->data)[node->index];
     return 1;
 }
 
@@ -342,21 +342,21 @@ char BShkbAnimationGraph::GetBoolVariable(u64* key /* src: GUESS (medium) */, bo
     Struct_140bd5830_owner* owner = (Struct_140bd5830_owner*)self->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     ((unsigned long long (*)(void* out /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */))BSCRC32_CRC_8Bytes)(&hash, *key);
-    char* buckets = (char*)owner->unk98;  // src: GUESS (medium)
+    char* buckets = (char*)owner->buckets;  // src: GUESS (medium)
     if (!buckets)
         return 0;
     unsigned long long idx = (unsigned long long)(owner->unk7C - 1) & (unsigned long long)hash;  // src: GUESS (medium)
     Struct_140bd5830_node* node = (Struct_140bd5830_node*)(buckets + idx * 0x18);  // src: GUESS (medium)
-    if (!node->unk10)
+    if (!node->next)
         return 0;
     while (node->unk00 != *key) {
-        node = (Struct_140bd5830_node*)node->unk10;
+        node = (Struct_140bd5830_node*)node->next;
         if ((char*)node == (char*)owner->unk88)
             return 0;
     }
-    int index = node->unk08;  // src: GUESS (medium)
+    int index = node->index;  // src: GUESS (medium)
     if (index < 0 || index >= table->count)
         return 0;
-    *outFlag = ((unsigned*)table->data)[node->unk08] != 0;
+    *outFlag = ((unsigned*)table->data)[node->index] != 0;
     return 1;
 }

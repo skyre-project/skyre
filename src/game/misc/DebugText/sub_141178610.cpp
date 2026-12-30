@@ -58,7 +58,7 @@ namespace {
 // Struct_141178610_new_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141178610_new_rec {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int prio;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     char unk18;                         // 18
@@ -114,7 +114,7 @@ extern "C" long long sub_141178610(void) {
         // Fixed-size ring has room: fill the next free slot in place.
         Struct_141178610_new_rec* new_rec = &((Struct_141178610_new_rec*)job_list)[((unsigned long long)job_count + 0x1c)];  // src: GUESS (medium)
         BSFixedString_assign_b11e0(new_rec, &*(uint64_t*)&job_pool->debugTextMenu.data);
-        new_rec->unk08 = prio;
+        new_rec->prio = prio;
         new_rec->unk10 = 0;
         new_rec->unk18 = 1;
         void* rec_ref = ((Struct_141178610_job_list_el*)job_list)[((unsigned long long)job_list->poolUsed + 0x1c)].unk00;  // src: GUESS (low)
@@ -129,7 +129,7 @@ extern "C" long long sub_141178610(void) {
         if (heap_rec) {
             Opaque_141178610_init_src* init_src = (Opaque_141178610_init_src*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
             BSFixedString_ctor_b1040(heap_rec, init_src);
-            heap_rec->unk08 = 0xE;
+            heap_rec->prio = 0xE;
             heap_rec->unk10 = 0;
             heap_rec->unk18 = 1;
         } else {
@@ -137,7 +137,7 @@ extern "C" long long sub_141178610(void) {
         }
         void* rec_ref = heap_rec;  // src: GUESS (low)
         BSFixedString_assign_b11e0(heap_rec, &*(uint64_t*)&job_pool->debugTextMenu.data);
-        heap_rec->unk08 = prio;
+        heap_rec->prio = prio;
         heap_rec->unk10 = 0;
         heap_rec->unk18 = 0;
         hook_result = (*(long long (**)(void*, void*))((*(char**)&job_list->messages) + 8))(&(*(char**)&job_list->messages), &rec_ref);

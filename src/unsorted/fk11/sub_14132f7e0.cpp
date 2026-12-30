@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_14132f7e0_ctrl) == 0xC, "Struct_14132f7e0_ctrl layou
 namespace {
 // Struct_14132f7e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132f7e0_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* context;                        // 00  src: GUESS (low)
+    void* ctrl;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132f7e0_a1) == 0x10, "Struct_14132f7e0_a1 layout");
 }
@@ -102,13 +102,13 @@ extern "C" void sub_14132f7e0(Struct_14132f7e0_a1* owner /* src: GUESS (low) */,
 
     if (response->unk18) {
         unsigned int err = BSPlatform_GetBNetResultFromError(response->unk18);
-        CallStdFunc((char*)owner->unk00, err);
-    } else if (sub_14133d1a0(owner->unk00, response->unk08)) {
-        CallStdFunc((char*)owner->unk00, 0);
+        CallStdFunc((char*)owner->context, err);
+    } else if (sub_14133d1a0(owner->context, response->unk08)) {
+        CallStdFunc((char*)owner->context, 0);
     } else {
-        Struct_14132f7e0_p* ctx = (Struct_14132f7e0_p*)owner->unk00;
+        Struct_14132f7e0_p* ctx = (Struct_14132f7e0_p*)owner->context;
         ++ctx->unk6A0;
-        Struct_14132f7e0_p* p = (Struct_14132f7e0_p*)owner->unk00;
+        Struct_14132f7e0_p* p = (Struct_14132f7e0_p*)owner->context;
         Struct_14132f7e0_opt* opt = (Struct_14132f7e0_opt*)&p->unk68;
         if (opt->unk08) {
             *(uint64_t*)bnet_Optional_Get_Checked(opt) = p->unk6A0;
@@ -118,12 +118,12 @@ extern "C" void sub_14132f7e0(Struct_14132f7e0_a1* owner /* src: GUESS (low) */,
         }
 
         SharedPtrPair sp = {nullptr, nullptr};
-        Struct_14132f7e0_ctrl* ctrl = (Struct_14132f7e0_ctrl*)owner->unk08;
+        Struct_14132f7e0_ctrl* ctrl = (Struct_14132f7e0_ctrl*)owner->ctrl;
         if (ctrl) {
             _InterlockedIncrement((volatile long*)&ctrl->unk08);
-            ctrl = (Struct_14132f7e0_ctrl*)owner->unk08;
+            ctrl = (Struct_14132f7e0_ctrl*)owner->ctrl;
         }
-        sp.ptr = owner->unk00;
+        sp.ptr = owner->context;
         sp.ctrl = ctrl;
         BSPlatform_pagedPlayerContentSearchBundles_Start(&sp);
     }

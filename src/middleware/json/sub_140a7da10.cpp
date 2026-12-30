@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_140a7da10_v5) == 0x2C, "Struct_140a7da10_v5 layout")
 namespace {
 // Struct_140a7da10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a7da10_a1 {
-    void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    void* mapRoot;                        // 00  src: GUESS (low)
+    unsigned char typeTag;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140a7da10_a1) == 0x10, "Struct_140a7da10_a1 layout");
@@ -69,7 +69,7 @@ extern "C" long long DAT_14325a7f0;
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140a7da10(Struct_140a7da10_a1* arrNode /* src: GUESS (low) */, unsigned int idx /* src: GUESS (medium) */) {
-    unsigned char typeTag = arrNode->unk08;
+    unsigned char typeTag = arrNode->typeTag;
     if (!typeTag)
         return Json_Value_nullRef;
     if (typeTag != 6) {
@@ -91,8 +91,8 @@ extern "C" long long sub_140a7da10(Struct_140a7da10_a1* arrNode /* src: GUESS (l
         arrNode = (Struct_140a7da10_a1*)((void* (*)(void))(*(void**)import_abort))();
     }
 
-    long long** mapRoot = (long long**)arrNode->unk00;
-    Struct_140a7da10_v5* bestNode = (Struct_140a7da10_v5*)*(long long*)arrNode->unk00;
+    long long** mapRoot = (long long**)arrNode->mapRoot;
+    Struct_140a7da10_v5* bestNode = (Struct_140a7da10_v5*)*(long long*)arrNode->mapRoot;
     long long* headNode = (long long*)bestNode;
     Struct_140a7da10_v6* cursorNode = (Struct_140a7da10_v6*)((long long*)bestNode)[1];
     if (!cursorNode->unk19) {

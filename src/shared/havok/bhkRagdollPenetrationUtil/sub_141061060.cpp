@@ -14,7 +14,7 @@ struct Struct_141061060_srcSpan {
     unsigned char _pad_0[0x8];
     Struct_141061060_srcBegin* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141061060_srcSpan) == 0x20, "Struct_141061060_srcSpan layout");
@@ -49,7 +49,7 @@ struct ScopedFunctor : IAllocatorFunctor {
 
 extern "C" char sub_141061060(Struct_141061060_srcSpan* srcSpan /* src: GUESS (low) */, clib::BSTArray<void>* dstArray /* src: GUESS (medium) */) {
     // srcSpan: +0x8 data pointer, +0x18 element count
-    uint32_t srcCount = srcSpan->unk18;  // src: GUESS (medium)
+    uint32_t srcCount = srcSpan->count;  // src: GUESS (medium)
     if (dstArray->size >= srcCount) {
         uint32_t writeIdx = 0;  // src: GUESS (medium)
         uint64_t* srcBegin = nullptr;  // src: GUESS (medium)
@@ -68,7 +68,7 @@ extern "C" char sub_141061060(Struct_141061060_srcSpan* srcSpan /* src: GUESS (l
                 ++srcBegin;
                 ++copied;
             } while (copied != copyCount);
-            srcCount = srcSpan->unk18;
+            srcCount = srcSpan->count;
         }
         uint32_t curSize;  // src: GUESS (medium)
         uint32_t curCap;  // src: GUESS (medium)
@@ -94,7 +94,7 @@ extern "C" char sub_141061060(Struct_141061060_srcSpan* srcSpan /* src: GUESS (l
 
     uint32_t oldSize = dstArray->size;  // src: GUESS (medium)
     uint32_t pos = 0;  // src: GUESS (medium)
-    uint32_t total = srcSpan->unk18;  // src: GUESS (medium)
+    uint32_t total = srcSpan->count;  // src: GUESS (medium)
     if (total) {
         uint64_t* srcPtr = (uint64_t*)srcSpan->unk08;  // src: GUESS (medium)
         uint64_t* srcLast = srcPtr + total;  // src: GUESS (medium)

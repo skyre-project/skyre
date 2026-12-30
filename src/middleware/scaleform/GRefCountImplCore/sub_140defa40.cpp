@@ -23,13 +23,13 @@ struct Struct_140defa40_entry {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x1];
     short unk02;                        // 02
-    short unk04;                        // 04
+    short dist;                        // 04  src: GUESS (low)
     unsigned char _pad_6[0x6];
-    float unk0C;                        // 0C
+    float blurX;                        // 0C  src: GUESS (low)
     float unk10;                        // 10
-    unsigned int unk14;                 // 14
+    unsigned int passes;                 // 14  src: GUESS (low)
     unsigned char _pad_18[0xB];
-    unsigned char unk23;  // 23
+    unsigned char flags;  // 23  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140defa40_entry) == 0x24, "Struct_140defa40_entry layout");
 }
@@ -69,29 +69,29 @@ extern "C" bool sub_140defa40(GFxDisplayContext* displayContext /* src: GUESS (l
     uintptr_t base = rec->data;
     for (uint64_t i = 0; i < count; i = ++idx) {
         Struct_140defa40_entry* entry = (Struct_140defa40_entry*)&((Struct_140defa40_base_el*)base)[i];
-        float blurX = entry->unk0C;
+        float blurX = entry->blurX;
         uint8_t type = (entry->unk00) & 0x0F;
 
         bool isBlur = (blurX > 1.0f || entry->unk10 > 1.0f) && (type == 1);
-        uint8_t flags = entry->unk23;
+        uint8_t flags = entry->flags;
         bool isShadow = (flags != 0) && (type == 0);
         bool isGlow = (flags != 0) && (type == 2);
         bool isBevel = (flags != 0) && (type == 3);
 
         if (isBlur) {
             hasEffect = true;
-            float passes = entry->unk14;
+            float passes = entry->passes;
             padX += ceilf(passes * blurX) * 20.0f;
             padY += ceilf(passes * entry->unk10) * 20.0f;
         } else if (isShadow || isGlow || isBevel) {
             hasEffect = true;
             float mult = (isBevel ? 2.0f : 1.0f) * 20.0f;
-            float passes = entry->unk14;
+            float passes = entry->passes;
             padX += ceilf(passes * blurX) * mult;
             padY += ceilf(passes * entry->unk10) * mult;
             if (isShadow) {
                 float angle = ((float)((int16_t)entry->unk02) * 3.1415927f) / 1800.0f;
-                float dist = (float)((int16_t)entry->unk04);
+                float dist = (float)((int16_t)entry->dist);
                 padX += ceilf((float)fabs(cosf(angle) * dist * 0.05f) * mult);
                 padY += ceilf((float)fabs(sinf(angle) * dist * 0.05f) * mult);
             }

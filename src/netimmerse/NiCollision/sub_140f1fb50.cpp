@@ -10,7 +10,7 @@ struct Struct_140f1fb50_self {
     unsigned char _pad_0[0x28];
     long long unk28;  // 28
     unsigned char _pad_30[0x2];
-    unsigned short unk32;  // 32
+    unsigned short count;  // 32  src: GUESS (low)
     unsigned char _pad_34[0x4];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x4];
@@ -24,7 +24,7 @@ extern "C" void sub_140f1fb50(Struct_140f1fb50_self* self, char flag) {
     self->unk38 = 0;
     if (flag) {
         int slotIndex = 0;  // src: GUESS (medium) loop counter over slots
-        unsigned short count = self->unk32;  // src: GUESS (medium) slot count at +0x32
+        unsigned short count = self->count;  // src: GUESS (medium) slot count at +0x32
         if (count) {
             long long byteOffset = 0;  // src: GUESS (medium) byte offset into slot array
             do {
@@ -41,7 +41,7 @@ extern "C" void sub_140f1fb50(Struct_140f1fb50_self* self, char flag) {
                 NiBSScrapAdapter_DeallocateFromScrap(*(void**)(self->unk28 + byteOffset));
                 ++slotIndex;
                 byteOffset += 8;
-                count = self->unk32;
+                count = self->count;
             } while (slotIndex < (int)count);
         }
         unsigned short clearIndex = 0;  // src: GUESS (medium) index for zeroing slots
@@ -49,8 +49,8 @@ extern "C" void sub_140f1fb50(Struct_140f1fb50_self* self, char flag) {
             do {
                 *(long long*)(self->unk28 + 8LL * clearIndex) = 0;
                 ++clearIndex;
-            } while (clearIndex < self->unk32);
+            } while (clearIndex < self->count);
         }
-        *(unsigned int*)&self->unk32 = 0;
+        *(unsigned int*)&self->count = 0;
     }
 }

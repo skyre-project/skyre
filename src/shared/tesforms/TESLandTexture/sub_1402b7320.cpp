@@ -10,7 +10,7 @@ namespace {
 // Struct_1402b7320_chainHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b7320_chainHead {
     void* unk00;                        // 00
-    Struct_1402b7320_chainHead* unk08;  // 08
+    Struct_1402b7320_chainHead* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b7320_chainHead) == 0x10, "Struct_1402b7320_chainHead layout");
 }
@@ -34,8 +34,8 @@ extern "C" void sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUES
     Opaque_1402b7320_retval* retval;  // src: GUESS (low)
     if (node) {
         do {
-            retval = (Opaque_1402b7320_retval*)((char*)&node->unk08);
-            node = node->unk08;
+            retval = (Opaque_1402b7320_retval*)((char*)&node->next);
+            node = node->next;
             *(void**)retval = 0;
             Struct_1402b7320_chainHead* child = (Struct_1402b7320_chainHead*)chain->unk08;  // src: GUESS (medium)
             if (child) {

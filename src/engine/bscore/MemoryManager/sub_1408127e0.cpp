@@ -38,7 +38,7 @@ struct Struct_1408127e0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1408127e0_entry* unk10;      // 10
+    Struct_1408127e0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408127e0_entry) == 0x18, "Struct_1408127e0_entry layout");
 }
@@ -76,12 +76,12 @@ extern "C" bool sub_1408127e0(clib::BSTScatterTable* self /* src: GUESS (medium)
     if (bucketArray) {
         unsigned long long bucketIndex = (self->capacity - 1) & *(unsigned*)&hashOrAlloc;  // src: GUESS (low)
         Struct_1408127e0_entry* entry = &((Struct_1408127e0_entry*)bucketArray)[bucketIndex];  // src: GUESS (low)
-        while (entry->unk10 != nullptr) {
+        while (entry->next != nullptr) {
             if (entry->unk00 == key) {
                 found = (char*)entry->unk08;
                 goto LABEL_13;
             }
-            entry = entry->unk10;
+            entry = entry->next;
             if ((char*)entry == (char*)self->sentinel) break;
         }
     }

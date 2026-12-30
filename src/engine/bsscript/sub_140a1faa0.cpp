@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140a1faa0_vtblPtr) == 0x18, "Struct_140a1faa0_vtblPt
 namespace {
 // Struct_140a1faa0_msgArgs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a1faa0_msgArgs {
-    void* unk00;  // 00
+    void* message;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a1faa0_msgArgs) == 0x8, "Struct_140a1faa0_msgArgs layout");
 }
@@ -37,12 +37,12 @@ extern "C" void sub_140a1faa0(Struct_140a1faa0_msgArgs* self /* src: GUESS (medi
         char msgBuf[0x88];  // src: GUESS (medium)
         if (argCount < 3) {
             // Few enough args: pass the caller's message straight through.
-            vtblPtr = (Struct_140a1faa0_vtblPtr*)self->unk00;
-            msg = (char*)msgArgs->unk00;
+            vtblPtr = (Struct_140a1faa0_vtblPtr*)self->message;
+            msg = (char*)msgArgs->message;
         } else {
             // Too many args: format into a local buffer and pass that instead.
             crt_sprintf_s_18990(msgBuf, 0x80, str_TraceErrorSeverityIsOutOfRangeU, argCount);
-            vtblPtr = (Struct_140a1faa0_vtblPtr*)origSelf->unk00;
+            vtblPtr = (Struct_140a1faa0_vtblPtr*)origSelf->message;
             msg = msgBuf;
             argCountOut = 2;
             self = origSelf;

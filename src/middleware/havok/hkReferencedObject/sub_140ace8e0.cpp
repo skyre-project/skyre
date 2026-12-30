@@ -51,7 +51,7 @@ namespace {
 // Struct_140ace8e0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ace8e0_v9 {
     unsigned char _pad_0[0x40];
-    short unk40;  // 40
+    short nodeId;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ace8e0_v9) == 0x42, "Struct_140ace8e0_v9 layout");
 }
@@ -118,11 +118,11 @@ extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* graph /* src: GUES
         long long nodeOffset = 0;
         do {
             Struct_140ace8e0_v9* entry = (Struct_140ace8e0_v9*)((Struct_140ace8e0_p*)((char*)out.p + nodeOffset))->unk50;
-            entry->unk40 = nodeId;
+            entry->nodeId = nodeId;
             char* typeInfo = (char*)(*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
             if ((char*)(*(void* (**)(void*, void*))(*(char**)typeInfo + 0x20))(typeInfo, entry) == hkbStateMachineClass)
                 hkMapBase_insert_a6a60((Map*)((Struct_140ace8e0_unk00*)graph->globalTransitionData.unk00)->unk50, hkContainerHeapAllocator_s_alloc,
-                                       (unsigned long long)(long long)entry->unk40, (unsigned long long)entry);
+                                       (unsigned long long)(long long)entry->nodeId, (unsigned long long)entry);
             ++nodeId;
             nodeOffset += 0x90;
         } while (nodeId < nodeCount);

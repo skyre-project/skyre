@@ -27,11 +27,11 @@ struct Struct_14055b4c0_self {
     unsigned char _pad_0[0x30];
     Struct_14055b4c0_unk30_el* unk30;  // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int size;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     Struct_14055b4c0_unk48_el* unk48;  // 48
     unsigned char _pad_50[0x8];
-    unsigned int unk58;  // 58
+    unsigned int count;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_14055b4c0_self) == 0x60, "Struct_14055b4c0_self layout");
@@ -59,19 +59,19 @@ extern "C" void sub_14055b4c0(Struct_14055b4c0_self* self /* src: GUESS (medium)
     k[0] = key[0];
     k[1] = key[1];
     k[2] = key[2];
-    unsigned count = self->unk58;  // src: GUESS (medium) (count at +0x58, gates the sort)
+    unsigned count = self->count;  // src: GUESS (medium) (count at +0x58, gates the sort)
     if (count > 1)
         QuickSortByLeadingFloatDesc((char*)&self->unk48, k, 0, count - 1);
     BSTArrayHeapAllocator_ctor(k);
     BSTArrayBase_ctor(auxN);
-    unsigned size = self->unk40;  // src: GUESS (medium) (element count at +0x40)
+    unsigned size = self->size;  // src: GUESS (medium) (element count at +0x40)
     unsigned cap = *(unsigned*)&k[2];  // src: GUESS (medium) (capacity seeded from key[2])
     if (!size || size == auxN[0] || size <= cap ||
         (cap ? sub_140ce0d50(k, size, auxN[0], 0, 0, 0x10)
              : BSTArrayHeapAllocator_Allocate(k, size, cap + 0x10))) {
         auxN[0] = size;
     }
-    for (unsigned i = 0; i < self->unk40; ++i) {  // src: GUESS (high) (loop index over element count)
+    for (unsigned i = 0; i < self->size; ++i) {  // src: GUESS (high) (loop index over element count)
         unsigned idx = self->unk48[(size_t)i].unk04;  // src: GUESS (medium) (row index read from the index array)
         __m128 row = _mm_loadu_ps((const float*)(self->unk30)[(size_t)idx].unk00);  // src: GUESS (low) (16-byte row copy)
         _mm_storeu_ps((float*)(*(char**)k + 16 * (size_t)i), row);

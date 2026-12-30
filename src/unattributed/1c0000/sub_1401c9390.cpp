@@ -16,8 +16,8 @@ namespace {
 struct Struct_1401c9390_dst {
     unsigned char _pad_0[0x108];
     Struct_1401c9390_dst* unk108;       // 108
-    unsigned short unk110;              // 110
-    unsigned short unk112;              // 112
+    unsigned short newlen;              // 110  src: GUESS (low)
+    unsigned short capacity;              // 112  src: GUESS (medium)
     unsigned char _pad_114[0x4];
 };
 static_assert(sizeof(Struct_1401c9390_dst) == 0x118, "Struct_1401c9390_dst layout");
@@ -40,13 +40,13 @@ extern "C" int sub_1401c9390(Struct_1401c9390_dst* self0 /* src: GUESS (low) */,
     u64 len = -1;  // src: GUESS (medium) strlen counter
     do { ++len; } while (buf[len] != 0);
     unsigned need = (unsigned)len + 1;  // src: GUESS (medium) bytes needed incl. terminator
-    unsigned short cap = self->unk112;  // src: GUESS (high) capacity field
+    unsigned short cap = self->capacity;  // src: GUESS (high) capacity field
     char* dst;  // src: GUESS (medium) destination buffer
     if (cap < need) {
         // Not enough room: fall back to the inline buffer and truncate.
         cap = 0x104;
         self->unk108 = self;
-        self->unk112 = cap;
+        self->capacity = cap;
         dst = (char*)self;
         need = need > 0x104 ? 0x104 : need;
     } else {
@@ -67,7 +67,7 @@ extern "C" int sub_1401c9390(Struct_1401c9390_dst* self0 /* src: GUESS (low) */,
             newlen = 0xffff;
             if ((unsigned)cnt < 0x10000) newlen = cnt;
         }
-        self->unk110 = newlen;
+        self->newlen = newlen;
     }
     return n;
 }

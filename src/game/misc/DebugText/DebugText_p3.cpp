@@ -29,8 +29,8 @@ struct Struct_1411796a0_record {
     float unk04;                        // 04
     int unk08;                          // 08
     unsigned char _pad_C[0xC];
-    void* unk18;                        // 18
-    unsigned short unk20;               // 20
+    void* text;                        // 18  src: GUESS (low)
+    unsigned short textLength;               // 20  src: GUESS (low)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_1411796a0_record) == 0x28, "Struct_1411796a0_record layout");
@@ -50,17 +50,17 @@ bool DebugText::GetDebugText(char* outBuffer /* src: GUESS (medium) */, float x 
         Struct_1411796a0_entryPtr* entryPtr = (Struct_1411796a0_entryPtr*)*(char***)((char*)this->printData + 8 * index);  // src: GUESS (medium)
         Struct_1411796a0_record* record = (Struct_1411796a0_record*)entryPtr->unk00;  // src: GUESS (medium)
         if (x == record->unk00 && y == record->unk04 && record->unk08 == key) {
-            unsigned long long textLen = record->unk20;  // src: GUESS (medium)
+            unsigned long long textLen = record->textLength;  // src: GUESS (medium)
             if ((unsigned short)textLen == 0xFFFF) {
                 textLen = 0xFFFFFFFFFFFFFFFFULL;
                 do
                     ++textLen;
-                while (((char*)record->unk18)[textLen]);
+                while (((char*)record->text)[textLen]);
             }
             if ((unsigned)textLen) {
                 char* text = str_Empty_19;  // src: GUESS (medium)
-                if (record->unk18)
-                    text = (char*)record->unk18;
+                if (record->text)
+                    text = (char*)record->text;
                 strcpy_s(outBuffer, 0x7FE, text);
             }
             found = true;

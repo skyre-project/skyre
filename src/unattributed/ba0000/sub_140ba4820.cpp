@@ -4,7 +4,7 @@ namespace {
 // Struct_140ba4820_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba4820_entry {
     unsigned char _pad_0[0x1C];
-    unsigned short unk1C;  // 1C
+    unsigned short refCount;  // 1C  src: GUESS (low)
     unsigned char _pad_1E[0x2];
 };
 static_assert(sizeof(Struct_140ba4820_entry) == 0x20, "Struct_140ba4820_entry layout");
@@ -18,8 +18,8 @@ extern "C" void* hkpWorld_removeWorldExtension(void* a1, void* obj);  // 140b597
 // Decrement 16-bit refcount at +0x1C of sub_140b597b0(a1,0x3E9); if it hits zero, tail-call sub_140b59700.
 extern "C" void* sub_140ba4820(Opaque_140ba4350_owner* owner /* src: GUESS (low) */) {
     Struct_140ba4820_entry* entry = (Struct_140ba4820_entry*)hkpWorld_findWorldExtension(owner, 0x3E9);  // src: GUESS (medium)
-    unsigned short refCount = entry->unk1C + 0xFFFF;  // src: GUESS (medium)
-    entry->unk1C = refCount;
+    unsigned short refCount = entry->refCount + 0xFFFF;  // src: GUESS (medium)
+    entry->refCount = refCount;
     if (refCount == 0)
         return hkpWorld_removeWorldExtension(owner, entry);  // src: GUESS (low)
     return entry;  // src: GUESS (low)

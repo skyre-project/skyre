@@ -39,8 +39,8 @@ namespace {
 struct Struct_141228190_self {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;           // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* solution;                        // 20  src: GUESS (low)
+    void* pathRecord;                        // 28  src: GUESS (low)
     float unk30;                        // 30
     unsigned char _pad_34[0x4C];
     unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
@@ -66,7 +66,7 @@ struct Struct_141228190_p28 {
     unsigned char _pad_0[0x90];
     void* unk90;  // 90
     unsigned char _pad_98[0x8];
-    unsigned int unkA0;  // A0
+    unsigned int count;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_141228190_p28) == 0xA8, "Struct_141228190_p28 layout");
@@ -148,36 +148,36 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
     LockGuard guard((char*)&self->unk80);  // src: GUESS (medium)
 
     RefObj* new20 = *src20;  // src: GUESS (medium)
-    RefObj* old20 = (RefObj*)self->unk20;  // src: GUESS (medium)
+    RefObj* old20 = (RefObj*)self->solution;  // src: GUESS (medium)
     if (new20 != old20) {
         if (new20) {
             _InterlockedIncrement(&new20->refCount);
         }
-        self->unk20 = new20;
+        self->solution = new20;
         if (old20 && _InterlockedExchangeAdd(&old20->refCount, -1) == 1) {
             ((PolymorphicObject*)old20)->DeletingDtor(1);
         }
     }
 
     volatile long* new28 = *src28;  // src: GUESS (medium)
-    volatile long* old28 = (volatile long*)self->unk28;  // src: GUESS (medium)
+    volatile long* old28 = (volatile long*)self->pathRecord;  // src: GUESS (medium)
     if (new28 != old28) {
         if (new28) {
             _InterlockedIncrement(new28);
         }
-        *(volatile long**)&self->unk28 = new28;
+        *(volatile long**)&self->pathRecord = new28;
         if (old28 && _InterlockedExchangeAdd(old28, -1) == 1) {
             BSPathingSolution_dtor((char*)old28);
             operator_delete_sized((void*)old28, 0xB0);
         }
     }
 
-    Struct_141228190_cur20* cur20 = (Struct_141228190_cur20*)self->unk20;  // src: GUESS (medium)
+    Struct_141228190_cur20* cur20 = (Struct_141228190_cur20*)self->solution;  // src: GUESS (medium)
     if (cur20->unkF8 == nullptr) {
         TempPtr tmp;  // src: GUESS (medium)
         IMovementState* owner = (IMovementState*)((Struct_141228190_self_b*)self)[-1].unk00;  // src: GUESS (medium)
         ((void (*)(char*, RefObj**))(*(const IMovementState_vtbl**)owner)->DoMakeDefaultMovementParameters)((char*)owner, &tmp.p);
-        Struct_141228190_cur20* target20 = (Struct_141228190_cur20*)self->unk20;  // src: GUESS (medium)
+        Struct_141228190_cur20* target20 = (Struct_141228190_cur20*)self->solution;  // src: GUESS (medium)
         RefObj* oldF8 = (RefObj*)target20->unkF8;  // src: GUESS (medium)
         RefObj* newF8 = tmp.p;  // src: GUESS (medium)
         if (newF8 != oldF8) {
@@ -196,11 +196,11 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
     self->unk18 = 1;
     *(uint32_t*)&self->unk30 = 0;
 
-    float* solution = (float*)self->unk20;  // src: GUESS (medium)
+    float* solution = (float*)self->solution;  // src: GUESS (medium)
     if (solution) {
-        Struct_141228190_p28* pathRecord = (Struct_141228190_p28*)self->unk28;  // src: GUESS (medium)
+        Struct_141228190_p28* pathRecord = (Struct_141228190_p28*)self->pathRecord;  // src: GUESS (medium)
         if (pathRecord) {
-            uint32_t count = pathRecord->unkA0;  // src: GUESS (medium)
+            uint32_t count = pathRecord->count;  // src: GUESS (medium)
             bool keepGoing = count > 1;  // src: GUESS (medium)
             uint32_t i = 0;  // src: GUESS (medium)
             if (count != 1) {
@@ -229,7 +229,7 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
                         match = false;
                     }
                     keepGoing = match ? false : keepGoing;
-                } while (i < pathRecord->unkA0 - 1);
+                } while (i < pathRecord->count - 1);
             }
         }
     }

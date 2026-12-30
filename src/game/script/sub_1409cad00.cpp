@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_1409cad00_ref) == 0x10, "Struct_1409cad00_ref layout
 namespace {
 // Struct_1409cad00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409cad00_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409cad00_self) == 0x18, "Struct_1409cad00_self layout");
@@ -40,9 +40,9 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 // body: MUDCRAB (unmapped/support/Function_9cad00.cpp)
 extern "C" void sub_1409cad00(Struct_1409cad00_self* self) noexcept {
-    Struct_1409cad00_entries* entries = (Struct_1409cad00_entries*)self->unk00;  // src: GUESS (medium) array base pointer stored at self+0
+    Struct_1409cad00_entries* entries = (Struct_1409cad00_entries*)self->entries;  // src: GUESS (medium) array base pointer stored at self+0
     if (entries) {
-        unsigned count = self->unk10;  // src: GUESS (medium) entry count at self+0x10
+        unsigned count = self->count;  // src: GUESS (medium) entry count at self+0x10
         if (count) {
             char* entry = (char*)&entries->unk08;  // src: GUESS (medium) 16-byte entries, refptr at +8
             unsigned long long remaining = count;  // src: GUESS (high) loop counter
@@ -56,9 +56,9 @@ extern "C" void sub_1409cad00(Struct_1409cad00_self* self) noexcept {
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(self);
-        self->unk10 = 0;  // reset count
+        self->count = 0;  // reset count
     }
     // the tail array and the base storage are destroyed last, in that order; the final call becomes a tail jump
-    BSTArrayBase_dtor_e0ca0(&self->unk10);
+    BSTArrayBase_dtor_e0ca0(&self->count);
     BSTArrayHeapAllocator_dtor(self);
 }

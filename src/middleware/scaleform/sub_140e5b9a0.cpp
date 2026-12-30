@@ -39,7 +39,7 @@ namespace {
 // Struct_140e5b9a0_curData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5b9a0_curData {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long maxIndex;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5b9a0_curData) == 0x10, "Struct_140e5b9a0_curData layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140e5b9a0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5b9a0_tbl {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long mask;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e5b9a0_tbl) == 0x18, "Struct_140e5b9a0_tbl layout");
@@ -77,9 +77,9 @@ namespace {
 struct Struct_140e5b9a0_a1 {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long size;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;  // 30
+    unsigned long long table;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5b9a0_a1) == 0x38, "Struct_140e5b9a0_a1 layout");
 }
@@ -89,9 +89,9 @@ namespace {
 struct Struct_140e5b9a0_a2 {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long count;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;  // 30
+    unsigned long long table;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5b9a0_a2) == 0x38, "Struct_140e5b9a0_a2 layout");
 }
@@ -123,10 +123,10 @@ extern "C" long long GHashSet_Add_e6a70(long long* table, long long a2, unsigned
 extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* self, void* pheapAddr, unsigned long long newSize);  // 140deb630
 
 extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* dest /* src: GUESS (medium) */, Struct_140e5b9a0_a2* source /* src: GUESS (medium) */) {
-    uint64_t count = source->unk20;
+    uint64_t count = source->count;
     uint64_t* src = (uint64_t*)source->unk18;
     if (count) {
-        uint64_t oldSize = dest->unk20;
+        uint64_t oldSize = dest->size;
         GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&dest->unk18, &dest->unk18, oldSize + count);
         uint64_t* dst = &((uint64_t*)dest->unk18)[oldSize];
         if (count) {
@@ -144,11 +144,11 @@ extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* dest /* src: GUESS (medium) *
         }
     }
 
-    Struct_140e5b9a0_tbl* tbl = (Struct_140e5b9a0_tbl*)source->unk30;
-    uint64_t* tblPtr = &source->unk30;
+    Struct_140e5b9a0_tbl* tbl = (Struct_140e5b9a0_tbl*)source->table;
+    uint64_t* tblPtr = &source->table;
     __m128i it;
     if (tbl) {
-        uint64_t mask = tbl->unk08;
+        uint64_t mask = tbl->mask;
         uint64_t idx = 0;
         uint64_t* slot = (uint64_t*)&tbl->unk10;
         do {
@@ -187,7 +187,7 @@ extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* dest /* src: GUESS (medium) *
         h2 += (uint64_t)keyPtr[7] * 0xD7C3E496A311B1BFULL;
         h2 += (uint64_t)keyPtr[6] * 0x5D02F409D62AEE81ULL;
 
-        Struct_140e5b9a0_dstTbl* dstTbl = (Struct_140e5b9a0_dstTbl*)dest->unk30;
+        Struct_140e5b9a0_dstTbl* dstTbl = (Struct_140e5b9a0_dstTbl*)dest->table;
         uint64_t hash = 0xAEB265043C16CB05ULL + h2 + c0;
 
         if (!dstTbl)
@@ -217,12 +217,12 @@ extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* dest /* src: GUESS (medium) *
                 entry->unk08 = *valPtr;
             } else {
             insert_new:
-                GHashSet_Add_e6a70((long long*)&dest->unk30, (long long)&dest->unk30, (unsigned long long**)&pair, hash);
+                GHashSet_Add_e6a70((long long*)&dest->table, (long long)&dest->table, (unsigned long long**)&pair, hash);
             }
         }
 
         Struct_140e5b9a0_curData* curData = (Struct_140e5b9a0_curData*)*iterTbl;
-        uint64_t maxIdx = curData->unk08;
+        uint64_t maxIdx = curData->maxIndex;
         if (iterIdx <= (int64_t)maxIdx && (uint64_t)++iterIdx <= maxIdx) {
             uint64_t* slot = (uint64_t*)&((Struct_140e5b9a0_curData_el*)curData)[iterIdx].unk10[0];
             do {

@@ -10,7 +10,7 @@ struct Struct_140e813c0_a1 {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long pages;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e813c0_a1) == 0x20, "Struct_140e813c0_a1 layout");
 }
@@ -22,7 +22,7 @@ extern "C" void* sub_140e813c0(Struct_140e813c0_a1* self, unsigned long long pag
     unsigned int statId;
     void* result;
     if (page >= unk10) {
-        unsigned long long unk18 = self->unk18;
+        unsigned long long unk18 = self->pages;
         void* newPages;
         if (unk18) {
             void* mm = GMemory_pGlobalHeap;
@@ -32,13 +32,13 @@ extern "C" void* sub_140e813c0(Struct_140e813c0_a1* self, unsigned long long pag
             void* mm = GMemory_pGlobalHeap;
             newPages = ((GMemoryHeap*)mm)->vtbl->Alloc_A((GMemoryHeap*)mm, 0x200, &statId);
         }
-        self->unk18 = (unsigned long long)newPages;
+        self->pages = (unsigned long long)newPages;
         self->unk10 += 0x40;
     }
     statId = 0x105;
     GMemoryHeap* mm2 = GMemory_pGlobalHeap;
     result = mm2->vtbl->Alloc_A(mm2, 0x100, &statId);
-    ((void**)self->unk18)[page] = result;
+    ((void**)self->pages)[page] = result;
     ++self->unk08;
     return result;
 }

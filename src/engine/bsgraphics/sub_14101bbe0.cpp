@@ -29,7 +29,7 @@ namespace {
 // Struct_14101bbe0_loopNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101bbe0_loopNode {
     unsigned char _pad_0[0x8];
-    Struct_14101bbe0_loopNode* unk08;  // 08
+    Struct_14101bbe0_loopNode* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101bbe0_loopNode) == 0x10, "Struct_14101bbe0_loopNode layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14101bbe0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101bbe0_node {
     unsigned char _pad_0[0x8];
-    Struct_14101bbe0_node* unk08;  // 08
+    Struct_14101bbe0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101bbe0_node) == 0x10, "Struct_14101bbe0_node layout");
 }
@@ -78,7 +78,7 @@ extern "C" long long sub_14101bbe0(Struct_14101bbe0_self* self /* src: GUESS (hi
         Struct_14101bbe0_node* node = (Struct_14101bbe0_node*)(*(char* (**)(char*))(child->unk00)->unk10)((char*)child);  // src: GUESS (low) slot 2 returns head node
         if (!node) return 0;
         while ((char*)node != NiControllerManager_ms_RTTI) {
-            node = node->unk08;  // src: GUESS (low) next pointer at +8
+            node = node->next;  // src: GUESS (low) next pointer at +8
             if (!node) return 0;
         }
         return child->unkC0;
@@ -88,7 +88,7 @@ extern "C" long long sub_14101bbe0(Struct_14101bbe0_self* self /* src: GUESS (hi
         Struct_14101bbe0_loopNode* loopNode = (Struct_14101bbe0_loopNode*)(*(char* (**)(char*))(child->unk00)->unk10)((char*)child);  // src: GUESS (low) slot 2 returns head node
         while (loopNode) {
             if ((char*)loopNode == NiControllerManager_ms_RTTI) return child->unkC0;
-            loopNode = loopNode->unk08;  // src: GUESS (low) next pointer at +8
+            loopNode = loopNode->next;  // src: GUESS (low) next pointer at +8
         }
         child = (Struct_14101bbe0_child*)child->unk40;  // src: GUESS (medium) sibling chain at +0x40
         if (!child) return 0;

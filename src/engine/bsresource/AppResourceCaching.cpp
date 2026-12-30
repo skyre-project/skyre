@@ -11,7 +11,7 @@ struct Struct_14063be60_ctx {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08
     unsigned char unk10[0x11D];         // 10
-    signed char unk12D;                 // 12D
+    signed char flagValue;                 // 12D  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14063be60_ctx) == 0x12E, "Struct_14063be60_ctx layout");
 }
@@ -35,10 +35,10 @@ long long AppResourceCaching::Enable(unsigned char enable /* src: GUESS (high) *
     SKD_FN(14063be60);
     long long flagValue = enable;  // src: GUESS (medium) (widened enable flag, also the return value)
     Struct_14063be60_ctx* ctx = (Struct_14063be60_ctx*)g_pBSTEventSink;  // src: GUESS (medium) (global context pointer)
-    if ((unsigned char)flagValue != (unsigned char)ctx->unk12D) {
+    if ((unsigned char)flagValue != (unsigned char)ctx->flagValue) {
         char* sub8 = (char*)ctx->unk08;  // src: GUESS (medium) (subobject passed to enable/disable helpers)
         char* sub10 = (char*)ctx->unk10;  // src: GUESS (medium) (subobject passed to dispatch helpers)
-        ctx->unk12D = (char)flagValue;
+        ctx->flagValue = (char)flagValue;
         if ((unsigned char)flagValue) {
             sub_140ecf790((char*)ctx);
             sub_140ecf240(sub8);

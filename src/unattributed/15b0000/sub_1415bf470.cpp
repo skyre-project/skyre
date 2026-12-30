@@ -17,10 +17,10 @@ struct Opaque_1415bd4e0_src;
 namespace {
 // Struct_1415bf470_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415bf470_list {
-    void* unk00;                        // 00
+    void* items;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1415bf470_list) == 0x18, "Struct_1415bf470_list layout");
@@ -43,10 +43,10 @@ extern "C" long long sub_1415bf470(Struct_1415bf470_self* self /* src: GUESS (hi
     // sub_1415e3b50 = GetOrInsertTreeNodeForKey (known name, comment only)
     char* target = RegisterMarketplaceImage(form, 2);  // src: GUESS (medium)
     Struct_1415bf470_list* list = (Struct_1415bf470_list*)&self->unkB0;  // src: GUESS (medium)
-    unsigned count = list->unk10;  // src: GUESS (medium)
-    char** cur = count ? (char**)list->unk00 : 0;  // src: GUESS (medium)
+    unsigned count = list->count;  // src: GUESS (medium)
+    char** cur = count ? (char**)list->items : 0;  // src: GUESS (medium)
     for (;;) {
-        char** end = count ? (char**)list->unk00 + count : 0;  // src: GUESS (medium)
+        char** end = count ? (char**)list->items + count : 0;  // src: GUESS (medium)
         if (cur == end)
             break;
         if (*cur == target)
@@ -55,10 +55,10 @@ extern "C" long long sub_1415bf470(Struct_1415bf470_self* self /* src: GUESS (hi
     }
     AllocF allocator(((char*)list));  // src: GUESS (low)
     // sub_140ce0a20 = BSTArrayBase::ReserveSlot (known name, comment only)
-    unsigned index = BSTArrayBase_AddUninitialized(&list->unk10, &allocator, list->unk08, 8u);  // src: GUESS (medium)
+    unsigned index = BSTArrayBase_AddUninitialized(&list->count, &allocator, list->unk08, 8u);  // src: GUESS (medium)
     if (index == 0xFFFFFFFFu)
         return index;
-    char** items = (char**)list->unk00;  // src: GUESS (medium)
+    char** items = (char**)list->items;  // src: GUESS (medium)
     items[index] = target;
     return (long long)items;
 }

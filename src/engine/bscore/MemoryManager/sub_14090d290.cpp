@@ -10,9 +10,9 @@ namespace {
 // Struct_14090d290_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090d290_self {
     unsigned char _pad_0[0x408];
-    void* unk408;                       // 408
-    unsigned short unk410;              // 410
-    unsigned short unk412;              // 412
+    void* buffer;                       // 408  src: GUESS (medium)
+    unsigned short length;              // 410  src: GUESS (low)
+    unsigned short bufCapacity;              // 412  src: GUESS (medium)
     unsigned char _pad_414[0x4];
 };
 static_assert(sizeof(Struct_14090d290_self) == 0x418, "Struct_14090d290_self layout");
@@ -29,8 +29,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void sub_14090d290(Struct_14090d290_self* self) {
     try {
         unsigned int strLength = 0;  // src: GUESS (medium)
-        char* oldBuffer = (char*)self->unk408;  // src: GUESS (medium)
-        uint16_t bufCapacity = self->unk412;  // src: GUESS (medium)
+        char* oldBuffer = (char*)self->buffer;  // src: GUESS (medium)
+        uint16_t bufCapacity = self->bufCapacity;  // src: GUESS (medium)
         char* dstBuffer = oldBuffer;  // src: GUESS (medium)
         char* curBuffer = oldBuffer;  // src: GUESS (medium)
         unsigned int requiredSize = 1;  // src: GUESS (medium)  (empty string plus terminator)
@@ -39,9 +39,9 @@ extern "C" void sub_14090d290(Struct_14090d290_self* self) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             }
             curBuffer = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, requiredSize, 0, false);
-            self->unk408 = curBuffer;
+            self->buffer = curBuffer;
             bufCapacity = curBuffer ? 1 : 0;
-            self->unk412 = bufCapacity;
+            self->bufCapacity = bufCapacity;
             if (bufCapacity < requiredSize) {
                 requiredSize = bufCapacity;
             }
@@ -52,7 +52,7 @@ extern "C" void sub_14090d290(Struct_14090d290_self* self) {
         }
         if (dstBuffer) {
             if (bufCapacity < 1) {
-                self->unk410 = 0;
+                self->length = 0;
             } else {
                 const char* emptyStr = str_Empty_19;  // src: GUESS (high)  (the "" literal)
                 if (dstBuffer > emptyStr && dstBuffer <= emptyStr + strLength) {
@@ -60,13 +60,13 @@ extern "C" void sub_14090d290(Struct_14090d290_self* self) {
                 } else if (dstBuffer != emptyStr) {
                     crt_memcpy_s_0c240(dstBuffer, bufCapacity, emptyStr, strLength);
                 }
-                (((char*)self->unk408))[strLength] = 0;
+                (((char*)self->buffer))[strLength] = 0;
                 uint16_t storedLen = 0xFFFF;  // src: GUESS (medium)  (length clamped to 16 bits)
                 if (strLength <= 0xFFFF) {
                     storedLen = strLength;
                 }
-                self->unk410 = storedLen;
-                curBuffer = (char*)self->unk408;
+                self->length = storedLen;
+                curBuffer = (char*)self->buffer;
             }
             if (oldBuffer != curBuffer && oldBuffer) {
                 if (MemoryManager_Instance_uiinitFence != 2) {

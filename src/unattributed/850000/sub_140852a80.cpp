@@ -11,7 +11,7 @@ namespace {
 struct Struct_140852a80_scatter {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    char* unk20;                        // 20
+    char* table;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140852a80_scatter) == 0x28, "Struct_140852a80_scatter layout");
 }
@@ -55,7 +55,7 @@ extern "C" void sub_140852a80(Struct_140852a80_scatter* scatter /* src: GUESS (l
         key = BSUntypedPointerHandle_16_10_hNull;
     }
 
-    Struct_140851a00* tbl = (Struct_140851a00*)scatter->unk20;  // src: GUESS (low)
+    Struct_140851a00* tbl = (Struct_140851a00*)scatter->table;  // src: GUESS (low)
     unsigned hash;  // src: GUESS (low)
     BSCRC32_CRC_4Bytes(&hash, key);
 
@@ -71,7 +71,7 @@ extern "C" void sub_140852a80(Struct_140852a80_scatter* scatter /* src: GUESS (l
                     uint64_t bit = 1ULL << *bitIndex;  // src: GUESS (medium)
                     if ((oldVal & bit) != 0) {
                         void* newVal = (void*)(oldVal & ~bit);  // src: GUESS (low)
-                        BSTScatterTable_int_T_insert_or_assign((Map*)&((Struct_140851a00*)scatter->unk20)->unk08[0], (const int*)&key, &newVal);
+                        BSTScatterTable_int_T_insert_or_assign((Map*)&((Struct_140851a00*)scatter->table)->unk08[0], (const int*)&key, &newVal);
                     }
                     return;
                 }

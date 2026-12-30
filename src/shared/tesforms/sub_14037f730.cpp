@@ -19,7 +19,7 @@ namespace {
 struct Struct_14037f730_charDataList {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14037f730_charDataList) == 0x18, "Struct_14037f730_charDataList layout");
@@ -66,7 +66,7 @@ extern "C" char sub_14037f730(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     listSpec[1] = 1;
     BGSSaveLoadManager_WriteSaveFile((BGSSaveLoadManager*)pSaveLoadManager, listSpec);
     Struct_14037f730_charDataList* charDataList = (Struct_14037f730_charDataList*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (low)
-    long long entryCount = charDataList->unk10;
+    long long entryCount = charDataList->entryCount;
     if (entryCount) {
         long long** entry = (long long**)charDataList->unk00;
         long long** end = entry + entryCount;

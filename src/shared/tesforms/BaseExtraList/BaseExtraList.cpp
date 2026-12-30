@@ -120,10 +120,10 @@ namespace {
 // Struct_140167ae0_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140167ae0_extra {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int capacity;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x10];          // 18
-    unsigned int unk28;                 // 28
+    unsigned int count;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140167ae0_extra) == 0x30, "Struct_140167ae0_extra layout");
@@ -398,9 +398,9 @@ void BaseExtraList::PropagateLinkedRefChild(TESObjectREFR* src /* src: GUESS (lo
     SKD_FN(140167ae0);
     Struct_140167ae0_extra* extra = (Struct_140167ae0_extra*)this->GetExtraByType(0x50);  // src: GUESS (medium) (extra-data lookup for type 0x50)
     if (extra) {
-        unsigned int count = extra->unk28;  // src: GUESS (medium) (entry count)
+        unsigned int count = extra->count;  // src: GUESS (medium) (entry count)
         if (count) {
-            int cap = extra->unk10;  // src: GUESS (medium) (capacity; negative means inline storage)
+            int cap = extra->capacity;  // src: GUESS (medium) (capacity; negative means inline storage)
             Entry* base = (Entry*)&extra->unk18;  // src: GUESS (medium) (entry array start)
             Entry* cur = base;  // src: GUESS (high) (iterator)
             if (cap >= 0) {

@@ -7,7 +7,7 @@ namespace {
 // Struct_141241580_recIn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141241580_recIn {
     long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    unsigned short flags;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -19,7 +19,7 @@ namespace {
 // Struct_141241580_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141241580_slot {
     long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    unsigned short flags;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -56,7 +56,7 @@ char PathSmootherAddNodeForLargeZDeltaFunctor::sub_141241580(void* recIn__p) {
     Struct_141241580_recIn* recIn /* src: GUESS (medium) */ = (Struct_141241580_recIn*)recIn__p;
     Rec rec;  // src: GUESS (medium) (record copied out of recIn)
     rec.handle = recIn->unk00;
-    rec.flags = recIn->unk08;
+    rec.flags = recIn->flags;
     rec.field10 = recIn->unk10;
     float* srcPos = (float*)&recIn->unk18;  // src: GUESS (medium) (float triple at +0x18)
     rec.pos[0] = srcPos[0];
@@ -69,7 +69,7 @@ char PathSmootherAddNodeForLargeZDeltaFunctor::sub_141241580(void* recIn__p) {
     if (slotIndex != 0xffffffffu) {
         Struct_141241580_slot* slot = &((Struct_141241580_slot*)scrap->data)[slotIndex];  // src: GUESS (medium) (target slot)
         slot->unk00 = rec.handle;
-        slot->unk08 = rec.flags;
+        slot->flags = rec.flags;
         slot->unk10 = rec.field10;
         slot->unk18 = rec.pos[0];
         slot->unk1C = rec.pos[1];

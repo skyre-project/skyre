@@ -8,7 +8,7 @@ namespace {
 struct Struct_1404508f0_entry {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404508f0_entry) == 0x18, "Struct_1404508f0_entry layout");
 }
@@ -25,11 +25,11 @@ extern "C" long long sub_1404508f0(u64* keyPtr /* src: GUESS (medium) */) {
         return 0;
     // Each bucket entry is 24 bytes: key, value, next-link.
     Struct_1404508f0_entry* entry = (Struct_1404508f0_entry*)(buckets + (unsigned long long)(hash & (self->unk0C - 1)) * 3 * 8);  // src: GUESS (medium)
-    if (!entry->unk10)
+    if (!entry->next)
         return 0;
     // Walk the chain until the stored key matches; stop at the chain sentinel.
     while (entry->unk00 != *keyPtr) {
-        entry = (Struct_1404508f0_entry*)entry->unk10;
+        entry = (Struct_1404508f0_entry*)entry->next;
         if ((char*)entry == (char*)self->unk18)
             return 0;
     }

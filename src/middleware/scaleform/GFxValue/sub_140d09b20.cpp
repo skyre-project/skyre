@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140d09b20_node) == 0x1C, "Struct_140d09b20_node layo
 namespace {
 // Struct_140d09b20_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d09b20_e {
-    unsigned long long unk00;           // 00
+    unsigned long long index;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_140d09b20_e) == 0x10, "Struct_140d09b20_e layout");
@@ -59,10 +59,10 @@ namespace {
 // Struct_140d09b20_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d09b20_n {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long pFreeStringNodes;           // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
-    int unk18;                          // 18
+    int length;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d09b20_n) == 0x20, "Struct_140d09b20_n layout");
@@ -79,14 +79,14 @@ extern "C" unsigned long long* sub_140d09b20(GASStringManager* pool, const char*
         unsigned long long bucket = tbl->unk08 & (unsigned long long)h24;
         Struct_140d09b20_e* e = &((Struct_140d09b20_e*)tbl)[(bucket + 1)];
         unsigned long long idx;
-        if (e->unk00 != 0xfffffffffffffffeULL &&
+        if (e->index != 0xfffffffffffffffeULL &&
             (idx = bucket, ((unsigned long long)((Struct_140d09b20_unk08*)e->unk08)->unk14 & tbl->unk08) == bucket)) {
             Struct_140d09b20_node* node;
             while ((node = (Struct_140d09b20_node*)e->unk08,
                     ((unsigned long long)*(unsigned*)&node->unk14 & tbl->unk08) != bucket) ||
                    (node->unk18 != len ||
                     strncmp((const char*)*(unsigned long long*)node, str, len) != 0)) {
-                idx = e->unk00;
+                idx = e->index;
                 if (idx == 0xffffffffffffffffULL)
                     goto notfound;
                 tbl = (Struct_140d08c20*)pool->StringSet;
@@ -107,16 +107,16 @@ notfound:
         if (n == 0)
             goto have;
     }
-    *(unsigned long long*)&pool->pFreeStringNodes = n->unk08;
+    *(unsigned long long*)&pool->pFreeStringNodes = n->pFreeStringNodes;
 have:
     unsigned long long* local = (unsigned long long*)n;
     if (n == 0)
         return (unsigned long long*)pool->pEmptyStringNode;
     n->unk10 = 0;
-    n->unk18 = len;
+    n->length = len;
     n->unk00 = (unsigned long long)str;
     n->unk14 = h24 | flags | 0x40000000;
-    n->unk08 = 0;
+    n->pFreeStringNodes = 0;
     GHashSet_GASStringNode_Add_088d0(&pool->StringSet, &pool->StringSet, &local);
     return (unsigned long long*)n;
 }

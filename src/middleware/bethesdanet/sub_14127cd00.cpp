@@ -11,7 +11,7 @@ struct Struct_14127cd00_a1 {
     unsigned char _pad_0[0x28];
     int unk28;  // 28
     unsigned char _pad_2C[0x3C];
-    void* unk68;                        // 68
+    void* callback;                        // 68  src: GUESS (low)
     unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
     char unk80;                         // 80
     unsigned char _pad_81[0x7];
@@ -210,7 +210,7 @@ extern "C" void sub_14127cd00(Struct_14127cd00_a1* self /* src: GUESS (medium) *
         }
     }
 
-    void* cb = self->unk68;
+    void* cb = self->callback;
     if (cb) {
         int status = self->unk28;
         (*(void (**)(void*, int*))(*(char**)cb + 0x10))(cb, &status);

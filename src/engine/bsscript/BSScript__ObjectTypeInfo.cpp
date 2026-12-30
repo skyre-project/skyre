@@ -175,7 +175,7 @@ static_assert(sizeof(Struct_1414928d0_prevRef) == 0x10, "Struct_1414928d0_prevRe
 namespace {
 // Struct_1414928d0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414928d0_handle {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414928d0_handle) == 0x8, "Struct_1414928d0_handle layout");
 }
@@ -218,9 +218,9 @@ namespace {
 // Struct_141492ef0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141492ef0_node {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;                 // 20
+    unsigned int flags;                 // 20  src: GUESS (low)
     unsigned int unk24;                 // 24
     unsigned char _pad_28[0x8];
     char* unk30;  // 30
@@ -256,9 +256,9 @@ namespace {
 // Struct_141492bd0_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141492bd0_walk {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int flags;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141492bd0_walk) == 0x28, "Struct_141492bd0_walk layout");
@@ -274,7 +274,7 @@ struct Struct_141492bd0_target {
     unsigned int unk14;                 // 14
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* table;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141492bd0_target) == 0x30, "Struct_141492bd0_target layout");
 }
@@ -283,7 +283,7 @@ extern "C" __int64 sub_1414957e0(char* owner /* src: GUESS (medium) */, void* ar
 namespace {
 // Struct_141495210_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141495210_listNode {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_141495210_listNode) == 0x10, "Struct_141495210_listNode layout");
@@ -693,25 +693,25 @@ __int64 BSScript__ObjectTypeInfo::GetStateFunction(void* key__p, void* handle__p
     Struct_1414928d0_handle* handle /* src: GUESS (low) */ = (Struct_1414928d0_handle*)handle__p;
     Struct_1414928d0_handle* outRef /* src: GUESS (medium) */ = (Struct_1414928d0_handle*)outRef__p;
     unsigned char result = 0;  // src: GUESS (low)
-    Struct_1414928d0_prevRef* prevRef = (Struct_1414928d0_prevRef*)outRef->unk00;  // src: GUESS (medium)
+    Struct_1414928d0_prevRef* prevRef = (Struct_1414928d0_prevRef*)outRef->ref;  // src: GUESS (medium)
     char* found = 0;  // src: GUESS (medium)
     if (prevRef) {
         // drop the old reference held in *outRef before storing a new one
-        outRef->unk00 = 0;
+        outRef->ref = 0;
         if (_InterlockedExchangeAdd((volatile long*)&prevRef->unk08, -1) == 1)
             ((PolymorphicObject*)prevRef)->DeletingDtor(1);
     }
     int mode = self->unk20 & 3;  // src: GUESS (medium)
     if (mode == 3 || (!strict && mode == 2)) {
         void** entry;  // src: GUESS (medium)
-        if ((*(__int64*)&sEmptyStateNameC) == (long long)key->unk00) {
-            entry = (void**)BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction(self, (const char*)handle->unk00);
+        if ((*(__int64*)&sEmptyStateNameC) == (long long)key->ref) {
+            entry = (void**)BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction(self, (const char*)handle->ref);
         } else {
-            ScriptObjectTypeEntry* bucket = ((ScriptObjectTypeEntry * (*)(BSScript__ObjectTypeInfo * a1, const char* a2)) BSScript_ObjectTypeInfo_FindLinkedState)((BSScript__ObjectTypeInfo*)self, (const char*)key->unk00);  // src: GUESS (medium)
+            ScriptObjectTypeEntry* bucket = ((ScriptObjectTypeEntry * (*)(BSScript__ObjectTypeInfo * a1, const char* a2)) BSScript_ObjectTypeInfo_FindLinkedState)((BSScript__ObjectTypeInfo*)self, (const char*)key->ref);  // src: GUESS (medium)
             if (!bucket)
                 return result;
             entry = (void**)BSScript_ObjectTypeInfo_BinarySearch(self, (char*)bucket + ((unsigned __int64)bucket->key >> 9),
-                                                                 (int)bucket->key & 0x1FF, (const char*)handle->unk00);
+                                                                 (int)bucket->key & 0x1FF, (const char*)handle->ref);
         }
         if (entry) {
             BSTSmartPointer_assign_96410(outRef, entry);
@@ -723,7 +723,7 @@ __int64 BSScript__ObjectTypeInfo::GetStateFunction(void* key__p, void* handle__p
             while (!found) {
                 char* obj = (char*)node->value;  // src: GUESS (medium)
                 void* info = ((BSScript__IFunction*)obj)->GetName();  // src: GUESS (low)
-                if (*(__int64*)info == (long long)handle->unk00 && !((BSScript__IFunction*)obj)->GetIsStatic() && *(__int64*)(((BSScript__IFunction*)obj)->GetStateName()) == (long long)key->unk00) {
+                if (*(__int64*)info == (long long)handle->ref && !((BSScript__IFunction*)obj)->GetIsStatic() && *(__int64*)(((BSScript__IFunction*)obj)->GetStateName()) == (long long)key->ref) {
                     found = obj;
                 } else {
                     node = node->next;
@@ -808,10 +808,10 @@ long long BSScript__ObjectTypeInfo::ConstructObjectMemberVars(unsigned long long
     int status = 1;  // src: GUESS (low)
     unsigned flags = table->linkedValid;  // src: GUESS (medium)
     if ((flags & 3) == 3) {
-        char* child = node->unk10;  // src: GUESS (medium)
+        char* child = node->next;  // src: GUESS (medium)
         if (child) {
             status = BSScript_ObjectTypeInfo_ForEachVariable(child, &outCursor, 0);
-            flags = node->unk20;
+            flags = node->flags;
             out = outCursor;
         }
         Struct_141492ef0_rec* rec = (Struct_141492ef0_rec*)ARRAY_ELEMENT(void*, node->unk30, ((flags >> 2) & 0x3f));  // src: GUESS (medium)
@@ -827,17 +827,17 @@ long long BSScript__ObjectTypeInfo::ConstructObjectMemberVars(unsigned long long
     }
     long long result;  // src: GUESS (low)
     do {
-        result = node->unk20 & 3;
-        if ((*(unsigned char*)&node->unk20 & 3) != 3) break;
+        result = node->flags & 3;
+        if ((*(unsigned char*)&node->flags & 3) != 3) break;
         if ((node->unk24 & 0x3ff) != 0) {
-            unsigned idx = ((node->unk20) >> 2) & 0x3f;  // src: GUESS (low)
-            unsigned hi = ((node->unk20) >> 8) & 0x3ff;  // src: GUESS (low)
+            unsigned idx = ((node->flags) >> 2) & 0x3f;  // src: GUESS (low)
+            unsigned hi = ((node->flags) >> 8) & 0x3ff;  // src: GUESS (low)
             long long* recs = (long long*)ARRAY_ELEMENT(void*, node->unk30, (idx + 2 * hi));  // src: GUESS (medium)
             long long* recsEnd = recs + 3 * (node->unk24 & 0x3ff);  // src: GUESS (medium)
             for (; recs != recsEnd; recs += 3)
                 BSScript_Variable_Assign(outArray + 2 * (unsigned long long)*(unsigned*)recs, recs + 1);
         }
-        node = (Struct_141492ef0_node*)node->unk10;
+        node = (Struct_141492ef0_node*)node->next;
     } while (node);
     core1_tlsAllocTag = saved;
     return result;
@@ -973,16 +973,16 @@ __int64 BSScript__ObjectTypeInfo::GetVariableHash(void* target__p, bool fromTail
         Struct_141492bd0_walk* walk = (Struct_141492bd0_walk*)this->parentTypeInfo;  // src: GUESS (medium)
         // Walk the head-side chain, summing child counts while the this is marked 3.
         for (; walk; childCount += (flags >> 8) & 0x3ff) {
-            flags = walk->unk20;
-            if ((*(unsigned char*)&walk->unk20 & 3) != 3)
+            flags = walk->flags;
+            if ((*(unsigned char*)&walk->flags & 3) != 3)
                 break;
-            walk = (Struct_141492bd0_walk*)walk->unk10;
+            walk = (Struct_141492bd0_walk*)walk->next;
         }
         mode = 1;
         count = (this->linkedValid >> 8) & 0x3ff;
     }
     // Only (re)allocate when the target has no table yet and nothing is registered.
-    if (count && !target->unk28 && !target->unk0C) {
+    if (count && !target->table && !target->unk0C) {
         unsigned shift = 0x1f;  // src: GUESS (medium)
         if (count > 1) {
             do {
@@ -992,7 +992,7 @@ __int64 BSScript__ObjectTypeInfo::GetVariableHash(void* target__p, bool fromTail
             } while (capacity < count);
         }
         Opaque_141492bd0_table* table = (Opaque_141492bd0_table*)ScrapHeap_Allocate((ScrapHeap*)target->unk20, 0x18ULL * capacity, 8);  // src: GUESS (medium)
-        target->unk28 = table;
+        target->table = table;
         if (table) {
             target->unk0C = capacity;
             target->unk10 = capacity;
@@ -1039,7 +1039,7 @@ void* BSScript__ObjectTypeInfo::FindUnlinkedFunction(bool matchFlag /* src: GUES
                 goto LABEL_7;
             }
         }
-        listNode = (Struct_141495210_listNode*)listNode->unk00;
+        listNode = (Struct_141495210_listNode*)listNode->next;
     LABEL_7:
         if (!listNode)
             return match;  // src: GUESS (low)

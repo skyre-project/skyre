@@ -21,7 +21,7 @@ struct Struct_1415c6ce0_item {
     float unkD4;                        // D4
     unsigned int unkD8;                 // D8
     unsigned int unkDC;                 // DC
-    float unkE0;                        // E0
+    float fadeTime;                        // E0  src: GUESS (low)
     unsigned char _pad_E4[0x4];
 };
 static_assert(sizeof(Struct_1415c6ce0_item) == 0xE8, "Struct_1415c6ce0_item layout");
@@ -40,7 +40,7 @@ struct Struct_1415c6ce0_self {
     unsigned char _pad_D8[0x28];
     void* unk100;  // 100
     unsigned char _pad_108[0x88];
-    void* unk190;  // 190
+    void* subject;  // 190  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c6ce0_self) == 0x198, "Struct_1415c6ce0_self layout");
 }
@@ -51,7 +51,7 @@ extern "C" __int64 I_detailsPage_SetFocusedSlot(DetailsPageSlot* self, int idx);
 extern "C" __int64 sub_1415c6ce0(Struct_1415c6ce0_self* self /* src: GUESS (medium) */) {
     // Done state or past the end of the list: advance or hand off to the helper.
     if (self->unk88 == 2 || (int)self->unkD0 >= self->unkD4) {
-        DetailsPageSlot* subject = (DetailsPageSlot*)self->unk190;  // src: GUESS (low)
+        DetailsPageSlot* subject = (DetailsPageSlot*)self->subject;  // src: GUESS (low)
         unsigned curIdx = subject->slotIndex;  // src: GUESS (low)
         int lastIdx = (int)subject->flags - 1;  // src: GUESS (low)
         unsigned nextIdx = curIdx + 1;  // src: GUESS (low)
@@ -80,6 +80,6 @@ extern "C" __int64 sub_1415c6ce0(Struct_1415c6ce0_self* self /* src: GUESS (medi
     item->unkD8 = 0x3F800000;
     item->unkDC = 5;
     *(unsigned __int64*)((Struct_1415c6ce0_item_2*)item)->unkE4 = 0;
-    item->unkE0 = fadeTime;
+    item->fadeTime = fadeTime;
     return (__int64)item;
 }

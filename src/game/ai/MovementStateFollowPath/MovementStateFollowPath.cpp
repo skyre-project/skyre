@@ -108,7 +108,7 @@ namespace {
 // Struct_1412342b0_ifaceThis: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412342b0_ifaceThis {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* iface;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412342b0_ifaceThis) == 0x10, "Struct_1412342b0_ifaceThis layout");
 }
@@ -280,7 +280,7 @@ void MovementStateFollowPath::DoGetLocation(Opaque_1412342b0_out__p* out__p) {
     void* posSource = ((Struct_1412342b0_ifaceThis_b*)ifaceThis)[-1].unk00;  // src: GUESS (medium)
     ((IMovementState*)posSource)->DoGetLocation((clib::NiPoint3*)&pos);
 
-    IMovementControllerRegisterInterface* owner = (IMovementControllerRegisterInterface*)ifaceThis->unk08;  // src: GUESS (low)
+    IMovementControllerRegisterInterface* owner = (IMovementControllerRegisterInterface*)ifaceThis->iface;  // src: GUESS (low)
     Vec3 outVec;  // src: GUESS (medium)
     if (owner) {
         // Query the interface by id; a null result means fall through to the raw position.
@@ -435,7 +435,7 @@ void MovementStateFollowPath::DoGetMovementRotation(Opaque_1412347a0_outAngles__
     ActorState* owner = (ActorState*)((Struct_1412347a0_state*)state)[-1].unk00;  // src: GUESS (medium) [retyped owner -> ActorState: GUESS (confidence: medium), read off the code]
     owner->DoGetMovementRotation((clib::NiPoint3*)&fallbackAngles);
 
-    IMovementControllerRegisterInterface* iface = (IMovementControllerRegisterInterface*)state->unk08;  // src: GUESS (medium)
+    IMovementControllerRegisterInterface* iface = (IMovementControllerRegisterInterface*)state->iface;  // src: GUESS (medium)
     if (iface) {
         void* transformIf = iface->GetInterface_3(IMovementQueryTweener_TypeString);  // src: GUESS (medium)
         if (transformIf) {

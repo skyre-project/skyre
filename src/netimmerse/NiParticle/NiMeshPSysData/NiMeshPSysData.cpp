@@ -59,7 +59,7 @@ namespace {
 // Struct_140fa31b0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa31b0_record {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short valueOrCount;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_140fa31b0_record) == 0x18, "Struct_140fa31b0_record layout");
@@ -245,7 +245,7 @@ namespace {
 struct Struct_140fa2320_entry {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned short unk10;               // 10
+    unsigned short count;               // 10  src: GUESS (low)
     unsigned short unk12;               // 12
     unsigned short unk14;               // 14
     unsigned char _pad_16[0x2];
@@ -567,7 +567,7 @@ void NiMeshPSysData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
         void* dataPtr;  // src: GUESS (medium)
         int zeroBuf;  // src: GUESS (low)
         if (record) {
-            valueOrCount = record->unk10;
+            valueOrCount = record->valueOrCount;
             dataPtr = &valueOrCount;
         } else {
             zeroBuf = 0;
@@ -776,7 +776,7 @@ long long NiMeshPSysData::FillPool(unsigned int slot /* src: GUESS (medium) */, 
         Struct_140fa2320_entry* entry = (Struct_140fa2320_entry*)slotTable[slot];  // src: GUESS (medium)
         if (entry) {
             unsigned int i = 0;  // src: GUESS (medium)
-            if (entry->unk10) {
+            if (entry->count) {
                 // per-thread counter used to decide whether the global guard needs a refresh
                 int* tlsCounter = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08);  // src: GUESS (low)
                 do {
@@ -822,7 +822,7 @@ long long NiMeshPSysData::FillPool(unsigned int slot /* src: GUESS (medium) */, 
                         RefRel g9((char*)newPtr);
                     }
                     ++i;
-                    count = entry->unk10;
+                    count = entry->count;
                 } while (i < (unsigned int)count);
             }
         }

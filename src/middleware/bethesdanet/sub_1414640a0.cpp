@@ -9,7 +9,7 @@ struct Struct_1414640a0_self {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
     long long unk10;                    // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 18  src: GUESS (medium)
     unsigned short unk20;               // 20
     unsigned char _pad_22[0x6];
 };
@@ -33,7 +33,7 @@ extern "C" void sub_1414640a0(Struct_1414640a0_self* self /* src: GUESS (medium)
     if (from) {
         if (charCount) {
             long long wideCount = (self->unk10 - self->unk00) >> 1;
-            unsigned long long unk18 = self->unk18;
+            unsigned long long unk18 = self->length;
             unsigned long long newLength = unk18 + charCount;
             if (wideCount != 0 || newLength > 0x3B) {
                 std_vector_wchar_t_resize(self, newLength + 1, self);
@@ -43,20 +43,20 @@ extern "C" void sub_1414640a0(Struct_1414640a0_self* self /* src: GUESS (medium)
                 }
                 crt_memcpy_s_6e6c0(&((unsigned short*)self->unk00)[unk18], 2 * ((unsigned long long)((self->unk10 - self->unk00) >> 1) - unk18), from, 2 * charCount);
                 ((unsigned short*)self->unk00)[newLength] = 0;
-                self->unk18 = newLength;
+                self->length = newLength;
             } else {
                 FixedString_WarnUnless_64690(self, true, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
                 long long cap = (self->unk10 - self->unk00) >> 1;
                 unsigned long long maxLength = cap - 1;
                 if (cap == 0)
                     maxLength = 0x3B;
-                unsigned long long oldLength = self->unk18;
+                unsigned long long oldLength = self->length;
                 unsigned long long copy = maxLength - oldLength;
                 if (charCount < copy)
                     copy = charCount;
                 crt_memcpy_s_6e6c0((char*)&self->unk20 + 2 * oldLength, 2 * copy, from, 2 * copy);
-                self->unk18 += copy;
-                *(unsigned short*)((char*)&self->unk20 + 2 * self->unk18) = 0;
+                self->length += copy;
+                *(unsigned short*)((char*)&self->unk20 + 2 * self->length) = 0;
             }
         }
     } else if (charCount && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {

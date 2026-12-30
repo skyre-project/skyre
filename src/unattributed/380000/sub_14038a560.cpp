@@ -18,7 +18,7 @@ namespace {
 // Struct_14038a560_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038a560_entry {
     unsigned char _pad_0[0x8];
-    Struct_14038a560_entry* unk08;  // 08
+    Struct_14038a560_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038a560_entry) == 0x10, "Struct_14038a560_entry layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_14038a560_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038a560_owner {
     unsigned char _pad_0[0x130];
-    Struct_14038a560_list* unk130;  // 130
+    Struct_14038a560_list* list;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14038a560_owner) == 0x138, "Struct_14038a560_owner layout");
 }
@@ -62,7 +62,7 @@ extern "C" void sub_14038a560(unsigned int key /* src: GUESS (medium) (value is 
     if (node == 0) {
         Struct_14038a560_owner* owner = (Struct_14038a560_owner*)((void* (*)(void*))(*(const NiAVObject_vtbl**)ref)->AsGeometry)(ref);  // src: GUESS (medium) (owner from vt[7]); class: GUESS (confidence: medium) (read, not recorded)
         if (owner == 0) return;
-        Struct_14038a560_list* list = owner->unk130;  // src: GUESS (medium) (linked list at +0x130)
+        Struct_14038a560_list* list = owner->list;  // src: GUESS (medium) (linked list at +0x130)
         if (list == 0) return;
         Struct_14038a560_entry* entry = (Struct_14038a560_entry*)((void* (*)(void*))((void**)list->unk00)[2])(list);  // src: GUESS (medium) (list head via vt[2])
         bool found = false;  // src: GUESS (high) (set when the sentinel is in the list)
@@ -71,7 +71,7 @@ extern "C" void sub_14038a560(unsigned int key /* src: GUESS (medium) (value is 
                 found = true;
                 break;
             }
-            entry = entry->unk08;
+            entry = entry->next;
         }
         BSDismemberSkinInstance* target = (BSDismemberSkinInstance*)(found ? (void*)list : (void*)0);  // src: GUESS (medium) (registration target)
         if (target != 0) {

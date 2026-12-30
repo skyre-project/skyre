@@ -9,7 +9,7 @@ namespace {
 struct Struct_1410eb920_base {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int countAndFlags;                 // 0C  src: GUESS (low)
     void* unk10;                        // 10
     void* unk18;                        // 18
 };
@@ -26,11 +26,11 @@ extern "C" void sub_1410eb920(Struct_1410eb920_base* self /* src: GUESS (high) *
     subObj = (Opaque_1410eb920_subObj*)(base->unk18);
     if (subObj)
         hkpCompressedMeshShapeBuilder_MappingTree_DeletingDtor(subObj, 1);
-    unsigned countAndFlags = base->unk0C;  // src: GUESS (medium)
+    unsigned countAndFlags = base->countAndFlags;  // src: GUESS (medium)
     base->unk08 = 0;
     // High bit set means no buffer is owned; otherwise low 30 bits give the element count.
     if ((int)countAndFlags >= 0)
         ((void* (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, base->unk00, 0x14 * (countAndFlags & 0x3fffffff));
-    base->unk0C = 0x80000000u;
+    base->countAndFlags = 0x80000000u;
     base->unk00 = 0;
 }

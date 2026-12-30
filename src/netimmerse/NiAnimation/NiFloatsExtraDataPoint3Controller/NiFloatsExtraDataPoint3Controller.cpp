@@ -22,7 +22,7 @@ namespace {
 // Struct_140f7d2e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7d2e0_node {
     unsigned char _pad_0[0x8];
-    Struct_140f7d2e0_node* unk08;  // 08
+    Struct_140f7d2e0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7d2e0_node) == 0x10, "Struct_140f7d2e0_node layout");
 }
@@ -235,7 +235,7 @@ void NiFloatsExtraDataPoint3Controller::SynchronizePoseInterpolator(NiInterpolat
                     matched = 1;
                     break;
                 }
-                node = node->unk08;
+                node = node->next;
                 if (!node) break;
             }
         }

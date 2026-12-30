@@ -27,7 +27,7 @@ namespace {
 struct Struct_1415e5b00_sizerObj {
     Struct_1415e5b00_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
-    void* unk58;                        // 58
+    void* childList;                        // 58  src: GUESS (low)
     void* unk60;                        // 60
 };
 static_assert(sizeof(Struct_1415e5b00_sizerObj) == 0x68, "Struct_1415e5b00_sizerObj layout");
@@ -43,7 +43,7 @@ extern "C" bool sub_1415e5b00(Struct_1415e56b0* self, int target /* src: GUESS (
     Struct_1415e5b00_sizerObj* sizerObj = (Struct_1415e5b00_sizerObj*)((char**)self->unk78)[(unsigned long long)sizerIdx];  // src: GUESS (medium)
     if (sizerObj->unk00 == (void*)Sizing_mpBoxSizer_vftable) {
         // Sizer-type object: child list is at +0x58..+0x60; out-of-range index clears the null slot
-        char* childList = (char*)sizerObj->unk58;  // src: GUESS (medium)
+        char* childList = (char*)sizerObj->childList;  // src: GUESS (medium)
         long long childCount = ((char*)sizerObj->unk60 - childList) >> 3;  // src: GUESS (medium)
         if ((unsigned long long)childIdx < (unsigned long long)childCount) {
             Struct_1415e5b00_childEntry* childEntry = (Struct_1415e5b00_childEntry*)*(char**)(childList + 8 * (unsigned long long)childIdx);  // src: GUESS (medium)

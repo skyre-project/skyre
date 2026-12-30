@@ -137,9 +137,9 @@ struct Struct_140f71d40_interp {
     unsigned char _pad_1A[0x6];
     void* unk20;  // 20
     unsigned char _pad_28[0x28];
-    void* unk50;  // 50
+    void* posInterp;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    void* unk60;  // 60
+    void* scaleInterp;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f71d40_interp) == 0x68, "Struct_140f71d40_interp layout");
 }
@@ -283,7 +283,7 @@ namespace {
 // Struct_140f722e0_childObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f722e0_childObj {
     unsigned char _pad_0[0x8];
-    Struct_140f722e0_childObj* unk08;  // 08
+    Struct_140f722e0_childObj* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f722e0_childObj) == 0x10, "Struct_140f722e0_childObj layout");
 }
@@ -291,7 +291,7 @@ namespace {
 // Struct_140f722e0_targetObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f722e0_targetObj {
     unsigned char _pad_0[0x8];
-    Struct_140f722e0_targetObj* unk08;  // 08
+    Struct_140f722e0_targetObj* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f722e0_targetObj) == 0x10, "Struct_140f722e0_targetObj layout");
 }
@@ -506,10 +506,10 @@ void NiOldAnimationConverter::ConvertLookAtController(NiTimeControllerRecord* pk
                     NiPosData_SetAnim(curPosData, nullptr, 0, 0);
             }
             NiTransformData_SetPosAnim(oldInterp->unk38, nullptr, 0, 0);
-            RefObj* prevPosInterp = (RefObj*)interp->unk50;
+            RefObj* prevPosInterp = (RefObj*)interp->posInterp;
             if (prevPosInterp != (RefObj*)posInterp) {
                 _InterlockedIncrement(&((RefObj*)posInterp)->refCount);
-                interp->unk50 = posInterp;
+                interp->posInterp = posInterp;
                 if (prevPosInterp && _InterlockedExchangeAdd(&prevPosInterp->refCount, -1) == 1)
                     ((NiRefObject*)prevPosInterp)->DeleteThis();
             }
@@ -545,10 +545,10 @@ void NiOldAnimationConverter::ConvertLookAtController(NiTimeControllerRecord* pk
                     NiFloatData_SetAnim(curFloatData, nullptr, 0, 0);
             }
             NiTransformData_SetScaleAnim(oldInterp->unk38, nullptr, 0, 0);
-            RefObj* prevScaleInterp = (RefObj*)interp->unk60;
+            RefObj* prevScaleInterp = (RefObj*)interp->scaleInterp;
             if (prevScaleInterp != (RefObj*)scaleInterp) {
                 _InterlockedIncrement(&((RefObj*)scaleInterp)->refCount);
-                interp->unk60 = scaleInterp;
+                interp->scaleInterp = scaleInterp;
                 if (prevScaleInterp && _InterlockedExchangeAdd(&prevScaleInterp->refCount, -1) == 1)
                     ((NiRefObject*)prevScaleInterp)->DeleteThis();
             }
@@ -587,7 +587,7 @@ void NiOldAnimationConverter::ConvertRollController(NiTimeControllerRecord* self
             childObj = (Struct_140f722e0_childObj*)child->GetRTTI();
             if (childObj) {
                 while ((char*)childObj != NiTransformController_ms_RTTI) {
-                    childObj = childObj->unk08;
+                    childObj = childObj->next;
                     if (!childObj)
                         goto LABEL_10;
                 }
@@ -605,7 +605,7 @@ void NiOldAnimationConverter::ConvertRollController(NiTimeControllerRecord* self
                 goto LABEL_25;
         }
         while ((char*)targetObj != NiLookAtInterpolator_ms_RTTI) {
-            targetObj = targetObj->unk08;
+            targetObj = targetObj->next;
             if (!targetObj)
                 goto LABEL_10;
         }

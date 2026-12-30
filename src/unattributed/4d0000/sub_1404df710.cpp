@@ -29,13 +29,13 @@ struct Struct_1404df710_src {
     unsigned int unk50;                 // 50
     unsigned int unk54;                 // 54
     unsigned int unk58;                 // 58
-    unsigned char unk5C;                // 5C
-    unsigned char unk5D;                // 5D
-    unsigned char unk5E;                // 5E
-    unsigned char unk5F;                // 5F
-    unsigned char unk60;                // 60
-    unsigned char unk61;                // 61
-    unsigned char unk62;                // 62
+    unsigned char coverHeight;                // 5C  src: GUESS (medium)
+    unsigned char standCover;                // 5D  src: GUESS (medium)
+    unsigned char higherThanCrouch;                // 5E  src: GUESS (medium)
+    unsigned char leftEdgeOpen;                // 5F  src: GUESS (medium)
+    unsigned char rightEdgeOpen;                // 60  src: GUESS (medium)
+    unsigned char edge;                // 61  src: GUESS (medium)
+    unsigned char state;                // 62  src: GUESS (medium)
     unsigned char _pad_63[0x5];
 };
 static_assert(sizeof(Struct_1404df710_src) == 0x68, "Struct_1404df710_src layout");
@@ -74,13 +74,13 @@ extern "C" bool sub_1404df710(clib::BSScrapArray<void>* scrapArray /* src: GUESS
         *(unsigned int*)&elem->edgeDirection.x = src->unk50;
         *(unsigned int*)&elem->edgeDirection.y = src->unk54;
         *(unsigned int*)&elem->edgeDirection.z = src->unk58;
-        elem->coverHeight = src->unk5C;
-        elem->standCover = src->unk5D;
-        elem->higherThanCrouch = src->unk5E;
-        elem->leftEdgeOpen = src->unk5F;
-        elem->rightEdgeOpen = src->unk60;
-        elem->edge = src->unk61;
-        elem->state = src->unk62;
+        elem->coverHeight = src->coverHeight;
+        elem->standCover = src->standCover;
+        elem->higherThanCrouch = src->higherThanCrouch;
+        elem->leftEdgeOpen = src->leftEdgeOpen;
+        elem->rightEdgeOpen = src->rightEdgeOpen;
+        elem->edge = src->edge;
+        elem->state = src->state;
     }
     return ok;  // src: GUESS (medium)
 }

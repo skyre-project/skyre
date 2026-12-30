@@ -12,7 +12,7 @@ struct TESFile;
 namespace {
 // Struct_14024ecf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14024ecf0_node {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -73,7 +73,7 @@ unsigned int GameSettingCollection::ReadSetting(void* file /* src: GUESS (medium
     Struct_14024ecf0_node* node = (Struct_14024ecf0_node*)((void***)this->settingsMapBuckets)[(unsigned long long)bucket];  // src: GUESS (medium)
     if (node) {
         while (!((NiTStringTemplateMap*)&this->settingsMap)->IsKeysEqual((const char*)name, (const char*)node->unk08)) {
-            node = (Struct_14024ecf0_node*)node->unk00;
+            node = (Struct_14024ecf0_node*)node->next;
             if (!node)
                 goto LABEL_7;
         }

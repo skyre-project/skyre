@@ -8,7 +8,7 @@ struct Opaque_140fdd0a0_hwnd;
 namespace {
 // Struct_140fdd0a0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fdd0a0_out {
-    void* unk00;  // 00
+    void* hwnd;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fdd0a0_out) == 0x8, "Struct_140fdd0a0_out layout");
 }
@@ -37,6 +37,6 @@ extern "C" int sub_140fdd0a0(Opaque_140fdd0a0_hwnd* hwnd /* src: GUESS (high) */
     int cmpResult = _stricmp(buf, str_Cancel);  // src: GUESS (medium) strcmp result against "Cancel"
     if (cmpResult)
         return 1;
-    out->unk00 = hwnd;
+    out->hwnd = hwnd;
     return cmpResult;  // src: GUESS (low)
 }

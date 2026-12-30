@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140640850_argList) == 0x18, "Struct_140640850_argLis
 namespace {
 // Struct_140640850_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140640850_slot {
-    long long unk00;                    // 00
+    long long created;                    // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -133,7 +133,7 @@ LABEL_15:
         newIndex = BSTArrayBase_AddUninitialized(&container->size, insertArgs, container->capacity, 0x10);
         if (newIndex != 0xFFFFFFFF) {
             slot = (Struct_140640850_slot*)((long long)container->data + ((unsigned long long)newIndex << 4));
-            slot->unk00 = (long long)created;
+            slot->created = (long long)created;
             slot->unk08 = 1;
         }
         return created;  // src: GUESS (low)

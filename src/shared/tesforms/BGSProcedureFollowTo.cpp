@@ -59,7 +59,7 @@ namespace {
 // Struct_14046f1f0_ctx0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046f1f0_ctx0 {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* subContext;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14046f1f0_ctx0) == 0x100, "Struct_14046f1f0_ctx0 layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_14046f670_source: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046f670_source {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int formId;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14046f670_source) == 0x10, "Struct_14046f670_source layout");
@@ -113,14 +113,14 @@ namespace {
 // Struct_14046f1f0_outData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14046f1f0_outData {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int resolvedHandle;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     long long unk10;  // 10
     unsigned char _pad_18[0x24];
     unsigned char unk3C;                // 3C
     unsigned char unk3D;                // 3D
     unsigned char _pad_3E[0x2];
-    unsigned char unk40;  // 40
+    unsigned char protectLeader;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_14046f1f0_outData) == 0x48, "Struct_14046f1f0_outData layout");
@@ -314,8 +314,8 @@ void BGSProcedureFollowTo::InitExecState(long long** args /* src: GUESS (low) */
     }
 
     unsigned int resolvedHandle = handle;  // src: GUESS (medium) handle that was resolved
-    outData->unk08 = resolvedHandle;
-    Opaque_14046f1f0_subCtx* subCtx = (Opaque_14046f1f0_subCtx*)ctx0->unkF8;  // src: GUESS (low) sub-context pointer
+    outData->resolvedHandle = resolvedHandle;
+    Opaque_14046f1f0_subCtx* subCtx = (Opaque_14046f1f0_subCtx*)ctx0->subContext;  // src: GUESS (low) sub-context pointer
     if (subCtx) {
         unsigned int hCopy = resolvedHandle;  // src: GUESS (low) by-address copy of the handle
         AIProcess_SetFollowTarget((char*)subCtx, (char*)&hCopy);
@@ -331,7 +331,7 @@ void BGSProcedureFollowTo::InitExecState(long long** args /* src: GUESS (low) */
     uint8_t flag6 = slot6 ? ((slot6->unk08 >> 1) & 1) : 0;  // src: GUESS (medium) bit 1 of slot flags
     outData->unk3C = flag6;
 
-    outData->unk40 = this->protectLeader;
+    outData->protectLeader = this->protectLeader;
 }
 
 // sub_14046f500  name: BGSProcedureFollowTo::Process  // src: LE_MAP (?Process@BGSProcedureFollowTo@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureFollowTo)
@@ -376,7 +376,7 @@ int BGSProcedureFollowTo::Process(void** args /* src: GUESS (low) */) {
 unsigned int* BGSProcedureFollowTo::GetFollowTarget(unsigned int* out /* src: GUESS (medium) */, Struct_14046f670* ctx /* src: GUESS (low) */) {
     SKD_FN(14046f670);
     Struct_14046f670_source* source = (Struct_14046f670_source*)ctx->unk08;  // src: GUESS (low)
-    unsigned int formId = source->unk08;  // src: GUESS (medium)
+    unsigned int formId = source->formId;  // src: GUESS (medium)
     unsigned int index = formId & 0xFFFFF;  // src: GUESS (medium)
     Struct_14046f670_entry* entry = (Struct_14046f670_entry*)(BSPointerHandleManager_5_HandleEntries + ((unsigned long long)index << 4));  // src: GUESS (medium)
     bool found = false;  // src: GUESS (medium)
@@ -391,7 +391,7 @@ unsigned int* BGSProcedureFollowTo::GetFollowTarget(unsigned int* out /* src: GU
     } else {
         // vf9 fallback resolves the handle when the cached entry does not match
         ((void (*)(void*, void*))(*(const BGSProcedureFollowTo_vtbl**)this)->InitExecState)(this, ctx);
-        *out = source->unk08;
+        *out = source->formId;
     }
     return out;
 }

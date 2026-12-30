@@ -5,9 +5,9 @@ namespace {
 // Struct_140630430_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140630430_self {
     unsigned char _pad_0[0x100];
-    char* unk100;                       // 100
+    char* buffer;                       // 100  src: GUESS (low)
     unsigned short unk108;              // 108
-    unsigned short unk10A;              // 10A
+    unsigned short capacity;              // 10A  src: GUESS (low)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_140630430_self) == 0x110, "Struct_140630430_self layout");
@@ -26,14 +26,14 @@ extern "C" bool sub_140630430(Struct_140630430_self* self /* src: GUESS (high) *
     int copyLen = srcLen;  // src: GUESS (medium)
     if (maxLen) copyLen = maxLen;
     unsigned int bufSize = (unsigned int)copyLen + 1;  // src: GUESS (medium)
-    unsigned int cap = self->unk10A;  // src: GUESS (medium)
+    unsigned int cap = self->capacity;  // src: GUESS (medium)
     char* buf;  // src: GUESS (high)
     if (bufSize <= cap) {
-        buf = self->unk100;
+        buf = self->buffer;
     } else {
         cap = 0x100;
-        self->unk100 = (char*)self;
-        self->unk10A = 0x100;
+        self->buffer = (char*)self;
+        self->capacity = 0x100;
         if (bufSize > 0x100) bufSize = 0x100;
         buf = (char*)self;
     }
@@ -46,7 +46,7 @@ extern "C" bool sub_140630430(Struct_140630430_self* self /* src: GUESS (high) *
             self->unk108 = 0;
             return cnt != 0;
         }
-        self->unk100 = 0;
+        self->buffer = 0;
         *(unsigned int*)&self->unk108 = 0;
         return cnt != 0;
     }
@@ -60,7 +60,7 @@ extern "C" bool sub_140630430(Struct_140630430_self* self /* src: GUESS (high) *
     } else {
         crt_memmove_s_0c1d0(buf, capw, src, cnt);
     }
-    *(char*)(self->unk100 + cnt) = 0;
+    *(char*)(self->buffer + cnt) = 0;
     unsigned short w = 0xFFFF;  // src: GUESS (medium)
     if (cnt <= 0xFFFF) w = cnt;
     self->unk108 = w;

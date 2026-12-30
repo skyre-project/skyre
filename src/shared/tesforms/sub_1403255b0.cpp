@@ -47,7 +47,7 @@ namespace {
 // Struct_1403255b0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403255b0_next {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403255b0_next) == 0x18, "Struct_1403255b0_next layout");
 }
@@ -70,7 +70,7 @@ namespace {
 struct Struct_1403255b0_homeNode {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_1403255b0_freeSlot* unk10;  // 10
+    Struct_1403255b0_freeSlot* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403255b0_homeNode) == 0x18, "Struct_1403255b0_homeNode layout");
 }
@@ -105,7 +105,7 @@ extern "C" void sub_1403255b0(Struct_140325110* self /* src: GUESS (medium) */) 
                 if (nodes) {
                     unsigned mask = self->unk04 - 1;  // src: GUESS (medium)
                     Struct_1403255b0_homeNode* homeNode = (Struct_1403255b0_homeNode*)(nodes + 0x18ull * (hash & mask));  // src: GUESS (medium)
-                    if (homeNode->unk10) {
+                    if (homeNode->freeSlot) {
                         unsigned freeCount = self->unk08;  // src: GUESS (medium)
                         Struct_1403255b0_freeSlot_2* freeSlot = 0;  // src: GUESS (medium)
                         if (freeCount) {
@@ -130,15 +130,15 @@ extern "C" void sub_1403255b0(Struct_140325110* self /* src: GUESS (medium) */) 
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            freeSlot->unk10 = (char*)homeNode->unk10;
-                            *(char**)&homeNode->unk10 = (char*)freeSlot;
+                            freeSlot->unk10 = (char*)homeNode->freeSlot;
+                            *(char**)&homeNode->freeSlot = (char*)freeSlot;
                         } else {
                             // occupant is not in its main position: move it out, walk its chain to unlink it
                             Struct_1403255b0_prev* prev = (Struct_1403255b0_prev*)mainPos;  // src: GUESS (medium)
                             Struct_1403255b0_next* next = (Struct_1403255b0_next*)prev->unk10;  // src: GUESS (medium)
                             while ((char*)next != (char*)homeNode) {
                                 prev = (Struct_1403255b0_prev*)next;
-                                next = (Struct_1403255b0_next*)next->unk10;
+                                next = (Struct_1403255b0_next*)next->next;
                             }
                             if (freeSlot) {
                                 memcpy(freeSlot, homeNode, 0x18);
@@ -148,11 +148,11 @@ extern "C" void sub_1403255b0(Struct_140325110* self /* src: GUESS (medium) */) 
                             }
                             prev->unk10 = (char*)freeSlot;
                             memcpy(homeNode, oldNodes, 0x18);
-                            *(unsigned long long*)&homeNode->unk10 = self->unk10;
+                            *(unsigned long long*)&homeNode->freeSlot = self->unk10;
                         }
                     } else {
                         memcpy(homeNode, oldNodes, 0x18);
-                        *(unsigned long long*)&homeNode->unk10 = self->unk10;
+                        *(unsigned long long*)&homeNode->freeSlot = self->unk10;
                         --*(int*)&self->unk08;
                     }
                 }

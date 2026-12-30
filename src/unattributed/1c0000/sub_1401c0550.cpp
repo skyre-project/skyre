@@ -28,7 +28,7 @@ namespace {
 struct Struct_1401c0550_pluginList {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401c0550_pluginList) == 0x18, "Struct_1401c0550_pluginList layout");
@@ -180,7 +180,7 @@ extern "C" bool sub_1401c0550(Struct_1401c0550_pluginList* pluginList /* src: GU
             f[0] = (f[0] & 0xa0000000u) | (unsigned)res;
         }
 
-        uint32_t count = pluginList->unk10;  // src: GUESS (medium)
+        uint32_t count = pluginList->count;  // src: GUESS (medium)
         if (count != 0) {
             char** cur = (char**)pluginList->unk00;  // src: GUESS (medium)
             char** end = cur + count;  // src: GUESS (medium)

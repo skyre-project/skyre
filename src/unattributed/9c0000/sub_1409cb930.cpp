@@ -11,7 +11,7 @@ struct Struct_1409cb930_self {
     unsigned char unk18[0x18];          // 18
     void* unk30;                        // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int listSize;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     unsigned long unk48;  // 48
     unsigned char _pad_4C[0x4];
@@ -89,7 +89,7 @@ extern "C" void sub_1409cb930(Struct_1409cb930_self* self /* src: GUESS (medium)
             BSTArray_PushBack_dee60(arr, &keyVal);
     }
     {
-        unsigned listSize = self->unk40;  // src: GUESS (medium)
+        unsigned listSize = self->listSize;  // src: GUESS (medium)
         unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
         unsigned scanIdx = 0;  // src: GUESS (high)
         if (listSize) {
@@ -100,8 +100,8 @@ extern "C" void sub_1409cb930(Struct_1409cb930_self* self /* src: GUESS (medium)
             if (foundIdx != 0xFFFFFFFFu) {
                 int moveCount = 1;  // src: GUESS (medium)
                 if (listSize - foundIdx == 1) moveCount = listSize - foundIdx - 1;
-                BSTArrayBase_MoveItems(&self->unk40, (char*)self->unk30, foundIdx, listSize - moveCount, moveCount, 8);
-                --self->unk40;
+                BSTArrayBase_MoveItems(&self->listSize, (char*)self->unk30, foundIdx, listSize - moveCount, moveCount, 8);
+                --self->listSize;
             }
         }
     }

@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_1410250e0_outPtr) == 0x18, "Struct_1410250e0_outPtr 
 namespace {
 // Struct_1410250e0_outBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410250e0_outBuf {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long outPtr;           // 00  src: GUESS (low)
+    unsigned long long outSize;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410250e0_outBuf) == 0x10, "Struct_1410250e0_outBuf layout");
 }
@@ -185,8 +185,8 @@ int DirectX::SaveToTGAMemory(Struct_1410250e0* self /* src: GUESS (medium) */, v
     status = MemoryManager_AllocAligned16(outBuf, dataSize + 0x12);  // src: GUESS (low)
     if (status < 0)
         return status;  // src: GUESS (low)
-    unsigned long long outSize = outBuf->unk08;  // src: GUESS (medium)
-    Struct_1410250e0_outPtr* outPtr = (Struct_1410250e0_outPtr*)outBuf->unk00;  // src: GUESS (medium)
+    unsigned long long outSize = outBuf->outSize;  // src: GUESS (medium)
+    Struct_1410250e0_outPtr* outPtr = (Struct_1410250e0_outPtr*)outBuf->outPtr;  // src: GUESS (medium)
     if (outPtr && outSize >= 0x12) {
         _mm_storeu_si128((__m128i*)outPtr, _mm_loadu_si128((const __m128i*)header));
         outPtr->unk10 = ((Struct_1410250e0_header*)header)->unk10;

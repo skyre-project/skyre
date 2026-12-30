@@ -18,8 +18,8 @@ namespace {
 // Struct_140ecbb20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ecbb20_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* stream;                        // 08  src: GUESS (low)
+    void* existing;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ecbb20_self) == 0x18, "Struct_140ecbb20_self layout");
 }
@@ -53,15 +53,15 @@ struct Hold {
 extern "C" int sub_140ecbb20(Struct_140ecbb20_self* self, s64* newObj /* src: GUESS (medium) */) {
     unsigned result = 0;  // src: GUESS (medium) -- return code from the stream query
     Hold held;  // src: GUESS (medium) -- holds a count on the object we displaced or read
-    Struct_140ecbb20_existing* existing = (Struct_140ecbb20_existing*)self->unk10;  // src: GUESS (medium) -- object already published
+    Struct_140ecbb20_existing* existing = (Struct_140ecbb20_existing*)self->existing;  // src: GUESS (medium) -- object already published
     if (existing) {
         ((BSResource__AsyncStream*)existing)->DoClone();
     } else {
-        Struct_140ecbb20_existing* stream = (Struct_140ecbb20_existing*)self->unk08;  // src: GUESS (high) -- stream queried for permission
+        Struct_140ecbb20_existing* stream = (Struct_140ecbb20_existing*)self->stream;  // src: GUESS (high) -- stream queried for permission
         result = ((unsigned int (*)(void*))(*(const BSResource__Stream_vtbl**)stream)->DoCreateAsync)(stream);
         if (!result) {
-            long long oldObj = (long long)self->unk10;  // src: GUESS (medium) -- expected value for CAS
-            long long prevObj = _InterlockedCompareExchange64((volatile long long*)&self->unk10, *newObj, oldObj);  // src: GUESS (medium) -- value found by CAS
+            long long oldObj = (long long)self->existing;  // src: GUESS (medium) -- expected value for CAS
+            long long prevObj = _InterlockedCompareExchange64((volatile long long*)&self->existing, *newObj, oldObj);  // src: GUESS (medium) -- value found by CAS
             if (prevObj) {
                 AddRef(prevObj);
                 held.p = prevObj;

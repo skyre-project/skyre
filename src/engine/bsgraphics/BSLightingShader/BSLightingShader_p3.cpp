@@ -77,7 +77,7 @@ namespace {
 // Struct_14154c370_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154c370_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* table;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14154c370_owner) == 0x10, "Struct_14154c370_owner layout");
 }
@@ -207,6 +207,6 @@ unsigned int BSLightingShader::TechniqueSetupConstantHighDetailRange(void* owner
     deltas[3] = g_BSShaderManager_SetLoadedRange_float_4 - kFloat_15_copy2;
     unsigned char entryIndex = cfg->unk5C;  // src: GUESS (medium) byte index into table
     // owner+8 is read as a pointer here; the header's BSLightingShader::_refCount at 8 is not used for this
-    char* table = (char*)owner->unk08;  // src: GUESS (medium) pointer table base
+    char* table = (char*)owner->table;  // src: GUESS (medium) pointer table base
     return CopyFloat4(table + entryIndex * 4, (char*)deltas);
 }

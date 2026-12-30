@@ -16,7 +16,7 @@ namespace {
 // Struct_141050610_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141050610_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141050610_cur) == 0x10, "Struct_141050610_cur layout");
 }
@@ -103,7 +103,7 @@ void bhkWorld__bhkConstraintProjector::AddConstraint(hkpConstraintInstance* cons
             // Walk the owner's list looking for the sentinel node.
             Struct_141050610_cur* cur = (Struct_141050610_cur*)listOwner->GetRTTI();  // src: GUESS (low)
             while (cur && (char*)cur != bhkGroupConstraint_ms_RTTI)
-                cur = (Struct_141050610_cur*)cur->unk08;
+                cur = (Struct_141050610_cur*)cur->next;
             if ((char*)cur == bhkGroupConstraint_ms_RTTI) {
                 ArrData* arr = (ArrData*)&this->constraints;  // src: GUESS (medium)
                 int count = this->constraintCount;  // src: GUESS (medium)

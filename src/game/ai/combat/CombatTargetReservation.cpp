@@ -370,9 +370,9 @@ namespace {
 // Struct_14085b4b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085b4b0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14085b4b0_self) == 0x20, "Struct_14085b4b0_self layout");
@@ -864,20 +864,20 @@ int* CombatTargetReservation::Construct_14085aa80(int value /* src: GUESS (low) 
 bool CombatTargetReservation::UnreserveTarget(long long key /* src: GUESS (high) */) {
     SKD_FN(14085b4b0);
     Struct_14085b4b0_self* self = (Struct_14085b4b0_self*)this;
-    unsigned entryCount = self->unk18;  // src: GUESS (medium)
+    unsigned entryCount = self->entryCount;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (high)
     if (entryCount) {
-        char* entries = (char*)self->unk08;  // src: GUESS (medium)
-        char* arrayBase = (char*)&self->unk08;  // src: GUESS (medium)
+        char* entries = (char*)self->entries;  // src: GUESS (medium)
+        char* arrayBase = (char*)&self->entries;  // src: GUESS (medium)
         while (*(long long*)(entries + 0x18 * index + 0x10) != key) {
             index++;
             // not found: fall through to the emptiness check
             if (index >= entryCount)
-                return self->unk18 == 0;
+                return self->entryCount == 0;
         }
         MergeAngularSectors(arrayBase, index);
     }
-    return self->unk18 == 0;
+    return self->entryCount == 0;
 }
 
 // sub_14085bcc0  name: CombatTargetReservation::ClearReservation  // src: FO4_PDB (?ClearReservation@CombatTargetReservation@@IEBAXAEAV?$BSScrapArray@VCombatTargetArc@@@@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 5.3 above the next one)

@@ -27,7 +27,7 @@ struct Struct_1409222d0_a1 {
     unsigned char _pad_114[0x4];
     int unk118;  // 118
     unsigned char _pad_11C[0x4];
-    char* unk120;  // 120
+    char* idxBase;  // 120  src: GUESS (low)
     unsigned char _pad_128[0x8];
     unsigned int selectedIndexCount;  // 130
     unsigned char _pad_134[0x4];
@@ -79,9 +79,9 @@ extern "C" void sub_1409222d0(Struct_1409222d0_a1* menu /* src: GUESS (medium) *
     for (unsigned int i = 0; i < 3; ++i) {
         if (i >= count)
             break;
-        char* idxBase = (char*)&menu->unk120;
+        char* idxBase = (char*)&menu->idxBase;
         if (menu->unk118 >= 0)
-            idxBase = menu->unk120;
+            idxBase = menu->idxBase;
         unsigned int idx = ((unsigned int*)idxBase)[i];
         void*** items = (void***)menu->ingredientEntries;
         saved[i] = *items[idx * 2];

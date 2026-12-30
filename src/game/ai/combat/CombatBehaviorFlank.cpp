@@ -297,7 +297,7 @@ static_assert(sizeof(Struct_140897870_ownerObj) == 0x20, "Struct_140897870_owner
 namespace {
 // Struct_140897870_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140897870_state {
-    long long unk00;  // 00
+    long long ownerObj;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     Struct_140897870_unk10* unk10;         // 10
     long long targetLocationSearchResult;  // 18  // src: FO4_PDB (confidence: medium) (CombatBehaviorFlank::spTargetLocationSearchResult)
@@ -382,10 +382,10 @@ char CombatBehaviorFlank::Update() {
     char result;  // src: GUESS (low) return flag, set only on the dispatch path
     unsigned int tlsIdx = g_tls_index;  // src: GUESS (medium) TLS index global
 
-    CombatPath_Update((char*)state->unk00);
+    CombatPath_Update((char*)state->ownerObj);
 
     {
-        Struct_140897870_ownerObj* ownerObj = (Struct_140897870_ownerObj*)state->unk00;  // src: GUESS (medium)
+        Struct_140897870_ownerObj* ownerObj = (Struct_140897870_ownerObj*)state->ownerObj;  // src: GUESS (medium)
         if (ownerObj->unk18 == 1 &&
             ((ownerObj->unk14 - 1) & 0xFFFFFFFD) != 0 &&
             CombatTargetLocationSearchResult_GetResult((void*)state->targetLocationSearchResult, &ref.p)) {
@@ -404,17 +404,17 @@ char CombatBehaviorFlank::Update() {
     }
 
     // retail +0xcc rcx = [rbx], eax = [rcx + 0x14]: the fields are the owner's (one dereference), as above
-    if ((unsigned int)(((Struct_140897870_ownerObj*)state->unk00)->unk14 - 1) <= 2 &&
-        (((Struct_140897870_unk30*)(((Struct_140897870_unk00*)state->unk00)->unk30))->unk2C & 1) != 0) {  // src: GUESS (confidence: low) (read off the code: member Struct_140897870_ownerObj)
+    if ((unsigned int)(((Struct_140897870_ownerObj*)state->ownerObj)->unk14 - 1) <= 2 &&
+        (((Struct_140897870_unk30*)(((Struct_140897870_unk00*)state->ownerObj)->unk30))->unk2C & 1) != 0) {  // src: GUESS (confidence: low) (read off the code: member Struct_140897870_ownerObj)
         Ptr2 slot2 = *(Ptr2*)&((Struct_140897870_ret*)(tlsObj(tlsIdx)))->unk128[0];  // src: GUESS (medium)
         if (slot2.base)
             slotObj = (Opaque_140897870_slotObj*)(*slot2.base + slot2.off);
         if (CombatBehaviorContextFlankingMovement_CheckShouldStop(slotObj, state->unk10->unk60))
-            CombatPath_Stop((CombatPath*)(state == 0 ? 0 : (long long*)state->unk00));
+            CombatPath_Stop((CombatPath*)(state == 0 ? 0 : (long long*)state->ownerObj));
     }
 
     {
-        int stateKind = ((Struct_140897870_ownerObj*)state->unk00)->unk14;  // src: GUESS (medium) dispatch key
+        int stateKind = ((Struct_140897870_ownerObj*)state->ownerObj)->unk14;  // src: GUESS (medium) dispatch key
         if (stateKind == 5) {
             Opaque_140897870_combatObj* combatObj = (Opaque_140897870_combatObj*)tlsObj(tlsIdx);  // src: GUESS (medium)
             CombatBehaviorThread_SetStatus(combatObj, (char*)1);

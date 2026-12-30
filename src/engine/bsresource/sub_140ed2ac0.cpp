@@ -20,11 +20,11 @@ struct Struct_140ed2ac0_self {
     unsigned char _pad_14[0x4];
     void* pendingRegisters;  // 18
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int pendingAddCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     void* pendingUnregisters;  // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int pendingRemoveCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     char unk48;  // 48
     unsigned char _pad_49[0x7];
@@ -41,8 +41,8 @@ extern "C" void sub_140ed2ac0(Struct_140ed2ac0_self* self, Opaque_140ed2ac0_even
     LockGuard g(&self->unk48);  // src: GUESS (high) RAII lock on self+0x48
     char prevRecursion = self->notifying;  // src: GUESS (high) saved recursion flag
     self->notifying = 1;
-    if (!prevRecursion && self->unk28) {
-        unsigned long long pendingAddCount = self->unk28;  // src: GUESS (high) pending-add size
+    if (!prevRecursion && self->pendingAddCount) {
+        unsigned long long pendingAddCount = self->pendingAddCount;  // src: GUESS (high) pending-add size
         if ((unsigned)pendingAddCount) {
             void** entry = (void**)self->pendingRegisters;  // src: GUESS (medium) current pending-add element
             void** entryEnd = entry + pendingAddCount;  // src: GUESS (medium) one past last pending-add element
@@ -66,7 +66,7 @@ extern "C" void sub_140ed2ac0(Struct_140ed2ac0_self* self, Opaque_140ed2ac0_even
                 }
             }
         }
-        if (self->pendingRegisters) self->unk28 = 0;
+        if (self->pendingRegisters) self->pendingAddCount = 0;
     }
     unsigned long long activeCount = self->unk10;  // src: GUESS (high) active list size
     if ((unsigned)activeCount) {
@@ -77,7 +77,7 @@ extern "C" void sub_140ed2ac0(Struct_140ed2ac0_self* self, Opaque_140ed2ac0_even
             do {
                 if (stopRequested) break;
                 unsigned idx, size, i;  // src: GUESS (medium) scan state for the pending-remove check
-                if (self->unk40 && (idx = 0xFFFFFFFFu, size = self->unk40, i = 0, size)) {
+                if (self->pendingRemoveCount && (idx = 0xFFFFFFFFu, size = self->pendingRemoveCount, i = 0, size)) {
                     while (idx == 0xFFFFFFFFu) {
                         idx = i;
                         if ((((void**)self->pendingUnregisters))[i] != *entry) idx = 0xFFFFFFFFu;
@@ -97,8 +97,8 @@ extern "C" void sub_140ed2ac0(Struct_140ed2ac0_self* self, Opaque_140ed2ac0_even
     }
     self->notifying = prevRecursion;
     // Pending removals are only applied at the outermost level, not during a nested broadcast.
-    if (!prevRecursion && self->unk40) {
-        unsigned long long pendingRemoveCount = self->unk40;  // src: GUESS (high) pending-remove size
+    if (!prevRecursion && self->pendingRemoveCount) {
+        unsigned long long pendingRemoveCount = self->pendingRemoveCount;  // src: GUESS (high) pending-remove size
         if ((unsigned)pendingRemoveCount) {
             void** entry = (void**)self->pendingUnregisters;  // src: GUESS (medium) current pending-remove element
             void** entryEnd = entry + pendingRemoveCount;  // src: GUESS (medium) one past last pending-remove element
@@ -123,6 +123,6 @@ extern "C" void sub_140ed2ac0(Struct_140ed2ac0_self* self, Opaque_140ed2ac0_even
             skip3:;
             }
         }
-        if (self->pendingUnregisters) self->unk40 = 0;
+        if (self->pendingUnregisters) self->pendingRemoveCount = 0;
     }
 }

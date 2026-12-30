@@ -6,7 +6,7 @@ namespace {
 // Struct_14108d6c0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108d6c0_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108d6c0_rtti) == 0x10, "Struct_14108d6c0_rtti layout");
 }
@@ -23,7 +23,7 @@ extern "C" void* sub_14108d6c0(NiAVObject* obj /* src: GUESS (medium) */) {
             if (rtti) {
                 // Walk the parent chain (offset +8) looking for the target RTTI.
                 while ((char*)rtti != g_bhkClosestHit_SelectCandidate_data_2) {
-                    rtti = (Struct_14108d6c0_rtti*)rtti->unk08;
+                    rtti = (Struct_14108d6c0_rtti*)rtti->next;
                     if (!rtti) goto L6;
                 }
                 found = true;

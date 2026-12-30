@@ -7,7 +7,7 @@ namespace {
 // Struct_1410890e0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410890e0_record {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short recordId;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410890e0_record) == 0x10, "Struct_1410890e0_record layout");
@@ -18,7 +18,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" __int64 sub_1410890e0(Struct_1410890e0_record* record /* src: GUESS (medium) */, unsigned int id /* src: GUESS (medium) */) {
     try {
         // 0xFFFF means the record carries no id of its own, so the caller's id is used.
-        unsigned short recordId = record->unk08;  // src: GUESS (medium)
+        unsigned short recordId = record->recordId;  // src: GUESS (medium)
         char* mgr = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
         if (recordId != 0xFFFF)
             id = recordId;

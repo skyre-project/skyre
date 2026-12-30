@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1410542d0_guard) == 0x438, "Struct_1410542d0_guard l
 namespace {
 // Struct_1410542d0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410542d0_node {
-    char* unk00;  // 00
+    char* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x14];
@@ -203,7 +203,7 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
             Struct_1410542d0_link* link = (Struct_1410542d0_link*)*(char**)(arr.data + off);
             Struct_1410542d0_node* node = link->unk18;
             if ((long long)node == self) node = link->unk20;
-            char* shape = node->unk00;
+            char* shape = node->shape;
             if (shape && bhkCollisionFilter_CompareFilterInfo(bhkCollisionFilter_pInstance, ((Struct_1410542d0_a2*)ray)->unk24, node->unk2C)) {
                 const __m128* m = (const __m128*)node->unk10;
                 in.from = xf(m, _mm_loadu_ps((const float*)&ray[0]));

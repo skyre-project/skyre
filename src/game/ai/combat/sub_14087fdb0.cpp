@@ -41,7 +41,7 @@ namespace {
 // Struct_14087fdb0_ascendOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14087fdb0_ascendOwner {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int targetHandle;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0xC];
@@ -98,7 +98,7 @@ extern "C" void sub_14087fdb0(float* ascendTimers /* src: GUESS (medium) */) {
         target = (char*)ascendOwner->unkD8;
         targetHandle = 0;
     } else {
-        targetHandle = ascendOwner->unk2C;
+        targetHandle = ascendOwner->targetHandle;
         target = nullptr;
     }
 

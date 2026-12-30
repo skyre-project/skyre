@@ -19,7 +19,7 @@ namespace {
 struct Struct_140cd10d0_node {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* ctl;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140cd10d0_node) == 0x18, "Struct_140cd10d0_node layout");
@@ -29,7 +29,7 @@ namespace {
 // Struct_140cd10d0_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd10d0_prevNode {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd10d0_prevNode) == 0x18, "Struct_140cd10d0_prevNode layout");
 }
@@ -51,7 +51,7 @@ struct Struct_140cd10d0_table {
     int capacity;                          // 04
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* sentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd10d0_table) == 0x18, "Struct_140cd10d0_table layout");
 }
@@ -84,11 +84,11 @@ extern "C" unsigned char sub_140cd10d0(Struct_140cd10d0_table* table /* src: GUE
         while (node->unk00 != *key) {
             prevNode = (Struct_140cd10d0_prevNode*)node;
             node = (Struct_140cd10d0_node*)node->unk10;
-            if ((char*)node == (char*)table->unk10) return found;
+            if ((char*)node == (char*)table->sentinel) return found;
         }
         volatile long** outSlot = *outCtl;  // src: GUESS (medium)
         volatile long* oldCtl = *outSlot;  // src: GUESS (medium)
-        volatile Struct_140cd10d0_newCtl* newCtl = (Struct_140cd10d0_newCtl*)node->unk08;  // src: GUESS (medium)
+        volatile Struct_140cd10d0_newCtl* newCtl = (Struct_140cd10d0_newCtl*)node->ctl;  // src: GUESS (medium)
         if (oldCtl != &newCtl->unk00) {
             if (newCtl) _InterlockedIncrement((volatile long*)&newCtl->unk08);
             *outSlot = &newCtl->unk00;
@@ -96,24 +96,24 @@ extern "C" unsigned char sub_140cd10d0(Struct_140cd10d0_table* table /* src: GUE
         }
         found = 1;
         Struct_140cd10d0_nextNode* nextNode = (Struct_140cd10d0_nextNode*)node->unk10;  // src: GUESS (medium)
-        char* sentinel = (char*)table->unk10;  // src: GUESS (medium)
+        char* sentinel = (char*)table->sentinel;  // src: GUESS (medium)
         if ((char*)nextNode == sentinel) {
             // Last node in the chain: just splice it out of the predecessor.
-            if (prevNode) prevNode->unk10 = sentinel;
+            if (prevNode) prevNode->sentinel = sentinel;
             node->unk10 = 0;
-            volatile long* ctl = (volatile long*)node->unk08;  // src: GUESS (medium)
+            volatile long* ctl = (volatile long*)node->ctl;  // src: GUESS (medium)
             ReleaseCtl(ctl);
         } else {
             // Pull the next node's contents into this slot so the bucket head stays in place.
             node->unk10 = 0;
-            volatile long* ctl = (volatile long*)node->unk08;  // src: GUESS (medium)
+            volatile long* ctl = (volatile long*)node->ctl;  // src: GUESS (medium)
             ReleaseCtl(ctl);
             if (nextNode) {
                 _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((__m128i*)nextNode));
                 *(double*)&node->unk10 = nextNode->unk10;
             } else {
                 *(char**)node = 0;
-                node->unk08 = 0;
+                node->ctl = 0;
                 node->unk10 = 0;
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();

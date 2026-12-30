@@ -8,7 +8,7 @@ namespace {
 // Struct_140e19400_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e19400_a3 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* imageResource;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e19400_a3) == 0x10, "Struct_140e19400_a3 layout");
 }
@@ -31,12 +31,12 @@ extern "C" long long sub_140e19400(GFxTextureGlyphData* self, long long textureI
     status = (int)zero;
     imageResource = zero;
     if (!*(int*)object) {
-        void* unk08 = object->unk08;
+        void* unk08 = object->imageResource;
         if (unk08)
             GFxResource_AddRef_077d0(unk08);
     }
     status = *(int*)object;
-    imageResource = (long long)object->unk08;
+    imageResource = (long long)object->imageResource;
     long long result = GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Set(&self->unk40, textureId, (int*)&status);
     if (!status) {
         if (imageResource)

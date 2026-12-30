@@ -143,7 +143,7 @@ namespace {
 struct Struct_141460ce0_sub2 {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* lockObj;                        // 10  src: GUESS (medium)
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x7];
 };
@@ -159,7 +159,7 @@ struct Struct_141460ce0_v19 {
     unsigned char _pad_20[0x158];
     unsigned char unk178[0x20];         // 178  src: SHAPE (embedded object: address only)
     void* unk198;                       // 198
-    void* unk1A0;                       // 1A0
+    void* ctrl;                       // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141460ce0_v19) == 0x1A8, "Struct_141460ce0_v19 layout");
 }
@@ -353,14 +353,14 @@ extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0
     lock2->unk08 = 1;
     lock2->unk00 = vtbl_141ae87c8;
     bnet_CriticalSection_ctor(&lock2->unk10);
-    sub2->unk10 = lock2;
+    sub2->lockObj = lock2;
     sub2->unk18 = 0;
 
     ptr->unk00 = vtbl_141b1ccc8;
     ptr->unk18 = vtbl_141b1cd18;
     sub2->unk00 = vtbl_141b1cd28;
     ptr->unk198 = nullptr;
-    ptr->unk1A0 = nullptr;
+    ptr->ctrl = nullptr;
 
     RefBlock* ctrl = (RefBlock*)queueReference.ctrl;
     if (ctrl) {
@@ -368,7 +368,7 @@ extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0
         ctrl = (RefBlock*)queueReference.ctrl;
     }
     ptr->unk198 = queueReference.ptr;
-    ptr->unk1A0 = ctrl;
+    ptr->ctrl = ctrl;
     ReleaseRefBlock(ctrl);
 
     LinkSlot linkSlot;
@@ -376,7 +376,7 @@ extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0
     linkSlot.lockObj = nullptr;
     linkSlot.flag = 0;
     if (sub2 != nullptr) {
-        linkSlot.lockObj = sub2->unk10;
+        linkSlot.lockObj = sub2->lockObj;
         sub2->unk08 = &linkSlot;
         _InterlockedExchangeAdd((volatile long*)((Struct_141460ce0_lockObj*)linkSlot.lockObj)->unk08, 1);
     }

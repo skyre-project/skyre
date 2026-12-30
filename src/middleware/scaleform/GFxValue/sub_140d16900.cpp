@@ -72,7 +72,7 @@ namespace {
 // Struct_140d16900_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d16900_self {
     Struct_140d16900_self_unk00* unk00;  // 00
-    Struct_140d16900_self_unk08* unk08;  // 08
+    Struct_140d16900_self_unk08* frame;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x30];
     void* unk40;                        // 40
     void* unk48;                        // 48
@@ -99,14 +99,14 @@ extern "C" unsigned long long sub_140d16900(Struct_140d16900_self* self) {
 
     Struct_140d16900_p* p = (Struct_140d16900_p*)self->unk00;
     if (p->unkCA != 2 || (p->unkC8 & 2) == 0) {
-        Struct_140d0c870* unk08 = (Struct_140d0c870*)self->unk08;
+        Struct_140d0c870* unk08 = (Struct_140d0c870*)self->frame;
         unsigned char buf = 0;
         GASEnvironment_SetLocal(unk08, (unsigned long long)unk08->unkF0 + 0x1f8, &buf);
         GASValue_dtor((char*)&buf);
         p = (Struct_140d16900_p*)self->unk00;
     }
     if (p->unkCA != 2 || (p->unkC8 & 0x20) == 0) {
-        Struct_140d0c870* unk08 = (Struct_140d0c870*)self->unk08;
+        Struct_140d0c870* unk08 = (Struct_140d0c870*)self->frame;
         unsigned char buf = 0;
         GASEnvironment_SetLocal(unk08, (unsigned long long)unk08->unkF0 + 0x200, &buf);
         GASValue_dtor((char*)&buf);
@@ -114,7 +114,7 @@ extern "C" unsigned long long sub_140d16900(Struct_140d16900_self* self) {
     if (self->unk48)
         EmptyFunction_2d5b0();
 
-    Struct_140d0c870* object = (Struct_140d0c870*)self->unk08;
+    Struct_140d0c870* object = (Struct_140d0c870*)self->frame;
     unsigned long long unk50 = self->unk50;
     unsigned long long unk190 = object->unk190;
     GArrayData_GPtr_Resize_177d0((char*)&object->unk188, (char*)&object->unk188, (unsigned int)unk50);
@@ -127,10 +127,10 @@ extern "C" unsigned long long sub_140d16900(Struct_140d16900_self* self) {
 
     Struct_140d16900_result* result = (Struct_140d16900_result*)self->unk00;
     if (self->unk00->unkCA == 2)
-        GArrayDataBase_GASValue_Resize_17710((char*)&self->unk08->unkD0,
-                                             self->unk08->unkD8 - result->unkCB);
+        GArrayDataBase_GASValue_Resize_17710((char*)&self->frame->unkD0,
+                                             self->frame->unkD8 - result->unkCB);
 
-    Struct_140d0c870* localFrame = (Struct_140d0c870*)self->unk08;
+    Struct_140d0c870* localFrame = (Struct_140d0c870*)self->frame;
     if (localFrame) {
         char* unk100 = (char*)localFrame->unk100;
         Struct_140d16900_v15* scriptObject = (Struct_140d16900_v15*)*(char**)unk100;

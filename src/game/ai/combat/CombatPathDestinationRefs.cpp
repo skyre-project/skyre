@@ -24,7 +24,7 @@ namespace {
 // Struct_1408dc250_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408dc250_entry {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float weight;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
     unsigned int unk38;  // 38
 };
@@ -166,7 +166,7 @@ char* CombatPathDestinationRefs::SetupRequest(CombatPathT* owner /* src: GUESS (
                         Struct_1411b6ab0* copyTmp = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(tmpRefC, handleCopy);  // src: GUESS (low)
                         Struct_1408dc250_entry* entry = (Struct_1408dc250_entry*)((char*)entries->unk00 + ((uintptr_t)slot << 6));  // src: GUESS (medium)
                         BSPathingLocation_ctor_b6600(entry, copyTmp);
-                        entry->unk30 = weight;
+                        entry->weight = weight;
                         entry->unk38 = 0;
                         BSPathingLocation_dtor_b6ab0(copyTmp);
                     }
@@ -189,7 +189,7 @@ char* CombatPathDestinationRefs::SetupRequest(CombatPathT* owner /* src: GUESS (
                         Struct_1411b6ab0* nullCopy = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(tmpNoneB, nullHandle);  // src: GUESS (low)
                         Struct_1408dc250_entry* entry = (Struct_1408dc250_entry*)((char*)entries->unk00 + ((uintptr_t)slot << 6));  // src: GUESS (medium)
                         BSPathingLocation_ctor_b6600(entry, nullCopy);
-                        *(unsigned*)&entry->unk30 = 0xBF800000;  // -1.0f default weight
+                        *(unsigned*)&entry->weight = 0xBF800000;  // -1.0f default weight
                         entry->unk38 = 0;
                         BSPathingLocation_dtor_b6ab0(nullCopy);
                     }

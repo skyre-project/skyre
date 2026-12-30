@@ -22,7 +22,7 @@ namespace {
 // Struct_1411cb230_fallback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cb230_fallback {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float defaultZ;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411cb230_fallback) == 0x10, "Struct_1411cb230_fallback layout");
@@ -89,7 +89,7 @@ void BSPathingGoal::ComputeTargetAngle(float* origin /* src: GUESS (medium) */, 
     clib::BSPathingGoal* ref /* src: GUESS (low) */ = (clib::BSPathingGoal*)this;
     Struct_1411cb230_fallback* fallback /* src: GUESS (low) */ = (Struct_1411cb230_fallback*)fallback__p;
     Struct_1411cb230_outAngles* outAngles /* src: GUESS (medium) */ = (Struct_1411cb230_outAngles*)outAngles__p;
-    float defaultZ = fallback->unk08;  // src: GUESS (low)
+    float defaultZ = fallback->defaultZ;  // src: GUESS (low)
     outAngles->unk00 = 0;
     outAngles->unk08 = defaultZ;
 

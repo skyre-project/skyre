@@ -252,7 +252,7 @@ namespace {
 // Struct_140acc590_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acc590_self {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int remappedIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x8];
     int unk74;  // 74
     unsigned char _pad_78[0x11];
@@ -265,7 +265,7 @@ namespace {
 // Struct_140acc590_ownerData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acc590_ownerData {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* list;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x8];
     void* unkA8;  // A8
 };
@@ -716,11 +716,11 @@ void hkbBehaviorGraph::UpdateSync_140acc590(char*** graphHolder /* src: GUESS (m
     Struct_140acc590_ownerData* ownerData = (Struct_140acc590_ownerData*)((Struct_140acc590_graphHolder*)(*graphHolder))->unk58;  // src: GUESS (medium)
     long long remappedIdx = ((int*)(*(char**)ownerData->unkA8))[self->unk74];  // src: GUESS (medium)
     self->unk89 = 1;
-    EntryList_140acc590* list = (EntryList_140acc590*)ownerData->unk98;  // src: GUESS (medium)
+    EntryList_140acc590* list = (EntryList_140acc590*)ownerData->list;  // src: GUESS (medium)
     if (list->data[remappedIdx].unk89)
-        self->unk68 = list->data[remappedIdx].unk68;
+        self->remappedIndex = list->data[remappedIdx].unk68;
     else
-        self->unk68 = remappedIdx;
+        self->remappedIndex = remappedIdx;
 }
 
 // sub_140acd8d0  name: hkbBehaviorGraph::getMirroredExternalEventId  // src: FO4_PDB (hkbBehaviorGraph::getMirroredExternalEventId, Diaphora partial match (Local affinity, ratio 0.741), agrees with candidate rank 1)

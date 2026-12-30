@@ -9,10 +9,10 @@ struct Opaque_1415d9a30_output;
 namespace {
 // Struct_1415de790_decodedHeader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415de790_decodedHeader {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int outWidth;                          // 00  src: GUESS (low)
+    int outHeight;                          // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int outChannels;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415de790_decodedHeader) == 0x10, "Struct_1415de790_decodedHeader layout");
 }
@@ -45,10 +45,10 @@ extern "C" long long sub_1415de790(Struct_1415d5db0* self /* src: GUESS (low) */
     if (((int (*)(void*))stbi_parse_png_file)(&decodeSlots[0])) {
         decodedHeader = (Struct_1415de790_decodedHeader*)decodeSlots[0];
         successPtr = (Opaque_1415d9a30_output*)decodeSlots[3];
-        *outWidth = decodedHeader->unk00;
-        *outHeight = decodedHeader->unk04;
+        *outWidth = decodedHeader->outWidth;
+        *outHeight = decodedHeader->outHeight;
         if (outChannels)
-            *outChannels = decodedHeader->unk0C;
+            *outChannels = decodedHeader->outChannels;
     } else {
         failPtr = (Opaque_1415d9a30_output*)decodeSlots[3];
     }

@@ -25,7 +25,7 @@ namespace {
 // Struct_140cfb340_prevTail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfb340_prevTail {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long recordAddr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cfb340_prevTail) == 0x18, "Struct_140cfb340_prevTail layout");
 }
@@ -64,7 +64,7 @@ extern "C" __int64 sub_140cfb340(Struct_140cfb340_self* self /* src: GUESS (high
             self->unk558 = recordAddr;  // list head
         Struct_140cfb340_prevTail* prevTail = (Struct_140cfb340_prevTail*)self->unk560;  // src: GUESS (medium) (previous list tail)
         if (prevTail)
-            prevTail->unk10 = recordAddr;
+            prevTail->recordAddr = recordAddr;
         self->unk560 = recordAddr;  // list tail
         ((Struct_140cfb340_recordAddr*)recordAddr)->unk10 = 0;
         ++self->unk04;

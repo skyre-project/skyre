@@ -32,7 +32,7 @@ namespace {
 // Struct_1411c16e0_sortCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c16e0_sortCtx {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* indices;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -45,13 +45,13 @@ extern "C" void sub_1411c16e0(Struct_1411c16e0_sortCtx* sortCtx /* src: GUESS (l
         return;
     unsigned rangeStart = lo;  // src: GUESS (low)
     do {
-        unsigned* indices = (unsigned int*)sortCtx->unk08;  // src: GUESS (medium)
+        unsigned* indices = (unsigned int*)sortCtx->indices;  // src: GUESS (medium)
         unsigned left = rangeStart;  // src: GUESS (medium)
         unsigned right = hi;  // src: GUESS (medium)
         unsigned* pivotSlot = indices + rangeStart;  // src: GUESS (medium)
         if (rangeStart < hi) {
             for (;;) {
-                indices = (unsigned int*)sortCtx->unk08;
+                indices = (unsigned int*)sortCtx->indices;
                 char* records = recordHolder->unk00->unk08;  // src: GUESS (medium)
                 float pivotKey = ((Struct_1411c16e0_records_el*)records)[*pivotSlot].unk30;  // src: GUESS (medium)
                 bool scanDone = false;  // src: GUESS (low)

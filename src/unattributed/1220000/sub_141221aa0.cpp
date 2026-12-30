@@ -17,8 +17,8 @@ struct Struct_141221aa0_obj {
     unsigned char _pad_0[0x5C];
     char unk5C;  // 5C
     unsigned char _pad_5D[0x3];
-    float unk60;                        // 60
-    float unk64;                        // 64
+    float span;                        // 60  src: GUESS (low)
+    float limit;                        // 64  src: GUESS (low)
     char unk68;                         // 68
     unsigned char _pad_69[0x7];
     float unk70;                        // 70
@@ -32,12 +32,12 @@ extern "C" char sub_141221aa0(long long ctx /* src: GUESS (low) */, s64* objHand
     long long objPtr = *objHandle;  // src: GUESS (medium) object pointer as integer
     Struct_141221aa0_obj* obj = (Struct_141221aa0_obj*)objPtr;  // src: GUESS (medium) object base
     if (obj->unk5C) {
-        float span = obj->unk60;  // src: GUESS (low)
+        float span = obj->span;  // src: GUESS (low)
         if (!(span > 0.0f)) {
             *(int*)&outState->unk0C = 0;
             return objPtr;
         }
-        float limit = obj->unk64;  // src: GUESS (low)
+        float limit = obj->limit;  // src: GUESS (low)
         if (!obj->unk68)
             limit = limit > 5.0f ? limit : 5.0f;
         float value = outState->unk0C;  // src: GUESS (medium) in/out float

@@ -10,7 +10,7 @@ namespace {
 // Struct_140255d20_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140255d20_child {
     void* unk00;                        // 00
-    Struct_140255d20_child* unk08;      // 08
+    Struct_140255d20_child* next;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140255d20_child) == 0x10, "Struct_140255d20_child layout");
 }
@@ -35,8 +35,8 @@ extern "C" void sub_140255d20(Struct_140255d20_child* listHead /* src: GUESS (me
     if (node) {
         do {
             // Unlink the current node from its successor before freeing the successor chain.
-            link = (Opaque_140255d20_link*)((char*)&node->unk08);
-            node = node->unk08;
+            link = (Opaque_140255d20_link*)((char*)&node->next);
+            node = node->next;
             *(void**)link = 0;
             Struct_140255d20_child* child = (Struct_140255d20_child*)self->unk08;  // src: GUESS (medium)
             if (child) {

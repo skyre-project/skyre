@@ -13,9 +13,9 @@
 namespace {
 // Struct_140af3dd0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af3dd0_v10 {
-    int unk00;  // 00
+    int eventId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* eventPayload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af3dd0_v10) == 0x10, "Struct_140af3dd0_v10 layout");
 }
@@ -62,14 +62,14 @@ extern "C" void sub_140af3dd0(hkbStateMachine__StateInfo* self, int eventId, hkR
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&notifyEvents->unk10, 0x10);
     Struct_140af3dd0_v10* newEvent = &notifyEvents->unk10[(long long)notifyEvents->unk18];
     if (newEvent) {
-        newEvent->unk00 = eventId;
-        newEvent->unk08 = 0;
+        newEvent->eventId = eventId;
+        newEvent->eventPayload = 0;
         if (eventPayload)
             eventPayload->AddReference();
-        char* unk08 = (char*)newEvent->unk08;
+        char* unk08 = (char*)newEvent->eventPayload;
         if (unk08)
             hkReferencedObject_RemoveReference(unk08);
-        newEvent->unk08 = eventPayload;
+        newEvent->eventPayload = eventPayload;
     }
     ++notifyEvents->unk18;
     if (eventPayload)

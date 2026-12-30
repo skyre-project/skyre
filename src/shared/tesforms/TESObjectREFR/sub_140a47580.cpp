@@ -20,7 +20,7 @@ namespace {
 // Struct_140a47580_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a47580_entry {
     unsigned char _pad_0[0x8];
-    Struct_140a47580_entry* unk08;  // 08
+    Struct_140a47580_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a47580_entry) == 0x10, "Struct_140a47580_entry layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_140a47580_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a47580_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* seq;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a47580_node) == 0x18, "Struct_140a47580_node layout");
 }
@@ -59,7 +59,7 @@ struct Struct_140a47580_activeMgr {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* table;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a47580_activeMgr) == 0xA0, "Struct_140a47580_activeMgr layout");
 }
@@ -107,7 +107,7 @@ extern "C" char sub_140a47580(BSScript__Internal__VirtualMachine* owner /* src: 
     entry = (Struct_140a47580_entry*)((NiTimeController*)animMgr)->GetRTTI();
     if (entry) {
         while ((char*)entry != NiControllerManager_ms_RTTI) {
-            entry = entry->unk08;
+            entry = entry->next;
             if (!entry) goto L6;
         }
         found = 1;
@@ -126,16 +126,16 @@ extern "C" char sub_140a47580(BSScript__Internal__VirtualMachine* owner /* src: 
     BSFixedString_ctor_b1040(animName, animNameArg);
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)animName[0]);
     {
-        char* table = (char*)activeMgr->unk98;  // src: GUESS (medium)
+        char* table = (char*)activeMgr->table;  // src: GUESS (medium)
         if (table) {
             unsigned idx = hash & (activeMgr->unk7C - 1);  // src: GUESS (medium)
             Struct_140a47580_node* node = (Struct_140a47580_node*)(table + (unsigned long long)idx * 24);  // src: GUESS (medium)
-            if (node->unk10) {
+            if (node->next) {
                 while (node->unk00 != animName[0]) {
-                    node = (Struct_140a47580_node*)node->unk10;
+                    node = (Struct_140a47580_node*)node->next;
                     if ((void**)node == (void**)activeMgr->unk88) goto L17;
                 }
-                seq = (NiControllerSequence*)node->unk08;
+                seq = (NiControllerSequence*)node->seq;
             }
         }
     }

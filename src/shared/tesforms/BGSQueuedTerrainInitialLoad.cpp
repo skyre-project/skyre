@@ -65,7 +65,7 @@ namespace {
 struct Struct_14051ada0_cur {
     unsigned char _pad_0[0x38];
     void* unk38;                        // 38
-    unsigned int unk40;                 // 40
+    unsigned int flags;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14051ada0_cur) == 0x48, "Struct_14051ada0_cur layout");
@@ -115,9 +115,9 @@ void BGSQueuedTerrainInitialLoad::Complete() {
     Struct_14051ada0_cur* cur = (Struct_14051ada0_cur*)head->unk38;  // src: GUESS (low)
     // Walk the +0x38 chain while entries carry flag 2, retagging each one.
     while (cur) {
-        unsigned flags = cur->unk40;  // src: GUESS (low)
+        unsigned flags = cur->flags;  // src: GUESS (low)
         if (!(flags & 2)) break;
-        cur->unk40 = (flags & 0xffffffe9u) | 8u;
+        cur->flags = (flags & 0xffffffe9u) | 8u;
         cur = (Struct_14051ada0_cur*)cur->unk38;
     }
 }

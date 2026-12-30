@@ -63,7 +63,7 @@ namespace {
 // Struct_14105a5b0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105a5b0_candidate {
     unsigned char _pad_0[0x10];
-    Struct_14105a5b0_candNode* unk10;  // 10
+    Struct_14105a5b0_candNode* candNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105a5b0_candidate) == 0x18, "Struct_14105a5b0_candidate layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_14105a5b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105a5b0_cur {
     unsigned char _pad_0[0x8];
-    Struct_14105a5b0_cur* unk08;  // 08
+    Struct_14105a5b0_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105a5b0_cur) == 0x10, "Struct_14105a5b0_cur layout");
 }
@@ -82,7 +82,7 @@ namespace {
 struct Struct_14105a5b0_self {
     Struct_14105a5b0_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* context;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105a5b0_self) == 0x48, "Struct_14105a5b0_self layout");
 }
@@ -93,7 +93,7 @@ struct Struct_14105a5b0_owner {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14105a5b0_owner) == 0x128, "Struct_14105a5b0_owner layout");
@@ -111,7 +111,7 @@ extern "C" char* sub_14105a5b0(Struct_14105a5b0_self* self /* src: GUESS (high) 
     Struct_14105a5b0_owner* owner = (Struct_14105a5b0_owner*)(*(char* (**)(void*))(self->unk00)->unk18)(self);  // src: GUESS (medium) child-list owner from vcall +0x18
     float bestKey = 0.0f;  // src: GUESS (medium) key of best
     if (owner) {
-        unsigned short childCount = owner->unk122;  // src: GUESS (medium) count at +0x122
+        unsigned short childCount = owner->childCount;  // src: GUESS (medium) count at +0x122
         if (childCount) {
             unsigned long long byteOffset = 0;  // src: GUESS (low) index into child array, stepping by 8
             u64 remaining = childCount;  // src: GUESS (low) loop counter
@@ -127,7 +127,7 @@ extern "C" char* sub_14105a5b0(Struct_14105a5b0_self* self /* src: GUESS (high) 
                             bestCandKey = bhkRigidBody_GetInverseMass((char*)&bestNode->unk150);
                         else
                             bestCandKey = 0.0f;
-                        Struct_14105a5b0_candNode* candNode = candidate->unk10;  // src: GUESS (low) node at +0x10 of candidate
+                        Struct_14105a5b0_candNode* candNode = candidate->candNode;  // src: GUESS (low) node at +0x10 of candidate
                         if (candNode)
                             candKey = bhkRigidBody_GetInverseMass((char*)&candNode->unk150);
                         else
@@ -140,13 +140,13 @@ extern "C" char* sub_14105a5b0(Struct_14105a5b0_self* self /* src: GUESS (high) 
             } while (remaining);
         }
     }
-    bhkCollisionObject* ctx = (bhkCollisionObject*)self->unk40;  // src: GUESS (medium) a1[8] fallback object
+    bhkCollisionObject* ctx = (bhkCollisionObject*)self->context;  // src: GUESS (medium) a1[8] fallback object
     if (ctx) {
         Struct_14105a5b0_cur* cur = (Struct_14105a5b0_cur*)((char* (*)(void*))(*(bhkCollisionObject_vtbl**)ctx)->GetRTTI)(ctx);  // src: GUESS (low) list iterator
         bool found;  // src: GUESS (low) whether DAT_143337690 is reached in the chain
         if (cur) {
             while ((char*)cur != fBS2HkScaleSC) {
-                cur = cur->unk08;
+                cur = cur->next;
                 if (!cur) goto L20;
             }
             found = true;

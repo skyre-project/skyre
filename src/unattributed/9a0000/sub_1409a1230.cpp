@@ -28,11 +28,11 @@ namespace {
 // Struct_1409a1230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a1230_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* listHead;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
-    Struct_1409a1230_nextNode* unk30;   // 30
+    Struct_1409a1230_nextNode* nextNode;   // 30  src: GUESS (low)
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
 };
@@ -56,20 +56,20 @@ extern "C" void sub_1409a1230(Struct_1409a1230_self* self /* src: GUESS (medium)
     // first phase: a counted pass over the 0x100 blocks at +0x38 before walking the list
     if (self->unk38) {
         do {
-            BSFixedString_Release(self->unk30);
-            *(char**)&self->unk30 += 8;
+            BSFixedString_Release(self->nextNode);
+            *(char**)&self->nextNode += 8;
             char* chunkEnd = *listHead + 0x100;  // src: GUESS (low) end of current 0x100 block
-            if ((char*)self->unk30 < chunkEnd) {
+            if ((char*)self->nextNode < chunkEnd) {
                 node = *listHead;
             } else {
                 node = *(char**)chunkEnd;
                 if (*listHead == (char*)self->unk18) {
                     self->unk28 = 0;
-                    self->unk30 = 0;
-                    self->unk10 = listHead;
+                    self->nextNode = 0;
+                    self->listHead = listHead;
                     self->unk18 = 0;
                 } else {
-                    *(char**)&self->unk30 = node;
+                    *(char**)&self->nextNode = node;
                 }
                 DeallocateFromScrapHeap(self, *listHead);
                 *listHead = node;
@@ -84,21 +84,21 @@ extern "C" void sub_1409a1230(Struct_1409a1230_self* self /* src: GUESS (medium)
             nextNode = ((Struct_1409a1230_node*)node)->unk100;
             if (node == (char*)self->unk18) {
                 self->unk28 = 0;
-                self->unk30 = 0;
-                self->unk10 = listHead;
+                self->nextNode = 0;
+                self->listHead = listHead;
                 self->unk18 = 0;
             } else {
-                *(char**)&self->unk30 = nextNode;
+                *(char**)&self->nextNode = nextNode;
             }
             DeallocateFromScrapHeap(self, node);
             *listHead = nextNode;
             node = nextNode;
         } while (nextNode);
     }
-    self->unk10 = listHead;
+    self->listHead = listHead;
     self->unk18 = 0;
     self->unk28 = 0;
-    self->unk30 = 0;
+    self->nextNode = 0;
     // second list at +0x20
     if (self->unk20) {
         do {

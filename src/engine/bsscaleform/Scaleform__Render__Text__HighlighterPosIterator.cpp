@@ -25,8 +25,8 @@ namespace {
 // Struct_140e770e0_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140e770e0_entry {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    unsigned char unk08;                // 08
+    int valB;                          // 04  src: GUESS (low)
+    unsigned char entryFlags;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x37];
 };
 static_assert(sizeof(Struct_140e770e0_entry) == 0x40, "Struct_140e770e0_entry layout");
@@ -66,7 +66,7 @@ void Scaleform__Render__Text__HighlighterPosIterator::InitCurDesc() {
                 if (!size || (start = ((Struct_140e770e0_entry_b*)entry)[-1].unk00, cur < start) || (hit = cur < start + size, inRange = 1, !hit))
                     inRange = 0;
                 if (inRange) {
-                    unsigned char entryFlags = entry->unk08;  // src: GUESS (medium)
+                    unsigned char entryFlags = entry->entryFlags;  // src: GUESS (medium)
                     if ((entryFlags & 7) != 0)
                         flags = (entryFlags & 7) | (flags & 0xF8);
                     if ((entryFlags & 8) != 0) {
@@ -78,7 +78,7 @@ void Scaleform__Render__Text__HighlighterPosIterator::InitCurDesc() {
                         flags |= 0x10;
                     }
                     if ((entryFlags & 0x20) != 0) {
-                        valB = entry->unk04;
+                        valB = entry->valB;
                         flags |= 0x20;
                     }
                 }

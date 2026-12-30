@@ -27,7 +27,7 @@ struct Struct_14133a960_self {
     unsigned char _pad_0[0x8];
     Struct_14133a960_rec* unk08;        // 08
     void* unk10;                        // 10
-    unsigned short unk18;               // 18
+    unsigned short length;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_14133a960_self) == 0x20, "Struct_14133a960_self layout");
@@ -43,13 +43,13 @@ extern "C" __declspec(safebuffers) void* sub_14133a960(Struct_14133a960_self* se
     char paramsBuf[1120];
     void** v3 = (void**)bnet_CallbackParams_ctor_81040(paramsBuf, (char*)other);
     unsigned long long len;
-    if (self->unk18 == 0xFFFF) {
+    if (self->length == 0xFFFF) {
         len = 0xFFFFFFFFFFFFFFFFull;
         do {
             ++len;
         } while (((char*)self->unk10)[len]);
     } else {
-        len = self->unk18;
+        len = self->length;
     }
     char* str;
     if (len == 0) {

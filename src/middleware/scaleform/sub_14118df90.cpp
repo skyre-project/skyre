@@ -19,7 +19,7 @@ namespace {
 // Struct_14118df90_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118df90_v2 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long count;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14118df90_v2) == 0x10, "Struct_14118df90_v2 layout");
 }
@@ -43,7 +43,7 @@ extern "C" long long sub_14118df90(GVClass_141ab7768* self /* src: GUESS (medium
         GArrayDataBase_GRenderer_BlendType_Reserve(unk728, unk728, newCount);
     }
     char* unk00 = (char*)unk728->unk00;
-    unk728->unk08 = newCount;
+    unk728->count = newCount;
     long long result = self->unk720;
     *(unsigned int*)(unk00 + 4 * newCount - 4) = result;
     if (blendMode > 2 && (int)self->unk720 != blendMode) {

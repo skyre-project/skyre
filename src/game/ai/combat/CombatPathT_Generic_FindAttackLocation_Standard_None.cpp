@@ -63,10 +63,10 @@ namespace {
 struct Struct_140890990_request {
     void* unk00;                        // 00
     unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
-    void* unk118;                       // 118
+    void* sharedRef;                       // 118  src: GUESS (low)
     int unk120;                         // 120
-    int unk124;                         // 124
-    int unk128;                         // 128
+    int searchCenterY;                         // 124  src: GUESS (medium)
+    int searchCenterZ;                         // 128  src: GUESS (medium)
     int unk12C;                         // 12C
     unsigned char unk130[0x30];         // 130  src: SHAPE (embedded object: address only)
     unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
@@ -113,7 +113,7 @@ struct Struct_140890ac0_src {
     int unk104;                         // 104
     int unk108;                         // 108
     unsigned char _pad_10C[0x4];
-    void* unk110;                       // 110
+    void* lockPtr;                       // 110  src: GUESS (low)
     void* unk118;                       // 118
     int unk120;                         // 120
     int unk124;                         // 124
@@ -294,14 +294,14 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
         request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
-        request->unk118 = *(void**)&this->unk40;
+        request->sharedRef = *(void**)&this->unk40;
         sharedRef = *(char**)&this->unk40;
         if (sharedRef)
             _InterlockedIncrement((volatile long*)(sharedRef + 8));
-        request->unk118 = sharedRef;
+        request->sharedRef = sharedRef;
         request->unk120 = this->unk48;
-        request->unk124 = this->searchCenterY;
-        request->unk128 = this->searchCenterZ;
+        request->searchCenterY = this->searchCenterY;
+        request->searchCenterZ = this->searchCenterZ;
         request->unk12C = this->unk54;
         CopyScatterTable(&request->unk130, &this->visitedCells);  // src: GUESS (low)
         _mm_storeu_si128((__m128i*)&request->unk160, _mm_loadu_si128((__m128i*)((Struct_140890610_this*)this)->unk88));
@@ -336,8 +336,8 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
             copy->unk100 = src->unk100;
             copy->unk104 = src->unk104;
             copy->unk108 = src->unk108;
-            copy->unk110 = src->unk110;
-            Struct_140890ac0_lockPtr* lockPtr = (Struct_140890ac0_lockPtr*)src->unk110;  // src: GUESS (low)
+            copy->unk110 = src->lockPtr;
+            Struct_140890ac0_lockPtr* lockPtr = (Struct_140890ac0_lockPtr*)src->lockPtr;  // src: GUESS (low)
             if (lockPtr)
                 _InterlockedIncrement((volatile long*)lockPtr);
             copy->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;

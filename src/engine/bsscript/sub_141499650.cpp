@@ -8,7 +8,7 @@ namespace {
 struct Struct_141499650_nodeBlock {
     unsigned char _pad_0[0x30];
     unsigned char unk30[0x38];          // 30  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    int count;                          // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141499650_nodeBlock) == 0x6C, "Struct_141499650_nodeBlock layout");
 }
@@ -22,7 +22,7 @@ extern "C" void sub_141499650(Struct_141498fc0* self /* src: GUESS (medium) */) 
     char scratch;  // src: GUESS (low) out-buffer passed to sub_141498fc0
     Struct_141499650_nodeBlock* nodeBlock = (Struct_141499650_nodeBlock*)*(char**)&self->unk10;  // src: GUESS (medium) block at +0x10
     if (nodeBlock) {
-        int count = nodeBlock->unk68;  // src: GUESS (medium) entry count
+        int count = nodeBlock->count;  // src: GUESS (medium) entry count
         if (count) {
             char* cursor = (char*)&nodeBlock->unk30;  // src: GUESS (medium) first entry
             do {

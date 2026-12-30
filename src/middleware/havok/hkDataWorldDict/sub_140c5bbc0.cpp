@@ -13,7 +13,7 @@ struct Struct_140c5bbc0_a3 {
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
-    int unk20;                          // 20
+    int tupleSize;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c5bbc0_a3) == 0x28, "Struct_140c5bbc0_a3 layout");
@@ -27,11 +27,11 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c5bbc0(hkDataWorldDict* sel
     int unk20;
     unsigned int tupleSize;
     if (unk10 & 0x10) {
-        unk20 = minfo->unk20;
+        unk20 = minfo->tupleSize;
         arrayFlags = unk10 & 0xFFFFFFEFu;
         tupleSize = 0;
     } else {
-        tupleSize = minfo->unk20;
+        tupleSize = minfo->tupleSize;
         arrayFlags = unk10 & 0xFFFFFFDFu;
         unk20 = 0;
     }

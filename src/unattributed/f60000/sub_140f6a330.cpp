@@ -19,7 +19,7 @@ struct Struct_140f6a330_self {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x2];
-    unsigned short unk12;  // 12
+    unsigned short count;  // 12  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140f6a330_self) == 0x18, "Struct_140f6a330_self layout");
@@ -35,7 +35,7 @@ extern "C" void SparseTable_SetSlot(char* self /* src: GUESS (low) */, unsigned 
 extern "C" char sub_140f6a330(Struct_140f6a330_self* self /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, s64 value /* src: GUESS (medium) */) {
     unsigned int i = 0;  // src: GUESS (medium) loop index
     unsigned int found = 0xFFFFFFFF;  // src: GUESS (high) 0xFFFFFFFF = not found sentinel
-    unsigned int n = self->unk12;  // src: GUESS (medium) entry count
+    unsigned int n = self->count;  // src: GUESS (medium) entry count
     if (n) {
         char** cur = (char**)self->unk08;  // src: GUESS (medium) entry pointer array
         do {
@@ -56,7 +56,7 @@ extern "C" char sub_140f6a330(Struct_140f6a330_self* self /* src: GUESS (medium)
             record->unk00 = key;
             record->unk08 = value;
         }
-        unsigned int cnt = self->unk12;  // src: GUESS (medium) current count
+        unsigned int cnt = self->count;  // src: GUESS (medium) current count
         out = record;
         SparseTable_SetSlot((char*)self, cnt, (void**)&out);
     }

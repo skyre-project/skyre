@@ -16,7 +16,7 @@ namespace {
 struct Struct_141560980_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141560980_node) == 0x10, "Struct_141560980_node layout");
 }
@@ -48,7 +48,7 @@ extern "C" char sub_141560980(Struct_141560980_self* self /* src: GUESS (high) *
             return 0;
         continue;
     next:
-        node = (Struct_141560980_node*)node->unk08;  // next link at +8
+        node = (Struct_141560980_node*)node->next;  // next link at +8
         if (!node)
             return 0;
     }

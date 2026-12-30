@@ -33,14 +33,14 @@ struct Struct_140d94ce0_object {
     Struct_140d94ce0_base* unk110;      // 110
     Struct_140d94ce0_holder* unk118;    // 118
     unsigned char _pad_120[0x40];
-    unsigned short unk160;  // 160  flag word; bit 0x800 and bit 0x4 are tested
+    unsigned short flags;  // 160  flag word; bit 0x800 and bit 0x4 are tested  src: GUESS (low)
     unsigned char _pad_162[0x6];
 };
 static_assert(sizeof(Struct_140d94ce0_object) == 0x168, "Struct_140d94ce0_object layout");
 }
 
 extern "C" bool sub_140d94ce0(Struct_140d94ce0_object* self /* src: GUESS (high) */) {
-    const unsigned int flags = self->unk160;
+    const unsigned int flags = self->flags;
     if (flags & 0x800)
         return false;
 

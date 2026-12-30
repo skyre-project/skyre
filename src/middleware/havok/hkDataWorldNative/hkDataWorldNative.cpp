@@ -60,7 +60,7 @@ namespace {
 struct Struct_140c642b0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* lister;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c642b0_self) == 0x18, "Struct_140c642b0_self layout");
 }
@@ -156,7 +156,7 @@ void hkDataWorldNative::findAllClasses(void* a2__p) {
     SKD_FN(140c642b0);
     Struct_140c642b0_self* self = (Struct_140c642b0_self*)this;
     ArrData* classesOut = (ArrData*)a2__p;
-    void* lister = self->unk10;
+    void* lister = self->lister;
     if (lister) {
         ArrData local;
         local.data = 0;

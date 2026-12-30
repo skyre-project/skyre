@@ -23,7 +23,7 @@ namespace {
 struct Struct_14062a920_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14062a920_self) == 0x18, "Struct_14062a920_self layout");
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_14062a920_self) == 0x18, "Struct_14062a920_self layo
 extern "C" int sub_14062a920(Struct_14062a920_self* self /* src: GUESS (low) */, Struct_14062a920_key* key /* src: GUESS (medium) */, int (*compare)(void*, void*) /* src: GUESS (medium) */, Struct_14062a920_found* found /* src: GUESS (high) */) {
     found->unk00 = 0;
     int lo = 0;  // src: GUESS (medium)
-    int count = self->unk10;  // src: GUESS (medium)
+    int count = self->count;  // src: GUESS (medium)
     int result = -1;  // src: GUESS (medium)
     if (!count)
         return 0;

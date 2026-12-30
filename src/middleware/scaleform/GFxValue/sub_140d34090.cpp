@@ -30,8 +30,8 @@ struct Struct_140d34090_self {
     unsigned char _pad_8[0x28];
     void* unk30;  // 30
     unsigned char _pad_38[0x40];
-    void* unk78;                        // 78
-    void* unk80;                        // 80
+    void* projMat;                        // 78  src: GUESS (low)
+    void* viewMat;                        // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d34090_self) == 0x88, "Struct_140d34090_self layout");
 }
@@ -84,7 +84,7 @@ extern "C" float* sub_140d34090(void* character /* src: GUESS (medium) */, float
 
     Struct_140d34090_self* self = (Struct_140d34090_self*)character;
 
-    const void* viewMat = self->unk80;
+    const void* viewMat = self->viewMat;
     if (!viewMat) {
         char* parent = (char*)self->unk30;
         if (parent) {
@@ -104,7 +104,7 @@ extern "C" float* sub_140d34090(void* character /* src: GUESS (medium) */, float
     Mat4x4 tmp = mat;
     MultiplyMatrix4x4(&mat, &tmp, viewMat);
 
-    const void* projMat = self->unk78;
+    const void* projMat = self->projMat;
     if (!projMat) {
         char* parent = (char*)self->unk30;
         if (parent) {

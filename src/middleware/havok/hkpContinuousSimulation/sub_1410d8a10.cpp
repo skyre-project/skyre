@@ -20,7 +20,7 @@ struct Struct_1410d8a10_tbl_el {
 namespace {
 // Struct_1410d8a10_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d8a10_a2 {
-    void* unk00;  // 00
+    void* body;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     float unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1410d8a10_a2) == 0x18, "Struct_1410d8a10_a2 layout")
 }
 // sub_1410d8a10: index of the largest |a[i]|*scale above a threshold (-1 if none)
 extern "C" int sub_1410d8a10(float scale, Struct_1410d8a10_a2* bodyInfo /* src: GUESS (medium) */, const float* velocities /* src: GUESS (medium) */, int count, char*** tableRef /* src: GUESS (medium) */) {
-    char* body = (char*)bodyInfo->unk00;
+    char* body = (char*)bodyInfo->body;
     char* tbl = **tableRef;
     float best = ((Struct_1410d8a10_tbl_el*)((Struct_1410d8a10_tbl_h*)tbl)->unk2784)[(long long)(signed char)body[0x38]].unk00 * bodyInfo->unk10;
     int idx = -1;

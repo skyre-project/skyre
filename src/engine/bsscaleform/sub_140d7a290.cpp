@@ -44,9 +44,9 @@ struct Struct_140d7a290_bucket {
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk28;                 // 28
+    unsigned int valueCount;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;  // 30
+    unsigned long long valueHandle;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7a290_bucket) == 0x38, "Struct_140d7a290_bucket layout");
 }
@@ -70,9 +70,9 @@ extern "C" unsigned long long sub_140d7a290(Struct_140d7a290_tableSlot* tableSlo
         bucket->unk10 = 0xFFFFFFFFFFFFFFFFull;
         GStringLH_CopyConstructHelper(&bucket->unk20, value);
         ret = value->unk08;
-        bucket->unk28 = ret;
+        bucket->valueCount = ret;
         unsigned long long valueHandle = (unsigned long long)value->unk10;  // src: GUESS (medium) second handle
-        bucket->unk30 = valueHandle;
+        bucket->valueHandle = valueHandle;
         if (!(unsigned int)ret && valueHandle) {
             ret = GFxResource_AddRef_077d0((void*)valueHandle);  // src: GUESS (low)
             bucket->unk18 = bucketIdx;
@@ -96,10 +96,10 @@ extern "C" unsigned long long sub_140d7a290(Struct_140d7a290_tableSlot* tableSlo
             freeBucket->unk10 = bucketKey;
             freeBucket->unk18 = bucket->unk18;
             GStringLH_CopyConstructHelper(&freeBucket->unk20, &bucket->unk20);
-            unsigned int valueCount = bucket->unk28;  // src: GUESS (low) count word of moved handle
-            freeBucket->unk28 = valueCount;
-            unsigned long long valueHandle2 = bucket->unk30;  // src: GUESS (medium) moved handle
-            freeBucket->unk30 = valueHandle2;
+            unsigned int valueCount = bucket->valueCount;  // src: GUESS (low) count word of moved handle
+            freeBucket->valueCount = valueCount;
+            unsigned long long valueHandle2 = bucket->valueHandle;  // src: GUESS (medium) moved handle
+            freeBucket->valueHandle = valueHandle2;
             if (!valueCount && valueHandle2)
                 GFxResource_AddRef_077d0((void*)valueHandle2);
             *linkPtr = freeIdx;
@@ -109,14 +109,14 @@ extern "C" unsigned long long sub_140d7a290(Struct_140d7a290_tableSlot* tableSlo
                 if (handle3)
                     GFxResource_AddRef_077d0((void*)handle3);
             }
-            if (!bucket->unk28) {
-                unsigned long long handle4 = bucket->unk30;  // src: GUESS (medium) handle from bucket
+            if (!bucket->valueCount) {
+                unsigned long long handle4 = bucket->valueHandle;  // src: GUESS (medium) handle from bucket
                 if (handle4)
                     GFxResource_Release_07fb0((void**)handle4);
             }
-            bucket->unk28 = value->unk08;
+            bucket->valueCount = value->unk08;
             ret = (unsigned long long)value->unk10;
-            bucket->unk30 = ret;
+            bucket->valueHandle = ret;
             bucket->unk10 = 0xFFFFFFFFFFFFFFFFull;
         }
     }

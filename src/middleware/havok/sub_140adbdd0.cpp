@@ -12,7 +12,7 @@ namespace {
 // Struct_140adbdd0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140adbdd0_v6 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
+    unsigned short objSize;               // 08  src: GUESS (low)
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x2C];
     unsigned char unk38[0xA];           // 38  src: SHAPE (embedded object: address only)
@@ -49,7 +49,7 @@ extern "C" char* sub_140adbdd0(hkbNode* self) {
     char* registryVtable = *(char**)typeRegistry;
     unsigned long long className = hkClass_getName(classInfo);
     (*(void (**)(char*, char*, unsigned long long))(registryVtable + 0x20))(typeRegistry, (char*)result, className);
-    result->unk08 = objSize;
+    result->objSize = objSize;
     result->unk0A = 1;
     result->unk42 = 2;
     char* variableBindingSet = (char*)self->variableBindingSet;

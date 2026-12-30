@@ -34,7 +34,7 @@ namespace {
 struct Struct_140b483e0_record {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;  // +08
-    float unk10;                        // 10
+    float distance;                        // 10  src: GUESS (low)
     unsigned int unk14;                 // 14
 };
 static_assert(sizeof(Struct_140b483e0_record) == 0x18, "Struct_140b483e0_record layout");
@@ -48,11 +48,11 @@ namespace {
 // Struct_140b483e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b483e0_self {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float distance;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char unk10;  // 10
     unsigned char _pad_11[0x7];
-    Struct_140b483e0_slotAgain* unk18;  // 18
+    Struct_140b483e0_slotAgain* slotAgain;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b483e0_self) == 0x20, "Struct_140b483e0_self layout");
 }
@@ -73,16 +73,16 @@ static_assert(sizeof(Struct_140b483e0_slot) == 0x48, "Struct_140b483e0_slot layo
 }
 extern "C" void sub_140b483e0(Struct_140b483e0_self* self /* src: GUESS (medium) */, Opaque_140b483e0_ctx* ctx /* src: GUESS (low) */,
                               Struct_140b483e0_record* record /* src: GUESS (medium) */) {
-    float distance = record->unk10;  // src: GUESS (medium)
-    if (!(distance >= self->unk08)) {
-        Struct_140b483e0_slot* slot = (Struct_140b483e0_slot*)self->unk18;  // src: GUESS (medium)
-        self->unk08 = distance;
+    float distance = record->distance;  // src: GUESS (medium)
+    if (!(distance >= self->distance)) {
+        Struct_140b483e0_slot* slot = (Struct_140b483e0_slot*)self->slotAgain;  // src: GUESS (medium)
+        self->distance = distance;
         ((unsigned long long*)slot)[0] = ((unsigned long long*)record)[0];
         slot->unk08 = record->unk08;
-        ((Struct_140b483e0_unk18*)self->unk18)->unk10 = *(unsigned int*)&record->unk10;
-        ((Struct_140b483e0_unk18*)self->unk18)->unk14 = record->unk14;
+        ((Struct_140b483e0_unk18*)self->slotAgain)->unk10 = *(unsigned int*)&record->distance;
+        ((Struct_140b483e0_unk18*)self->slotAgain)->unk14 = record->unk14;
         // Re-read the slot pointer and mark its index table entry as -1 (unused).
-        Struct_140b483e0_slotAgain_2* slotAgain = (Struct_140b483e0_slotAgain_2*)self->unk18;  // src: GUESS (low)
+        Struct_140b483e0_slotAgain_2* slotAgain = (Struct_140b483e0_slotAgain_2*)self->slotAgain;  // src: GUESS (low)
         ((int*)((Struct_140b483e0_slotAgain_h*)slotAgain)->unk20)[(long long)slotAgain->unk40] = -1;
         self->unk10 = 1;
     }

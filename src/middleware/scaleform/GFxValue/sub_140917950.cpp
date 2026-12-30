@@ -15,7 +15,7 @@ namespace {
 struct Struct_140917950_a1 {
     Struct_140917950_unk00_el* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140917950_a1) == 0x18, "Struct_140917950_a1 layout");
@@ -24,7 +24,7 @@ extern "C" int sub_140917950(Struct_140917950_a1* sorted /* src: GUESS (medium) 
     int lo = 0;
     int found = -1;
     *exactMatch = false;
-    int count = sorted->unk10;
+    int count = sorted->count;
     if (!count)
         return 0;
     int hi = count - 1;

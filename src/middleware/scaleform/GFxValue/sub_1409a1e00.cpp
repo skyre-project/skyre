@@ -53,7 +53,7 @@ namespace {
 // Struct_1409a1e00_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a1e00_q {
     unsigned char _pad_0[0xDF];
-    unsigned char unkDF;  // DF
+    unsigned char qType;  // DF  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a1e00_q) == 0xE0, "Struct_1409a1e00_q layout");
 }
@@ -271,7 +271,7 @@ extern "C" void sub_1409a1e00(FxDelegateArgs* self) {
             uint32_t st = entry.state;
             if (((st - 1) & 0xFFFFFFF9) == 0 && st != 7) {
                 Struct_1409a1e00_q* q = (Struct_1409a1e00_q*)(entry.ptr)->unk08;
-                uint8_t qType = q->unkDF;
+                uint8_t qType = q->qType;
                 if (qType != 6 || (uint32_t)(st - 2) > 3) {
                     if (((char*)q == (char*)quest && entry.instance == instance) || (isAll && qType == 6)) {
                         BSStr objText;

@@ -19,7 +19,7 @@ namespace {
 // Struct_1409913c0_message: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409913c0_message {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int payloadInt;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409913c0_message) == 0x24, "Struct_1409913c0_message layout");
 }
@@ -42,7 +42,7 @@ struct Struct_1409913c0_payload {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    double unk10;  // 10
+    double payloadInt;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409913c0_payload) == 0x18, "Struct_1409913c0_payload layout");
 }
@@ -60,7 +60,7 @@ extern "C" void sub_1409913c0(Opaque_1409913c0_unused* unused /* src: GUESS (low
     Struct_1409913c0_payload* payload = (Struct_1409913c0_payload*)src->unk28;  // src: GUESS (medium) (payload read from src+0x28)
     int payloadInt = 0;  // src: GUESS (medium) (int-converted payload field)
     if ((unsigned char)(payload->unk08 & 0x8f) == 3)
-        payloadInt = (int)(long long)payload->unk10;
-    message->unk20 = payloadInt;
+        payloadInt = (int)(long long)payload->payloadInt;
+    message->payloadInt = payloadInt;
     g_pUIMessageQueue->AddMessage(&UISaveLoadManager_pInstance->menuName, 0, (IUIMessageData*)message);
 }

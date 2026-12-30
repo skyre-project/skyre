@@ -35,8 +35,8 @@ namespace {
 // Struct_1403a5290_plVar4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a5290_plVar4 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long foundRelationship;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a5290_plVar4) == 0x18, "Struct_1403a5290_plVar4 layout");
 }
@@ -148,7 +148,7 @@ namespace {
 struct Struct_1403a4c00_bucketEntry {
     unsigned long long unk00;           // 00
     Struct_1403a4c00_node* unk08;       // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a4c00_bucketEntry) == 0x18, "Struct_1403a4c00_bucketEntry layout");
 }
@@ -541,12 +541,12 @@ BGSRelationship* BGSRelationship::GetRelationship(TESBoundObject* otherForm /* s
         if (g_BGSRelationship_ptr_2 != 0) {
             unsigned long long bucketIndex = (g_BGSRelationship_int - 1u) & local[0];
             Struct_1403a5290_plVar4* bucketEntry = &((Struct_1403a5290_plVar4*)g_BGSRelationship_ptr_2)[bucketIndex];
-            if (bucketEntry->unk10 != 0) {
+            if (bucketEntry->next != 0) {
                 while (bucketEntry->unk00 != key) {
-                    bucketEntry = (Struct_1403a5290_plVar4*)bucketEntry->unk10;
+                    bucketEntry = (Struct_1403a5290_plVar4*)bucketEntry->next;
                     if ((void*)bucketEntry == PTR_DAT_14209a588) return nullptr;
                 }
-                foundRelationship = (BGSRelationship*)bucketEntry->unk08;
+                foundRelationship = (BGSRelationship*)bucketEntry->foundRelationship;
             }
         }
     }
@@ -604,10 +604,10 @@ void* BGSRelationship::FindOrCreateRelationship(BGSRelationship* rhs /* src: GUE
         goto L11;
     bucketIdx = (unsigned)hashBits & (unsigned)((g_BGSRelationship_int)-1);
     bucketEntry = (Struct_1403a4c00_bucketEntry*)(((char*)g_BGSRelationship_ptr_2) + (unsigned long long)bucketIdx * 0x18ull);
-    if (!bucketEntry->unk10)
+    if (!bucketEntry->next)
         goto L11;
     while (bucketEntry->unk00 != key) {
-        bucketEntry = (Struct_1403a4c00_bucketEntry*)bucketEntry->unk10;
+        bucketEntry = (Struct_1403a4c00_bucketEntry*)bucketEntry->next;
         if ((char*)bucketEntry == g_BGSRelationship_ptr)
             goto L11;
     }

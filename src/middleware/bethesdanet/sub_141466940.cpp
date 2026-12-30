@@ -20,12 +20,12 @@ namespace {
 // Struct_141466940_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141466940_a1 {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long length;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x830];
-    void* unk868;  // 868
+    void* sock;  // 868  src: GUESS (low)
     unsigned char _pad_870[0x8];
     unsigned char unk878[0x8];          // 878  src: SHAPE (embedded object: address only)
-    char* unk880;                       // 880
+    char* callbackState;                       // 880  src: GUESS (low)
     long long unk888;                   // 888
     unsigned char unk890[0x8];          // 890  src: SHAPE (embedded object: address only)
     unsigned long long unk898;          // 898
@@ -120,18 +120,18 @@ __forceinline const char* GetInlineStr(char* base) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141466940(Struct_141466940_a1* self /* src: GUESS (medium) */) {
-    void* sock = self->unk868;
+    void* sock = self->sock;
     bool terminated = (*(bool (**)(void*))(*(char**)sock + 0x28))(sock);
     if (!terminated) {
-        uint64_t len = self->unk30;
+        uint64_t len = self->length;
         const char* p = GetInlineStr((char*)self);
         Span sp;
         sp.ptr = p;
         sp.len = len;
         {
             Proxy tmp;
-            void* sock2 = self->unk868;
-            void* callbackState = self->unk880;
+            void* sock2 = self->sock;
+            void* callbackState = self->callbackState;
             auto fn = *(Proxy * (**)(void*, Proxy*, Span*, void*, void*))(*(char**)sock2 + 0x40);
             Proxy* res = fn(sock2, &tmp, &sp, &self->unk878, callbackState);
             bnet_MoveListNode_Locked(&self->unk890, res);
@@ -160,17 +160,17 @@ extern "C" void sub_141466940(Struct_141466940_a1* self /* src: GUESS (medium) *
             bnet_MoveListNode_Locked(&self->unk890, res);
         }
         self->unk8B8 = 1;
-        ((Struct_141466940_unk880*)self->unk880)->unk78 = self->unk898;
-        ((Struct_141466940_unk880*)self->unk880)->unk88 = errCode;
+        ((Struct_141466940_unk880*)self->callbackState)->unk78 = self->unk898;
+        ((Struct_141466940_unk880*)self->callbackState)->unk88 = errCode;
         {
             TempStr ts("Socket was terminated during handshake send initialization.");
-            FixedString_FixedString_Copy_627a0((long long)(self->unk880 + 0x90), (long long)ts.data);
+            FixedString_FixedString_Copy_627a0((long long)(self->callbackState + 0x90), (long long)ts.data);
         }
         {
             RefHolder rh;
-            rh.ptr = (long long)self->unk880;
+            rh.ptr = (long long)self->callbackState;
             rh.deleter = (void (*)(long long))self->unk888;
-            self->unk880 = 0;
+            self->callbackState = 0;
             self->unk888 = 0;
             bnet_JobQueueSet_Push_dd9e0((char**)&self->unk878, &rh.ptr);
         }

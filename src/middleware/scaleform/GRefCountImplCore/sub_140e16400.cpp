@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_140e16400_self) == 0x1E8, "Struct_140e16400_self lay
 namespace {
 // Struct_140e16400_arena: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e16400_arena {
-    void* unk00;  // 00
+    void* heap;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x200];
-    unsigned long long unk208;          // 208
+    unsigned long long next;          // 208  src: GUESS (low)
     unsigned long long unk210;          // 210
 };
 static_assert(sizeof(Struct_140e16400_arena) == 0x218, "Struct_140e16400_arena layout");
@@ -38,9 +38,9 @@ extern "C" unsigned int sub_140e16400(Struct_140e16400_self* self, uint16_t* v /
         do {
             void* mem;
             if (arena->unk210 >= 0x60) {
-                uintptr_t p = arena->unk208;
+                uintptr_t p = arena->next;
                 uintptr_t next = ((p + 0x5F) & ~(uintptr_t)7) + 8;
-                arena->unk208 = next;
+                arena->next = next;
                 uintptr_t used = next - (uintptr_t)arena - 8;
                 if (used < 0x200)
                     arena->unk210 = 0x200 - used;
@@ -48,7 +48,7 @@ extern "C" unsigned int sub_140e16400(Struct_140e16400_self* self, uint16_t* v /
                     arena->unk210 = 0;
                 mem = (void*)p;
             } else {
-                void* heap = arena->unk00;
+                void* heap = arena->heap;
                 if (!heap)
                     heap = GMemory_pGlobalHeap;
                 mem = (*(void* (**)(void*, uint64_t, uint64_t, uint64_t))(*(char**)heap + 0x48))(heap, 0x60, 8, 0);

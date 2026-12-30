@@ -72,7 +72,7 @@ struct Struct_14094d980_self {
     unsigned char _pad_0[0xAC];
     float unkAC;  // AC
     unsigned char _pad_B0[0x8];
-    float unkB8;                        // B8
+    float anchor;                        // B8  src: GUESS (low)
     float unkBC;                        // BC
     float unkC0;                        // C0
     char unkC4;                         // C4
@@ -92,9 +92,9 @@ namespace {
 struct Struct_14094dde0_pick {
     unsigned char _pad_0[0x48];
     unsigned char unk48[0x24];          // 48  src: SHAPE (embedded object: address only)
-    float unk6C;                        // 6C
+    float pivotX;                        // 6C  src: GUESS (low)
     float unk70;                        // 70
-    float unk74;                        // 74
+    float pickZ;                        // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14094dde0_pick) == 0x78, "Struct_14094dde0_pick layout");
 }
@@ -517,9 +517,9 @@ char LockpickingMenu::ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (lo
             return 0;
         }
         if (!self->unkC4 && bRequireSixaxisLockpickingEngageLeft_Controls) return 0;
-        if (self->unkB8 == 0.0f)
-            *(int*)&self->unkB8 = *(int*)&event->unk54;
-        float anchor = self->unkB8;  // src: GUESS (medium)
+        if (self->anchor == 0.0f)
+            *(int*)&self->anchor = *(int*)&event->unk54;
+        float anchor = self->anchor;  // src: GUESS (medium)
         float delta = (event->unk54 - anchor) * *(float*)fPickMaxAngle;  // src: GUESS (medium)
         delta = delta * *(float*)kFloat_4;
         delta = delta - (self->unkAC - self->unkC8);
@@ -619,9 +619,9 @@ void LockpickingMenu::Init3DElements() {
     const float pickZ = radius * _mm_cvtss_f32(sc) + pivotZ;  // src: GUESS (medium)
     pivotX -= _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1)) * radius;
     pick = (Struct_14094dde0_pick*)Node((char*)this->pickModel.entry);
-    pick->unk6C = pivotX;
+    pick->pivotX = pivotX;
     pick->unk70 = y;
-    pick->unk74 = pickZ;
+    pick->pickZ = pickZ;
     NiAVObject_Update(Node((char*)this->pickModel.entry), update1);
 
     static const uint32_t lockRot[9] = {0xbf800000u, 0xb3bbbd2eu, 0, 0x33bbbd2eu, 0xbf800000u, 0, 0, 0, 0x3f800000u};

@@ -42,7 +42,7 @@ namespace {
 // Struct_1409912d0_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409912d0_array {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409912d0_array) == 0x18, "Struct_1409912d0_array layout");
@@ -86,7 +86,7 @@ extern "C" void sub_1409912d0(Opaque_1409912d0_ctx* ctx /* src: GUESS (low) */, 
         goto fail;
     {
         Struct_1409912d0_array* array = (Struct_1409912d0_array*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (medium)
-        int count = array->unk10;  // src: GUESS (medium)
+        int count = array->count;  // src: GUESS (medium)
         Struct_1409912d0_items* items = (Struct_1409912d0_items*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (medium)
         // entries are indexed back-to-front from the end of the array
         unsigned reverseIndex = count - (int)index - 1;  // src: GUESS (high)

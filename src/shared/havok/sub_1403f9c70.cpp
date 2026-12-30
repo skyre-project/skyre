@@ -57,7 +57,7 @@ namespace {
 // Struct_1403f9c70_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f9c70_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1403f9c70_rtti* unk08;  // 08
+    Struct_1403f9c70_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f9c70_rtti) == 0x10, "Struct_1403f9c70_rtti layout");
 }
@@ -227,7 +227,7 @@ extern "C" void sub_1403f9c70(Obj* owner /* src: GUESS (low) */) {
                     bool matched;  // src: GUESS (high) RTTI match result
                     if (rtti) {
                         while ((char*)rtti != wantedRtti) {
-                            rtti = rtti->unk08;
+                            rtti = rtti->next;
                             if (!rtti) {
                                 matched = false;
                                 goto done_rtti;

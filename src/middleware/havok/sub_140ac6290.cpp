@@ -15,7 +15,7 @@ struct Struct_140ac6290_e {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* ptrIn;                        // 10  src: GUESS (low)
     long long unk18;                    // 18
 };
 static_assert(sizeof(Struct_140ac6290_e) == 0x20, "Struct_140ac6290_e layout");
@@ -50,7 +50,7 @@ extern "C" void sub_140ac6290(hkTrackerStringPtrLayoutHandler* self, hkTrackerTy
                 Struct_140ac6290_e* e = (Struct_140ac6290_e*)(infosOut->data + ((long long)idx << 5));
                 infosOut->count = idx + 1;
                 long long textEnd = (long long)(int)hkStringPtr_getLength((char*)data) + (*data & ~1LL);
-                e->unk10 = ptrIn;
+                e->ptrIn = ptrIn;
                 long long unk08 = textEnd - (long long)ptrIn + 1;
                 e->unk08 = unk08;
                 e->unk00 = typeCache->builtInTypes[4];

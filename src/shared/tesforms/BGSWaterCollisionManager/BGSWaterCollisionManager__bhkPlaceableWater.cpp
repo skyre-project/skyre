@@ -85,10 +85,10 @@ static_assert(sizeof(Struct_140525fa0_item) == 0x30, "Struct_140525fa0_item layo
 namespace {
 // Struct_140525fa0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140525fa0_sub {
-    int unk00;  // 00
+    int subFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk18;                 // 18
+    unsigned int subCount;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140525fa0_sub) == 0x20, "Struct_140525fa0_sub layout");
@@ -100,7 +100,7 @@ struct Struct_140525e50_hit {
     unsigned char _pad_0[0x18];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* collision;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140525e50_hit) == 0x28, "Struct_140525e50_hit layout");
 }
@@ -108,7 +108,7 @@ static_assert(sizeof(Struct_140525e50_hit) == 0x28, "Struct_140525e50_hit layout
 namespace {
 // Struct_140525e50_hitList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140525e50_hitList {
-    void* unk00;  // 00
+    void* hit;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -246,9 +246,9 @@ void BGSWaterCollisionManager__bhkPlaceableWater::CastRayAndVisitHit(Opaque_1405
 
     Struct_140525e50_hitList* hitList = (Struct_140525e50_hitList*)ctx->unk18;  // src: GUESS (low)
     if (hitList) {
-        Struct_140525e50_hit* hit = (Struct_140525e50_hit*)hitList->unk00;  // src: GUESS (low)
+        Struct_140525e50_hit* hit = (Struct_140525e50_hit*)hitList->hit;  // src: GUESS (low)
         if (hitList->unk10 && hit && hit->unk18 == 0x1C) {
-            void* collision = hit->unk20;  // src: GUESS (low)
+            void* collision = hit->collision;  // src: GUESS (low)
             if (collision) {
                 QueryParams params;
                 params.fraction = 1.0f;
@@ -302,9 +302,9 @@ void BGSWaterCollisionManager__bhkPlaceableWater::ProcessCollisionEntries() {
         u64 rem = count;  // src: GUESS (medium) (remaining iterations)
         do {
             Struct_140525fa0_sub* sub = (Struct_140525fa0_sub*)*(char**)((char*)self->unk10.data + offset);  // src: GUESS (low)
-            uint32_t subCount = sub->unk18;  // src: GUESS (medium)
+            uint32_t subCount = sub->subCount;  // src: GUESS (medium)
             if (subCount) {
-                int subFlags = sub->unk00;  // src: GUESS (low)
+                int subFlags = sub->subFlags;  // src: GUESS (low)
                 char* base = (char*)&sub->unk08;  // src: GUESS (low)
                 char* cur = base;  // src: GUESS (medium) (iterator)
                 if (subFlags >= 0) {

@@ -6,9 +6,9 @@
 namespace {
 // Struct_140551f40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140551f40_self {
-    void* unk00;  // 00
+    void* slots;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140551f40_self) == 0x18, "Struct_140551f40_self layout");
@@ -20,9 +20,9 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void sub_140551f40(Struct_140551f40_self* owner /* src: GUESS (medium) */, unsigned int firstIdx /* src: GUESS (medium) */, unsigned int releaseCount /* src: GUESS (medium) */) {
     Struct_140551f40_self* self = owner;  // src: GUESS (medium)
-    unsigned int count = self->unk10;  // element count  // src: GUESS (medium)
+    unsigned int count = self->count;  // element count  // src: GUESS (medium)
     if (releaseCount == count) {
-        void** slots = (void**)self->unk00;  // src: GUESS (medium)
+        void** slots = (void**)self->slots;  // src: GUESS (medium)
         if (slots) {
             if (count) {
                 unsigned long long remaining = count;  // src: GUESS (medium)
@@ -32,10 +32,10 @@ extern "C" void sub_140551f40(Struct_140551f40_self* owner /* src: GUESS (medium
                     --remaining;
                 } while (remaining);
             }
-            self->unk10 = 0;
+            self->count = 0;
         }
     } else {
-        void** base = (void**)self->unk00;  // src: GUESS (medium)
+        void** base = (void**)self->slots;  // src: GUESS (medium)
         void** cur = base + firstIdx;  // src: GUESS (medium)
         if (releaseCount) {
             unsigned long long remaining = releaseCount;  // src: GUESS (medium)
@@ -44,10 +44,10 @@ extern "C" void sub_140551f40(Struct_140551f40_self* owner /* src: GUESS (medium
                 *cur++ = 0;
                 --remaining;
             } while (remaining);
-            count = self->unk10;
-            base = (void**)self->unk00;
+            count = self->count;
+            base = (void**)self->slots;
         }
-        BSTArrayBase_MoveItems(&self->unk10, base, firstIdx, firstIdx + releaseCount, count - firstIdx - releaseCount, 8);
-        self->unk10 -= releaseCount;
+        BSTArrayBase_MoveItems(&self->count, base, firstIdx, firstIdx + releaseCount, count - firstIdx - releaseCount, 8);
+        self->count -= releaseCount;
     }
 }

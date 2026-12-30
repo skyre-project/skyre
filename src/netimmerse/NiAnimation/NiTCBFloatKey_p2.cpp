@@ -12,7 +12,7 @@ struct MemoryManager;
 namespace {
 // Struct_140f94270_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f94270_block {
-    unsigned long long unk00;           // 00
+    unsigned long long elementCount;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f94270_block) == 0x10, "Struct_140f94270_block layout");
@@ -39,7 +39,7 @@ void* NiTCBFloatKey::CreateArray(unsigned int elementCount /* src: GUESS (high) 
     Struct_140f94270_block* block = (Struct_140f94270_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium) (raw allocation)
     if (!block)
         return nullptr;
-    block->unk00 = elementCount;  // store count in header
+    block->elementCount = elementCount;  // store count in header
     void* elements = &block->unk08;  // src: GUESS (medium) (array begins after header)
     try {
         EHVectorConstructorIterator(elements, 0x1cULL, elementCount, sub_140f94820, EmptyFunction_94830);  // src: GUESS (low)

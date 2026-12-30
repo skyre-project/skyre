@@ -7,7 +7,7 @@
 namespace {
 // Struct_1407dcff0_entryBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dcff0_entryBase {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x48];
     unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
 };
@@ -33,7 +33,7 @@ extern "C" void sub_1407dcff0(int* self, bool freeMem /* src: GUESS (medium) */)
     if (entries != 0) {
         unsigned long long remaining = (unsigned)self[0x20a];  // src: GUESS (medium) (entry count)
         Struct_1407dcff0_entryBase* entryBase = (Struct_1407dcff0_entryBase*)(self + 2);  // src: GUESS (medium)
-        if (capacity >= 0) entryBase = (Struct_1407dcff0_entryBase*)entryBase->unk00;
+        if (capacity >= 0) entryBase = (Struct_1407dcff0_entryBase*)entryBase->next;
         if (self[0x20a] != 0) {
             Struct_1407dcff0_entry* entry = (Struct_1407dcff0_entry*)&entryBase->unk50;  // src: GUESS (medium) (first handle pair)
             do {

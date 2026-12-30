@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1409cb040_refBlock) == 0x10, "Struct_1409cb040_refBl
 namespace {
 // Struct_1409cb040_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cb040_slot {
-    void* unk00;  // 00
+    void* refBlock;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cb040_slot) == 0x8, "Struct_1409cb040_slot layout");
 }
@@ -24,7 +24,7 @@ extern "C" void BSTArray_dtor_cac50(void* p);  // 1409cac50
 
 // Refcounted release of *slot (count at +0); on last ref destroy +8 member and free (tail call, size 0x20).
 extern "C" void sub_1409cb040(Struct_1409cb040_slot* slot /* src: GUESS (medium) */) {
-    Struct_1409cb040_refBlock* refBlock = (Struct_1409cb040_refBlock*)slot->unk00;  // src: GUESS (medium)
+    Struct_1409cb040_refBlock* refBlock = (Struct_1409cb040_refBlock*)slot->refBlock;  // src: GUESS (medium)
     if (refBlock) {
         long prevCount = _InterlockedExchangeAdd((volatile long*)refBlock, -1);  // src: GUESS (high)
         if (prevCount == 1) {

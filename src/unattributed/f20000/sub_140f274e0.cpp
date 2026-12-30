@@ -9,30 +9,30 @@ namespace {
 // Struct_140f274e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f274e0_self {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
+    float pointX;                        // 40  src: GUESS (low)
+    float pointY;                        // 44  src: GUESS (low)
+    float pointZ;                        // 48  src: GUESS (low)
     float unk4C;                        // 4C
     float unk50;                        // 50
     float unk54;                        // 54
     float unk58;                        // 58
     float unk5C;                        // 5C
     float unk60;                        // 60
-    float unk64;                        // 64
+    float lenSq;                        // 64  src: GUESS (low)
     unsigned char _pad_68[0x90];
     float unkF8;                        // F8
     float unkFC;                        // FC
     float unk100;                       // 100
     unsigned char _pad_104[0x34];
     float unk138;                       // 138
-    float unk13C;                       // 13C
+    float denom;                       // 13C  src: GUESS (low)
     unsigned char _pad_140[0x54];
     float unk194;                       // 194
     float unk198;                       // 198
     float unk19C;                       // 19C
     unsigned char _pad_1A0[0xAC];
     float unk24C;                       // 24C
-    unsigned int unk250;                // 250
+    unsigned int outState;                // 250  src: GUESS (low)
     unsigned int unk254;                // 254
     unsigned int unk258;                // 258
     unsigned int unk25C;                // 25C
@@ -76,7 +76,7 @@ extern "C" bool sub_140f274e0(
     uint32_t* outAxis1 /* src: GUESS (low) */) {
     // Reset the stored parameter and result state before running the tests.
     self->unk24C = value;
-    self->unk250 = 0;
+    self->outState = 0;
 
     if (!TriangleSweep_TestFirstNormal(self) || !TriangleSweep_TestSecondNormal(self))
         return false;
@@ -98,7 +98,7 @@ extern "C" bool sub_140f274e0(
     self->unk5C = cy;
 
     float lenSq = (cy * cy) + (cx * cx) + (cz * cz);  // src: GUESS (medium)
-    self->unk64 = lenSq;
+    self->lenSq = lenSq;
 
     if (lenSq > g_TriangleSweep_FindFaceContact_float) {
         if (!TriangleSweep_TestEdges00(self) ||
@@ -113,16 +113,16 @@ extern "C" bool sub_140f274e0(
             return false;
         }
     } else {
-        float denom = self->unk13C;  // src: GUESS (low)
+        float denom = self->denom;  // src: GUESS (low)
         if (fabsf(denom) > g_TriangleSweep_FindFaceContact_float) {
             // Project the stored point onto the plane; the factor comes from the denominator.
             float factor = -(self->unk138 / denom);  // src: GUESS (low)
-            float pointX = (factor * self->unk4C) + self->unk40;  // src: GUESS (low)
-            float pointY = (self->unk50 * factor) + self->unk44;  // src: GUESS (low)
-            float pointZ = (self->unk54 * factor) + self->unk48;  // src: GUESS (low)
-            self->unk44 = pointY;
-            self->unk40 = pointX;
-            self->unk48 = pointZ;
+            float pointX = (factor * self->unk4C) + self->pointX;  // src: GUESS (low)
+            float pointY = (self->unk50 * factor) + self->pointY;  // src: GUESS (low)
+            float pointZ = (self->unk54 * factor) + self->pointZ;  // src: GUESS (low)
+            self->pointY = pointY;
+            self->pointX = pointX;
+            self->pointZ = pointZ;
             self->unk4C = NiPoint3_ZERO;
             self->unk50 = g_HighProcessData_ctor_float;
             self->unk54 = g_HighProcessData_ctor_float_2;
@@ -140,7 +140,7 @@ extern "C" bool sub_140f274e0(
 
     sub_140f2d620(self);
 
-    *outState = self->unk250;
+    *outState = self->outState;
     outVec[0] = self->unk254;
     outVec[1] = self->unk258;
     outVec[2] = self->unk25C;

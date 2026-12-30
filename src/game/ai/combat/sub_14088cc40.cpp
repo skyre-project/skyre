@@ -27,7 +27,7 @@ namespace {
 // Struct_14088cc40_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088cc40_cursor {
     unsigned char _pad_0[0x10];
-    Struct_14088cc40_cursor* unk10;  // 10
+    Struct_14088cc40_cursor* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     Struct_14088cc40_cursor* unk20;  // 20
     unsigned char _pad_28[0x120];
@@ -71,7 +71,7 @@ extern "C" char* sub_14088cc40(Struct_14088cc40_self* self /* src: GUESS (high) 
     Struct_14088cc40_cursor* cursor = threadBlock->unk6A0;  // src: GUESS (low)
     cursor = cursor->unk158;
     cursor = cursor->unk20;
-    cursor = cursor->unk10;
+    cursor = cursor->next;
     // lookup keyed by 1 << key, returns refcounted entry
     CombatInventoryItem* lookupResult = CombatEquipment_GetItem(&cursor->unk148, 1 << self->unk00);  // src: GUESS (medium)
 

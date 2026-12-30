@@ -19,7 +19,7 @@ namespace {
 // Struct_1408afc00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408afc00_self {
     unsigned char _pad_0[0x8];
-    CombatBehaviorThread* unk08;  // 08
+    CombatBehaviorThread* controller;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408afc00_self) == 0x10, "Struct_1408afc00_self layout");
 }
@@ -29,7 +29,7 @@ extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
 extern "C" __declspec(thread) char* tls_6a0;
 
 extern "C" void sub_1408afc00(Struct_1408afc00_self* self /* src: GUESS (medium) */) {
-    CombatBehaviorThread* controller = self->unk08;  // src: GUESS (low)
+    CombatBehaviorThread* controller = self->controller;  // src: GUESS (low)
     // Empty slot at +0x138 means no active node: ascend; otherwise deactivate it and flag the thread.
     if (controller->currentNode == nullptr) {
         CombatBehaviorThread_Ascend(tls_6a0);

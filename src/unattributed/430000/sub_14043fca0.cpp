@@ -20,9 +20,9 @@ namespace {
 struct Struct_14043fca0_base {
     unsigned char _pad_0[0x38];
     void* unk38;                        // 38
-    unsigned int unk40;                 // 40
+    unsigned int capacity;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned int unk48;  // 48
+    unsigned int count;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x34];
     float unk80;  // 80
     unsigned char _pad_84[0x4];
@@ -34,10 +34,10 @@ namespace {
 // Struct_14043fca0_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043fca0_data {
     unsigned char _pad_0[0x122];
-    unsigned short unk122;              // 122
+    unsigned short limit;              // 122  src: GUESS (low)
     unsigned short unk124;              // 124
     unsigned char _pad_126[0x6];
-    unsigned int unk12C;  // 12C
+    unsigned int adjusted;  // 12C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043fca0_data) == 0x130, "Struct_14043fca0_data layout");
 }
@@ -51,7 +51,7 @@ extern "C" float DAT_141b5be00;
 
 extern "C" void sub_14043fca0(Struct_14043fca0_base* self) {
     Struct_14043fca0_base* base = self;  // src: GUESS (high) (byte view of self for fixed offsets)
-    unsigned oldCount = base->unk48;  // src: GUESS (medium) (count stored at +0x48)
+    unsigned oldCount = base->count;  // src: GUESS (medium) (count stored at +0x48)
     unsigned newCount = oldCount;  // src: GUESS (medium) (clamped count)
     if (uiMaxSkinnedTreesToRender_Trees < oldCount)
         newCount = uiMaxSkinnedTreesToRender_Trees;
@@ -65,21 +65,21 @@ extern "C" void sub_14043fca0(Struct_14043fca0_base* self) {
                 if (data) {
                     int adjusted = (int)data->unk124 - 1;  // src: GUESS (low) (field at +0x124 minus one)
                     unsigned flag = (!bRenderSkinnedTrees_Trees && adjusted != 0);  // src: GUESS (low) (boolean-derived value)
-                    int limit = data->unk122;  // src: GUESS (low) (upper bound at +0x122)
+                    int limit = data->limit;  // src: GUESS (low) (upper bound at +0x122)
                     if ((int)flag < limit)
-                        data->unk12C = flag;
+                        data->adjusted = flag;
                     if (BSFadeNode_bFadeEnabled && adjusted >= -1 && adjusted < limit)
-                        data->unk12C = adjusted;
+                        data->adjusted = adjusted;
                 }
             }
             ++i;
-        } while (i < base->unk48);
+        } while (i < base->count);
     }
     bool doStore = true;  // src: GUESS (medium) (whether the count update is committed)
     if (newCount != 0) {
-        unsigned curCount = base->unk48;  // src: GUESS (medium) (current count)
+        unsigned curCount = base->count;  // src: GUESS (medium) (current count)
         if (newCount != curCount) {
-            unsigned capacity = base->unk40;  // src: GUESS (medium) (capacity at +0x40)
+            unsigned capacity = base->capacity;  // src: GUESS (medium) (capacity at +0x40)
             if (newCount > capacity) {
                 void** arr = &base->unk38;  // src: GUESS (medium) (array pointer at +0x38)
                 bool resized;  // src: GUESS (medium) (resize result)
@@ -92,5 +92,5 @@ extern "C" void sub_14043fca0(Struct_14043fca0_base* self) {
         }
     }
     if (doStore)
-        base->unk48 = newCount;
+        base->count = newCount;
 }

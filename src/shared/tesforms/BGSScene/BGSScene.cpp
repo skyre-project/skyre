@@ -576,15 +576,15 @@ struct Struct_1403a6420_self {
     unsigned char _pad_0[0x38];
     void* actors;  // 38
     unsigned char _pad_40[0x8];
-    int unk48;  // 48
+    int count;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
     void* actorFlags;  // 50
     unsigned char _pad_58[0x8];
-    int unk60;  // 60
+    int secondaryCount;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
     void* actorProgressionFlags;  // 68
     unsigned char _pad_70[0x8];
-    int unk78;  // 78
+    int tertiaryCount;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_1403a6420_self) == 0x80, "Struct_1403a6420_self layout");
@@ -596,7 +596,7 @@ struct Struct_1403a66c0_self {
     unsigned char _pad_0[0x20];
     void* phases;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1403a66c0_self) == 0x38, "Struct_1403a66c0_self layout");
@@ -629,7 +629,7 @@ struct Struct_1403a7c30_self {
     unsigned char _pad_0[0x80];
     void* actions;  // 80
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
     void* parentQuest;  // 98  // src: FO4_PDB (confidence: medium) (BGSScene::pParentQuest)
 };
@@ -1989,7 +1989,7 @@ void BGSScene::RemoveActorAlias(int value /* src: GUESS (medium) */) {
     SKD_FN(1403a6420);
     Struct_1403a6420_self* self = (Struct_1403a6420_self*)this;
     // Offsets 0x38/0x48, 0x50/0x60 and 0x68/0x78 fall in the unmodelled padding of BGSScene, so they stay raw.
-    unsigned count = self->unk48;  // src: GUESS (medium)
+    unsigned count = self->count;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (high)
     int found = -1;  // src: GUESS (high)
     if (count) {
@@ -2005,28 +2005,28 @@ void BGSScene::RemoveActorAlias(int value /* src: GUESS (medium) */) {
             char* arr = (char*)self->actors;  // src: GUESS (medium)
             unsigned next;  // src: GUESS (medium)
             if (count == 1) {
-                if (arr) self->unk48 = 0;
+                if (arr) self->count = 0;
                 next = (unsigned)found + 1;
             } else {
                 next = (unsigned)found + 1;
-                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk48, arr, found, next, count - found - 1, 4);
-                --self->unk48;
+                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->count, arr, found, next, count - found - 1, 4);
+                --self->count;
             }
-            int secondaryCount = self->unk60;  // src: GUESS (medium)
+            int secondaryCount = self->secondaryCount;  // src: GUESS (medium)
             char* secondaryArray = (char*)self->actorFlags;  // src: GUESS (medium)
             if (secondaryCount == 1) {
-                if (secondaryArray) self->unk60 = 0;
+                if (secondaryArray) self->secondaryCount = 0;
             } else {
-                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk60, secondaryArray, found, next, secondaryCount - found - 1, 4);
-                --self->unk60;
+                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->secondaryCount, secondaryArray, found, next, secondaryCount - found - 1, 4);
+                --self->secondaryCount;
             }
-            int tertiaryCount = self->unk78;  // src: GUESS (medium)
+            int tertiaryCount = self->tertiaryCount;  // src: GUESS (medium)
             char* tertiaryArray = (char*)self->actorProgressionFlags;  // src: GUESS (medium)
             if (tertiaryCount == 1) {
-                if (tertiaryArray) self->unk78 = 0;
+                if (tertiaryArray) self->tertiaryCount = 0;
             } else {
-                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk78, tertiaryArray, found, next, tertiaryCount - found - 1, 4);
-                --self->unk78;
+                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->tertiaryCount, tertiaryArray, found, next, tertiaryCount - found - 1, 4);
+                --self->tertiaryCount;
             }
         }
     }
@@ -2037,7 +2037,7 @@ void BGSScene::RemoveActorAlias(int value /* src: GUESS (medium) */) {
 void BGSScene::RemovePhase(u64 item /* src: GUESS (medium) (pointer searched for in the array) */) {
     SKD_FN(1403a66c0);
     Struct_1403a66c0_self* self /* src: GUESS (medium) (BGSScene; array at +0x20, count at +0x30) */ = (Struct_1403a66c0_self*)this;
-    unsigned count = self->unk30;  // src: GUESS (medium)
+    unsigned count = self->count;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)
     unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) (0xFFFFFFFF means not found)
     if (count) {
@@ -2057,11 +2057,11 @@ void BGSScene::RemovePhase(u64 item /* src: GUESS (medium) (pointer searched for
             if (count == 1) {
                 // removing the only element empties the array
                 if (arrayData)
-                    self->unk30 = 0;
+                    self->count = 0;
             } else {
                 // shift the tail down over the removed element, then drop the count
-                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk30, arrayData, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
-                self->unk30 -= 1;
+                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->count, arrayData, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
+                self->count -= 1;
             }
         }
     }
@@ -2112,7 +2112,7 @@ unsigned char BGSScene::AllowFaceTarget(char* match /* src: GUESS (low) */) {
     SKD_FN(1403a7c30);
     Struct_1403a7c30_self* self /* src: GUESS (medium) */ = (Struct_1403a7c30_self*)this;
     unsigned char result = 0;  // src: GUESS (high) returned value
-    unsigned count = self->unk90;  // src: GUESS (high) array count
+    unsigned count = self->count;  // src: GUESS (high) array count
     if (count) {
         char** it = (char**)self->actions;  // src: GUESS (high) array base
         char** end = it + count;  // src: GUESS (high) array end

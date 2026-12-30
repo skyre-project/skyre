@@ -24,7 +24,7 @@ struct Opaque_14025e4e0_query;
 namespace {
 // Struct_14025e4e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025e4e0_entry {
-    int unk00;  // 00
+    int entryCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -50,7 +50,7 @@ char BGSConstructibleObject::Create() {
     if (count) {
         do {
             Struct_14025e4e0_entry* entry = (Struct_14025e4e0_entry*)*(char**)((char*)this->requiredItems.containerObjects + 8 * i);  // src: GUESS (medium)
-            int entryCount = entry->unk00;  // src: GUESS (low)
+            int entryCount = entry->entryCount;  // src: GUESS (low)
             Opaque_14025e4e0_query* query = (Opaque_14025e4e0_query*)InventoryUtils_QuestItemFilter_vftable;  // src: GUESS (low)
             if (invData)
                 matched = sub_140239600((char*)invData, (char*)entry->unk08, (void**)&query);

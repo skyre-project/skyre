@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_140e42840_iter) == 0x10, "Struct_140e42840_iter layo
 namespace {
 // Struct_140e42840_prev: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e42840_prev {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long text;           // 00  src: GUESS (low)
+    unsigned long long length;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
     unsigned long long unk38;  // 38
 };
@@ -173,11 +173,11 @@ char* GFxStyledText::GFxStyledText_InsertNewParagraph(void* iter__p, Struct_140d
     u64 start = 0;  // src: GUESS (medium)
     if (idx != 0) {
         Struct_140e42840_prev* prev = (Struct_140e42840_prev*)((void**)(this->Paragraphs))[idx - 1];  // src: GUESS (medium)
-        unsigned long long len = prev->unk08;  // src: GUESS (medium)
+        unsigned long long len = prev->length;  // src: GUESS (medium)
         unsigned long long prevStart = prev->unk38;  // src: GUESS (medium)
         if (len != 0) {
             u64 last = len - 1;  // src: GUESS (high)
-            unsigned short* text = (unsigned short*)prev->unk00;  // src: GUESS (medium)
+            unsigned short* text = (unsigned short*)prev->text;  // src: GUESS (medium)
             unsigned short* p = (text && last < len) ? text + last : nullptr;  // src: GUESS (low)
             if (*p == 0)
                 len = last;

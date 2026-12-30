@@ -45,7 +45,7 @@ namespace {
 // Struct_140c5bd50_v39: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5bd50_v39 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;                // 18
+    unsigned char type;                // 18  src: GUESS (low)
     unsigned char unk19;                // 19
     unsigned char _pad_1A[0x2];
     unsigned short unk1C;  // 1C
@@ -94,7 +94,7 @@ struct Struct_140c5bd50_v8 {
     unsigned int unk0C;                 // 0C
     Struct_140c5bd50_v8_unk10* unk10;   // 10
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* parentClass;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x10];
     unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
 };
@@ -151,12 +151,12 @@ extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass 
         }
         if (parentClass)
             ++parentClass->unk0C;
-        Struct_140c5bd50_v13* unk28 = (Struct_140c5bd50_v13*)dataClassDict->unk28;
+        Struct_140c5bd50_v13* unk28 = (Struct_140c5bd50_v13*)dataClassDict->parentClass;
         if (unk28) {
             if ((unk28->unk0C)-- == 1)
                 (*(void (**)(void*, int))(unk28->unk00))(unk28, 1);
         }
-        dataClassDict->unk28 = parentClass;
+        dataClassDict->parentClass = parentClass;
     }
     ++dataClassDict->unk0C;
     hkDataWorldDict_ObjectTracker_trackClass(self->tracker, dataClassDict);
@@ -172,7 +172,7 @@ extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass 
         char* curObject = (char*)object;
         if ((object->unk1C & 0x400) == 0) {
             unsigned int unk19 = object->unk19;
-            unsigned int type = object->unk18;
+            unsigned int type = object->type;
             unsigned int tupleSize = hkClassMember_getCstyleArraySize((char*)object);
             unsigned long long itemClass = hkClassMember_getClass((char*)object);
             int dataObjectType = GetDataObjectType(type, unk19, (void*)itemClass, tupleSize);

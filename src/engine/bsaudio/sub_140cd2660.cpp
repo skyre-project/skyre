@@ -10,7 +10,7 @@ struct Struct_140cd2660_self {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0xC8];
-    void* unkD8;  // D8
+    void* entries;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd2660_self) == 0xE0, "Struct_140cd2660_self layout");
 }
@@ -38,7 +38,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 extern "C" void sub_140cd2660(Struct_140cd2660_self* self /* src: GUESS (medium) */) {
     try {
-        Struct_140cd2660_entries* entries = (Struct_140cd2660_entries*)self->unkD8;  // src: GUESS (medium) array base at +0xD8
+        Struct_140cd2660_entries* entries = (Struct_140cd2660_entries*)self->entries;  // src: GUESS (medium) array base at +0xD8
         if (entries) {
             unsigned int remaining = self->unk04;  // src: GUESS (medium) count at +4
             // each element is 0x18 bytes; the pointer at +0x10 is released if set
@@ -51,7 +51,7 @@ extern "C" void sub_140cd2660(Struct_140cd2660_self* self /* src: GUESS (medium)
                 }
             }
             *(unsigned long long*)&self->unk04 = 0;
-            self->unkD8 = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
             *(unsigned long long*)&self->unk04 = 0;

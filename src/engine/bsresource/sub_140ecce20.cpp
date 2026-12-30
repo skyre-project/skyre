@@ -97,12 +97,12 @@ struct Struct_140ecce20_dst {
     unsigned char _pad_0[0x258];
     void* unk258;                       // 258
     unsigned char unk260[0x19C];        // 260
-    unsigned int unk3FC;                // 3FC
+    unsigned int count;                // 3FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ecce20_dst) == 0x400, "Struct_140ecce20_dst layout");
 }
 extern "C" bool sub_140ecce20(Struct_140ecce20_dst* dst /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, Opaque_140ecb460_auxNode* child /* src: GUESS (medium) */, unsigned slot /* src: GUESS (medium) */, char* parentEntries /* src: GUESS (medium) */, unsigned parentIdx /* src: GUESS (medium) */) {
-    unsigned count = dst->unk3FC;  // src: GUESS (medium)
+    unsigned count = dst->count;  // src: GUESS (medium)
     if (count < 0x32) {
         unsigned mid = (count + 0x32) >> 1;  // src: GUESS (medium)
         unsigned midNext = mid + 1;  // src: GUESS (medium)
@@ -155,7 +155,7 @@ extern "C" bool sub_140ecce20(Struct_140ecce20_dst* dst /* src: GUESS (medium) *
         ((void**)((Struct_140ecce20_src_h*)src)->unk258)[(unsigned long long)(slot + 1)] = child;
     done:
         ((Struct_140ecce20_src*)src)->unk3FC = midNext;
-        dst->unk3FC = count + moved;
+        dst->count = count + moved;
         return true;
     }
     return false;

@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_140870740_ctx) == 0x160, "Struct_140870740_ctx layou
 namespace {
 // Struct_140870740_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140870740_self {
-    long long unk00;                    // 00
+    long long slotArray;                    // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x1];  // 18 only its address is used: extent unknown
 };
@@ -52,17 +52,17 @@ extern "C" long long sub_140870740(Struct_140870740_self* self /* src: GUESS (hi
     long long ret = stream->ReadVarCount();  // src: GUESS (medium) read count
     unsigned count = ret;  // src: GUESS (medium) element count from stream
     // Grow the slot array only when the count actually changes capacity.
-    if (!count || (count == self->unk10) || count <= self->unk08 ||
+    if (!count || (count == self->count) || count <= self->unk08 ||
         ((self->unk08)
-             ? (BSTArrayHeapAllocator_Reallocate(self, count, self->unk10, 0, 0, 8))
+             ? (BSTArrayHeapAllocator_Reallocate(self, count, self->count, 0, 0, 8))
              : (BSTArrayHeapAllocator_Allocate(self, count, self->unk08 + 8)))) {
-        self->unk10 = count;
+        self->count = count;
     }
     if (count) {
         long long offset = 0;  // src: GUESS (medium) byte offset into slot array
         u64 remaining = count;  // src: GUESS (medium) loop counter
         do {
-            long long slotArray = self->unk00;  // src: GUESS (medium) slot array base
+            long long slotArray = self->slotArray;  // src: GUESS (medium) slot array base
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // Each slot holds a CombatBehaviorTreeNodeObjectBase constructed in place.

@@ -18,7 +18,7 @@ namespace {
 // Struct_140dab860_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dab860_self {
     unsigned char _pad_0[0xB0];
-    long long unkB0;  // B0
+    long long nodeArray;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dab860_self) == 0xB8, "Struct_140dab860_self layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140dab860_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dab860_v5 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long nodeCount;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dab860_v5) == 0x10, "Struct_140dab860_v5 layout");
 }
@@ -42,11 +42,11 @@ extern "C" long long sub_140dab860(long long owner /* src: GUESS (medium) */, lo
     GASObject_ForEachChild_GC(owner, collector);
     GASFunctionRefBase_ForEachChild_GC_15850(owner + 0x80, collector);
     result = (Struct_140dab860_result*)GASFunctionRefBase_ForEachChild_GC_15850(owner + 0x98, collector);
-    Struct_140dab860_v5* nodeArray = (Struct_140dab860_v5*)self->unkB0;
+    Struct_140dab860_v5* nodeArray = (Struct_140dab860_v5*)self->nodeArray;
     if (nodeArray) {
-        unsigned long long nodeCount = nodeArray->unk08;
+        unsigned long long nodeCount = nodeArray->nodeCount;
         for (unsigned long long i = 0; i < nodeCount; ++i) {
-            result = (Struct_140dab860_result*)((long long*)(*(long long*)(self->unkB0)))[i];
+            result = (Struct_140dab860_result*)((long long*)(*(long long*)(self->nodeArray)))[i];
             if (result) {
                 unsigned* rc = &result->unk10;
                 --*rc;

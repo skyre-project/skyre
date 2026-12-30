@@ -73,7 +73,7 @@ namespace {
 struct Struct_1402102a0_entry {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402102a0_entry) == 0x18, "Struct_1402102a0_entry layout");
 }
@@ -170,10 +170,10 @@ LocalizedStringTable* BGSLocalizedStrings::GetOrCreateStringTable(clib::BSTScatt
     if (buckets) {
         // walk the bucket chain for an existing entry keyed by the name
         Struct_1402102a0_entry* entry = &((Struct_1402102a0_entry*)buckets)[(nameHash & (unsigned)(map->capacity - 1))];  // src: GUESS (medium)
-        if (entry->unk10) {
+        if (entry->next) {
             do {
                 if ((char*)entry->unk00 == *(char**)name) return (LocalizedStringTable*)entry->unk08;
-                entry = (Struct_1402102a0_entry*)entry->unk10;
+                entry = (Struct_1402102a0_entry*)entry->next;
             } while ((char*)entry != (char*)map->sentinel);
         }
     }

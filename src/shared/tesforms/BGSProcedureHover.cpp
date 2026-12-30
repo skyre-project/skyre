@@ -69,7 +69,7 @@ namespace {
 // Struct_140474aa0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140474aa0_holder {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* ref;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140474aa0_holder) == 0x18, "Struct_140474aa0_holder layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_140474d60_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140474d60_v9 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float offsetZ;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140474d60_v9) == 0x18, "Struct_140474d60_v9 layout");
@@ -250,7 +250,7 @@ namespace {
 // Struct_1404751f0_offsetNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404751f0_offsetNode {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float offsetZ;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404751f0_offsetNode) == 0x18, "Struct_1404751f0_offsetNode layout");
@@ -425,9 +425,9 @@ long long BGSProcedureHover::InitActorAnimPose(Struct_140474aa0* arContext /* na
         Struct_140474aa0_holder* holder = (Struct_140474aa0_holder*)arContext->execState;  // src: GUESS (low)
         // flag bits 0x1C0000 == 0xC0000 select mode 3, otherwise 2
         Actor_StartFlight((long long)obj, (obj->unkC8 & 0x1C0000) == 0xC0000 ? 3 : 2);
-        long long heldRef = (long long)holder->unk10;  // src: GUESS (medium)
+        long long heldRef = (long long)holder->ref;  // src: GUESS (medium)
         if (heldRef) {
-            holder->unk10 = 0;
+            holder->ref = 0;
             long refCount = _InterlockedExchangeAdd((volatile long*)(heldRef + 8), -1);  // src: GUESS (high)
             if (refCount == 1)
                 return (long long)((PolymorphicObject*)heldRef)->DeletingDtor(1);
@@ -559,7 +559,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS
     Struct_140474d60_v9* offsetInput = (Struct_140474d60_v9*)((long long (*)(char* a1, unsigned hoverContext, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 1u, ((Struct_140474d60_unk00*)hoverContext->unk00)->unk10);
     float offsetZ = 0.0f;
     if (offsetInput)
-        offsetZ = offsetInput->unk10;
+        offsetZ = offsetInput->offsetZ;
     pos.z = offsetZ + pos.z;
 
     bool inRange = false;
@@ -685,7 +685,7 @@ void BGSProcedureHover::ProcessLow(Struct_140474b30* args /* src: GUESS (low) */
     Struct_1404751f0_offsetNode* offsetNode = (Struct_1404751f0_offsetNode*)((char* (*)(void* a1, unsigned a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&((BGSProcedureBase*)this)->parameters, 1u, ((Struct_1404751f0_unk00*)args->unk00)->unk10);  // src: GUESS (low)
     float offsetZ = 0.0f;
     if (offsetNode) {
-        offsetZ = offsetNode->unk10;
+        offsetZ = offsetNode->offsetZ;
     }
     float newZ = offsetZ + vPos.z;
     vPos.z = newZ;

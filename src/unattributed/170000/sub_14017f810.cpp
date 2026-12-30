@@ -7,7 +7,7 @@ namespace {
 struct Struct_14017f810_arrayHdr {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14017f810_arrayHdr) == 0x18, "Struct_14017f810_arrayHdr layout");
@@ -16,16 +16,16 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" __int64* sub_14017f810(Struct_14017f810_arrayHdr* arrayHdr /* src: GUESS (medium) */, s64* outPtr /* src: GUESS (medium) */, s64* elemPtr /* src: GUESS (medium) */) {
     __int64 base = arrayHdr->unk00;  // src: GUESS (medium)
-    int count = arrayHdr->unk10;  // src: GUESS (medium)
+    int count = arrayHdr->count;  // src: GUESS (medium)
     __int64 idx = (*elemPtr - arrayHdr->unk00) >> 4;  // src: GUESS (medium)
     if (count == 1) {
         if (base) {
-            arrayHdr->unk10 = 0;
+            arrayHdr->count = 0;
             count = 0;
         }
     } else {
-        BSTArrayBase_MoveItems(&arrayHdr->unk10, (char*)base, idx, idx + 1, count - (int)idx - 1, 16);
-        count = --arrayHdr->unk10;
+        BSTArrayBase_MoveItems(&arrayHdr->count, (char*)base, idx, idx + 1, count - (int)idx - 1, 16);
+        count = --arrayHdr->count;
     }
     if (count)
         *outPtr = arrayHdr->unk00 + ((unsigned __int64)(unsigned int)idx << 4);

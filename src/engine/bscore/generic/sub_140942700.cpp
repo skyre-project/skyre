@@ -7,7 +7,7 @@ namespace {
 // Struct_140942700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140942700_self {
     char* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long size;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140942700_self) == 0x18, "Struct_140942700_self layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_140942700_element: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140942700_element {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int flags;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
 };
@@ -29,7 +29,7 @@ extern "C" long long ReleaseGFxValueArray(void* p, long long n);  // 140905220
 
 extern "C" unsigned long long sub_140942700(FxResponseArgsList* container /* src: GUESS (medium) */, Struct_140942700_element* element /* src: GUESS (medium) */) {
     Struct_140942700_self* self = (Struct_140942700_self*)&container->values;  // src: GUESS (medium)
-    unsigned long long oldSize = self->unk08;  // src: GUESS (medium)
+    unsigned long long oldSize = self->size;  // src: GUESS (medium)
     unsigned long long newSize = oldSize + 1;  // src: GUESS (high)
     unsigned long long newCap;  // src: GUESS (medium)
     if (newSize >= oldSize) {
@@ -46,12 +46,12 @@ extern "C" unsigned long long sub_140942700(FxResponseArgsList* container /* src
     BSTArrayBase_Resize_05c70(self, self, newCap);
 LABEL_7:
     char* data = self->unk00;  // src: GUESS (medium)
-    self->unk08 = newSize;
+    self->size = newSize;
     *(unsigned long long*)(data + 0x18 * (newSize - 1)) = 0;
     Struct_1405759c0* elem = (Struct_1405759c0*)(data + 0x18 * (newSize - 1));  // src: GUESS (medium)
-    elem->unk08 = element->unk08;
+    elem->unk08 = element->flags;
     elem->unk10 = element->unk10;
-    unsigned flags = element->unk08;  // src: GUESS (medium)
+    unsigned flags = element->flags;  // src: GUESS (medium)
     if (((flags >> 6) & 1) != 0) {
         // Flag 0x40: copy the first qword and run the init hook.
         elem->unk00 = (unsigned long long)element->unk00;

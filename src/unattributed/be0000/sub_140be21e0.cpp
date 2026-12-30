@@ -8,7 +8,7 @@ struct Opaque_140be21e0_ctx;
 namespace {
 // Struct_140be21e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be21e0_self {
-    void* unk00;  // 00
+    void* records;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -24,12 +24,12 @@ extern "C" unsigned int sub_140be21e0(Struct_140be21e0_self* self, Opaque_140be2
         unsigned int leftScan;  // src: GUESS (medium)
         unsigned int rightScan;  // src: GUESS (medium)
         do {
-            records = (unsigned long long*)self->unk00;
+            records = (unsigned long long*)self->records;
             leftScan = left;
             rightScan = hi;
             if (left < hi) {
                 for (;;) {
-                    records = (unsigned long long*)self->unk00;
+                    records = (unsigned long long*)self->records;
                     float pivot = *(float*)&records[left];  // src: GUESS (medium)
                     while (pivot < *(float*)&records[rightScan]) {
                         if (leftScan >= --rightScan)

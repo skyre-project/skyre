@@ -39,7 +39,7 @@ namespace {
 // Struct_1407a8b90_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407a8b90_refObj {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int count;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
     Struct_1407a8b90_unk20* unk20;      // 20
     long unk28;                         // 28
@@ -140,7 +140,7 @@ long long MovementPlannerAgentKeepOffset::SaveGame(PathingStreamSaveGame* target
     Struct_1407a8b90_refObj* refObj = (Struct_1407a8b90_refObj*)heldObj;  // src: GUESS (medium) object behind the handle
     unsigned count;  // src: GUESS (medium) count read at refObj+0x14
     if (refObj)
-        count = refObj->unk14;
+        count = refObj->count;
     else
         count = 0;
     ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(target))->DoWriteNumericID)(target, count);

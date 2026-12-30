@@ -57,7 +57,7 @@ struct Struct_140993880_cell {
     unsigned char _pad_45[0x4F];
     unsigned int unk94;  // 94
     unsigned char _pad_98[0x18];
-    void* unkB0;  // B0
+    void* table;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140993880_cell) == 0xB8, "Struct_140993880_cell layout");
 }
@@ -338,7 +338,7 @@ void LocalMapMenu::ResetMarkers() {
 
                 u64* curEntry = nullptr;
                 u64* endEntry = nullptr;
-                u64* table = (u64*)cell->unkB0;
+                u64* table = (u64*)cell->table;
                 if (table) {
                     endEntry = table + 2ULL * cell->unk94;
                     uint8_t found = 0;

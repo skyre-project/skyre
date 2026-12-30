@@ -15,7 +15,7 @@ namespace {
 // Struct_141125730_cmdPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141125730_cmdPtr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* resB;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141125730_cmdPtr) == 0x10, "Struct_141125730_cmdPtr layout");
 }
@@ -43,7 +43,7 @@ namespace {
 struct Struct_141125730_a2 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long filter;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141125730_a2) == 0x20, "Struct_141125730_a2 layout");
 }
@@ -111,7 +111,7 @@ extern "C" void sub_141125730(const uint32_t* xformData /* src: GUESS (low) */, 
     cfg[1] = xformData[15];
 
     input.dispatcher = pairSetup->unk00;
-    input.filter = pairSetup->unk18;
+    input.filter = pairSetup->filter;
     input.config = cfg;
     input.maxExtraPenetration = kFloat_1p192093em7;
     input.tolerance = f30;
@@ -132,7 +132,7 @@ extern "C" void sub_141125730(const uint32_t* xformData /* src: GUESS (low) */, 
         do {
             uint64_t* col1 = *(uint64_t**)((char*)cmdPtr - 0x18);
             uint64_t* col2 = *(uint64_t**)((char*)cmdPtr - 0x10);
-            uint32_t* resB = (uint32_t*)cmdPtr->unk08;
+            uint32_t* resB = (uint32_t*)cmdPtr->resB;
             Struct_141125730_shape1* shape1 = (Struct_141125730_shape1*)*col1;
             Struct_141125730_shape2* shape2 = (Struct_141125730_shape2*)*col2;
 
@@ -203,7 +203,7 @@ extern "C" void sub_141125730(const uint32_t* xformData /* src: GUESS (low) */, 
                 } while (qwords > 0);
             }
 
-            uint32_t* dstB = (uint32_t*)cmdPtr->unk08;
+            uint32_t* dstB = (uint32_t*)cmdPtr->resB;
             if (dstB) {
                 int countB = ((int*)cmdPtr)[5];
                 if (countB > 0) {

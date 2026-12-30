@@ -11,7 +11,7 @@ struct MarketplaceContent;
 namespace {
 // Struct_1415e3340_lastNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3340_lastNode {
-    long long unk00;  // 00
+    long long lastNode;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x11];
     char unk19;  // 19
     unsigned char _pad_1A[0x6];
@@ -32,7 +32,7 @@ namespace {
 // Struct_1415e3340_up: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3340_up {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
     unsigned char _pad_18[0x1];
     char unk19;  // 19
@@ -89,13 +89,13 @@ extern "C" void sub_1415e3340(Struct_1415e3340_lastNode* lastNode /* src: GUESS 
                 if (node != (long long*)up->unk10)
                     break;
                 node = (long long*)up;
-                up = (Struct_1415e3340_up*)up->unk08;
+                up = (Struct_1415e3340_up*)up->next;
             }
             node = (long long*)up;
         } else {
             // right child exists: descend to its leftmost node
             node = (long long*)right;
-            for (lastNode = (Struct_1415e3340_lastNode*)right->unk00; !lastNode->unk19; lastNode = (Struct_1415e3340_lastNode*)lastNode->unk00)
+            for (lastNode = (Struct_1415e3340_lastNode*)right->lastNode; !lastNode->unk19; lastNode = (Struct_1415e3340_lastNode*)lastNode->lastNode)
                 node = (long long*)lastNode;
         }
     }

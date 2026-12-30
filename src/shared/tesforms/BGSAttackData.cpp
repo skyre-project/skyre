@@ -46,7 +46,7 @@ namespace {
 struct Struct_140449f20_container {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    unsigned int unk08;  // 08
+    unsigned int count;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140449f20_container) == 0xC, "Struct_140449f20_container layout");
 }
@@ -155,7 +155,7 @@ bool BGSAttackData::GetAttackClipData(void* name /* src: GUESS (low) */, long lo
         return false;
 
     Struct_140449f20_container* container = (Struct_140449f20_container*)lookup.second;  // src: GUESS (medium) (object holding the entry array)
-    uint32_t count = container->unk08;  // src: GUESS (medium) (entry count)
+    uint32_t count = container->count;  // src: GUESS (medium) (entry count)
     uint32_t* entry;  // src: GUESS (medium) (selected 12-byte entry)
     if (count <= ((container->unk00 ^ 1u) & 1u)) {
         entry = (uint32_t*)GetNiPoint3_ZERO();

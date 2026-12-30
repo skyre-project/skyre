@@ -11,14 +11,14 @@ struct Struct_140a99b90_state {
     unsigned char _pad_C[0x20];
     int unk2C;  // 2C
     unsigned char _pad_30[0x14];
-    unsigned int unk44;  // 44
+    unsigned int wsize;  // 44  src: GUESS (low)
     unsigned char _pad_48[0x4];
     unsigned int unk4C;                 // 4C
     void* unk50;                        // 50
     unsigned char _pad_58[0x8];
-    void* unk60;                        // 60
+    void* prev;                        // 60  src: GUESS (low)
     void* unk68;                        // 68
-    unsigned int unk70;                 // 70
+    unsigned int hash;                 // 70  src: GUESS (low)
     unsigned int unk74;                 // 74
     unsigned char _pad_78[0x4];
     unsigned int unk7C;                 // 7C
@@ -40,10 +40,10 @@ static_assert(sizeof(Struct_140a99b90_state) == 0x1710, "Struct_140a99b90_state 
 namespace {
 // Struct_140a99b90_strm: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a99b90_strm {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* next;                        // 00  src: GUESS (medium)
+    unsigned int avail;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x1C];
-    void* unk28;  // 28
+    void* state;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x1C];
     unsigned int unk4C;  // 4C
 };
@@ -58,7 +58,7 @@ extern "C" int sub_140a99b90(Struct_140a99b90_strm* strm /* src: GUESS (medium) 
     unsigned avail = dictLength;  // src: GUESS (medium) (working copy of dictLength)
     char* next = dictionary;  // src: GUESS (medium) (write cursor into dictionary)
     if (!strm) return 0xFFFFFFFE;
-    Struct_140a99b90_state* state = (Struct_140a99b90_state*)strm->unk28;  // src: GUESS (medium) (internal state pointer)
+    Struct_140a99b90_state* state = (Struct_140a99b90_state*)strm->state;  // src: GUESS (medium) (internal state pointer)
     if (!state) return 0xFFFFFFFE;
     if (!dictionary) return 0xFFFFFFFE;
     int mode = state->unk2C;  // src: GUESS (medium) (mode field, checked against 1 and 2)
@@ -66,14 +66,14 @@ extern "C" int sub_140a99b90(Struct_140a99b90_strm* strm /* src: GUESS (medium) 
     if (state->unk9C) return 0xFFFFFFFE;
     if (mode == 1)
         strm->unk4C = adler32(strm->unk4C, dictionary, dictLength);
-    unsigned wsize = state->unk44;  // src: GUESS (medium) (window size)
+    unsigned wsize = state->wsize;  // src: GUESS (medium) (window size)
     state->unk2C = 0;
     if (avail >= wsize) {
         if (!mode) {
             unsigned n = state->unk74;
             ((uint16_t*)state->unk68)[n - 1] = 0;
             crt_memset(state->unk68, 0, 2ULL * (unsigned)(state->unk74 - 1));
-            wsize = state->unk44;
+            wsize = state->wsize;
             state->unk94 = 0;
             state->unk84 = 0;
             state->unk170C = 0;
@@ -82,10 +82,10 @@ extern "C" int sub_140a99b90(Struct_140a99b90_strm* strm /* src: GUESS (medium) 
         avail = wsize;
         next += skip;
     }
-    unsigned savedAvail = strm->unk08;  // src: GUESS (medium) (saved avail_in)
-    char* savedNext = (char*)strm->unk00;  // src: GUESS (medium) (saved next_in)
-    strm->unk08 = avail;
-    strm->unk00 = next;
+    unsigned savedAvail = strm->avail;  // src: GUESS (medium) (saved avail_in)
+    char* savedNext = (char*)strm->next;  // src: GUESS (medium) (saved next_in)
+    strm->avail = avail;
+    strm->next = next;
     deflate_fill_window(state);
     unsigned remaining;  // src: GUESS (low) (entries still to load)
     for (remaining = state->unk9C; remaining >= 3; remaining = state->unk9C) {
@@ -96,13 +96,13 @@ extern "C" int sub_140a99b90(Struct_140a99b90_strm* strm /* src: GUESS (medium) 
             uint16_t* head = (uint16_t*)state->unk68;  // src: GUESS (low) (hash head table)
             unsigned ch = (unsigned char)((unsigned char*)state->unk50)[srcIdx];  // src: GUESS (low) (input byte)
             srcIdx = srcIdx + 1;
-            uint16_t* prev = (uint16_t*)state->unk60;  // src: GUESS (low) (hash prev table)
+            uint16_t* prev = (uint16_t*)state->prev;  // src: GUESS (low) (hash prev table)
             unsigned hash = state->unk7C &  // src: GUESS (low)
-                            ((state->unk70 << state->unk80) ^ ch);  // src: GUESS (low) (rolling hash)
+                            ((state->hash << state->unk80) ^ ch);  // src: GUESS (low) (rolling hash)
             unsigned idx = pos & state->unk4C;  // src: GUESS (low) (masked window index)
-            state->unk70 = hash;
+            state->hash = hash;
             prev[idx] = head[hash];
-            ((uint16_t*)state->unk68)[state->unk70] = pos;
+            ((uint16_t*)state->unk68)[state->hash] = pos;
             pos++;
             --count;
         } while (count);
@@ -117,8 +117,8 @@ extern "C" int sub_140a99b90(Struct_140a99b90_strm* strm /* src: GUESS (medium) 
     state->unk170C = remaining;
     state->unkA0 = 2;
     state->unk88 = 2;
-    strm->unk00 = savedNext;
-    strm->unk08 = savedAvail;
+    strm->next = savedNext;
+    strm->avail = savedAvail;
     state->unk2C = mode;
     return 0;
 }

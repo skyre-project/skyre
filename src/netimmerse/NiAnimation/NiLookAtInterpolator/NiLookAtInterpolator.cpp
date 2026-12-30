@@ -47,7 +47,7 @@ namespace {
 struct Struct_140f80cf0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f80cf0_node) == 0x18, "Struct_140f80cf0_node layout");
 }
@@ -56,9 +56,9 @@ namespace {
 // Struct_140f7fcc0_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7fcc0_clone {
     unsigned char _pad_0[0x18];
-    short unk18;  // 18
+    short flags;  // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
-    long long unk20;                    // 20
+    long long pkLookAt;                    // 20  src: GUESS (medium)
     unsigned char unk28[0x8];           // 28
     int unk30;                          // 30
     int unk34;                          // 34
@@ -76,7 +76,7 @@ struct Struct_140f80170_other {
     unsigned char _pad_0[0x18];
     unsigned short unk18;  // 18
     unsigned char _pad_1A[0x6];
-    long long unk20;  // 20
+    long long otherLookAt;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     float unk30;                        // 30
     float unk34;                        // 34
@@ -98,7 +98,7 @@ struct Struct_140f80cf0_map {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long bucketHead;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f80cf0_map) == 0x30, "Struct_140f80cf0_map layout");
 }
@@ -254,15 +254,15 @@ NiObject* NiLookAtInterpolator::CreateClone(void* cloning /* src: GUESS (medium)
     NiInterpolator_CopyMembers((char*)this, (char*)clone, cloning);  // src: GUESS (low)
     // copy the flags, then re-apply the live bit 0 and bits 1-2 from the source
     short flagsCopy = this->flags;  // src: GUESS (medium)
-    clone->unk18 = flagsCopy;
+    clone->flags = flagsCopy;
     short newFlags;  // src: GUESS (medium)
     if ((*(unsigned char*)&this->flags & 1) != 0)
         newFlags = flagsCopy | 1;
     else
         newFlags = flagsCopy & 0xFFFE;
-    clone->unk18 = newFlags;
-    clone->unk18 = newFlags ^ (((short)this->flags ^ newFlags) & 6);
-    clone->unk20 = (long long)this->pkLookAt;
+    clone->flags = newFlags;
+    clone->flags = newFlags ^ (((short)this->flags ^ newFlags) & 6);
+    clone->pkLookAt = (long long)this->pkLookAt;
     BSFixedString_assign_b11e0((char**)&clone->unk28, (char**)g_EmptyFS);  // src: GUESS (low)
     clone->unk30 = (*(int*)&this->transformValueTranslate.x);
     clone->unk34 = (*(int*)&this->transformValueTranslate.y);
@@ -378,7 +378,7 @@ bool NiLookAtInterpolator::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     if (!baseEqual || this->flags != other->unk18)
         return 0;
     NiAVObject* selfLookAt = this->pkLookAt;  // src: GUESS (medium)
-    NiObject* otherLookAt = (NiObject*)other->unk20;  // src: GUESS (medium)
+    NiObject* otherLookAt = (NiObject*)other->otherLookAt;  // src: GUESS (medium)
     if (selfLookAt) {
         if (!otherLookAt || !selfLookAt->IsEqual(otherLookAt))
             return 0;
@@ -478,12 +478,12 @@ void NiLookAtInterpolator::ProcessClone(long long kCloning /* name src: FO4_PDB 
     this->NiObject::ProcessClone(kCloning);
     dest = 0;
     BSCRC32_CRC_8Bytes(&idx, (unsigned long long)this);
-    bucketHead = map->unk28;
+    bucketHead = map->bucketHead;
     if (bucketHead) {
         node = &((Struct_140f80cf0_node*)bucketHead)[(idx & (unsigned int)(map->unk0C - 1))];
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140f80cf0_node*)node->unk10;
+                node = (Struct_140f80cf0_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)map->unk18)
                     goto LABEL_7;
             }
@@ -494,10 +494,10 @@ LABEL_7:
     // second lookup keyed on this->pkLookAt
     key2 = (unsigned long long)this->pkLookAt;
     BSCRC32_CRC_8Bytes(&idx, key2);
-    bucketHead2 = map->unk28;
-    if (bucketHead2 && (node2 = &((Struct_140f80cf0_node*)bucketHead2)[(idx & (unsigned int)(map->unk0C - 1))], node2->unk10)) {
+    bucketHead2 = map->bucketHead;
+    if (bucketHead2 && (node2 = &((Struct_140f80cf0_node*)bucketHead2)[(idx & (unsigned int)(map->unk0C - 1))], node2->next)) {
         while (node2->unk00 != key2) {
-            node2 = (Struct_140f80cf0_node*)node2->unk10;
+            node2 = (Struct_140f80cf0_node*)node2->next;
             if ((unsigned long long*)node2 == (unsigned long long*)map->unk18)
                 goto LABEL_11;
         }

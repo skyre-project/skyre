@@ -16,7 +16,7 @@ namespace {
 // Struct_140597c20_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140597c20_args {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* refcnt;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140597c20_args) == 0x10, "Struct_140597c20_args layout");
 }
@@ -83,7 +83,7 @@ extern "C" void sub_140597c20(Struct_140597c20_args* args /* src: GUESS (low) */
     sub_1405979b0(&pair);
     BSPlatform_ContentId_dtor(&tmp);
 
-    volatile long* refcnt = (volatile long*)args->unk08;  // src: GUESS (medium)
+    volatile long* refcnt = (volatile long*)args->refcnt;  // src: GUESS (medium)
     if (refcnt) {
         if (_InterlockedExchangeAdd(refcnt + 2, -1) == 1) {
             void** vt = *(void***)refcnt;  // src: GUESS (low)

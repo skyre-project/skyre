@@ -12,7 +12,7 @@
 namespace {
 // Struct_1415e6ae0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e6ae0_node {
-    void* unk00;  // 00
+    void* innerPayload;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e6ae0_node) == 0x8, "Struct_1415e6ae0_node layout");
 }
@@ -22,10 +22,10 @@ namespace {
 struct Struct_1415e6ae0_child {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* itemPos;                        // 38  src: GUESS (low)
+    void* itemEnd;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
-    void* unk58;                        // 58
+    void* entryIt;                        // 58  src: GUESS (low)
     void* unk60;                        // 60
 };
 static_assert(sizeof(Struct_1415e6ae0_child) == 0x68, "Struct_1415e6ae0_child layout");
@@ -42,21 +42,21 @@ extern "C" void sub_1415e6ae0(UI_bottomBar* self) {
             void** childVtbl = (void**)child->unk00;  // src: GUESS (medium) child's vtable
             void* releaseFn = childVtbl[1];  // src: GUESS (medium) vtable slot 1, release for non-box children
             if ((void*)childVtbl == (void*)vtbl_141b5a398) {
-                char** entryIt = (char**)child->unk58;  // src: GUESS (medium) current entry node slot
+                char** entryIt = (char**)child->entryIt;  // src: GUESS (medium) current entry node slot
                 if (entryIt != (char**)child->unk60) {
                     do {
                         Struct_1415e6ae0_node* node = (Struct_1415e6ae0_node*)*entryIt;  // src: GUESS (medium) entry node
-                        char** payload = (char**)node->unk00;  // src: GUESS (medium) detached payload object
+                        char** payload = (char**)node->innerPayload;  // src: GUESS (medium) detached payload object
                         if (payload) {
                             void* detachFn = ((void**)child->unk00)[0x68 / 8];  // src: GUESS (medium) vtable slot 0x68
                             if (detachFn == (void*)RemovePointerFromArray_e7470) {
-                                char** itemEnd = (char**)child->unk40;  // src: GUESS (medium) end of item vector
-                                for (char** itemPos = (char**)child->unk38; itemPos != itemEnd; ++itemPos) {  // src: GUESS (medium) item vector cursor
+                                char** itemEnd = (char**)child->itemEnd;  // src: GUESS (medium) end of item vector
+                                for (char** itemPos = (char**)child->itemPos; itemPos != itemEnd; ++itemPos) {  // src: GUESS (medium) item vector cursor
                                     if ((char**)*itemPos == payload) {
                                         if (itemPos != itemEnd) {
                                             char** nextItem = itemPos + 1;  // src: GUESS (medium) next item after match
                                             memmove(itemPos, nextItem, (char*)itemEnd - (char*)nextItem);
-                                            *(long long*)&child->unk40 += -8;
+                                            *(long long*)&child->itemEnd += -8;
                                             (*(void (**)(void*, int))((char*)*payload + 0x48))(payload, 0);
                                         }
                                         break;
@@ -65,22 +65,22 @@ extern "C" void sub_1415e6ae0(UI_bottomBar* self) {
                             } else {
                                 ((void (*)(void*, void*))detachFn)(child, payload);
                             }
-                            entryIt = (char**)child->unk58;
+                            entryIt = (char**)child->entryIt;
                             node = (Struct_1415e6ae0_node*)*entryIt;
-                            char** innerPayload = (char**)node->unk00;  // src: GUESS (medium) payload re-read after detach
+                            char** innerPayload = (char**)node->innerPayload;  // src: GUESS (medium) payload re-read after detach
                             if (innerPayload) {
                                 ((PolymorphicObject*)innerPayload)->DeletingDtor(1);
-                                entryIt = (char**)child->unk58;
+                                entryIt = (char**)child->entryIt;
                                 node = (Struct_1415e6ae0_node*)*entryIt;
                             }
                         }
                         if (node) {
                             operator_delete_sized(node, 0x30);
-                            entryIt = (char**)child->unk58;
+                            entryIt = (char**)child->entryIt;
                         }
                         memmove(entryIt, entryIt + 1, (char*)child->unk60 - (char*)(entryIt + 1));
                         *(long long*)&child->unk60 += -8;
-                        entryIt = (char**)child->unk58;
+                        entryIt = (char**)child->entryIt;
                     } while (entryIt != (char**)child->unk60);
                 }
             } else {

@@ -29,7 +29,7 @@ namespace {
 // Struct_1405f7ea0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f7ea0_pair {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* refObjToRelease;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f7ea0_pair) == 0x10, "Struct_1405f7ea0_pair layout");
 }
@@ -46,10 +46,10 @@ extern "C" void sub_1405f7ea0(Struct_1405f7ea0_self* self /* src: GUESS (low) */
         void* p[2];
     } pairCopy;  // src: GUESS (medium) local copy of the pair
     pairCopy.x = _mm_setzero_si128();
-    Opaque_1405f7ea0_refObj* refObj = (Opaque_1405f7ea0_refObj*)pair->unk08;  // src: GUESS (medium) refcounted object
+    Opaque_1405f7ea0_refObj* refObj = (Opaque_1405f7ea0_refObj*)pair->refObjToRelease;  // src: GUESS (medium) refcounted object
     if (refObj) {
         _InterlockedIncrement((volatile long*)((Struct_1405f7ea0_refObj*)refObj)->unk08);  // AddRef
-        refObj = (Opaque_1405f7ea0_refObj*)pair->unk08;
+        refObj = (Opaque_1405f7ea0_refObj*)pair->refObjToRelease;
         lock = lockCopy;
     }
     pairCopy.p[0] = pair->unk00;
@@ -57,7 +57,7 @@ extern "C" void sub_1405f7ea0(Struct_1405f7ea0_self* self /* src: GUESS (low) */
     sub_1405fce10(&pairCopy, self);
     if (lock)
         LeaveCriticalSection(lock);
-    NiRefObject* refObjToRelease = (NiRefObject*)pair->unk08;  // src: GUESS (medium) Release target
+    NiRefObject* refObjToRelease = (NiRefObject*)pair->refObjToRelease;  // src: GUESS (medium) Release target
     if (refObjToRelease && _InterlockedExchangeAdd((volatile long*)&refObjToRelease->_refCount, -1) == 1) {
         ((void (*)(void*))(*(NiRefObject_vtbl**)refObjToRelease)->__vecDelDtor)(refObjToRelease);
         if (_InterlockedExchangeAdd((volatile long*)&refObjToRelease->unk0C, -1) == 1)

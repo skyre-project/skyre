@@ -25,8 +25,8 @@ namespace {
 struct Struct_14118c9f0_p {
     unsigned char _pad_0[0x38];
     unsigned char unk38[0x30];          // 38  src: SHAPE (embedded object: address only)
-    Struct_14118c9f0_p_unk68* unk68;    // 68
-    void* unk70;                        // 70
+    Struct_14118c9f0_p_unk68* renderer;    // 68  src: GUESS (low)
+    void* textureRef;                        // 70  src: GUESS (low)
     void* unk78;                        // 78
 };
 static_assert(sizeof(Struct_14118c9f0_p) == 0x80, "Struct_14118c9f0_p layout");
@@ -37,13 +37,13 @@ extern "C" void GTexture_CallHandlers_a45a0(void* self, unsigned int flag);  // 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_14118c9f0(Struct_14118c9f0_p* self, void** textureRef /* src: GUESS (low) */) {
     Struct_14118c9f0_p* p = self;
-    Struct_14118c9f0_v2* renderer = (Struct_14118c9f0_v2*)p->unk68;
+    Struct_14118c9f0_v2* renderer = (Struct_14118c9f0_v2*)p->renderer;
     if (!renderer || !renderer->unk490)
         return 0;
-    void* o1 = p->unk70;
+    void* o1 = p->textureRef;
     if (o1) {
         (*(void (**)(void*))(*(char**)o1 + 0x10))(o1);
-        p->unk70 = 0;
+        p->textureRef = 0;
     }
     void* o2 = p->unk78;
     if (o2) {
@@ -51,16 +51,16 @@ extern "C" char sub_14118c9f0(Struct_14118c9f0_p* self, void** textureRef /* src
         p->unk78 = 0;
     }
     if (textureRef) {
-        p->unk70 = textureRef;
+        p->textureRef = textureRef;
         (*(void (**)(void*))((char*)*textureRef + 8))(textureRef);
         (*(void (**)(void*, void*))((char*)*textureRef + 0x50))(textureRef, &p->unk38);
-        void* mgr = p->unk68->unk490;
+        void* mgr = p->renderer->unk490;
         unsigned int r = (*(unsigned int (**)(void*, void*, unsigned int, void*))(*(char**)mgr + 0x38))(
-            mgr, p->unk70, 0, &p->unk78);
+            mgr, p->textureRef, 0, &p->unk78);
         if (r) {
-            void* o3 = p->unk70;
+            void* o3 = p->textureRef;
             (*(void (**)(void*))(*(char**)o3 + 0x10))(o3);
-            p->unk70 = 0;
+            p->textureRef = 0;
             return 0;
         }
     }

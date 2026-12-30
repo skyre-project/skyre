@@ -24,7 +24,7 @@ namespace {
 // Struct_1406041b0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406041b0_entry {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short lenField;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406041b0_entry) == 0xA, "Struct_1406041b0_entry layout");
 }
@@ -61,7 +61,7 @@ extern "C" void* sub_1406041b0(Opaque_1406041b0_self* self /* src: GUESS (medium
         Struct_1406041b0_entry* entry = (Struct_1406041b0_entry*)g_InitCreationClubContentTable_data_2;  // src: GUESS (medium) current 0x98-byte table entry
         for (;;) {
             unsigned long long len;  // src: GUESS (medium) length of entry name
-            unsigned short lenField = entry->unk08;  // src: GUESS (medium) 0xFFFF means strlen
+            unsigned short lenField = entry->lenField;  // src: GUESS (medium) 0xFFFF means strlen
             if (lenField == 0xFFFF) {
                 len = -1;
                 do

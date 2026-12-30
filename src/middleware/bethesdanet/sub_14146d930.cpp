@@ -32,7 +32,7 @@ namespace {
 // Struct_14146d930_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14146d930_a1 {
     unsigned char _pad_0[0x180];
-    long long unk180;  // 180
+    long long opid;  // 180  src: GUESS (low)
     unsigned char _pad_188[0x209A];
     unsigned char unk2222[0x6];         // 2222  src: SHAPE (embedded object: address only)
     unsigned char unk2228[0x58];        // 2228  src: SHAPE (embedded object: address only)
@@ -123,12 +123,12 @@ extern "C" void* sub_14146d930(Struct_14146d930_a1* self /* src: GUESS (medium) 
                 if (socketPtr) {
                     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
                         if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-                            long long opid = self->unk180;
+                            long long opid = self->opid;
                             const char* kind = WebSocketFrame_OpcodeToString(opcode);
                             bnet_Log_BDK_Network_f8170(0, str_WebSocketStartingWritingBytes, kind, view->n, opid);
                         }
                         if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                            long long opid = self->unk180;
+                            long long opid = self->opid;
                             const char* kind = WebSocketFrame_OpcodeToString(opcode);
                             bnet_ReportLog_bdk_network_f81e0(0, str_WebSocketStartingWritingBytes, kind, view->n, opid);
                         }

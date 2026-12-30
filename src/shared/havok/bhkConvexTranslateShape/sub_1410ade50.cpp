@@ -10,7 +10,7 @@ namespace {
 // Struct_1410ade50_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ade50_holder {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* refCountObj;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
     void* unk30;  // 30
 };
@@ -40,7 +40,7 @@ extern "C" unsigned int sub_1410ade50(bhkConvexTranslateShape* self /* src: GUES
     if (holder) {
         holder = (Struct_1410ade50_holder*)holder->unk30;
         if (holder) {
-            NiRefObject* refCountObj = (NiRefObject*)holder->unk10;  // src: GUESS (low)
+            NiRefObject* refCountObj = (NiRefObject*)holder->refCountObj;  // src: GUESS (low)
             if (refCountObj) {
                 // Last reference: run the object's release slot.
                 if (_InterlockedExchangeAdd((volatile long*)&refCountObj->_refCount, -1) == 1)

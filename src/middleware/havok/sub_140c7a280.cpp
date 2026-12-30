@@ -34,7 +34,7 @@ namespace {
 // Struct_140c7a280_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7a280_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7a280_a3) == 0x14, "Struct_140c7a280_a3 layout");
 }
@@ -46,7 +46,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned int);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c7a280(void* bodyA /* src: GUESS (medium) */, void* bodyB /* src: GUESS (medium) */, Struct_140c7a280_a3* input /* src: GUESS (medium) */, void* mgr /* src: GUESS (medium) */) {
-    float tolerance = input->unk10;
+    float tolerance = input->tolerance;
     if (tolerance >= ((Struct_140c7a280_a1*)(*(char**)bodyA))->unk3C * 1.999f || tolerance >= ((Struct_140c7a280_a2*)(*(char**)bodyB))->unk3C * 1.999f) {
         return hkpGskfAgent_createGskfAgent(bodyA, bodyB, input, mgr);
     }

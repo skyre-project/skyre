@@ -23,7 +23,7 @@ namespace {
 // Struct_14023bcd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14023bcd0_node {
     Struct_14023bcd0_node_unk00* unk00;  // 00
-    void* unk08;                         // 08
+    void* next;                         // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023bcd0_node) == 0x10, "Struct_14023bcd0_node layout");
 }
@@ -36,7 +36,7 @@ extern "C" void* sub_14023bcd0(Struct_14023bcd0_listHead* listHead /* src: GUESS
                 if (node->unk00 && *(long long*)node->unk00 == key)
                     searching = 0;
                 else
-                    node = (Struct_14023bcd0_node*)node->unk08;
+                    node = (Struct_14023bcd0_node*)node->next;
                 if (!node)
                     return node;  // src: GUESS (low)
             }

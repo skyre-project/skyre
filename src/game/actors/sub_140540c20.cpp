@@ -29,7 +29,7 @@ struct Struct_140540c20_entry {
     long long unk00;                    // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140540c20_entry) == 0x18, "Struct_140540c20_entry layout");
 }
@@ -69,7 +69,7 @@ struct Struct_140540c20_slot {
     long long unk00;                    // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* nextEntry;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140540c20_slot) == 0x18, "Struct_140540c20_slot layout");
 }
@@ -93,7 +93,7 @@ extern "C" char sub_140540c20(clib::BSTScatterTableBody* tbl /* src: GUESS (medi
                         entry->unk08 = *val;
                         return 1;
                     }
-                    entry = (Struct_140540c20_entry*)entry->unk10;
+                    entry = (Struct_140540c20_entry*)entry->next;
                 } while ((char*)entry != (char*)tbl->sentinel);
                 unsigned freeCnt = tbl->free;  // src: GUESS (medium) (number of free slots)
                 if (freeCnt) {
@@ -115,13 +115,13 @@ extern "C" char sub_140540c20(clib::BSTScatterTableBody* tbl /* src: GUESS (medi
                         char* nextEntry = home->unk10;  // src: GUESS (medium) (chain link to preserve)
                         BSFixedString_ctor_b1040(slot, key);
                         slot->unk08 = *val;
-                        slot->unk10 = nextEntry;
+                        slot->nextEntry = nextEntry;
                         home->unk10 = (char*)slot;
                     } else {
                         for (Struct_140540c20_it* it = (Struct_140540c20_it*)mainBucket->unk10; (char*)it != (char*)home; it = (Struct_140540c20_it*)it->unk10) mainBucket = (Struct_140540c20_mainBucket*)it;  // src: GUESS (low) (walks the foreign chain to its predecessor)
                         slot->unk00 = home->unk00;
                         *(long long*)&slot->unk08 = *(long long*)&home->unk08;
-                        slot->unk10 = home->unk10;
+                        slot->nextEntry = home->unk10;
                         mainBucket->unk10 = (char*)slot;
                         char* sentinel = (char*)tbl->sentinel;  // src: GUESS (medium) (end-of-chain sentinel)
                         BSFixedString_ctor_b1040(home, key);

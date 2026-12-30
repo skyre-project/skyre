@@ -37,7 +37,7 @@ struct Struct_1402cf9d0_self {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* table;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cf9d0_self) == 0x28, "Struct_1402cf9d0_self layout");
 }
@@ -52,7 +52,7 @@ extern "C" int sub_1402cf9d0(Struct_1402cf9d0_self* self, unsigned*** pctx /* sr
     long long* entry = nullptr;  // src: GUESS (medium)
     unsigned long long tableEnd = 0;  // src: GUESS (medium)
     long long* last;  // src: GUESS (medium)
-    long long* table = (long long*)self->unk20;  // src: GUESS (medium)
+    long long* table = (long long*)self->table;  // src: GUESS (medium)
     if (table) {
         tableEnd = (unsigned long long)&((Struct_1402cf9d0_table_el*)table)[(unsigned long long)self->unk04];
         entry = table;

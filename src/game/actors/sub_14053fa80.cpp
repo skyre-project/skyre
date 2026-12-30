@@ -30,7 +30,7 @@ namespace {
 struct Struct_14053fa80_node {
     long long unk00;                    // 00
     Struct_14053fa80_entry* unk08;      // 08
-    Struct_14053fa80_node* unk10;       // 10
+    Struct_14053fa80_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053fa80_node) == 0x18, "Struct_14053fa80_node layout");
 }
@@ -44,7 +44,7 @@ struct Struct_14053fa80_indexObj {
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
     Struct_14053fa80_node* unk30;       // 30
-    long long unk38;                    // 38
+    long long slotBase;                    // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
     unsigned int unk48;  // 48
     unsigned char _pad_4C[0x4];
@@ -82,20 +82,20 @@ extern "C" unsigned long long sub_14053fa80(AnimationClipDataSingleton* self, vo
         BSCRC32_CRC_8Bytes(hash, *key);
         if (indexObj->unk30 != nullptr) {
             Struct_14053fa80_node* node = &indexObj->unk30[(unsigned long long)(indexObj->unk14 - 1u & hash[0])];  // src: GUESS (medium) bucket chain node
-            if (node->unk10 != 0) {
+            if (node->next != 0) {
                 do {
                     if (node->unk00 == *key) {
                         Struct_14053fa80_entry* entry = node->unk08;  // src: GUESS (medium) stored entry pointer
                         short slot;  // src: GUESS (medium) slot index, must be non-negative and in range
                         if (entry != 0 && (slot = entry->unk04, -1 < slot) && (unsigned)(int)slot < indexObj->unk48) {
                             found = 1;
-                            long long slotBase = indexObj->unk38;  // src: GUESS (medium) element array base
+                            long long slotBase = indexObj->slotBase;  // src: GUESS (medium) element array base
                             out->unk00 = (long long)entry;
                             out->unk08 = slotBase + (unsigned long long)(unsigned)(int)slot * 0x28;
                         }
                         break;
                     }
-                    node = node->unk10;
+                    node = node->next;
                 } while ((long long*)node != (long long*)indexObj->unk20);
             }
         }

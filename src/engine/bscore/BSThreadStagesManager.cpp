@@ -46,7 +46,7 @@ namespace {
 // Struct_140ec1d30_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec1d30_tlsBlock {
     unsigned char _pad_0[0x880];
-    unsigned int unk880;  // 880
+    unsigned int threadSlot;  // 880  src: GUESS (low)
     unsigned char _pad_884[0x4];
 };
 static_assert(sizeof(Struct_140ec1d30_tlsBlock) == 0x888, "Struct_140ec1d30_tlsBlock layout");
@@ -115,7 +115,7 @@ int BSThreadStagesManager::SetThreadStage(unsigned idx /* src: GUESS (high) */) 
     SKD_FN(140ec1d30);
     u64 eventIndex = idx;  // src: GUESS (medium) widened copy of idx
     Struct_140ec1d30_tlsBlock* tlsBlock = (Struct_140ec1d30_tlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (medium) module TLS block
-    unsigned threadSlot = tlsBlock->unk880;  // src: GUESS (medium) per-thread slot number
+    unsigned threadSlot = tlsBlock->threadSlot;  // src: GUESS (medium) per-thread slot number
     int fallbackRet = (int)(long long)BSTSingletonSDMBase_QInstancePtr_pinstanceS_2;  // src: GUESS (low) returned when no table entry
     void*** eventTable = ((void****)(((Struct_140ec1d30_DAT_143220a98*)BSTSingletonSDMBase_QInstancePtr_pinstanceS_2)->unk08))[(unsigned long long)threadSlot];  // src: GUESS (medium) event array for this slot
     if (eventTable) return SetEvent((*(void***)eventTable)[eventIndex]);

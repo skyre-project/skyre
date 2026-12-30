@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_141335ae0_arr2) == 0xC, "Struct_141335ae0_arr2 layou
 namespace {
 // Struct_141335ae0_opt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141335ae0_opt {
-    unsigned long long unk00;           // 00
+    unsigned long long opt;           // 00  src: GUESS (low)
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
 };
@@ -60,7 +60,7 @@ struct Struct_141335ae0_a3 {
     unsigned long long unk360;          // 360
     unsigned long long unk368;          // 368
     unsigned char _pad_370[0x8];
-    unsigned long long unk378;  // 378
+    unsigned long long req;  // 378  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141335ae0_a3) == 0x380, "Struct_141335ae0_a3 layout");
 }
@@ -173,11 +173,11 @@ extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_1
     if (opt->unk08) {
         *(uint64_t*)bnet_Optional_Get_Checked(opt) = optCopy;
     } else {
-        opt->unk00 = optCopy;
+        opt->opt = optCopy;
         opt->unk08 = 1;
     }
 
-    uint64_t req = config->unk378;
+    uint64_t req = config->req;
     if (req > (uint64_t)kInt32_100) {
         {
             IAllocatorFunctor func;
@@ -190,9 +190,9 @@ extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_1
         const char** end;
         if (cur == (const char**)config->unk368) {
             cur = (const char**)((uint64_t*)config + 0x70);
-            end = cur + config->unk378;
+            end = cur + config->req;
         } else {
-            end = cur + config->unk378;
+            end = cur + config->req;
         }
 
         if (cur != end) {

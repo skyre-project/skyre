@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14148c320_recs) == 0x14, "Struct_14148c320_recs layo
 namespace {
 // Struct_14148c320_namePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148c320_namePtr {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148c320_namePtr) == 0x8, "Struct_14148c320_namePtr layout");
 }
@@ -53,7 +53,7 @@ extern "C" __int64 sub_14148c320(char* recs /* src: GUESS (medium) record block 
         do {
             void* strHolder;  // src: GUESS (medium) temp for name string
             Struct_14148c320_namePtr* namePtr = (Struct_14148c320_namePtr*)BSFixedString_ctor_b1040(&strHolder, rec - 8);  // src: GUESS (medium) name pointer
-            char* name = (char*)namePtr->unk00;  // src: GUESS (medium) encoded name
+            char* name = (char*)namePtr->name;  // src: GUESS (medium) encoded name
             size_t len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium) strlen counter
             do {
                 ++len;

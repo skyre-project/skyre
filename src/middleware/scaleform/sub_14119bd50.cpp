@@ -55,7 +55,7 @@ struct Struct_14119bd50_bg {
     unsigned short unk02;               // 02
     unsigned short unk04;               // 04
     unsigned short unk06;               // 06
-    char unk08;                         // 08
+    char row;                         // 08  src: GUESS (low)
     unsigned char unk09[0x7];           // 09  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14119bd50_bg) == 0x10, "Struct_14119bd50_bg layout");
@@ -106,7 +106,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                             if ((U16)(*row >> (sh & 0x1f) & 1) == (U16)tv->unk08) {
                                 B v = (B)(0x7f7f >> (7 - sh & 0x1f)) & *row;
                                 *row = v;
-                                *row = bg->unk08 << (sh & 0x1f) | v;
+                                *row = bg->row << (sh & 0x1f) | v;
                             }
                             if (bit == 0) {
                                 bit = 7;
@@ -126,7 +126,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                                 if ((U16)(*row >> (sh & 0x1f) & 3) == (U16)tv->unk08) {
                                     B v = (B)(0x3f3f >> (6 - sh & 0x1f)) & *row;
                                     *row = v;
-                                    *row = bg->unk08 << (sh & 0x1f) | v;
+                                    *row = bg->row << (sh & 0x1f) | v;
                                 }
                                 if (bit == 0) {
                                     bit = 6;
@@ -147,7 +147,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                                 if ((U16)px == (U16)tv->unk08) {
                                     cur = (B)(0x3f3f >> (6 - sh & 0x1f)) & cur;
                                     *row = cur;
-                                    *row = bg->unk08 << (sh & 0x1f) | cur;
+                                    *row = bg->row << (sh & 0x1f) | cur;
                                 } else {
                                     *row = (B)(0x3f3f >> (6 - sh & 0x1f)) & cur |
                                            (*(B*)(((long long)(int)((((unsigned)px * 4 | (unsigned)px) << 2 | (unsigned)px) << 2) |
@@ -174,7 +174,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                                 if ((U16)(*row >> (sh & 0x1f) & 0xf) == (U16)tv->unk08) {
                                     B v = (B)(0xf0f >> (4 - sh & 0x1f)) & *row;
                                     *row = v;
-                                    *row = bg->unk08 << (sh & 0x1f) | v;
+                                    *row = bg->row << (sh & 0x1f) | v;
                                 }
                                 if (bit == 0) {
                                     bit = 4;
@@ -195,7 +195,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                                 if ((U16)px == (U16)tv->unk08) {
                                     cur = (B)(0xf0f >> (4 - sh & 0x1f)) & cur;
                                     *row = cur;
-                                    *row = bg->unk08 << (sh & 0x1f) | cur;
+                                    *row = bg->row << (sh & 0x1f) | cur;
                                 } else {
                                     *row = (B)(0xf0f >> (4 - sh & 0x1f)) & cur |
                                            (*(B*)(((long long)(int)((unsigned)px << 4) | (unsigned long long)px) + gt) >> 4)
@@ -215,7 +215,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                     if (gt == 0) {
                         if (width != 0) {
                             do {
-                                if ((U16)*row == (U16)tv->unk08) *row = bg->unk08;
+                                if ((U16)*row == (U16)tv->unk08) *row = bg->row;
                                 row = row + 1;
                                 n = n - 1;
                             } while (n != 0);
@@ -223,7 +223,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                     } else if (width != 0) {
                         do {
                             if ((U16)*row == (U16)tv->unk08)
-                                *row = bg->unk08;
+                                *row = bg->row;
                             else
                                 *row = *(B*)((unsigned long long)*row + gt);
                             row = row + 1;
@@ -236,7 +236,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                             do {
                                 if ((U16)((U16)*row * 0x100 + (U16)row[1]) == tv->unk08) {
                                     *row = *(B*)&bg->unk09;
-                                    row[1] = bg->unk08;
+                                    row[1] = bg->row;
                                 }
                                 row = row + 2;
                                 n = n - 1;
@@ -246,7 +246,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                         do {
                             if ((U16)((U16)*row * 0x100 + (U16)row[1]) == tv->unk08) {
                                 *row = *(B*)&bg->unk09;
-                                row[1] = bg->unk08;
+                                row[1] = bg->row;
                             } else {
                                 U16 v = *(U16*)(*(long long*)(g16 + (unsigned long long)(row[1] >> (shift & 0x3f)) * 8) +
                                                 (unsigned long long)*row * 2);
@@ -347,7 +347,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                                 if (a == 0xff) {
                                     *dst = *row;
                                 } else if (a == 0) {
-                                    *dst = bg->unk08;
+                                    *dst = bg->row;
                                 } else {
                                     U16 v = (0xff - (U16)a) * bg1->unk08 + (U16)*row * (U16)a + 0x80;
                                     *dst = (unsigned)(v >> 8) + (unsigned)v >> 8;
@@ -368,7 +368,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                                     U16 v = (0xff - (U16)a) * bg1->unk08 + (U16)TB(gto, *row) * (U16)a + 0x80;
                                     *dst = TB(gfrom, (int)((unsigned)(v >> 8) + (unsigned)v) >> 8 & 0xff);
                                 } else {
-                                    *dst = bg->unk08;
+                                    *dst = bg->row;
                                 }
                                 row = row + 2;
                                 n = n - 1;
@@ -385,7 +385,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                                 *(U16*)row = *(U16*)(p + -3);
                             } else if (a == 0) {
                                 *row = *(B*)&bg->unk09;
-                                row[1] = bg->unk08;
+                                row[1] = bg->row;
                             } else {
                                 unsigned v = (0xffff - (unsigned)a) * (unsigned)(U16)bg1->unk08 + 0x8000 +
                                              (unsigned)(U16)((U16)p[-3] * 0x100 + (U16)p[-2]) * (unsigned)a;
@@ -416,7 +416,7 @@ extern "C" void sub_14119bd50(Struct_14119bd50_ri* ri, B* row, Struct_14119bd50_
                             *row = o >> 8;
                         } else {
                             *row = *(B*)&bg->unk09;
-                            row[1] = bg->unk08;
+                            row[1] = bg->row;
                         }
                         p = p + 4;
                         row = row + 2;

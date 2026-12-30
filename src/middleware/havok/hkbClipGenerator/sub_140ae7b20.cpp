@@ -96,7 +96,7 @@ namespace {
 // Struct_140ae7b20_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae7b20_curEnd {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -107,8 +107,8 @@ namespace {
 // Struct_140ae7b20_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae7b20_info {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* binding;                        // 10  src: GUESS (low)
+    void* trigBase;                        // 18  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
 };
@@ -231,7 +231,7 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
                 char** arr = (char**)bundle->unk10;
                 info = (Struct_140ae7b20_info*)arr[(int16_t)idx];
                 if (info) {
-                    binding = (hkaAnimationBinding*)info->unk10;
+                    binding = (hkaAnimationBinding*)info->binding;
                 }
             }
 
@@ -298,7 +298,7 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
                     if (numTriggers > 0) {
                         int64_t offset = 0;
                         do {
-                            char* trigBase = (char*)info->unk18;
+                            char* trigBase = (char*)info->trigBase;
                             float t = *(float*)(trigBase + offset) - self_->cropStartAmountLocalTime;
                             if (t >= 0.0f && t <= dur) {
                                 int64_t evId = ((Struct_140ae7b20_trigBase*)((char*)trigBase + offset))->unk08;
@@ -433,7 +433,7 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
     if ((char*)curEnd < (char*)tlsEnd->unk18) {
         curEnd->unk00 = str_Et;
         uint64_t tsc = __rdtsc();
-        curEnd->unk08 = tsc;
+        curEnd->tsc = tsc;
         tlsEnd->unk08 = &curEnd->unk10;
         return (void*)tsc;
     }

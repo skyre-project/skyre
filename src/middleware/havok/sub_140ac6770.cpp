@@ -17,7 +17,7 @@ namespace {
 // Struct_140ac6770_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac6770_v12 {
     Struct_140ac6770_v17* unk00;        // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140ac6770_v12) == 0x10, "Struct_140ac6770_v12 layout");
@@ -29,7 +29,7 @@ struct Struct_140ac6770_v17 {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* ptrIn;                        // 10  src: GUESS (low)
     long long unk18;                    // 18
 };
 static_assert(sizeof(Struct_140ac6770_v17) == 0x20, "Struct_140ac6770_v17 layout");
@@ -68,14 +68,14 @@ extern "C" char* sub_140ac6770(hkTrackerStringMapLayoutHandler* self, hkTrackerT
                 char* ptrIn = hkMemoryRouter_getEasyAllocStartAddress((char*)Value->heap, key);
                 if (hkTrackerSnapshot_findExactAllocation(snapshot, ptrIn)) {
                     __int64 textLength = hkString_strLen(key);
-                    if (object->unk08 == (object->unk0C & 0x3fffffff))
+                    if (object->index == (object->unk0C & 0x3fffffff))
                         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, 0x20);
-                    int idx = object->unk08;
+                    int idx = object->index;
                     Struct_140ac6770_v17* infoEntry = &object->unk00[idx];
-                    object->unk08 = idx + 1;
+                    object->index = idx + 1;
                     __int64 unk08 = (__int64)key + textLength - (__int64)ptrIn + 1;
                     infoEntry->unk08 = unk08;
-                    infoEntry->unk10 = ptrIn;
+                    infoEntry->ptrIn = ptrIn;
                     infoEntry->unk00 = typeCache->builtInTypes[4];
                     infoEntry->unk18 = unk08;
                 }

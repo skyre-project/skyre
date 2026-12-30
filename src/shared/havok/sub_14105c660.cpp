@@ -8,7 +8,7 @@ struct Struct_14105c660_container {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
     int unk20;                          // 20
-    int unk24;                          // 24
+    int count;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105c660_container) == 0x28, "Struct_14105c660_container layout");
 }
@@ -17,7 +17,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" long long sub_14105c660(Struct_14105c660_container* container /* src: GUESS (low) */) {
     try {
         container->unk20 = 0;
-        int count = container->unk24;  // src: GUESS (medium)
+        int count = container->count;  // src: GUESS (medium)
         long long ret;  // src: GUESS (medium)
         if (count >= 0) {
             void** vt = *(void***)hkContainerHeapAllocator_s_alloc;  // src: GUESS (medium)
@@ -26,7 +26,7 @@ extern "C" long long sub_14105c660(Struct_14105c660_container* container /* src:
                               (unsigned int)(count & 0x3fffffff) * 8u);
         }
         container->unk18 = 0;
-        container->unk24 = 0x80000000;
+        container->count = 0x80000000;
         return ret;  // src: GUESS (low)
     } catch (...) {
         throw;

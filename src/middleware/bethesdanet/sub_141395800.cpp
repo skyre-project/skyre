@@ -9,7 +9,7 @@ namespace {
 // Struct_141395800_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141395800_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* mgr;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x48];
     char* unk90;  // 90
     unsigned char _pad_98[0x8];
@@ -145,7 +145,7 @@ extern "C" void sub_141395800(Struct_141395800_a1* self /* src: GUESS (medium) *
         str = (char*)&self->unkB0;
     }
     const char* str_slot = str;
-    long long* mgr = (long long*)self->unk40;
+    long long* mgr = (long long*)self->mgr;
 
     char** it = kNotificationSystemNames;
     char** end = (char**)str_GSP;

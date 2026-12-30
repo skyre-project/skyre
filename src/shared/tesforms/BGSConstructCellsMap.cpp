@@ -43,7 +43,7 @@ struct Struct_1401f9210_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f9210_bucket) == 0x18, "Struct_1401f9210_bucket layout");
 }
@@ -101,7 +101,7 @@ struct Struct_1401f9440_nodeA {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* bucket;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f9440_nodeA) == 0x30, "Struct_1401f9440_nodeA layout");
 }
@@ -111,7 +111,7 @@ struct Struct_1401f9440_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f9440_entry) == 0x18, "Struct_1401f9440_entry layout");
 }
@@ -150,9 +150,9 @@ unsigned BGSConstructCellsMap::AddCellForm(TESForm* form /* src: GUESS (medium) 
     char* buckets = (char*)pairMap->entries;  // src: GUESS (low)
     Struct_1401f9210_bucket* bucket = 0;  // src: GUESS (low)
     if (buckets && (bucket = (Struct_1401f9210_bucket*)(buckets + 0x18 * ((unsigned long long)((unsigned)hashWide & (pairMap->capacity - 1)))),
-                    *(char**)&bucket->unk10)) {
+                    *(char**)&bucket->next)) {
         while (bucket->unk00 != formHash) {
-            bucket = (Struct_1401f9210_bucket*)bucket->unk10;
+            bucket = (Struct_1401f9210_bucket*)bucket->next;
             if ((char*)bucket == (char*)pairMap->sentinel)
                 goto L5;
         }
@@ -189,9 +189,9 @@ unsigned BGSConstructCellsMap::AddCellForm(TESForm* form /* src: GUESS (medium) 
     char* buckets2 = (char*)node1->unk28;  // src: GUESS (low)
     Struct_1401f9210_bucket* bucket2 = 0;  // src: GUESS (low)
     if (buckets2 && (bucket2 = (Struct_1401f9210_bucket*)(buckets2 + 0x18 * ((unsigned long long)((unsigned)hashWide & (node1->unk0C - 1)))),
-                     *(char**)&bucket2->unk10)) {
+                     *(char**)&bucket2->next)) {
         while (bucket2->unk00 != formKey) {
-            bucket2 = (Struct_1401f9210_bucket*)bucket2->unk10;
+            bucket2 = (Struct_1401f9210_bucket*)bucket2->next;
             if ((char*)bucket2 == (char*)node1->unk18)
                 goto L19;
         }
@@ -248,9 +248,9 @@ long long BGSConstructCellsMap::AddCellForm_1401f9440(TESWorldSpace* unused2 /* 
     table = (clib::BSTScatterTableBody*)((Struct_1401f9440_self*)self)->unk08;
     BSCRC32_CRC_4Bytes(&bucketIdx, idA);
     bucket = (char*)self->entries;
-    if (bucket && (entry = (Struct_1401f9440_entry*)(bucket + 0x18ULL * (bucketIdx & (unsigned)(self->capacity - 1))), *(char**)&entry->unk10)) {
+    if (bucket && (entry = (Struct_1401f9440_entry*)(bucket + 0x18ULL * (bucketIdx & (unsigned)(self->capacity - 1))), *(char**)&entry->next)) {
         while (entry->unk00 != idA) {
-            entry = (Struct_1401f9440_entry*)entry->unk10;
+            entry = (Struct_1401f9440_entry*)entry->next;
             if ((char*)entry == (char*)self->sentinel)
                 goto LABEL_5;
         }
@@ -277,10 +277,10 @@ long long BGSConstructCellsMap::AddCellForm_1401f9440(TESWorldSpace* unused2 /* 
     nodeATable = (clib::BSTScatterTableBody*)&nodeA->unk08;
     key = (unsigned)keyBLo | ((unsigned)(int)keyAHi << 16);
     BSCRC32_CRC_4Bytes(&bucketIdx, key);
-    bucket = (char*)nodeA->unk28;
-    if (bucket && (entry2 = (Struct_1401f9440_entry*)(bucket + 0x18ULL * (bucketIdx & (unsigned)(nodeA->unk0C - 1))), *(char**)&entry2->unk10)) {
+    bucket = (char*)nodeA->bucket;
+    if (bucket && (entry2 = (Struct_1401f9440_entry*)(bucket + 0x18ULL * (bucketIdx & (unsigned)(nodeA->unk0C - 1))), *(char**)&entry2->next)) {
         while (entry2->unk00 != key) {
-            entry2 = (Struct_1401f9440_entry*)entry2->unk10;
+            entry2 = (Struct_1401f9440_entry*)entry2->next;
             if ((char*)entry2 == (char*)nodeA->unk18)
                 goto LABEL_16;
         }

@@ -111,7 +111,7 @@ namespace {
 // Struct_140b03500_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b03500_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -212,12 +212,12 @@ void* hkbManualSelectorGenerator::Update_03500(void* contextPtr /* src: GUESS (m
 
     Struct_140b03500_result* result = (Struct_140b03500_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b03500_result* savedResult = result;
-    Struct_140b03500_v11* monitorEntry = (Struct_140b03500_v11*)result->unk08;
+    Struct_140b03500_v11* monitorEntry = (Struct_140b03500_v11*)result->monitorEntry;
     if ((unsigned long long)monitorEntry < result->unk18) {
         monitorEntry->unk00 = str_Et;
         unsigned long long t = __rdtsc();
         monitorEntry->unk08 = (unsigned int)t;
-        savedResult->unk08 = (unsigned long long)&monitorEntry->unk10;
+        savedResult->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return result;
 }

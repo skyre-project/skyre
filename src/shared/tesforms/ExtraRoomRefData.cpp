@@ -29,7 +29,7 @@ namespace {
 struct Struct_1401864f0_lhsNode {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401864f0_lhsNode) == 0x10, "Struct_1401864f0_lhsNode layout");
 }
@@ -52,7 +52,7 @@ namespace {
 struct Struct_1401864f0_rhsNode {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401864f0_rhsNode) == 0x10, "Struct_1401864f0_rhsNode layout");
 }
@@ -112,8 +112,8 @@ bool ExtraRoomRefData::IsNotEqual(BSExtraData* rhs /* src: GUESS (high) */) {
         return differs;  // src: GUESS (low)
     while (lhsNode && rhsNode) {
         bool nodeDiffers = lhsNode->unk00 != rhsNode->unk00;  // src: GUESS (medium)
-        lhsNode = (Struct_1401864f0_lhsNode*)lhsNode->unk08;
-        rhsNode = (Struct_1401864f0_rhsNode*)rhsNode->unk08;
+        lhsNode = (Struct_1401864f0_lhsNode*)lhsNode->next;
+        rhsNode = (Struct_1401864f0_rhsNode*)rhsNode->next;
         if (nodeDiffers)
             differs = true;
         if (differs)

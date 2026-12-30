@@ -19,7 +19,7 @@ namespace {
 // Struct_1414d6b60_selfRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d6b60_selfRecord {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int varType;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     long long unk30;  // 30
 };
@@ -68,11 +68,11 @@ long long BSScript__Internal__AutoPropGetFunction::Run(long long* ctx /* src: GU
     SKD_FN(1414d6b60);
     bool found = false;  // src: GUESS (medium) set once the property element is copied
     Struct_1414d6b60_selfRecord* selfRecord = (Struct_1414d6b60_selfRecord*)*(char**)&((Struct_14149e920*)(*ctx))->unk60;  // src: GUESS (medium) frame's this record
-    unsigned varType = selfRecord->unk28;  // src: GUESS (high) Variant type tag
+    unsigned varType = selfRecord->varType;  // src: GUESS (high) Variant type tag
     if (varType >= 0x10)
-        varType = (*(unsigned long long*)&selfRecord->unk28 & 1) ? 0xb : 1;
+        varType = (*(unsigned long long*)&selfRecord->varType & 1) ? 0xb : 1;
     if (varType == 1 && selfRecord->unk30 != 0) {
-        u64* propArray = (u64*)BSScript_Variable_AsObjectReference(&selfRecord->unk28);  // src: GUESS (medium)
+        u64* propArray = (u64*)BSScript_Variable_AsObjectReference(&selfRecord->varType);  // src: GUESS (medium)
         BSScript_Variable_Assign((unsigned long long*)&((Struct_14149e920*)(*ctx))->returnValue[0],
                                  (unsigned long long*)&((Struct_1414d6b60_propArray_el*)(*propArray))[(this->varIndex + 3ull)]);
         found = true;

@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140e55d40_v7) == 0x10, "Struct_140e55d40_v7 layout")
 namespace {
 // Struct_140e55d40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e55d40_a2 {
-    void* unk00;                        // 00
+    void* globalContext;                        // 00  src: GUESS (low)
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
 };
@@ -54,7 +54,7 @@ extern "C" unsigned long long GASObject_GetMemberRaw(long long objectInterface, 
 extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long prototypePart, long long self, long long strings, long long* name, void* result, char isBuiltinConstructor);  // 140d12b80
 
 extern "C" char sub_140e55d40(long long objectInterface /* src: GUESS (medium) */, Struct_140e55d40_a2* stringContext, long long* name, void* value) {
-    Struct_140e55d40_v12* unk00 = (Struct_140e55d40_v12*)stringContext->unk00;
+    Struct_140e55d40_v12* unk00 = (Struct_140e55d40_v12*)stringContext->globalContext;
     Struct_140e55d40_v7* object = (Struct_140e55d40_v7*)*name;
     bool matchesConstructor;
     if (stringContext->unk08 > 6) {
@@ -70,7 +70,7 @@ extern "C" char sub_140e55d40(long long objectInterface /* src: GUESS (medium) *
     if (matchesConstructor)
         goto L_match;
     {
-        Struct_140e55d40_v12* globalContext = (Struct_140e55d40_v12*)stringContext->unk00;
+        Struct_140e55d40_v12* globalContext = (Struct_140e55d40_v12*)stringContext->globalContext;
         bool matchesProto;
         if (stringContext->unk08 > 6) {
             matchesProto = (long long)globalContext->unk288 == (long long)object;

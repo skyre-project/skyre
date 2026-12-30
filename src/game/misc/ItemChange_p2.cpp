@@ -198,7 +198,7 @@ namespace {
 // Struct_14022a010_newHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022a010_newHead {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022a010_newHead) == 0x10, "Struct_14022a010_newHead layout");
 }
@@ -544,7 +544,7 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
     Struct_14022a010_newHead* newHead;  // src: GUESS (medium)
     ret = (Struct_14022a010_ret*)entry->unk00;
     if (!entry->unk00 || ret->unk1A != 0x34 || !ret->unk108) {
-        node = (Struct_14022a010_newHead*)entry->unk08;
+        node = (Struct_14022a010_newHead*)entry->next;
         if (node)
             goto LABEL_31;
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -552,11 +552,11 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
         node = (Struct_14022a010_newHead*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
         if (node) {
             node->unk00 = 0;
-            node->unk08 = 0;
+            node->next = 0;
         } else {
             node = 0;
         }
-        entry->unk08 = (long long)node;
+        entry->next = (long long)node;
         if (node) {
         LABEL_31:
             do {
@@ -565,7 +565,7 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
                     break;
                 if (!ExtraDataList_GetSoul((void*)item))
                     return ExtraDataList_SetSoul((void*)item, flags);
-                node = (Struct_14022a010_newHead*)node->unk08;
+                node = (Struct_14022a010_newHead*)node->next;
             } while (node);
         }
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -576,7 +576,7 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
         else
             handle = 0;
         ret = (Struct_14022a010_ret*)ExtraDataList_SetSoul((void*)handle, flags);  // src: GUESS (low)
-        head = (Struct_14022a010_newHead*)entry->unk08;
+        head = (Struct_14022a010_newHead*)entry->next;
         if (handle) {
             if (head->unk00) {
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -589,9 +589,9 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
                 } else {
                     newHead = 0;
                 }
-                ret = (Struct_14022a010_ret*)head->unk08;
-                newHead->unk08 = (long long)ret;
-                head->unk08 = (long long)newHead;
+                ret = (Struct_14022a010_ret*)head->next;
+                newHead->next = (long long)ret;
+                head->next = (long long)newHead;
             }
             head->unk00 = handle;
         }

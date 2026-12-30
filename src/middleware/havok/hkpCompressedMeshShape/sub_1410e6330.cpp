@@ -36,8 +36,8 @@ namespace {
 // Struct_1410e6330_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e6330_a2 {
     unsigned char _pad_0[0x54];
-    unsigned short unk54;               // 54
-    unsigned short unk56;               // 56
+    unsigned short pIndex;               // 54  src: GUESS (low)
+    unsigned short tIndex;               // 56  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410e6330_a2) == 0x58, "Struct_1410e6330_a2 layout");
 }
@@ -63,7 +63,7 @@ struct Transform3x4 {
 }
 
 extern "C" void sub_1410e6330(Struct_1410e6330_a1* shape /* src: GUESS (medium) */, Struct_1410e6330_a2* chunk /* src: GUESS (low) */, __m128* outAabb /* src: GUESS (medium) */) {
-    uint16_t tIdx = chunk->unk56;
+    uint16_t tIdx = chunk->tIndex;
     Transform3x4 xf;
     xf.row0 = _mm_setzero_ps();
     xf.row2 = kVec4_1;
@@ -78,7 +78,7 @@ extern "C" void sub_1410e6330(Struct_1410e6330_a1* shape /* src: GUESS (medium) 
         xf.row2 = r2;
     }
 
-    uint16_t pIdx = chunk->unk54;
+    uint16_t pIdx = chunk->pIndex;
     TempArray arr;
     arr.data = nullptr;
     arr.size = 0;

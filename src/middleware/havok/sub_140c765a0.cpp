@@ -35,7 +35,7 @@ struct Struct_140c765a0_a1 {
     unsigned char unk50[0x18];          // 50  src: SHAPE (embedded object: address only)
     Struct_140c765a0_a1_unk68* unk68;   // 68
     int unk70;                          // 70
-    int unk74;                          // 74
+    int capacity;                          // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c765a0_a1) == 0x78, "Struct_140c765a0_a1 layout");
 }
@@ -61,12 +61,12 @@ extern "C" long long sub_140c765a0(Struct_140c765a0_a1* blob /* src: GUESS (low)
             --n;
         } while (n >= 0);
     }
-    int cap = blob->unk74;
+    int cap = blob->capacity;
     blob->unk70 = 0;
     if (cap >= 0)
         mm_free(blob->unk68, 0x48u * ((unsigned int)cap & 0x3FFFFFFFu));
     blob->unk68 = 0;
-    blob->unk74 = 0x80000000;
+    blob->capacity = 0x80000000;
     hkCachedHashMap_dtor_b55b0((char*)&blob->unk50);
     hkPlatformObjectWriter_dtor_ba110((char*)&blob->unk30);
     int c2 = blob->unk24;

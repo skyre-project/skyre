@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1409c88f0_a1) == 0x18, "Struct_1409c88f0_a1 layout")
 namespace {
 // Struct_1409c88f0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c88f0_dst {
-    unsigned int unk00;  // 00
+    unsigned int elemId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -271,7 +271,7 @@ extern "C" bool sub_1409c88f0(Struct_1409c88f0_a1* owner /* src: GUESS (medium) 
             idx = BSTArrayBase_AddUninitialized(&ptr.p->arrBase.size, &func.f, heap->cap, 0x10);
         }
         Struct_1409c88f0_dst* dst = &((Struct_1409c88f0_dst*)heap->data)[(uint64_t)idx];
-        dst->unk00 = elemId;
+        dst->elemId = elemId;
         dst->unk08 = object;
         if (object) {
             _InterlockedIncrement(&object->refCount);

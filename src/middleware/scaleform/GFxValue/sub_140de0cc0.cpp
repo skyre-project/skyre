@@ -59,7 +59,7 @@ struct Struct_140de0cc0_obj {
     float unk78;                        // 78
     unsigned int unk7C;                 // 7C
     unsigned char _pad_80[0x8];
-    unsigned int unk88;  // 88
+    unsigned int col;  // 88  src: GUESS (low)
     unsigned char _pad_8C[0x4];
     float unk90;  // 90
     unsigned char _pad_94[0x4];
@@ -151,7 +151,7 @@ extern "C" void sub_140de0cc0(GASFnCall* fnCall /* src: GUESS (low) */) {
     obj->unk6A = 0;
     UpdatePolar((char*)obj);
 
-    obj->unk88 = 0xFF0000u;
+    obj->col = 0xFF0000u;
     obj->unk70 &= 0xFFFFFAFFu;
     obj->unk68 &= 0x9Fu;
     ((Struct_140de0cc0_obj_2*)obj)->unk8B = 0xFFu;
@@ -163,7 +163,7 @@ extern "C" void sub_140de0cc0(GASFnCall* fnCall /* src: GUESS (low) */) {
         char* colorArg = GASFnCall_Arg((char*)fnCall, 0);
         uint32_t col = GASValue_ToUInt32(colorArg, (char*)fnCall->Env);
         uint8_t savedAlpha = ((Struct_140de0cc0_obj_2*)obj)->unk8B;
-        obj->unk88 = col;
+        obj->col = col;
         ((Struct_140de0cc0_obj_2*)obj)->unk8B = savedAlpha;
 
         if (fnCall->NArgs > 1) {

@@ -32,7 +32,7 @@ namespace {
 // Struct_140b87160_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87160_v10 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -76,7 +76,7 @@ namespace {
 // Struct_140b87160_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87160_v16 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -102,7 +102,7 @@ extern "C" void* sub_140b87160(hkpDynamicsContactMgr* manager, long long body, h
         if ((unsigned long long)unk08 < Value->unk18) {
             unk08->unk00 = str_TtSetSurfVel;
             unsigned long long timeStamp = __rdtsc();
-            unk08->unk08 = timeStamp;
+            unk08->timeStamp = timeStamp;
             Value->unk08 = (unsigned long long)&unk08->unk10;
         }
         __m128 velVec = *velWorld;
@@ -124,12 +124,12 @@ extern "C" void* sub_140b87160(hkpDynamicsContactMgr* manager, long long body, h
         }
         result = TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b87160_v16* savedResult = (Struct_140b87160_v16*)result;
-        Struct_140b87160_v17* monitorEntry = (Struct_140b87160_v17*)savedResult->unk08;
+        Struct_140b87160_v17* monitorEntry = (Struct_140b87160_v17*)savedResult->monitorEntry;
         if ((unsigned long long)monitorEntry < savedResult->unk18) {
             monitorEntry->unk00 = str_Et;
             result = (void*)__rdtsc();
             monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
-            savedResult->unk08 = (unsigned long long)&monitorEntry->unk10;
+            savedResult->monitorEntry = (unsigned long long)&monitorEntry->unk10;
         }
     }
     return result;

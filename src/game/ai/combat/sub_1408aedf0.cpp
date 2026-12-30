@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1408aedf0_cur) == 0x10, "Struct_1408aedf0_cur layout
 namespace {
 // Struct_1408aedf0_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aedf0_container {
-    void* unk00;  // 00
+    void* scrap;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408aedf0_container) == 0x8, "Struct_1408aedf0_container layout");
 }
@@ -96,7 +96,7 @@ extern "C" int sub_1408aedf0(Struct_1408aedf0_entries* entries /* src: GUESS (me
     if ((char*)cur == last) return 1;
     do {
         unsigned handle = cur->unk04;  // src: GUESS (medium) entry handle key
-        Struct_1408aedf0_scrap* scrap = (Struct_1408aedf0_scrap*)container->unk00;  // src: GUESS (medium) scrap array owner
+        Struct_1408aedf0_scrap* scrap = (Struct_1408aedf0_scrap*)container->scrap;  // src: GUESS (medium) scrap array owner
         Struct_1408aedf0_obj* obj = 0;  // src: GUESS (medium) resolved refcounted object
         // BSPointerHandle::GetAndInvalidate: resolve the entry handle to a refcounted object
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &obj);

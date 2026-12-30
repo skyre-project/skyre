@@ -19,7 +19,7 @@ namespace {
 // Struct_141216120_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141216120_src {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int moved;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141216120_src) == 0x18, "Struct_141216120_src layout");
@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_141216120_src) == 0x18, "Struct_141216120_src layout
 namespace {
 // Struct_141216120_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141216120_base {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned long long dataPtr;           // 08  src: GUESS (low)
+    unsigned int moved;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141216120_base) == 0x18, "Struct_141216120_base layout");
@@ -41,16 +41,16 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(MovementPlannerAgentNavmesh
 
 extern "C" long long sub_141216120(Struct_141216120_base* self, Struct_141216120_src* src /* src: GUESS (medium) */) {
     Struct_141216120_base* base = self;  // src: GUESS (medium) (alias of self, byte-addressed)
-    int flags = base->unk00;  // src: GUESS (low) (sign bit selects inline vs heap storage)
-    uintptr_t* cur = &base->unk08;  // src: GUESS (medium) (element cursor, starts at inline buffer)
-    uintptr_t dataPtr = (uintptr_t)&base->unk08;  // src: GUESS (medium) (data pointer, defaults to inline)
+    int flags = base->flags;  // src: GUESS (low) (sign bit selects inline vs heap storage)
+    uintptr_t* cur = &base->dataPtr;  // src: GUESS (medium) (element cursor, starts at inline buffer)
+    uintptr_t dataPtr = (uintptr_t)&base->dataPtr;  // src: GUESS (medium) (data pointer, defaults to inline)
     if (flags >= 0)
-        dataPtr = base->unk08;
+        dataPtr = base->dataPtr;
     if (dataPtr) {
         if (flags >= 0)
-            cur = (uintptr_t*)base->unk08;
-        if (base->unk10) {
-            unsigned int remaining = base->unk10;  // src: GUESS (medium) (element count)
+            cur = (uintptr_t*)base->dataPtr;
+        if (base->moved) {
+            unsigned int remaining = base->moved;  // src: GUESS (medium) (element count)
             do {
                 // clear the tag bit; a null element has nothing to release
                 bool wasNull = ((*cur &= ~(uintptr_t)1) == 0);  // src: GUESS (medium) (clears tag bit, tests for null)
@@ -61,11 +61,11 @@ extern "C" long long sub_141216120(Struct_141216120_base* self, Struct_141216120
                 --remaining;
             } while (remaining);
         }
-        base->unk10 = 0;
+        base->moved = 0;
     }
-    BSTSmallArrayHeapAllocatorCore_Adopt((MovementPlannerAgentNavmeshBounds*)base, (MovementPlannerAgentNavmeshBounds*)src, src->unk10, 8, 8u);
-    unsigned int moved = src->unk10;  // src: GUESS (medium) (count moved from src)
-    base->unk10 = moved;
-    src->unk10 = 0;
+    BSTSmallArrayHeapAllocatorCore_Adopt((MovementPlannerAgentNavmeshBounds*)base, (MovementPlannerAgentNavmeshBounds*)src, src->moved, 8, 8u);
+    unsigned int moved = src->moved;  // src: GUESS (medium) (count moved from src)
+    base->moved = moved;
+    src->moved = 0;
     return moved;
 }

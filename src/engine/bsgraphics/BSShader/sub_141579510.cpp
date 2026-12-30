@@ -13,7 +13,7 @@ struct Struct_141579510_self {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141579510_self) == 0x28, "Struct_141579510_self layout");
 }
@@ -23,7 +23,7 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_141579510(Struct_141579510_self* self /* src: GUESS (medium) */) {
     try {
-        int** entries = (int**)self->unk20;  // src: GUESS (medium)
+        int** entries = (int**)self->entries;  // src: GUESS (medium)
         if (!entries) {
             *(long long*)&self->unk04 = 0;
             self->unk0C = 0;
@@ -42,14 +42,14 @@ extern "C" void sub_141579510(Struct_141579510_self* self /* src: GUESS (medium)
                 }
                 entries += 2;
             } while (remaining);
-            entries = (int**)self->unk20;
+            entries = (int**)self->entries;
         }
         // Lazily initialise the MM allocator (state 2 = ready) before freeing.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
         *(long long*)&self->unk04 = 0;
-        self->unk20 = 0;
+        self->entries = 0;
         self->unk0C = 0;
     } catch (...) {
         throw;

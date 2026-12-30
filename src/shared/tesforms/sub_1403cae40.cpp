@@ -25,7 +25,7 @@ namespace {
 // Struct_1403cae40_home: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403cae40_home {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long ref;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_1403cae40_home) == 0x18, "Struct_1403cae40_home layout");
@@ -58,11 +58,11 @@ extern "C" bool sub_1403cae40(clib::BSTScatterTableBody* self, unsigned long lon
         Struct_1403cae40_home* node = home;  // src: GUESS (medium)
         do {
             if (node->unk00 == *key) {
-                RC* oldVal = (RC*)node->unk08;  // src: GUESS (medium)
+                RC* oldVal = (RC*)node->ref;  // src: GUESS (medium)
                 RC* newVal = *valueRef;  // src: GUESS (medium)
                 if (oldVal != newVal) {
                     if (newVal) _InterlockedIncrement(&newVal->rc);
-                    node->unk08 = (unsigned long long)newVal;
+                    node->ref = (unsigned long long)newVal;
                     if (oldVal && !_InterlockedDecrement(&oldVal->rc))
                         ((NiRefObject*)oldVal)->DeleteThis();
                 }
@@ -90,35 +90,35 @@ extern "C" bool sub_1403cae40(clib::BSTScatterTableBody* self, unsigned long lon
         if ((unsigned long long*)home == homeBucket) {
             unsigned long long nextNode = home->unk10;  // src: GUESS (medium)
             freeNode->unk00 = *key;
-            freeNode->unk08 = (unsigned long long)*valueRef;
+            freeNode->ref = (unsigned long long)*valueRef;
             RC* newRef = *valueRef;  // src: GUESS (medium)
             if (*valueRef) _InterlockedIncrement(&newRef->rc);
-            freeNode->unk08 = (unsigned long long)newRef;
+            freeNode->ref = (unsigned long long)newRef;
             freeNode->unk10 = nextNode;
             home->unk10 = (unsigned long long)freeNode;
         } else {
             for (unsigned long long* it = (unsigned long long*)((Struct_1403cae40_unk10*)homeBucket)->unk10; it != (unsigned long long*)home; it = (unsigned long long*)((Struct_1403cae40_it*)it)->unk10)  // src: GUESS (medium)
                 homeBucket = it;
             freeNode->unk00 = home->unk00;
-            freeNode->unk08 = home->unk08;
+            freeNode->ref = home->ref;
             freeNode->unk10 = home->unk10;
             ((Struct_1403cae40_unk10*)homeBucket)->unk10 = (unsigned long long)freeNode;
             unsigned long long sentinel = (unsigned long long)self->sentinel;  // src: GUESS (medium)
             home->unk00 = *key;
-            home->unk08 = (unsigned long long)*valueRef;
+            home->ref = (unsigned long long)*valueRef;
             RC* newRef = *valueRef;  // src: GUESS (medium)
             if (*valueRef) _InterlockedIncrement(&newRef->rc);
-            home->unk08 = (unsigned long long)newRef;
+            home->ref = (unsigned long long)newRef;
             home->unk10 = sentinel;
         }
         goto grow_done;
     } else {
         unsigned long long sentinel = (unsigned long long)self->sentinel;  // src: GUESS (medium)
         home->unk00 = *key;
-        home->unk08 = (unsigned long long)*valueRef;
+        home->ref = (unsigned long long)*valueRef;
         RC* newRef = *valueRef;  // src: GUESS (medium)
         if (*valueRef) _InterlockedIncrement(&newRef->rc);
-        home->unk08 = (unsigned long long)newRef;
+        home->ref = (unsigned long long)newRef;
         home->unk10 = sentinel;
         --*(int*)&self->free;
     }

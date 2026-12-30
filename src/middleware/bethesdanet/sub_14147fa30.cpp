@@ -25,10 +25,10 @@ struct Struct_14147fa30_c {
     void* unk18;                        // 18
     unsigned long long unk20;           // 20
     unsigned char _pad_28[0x18];
-    long long unk40;                    // 40
-    long long unk48;                    // 48
-    long long unk50;                    // 50
-    long long unk58;                    // 58
+    long long socket;                    // 40  src: GUESS (low)
+    long long session;                    // 48  src: GUESS (low)
+    long long scope;                    // 50  src: GUESS (low)
+    long long flags;                    // 58  src: GUESS (low)
     unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
     unsigned long long unk68;           // 68
     unsigned long long unk70;           // 70
@@ -62,10 +62,10 @@ extern "C" void* sub_14147fa30(long long socket /* src: GUESS (low) */, long lon
     bnet_Subscription_ctor(&c->unk18);
     c->unk00 = bnet_SecureSocket_SendOp_vftable;
     c->unk18 = bnet_SecureSocket_SendOp_vftable_for_Observable;
-    c->unk40 = socket;
-    c->unk48 = session;
-    c->unk50 = scope;
-    c->unk58 = flags;
+    c->socket = socket;
+    c->session = session;
+    c->scope = scope;
+    c->flags = flags;
     *(__m128i*)&c->unk60 = bufferCopy;
     c->unk70 = 0;
     c->unk78 = 0;

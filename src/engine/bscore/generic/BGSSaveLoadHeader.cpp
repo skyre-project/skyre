@@ -18,7 +18,7 @@ namespace {
 // Struct_14061e9e0_racePtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061e9e0_racePtr {
     unsigned char _pad_0[0x158];
-    void* unk158;  // 158
+    void* raceForm;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061e9e0_racePtr) == 0x160, "Struct_14061e9e0_racePtr layout");
 }
@@ -202,7 +202,7 @@ unsigned int BGSSaveLoadHeader::SaveHeader(BSSaveDataSystemUtilityFile* saveFile
     BGSSaveGameBuffer_SaveString(&saveBuf.buf, gameDate, 0);
 
     Struct_14061e9e0_racePtr* racePtr = (Struct_14061e9e0_racePtr*)*(char**)&g_pPlayer->data.objectReference;
-    void* raceForm = racePtr->unk158;
+    void* raceForm = racePtr->raceForm;
     const char* raceEdid = (*(const char*(__fastcall**)(void*))(*(char**)raceForm + 0x190))(raceForm);
     BGSSaveGameBuffer_SaveString(&saveBuf.buf, raceEdid, 0);
 

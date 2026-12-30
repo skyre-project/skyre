@@ -18,7 +18,7 @@ struct MemoryManager;
 namespace {
 // Struct_140f95cd0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f95cd0_block {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f95cd0_block) == 0x10, "Struct_140f95cd0_block layout");
@@ -67,7 +67,7 @@ extern "C" void NiQuatKeyArray_ComputeTCBTangents(void* p, unsigned int n, unsig
 namespace {
 // Struct_140f96220_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f96220_block {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f96220_block) == 0x10, "Struct_140f96220_block layout");
@@ -149,7 +149,7 @@ void* NiTCBRotKey::CreateFromStream(NiStream* self /* src: GUESS (medium) */, un
     Struct_140f95cd0_block* block = (Struct_140f95cd0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) (raw allocation)
     Struct_140f95cd0_records* records;  // src: GUESS (medium) (first record past the count header)
     if (block) {
-        block->unk00 = count;
+        block->count = count;
         records = (Struct_140f95cd0_records*)&block->unk08;
         EHVectorConstructorIterator(records, 0x40, count, NiTCBRotKey_ctor, EmptyFunction_96ce0);  // src: GUESS (low)
     } else {
@@ -282,7 +282,7 @@ char NiTCBRotKey::Insert(float key /* src: GUESS (medium) */, s64* arrayPtr /* s
     Struct_140f96220_block* block = (Struct_140f96220_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) raw allocation
     char* data;  // src: GUESS (medium) element region after header
     if (block) {
-        block->unk00 = newCount;
+        block->count = newCount;
         data = (char*)&block->unk08;
         EHVectorConstructorIterator(data, 0x40, newCount, (void(__cdecl*)(void*))NiTCBRotKey_ctor, EmptyFunction_96ce0);
     } else {

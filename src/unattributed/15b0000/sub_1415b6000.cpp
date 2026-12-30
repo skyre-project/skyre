@@ -10,7 +10,7 @@ struct Struct_1415b6000_table {
     int unk4004;                        // 4004
     void* unk4008;                      // 4008
     unsigned char _pad_4010[0x8];
-    unsigned int unk4018;  // 4018
+    unsigned int span;  // 4018  src: GUESS (low)
     unsigned char _pad_401C[0x4];
 };
 static_assert(sizeof(Struct_1415b6000_table) == 0x4020, "Struct_1415b6000_table layout");
@@ -32,7 +32,7 @@ extern "C" unsigned int sub_1415b6000(Struct_1415b6000_table* table /* src: GUES
         unsigned delta = (unsigned)(uintptr_t)cursor - base;  // src: GUESS (low)
         unsigned span = (unsigned)(uintptr_t)end - (unsigned)(uintptr_t)cursor;  // src: GUESS (medium)
         char* lastStart = end - 8;  // src: GUESS (medium)
-        table->unk4018 = span;
+        table->span = span;
         table->unk4000 = base + span;
         while ((uintptr_t)cursor <= (uintptr_t)lastStart) {
             unsigned long long hash = 0xCF1BBCDCBBULL * *(unsigned long long*)cursor;  // src: GUESS (medium)
@@ -40,10 +40,10 @@ extern "C" unsigned int sub_1415b6000(Struct_1415b6000_table* table /* src: GUES
             cursor += 3;
             ((unsigned*)table)[((hash >> 0x1C) & 0xFFF)] = value;
         }
-        return table->unk4018;
+        return table->span;
     } else {
         table->unk4008 = 0;
-        table->unk4018 = 0;
+        table->span = 0;
         return 0;
     }
 }

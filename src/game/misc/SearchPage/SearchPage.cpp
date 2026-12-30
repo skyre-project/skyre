@@ -25,13 +25,13 @@ namespace {
 // Struct_141611c60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141611c60_entry {
     unsigned char _pad_0[0xC8];
-    float unkC8;                        // C8
+    float startPos;                        // C8  src: GUESS (low)
     float unkCC;                        // CC
-    float unkD0;                        // D0
+    float targetPos;                        // D0  src: GUESS (low)
     int unkD4;                          // D4
-    float unkD8;                        // D8
+    float fadeAlpha;                        // D8  src: GUESS (low)
     unsigned char _pad_DC[0x18];
-    int unkF4;                          // F4
+    int count;                          // F4  src: GUESS (medium)
     float unkF8;                        // F8
 };
 static_assert(sizeof(Struct_141611c60_entry) == 0xFC, "Struct_141611c60_entry layout");
@@ -50,10 +50,10 @@ static_assert(sizeof(Struct_141611c60_sink) == 0x10, "Struct_141611c60_sink layo
 namespace {
 // Struct_141611c60_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141611c60_str {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -97,9 +97,9 @@ struct Struct_141611410_v14 {
     unsigned char _pad_0[0x8];
     unsigned char unk08;  // 08
     unsigned char _pad_9[0x5F];
-    void* unk68;                        // 68
-    void* unk70;                        // 70
-    void* unk78;                        // 78
+    void* detailTitle;                        // 68  src: GUESS (low)
+    void* detailBody;                        // 70  src: GUESS (low)
+    void* detailFooter;                        // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141611410_v14) == 0x80, "Struct_141611410_v14 layout");
 }
@@ -262,10 +262,10 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
         SendMarketplaceEvent(0x17u);
         Struct_141611c60_str* str = (Struct_141611c60_str*)&this->unk68;  // src: GUESS (medium)
         str->unk30 = 0;
-        uint64_t cap = str->unk18;  // src: GUESS (medium)
+        uint64_t cap = str->capacity;  // src: GUESS (medium)
         str->unk10 = 0;
         if (cap >= 0x10)
-            str = (Struct_141611c60_str*)str->unk00;
+            str = (Struct_141611c60_str*)str->next;
         *(char*)str = 0;
 
         SendMarketplaceEvent_c1cc0(3u, "UIMenuCancel", nullptr, nullptr);
@@ -336,13 +336,13 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
         while (state->unk08 > 0) {
             Struct_141611c60_entry* entry = (Struct_141611c60_entry*)this->unkD8;  // src: GUESS (low)
             int newCount = 0;  // src: GUESS (low)
-            int oldCount = entry->unkF4;  // src: GUESS (low)
+            int oldCount = entry->count;  // src: GUESS (low)
             if (oldCount - 1 >= 0)
                 newCount = oldCount - 1;
             if (newCount != oldCount) {
                 float fadeAlpha = 0.35f;  // src: GUESS (low)
-                entry->unkF4 = newCount;
-                float curPos = entry->unkC8;  // src: GUESS (low)
+                entry->count = newCount;
+                float curPos = entry->startPos;  // src: GUESS (low)
                 float targetPos = (float)newCount * entry->unkF8;  // src: GUESS (low)
                 float startPos;  // src: GUESS (low)
                 if (curPos == targetPos) {
@@ -351,10 +351,10 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
                 } else {
                     startPos = curPos;
                 }
-                entry->unkC8 = startPos;
+                entry->startPos = startPos;
                 entry->unkCC = curPos;
-                entry->unkD0 = targetPos;
-                entry->unkD8 = fadeAlpha;
+                entry->targetPos = targetPos;
+                entry->fadeAlpha = fadeAlpha;
                 entry->unkD4 = 1;
                 *(uint64_t*)((Struct_141611c60_entry_2*)entry)->unkDC = 0;
             }
@@ -514,11 +514,11 @@ void SearchPage::Render() {
         void (*fn)(void*) = *(void (**)(void*))(vtbl + 0x10);
         if ((char*)vtbl == vtbl_141b5ba50) {
             if (detailPanel->unk08 != 0) {
-                void* detailTitle = detailPanel->unk68;
+                void* detailTitle = detailPanel->detailTitle;
                 (*(void (**)(void*))(*(u64*)detailTitle + 0x10))(detailTitle);
-                void* detailBody = detailPanel->unk70;
+                void* detailBody = detailPanel->detailBody;
                 (*(void (**)(void*))(*(u64*)detailBody + 0x10))(detailBody);
-                void* detailFooter = detailPanel->unk78;
+                void* detailFooter = detailPanel->detailFooter;
                 (*(void (**)(void*))(*(u64*)detailFooter + 0x10))(detailFooter);
             }
         } else {

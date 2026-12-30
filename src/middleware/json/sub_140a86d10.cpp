@@ -6,7 +6,7 @@ namespace {
 // Struct_140a86d10_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a86d10_obj {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* text;                        // 20  src: GUESS (low)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
 };
@@ -21,12 +21,12 @@ extern "C" unsigned int sub_140a86d10(long long* holder /* src: GUESS (low) */) 
     unsigned int r8 = obj->unk28;
     void* unk20;
     void* text;
-    if ((r8 & 3) != 0 && obj->unk20 != 0) {
-        unk20 = Json_duplicateStringValue(obj->unk20, (unsigned long long)r8 >> 2);
+    if ((r8 & 3) != 0 && obj->text != 0) {
+        unk20 = Json_duplicateStringValue(obj->text, (unsigned long long)r8 >> 2);
         r8 = obj->unk28;
-        text = obj->unk20;
+        text = obj->text;
     } else {
-        unk20 = obj->unk20;
+        unk20 = obj->text;
         text = unk20;
     }
     int ecx = (int)(r8 << 0x1E) >> 0x1E;

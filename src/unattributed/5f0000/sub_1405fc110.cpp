@@ -6,13 +6,13 @@ namespace {
 // Struct_1405fc110_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fc110_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ctrlBlock;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fc110_owner) == 0x10, "Struct_1405fc110_owner layout");
 }
 
 extern "C" long long sub_1405fc110(Struct_1405fc110_owner* owner /* src: GUESS (medium) */) {
-    volatile long* ctrlBlock = (volatile long*)owner->unk08;  // src: GUESS (medium)
+    volatile long* ctrlBlock = (volatile long*)owner->ctrlBlock;  // src: GUESS (medium)
     long long result = 0;  // src: GUESS (low)
     if (ctrlBlock) {
         result = (unsigned int)_InterlockedExchangeAdd(ctrlBlock + 2, -1);

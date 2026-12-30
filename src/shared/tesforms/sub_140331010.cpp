@@ -24,7 +24,7 @@ struct Struct_140331010_factionsA {
     unsigned char _pad_0[0x70];
     void* unk70;  // 70
     unsigned char _pad_78[0x8];
-    unsigned int unk80;  // 80
+    unsigned int count;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_140331010_factionsA) == 0x88, "Struct_140331010_factionsA layout");
@@ -49,12 +49,12 @@ extern "C" char sub_140331010(TESObjectREFR* self /* src: GUESS (medium) */, Act
             if (factionsA) {
                 TESBoundObject* factionsB = other->data.objectReference;  // src: GUESS (medium)
                 if (factionsB) {
-                    unsigned long long* cursor = (factionsA->unk80) ? (unsigned long long*)factionsA->unk70 : 0;  // src: GUESS (medium)
+                    unsigned long long* cursor = (factionsA->count) ? (unsigned long long*)factionsA->unk70 : 0;  // src: GUESS (medium)
                     for (;;) {
                         outValue = *out;
                         bool hasMore = false;  // src: GUESS (medium)
                         if (*out != 1.0) {
-                            unsigned int count = factionsA->unk80;  // src: GUESS (medium)
+                            unsigned int count = factionsA->count;  // src: GUESS (medium)
                             flags |= 1u;
                             unsigned long long endPtr = count ? ((unsigned long long)factionsA->unk70 + 0x10ull * count) : 0ull;  // src: GUESS (medium)
                             if (cursor != (unsigned long long*)endPtr)

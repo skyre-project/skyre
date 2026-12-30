@@ -6,7 +6,7 @@ namespace {
 // Struct_140de6870_valueRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de6870_valueRef {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* valueSlot;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de6870_valueRef) == 0x10, "Struct_140de6870_valueRef layout");
 }
@@ -51,7 +51,7 @@ L6:
     if (nextLink == -2) {
         entry->unk10 = -1;
         entry->unk20 = *(long long*)valueRef->unk00;
-        long long* valueSlot = (long long*)valueRef->unk08;  // src: GUESS (medium)
+        long long* valueSlot = (long long*)valueRef->valueSlot;  // src: GUESS (medium)
         if (*valueSlot)
             RefCountImpl_AddRef((void*)*valueSlot);
         outValue = *valueSlot;
@@ -67,7 +67,7 @@ L6:
         if (homeIdx == slotIdx) {
             CopyRefcountedRecord(&newEntry->unk10, &entry->unk10);
             entry->unk20 = *(long long*)valueRef->unk00;
-            long long* valueSlot = (long long*)valueRef->unk08;  // src: GUESS (medium)
+            long long* valueSlot = (long long*)valueRef->valueSlot;  // src: GUESS (medium)
             if (*valueSlot)
                 RefCountImpl_AddRef((void*)*valueSlot);
             long long oldVal = entry->unk28;  // src: GUESS (medium)
@@ -89,7 +89,7 @@ L6:
             newEntry->unk28 = entry->unk28;
             *prevLink = probeIdx;
             entry->unk20 = *(long long*)valueRef->unk00;
-            long long* valueSlot = (long long*)valueRef->unk08;  // src: GUESS (medium)
+            long long* valueSlot = (long long*)valueRef->valueSlot;  // src: GUESS (medium)
             if (*valueSlot)
                 RefCountImpl_AddRef((void*)*valueSlot);
             long long oldVal = entry->unk28;  // src: GUESS (medium)

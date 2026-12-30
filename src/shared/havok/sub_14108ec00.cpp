@@ -18,7 +18,7 @@ struct Struct_14108ec00_self {
     unsigned char unk40[0x10];          // 40
     unsigned char unk50[0x10];          // 50
     unsigned char unk60[0x10];          // 60
-    float unk70;                        // 70
+    float thresh;                        // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
     char unk78;                         // 78
     char unk79;                         // 79
@@ -199,7 +199,7 @@ extern "C" void sub_14108ec00(Struct_14108ec00_self* self, const __m128* pos /* 
 
     // Skip the position update if the octant is unchanged and the move is within threshold.
     if (oldOct == octant) {
-        float thresh = self->unk70;  // src: GUESS (medium)
+        float thresh = self->thresh;  // src: GUESS (medium)
         if (self->unk79 != 0) {
             thresh *= 0.5f;
         }

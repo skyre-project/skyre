@@ -18,7 +18,7 @@ struct Struct_1408213e0_self {
     unsigned char _pad_0[0x20];
     Struct_1408213e0_unk20_el* unk20;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int entryCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1408213e0_self) == 0x38, "Struct_1408213e0_self layout");
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1408213e0_self) == 0x38, "Struct_1408213e0_self layo
 extern "C" void* sub_1408213e0(Struct_1408213e0_self* self, TESObjectREFR* key) {
     unsigned out;
     unsigned* keyRef = ((Actor*)key)->GetActorHandle(&out);  // src: GUESS (low) returns pointer to key's hash/id
-    unsigned entryCount = self->unk30;  // src: GUESS (medium) count of 12-byte entries
+    unsigned entryCount = self->entryCount;  // src: GUESS (medium) count of 12-byte entries
     unsigned idx = 0;
     if (!entryCount)
         return 0;

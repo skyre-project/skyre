@@ -65,23 +65,23 @@ namespace {
 struct Struct_14152be10_src {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* camera;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* frustum;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     long long unk30;                    // 30
-    void* unk38;                        // 38
+    void* customPlanes;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x10];
     unsigned int unk50;                 // 50
     float unk54;                        // 54
     unsigned char _pad_58[0x4];
     char unk5C;                         // 5C
     char unk5D;                         // 5D
-    char unk5E;                         // 5E
-    char unk5F;                         // 5F
-    char unk60;                         // 60
+    char ignorePreprocess;                         // 5E  src: GUESS (medium)
+    char doCustomCullPlanes;                         // 5F  src: GUESS (medium)
+    char cameraRelatedUpdates;                         // 60  src: GUESS (medium)
     unsigned char _pad_61[0x1];
-    char unk62;  // 62
+    char updateAccumulateFlag;  // 62  src: GUESS (medium)
     unsigned char _pad_63[0x5];
 };
 static_assert(sizeof(Struct_14152be10_src) == 0x68, "Struct_14152be10_src layout");
@@ -95,22 +95,22 @@ extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, S
     // mode 0: copy the state record into dst; mode 1: return the field at src+0x30; otherwise return dst
     if (mode == 0) {
         if (src->unk5C) {
-            sub_141586c90((BSParabolicCullingProcess*)dst, (NiCamera*)src->unk10, src->unk54, 0);
+            sub_141586c90((BSParabolicCullingProcess*)dst, (NiCamera*)src->camera, src->unk54, 0);
             BSParabolicCullingProcess_SetBackHemisphereAccumulator((BSParabolicCullingProcess*)dst, src->unk08);
         } else {
-            dst->camera = (char*)src->unk10;
+            dst->camera = (char*)src->camera;
         }
-        *(char**)&((NiAccumulator*)src->unk00)->camera = (char*)src->unk10;
-        dst->ignorePreprocess = src->unk5E;
+        *(char**)&((NiAccumulator*)src->unk00)->camera = (char*)src->camera;
+        dst->ignorePreprocess = src->ignorePreprocess;
         dst->unk30198 = src->unk50;
         dst->unk301A0 = src->unk18;
-        dst->cameraRelatedUpdates = src->unk60;
+        dst->cameraRelatedUpdates = src->cameraRelatedUpdates;
         dst->unk30190 = src->unk28;
-        dst->doCustomCullPlanes = src->unk5F;
-        dst->updateAccumulateFlag = src->unk62;
-        if (src->unk5F) {
+        dst->doCustomCullPlanes = src->doCustomCullPlanes;
+        dst->updateAccumulateFlag = src->updateAccumulateFlag;
+        if (src->doCustomCullPlanes) {
             // copy 28 dwords of custom cull planes into dst+0xac..0x118
-            unsigned int* customPlanes = (unsigned int*)src->unk38;  // src: GUESS (low)
+            unsigned int* customPlanes = (unsigned int*)src->customPlanes;  // src: GUESS (low)
             dst->unkAC = customPlanes[0];
             dst->unkB0 = customPlanes[1];
             dst->unkB4 = customPlanes[2];
@@ -140,7 +140,7 @@ extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, S
             dst->unk114 = customPlanes[26];
             dst->unk118 = customPlanes[27];
         }
-        Opaque_14152be10_frustum* frustum = (Opaque_14152be10_frustum*)src->unk20;  // src: GUESS (high)
+        Opaque_14152be10_frustum* frustum = (Opaque_14152be10_frustum*)src->frustum;  // src: GUESS (high)
         if (frustum)
             NiCullingProcess_SetFrustum((NiCullingProcess*)dst, frustum);
         dst->unk121 = src->unk5D;

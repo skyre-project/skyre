@@ -12,7 +12,7 @@ namespace {
 struct Struct_141575ef0_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141575ef0_list) == 0x18, "Struct_141575ef0_list layout");
@@ -81,7 +81,7 @@ void BSLight::AddLightToRoomAndPortals(BSPortalGraphEntry* registry /* src: GUES
         } else {
             Struct_141575ef0_list* list = (Struct_141575ef0_list*)&entry->unk128->unk128;  // src: GUESS (medium)
             unsigned found = 0xffffffffu;  // src: GUESS (medium)
-            unsigned cnt = list->unk10;  // src: GUESS (medium)
+            unsigned cnt = list->count;  // src: GUESS (medium)
             unsigned i = 0;  // src: GUESS (medium)
             if (cnt) {
                 while (found == 0xffffffffu) {

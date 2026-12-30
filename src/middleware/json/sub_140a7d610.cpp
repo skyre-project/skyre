@@ -33,7 +33,7 @@ namespace {
 // Struct_140a7d610_best: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7d610_best {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* cstr;                        // 20  src: GUESS (low)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
     unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
@@ -59,7 +59,7 @@ struct Struct_140a7d610_node {
     unsigned char _pad_18[0x1];
     char unk19;  // 19
     unsigned char _pad_1A[0x6];
-    void* unk20;                        // 20
+    void* cstr;                        // 20  src: GUESS (low)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
 };
@@ -148,7 +148,7 @@ extern "C" Value* sub_140a7d610(Value** dst /* src: GUESS (medium) */, unsigned 
     Struct_140a7d610_best* best = (Struct_140a7d610_best*)head;
     Struct_140a7d610_node* node = (Struct_140a7d610_node*)head->unk08;
     while (!node->unk19) {
-        void* cstr = node->unk20;
+        void* cstr = node->cstr;
         bool less;
         if (!cstr) {
             less = node->unk28 < idx;
@@ -174,7 +174,7 @@ extern "C" Value* sub_140a7d610(Value** dst /* src: GUESS (medium) */, unsigned 
         }
     }
     if ((char*)best != *map) {
-        void* cstr = best->unk20;
+        void* cstr = best->cstr;
         bool hit;
         if (cstr) {
             unsigned len = best->unk28 >> 2;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1403e8410_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e8410_slotPtr {
     unsigned char _pad_0[0x4A8];
-    void* unk4A8;  // 4A8
+    void* bitmap;  // 4A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e8410_slotPtr) == 0x4B0, "Struct_1403e8410_slotPtr layout");
 }
@@ -25,7 +25,7 @@ extern "C" void* TESRace_FaceRelatedData_ctor(void* p);  // 1403eafe0
 extern "C" long long sub_1403e8410(char* base /* src: GUESS (low) */, int slot /* src: GUESS (low) */, int row /* src: GUESS (low) */, unsigned int bit /* src: GUESS (medium) */, bool set /* src: GUESS (high) */) {
     long long rowIndex = row;  // src: GUESS (low)
     Struct_1403e8410_slotPtr* slotPtr = (Struct_1403e8410_slotPtr*)(base + (long long)slot * 8);  // src: GUESS (medium)
-    char* bitmap = (char*)slotPtr->unk4A8;  // src: GUESS (medium)
+    char* bitmap = (char*)slotPtr->bitmap;  // src: GUESS (medium)
     if (!bitmap) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -34,7 +34,7 @@ extern "C" long long sub_1403e8410(char* base /* src: GUESS (low) */, int slot /
             bitmap = (char*)TESRace_FaceRelatedData_ctor(block);
         else
             bitmap = 0;
-        slotPtr->unk4A8 = bitmap;
+        slotPtr->bitmap = bitmap;
     }
     unsigned int wordIndex = bit >> 5;  // src: GUESS (medium)
     unsigned int* word = (unsigned int*)(bitmap + 4 * (wordIndex + 8 * rowIndex));  // src: GUESS (medium)

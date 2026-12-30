@@ -26,7 +26,7 @@ namespace {
 // Struct_141067bd0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067bd0_v10 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* rcObj;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141067bd0_v10) == 0x18, "Struct_141067bd0_v10 layout");
 }
@@ -128,7 +128,7 @@ extern "C" uint8_t sub_141067bd0(char* a1, bhkRefObject* refObject, char* a3) {
         }
 
         if (unk00) {
-            Struct_141067bd0_rcObj* rcObj = (Struct_141067bd0_rcObj*)unk00->unk10;
+            Struct_141067bd0_rcObj* rcObj = (Struct_141067bd0_rcObj*)unk00->rcObj;
             if (_InterlockedExchangeAdd((volatile long*)&rcObj->unk08, -1) == 1) {
                 typedef void(__fastcall * VFunc08)(char*);
                 (*(VFunc08*)(*(char**)rcObj + 0x8))((char*)rcObj);

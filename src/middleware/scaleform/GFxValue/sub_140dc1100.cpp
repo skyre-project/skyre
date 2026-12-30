@@ -9,7 +9,7 @@ namespace {
 // Struct_140dc1100_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc1100_a5 {
     unsigned char _pad_0[0xD0];
-    char* unkD0;  // D0
+    char* characterHandle;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc1100_a5) == 0xD8, "Struct_140dc1100_a5 layout");
 }
@@ -49,7 +49,7 @@ extern "C" char off_141A35EA0[];
 extern "C" void sub_140dc1100(char* self, GASEnvironment* environment, int mouseIndex, int sdelta, Struct_140dc1100_a5* ptarget) {
     MethodDesc desc;
     if (ptarget) {
-        Struct_140dc1100_v9* characterHandle = (Struct_140dc1100_v9*)ptarget->unkD0;
+        Struct_140dc1100_v9* characterHandle = (Struct_140dc1100_v9*)ptarget->characterHandle;
         if (!characterHandle)
             characterHandle = (Struct_140dc1100_v9*)GFxASCharacter_CreateCharacterHandle((char*)ptarget);
         Obj* unk18 = (Obj*)characterHandle->unk18;

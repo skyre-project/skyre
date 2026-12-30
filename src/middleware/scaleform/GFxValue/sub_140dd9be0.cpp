@@ -37,7 +37,7 @@ struct Struct_140dd9be0_a1 {
     char unk20;  // 20
     unsigned char _pad_21[0x7];
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned long long unk30;           // 30
+    unsigned long long count;           // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
     unsigned char ButtonActions_Data[0x8];           // 40  src: SHAPE (embedded object: address only)
     unsigned long long ButtonActions_Size;           // 48
@@ -145,7 +145,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
         if (GFxButtonRecord_Read(&rec, (char*)process, 7, 0)) {
             SkyArr32* arr = (SkyArr32*)&buttonDef->unk28;
             do {
-                unsigned long long count = buttonDef->unk30;
+                unsigned long long count = buttonDef->count;
                 unsigned int idx = 0;
                 if (count) {
                     ButtonRecord* base = (ButtonRecord*)arr->data;
@@ -217,7 +217,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
         if (GFxButtonRecord_Read(&rec, (char*)process, 0x22, 0)) {
             SkyArr32* arr = (SkyArr32*)&buttonDef->unk28;
             do {
-                unsigned long long count = buttonDef->unk30;
+                unsigned long long count = buttonDef->count;
                 unsigned int idx = 0;
                 if (count) {
                     ButtonRecord* base = (ButtonRecord*)arr->data;

@@ -33,7 +33,7 @@ namespace {
 // Struct_140ccd950_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccd950_cursor {
     unsigned char _pad_0[0x20];
-    Struct_140ccd950_cursor* unk20;  // 20
+    Struct_140ccd950_cursor* freeListHead;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ccd950_cursor) == 0x28, "Struct_140ccd950_cursor layout");
 }
@@ -67,7 +67,7 @@ extern "C" void sub_140ccd950(Struct_140ccd950_mgr* mgr /* src: GUESS (high) */)
         if (node) {
             Struct_140ccd950_cursor* cursor = node;  // src: GUESS (medium)
             do {
-                *freeListHead = cursor->unk20;
+                *freeListHead = cursor->freeListHead;
                 relsz(node, 0x28);
                 cursor = (Struct_140ccd950_cursor*)*freeListHead;
                 node = (Struct_140ccd950_cursor*)*freeListHead;

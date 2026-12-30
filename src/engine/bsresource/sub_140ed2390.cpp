@@ -15,8 +15,8 @@ namespace {
 // Struct_140ed2390_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed2390_found {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* loc;                        // 08  src: GUESS (low)
+    unsigned int pri;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ed2390_found) == 0x18, "Struct_140ed2390_found layout");
@@ -71,8 +71,8 @@ extern "C" void sub_140ed2390(BSResource___A0xac99f91c__GlobalLocations* self /*
     void** link = &self->head;  // src: GUESS (medium) slot that points at the current entry
     Struct_140ed2390_found* cur = (Struct_140ed2390_found*)*link;  // src: GUESS (medium) entry being scanned
     while (cur) {
-        if (cur->unk10 >= pri) break;
-        if (cur->unk08 == (char*)loc) {
+        if (cur->pri >= pri) break;
+        if (cur->loc == (char*)loc) {
             found = cur;
             cur = (Struct_140ed2390_found*)cur->unk00;
             *link = cur;
@@ -85,7 +85,7 @@ extern "C" void sub_140ed2390(BSResource___A0xac99f91c__GlobalLocations* self /*
     if (!found) {
         Struct_140ed2390_found* probe;  // src: GUESS (low) remaining entry under inspection
         while ((probe = (Struct_140ed2390_found*)*link) != 0) {
-            if (probe->unk08 == (char*)loc) {
+            if (probe->loc == (char*)loc) {
                 found = (Struct_140ed2390_found*)*link;
                 *link = probe->unk00;
             } else {
@@ -113,8 +113,8 @@ extern "C" void sub_140ed2390(BSResource___A0xac99f91c__GlobalLocations* self /*
         }
         void** head = &self->pendingMount;  // src: GUESS (medium) secondary queue head
         if (!probeOk) head = insertAfter;
-        found->unk08 = loc;
-        found->unk10 = pri;
+        found->loc = loc;
+        found->pri = pri;
         found->unk00 = *head;
         *head = found;
     }

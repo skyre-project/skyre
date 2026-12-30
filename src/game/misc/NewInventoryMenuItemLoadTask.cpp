@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_14093f990_item) == 0x38, "Struct_14093f990_item layo
 namespace {
 // Struct_14093f990_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14093f990_arr {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
@@ -152,12 +152,12 @@ void NewInventoryMenuItemLoadTask::DoRequestHandles() {
             unsigned int slot;  // src: GUESS (low)
             {
                 IAllocatorFunctor fn(((char*)arr));  // src: GUESS (medium)
-                long cap = arr->unk00;  // src: GUESS (low)
+                long cap = arr->capacity;  // src: GUESS (low)
                 _bittestandreset(&cap, 31);
                 slot = BSTArrayBase_AddUninitialized(&arr->unk18, &fn, cap, 0x10);
             }
             char* base;  // src: GUESS (low)
-            if (arr->unk00 < 0)
+            if (arr->capacity < 0)
                 base = (char*)&arr->unk08;
             else
                 base = (char*)arr->unk08;

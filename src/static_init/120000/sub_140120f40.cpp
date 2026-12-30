@@ -10,7 +10,7 @@ struct Struct_140120f40_p {
     char* unk00;                        // 00
     unsigned char _pad_8[0x18];
     int unk20;                          // 20
-    int unk24;                          // 24
+    int operand;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140120f40_p) == 0x28, "Struct_140120f40_p layout");
 }
@@ -25,17 +25,17 @@ extern "C" long long sub_140120f40(GMemoryFile* self, int operand /* src: GUESS 
         return (long long)fn(self, operand, opMode);
     }
     if (opMode == 0) {
-        p->unk24 = operand;
-        return (long long)p->unk24;
+        p->operand = operand;
+        return (long long)p->operand;
     }
     if (opMode == 1) {
-        p->unk24 += operand;
-        return (long long)p->unk24;
+        p->operand += operand;
+        return (long long)p->operand;
     }
     if (opMode == 2) {
         int r = p->unk20 - operand;
-        p->unk24 = r;
+        p->operand = r;
         return (long long)r;
     }
-    return (long long)p->unk24;
+    return (long long)p->operand;
 }

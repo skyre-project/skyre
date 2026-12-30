@@ -8,7 +8,7 @@ struct Struct_1413437f0_p {
     unsigned char _pad_0[0x3190];
     void* unk3190;  // 3190
     unsigned char _pad_3198[0x4];
-    unsigned int unk319C;               // 319C
+    unsigned int err;               // 319C  src: GUESS (low)
     unsigned char unk31A0[0x1];         // 31A0  src: SHAPE (embedded object: address only)
     unsigned char unk31A1[0x7];         // 31A1  src: SHAPE (embedded object: address only)
 };
@@ -25,9 +25,9 @@ extern "C" void sub_1413437f0(void* object /* src: GUESS (low) */) {
         char wasClosed = _InterlockedExchange8((char*)&p->unk31A0, 1);
         if (!wasClosed && !WinHttpCloseHandle(p->unk3190)) {
             unsigned err = GetLastError();
-            if (!p->unk319C) {
+            if (!p->err) {
                 if (err) {
-                    p->unk319C = err;
+                    p->err = err;
                     bnet_WinHttpTransport_Cancel(object);
                 }
             }

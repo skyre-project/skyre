@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_14089e220_resolved) == 0x10, "Struct_14089e220_resol
 namespace {
 // Struct_14089e220_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089e220_slots {
-    long long unk00;  // 00
+    long long ref;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     long long unk38;  // 38
 };
@@ -77,11 +77,11 @@ extern "C" void* sub_14089e220(Struct_14089e220_slots* slots /* src: GUESS (medi
         newRef = (Struct_14089e220_newRef*)resolved;
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->unk08);
-        oldRef = (Struct_14089e220_oldRef*)slots->unk00;
+        oldRef = (Struct_14089e220_oldRef*)slots->ref;
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)&newRef->unk08);
-            slots->unk00 = (long long)newRef;
+            slots->ref = (long long)newRef;
             // Release the previous occupant; destroy it when this was the last reference.
             if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);

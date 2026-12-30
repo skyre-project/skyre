@@ -36,7 +36,7 @@ namespace {
 struct Struct_140beba00_outElem {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* shared;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140beba00_outElem) == 0x10, "Struct_140beba00_outElem layout");
 }
@@ -52,12 +52,12 @@ extern "C" char sub_140beba00(Struct_140beb790* container /* src: GUESS (low) */
     Struct_140beba00_outElem* elemData = (Struct_140beba00_outElem*)container->unk00;  // src: GUESS (medium)
     outElem->unk00 = elemData->unk00;
     // Ref-counted pointer at +8: take a new ref on the source, release the old one in out.
-    volatile long* newShared = (volatile long*)elemData->unk08;  // src: GUESS (medium)
-    volatile long* oldShared = (volatile long*)outElem->unk08;  // src: GUESS (medium)
+    volatile long* newShared = (volatile long*)elemData->shared;  // src: GUESS (medium)
+    volatile long* oldShared = (volatile long*)outElem->shared;  // src: GUESS (medium)
     if (newShared != oldShared) {
         if (newShared)
             _InterlockedIncrement(newShared);
-        *(volatile long**)&outElem->unk08 = newShared;
+        *(volatile long**)&outElem->shared = newShared;
         BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)oldShared);
     }
     int count = container->unk10;  // src: GUESS (medium)

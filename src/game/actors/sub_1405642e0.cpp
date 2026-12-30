@@ -8,7 +8,7 @@ struct Struct_1405642e0_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405642e0_node) == 0x18, "Struct_1405642e0_node layout");
 }
@@ -22,10 +22,10 @@ extern "C" float sub_1405642e0(Struct_140563540* map /* src: GUESS (medium) */, 
         return 0.0f;
     unsigned long long bucketIndex = hash & (unsigned long long)(unsigned)((int)map->unk0C - 1);  // src: GUESS (medium) power-of-two mask
     Struct_1405642e0_node* node = &((Struct_1405642e0_node*)buckets)[bucketIndex];  // src: GUESS (medium) 0x18-byte entries
-    if (node->unk10 == nullptr)
+    if (node->next == nullptr)
         return 0.0f;
     while (node->unk00 != key) {
-        node = (Struct_1405642e0_node*)node->unk10;  // src: GUESS (medium) next-in-chain link
+        node = (Struct_1405642e0_node*)node->next;  // src: GUESS (medium) next-in-chain link
         if ((char*)node == (char*)map->unk18)  // src: GUESS (low) chain end sentinel
             return 0.0f;
     }

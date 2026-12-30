@@ -13,8 +13,8 @@ namespace {
 // Struct_140fa11d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa11d0_node {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long resolved;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa11d0_node) == 0x18, "Struct_140fa11d0_node layout");
 }
@@ -174,13 +174,13 @@ void NiPSysModifier::ProcessClone(long long cloning__p /* src: GUESS (medium) */
     bucketsSelf = (char*)cloning->entries;
     if (bucketsSelf) {
         node = &((Struct_140fa11d0_node*)bucketsSelf)[((unsigned long long)(cloning->capacity - 1) & (unsigned long long)selfHash)];
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140fa11d0_node*)node->unk10;
+                node = (Struct_140fa11d0_node*)node->next;
                 if ((char*)node == (char*)cloning->sentinel)
                     goto L7;
             }
-            resolved = node->unk08;
+            resolved = node->resolved;
         }
     }
 L7:
@@ -190,13 +190,13 @@ L7:
     bucketsTarget = (char*)cloning->entries;
     if (bucketsTarget) {
         targetNode = &((Struct_140fa11d0_node*)bucketsTarget)[((unsigned long long)(cloning->capacity - 1) & (unsigned long long)targetHash)];
-        if (targetNode->unk10) {
+        if (targetNode->next) {
             while (targetNode->unk00 != targetKey) {
-                targetNode = (Struct_140fa11d0_node*)targetNode->unk10;
+                targetNode = (Struct_140fa11d0_node*)targetNode->next;
                 if ((char*)targetNode == (char*)cloning->sentinel)
                     goto LCALL;
             }
-            resolved = targetNode->unk08;
+            resolved = targetNode->resolved;
         }
     }
 LCALL:

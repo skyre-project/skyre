@@ -50,7 +50,7 @@ namespace {
 // Struct_1410a5a50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410a5a50_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* world;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -151,7 +151,7 @@ struct AgentTrack {
 
 extern "C" void sub_1410a5a50(Struct_1410a5a50_a1* ctx /* src: GUESS (low) */, hkpSimulationIsland* island /* src: GUESS (low) */) {
     NeverCollideFilter neverFilter;
-    Struct_1410a5a50_world* world = (Struct_1410a5a50_world*)ctx->unk10;
+    Struct_1410a5a50_world* world = (Struct_1410a5a50_world*)ctx->world;
     Clear1nTracksFilter clearFilter(world->unkD0);
 
     CollisionInput* srcInput = (CollisionInput*)world->unkC8;

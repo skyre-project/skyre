@@ -198,7 +198,7 @@ namespace {
 struct Struct_1408850a0_cfg {
     unsigned char _pad_0[0x19C];
     float unk19C;                       // 19C
-    float unk1A0;                       // 1A0
+    float reachScale;                       // 1A0  src: GUESS (low)
     unsigned char _pad_1A4[0x4];
 };
 static_assert(sizeof(Struct_1408850a0_cfg) == 0x1A8, "Struct_1408850a0_cfg layout");
@@ -207,11 +207,11 @@ namespace {
 // Struct_1408850a0_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408850a0_sub {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int primaryId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* primaryRef;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408850a0_sub) == 0xD8, "Struct_1408850a0_sub layout");
 }
@@ -219,11 +219,11 @@ namespace {
 // Struct_1408850a0_sub2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408850a0_sub2 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int secondaryId;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     int unkC8;  // C8
     unsigned char _pad_CC[0xC];
-    void* unkD8;  // D8
+    void* secondaryRef;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408850a0_sub2) == 0xE0, "Struct_1408850a0_sub2 layout");
 }
@@ -366,10 +366,10 @@ void CombatBehaviorCircle::Update() {
         TESObjectREFR* primaryRef;  // src: GUESS (confidence: medium) (read off the code: primaryRef -> TESObjectREFR)
         unsigned primaryId;
         if (sub->unkC8 != 0) {
-            primaryRef = (TESObjectREFR*)sub->unkD0;
+            primaryRef = (TESObjectREFR*)sub->primaryRef;
             primaryId = 0;
         } else {
-            primaryId = sub->unk28;
+            primaryId = sub->primaryId;
             primaryRef = nullptr;
         }
         pair1.h = primaryId;
@@ -388,10 +388,10 @@ void CombatBehaviorCircle::Update() {
         char* secondaryRef;
         unsigned secondaryId;
         if (sub2->unkC8 != 0) {
-            secondaryRef = (char*)sub2->unkD8;
+            secondaryRef = (char*)sub2->secondaryRef;
             secondaryId = 0;
         } else {
-            secondaryId = sub2->unk2C;
+            secondaryId = sub2->secondaryId;
             secondaryRef = nullptr;
         }
         pair2.h = secondaryId;
@@ -407,7 +407,7 @@ void CombatBehaviorCircle::Update() {
         // Distance between the two resolved refs, compared against a per-config reach.
         float goalDist = CombatNavmeshSearchT_Distance((char*)primaryRef, secondaryRef, fCombatAnticipateTime);  // src: GUESS (medium)
         Struct_1408850a0_cfg* cfg = (Struct_1408850a0_cfg*)((Struct_1408850a0_x20*)(((Struct_1408850a0_unk158_c*)(((Struct_1408850a0_tlsObj*)tls_6a0_tls6a0)->unk158))->unk20))->unk10;  // src: GUESS (low)
-        float reachScale = cfg->unk1A0;  // src: GUESS (low)
+        float reachScale = cfg->reachScale;  // src: GUESS (low)
         if (goalDist > fCombatCircleDistanceMax + cfg->unk19C) {
             CombatPath_Stop((long long*)((Struct_1408850a0_ctx*)this)->path);
             ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_6a0_tls6a0);

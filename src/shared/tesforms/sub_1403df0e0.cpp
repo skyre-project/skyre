@@ -17,7 +17,7 @@ namespace {
 // Struct_1403df0e0_last: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403df0e0_last {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403df0e0_last) == 0x10, "Struct_1403df0e0_last layout");
 }
@@ -30,15 +30,15 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_1403df0e0(Struct_1403df0e0_last* node /* src: GUESS (low) */, s64* srcValue /* src: GUESS (medium) */, long long (*transform)(long long, long long) /* src: GUESS (medium) */, s64 arg /* src: GUESS (low) */) {
     long long value = *srcValue;  // src: GUESS (medium)
     if (value) {
-        Struct_1403df0e0_last* last = (Struct_1403df0e0_last*)node->unk08;  // src: GUESS (low)
+        Struct_1403df0e0_last* last = (Struct_1403df0e0_last*)node->next;  // src: GUESS (low)
         // Walk the node[1] chain to the tail before appending.
         while (last) {
             node = last;
-            last = (Struct_1403df0e0_last*)last->unk08;
+            last = (Struct_1403df0e0_last*)last->next;
         }
         if (node->unk00) {
             if (transform) {
-                node->unk08 = transform(value, arg);
+                node->next = transform(value, arg);
             } else {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -46,9 +46,9 @@ extern "C" void sub_1403df0e0(Struct_1403df0e0_last* node /* src: GUESS (low) */
                 if (newNode) {
                     *newNode = *srcValue;
                     ((Struct_1403df0e0_srcValue*)newNode)->unk08 = 0;
-                    node->unk08 = (long long)newNode;
+                    node->next = (long long)newNode;
                 } else {
-                    node->unk08 = 0;
+                    node->next = 0;
                 }
             }
         } else {

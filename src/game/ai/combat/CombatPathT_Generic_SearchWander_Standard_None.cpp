@@ -54,13 +54,13 @@ struct Struct_1408cc910_newRequest {
     unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
     int unk118;                         // 118
     unsigned char _pad_11C[0x4];
-    void* unk120;                       // 120
-    int unk128;                         // 128
-    int unk12C;                         // 12C
-    int unk130;                         // 130
+    void* searchVolume;                       // 120  src: GUESS (medium)
+    int goalPosition;                         // 128  src: GUESS (medium)
+    int goalPositionY;                         // 12C  src: GUESS (medium)
+    int goalPositionZ;                         // 130  src: GUESS (medium)
     unsigned char _pad_134[0x4];
-    void* unk138;                       // 138
-    void* unk140;                       // 140
+    void* losMap;                       // 138  src: GUESS (medium)
+    void* navmeshSearch;                       // 140  src: GUESS (medium)
     unsigned char unk148[0x8];          // 148  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408cc910_newRequest) == 0x150, "Struct_1408cc910_newRequest layout");
@@ -109,7 +109,7 @@ struct Struct_1408cca50_src {
     unsigned char _pad_0[0x118];
     unsigned int unk118;  // 118
     unsigned char _pad_11C[0x4];
-    Struct_1408cca50_srcRef* unk120;    // 120
+    Struct_1408cca50_srcRef* ref;    // 120  src: GUESS (low)
     unsigned int unk128;                // 128
     unsigned int unk12C;                // 12C
     unsigned int unk130;                // 130
@@ -294,16 +294,16 @@ long long CombatPathT_Generic_SearchWander_Standard_None::CreatePathingRequest_1
         CombatPathingRequest_ctor_e4d90((void**)newRequest);
         newRequest->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander_Co_vftable;
         newRequest->unk118 = (this->unk40);
-        newRequest->unk120 = (void*)this->searchVolume;
+        newRequest->searchVolume = (void*)this->searchVolume;
         if (this->searchVolume)
             _InterlockedIncrement((volatile long*)((char*)this->searchVolume + 0x80));
-        newRequest->unk128 = this->goalPosition;
-        newRequest->unk12C = this->goalPositionY;
-        newRequest->unk130 = this->goalPositionZ;
-        newRequest->unk138 = (void*)this->losMap;
+        newRequest->goalPosition = this->goalPosition;
+        newRequest->goalPositionY = this->goalPositionY;
+        newRequest->goalPositionZ = this->goalPositionZ;
+        newRequest->losMap = (void*)this->losMap;
         if (this->losMap)
             _InterlockedIncrement((volatile long*)((char*)this->losMap + 0x70));
-        newRequest->unk140 = (void*)this->navmeshSearch;
+        newRequest->navmeshSearch = (void*)this->navmeshSearch;
         _mm_storeu_si128((__m128i*)&newRequest->unk148, _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));
     } else {
         newRequest = 0;
@@ -341,8 +341,8 @@ void* CombatPathT_Generic_SearchWander_Standard_None::CloneRequest_1408cca50() {
         clone->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander_Co_vftable;
         // Copy the request fields; the two embedded refcounted pointers get an extra reference.
         clone->unk118 = src->unk118;
-        clone->unk120 = src->unk120;
-        srcRef = src->unk120;
+        clone->unk120 = src->ref;
+        srcRef = src->ref;
         if (srcRef)
             _InterlockedIncrement((volatile long*)&srcRef->unk80);
         clone->unk128 = src->unk128;

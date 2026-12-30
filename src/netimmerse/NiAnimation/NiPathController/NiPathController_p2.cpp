@@ -21,7 +21,7 @@ namespace {
 // Struct_140f82170_countOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f82170_countOwner {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int elemCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f82170_countOwner) == 0x14, "Struct_140f82170_countOwner layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140f83e00_curve: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f83e00_curve {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int keyCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f83e00_curve) == 0x14, "Struct_140f83e00_curve layout");
 }
@@ -169,7 +169,7 @@ unsigned int NiPathController::CopyMembers(NiPathController* pkDest /* name src:
         Struct_140f82170_countOwner* countOwner = (Struct_140f82170_countOwner*)this->pathData;  // this: GUESS (low)
         unsigned int elemCount;  // this: GUESS (low)
         if (countOwner)
-            elemCount = countOwner->unk10;
+            elemCount = countOwner->elemCount;
         else
             elemCount = 0;
         unsigned long long byteCount = 4ULL * elemCount;  // this: GUESS (medium)
@@ -368,7 +368,7 @@ float* NiPathController::GetPercentLoc(float t /* src: GUESS (medium) */, unsign
     loIndex = 0;
     wrapped = t;
     if (curve)
-        keyCount = curve->unk10;
+        keyCount = curve->keyCount;
     else
         keyCount = 0;
     frac = 0.0f;

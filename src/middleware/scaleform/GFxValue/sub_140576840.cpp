@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_140576840_p) == 0x10, "Struct_140576840_p layout");
 namespace {
 // Struct_140576840_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140576840_self {
-    unsigned int unk00;  // 00
+    unsigned int count;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* elements;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140576840_self) == 0x18, "Struct_140576840_self layout");
@@ -35,11 +35,11 @@ extern "C" void BSScaleformExternalTexture_ReleaseRefs_Thunk(void*);  // 1405763
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140576840(Struct_140576840_self* self, unsigned int count, void* a3) {
-    if (self->unk08) {
+    if (self->elements) {
         self->unk10 = a3;
         return;
     }
-    self->unk00 = count;
+    self->count = count;
     unsigned long long rbp = count;
     unsigned long long hi;
     unsigned long long lo = _umul128(rbp, 0x28, &hi);
@@ -58,6 +58,6 @@ extern "C" void sub_140576840(Struct_140576840_self* self, unsigned int count, v
     } else {
         elements = 0;
     }
-    self->unk08 = elements;
+    self->elements = elements;
     self->unk10 = a3;
 }

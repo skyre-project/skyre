@@ -9,7 +9,7 @@ namespace {
 // Struct_1401c6ab0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c6ab0_newObj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refWord;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401c6ab0_newObj) == 0x14, "Struct_1401c6ab0_newObj layout");
 }
@@ -19,7 +19,7 @@ namespace {
 struct Struct_1401c6ab0_oldObj {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refWord;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401c6ab0_oldObj) == 0x18, "Struct_1401c6ab0_oldObj layout");
@@ -39,22 +39,22 @@ extern "C" char** sub_1401c6ab0(Struct_1401c6ab0_dstRef* dstRef /* src: GUESS (m
     if ((char*)newObj != (char*)oldObj) {
         if (newObj) {
             // add one reference to the incoming object (count unit 0x1000 in the high bits)
-            int refWord = newObj->unk10;  // src: GUESS (medium)
+            int refWord = newObj->refWord;  // src: GUESS (medium)
             int prev;
             do {
                 prev = refWord;
-                refWord = _InterlockedCompareExchange((long*)&newObj->unk10, prev + 0x1000, prev);
+                refWord = _InterlockedCompareExchange((long*)&newObj->refWord, prev + 0x1000, prev);
             } while (refWord != prev);
         }
         dstRef->unk00 = newObj;
         if (oldObj) {
             // drop one reference from the outgoing object
-            int refWord = oldObj->unk10;  // src: GUESS (medium)
+            int refWord = oldObj->refWord;  // src: GUESS (medium)
             int prev, c;  // src: GUESS (medium)
             do {
                 prev = refWord;
                 c = prev - 0x1000;
-                refWord = _InterlockedCompareExchange((long*)&oldObj->unk10, c, prev);
+                refWord = _InterlockedCompareExchange((long*)&oldObj->refWord, c, prev);
             } while (refWord != prev);
             // count reached zero: call the object's vslot 0 (destructor-like) with 1
             if ((c & 0xfffff000) == 0) ((PolymorphicObject*)oldObj)->DeletingDtor(1);

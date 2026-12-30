@@ -85,7 +85,7 @@ struct Struct_140559b30_node {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140559b30_node) == 0x18, "Struct_140559b30_node layout");
 }
@@ -271,11 +271,11 @@ TESForm* BGSAudio::FindSoundForm(Struct_1401bb0c0* editorId /* src: GUESS (mediu
         if ((*(char**)&g_BGSAudio_ptr)) {
             u64 bucket = (g_BGSAudio_int - 1u) & hash;  // src: GUESS (high) -- mask by table size [retyped bucket -> u64: GUESS (confidence: low), read off the code]
             Struct_140559b30_node* node = &((Struct_140559b30_node*)(*(char**)&g_BGSAudio_ptr))[bucket];  // src: GUESS (medium) -- bucket node
-            if (node->unk10 != 0) {
+            if (node->next != 0) {
                 // walk the chain until the sentinel node
                 do {
                     if (node->unk00 == key) return (TESForm*)(node->unk08);
-                    node = (Struct_140559b30_node*)node->unk10;
+                    node = (Struct_140559b30_node*)node->next;
                 } while ((char*)node != g_BGSAudio_FindSoundForm_ptr);
             }
         }

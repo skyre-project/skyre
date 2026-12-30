@@ -79,7 +79,7 @@ __forceinline void releaseObj(void* o) {
 namespace {
 // Struct_1414c1870_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c1870_slot {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
     void* unk10;                        // 10
@@ -253,7 +253,7 @@ bool BSScript__Internal__VirtualMachine::LoadMessages(BSMemStorage* stream /* sr
                 if (idx != 0xFFFFFFFFu) {
                     char* data = (*(char**)&arr->data);  // src: GUESS (medium)
                     Struct_1414c1870_slot* slot = (Struct_1414c1870_slot*)(data + (uintptr_t)idx * 0x18);  // src: GUESS (medium)
-                    slot->unk00 = entry.type;
+                    slot->type = entry.type;
                     slot->unk08 = entry.obj1;
                     if (entry.obj1)
                         _InterlockedIncrement((volatile long*)entry.obj1);

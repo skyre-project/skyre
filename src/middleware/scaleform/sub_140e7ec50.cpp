@@ -21,7 +21,7 @@ namespace {
 // Struct_140e7ec50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e7ec50_a1 {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
+    unsigned long long vertIndex;           // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
     unsigned char _pad_40[0x8];
     unsigned long long unk48;           // 48
@@ -40,7 +40,7 @@ extern "C" void sub_140e7ec50(Struct_140e7ec50_a1* shape /* src: GUESS (medium) 
         (uint32_t*)&((Struct_140e7ec50_lastPathIdx_el*)(((uint64_t*)shape->unk68)[(lastPathIdx >> 6)]))[(lastPathIdx & 0x3F)]);
 
     if (lastPath[1] != 0) {
-        uint64_t lastVertIdx = shape->unk30 - 1;
+        uint64_t lastVertIdx = shape->vertIndex - 1;
         uint32_t lastPacked = ((uint32_t*)(((uint64_t*)shape->unk48)[(lastVertIdx >> 6)]))[(lastVertIdx & 0x3F)];
         int16_t lastX = static_cast<int16_t>(lastPacked) >> 1;
         if (pointX == lastX && static_cast<uint16_t>(pointY) == static_cast<uint16_t>(lastPacked >> 16)) {
@@ -48,7 +48,7 @@ extern "C" void sub_140e7ec50(Struct_140e7ec50_a1* shape /* src: GUESS (medium) 
         }
     }
 
-    uint64_t vertIdx = shape->unk30;
+    uint64_t vertIdx = shape->vertIndex;
     uint64_t pageIdx = vertIdx >> 6;
     union {
         struct {
@@ -61,12 +61,12 @@ extern "C" void sub_140e7ec50(Struct_140e7ec50_a1* shape /* src: GUESS (medium) 
     packed.s.y = pointY;
 
     if (pageIdx >= shape->unk38) {
-        GArrayPagedBase_allocatePage_813c0(&shape->unk30, pageIdx);
-        vertIdx = shape->unk30;
+        GArrayPagedBase_allocatePage_813c0(&shape->vertIndex, pageIdx);
+        vertIdx = shape->vertIndex;
     }
 
     ((uint32_t*)(((uint64_t*)shape->unk48)[pageIdx]))[(vertIdx & 0x3F)] = packed.u;
-    ++shape->unk30;
+    ++shape->vertIndex;
 
     uint64_t pathIdx = shape->unk50 - 1;
     uint64_t pageBase = ((uint64_t*)shape->unk68)[(pathIdx >> 6)];

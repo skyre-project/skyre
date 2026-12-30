@@ -19,9 +19,9 @@ namespace {
 // Struct_1412181d0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412181d0_arr {
     Struct_1412181d0_unk00_el* unk00;   // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1412181d0_arr) == 0x18, "Struct_1412181d0_arr layout");
@@ -125,7 +125,7 @@ char MovementMessageWarpToMultiple::Read(void* reader /* src: GUESS (medium) */)
     if (!count) {
         char* p = (char*)arr->unk00;
         if (p) {
-            unsigned int curSize = arr->unk10;
+            unsigned int curSize = arr->size;
             if (curSize) {
                 u64 left = curSize;
                 do {
@@ -135,15 +135,15 @@ char MovementMessageWarpToMultiple::Read(void* reader /* src: GUESS (medium) */)
                 } while (left);
             }
         }
-        arr->unk10 = newSize;
+        arr->size = newSize;
     } else {
-        unsigned int curSize = arr->unk10;
+        unsigned int curSize = arr->size;
         if (count != curSize) {
-            unsigned int cap = arr->unk08;
+            unsigned int cap = arr->capacity;
             if (count <= cap) {
                 if (count < curSize) {
                     res = DestructEntryRange((char**)arr, count, curSize - count);
-                    arr->unk10 = newSize;
+                    arr->size = newSize;
                     goto loop_start;
                 }
             } else {
@@ -155,11 +155,11 @@ char MovementMessageWarpToMultiple::Read(void* reader /* src: GUESS (medium) */)
                 if (!res) {
                     goto loop_start;
                 }
-                curSize = arr->unk10;
+                curSize = arr->size;
             }
             res = BSTArray_ConstructDefaultItems_18440((long long*)arr, curSize, newSize - curSize);
         }
-        arr->unk10 = newSize;
+        arr->size = newSize;
     }
 
 loop_start:

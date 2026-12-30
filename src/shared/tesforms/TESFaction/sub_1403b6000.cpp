@@ -10,7 +10,7 @@ namespace {
 // Struct_1403b6000_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b6000_child {
     void* unk00;                        // 00
-    Struct_1403b6000_child* unk08;      // 08
+    Struct_1403b6000_child* next;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b6000_child) == 0x10, "Struct_1403b6000_child layout");
 }
@@ -33,8 +33,8 @@ extern "C" void sub_1403b6000(Struct_1403b6000_child* list /* src: GUESS (low) *
     Opaque_1403b6000_link* link;  // src: GUESS (low)
     if (node) {
         do {
-            link = (Opaque_1403b6000_link*)((char*)&node->unk08);
-            node = node->unk08;
+            link = (Opaque_1403b6000_link*)((char*)&node->next);
+            node = node->next;
             *(void**)link = 0;
             Struct_1403b6000_child* child = (Struct_1403b6000_child*)base->unk08;  // src: GUESS (medium)
             if (child) {

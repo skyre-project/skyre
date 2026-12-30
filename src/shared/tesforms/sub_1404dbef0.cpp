@@ -82,7 +82,7 @@ namespace {
 struct Struct_1404dbef0_n {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404dbef0_n) == 0x18, "Struct_1404dbef0_n layout");
 }
@@ -118,7 +118,7 @@ static_assert(sizeof(Struct_1404dbef0_item) == 0x18, "Struct_1404dbef0_item layo
 namespace {
 // Struct_1404dbef0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404dbef0_slot {
-    void* unk00;  // 00
+    void* slotObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404dbef0_slot) == 0x8, "Struct_1404dbef0_slot layout");
 }
@@ -142,7 +142,7 @@ struct Struct_1404dbef0_scrap {
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404dbef0_scrap) == 0x20, "Struct_1404dbef0_scrap layout");
@@ -274,13 +274,13 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                             char* buckets = (char*)cells->cellMap.entries;
                             if (buckets) {
                                 Struct_1404dbef0_n* n = &((Struct_1404dbef0_n*)buckets)[((unsigned long long)(cells->cellMap.capacity - 1) & h)];
-                                bool end = n->unk10 == 0;
+                                bool end = n->next == 0;
                                 while (!end) {
                                     if (*(unsigned*)n == key) {
                                         val = (Struct_1404dbef0_val*)n->unk08;
                                         break;
                                     }
-                                    n = (Struct_1404dbef0_n*)n->unk10;
+                                    n = (Struct_1404dbef0_n*)n->next;
                                     end = (char*)n == (char*)cells->cellMap.sentinel;
                                 }
                             }
@@ -317,13 +317,13 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                     if (keep) {
                         Opaque_1404dbef0_tmp2* tmp2;
                         Struct_1404dbef0_slot* slot = (Struct_1404dbef0_slot*)NavMeshArray_GetNavMeshByIndex((char*)TESObjectCELL_GetNavMeshArray(ent), (void**)&tmp2, j);
-                        Struct_1404dbef0_v71* slotObject = (Struct_1404dbef0_v71*)slot->unk00;
+                        Struct_1404dbef0_v71* slotObject = (Struct_1404dbef0_v71*)slot->slotObject;
                         if (slotObject)
                             _InterlockedIncrement((volatile long*)&slotObject->unk30);
                         AllocFunctor f;
                         f.vtbl = vtbl_1417efb40;
                         f.arr = scrap;
-                        unsigned at = BSTArrayBase_AddUninitialized(&scrap->unk18, (IAllocatorFunctor*)&f,
+                        unsigned at = BSTArrayBase_AddUninitialized(&scrap->count, (IAllocatorFunctor*)&f,
                                                                     scrap->unk10, 8);
                         f.vtbl = vtbl_1417e1408;
                         if (at != 0xFFFFFFFFu) {
@@ -352,7 +352,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
         BSTArrayBase_dtor_e0ca0(&arr.size);
     }
 
-    if (!found || !scrap->unk18)
+    if (!found || !scrap->count)
         return false;
 
     unsigned idx = 0;
@@ -372,7 +372,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                 continue;
             char* navMeshObject = 0;
             if (BSNavmeshInfo_GetNavMesh((char*)r, &navMeshObject)) {
-                unsigned cnt = scrap->unk18;
+                unsigned cnt = scrap->count;
                 bool already = false;
                 if (cnt) {
                     unsigned at = 0xFFFFFFFFu;
@@ -408,7 +408,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                                     AllocFunctor f;
                                     f.vtbl = vtbl_1417efb40;
                                     f.arr = scrap;
-                                    unsigned at = BSTArrayBase_AddUninitialized(&scrap->unk18, (IAllocatorFunctor*)&f,
+                                    unsigned at = BSTArrayBase_AddUninitialized(&scrap->count, (IAllocatorFunctor*)&f,
                                                                                 scrap->unk10, 8);
                                     f.vtbl = vtbl_1417e1408;
                                     if (at != 0xFFFFFFFFu) {
@@ -426,6 +426,6 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
         }
         relRef8(ent);
         ++idx;
-    } while (idx < scrap->unk18);
+    } while (idx < scrap->count);
     return true;
 }

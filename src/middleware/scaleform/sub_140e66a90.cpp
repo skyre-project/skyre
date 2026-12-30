@@ -37,7 +37,7 @@ namespace {
 // Struct_140e66a90_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be GFxMesh (confidence: medium), field names from there)
 struct Struct_140e66a90_a1 {
     unsigned int StyleCount;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int index;                 // 04  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int FillType;  // 10
     unsigned char _pad_14[0x4];
@@ -90,7 +90,7 @@ extern "C" long long sub_140e66a90(Struct_140e66a90_a1* self, GFxDisplayContext*
         ((void (*)(void*, unsigned int, void*, void*, void*))(*(void***)r15)[0x128 / 8])(
             r15, self->FillType, ptrs[0], ptrs[1], ptrs[2]);
     } else if (fillsSize) {
-        unsigned int idx = self->unk04;
+        unsigned int idx = self->index;
         char* z = imgAdjustMatrices ? (char*)&((Struct_140e66a90_imgAdjustMatrices_el*)imgAdjustMatrices)[idx] : 0;
         GFxFillStyle_Apply((unsigned char*)&((GFxFillStyle*)pfills)[idx], object, scaleMultiplier, z);
     }

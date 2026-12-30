@@ -6,7 +6,7 @@ namespace {
 struct Struct_140d15830_slot {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08  first argument of the setter
-    char* unk10;                        // 10  pointer to the object's header, 0x20 past the object; null when there is no object
+    char* header;                        // 10  pointer to the object's header, 0x20 past the object; null when there is no object  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d15830_slot) == 0x18, "Struct_140d15830_slot layout");
 }
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140d15830_slot) == 0x18, "Struct_140d15830_slot layo
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0: GASValue::SetAsObject; src: SCALEFORM_SDK
 
 extern "C" void sub_140d15830(Struct_140d15830_slot* slot /* src: GUESS (high) */) {
-    char* header = slot->unk10;
+    char* header = slot->header;
     char* object = header ? header - 0x20 : nullptr;
     GASValue_SetAsObject(slot->unk08, object);
 }

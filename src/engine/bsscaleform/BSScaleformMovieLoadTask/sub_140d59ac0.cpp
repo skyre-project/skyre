@@ -28,7 +28,7 @@ namespace {
 // Struct_140d59ac0_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d59ac0_freeNode {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long freeIndex;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d59ac0_kv: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d59ac0_kv {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long valuePtr;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d59ac0_kv) == 0x10, "Struct_140d59ac0_kv layout");
 }
@@ -68,12 +68,12 @@ L6:
     ++header->unk00;
     char* nodes = (char*)table->unk00;  // src: GUESS (medium) node array base
     Struct_140d59ac0_freeNode* homeNode = (Struct_140d59ac0_freeNode*)&((Struct_140d59ac0_nodes_el*)nodes)[home];  // src: GUESS (medium) node at home bucket
-    unsigned long long storedKey = homeNode->unk10;  // src: GUESS (medium) chain link / key state
+    unsigned long long storedKey = homeNode->freeIndex;  // src: GUESS (medium) chain link / key state
     unsigned int* valuePtr;  // src: GUESS (high) returned value pointer
     if (storedKey == 0xFFFFFFFFFFFFFFFEULL) {
-        homeNode->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        homeNode->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
         GStringLH_CopyConstructHelper(&homeNode->unk20, (unsigned long long*)kv->unk00);
-        valuePtr = (unsigned int*)kv->unk08;
+        valuePtr = (unsigned int*)kv->valuePtr;
         homeNode->unk28 = *valuePtr;
         homeNode->unk18 = home;
     } else {
@@ -84,27 +84,27 @@ L6:
         unsigned long long occupantHome = homeNode->unk18;  // src: GUESS (medium) home index of colliding node
         Struct_140d59ac0_freeNode* freeNode = (Struct_140d59ac0_freeNode*)&((Struct_140d59ac0_nodes_el*)nodes)[freeIdx];  // src: GUESS (medium) free node found by probe
         if (occupantHome == home) {
-            freeNode->unk10 = storedKey;
+            freeNode->freeIndex = storedKey;
             freeNode->unk18 = homeNode->unk18;
             GStringLH_CopyConstructHelper(&freeNode->unk20, &homeNode->unk20);
             freeNode->unk28 = homeNode->unk28;
             GString_assign_fd1f0(&homeNode->unk20, (unsigned long long*)kv->unk00);
-            valuePtr = (unsigned int*)kv->unk08;
+            valuePtr = (unsigned int*)kv->valuePtr;
             homeNode->unk28 = *valuePtr;
-            homeNode->unk10 = freeIdx;
+            homeNode->freeIndex = freeIdx;
         } else {
             u64* link = (u64*)&((Struct_140d59ac0_nodes_el*)nodes)[occupantHome].unk10;  // src: GUESS (medium) chain walk to predecessor
             while (*link != home)
                 link = (u64*)&((Struct_140d59ac0_nodes_el*)nodes)[*link].unk10;
-            freeNode->unk10 = storedKey;
+            freeNode->freeIndex = storedKey;
             freeNode->unk18 = homeNode->unk18;
             GStringLH_CopyConstructHelper(&freeNode->unk20, &homeNode->unk20);
             freeNode->unk28 = homeNode->unk28;
             *link = freeIdx;
             GString_assign_fd1f0(&homeNode->unk20, (unsigned long long*)kv->unk00);
-            valuePtr = (unsigned int*)kv->unk08;
+            valuePtr = (unsigned int*)kv->valuePtr;
             homeNode->unk28 = *valuePtr;
-            homeNode->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            homeNode->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
         }
         homeNode->unk18 = home;
     }

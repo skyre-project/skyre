@@ -16,12 +16,12 @@ namespace {
 // Struct_14104d9e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104d9e0_self {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short flags;  // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_14104d9e0_self) == 0x20, "Struct_14104d9e0_self layout");
 }
 extern "C" void sub_14104d9e0(Struct_14104d9e0_self* self, const Struct_14104d9e0_other* other) {
-    unsigned short flags = self->unk18;
-    self->unk18 = (const int)other->unk10 != 0 ? (unsigned short)(flags | 1) : (unsigned short)(flags & 0xfffe);
+    unsigned short flags = self->flags;
+    self->flags = (const int)other->unk10 != 0 ? (unsigned short)(flags | 1) : (unsigned short)(flags & 0xfffe);
 }

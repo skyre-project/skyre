@@ -9,11 +9,11 @@ namespace {
 struct Struct_1414add10_table {
     unsigned char _pad_0[0x4];
     int unk04;                          // 04
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    int freeCount;                          // 08  src: GUESS (low)
+    unsigned int freeIndex;                 // 0C  src: GUESS (medium)
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* buckets;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414add10_table) == 0x28, "Struct_1414add10_table layout");
 }
@@ -39,7 +39,7 @@ extern "C" bool sub_1414add10(Struct_1414add10_table* self /* src: GUESS (medium
     unsigned index;  // src: GUESS (medium) home bucket index
     HNode* bucket;  // src: GUESS (medium) home bucket node
 top:
-    buckets = (HNode*)table->unk20;
+    buckets = (HNode*)table->buckets;
     if (!buckets) {
         HashMap_Resize(self);
         goto top;
@@ -55,23 +55,23 @@ top:
             node = node->next;
         } while (node != (HNode*)table->unk10);
 
-        unsigned freeCount = table->unk08;  // src: GUESS (low) free-slot counter
+        unsigned freeCount = table->freeCount;  // src: GUESS (low) free-slot counter
         HNode* freeSlot = 0;  // src: GUESS (low) free node found by scan
         if (!freeCount) {
             HashMap_Resize(self);
             goto top;
         }
-        unsigned freeIndex = table->unk0C;  // src: GUESS (low) free-slot cursor
+        unsigned freeIndex = table->freeIndex;  // src: GUESS (low) free-slot cursor
         HNode* candidate;  // src: GUESS (low) scan candidate
         do {
             freeIndex = (unsigned)mask & (freeIndex - 1);
-            table->unk0C = freeIndex;
+            table->freeIndex = freeIndex;
             candidate = buckets + freeIndex;
             if (candidate->next)
                 candidate = freeSlot;
             freeSlot = candidate;
         } while (!candidate);
-        table->unk08 = (int)freeCount - 1;
+        table->freeCount = (int)freeCount - 1;
         if (!freeSlot) {
             HashMap_Resize(self);
             goto top;
@@ -108,7 +108,7 @@ top:
         if (*value)
             _InterlockedIncrement(*value);
         bucket->next = head;
-        --table->unk08;
+        --table->freeCount;
     }
     return true;
 }

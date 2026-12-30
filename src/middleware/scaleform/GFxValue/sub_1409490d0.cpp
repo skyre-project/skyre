@@ -18,7 +18,7 @@ struct Struct_1409490d0_a1 {
     void* unk00;                        // 00
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    void* unk38;                        // 38
+    void* mgr;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409490d0_a1) == 0x40, "Struct_1409490d0_a1 layout");
 }
@@ -68,7 +68,7 @@ __forceinline void SetMember(char* a1, const char* name, GFxValue& val) {
 }  // namespace
 
 extern "C" void sub_1409490d0(Struct_1409490d0_a1* entry /* src: GUESS (medium) */, Struct_1409490d0_a2* source /* src: GUESS (medium) */, __int64 displayName /* src: GUESS (medium) */) {
-    void* mgr = entry->unk38;
+    void* mgr = entry->mgr;
     (*(void(__fastcall**)(void*, char*, void*, void*, int))(*(char**)mgr + 0x68))(mgr, (char*)entry, nullptr, nullptr, 0);
 
     {
@@ -86,7 +86,7 @@ extern "C" void sub_1409490d0(Struct_1409490d0_a1* entry /* src: GUESS (medium) 
 
     if (source->unk18 > 0) {
         GFxValue arr;
-        void* mgr2 = entry->unk38;
+        void* mgr2 = entry->mgr;
         (*(void(__fastcall**)(void*, GFxValue*))(*(char**)mgr2 + 0x70))(mgr2, &arr);
         GFxValue_ObjectInterface_SetArraySize(arr.pInterface, arr.value, source->unk18);
         unsigned int i = 0;

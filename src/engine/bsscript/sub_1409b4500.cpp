@@ -18,7 +18,7 @@ namespace {
 // Struct_1409b4500_value: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b4500_value {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* innerRec;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b4500_value) == 0x10, "Struct_1409b4500_value layout");
 }
@@ -139,7 +139,7 @@ after_first:
                         _InterlockedIncrement((volatile long*)value);
                         ref2.p = (char*)value;
                         BSTSmartPointerIntrusiveRefCount_Release(nullptr);
-                        Struct_1409b4500_innerRec* innerRec = (Struct_1409b4500_innerRec*)value->unk08;  // src: GUESS (medium)
+                        Struct_1409b4500_innerRec* innerRec = (Struct_1409b4500_innerRec*)value->innerRec;  // src: GUESS (medium)
                         if (innerRec) {
                             ok = 1;
                             src1 = (char**)&innerRec->unk08;
@@ -158,7 +158,7 @@ do_copy:
     BSFixedString_assign_b11e0(out1, src1);
     char** src2;  // src: GUESS (medium)
     if (ok)
-        src2 = (char**)(((Struct_1409b4500_value*)ref2.p)->unk08 + 0x10);
+        src2 = (char**)(((Struct_1409b4500_value*)ref2.p)->innerRec + 0x10);
     else
         src2 = (char**)GetEmptyUserEvent();
     BSFixedString_assign_b11e0(out2, src2);

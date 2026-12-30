@@ -96,7 +96,7 @@ namespace {
 // Struct_140d51380_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d51380_m {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* pLoadQueueMTHead;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d51380_m) == 0x10, "Struct_140d51380_m layout");
 }
@@ -162,7 +162,7 @@ namespace {
 // Struct_140d51380_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d51380_v7 {
     unsigned char _pad_0[0x8];
-    Struct_140d51380_v7* unk08;  // 08
+    Struct_140d51380_v7* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     Struct_140d51380_p* unk20;  // 20
 };
@@ -259,7 +259,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
             ++index;
             Struct_140d51380_p* p = loadQueueMTHead->unk20;
             p->unkC8 = 1;
-            loadQueueMTHead = loadQueueMTHead->unk08;
+            loadQueueMTHead = loadQueueMTHead->next;
         } while (loadQueueMTHead);
 
         if (index) {
@@ -305,7 +305,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
     }
 
     for (Struct_140d51380_m* m = (Struct_140d51380_m*)self->pLoadQueueMTHead; m; m = (Struct_140d51380_m*)self->pLoadQueueMTHead) {
-        self->pLoadQueueMTHead = m->unk08;
+        self->pLoadQueueMTHead = m->pLoadQueueMTHead;
         (*(void (**)(void*, uint32_t))(*(char**)m + 0x0))(m, 1);
     }
 

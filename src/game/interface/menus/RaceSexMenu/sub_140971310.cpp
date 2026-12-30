@@ -8,7 +8,7 @@ struct Struct_140971310_list {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140971310_list) == 0x20, "Struct_140971310_list layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_140971310_subList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140971310_subList {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* subBegin;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x4];
@@ -29,7 +29,7 @@ extern "C" unsigned int sub_140971310(char* table /* src: GUESS (medium) */, int
     s64 match = 0;  // src: GUESS (medium)
     unsigned int found;  // src: GUESS (medium)
     unsigned int result = 0;  // src: GUESS (medium)
-    unsigned int count = list->unk18;  // src: GUESS (low)
+    unsigned int count = list->count;  // src: GUESS (low)
     if (count) {
         long long* it = (long long*)list->unk08;
         long long* end = it + count;  // src: GUESS (medium)
@@ -49,7 +49,7 @@ extern "C" unsigned int sub_140971310(char* table /* src: GUESS (medium) */, int
         unsigned int subCount = *(unsigned int*)(table + (long long)index * 0x18 + 0x50);  // src: GUESS (medium)
         Struct_140971310_subList* subList = (Struct_140971310_subList*)(table + (long long)index * 0x18);  // src: GUESS (medium)
         if (subCount) {
-            long long* subBegin = (long long*)subList->unk40;  // src: GUESS (medium)
+            long long* subBegin = (long long*)subList->subBegin;  // src: GUESS (medium)
             long long* subEnd = subBegin + subCount;  // src: GUESS (medium)
             for (; subBegin != subEnd; ++subBegin) {
                 if (*subBegin == match) break;

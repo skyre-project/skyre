@@ -9,7 +9,7 @@ namespace {
 // field names: those of hkStringBuf at the same offsets
 struct Struct_140aad370_self {
     void* string;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int need;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
@@ -21,7 +21,7 @@ extern "C" void hkArrayUtil_reserve(void*, void*, int, int);  // 140aa36f0
 extern "C" void hkString_memCpy(void*, const char*, int);  // 140aa5f70
 extern "C" char desc_1420bce00[];
 extern "C" void* sub_140aad370(Struct_140aad370_self* self, const char* src) {
-    self->unk08 = 0;
+    self->need = 0;
     self->string = &self->unk10;
     self->unk0C = 0x80000080;
     if (src != 0) {
@@ -34,12 +34,12 @@ extern "C" void* sub_140aad370(Struct_140aad370_self* self, const char* src) {
             if (need < dbl) nc = dbl;
             hkArrayUtil_reserve(desc_1420bce00, self, nc, 1);
         }
-        self->unk08 = need;
+        self->need = need;
         F_(char, F_(char*, self, 0), (long long)n) = 0;
         hkString_memCpy(self->string, src, n);
         return self;
     }
-    self->unk08 = 1;
+    self->need = 1;
     self->unk10 = 0;
     return self;
 }

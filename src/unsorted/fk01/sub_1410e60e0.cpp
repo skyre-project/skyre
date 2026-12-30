@@ -22,8 +22,8 @@ namespace {
 // Struct_1410e60e0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e60e0_elem {
     unsigned char _pad_0[0x50];
-    int unk50;                          // 50
-    unsigned short unk54;               // 54
+    int index;                          // 50  src: GUESS (low)
+    unsigned short redirect;               // 54  src: GUESS (low)
     unsigned char _pad_56[0x2];
 };
 static_assert(sizeof(Struct_1410e60e0_elem) == 0x58, "Struct_1410e60e0_elem layout");
@@ -71,10 +71,10 @@ extern "C" char* sub_1410e60e0(const Struct_1410e60e0_a1* table /* src: GUESS (l
         if (high != (1u << (32 - shift)) - 1) {
             const char* arr = (const char* const)table->unkA8;
             const Struct_1410e60e0_elem* elem = (Struct_1410e60e0_elem*)&((Struct_1410e60e0_arr_el*)arr)[(int)(high - 1)];
-            uint16_t redirect = elem->unk54;
+            uint16_t redirect = elem->redirect;
             if (redirect != 0xFFFF)
                 elem = (Struct_1410e60e0_elem*)&((Struct_1410e60e0_arr_el*)arr)[redirect];
-            idx = elem->unk50;
+            idx = elem->index;
             switch ((const uint8_t)table->materialType) {
             case 1:
                 return base + idx * (int)(const uint16_t)table->materialStriding;

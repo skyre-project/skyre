@@ -75,7 +75,7 @@ namespace {
 // Struct_14038de50_source: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14038de50_source {
     Struct_14038de50_unk00* unk00;      // 00
-    void* unk08;                        // 08
+    void* slots;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14038de50_source) == 0x10, "Struct_14038de50_source layout");
 }
@@ -211,7 +211,7 @@ void BGSEntryPointFunction::SelectSpellFunction(Character* ctx /* src: GUESS (lo
             }
         }
         if (!source || (*(unsigned (**)(void*))(source->unk00)->unk08)(source) == 5)
-            **slots = source->unk08;
+            **slots = source->slots;
     }
 }
 

@@ -19,16 +19,16 @@ namespace {
 // Struct_141236ad0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141236ad0_out {
     unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float scaledX;                        // 04  src: GUESS (low)
+    float scaledY;                        // 08  src: GUESS (low)
+    float scaledZ;                        // 0C  src: GUESS (low)
     long long unk10;                    // 10
     float unk18;                        // 18
     float unk1C;                        // 1C
     float unk20;                        // 20
     float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float negOffsetX;                        // 28  src: GUESS (low)
+    float adjustedY;                        // 2C  src: GUESS (low)
     float unk30;                        // 30
     unsigned int unk34;                 // 34
     unsigned int unk38;                 // 38
@@ -75,15 +75,15 @@ extern "C" char sub_141236ad0(Struct_141236ad0_self* self /* src: GUESS (medium)
     movementRotation = 0;
     movementRotationZ = 0;
     ((void (*)(void*, void*))(*(IMovementState_vtbl**)obj)->DoGetMovementRotation)(obj, &movementRotation);
-    MovementUtils_ComputeDirectionFromEulerAngles(&movementRotation, &out->unk04);
+    MovementUtils_ComputeDirectionFromEulerAngles(&movementRotation, &out->scaledX);
     IMovementState* o = (IMovementState*)self->unk00;
     float scale = o->DoGetMovementSpeed();  // src: GUESS (medium)
-    float scaledX = scale * out->unk04;
-    float scaledY = scale * out->unk08;
-    float scaledZ = scale * out->unk0C;
-    out->unk04 = scaledX;
-    out->unk08 = scaledY;
-    out->unk0C = scaledZ;
+    float scaledX = scale * out->scaledX;
+    float scaledY = scale * out->scaledY;
+    float scaledZ = scale * out->scaledZ;
+    out->scaledX = scaledX;
+    out->scaledY = scaledY;
+    out->scaledZ = scaledZ;
     o = (IMovementState*)self->unk00;
     float t = o->DoGetRotationSpeed();
     out->unk10 = 0;
@@ -123,14 +123,14 @@ extern "C" char sub_141236ad0(Struct_141236ad0_self* self /* src: GUESS (medium)
     if (ok) {
         float g = ((float (*)(char*))MovementUtils_ComputeHeadingFromVector)((char*)&pathTangent);
         out->unk30 = g;
-        *(long long*)&out->unk28 = 0;  // src: GUESS (confidence: medium) (read off the code: member long long)
+        *(long long*)&out->negOffsetX = 0;  // src: GUESS (confidence: medium) (read off the code: member long long)
         float negOffsetX = -self->unk1C;
-        out->unk28 = negOffsetX;
-        float adjustedY = out->unk2C - self->unk20;
-        out->unk2C = adjustedY;
+        out->negOffsetX = negOffsetX;
+        float adjustedY = out->adjustedY - self->unk20;
+        out->adjustedY = adjustedY;
         float adjustedHeading = out->unk30 - self->unk24;
         out->unk30 = adjustedHeading;
-        *(unsigned int*)&out->unk28 = 0;
+        *(unsigned int*)&out->negOffsetX = 0;
         float angle = out->unk30;  // src: GUESS (medium)
         float wrapped;  // src: GUESS (medium)
         if (angle > 3.1415927f) {
@@ -143,8 +143,8 @@ extern "C" char sub_141236ad0(Struct_141236ad0_self* self /* src: GUESS (medium)
         out->unk30 = wrapped;
         return 1;
     } else {
-        out->unk28 = *(float*)(NiPoint3_ZERO);
-        out->unk2C = ((Struct_141236ad0_DAT_14331c458*)NiPoint3_ZERO)->unk04;
+        out->negOffsetX = *(float*)(NiPoint3_ZERO);
+        out->adjustedY = ((Struct_141236ad0_DAT_14331c458*)NiPoint3_ZERO)->unk04;
         out->unk30 = ((Struct_141236ad0_DAT_14331c458*)NiPoint3_ZERO)->unk08;
     }
     return 1;

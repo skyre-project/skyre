@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140406cd0_next) == 0x18, "Struct_140406cd0_next layo
 namespace {
 // Struct_140406cd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140406cd0_node {
-    Struct_140406cd0_next* unk00;       // 00
+    Struct_140406cd0_next* next;       // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -43,14 +43,14 @@ namespace {
 // Struct_140406cd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140406cd0_self {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int init;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
     int unk30;  // 30
     unsigned char _pad_34[0x4];
     Struct_140406cd0_unk38* unk38;      // 38
-    void* unk40;                        // 40
+    void* next;                        // 40  src: GUESS (low)
     void* unk48;                        // 48
     int unk50;                          // 50
     unsigned char _pad_54[0x4];
@@ -64,15 +64,15 @@ extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1
 extern "C" void sub_140406cd0(Struct_140406cd0_self* self /* src: GUESS (medium) */) {
     // Skip the init call when bit 1 of the global's +0x340 flag word is set.
     if (!((pSaveLoadGame->globalFlags >> 1) & 1)) {
-        int initArg = self->unk20;  // src: GUESS (low)
+        int initArg = self->init;  // src: GUESS (low)
         sub_140407460(&self->unk28, &initArg);
     }
     self->unk30 = 0;
     // Drain nodes from the list head at +0x40 while the count at +0x50 is nonzero.
     while (self->unk50) {
-        Struct_140406cd0_node* node = (Struct_140406cd0_node*)self->unk40;  // src: GUESS (medium)
-        Struct_140406cd0_next* next = node->unk00;  // src: GUESS (medium)
-        self->unk40 = next;
+        Struct_140406cd0_node* node = (Struct_140406cd0_node*)self->next;  // src: GUESS (medium)
+        Struct_140406cd0_next* next = node->next;  // src: GUESS (medium)
+        self->next = next;
         if (next)
             next->unk08 = 0;
         else

@@ -63,7 +63,7 @@ namespace {
 // Struct_1408b5580_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b5580_threadCtx {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b5580_combatState* unk6A0;  // 6A0
+    Struct_1408b5580_combatState* combatState;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b5580_threadCtx) == 0x6A8, "Struct_1408b5580_threadCtx layout");
 }
@@ -114,7 +114,7 @@ void CombatBehaviorCastConcentrationSpell::Update() {
     float* timer /* src: GUESS (low) (pair of timestamp and duration) */ = (float*)this;
     if ((DAT_14324430C - timer[0]) > timer[1]) {
         Struct_1408b5580_threadCtx* threadCtx = (Struct_1408b5580_threadCtx*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) (TLS thread-local data)
-        Struct_1408b5580_combatState_2* combatState = (Struct_1408b5580_combatState_2*)threadCtx->unk6A0;  // src: GUESS (low) (per-thread combat state)
+        Struct_1408b5580_combatState_2* combatState = (Struct_1408b5580_combatState_2*)threadCtx->combatState;  // src: GUESS (low) (per-thread combat state)
         union {
             __m128i x;
             struct {
@@ -131,7 +131,7 @@ void CombatBehaviorCastConcentrationSpell::Update() {
         // Any failed check below aborts the cast and ascends the combat thread.
         if (!*(int*)(*(char**)node + 0x30) || ((bool (*)(void*, void*))(*(CombatBehaviorTreeNode_vtbl**)(node->parent))->LoadGame)(node->parent, ((Struct_1408b5580_unk158*)combatState->unk158)->unk20) || (node->children != nullptr && !CombatProjectileAimController_CheckRange(node->children)) || !CombatBehaviorContextMagic_CheckAim(node, fCombatMagicConcentrationFiringArcMult * fCombatMagicProjectileFiringArc)) {
             CombatBehaviorContextMagic_StopCast(node);
-            CombatBehaviorThread_Ascend(threadCtx->unk6A0);  // Ascend the combat thread
+            CombatBehaviorThread_Ascend(threadCtx->combatState);  // Ascend the combat thread
         }
         *(float*)timer = DAT_14324430C;  // restart the throttle window
         timer[1] = 0.25f;

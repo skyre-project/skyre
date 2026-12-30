@@ -34,7 +34,7 @@ namespace {
 // Struct_140a52b10_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a52b10_value {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* valueObj;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a52b10_value) == 0x10, "Struct_140a52b10_value layout");
 }
@@ -161,7 +161,7 @@ extern "C" unsigned long long* sub_140a52b10(unsigned long long* out /* src: GUE
         {
             RefPtr38 heldRef;  // src: GUESS (low)
             RefObj* heldObj = nullptr;  // src: GUESS (medium)
-            RefObj* valueObj = (RefObj*)value->unk08;  // src: GUESS (medium)
+            RefObj* valueObj = (RefObj*)value->valueObj;  // src: GUESS (medium)
             if (valueObj) {
                 heldObj = valueObj;
                 _InterlockedIncrement(&valueObj->rc);

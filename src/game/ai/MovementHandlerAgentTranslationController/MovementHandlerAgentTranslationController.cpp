@@ -67,8 +67,8 @@ struct Struct_141221370_params {
     unsigned char _pad_50[0xC];
     unsigned char unk5C;  // 5C
     unsigned char _pad_5D[0x3];
-    float unk60;                        // 60
-    float unk64;                        // 64
+    float limitA;                        // 60  src: GUESS (low)
+    float limitB;                        // 64  src: GUESS (low)
     unsigned char unk68;                // 68
     unsigned char _pad_69[0x3];
     float unk6C;                        // 6C
@@ -213,11 +213,11 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
     desired[3] = params->unk4C;
 
     if (params->unk5C) {
-        float limitA = params->unk60;  // src: GUESS (low)
+        float limitA = params->limitA;  // src: GUESS (low)
         if (!(limitA > 0.0f)) {
             desired[3] = 0.0f;
         } else {
-            float limitB = params->unk64;  // src: GUESS (low)
+            float limitB = params->limitB;  // src: GUESS (low)
             if (!params->unk68)
                 limitB = (limitB > 5.0f) ? limitB : 5.0f;
             int outInt = 0;  // src: GUESS (low)

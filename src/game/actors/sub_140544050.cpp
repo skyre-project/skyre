@@ -17,7 +17,7 @@ namespace {
 // Struct_140544050_recordPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140544050_recordPtr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* keyArr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -50,7 +50,7 @@ namespace {
 struct Struct_140544050_records {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int recordCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140544050_records) == 0x18, "Struct_140544050_records layout");
@@ -73,7 +73,7 @@ extern "C" uint sub_140544050(Struct_140544050_records* records /* src: GUESS (m
     ulonglong k;  // src: GUESS (medium)
     int* keyArr;  // src: GUESS (medium)
     int outVal;  // src: GUESS (medium)
-    recordCount = records->unk10;
+    recordCount = records->recordCount;
     foundIdx = 0xffffffff;
     do {
         if (recordCount <= startIdx) return foundIdx;
@@ -142,8 +142,8 @@ extern "C" uint sub_140544050(Struct_140544050_records* records /* src: GUESS (m
             if (((int*)recordPtr)[4] != 0) {
                 do {
                     if (matchIdx != -1) goto LAB_140544126;
-                    keyArr = (int*)&recordPtr->unk08;
-                    if (-1 < *(int*)recordPtr) keyArr = (int*)recordPtr->unk08;
+                    keyArr = (int*)&recordPtr->keyArr;
+                    if (-1 < *(int*)recordPtr) keyArr = (int*)recordPtr->keyArr;
                     foundIdx = (int)entryIdx + 1;
                     matchIdx = entryIdx;
                     if (((longlong*)keyArr)[entryIdx] != (longlong)key->data) matchIdx = -1;

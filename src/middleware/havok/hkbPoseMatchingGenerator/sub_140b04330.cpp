@@ -84,7 +84,7 @@ struct Struct_140b04330_v29 {
     unsigned char _pad_0[0x18];
     long long unk18;  // 18
     unsigned char _pad_20[0x10];
-    int unk30;  // 30
+    int ragdollBoneCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
     long long unk38;  // 38
 };
@@ -252,7 +252,7 @@ extern "C" unsigned int sub_140b04330(hkbPoseMatchingGenerator* generator /* src
                                 (__int64)localPose);
 
                             Struct_140b04330_v29* ragdollData = (Struct_140b04330_v29*)ragdollSetup->data;
-                            int ragdollBoneCount = ragdollData->unk30;
+                            int ragdollBoneCount = ragdollData->ragdollBoneCount;
                             hkMemoryRouter* tls3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                             int modelBytes = (0x30 * ragdollBoneCount + 0x7F) & ~0x7F;
                             uint8_t* modelPose = (uint8_t*)tls3->stack.cur;
@@ -264,7 +264,7 @@ extern "C" unsigned int sub_140b04330(hkbPoseMatchingGenerator* generator /* src
                             }
 
                             hkaSkeletonUtils_transformLocalPoseToModelPose(
-                                ragdollData->unk30,
+                                ragdollData->ragdollBoneCount,
                                 ragdollData->unk18,
                                 ragdollData->unk38,
                                 (__int64)modelPose);

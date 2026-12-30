@@ -21,8 +21,8 @@ static_assert(sizeof(Struct_14018fac0_iter) == 0x10, "Struct_14018fac0_iter layo
 namespace {
 // Struct_140186c10_first: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140186c10_first {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long topicInfos;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140186c10_first) == 0x10, "Struct_140186c10_first layout");
 }
@@ -66,23 +66,23 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::Construct_140186c10(long l
     Struct_140186c10_first* head = (Struct_140186c10_first*)MMAlloc(0x10);
     Struct_140186c10_first* first = (Struct_140186c10_first*)newNode;  // src: GUESS (medium) -- list head pointer
     if (head != 0) {
-        head->unk00 = 0;
-        head->unk08 = 0;
+        head->topicInfos = 0;
+        head->next = 0;
         first = head;
     }
     this->saidOnceTopicInfos = (clib::BSSimpleList<SayOnceTopicInfos*>*)first;
     if (entry != 0) {
-        if (first->unk00 != 0) {
+        if (first->topicInfos != 0) {
             SayTopicOnceADayNode* nn = (SayTopicOnceADayNode*)MMAlloc(0x10);  // src: GUESS (low) -- new list node
             if (nn != 0) {
-                *(long long*)&nn->topicInfos = first->unk00;
+                *(long long*)&nn->topicInfos = first->topicInfos;
                 nn->next = 0;
                 newNode = nn;
             }
-            *(long long*)&newNode->next = first->unk08;
-            first->unk08 = (long long)newNode;
+            *(long long*)&newNode->next = first->next;
+            first->next = (long long)newNode;
         }
-        first->unk00 = entry;
+        first->topicInfos = entry;
     }
     return this;  // src: GUESS (low)
 }

@@ -6,7 +6,7 @@
 namespace {
 // Struct_140940270_w: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140940270_w {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140940270_w) == 0x8, "Struct_140940270_w layout");
 }
@@ -28,7 +28,7 @@ extern "C" void sub_140940270(Struct_140940270_a1* object /* src: GUESS (low) */
         object->unk00 = *(void**)(containerMenuItemEntry->inventoryEntry);
         Struct_140940270_w* w = (Struct_140940270_w*)*(void**)&containerMenuItemEntry->inventoryEntry->extraList;
         if (w)
-            w = (Struct_140940270_w*)w->unk00;
+            w = (Struct_140940270_w*)w->next;
         object->unk08 = w;
         object->unk10 = ItemList_Item_GetFilterFlag(containerMenuItemEntry);
     }

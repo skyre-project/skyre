@@ -9,7 +9,7 @@ struct Struct_140dcf9d0_e {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    char* pPrev;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcf9d0_e) == 0x20, "Struct_140dcf9d0_e layout");
 }
@@ -59,7 +59,7 @@ extern "C" char sub_140dcf9d0(Struct_140dcf9d0_a1* gcObject /* src: GUESS (mediu
                     *rc = v;
                     if (!((v >> 0x1b) & 1)) {
                         GRefCountBaseGC_323* hn = (GRefCountBaseGC_323*)(char*)collector->pLastPtr->pNext;
-                        e->unk18 = (char*)(void*)hn->pPrev;
+                        e->pPrev = (char*)(void*)hn->pPrev;
                         e->unk08 = (char*)hn;
                         *(void**)&hn->pPrev = e;
                         *(char**)&collector->pLastPtr->pNext = (char*)e;

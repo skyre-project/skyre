@@ -20,7 +20,7 @@ namespace {
 // Struct_1407e9f20_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e9f20_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e9f20_list) == 0x10, "Struct_1407e9f20_list layout");
 }
@@ -28,24 +28,24 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void* sub_1407e9f20(Struct_1407e9f20_list* list /* src: GUESS (medium) */, long long (*callback)(void*, long long) /* src: GUESS (medium) */, long long callbackArg /* src: GUESS (medium) */);
 // name: ListClear  // src: GUESS (confidence: low) (singly linked list walk, frees nodes via sub_1415a743c)
 extern "C" void* sub_1407e9f20(Struct_1407e9f20_list* list /* src: GUESS (medium) */, long long (*callback)(void*, long long) /* src: GUESS (medium) */, s64 callbackArg /* src: GUESS (medium) */) {
-    Struct_1407e9f20_list* node = (Struct_1407e9f20_list*)list->unk08;  // src: GUESS (medium)
+    Struct_1407e9f20_list* node = (Struct_1407e9f20_list*)list->next;  // src: GUESS (medium)
     Opaque_1407e9f20_ret* ret;  // src: GUESS (medium)
     if (node) {
         do {
             // Unlink the current node: detach its next pointer before handling it.
-            ret = (Opaque_1407e9f20_ret*)(&node->unk08);
-            node = (Struct_1407e9f20_list*)node->unk08;
+            ret = (Opaque_1407e9f20_ret*)(&node->next);
+            node = (Struct_1407e9f20_list*)node->next;
             *(void**)ret = 0;
             if (callback) {
-                ret = (Opaque_1407e9f20_ret*)callback(list->unk08, callbackArg);
+                ret = (Opaque_1407e9f20_ret*)callback(list->next, callbackArg);
             } else {
-                Struct_1407e9f20_head* head = (Struct_1407e9f20_head*)list->unk08;  // src: GUESS (medium)
+                Struct_1407e9f20_head* head = (Struct_1407e9f20_head*)list->next;  // src: GUESS (medium)
                 if (head) {
                     sub_1407e9f20((Struct_1407e9f20_list*)head, 0, 0);
                     ret = (Opaque_1407e9f20_ret*)(((void* (*)(void*, int))operator_delete_sized)(head, 0x10));
                 }
             }
-            list->unk08 = node;
+            list->next = node;
         } while (node);
         list->unk00 = 0;
     } else {

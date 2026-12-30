@@ -21,7 +21,7 @@ namespace {
 // Struct_1409b2680_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b2680_buffer {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* dword;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b2680_buffer) == 0x18, "Struct_1409b2680_buffer layout");
 }
@@ -33,7 +33,7 @@ struct Struct_1409b2680_sink {
     unsigned char _pad_8[0x4];
     char unk0C;  // 0C
     unsigned char _pad_D[0x3];
-    Struct_1409b2680_buffer* unk10;     // 10
+    Struct_1409b2680_buffer* buffer;     // 10  src: GUESS (low)
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
 };
@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_1409b2780_oldRef) == 0xC, "Struct_1409b2780_oldRef l
 namespace {
 // Struct_1409b2780_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b2780_slot {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b2780_slot) == 0x8, "Struct_1409b2780_slot layout");
 }
@@ -70,22 +70,22 @@ char SkyrimScript__DelayFunctor::Save(void* stream /* src: GUESS (medium) */) {
     unsigned char byteValue = this->GetType();  // src: GUESS (low) (value from virtual call at +0x28)
     if (byteValue >= 0x19) return 0;
     unsigned char byteCopy = byteValue;  // src: GUESS (medium) (local copy of byteValue whose address is passed to the virtual write)
-    if (sink->unk18 == 0 || sink->unk10 == nullptr) {
+    if (sink->unk18 == 0 || sink->buffer == nullptr) {
         if (((BSStorage*)stream)->Write(1, (const void*)&byteCopy)) return 0;
     } else {
         if (BSStorage_PrepareStreamBuffer(stream, 1)) return 0;
-        Struct_1409b2680_buffer* buffer = sink->unk10;  // src: GUESS (medium) (inner buffer object of the stream)
-        char* cursor = buffer->unk10;  // src: GUESS (medium) (write position in buffer)
+        Struct_1409b2680_buffer* buffer = sink->buffer;  // src: GUESS (medium) (inner buffer object of the stream)
+        char* cursor = buffer->dword;  // src: GUESS (medium) (write position in buffer)
         *cursor = byteCopy;
-        ++buffer->unk10;
+        ++buffer->dword;
     }
     unsigned int dword = this->stackID;  // src: GUESS (medium) (value stored at +0xC)
     if (sink->unk0C != 0) dword = _byteswap_ulong(dword);  // flag at stream+0xC selects big-endian write
-    if (sink->unk18 && sink->unk10) {
+    if (sink->unk18 && sink->buffer) {
         if (!BSStorage_PrepareStreamBuffer(stream, 4)) {
-            Struct_1409b2680_buffer* buffer = sink->unk10;  // src: GUESS (low)
-            *(unsigned int*)buffer->unk10 = dword;
-            buffer->unk10 += 4;
+            Struct_1409b2680_buffer* buffer = sink->buffer;  // src: GUESS (low)
+            *(unsigned int*)buffer->dword = dword;
+            buffer->dword += 4;
             return 1;
         }
     } else if (!((BSStorage*)stream)->Write(4, (const void*)&dword)) {
@@ -128,10 +128,10 @@ bool SkyrimScript__DelayFunctor::LoadAndCreate(BSMemStorage* self /* src: GUESS 
     SKD_FN(1409b2780);
     Struct_1409b2780_slot* slot /* src: GUESS (medium) */ = (Struct_1409b2780_slot*)slot__p;
     void* entry = 0;  // src: GUESS (medium)
-    Struct_1409b2780_oldRef* oldRef = (Struct_1409b2780_oldRef*)slot->unk00;  // src: GUESS (medium)
+    Struct_1409b2780_oldRef* oldRef = (Struct_1409b2780_oldRef*)slot->ref;  // src: GUESS (medium)
     if (oldRef) {
         // Release the previously bound object before rebinding.
-        slot->unk00 = 0;
+        slot->ref = 0;
         if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
@@ -148,8 +148,8 @@ bool SkyrimScript__DelayFunctor::LoadAndCreate(BSMemStorage* self /* src: GUESS 
     bool ok = entry != 0;  // src: GUESS (medium)
     if (entry) {
         (*(void (**)(void*, void**))(*(char**)entry + 8))(entry, (void**)slot);
-        if (slot->unk00)
-            ok = (*(bool (**)(void*, void*, unsigned int))(*(char**)slot->unk00 + 0x30))(slot->unk00, self, flags);
+        if (slot->ref)
+            ok = (*(bool (**)(void*, void*, unsigned int))(*(char**)slot->ref + 0x30))(slot->ref, self, flags);
     }
-    return ok && slot->unk00;
+    return ok && slot->ref;
 }

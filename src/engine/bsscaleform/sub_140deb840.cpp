@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140deb840_newNode) == 0x10, "Struct_140deb840_newNod
 namespace {
 // Struct_140deb840_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140deb840_node {
-    unsigned long long unk00;           // 00
+    unsigned long long index;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -54,13 +54,13 @@ extern "C" void sub_140deb840(Struct_140deb840* table /* src: GUESS (medium) */,
     unsigned long long index = hash & buckets->entryCount;  // src: GUESS (medium) (bucket index)
     long long prevIndex = index;  // src: GUESS (low) (chain index)
     Struct_140deb840_node* node = (Struct_140deb840_node*)((Struct_140deb840_buckets_el*)buckets)[index].unk10;  // src: GUESS (medium) (bucket node)
-    if (node->unk00 == 0xFFFFFFFFFFFFFFFEULL || node->unk08 != index) {
+    if (node->index == 0xFFFFFFFFFFFFFFFEULL || node->unk08 != index) {
         GHashSetBase_Add(table, table, callArgs, hash);
         return;
     }
     while (node->unk08 != index || node->unk10 != *(unsigned long long*)key) {
-        prevIndex = node->unk00;
-        if (node->unk00 == 0xFFFFFFFFFFFFFFFFULL) {
+        prevIndex = node->index;
+        if (node->index == 0xFFFFFFFFFFFFFFFFULL) {
             GHashSetBase_Add(table, table, callArgs, hash);
             return;
         }

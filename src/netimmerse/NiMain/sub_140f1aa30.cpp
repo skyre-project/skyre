@@ -18,9 +18,9 @@ namespace {
 // Struct_140f1aa30_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f1aa30_bucket {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x2];
-    unsigned short unk12;  // 12
+    unsigned short count;  // 12  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140f1aa30_bucket) == 0x18, "Struct_140f1aa30_bucket layout");
@@ -32,11 +32,11 @@ extern "C" void* sub_140f1aa30(Struct_140f1aa30_self* self /* src: GUESS (medium
     unsigned int bucketIndex = ComputeStringHashMod513(self, name, key);  // src: GUESS (medium)
     EnterCriticalSection((LPCRITICAL_SECTION)&self->unk3080);
     Struct_140f1aa30_bucket* bucket = (Struct_140f1aa30_bucket*)(&((unsigned long long*)self)[((unsigned long long)bucketIndex * 3)]);  // src: GUESS (medium)
-    unsigned int count = bucket->unk12;  // src: GUESS (medium)
+    unsigned int count = bucket->count;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (high)
     char* entry = 0;  // src: GUESS (medium)
-    if (bucket->unk12) {
-        Opaque_140f1aa30_entries* entries = (Opaque_140f1aa30_entries*)bucket->unk08;  // src: GUESS (medium)
+    if (bucket->count) {
+        Opaque_140f1aa30_entries* entries = (Opaque_140f1aa30_entries*)bucket->entries;  // src: GUESS (medium)
         for (;;) {
             entry = ((char**)entries)[i];
             // pointer identity first, then a string compare on the key

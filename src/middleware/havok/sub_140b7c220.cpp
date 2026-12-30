@@ -39,7 +39,7 @@ namespace {
 // Struct_140b7c220_tv: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7c220_tv {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long startRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -50,7 +50,7 @@ namespace {
 // Struct_140b7c220_tv2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7c220_tv2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long endRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -67,22 +67,22 @@ extern "C" unsigned long long sub_140b7c220(ahkpWorld* self) {
         result = ((unsigned long long (*)(void*, unsigned int))(*(bhkMemorySystem_vtbl**)(o2))->heapCanAllocTotal)(o2, neededBytes);
         if (!(unsigned char)result) {
             Struct_140b7c220_tv* tv = (Struct_140b7c220_tv*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b7c220_v7* startRec = (Struct_140b7c220_v7*)tv->unk08;
+            Struct_140b7c220_v7* startRec = (Struct_140b7c220_v7*)tv->startRec;
             if ((unsigned long long)startRec < tv->unk18) {
                 startRec->unk00 = str_TtWatchDogFreeMem;
                 unsigned long long t = __rdtsc();
                 startRec->unk08 = t;
-                tv->unk08 = (unsigned long long)&startRec->unk10;
+                tv->startRec = (unsigned long long)&startRec->unk10;
             }
             char* o3 = (char*)hkpWorld_GetMemoryWatchDog((char*)self);
             (*(void (**)(void*, char*))(*(char**)o3 + 0x20))(o3, (char*)self);
             Struct_140b7c220_tv2* tv2 = (Struct_140b7c220_tv2*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b7c220_v11* endRec = (Struct_140b7c220_v11*)tv2->unk08;
+            Struct_140b7c220_v11* endRec = (Struct_140b7c220_v11*)tv2->endRec;
             if ((unsigned long long)endRec < tv2->unk18) {
                 endRec->unk00 = str_Et;
                 unsigned long long t2 = __rdtsc();
                 endRec->unk08 = t2;
-                tv2->unk08 = (unsigned long long)&endRec->unk10;
+                tv2->endRec = (unsigned long long)&endRec->unk10;
             }
         }
         if (hkOutOfMemoryState)

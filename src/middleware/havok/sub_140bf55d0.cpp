@@ -10,7 +10,7 @@ namespace {
 struct Struct_140bf55d0_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    short unk20;                        // 20
+    short bone;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bf55d0_self) == 0x22, "Struct_140bf55d0_self layout");
 }
@@ -36,7 +36,7 @@ extern "C" void sub_140bf55d0(Struct_140bf55d0_self* self, __m128* poseA, __m128
     scratch[1] = *(const __m128*)kVec4_0_0_0_1_copy2;
     scratch[2] = one;
 
-    long long bone = self->unk20;
+    long long bone = self->bone;
     __m128 wBxA = _mm_mul_ps(_mm_shuffle_ps(qB, qB, 0xFF), qA);
     __m128 wAxB = _mm_mul_ps(_mm_shuffle_ps(qA, qA, 0xFF), qB);
     __m128 prod = _mm_mul_ps(qB, qA);

@@ -46,11 +46,11 @@ namespace {
 struct Struct_1405f9440_record {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
+    void* defaultName;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f9440_record) == 0x28, "Struct_1405f9440_record layout");
 }
@@ -89,8 +89,8 @@ extern "C" void sub_1405f9440(Struct_1405f9440_list* list /* src: GUESS (medium)
     guard.obj = 0;
     const char* defaultName = str_Empty_19;  // src: GUESS (low)
     const char* name = str_Empty_19;  // src: GUESS (low)
-    if (record->unk08)
-        name = (char*)record->unk08;
+    if (record->name)
+        name = (char*)record->name;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1405f9440_obj* req = (Struct_1405f9440_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
@@ -119,8 +119,8 @@ extern "C" void sub_1405f9440(Struct_1405f9440_list* list /* src: GUESS (medium)
     savedFirst = (char*)&obj->unk10;
     obj->unk30 = record->unk18;
     obj->unk34 = record->unk1C;
-    if (record->unk20)
-        defaultName = (char*)record->unk20;
+    if (record->defaultName)
+        defaultName = (char*)record->defaultName;
     BSString_Set_0d710(&obj->unk38, defaultName, 0);
     pair.a = 0;
     pair.b = 0;

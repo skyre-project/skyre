@@ -19,7 +19,7 @@ namespace {
 struct Struct_140595b40_r {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x18];          // 28
-    void* unk40;                        // 40
+    void* name;                        // 40  src: GUESS (low)
     unsigned long long unk48;           // 48
     unsigned char _pad_50[0x28];
     void* unk78;                        // 78
@@ -158,7 +158,7 @@ long long BSPlatform::PopulateMarketplaceContent() {
                 }
                 MarketplaceContent_ctor_bde20(obj, (long long*)&keyStr, nullptr, nullptr);
                 bool useLookup = sub_14057fb10();
-                void* rawName = r->unk40;
+                void* rawName = r->name;
                 if (useLookup) {
                     void* resolvedName = (void*)sub_140a68c40(g_Main_Init_ptr, (const char*)rawName);
                     void* finalName = resolvedName ? resolvedName : rawName;

@@ -13,8 +13,8 @@ struct Struct_1411838a0_rec {
     float unk04;                        // 04
     float unk08;                        // 08
     float unk0C;                        // 0C
-    unsigned int unk10;                 // 10
-    unsigned char unk14;                // 14
+    unsigned int color;                 // 10  src: GUESS (low)
+    unsigned char shadowFlags;                // 14  src: GUESS (medium)
     unsigned char _pad_15[0x3];
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -131,13 +131,13 @@ extern "C" void sub_1411838a0(GFxDrawTextImpl* self, GFxDrawText__Filter* filter
                 st.f.blurY = ToFixed(rec->unk08);
                 st.f.blurStrength = StrengthToFixed(rec->unk0C);
             } else if (type == 2) {
-                st.f.shadowFlags = rec->unk14;
+                st.f.shadowFlags = rec->shadowFlags;
                 float dist = rec->unk1C * 20.0f;  // src: GUESS (medium)
                 st.f.shadowBlurX = ToFixed(rec->unk04);
                 st.f.shadowBlurY = ToFixed(rec->unk08);
                 st.f.shadowStrength = StrengthToFixed(rec->unk0C);
                 float ang = rec->unk18 * 10.0f;  // src: GUESS (medium)
-                unsigned color = rec->unk10;  // src: GUESS (high)
+                unsigned color = rec->color;  // src: GUESS (high)
                 st.f.color = color;
                 st.f.shadowAlpha = color >> 24;
                 int angI = ang;  // src: GUESS (medium)
@@ -150,12 +150,12 @@ extern "C" void sub_1411838a0(GFxDrawTextImpl* self, GFxDrawText__Filter* filter
                 st.f.offX = (short)(int)(crt_cosf(angRad) * distF);
                 st.f.offY = (short)(int)(crt_sinf(angRad) * distF);
             } else if (type == 3) {
-                st.f.shadowFlags = rec->unk14;
+                st.f.shadowFlags = rec->shadowFlags;
                 *(unsigned*)&st.f.angle = 0;  // retail zeroes angle and distance with one dword store
                 st.f.shadowBlurX = ToFixed(rec->unk04);
                 st.f.shadowBlurY = ToFixed(rec->unk08);
                 st.f.shadowStrength = StrengthToFixed(rec->unk0C);
-                unsigned color = rec->unk10;  // src: GUESS (high)
+                unsigned color = rec->color;  // src: GUESS (high)
                 st.f.shadowAlpha = color >> 24;
                 st.f.color = color;
                 // retail really calls cosf(0) / sinf(0) and multiplies by 0

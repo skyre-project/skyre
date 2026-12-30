@@ -9,7 +9,7 @@ namespace {
 // Struct_14132a7c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132a7c0_ctx {
     unsigned char _pad_0[0xD9D0];
-    char* unkD9D0;  // D9D0
+    char* sessId;  // D9D0  src: GUESS (low)
     unsigned char _pad_D9D8[0x8];
     char* unkD9E0;  // D9E0
     unsigned char _pad_D9E8[0x8];
@@ -182,7 +182,7 @@ extern "C" void* sub_14132a7c0(void* out /* src: GUESS (medium) */, unsigned lon
     bnet_Telemetry_WideToJsonText(&jb, str_platformId, platId);
 
     Struct_14132a7c0_ctx* ctx = (Struct_14132a7c0_ctx*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);
-    const char* sessId = ctx->unkD9D0;
+    const char* sessId = ctx->sessId;
     if ((const char*)ctx->unkD9E0 == sessId) {
         sessId = (const char*)&ctx->unkD9F0;
     }

@@ -13,7 +13,7 @@ namespace {
 // Struct_140b6e1b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6e1b0_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int tsc;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char* unk10;  // 10
 };
@@ -23,7 +23,7 @@ namespace {
 // Struct_140b6e1b0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6e1b0_v14 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timeStamp;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b6e1b0_v14) == 0xC, "Struct_140b6e1b0_v14 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140b6e1b0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6e1b0_v24 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int integrateCycles;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b6e1b0_v24) == 0xC, "Struct_140b6e1b0_v24 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140b6e1b0_v32: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6e1b0_v32 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int singleCycles;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b6e1b0_v32) == 0xC, "Struct_140b6e1b0_v32 layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140b6e1b0_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6e1b0_v36 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int singleEndCycles;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b6e1b0_v36) == 0xC, "Struct_140b6e1b0_v36 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140b6e1b0_v41: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6e1b0_v41 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int islandPostCycles;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b6e1b0_v41) == 0xC, "Struct_140b6e1b0_v41 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_140b6e1b0_v45: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6e1b0_v45 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int worldPostCycles;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b6e1b0_v45) == 0xC, "Struct_140b6e1b0_v45 layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140b6e1b0_v48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6e1b0_v48 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int worldPostEndCycles;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b6e1b0_v48) == 0xC, "Struct_140b6e1b0_v48 layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_140b6e1b0_v51: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6e1b0_v51 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int ltCycles;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b6e1b0_v51) == 0xC, "Struct_140b6e1b0_v51 layout");
 }
@@ -180,7 +180,7 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
         *(char**)cur = str_LtIntegrate;
         cur->unk10 = str_StInit;
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)cur + 0x18;
     }
 
@@ -219,7 +219,7 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
     if ((uint64_t)unk08 < monitorStream->unk18) {
         *(char**)unk08 = str_StActions;
         uint64_t timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         monitorStream->unk08 = (uint64_t)unk08 + 0x10;
     }
 
@@ -272,7 +272,7 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
     if ((uint64_t)integrateTrace < v23->unk18) {
         *(char**)integrateTrace = str_StIntegrate;
         uint64_t integrateCycles = __rdtsc();
-        integrateTrace->unk08 = integrateCycles;
+        integrateTrace->integrateCycles = integrateCycles;
         v23->unk08 = (uint64_t)integrateTrace + 0x10;
     }
 
@@ -288,7 +288,7 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
             if ((uint64_t)singleTrace < v31->unk18) {
                 *(char**)singleTrace = str_TtSingleObj;
                 uint64_t singleCycles = __rdtsc();
-                singleTrace->unk08 = singleCycles;
+                singleTrace->singleCycles = singleCycles;
                 v31->unk08 = (uint64_t)singleTrace + 0x10;
             }
             solveResult = hkRigidMotionUtilStep_838a0(
@@ -307,7 +307,7 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
             if ((uint64_t)singleEndTrace < v35->unk18) {
                 *(char**)singleEndTrace = str_Et;
                 uint64_t singleEndCycles = __rdtsc();
-                singleEndTrace->unk08 = singleEndCycles;
+                singleEndTrace->singleEndCycles = singleEndCycles;
                 v35->unk08 = (uint64_t)singleEndTrace + 0x10;
             }
         } else {
@@ -334,7 +334,7 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
             if ((uint64_t)islandPostTrace < v40->unk18) {
                 *(char**)islandPostTrace = str_StIslandPostIntegrateCb;
                 uint64_t islandPostCycles = __rdtsc();
-                islandPostTrace->unk08 = islandPostCycles;
+                islandPostTrace->islandPostCycles = islandPostCycles;
                 v40->unk08 = (uint64_t)islandPostTrace + 0x10;
             }
             hkpWorldCallbackUtil_fireIslandPostIntegrateCallback(this->world, island, stepInfoIn);
@@ -355,7 +355,7 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
         if ((uint64_t)worldPostTrace < v44->unk18) {
             *(char**)worldPostTrace = str_TtWorldPostIntegrateCb;
             uint64_t worldPostCycles = __rdtsc();
-            worldPostTrace->unk08 = worldPostCycles;
+            worldPostTrace->worldPostCycles = worldPostCycles;
             v44->unk08 = (uint64_t)worldPostTrace + 0x10;
         }
         hkpWorldCallbackUtil_firePostIntegrateCallback(this->world, stepInfoIn);
@@ -364,7 +364,7 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
         if ((uint64_t)worldPostEndTrace < v47->unk18) {
             *(char**)worldPostEndTrace = str_Et;
             uint64_t worldPostEndCycles = __rdtsc();
-            worldPostEndTrace->unk08 = worldPostEndCycles;
+            worldPostEndTrace->worldPostEndCycles = worldPostEndCycles;
             v47->unk08 = (uint64_t)worldPostEndTrace + 0x10;
         }
     }
@@ -374,7 +374,7 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
     if ((uint64_t)ltTrace < v50->unk18) {
         *(char**)ltTrace = str_lt;
         uint64_t ltCycles = __rdtsc();
-        ltTrace->unk08 = ltCycles;
+        ltTrace->ltCycles = ltCycles;
         v50->unk08 = (uint64_t)ltTrace + 0x10;
     }
 

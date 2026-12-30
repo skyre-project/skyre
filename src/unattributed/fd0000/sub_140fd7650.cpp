@@ -29,7 +29,7 @@ namespace {
 // Struct_140fd7650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd7650_self {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* ownedBlock;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
 };
 static_assert(sizeof(Struct_140fd7650_self) == 0x30, "Struct_140fd7650_self layout");
@@ -43,7 +43,7 @@ extern "C" __int64 sub_140fd7650(__int64 thisPtr /* src: GUESS (medium) */, char
     // Drop one reference; call the release slot when it was the last one.
     if (ownedRef && _InterlockedExchangeAdd((volatile long*)&ownedRef->unk08, -1) == 1)
         ((NiRefObject*)ownedRef)->DeleteThis();
-    Struct_140fd7650_ownedBlock* ownedBlock = (Struct_140fd7650_ownedBlock*)self->unk20;  // src: GUESS (medium)
+    Struct_140fd7650_ownedBlock* ownedBlock = (Struct_140fd7650_ownedBlock*)self->ownedBlock;  // src: GUESS (medium)
     if (ownedBlock) {
         int observed = ownedBlock->unk10;  // src: GUESS (low)
         int expected;  // src: GUESS (low)

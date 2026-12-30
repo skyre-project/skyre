@@ -17,7 +17,7 @@ namespace {
 // Struct_140fa2a20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa2a20_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa2a20_node) == 0x10, "Struct_140fa2a20_node layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140fa27f0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa27f0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140fa27f0_rtti* unk08;  // 08
+    Struct_140fa27f0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa27f0_rtti) == 0x10, "Struct_140fa27f0_rtti layout");
 }
@@ -53,7 +53,7 @@ struct Struct_140fa27f0_ctlr {
     unsigned char _pad_11[0x2F];
     void* unk40;  // 40
     unsigned char _pad_48[0x10];
-    void* unk58;  // 58
+    void* ctlrExtra;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fa27f0_ctlr) == 0x60, "Struct_140fa27f0_ctlr layout");
 }
@@ -131,11 +131,11 @@ char NiPSysUpdateCtlr::Update(float* UpdateData /* name src: FO4_PDB */) {
                 goto LABEL_8;
         }
         while ((char*)rtti != NiPSysEmitterCtlr_ms_RTTI) {
-            rtti = rtti->unk08;
+            rtti = rtti->next;
             if (!rtti)
                 goto LABEL_5;
         }
-        ctlrExtra = (Struct_140fa27f0_ctlrExtra*)ctlr->unk58;
+        ctlrExtra = (Struct_140fa27f0_ctlrExtra*)ctlr->ctlrExtra;
         match = ctlr;
     }
 LABEL_8:
@@ -226,7 +226,7 @@ bool NiPSysUpdateCtlr::TargetIsRequiredType() {
     Struct_140fa2a20_node* node = (Struct_140fa2a20_node*)target->GetRTTI();  // src: GUESS (medium) (walked list head from GetRTTI slot)
     if (!node) return 0;
     while ((char*)node != NiParticleSystem_ms_RTTI) {
-        node = (Struct_140fa2a20_node*)node->unk08;
+        node = (Struct_140fa2a20_node*)node->next;
         if (!node) return 0;
     }
     return 1;

@@ -19,7 +19,7 @@ namespace {
 // Struct_140a85cf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a85cf0_a1 {
     void* unk00;                        // 00
-    char unk08;                         // 08
+    char type;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140a85cf0_a1) == 0x10, "Struct_140a85cf0_a1 layout");
@@ -39,7 +39,7 @@ namespace {
 // Struct_140a85cf0_i: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a85cf0_i {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
     unsigned char _pad_18[0x1];
     unsigned char unk19;  // 19
@@ -101,7 +101,7 @@ struct Str {
 }
 
 extern "C" unsigned long long* sub_140a85cf0(Struct_140a85cf0_a1* self /* src: GUESS (high) */, Struct_140a85cf0_a2* a2) {
-    char type = self->unk08;
+    char type = self->type;
     if (type) {
         if (type != 7) {
             std::ostringstream oss;
@@ -143,7 +143,7 @@ extern "C" unsigned long long* sub_140a85cf0(Struct_140a85cf0_a1* self /* src: G
                     if ((char**)node != (char**)i->unk10)
                         break;
                     node = (Struct_140a85cf0_node*)i;
-                    i = (Struct_140a85cf0_i*)i->unk08;
+                    i = (Struct_140a85cf0_i*)i->next;
                 }
                 node = (Struct_140a85cf0_node*)i;
             } else {

@@ -7,7 +7,7 @@ namespace {
 // Struct_1403f2e80_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f2e80_entry {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f2e80_entry) == 0x10, "Struct_1403f2e80_entry layout");
 }
@@ -17,7 +17,7 @@ namespace {
 struct Struct_1403f2e80_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f2e80_node) == 0x18, "Struct_1403f2e80_node layout");
 }
@@ -34,11 +34,11 @@ extern "C" bool sub_1403f2e80(unsigned long long key /* src: GUESS (medium) */, 
         return false;
     // bucket array of 0x18-byte nodes; bucket count is a power of two, so mask with count-1
     Struct_1403f2e80_node* node = (Struct_1403f2e80_node*)(g_TESTopicInfo_KillSDM_ptr + 0x18ULL * (hash & (g_TESTopicInfo_KillSDM_qword - 1)));  // src: GUESS (medium)
-    if (!node->unk10)
+    if (!node->next)
         return false;
     // chain link at +0x10 ends at the sentinel DAT_14209df50
     while (node->unk00 != key) {
-        node = (Struct_1403f2e80_node*)node->unk10;
+        node = (Struct_1403f2e80_node*)node->next;
         if ((char*)node == g_TESTopic_RebuildRandomizedChainList_pBucketEntry)
             return false;
     }
@@ -48,7 +48,7 @@ extern "C" bool sub_1403f2e80(unsigned long long key /* src: GUESS (medium) */, 
     do {
         if (entry->unk00 == value)
             break;
-        entry = (Struct_1403f2e80_entry*)entry->unk08;
+        entry = (Struct_1403f2e80_entry*)entry->next;
     } while (entry);
     return entry != 0;
 }

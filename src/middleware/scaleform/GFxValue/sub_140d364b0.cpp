@@ -8,7 +8,7 @@ namespace {
 // Struct_140d364b0_sp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d364b0_sp {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double argExtra;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d364b0_sp) == 0x10, "Struct_140d364b0_sp layout");
 }
@@ -145,7 +145,7 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
                         GASPagedStack_GASValue_32_PushPage((long long*)&env->unk10);
                         sp = (Struct_140d364b0_sp*)env->unk10;
                     }
-                    sp->unk08 = argExtra;
+                    sp->argExtra = argExtra;
                     nargs = 2;
                     *(char*)sp = 3;
                 }

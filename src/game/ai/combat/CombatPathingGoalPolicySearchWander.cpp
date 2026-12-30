@@ -18,7 +18,7 @@ namespace {
 // Struct_1408c9d50_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c9d50_entry {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short flags;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     float unk10;                        // 10
     float unk14;                        // 14
@@ -49,7 +49,7 @@ namespace {
 struct Struct_1408c9d50_node {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c9d50_node) == 0x10, "Struct_1408c9d50_node layout");
 }
@@ -61,7 +61,7 @@ struct Struct_1408c9d50_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* buckets;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
     unsigned char _pad_38[0x18];
     unsigned int unk50;  // 50
@@ -204,20 +204,20 @@ int CombatPathingGoalPolicySearchWander::IsGoal(void* entry__p) {
     Struct_1408c9d50_table* table = (Struct_1408c9d50_table*)self->losMap;  // src: GUESS (medium)
     if (!table)
         return 1;
-    unsigned short flags = entry->unk08;  // src: GUESS (low)
+    unsigned short flags = entry->flags;  // src: GUESS (low)
     unsigned key = (*(unsigned (**)(void*))(*(char**)entry->unk00 + 8))(entry->unk00);  // src: GUESS (medium)
     int hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
-    char* buckets = (char*)table->unk28;  // src: GUESS (medium)
+    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (!buckets)
         return 2;
     unsigned long long bucketIndex = (unsigned long long)(table->unk0C - 1) & (unsigned long long)(unsigned)hash;  // src: GUESS (medium)
     Struct_1408c9d50_node* node = (Struct_1408c9d50_node*)(buckets + 0x10 * bucketIndex);  // src: GUESS (medium)
-    if (!node->unk08)
+    if (!node->next)
         return 2;
     // Walk the collision chain until the key matches or we wrap to the sentinel.
     while (node->unk00 != key) {
-        node = (Struct_1408c9d50_node*)node->unk08;
+        node = (Struct_1408c9d50_node*)node->next;
         if ((char*)node == (char*)table->unk18)
             return 2;
     }

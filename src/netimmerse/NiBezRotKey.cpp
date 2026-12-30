@@ -22,7 +22,7 @@ extern "C" long long NiRotKey_SaveBinary(Struct_140f60230* a1, char* a2);  // 14
 namespace {
 // Struct_140f8f6e0_newSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8f6e0_newSlot {
-    float unk00;                        // 00
+    float time;                        // 00  src: GUESS (low)
     float unk04;                        // 04
 };
 static_assert(sizeof(Struct_140f8f6e0_newSlot) == 0x8, "Struct_140f8f6e0_newSlot layout");
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140f8f6e0_newSlot) == 0x8, "Struct_140f8f6e0_newSlot
 namespace {
 // Struct_140f8f6e0_keys: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8f6e0_keys {
-    void* unk00;  // 00
+    void* keys;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8f6e0_keys) == 0x8, "Struct_140f8f6e0_keys layout");
 }
@@ -185,7 +185,7 @@ unsigned long long* NiBezRotKey::CreateArray(unsigned int count /* src: GUESS (h
 bool NiBezRotKey::Insert(float time /* src: GUESS (high) */, void* keys__p, unsigned int* keyCount /* src: GUESS (high) */) {
     SKD_FN(140f8f6e0);
     Struct_140f8f6e0_keys* keys /* src: GUESS (high) */ = (Struct_140f8f6e0_keys*)keys__p;
-    char* oldKeys = (char*)keys->unk00;  // src: GUESS (high) freed at the end of the function
+    char* oldKeys = (char*)keys->keys;  // src: GUESS (high) freed at the end of the function
     int insertIdx;  // src: GUESS (high) index returned by the search
     if (!NiAnimationKey_OkayToInsert(time, oldKeys, *keyCount, &insertIdx, 0x24))
         return false;
@@ -225,7 +225,7 @@ bool NiBezRotKey::Insert(float time /* src: GUESS (high) */, void* keys__p, unsi
     NiRotKey_GenInterpDefault(&interp, time, oldKeys, 2, count, 0x24);
 
     Struct_140f8f6e0_newSlot* newSlot = (Struct_140f8f6e0_newSlot*)(newKeys + 0x24ULL * idx);  // src: GUESS (high) slot being filled
-    newSlot->unk00 = time;
+    newSlot->time = time;
     _mm_storeu_ps(&newSlot->unk04, interp.v);
 
     ++*keyCount;
@@ -235,7 +235,7 @@ bool NiBezRotKey::Insert(float time /* src: GUESS (high) */, void* keys__p, unsi
         operator_delete_array_sized(oldKeys - 8, *((unsigned long long*)oldKeys - 1) * 0x24ULL + 8);
     }
 
-    keys->unk00 = newKeys;
+    keys->keys = newKeys;
     NiBezRotKey_FillDerivedVals(newKeys, *keyCount, 0x24);
     return true;
 }

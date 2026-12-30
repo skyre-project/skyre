@@ -21,7 +21,7 @@ struct Struct_140e289d0_v2 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* shape;                        // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
     unsigned int unk38;                 // 38
@@ -77,7 +77,7 @@ extern "C" void* sub_140e289d0(GVClass_141a3e7f0* shape /* src: GUESS (medium) *
     edgesIter->unk00 = vtbl_1418ef390;
     edgesIter->unk00 = DAT_141a3eb88;
     edgesIter->unk08 = 1;
-    edgesIter->unk10 = shape;
+    edgesIter->shape = shape;
     edgesIter->unk18 = shape->unk58;
     (*(Block24*)&edgesIter->unk20) = *(const Block24*)&shape->unk58;
     edgesIter->unk38 = 0;
@@ -95,9 +95,9 @@ extern "C" void* sub_140e289d0(GVClass_141a3e7f0* shape /* src: GUESS (medium) *
 
     if (edgesIter->unk38 < edgesIter->unk3C) {
         edgesIter->unk80 = 0;
-        sub_140e28f50(&edgesIter->unk10, &edgesIter->unk8C, &edgesIter->unk90, &edgesIter->unk94);
+        sub_140e28f50(&edgesIter->shape, &edgesIter->unk8C, &edgesIter->unk90, &edgesIter->unk94);
         Block56 tmp;
-        GFxPathData_EdgesIterator_ctor(&tmp, &edgesIter->unk10);
+        GFxPathData_EdgesIterator_ctor(&tmp, &edgesIter->shape);
         *(Block56*)((Struct_140e289d0_v2_2*)edgesIter)->unk48 = tmp;
         edgesIter->unk84 = (float)edgesIter->unk58 * edgesIter->unk78;
         edgesIter->unk88 = (float)edgesIter->unk5C * edgesIter->unk78;

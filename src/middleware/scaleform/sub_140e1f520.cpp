@@ -9,7 +9,7 @@ namespace {
 // Struct_140e1f520_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e1f520_elem {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int type;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
     float unk20;                        // 20
@@ -56,12 +56,12 @@ extern "C" void sub_140e1f520(GFxTextureGlyphData* self) {
             if (tmp.type == 0 && curPtr != nullptr)
                 GFxResource_AddRef_077d0(curPtr);
             Struct_140e1f520_elem* elem = (Struct_140e1f520_elem*)(base + offset);
-            if (elem->unk10 == 0) {
+            if (elem->type == 0) {
                 void** oldPtr = (void**)elem->unk18;
                 if (oldPtr != nullptr)
                     GFxResource_Release_07fb0(oldPtr);
             }
-            elem->unk10 = tmp.type;
+            elem->type = tmp.type;
             elem->unk18 = tmp.ptr;
             _mm_storeu_ps(&elem->unk20, tmp.f20);
             float f34 = tmp.f34;

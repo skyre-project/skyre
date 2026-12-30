@@ -52,7 +52,7 @@ namespace {
 // Struct_1401657c0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401657c0_holder {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char flags;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1401657c0_holder) == 0x18, "Struct_1401657c0_holder layout");
@@ -228,11 +228,11 @@ long long ExtraDataList::SetEnableStateInverse(bool setBit /* src: GUESS (high) 
     BaseExtraList* owner /* src: GUESS (low) */ = (BaseExtraList*)this;
     Struct_1401657c0_holder* holder = (Struct_1401657c0_holder*)owner->GetExtraByType(0x36);  // lookup object for id 0x36
     if (holder) {
-        unsigned char flags = holder->unk10;  // src: GUESS (medium)
+        unsigned char flags = holder->flags;  // src: GUESS (medium)
         if (setBit)
-            holder->unk10 = flags | 1;
+            holder->flags = flags | 1;
         else
-            holder->unk10 = flags & 0xFE;
+            holder->flags = flags & 0xFE;
     }
     return (long long)holder;
 }

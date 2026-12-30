@@ -25,11 +25,11 @@ namespace {
 struct Struct_140dc5de0_v7 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int contextRefs;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long prototype;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x30];
     void* unk68;                        // 68
     long long unk70;                    // 70
@@ -49,7 +49,7 @@ namespace {
 // Struct_140dc5de0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc5de0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCountBits;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc5de0_v8) == 0x18, "Struct_140dc5de0_v8 layout");
@@ -117,7 +117,7 @@ extern "C" GASFunctionRef* sub_140dc5de0(GASFunctionRef* functionRef, Struct_140
         GASObject_ctor_10ff0((Obj*)pthis, (void**)&stringContext);
         pthis->unk00 = GASSelection_vftable;
         pthis->unk20 = GASSelection_vftable_GASObjectInterface;
-        if (pthis->unk30 == 0) {
+        if (pthis->prototype == 0) {
             *(unsigned char*)&flags = 3;
             *(unsigned char*)&propertySlots[0] = 0xA;
             GASObject_SetMemberRaw((long long*)&pthis->unk20, (long long*)&stringContext, &stringContext->unk280,
@@ -125,18 +125,18 @@ extern "C" GASFunctionRef* sub_140dc5de0(GASFunctionRef* functionRef, Struct_140
             GASValue_dtor((char*)&propertySlots[0]);
         }
         if (prototype)
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
+            prototype->refCountBits = (prototype->refCountBits + 1) & 0x8FFFFFFF;
         {
-            Struct_140dc5de0_v8* unk30 = (Struct_140dc5de0_v8*)pthis->unk30;
+            Struct_140dc5de0_v8* unk30 = (Struct_140dc5de0_v8*)pthis->prototype;
             if (unk30) {
-                refCountBits = unk30->unk10;
+                refCountBits = unk30->refCountBits;
                 if ((refCountBits & 0x3FFFFFF) != 0) {
-                    unk30->unk10 = refCountBits - 1;
+                    unk30->refCountBits = refCountBits - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
                 }
             }
         }
-        pthis->unk30 = (long long)prototype;
+        pthis->prototype = (long long)prototype;
         pthis->unk80 = 0;
         pthis->unk70 = 0;
         pthis->unk78 = 0;
@@ -154,7 +154,7 @@ extern "C" GASFunctionRef* sub_140dc5de0(GASFunctionRef* functionRef, Struct_140
         pthis->unk68 = DAT_141a36a38;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk68, (long long)pthis, (long long*)&stringContext,
                                              (long long*)DAT_141a36660, (unsigned long long)&flagsOrObject);
-        pthis->unk10 = (pthis->unk10 + 1) & 0x8FFFFFFF;
+        pthis->contextRefs = (pthis->contextRefs + 1) & 0x8FFFFFFF;
     } else {
         pthis = 0;
     }
@@ -173,9 +173,9 @@ extern "C" GASFunctionRef* sub_140dc5de0(GASFunctionRef* functionRef, Struct_140
     }
     previousObject = flagsOrObject;
     if (previousObject) {
-        unk10 = previousObject->unk10;
+        unk10 = previousObject->contextRefs;
         if ((unk10 & 0x3FFFFFF) != 0) {
-            previousObject->unk10 = unk10 - 1;
+            previousObject->contextRefs = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)previousObject);
         }
     }
@@ -187,9 +187,9 @@ extern "C" GASFunctionRef* sub_140dc5de0(GASFunctionRef* functionRef, Struct_140
         &unk550->objectInterfaceVtable, &stringContext, (long long*)object + 0x17, value, &flags);
     GASValue_dtor((char*)propertySlots);
     if (pthis) {
-        unsigned int contextRefs = pthis->unk10;
+        unsigned int contextRefs = pthis->contextRefs;
         if ((contextRefs & 0x3FFFFFF) != 0) {
-            pthis->unk10 = contextRefs - 1;
+            pthis->contextRefs = contextRefs - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)pthis);
         }
     }

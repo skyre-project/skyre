@@ -7,7 +7,7 @@ namespace {
 // Struct_1415a5270_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a5270_owner {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* table;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -32,7 +32,7 @@ extern "C" void* sub_1415a5270(Struct_1415a5270_owner* owner /* src: GUESS (medi
     u64 recordIndex = index;  // src: GUESS (medium) index widened to 64 bits for the offset
     char* table = 0;  // src: GUESS (medium) table base is only set when the count at +0x28 is nonzero
     if (owner->unk28)
-        table = (char*)owner->unk18;
+        table = (char*)owner->table;
     char* entry = table + recordIndex * 0x30;  // src: GUESS (medium) 0x30-byte record
     if (!entry)
         entry = (char*)InputEvent_QUserEvent_7eed0();  // fallback allocation when no record (src: GUESS (low))

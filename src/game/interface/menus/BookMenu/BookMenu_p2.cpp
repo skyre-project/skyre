@@ -364,7 +364,7 @@ namespace {
 struct Struct_1409084b0_obj1 {
     Struct_1409084b0_unk00* unk00;  // 00
     unsigned char _pad_8[0x120];
-    void* unk128;  // 128
+    void* ctrl;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409084b0_obj1) == 0x130, "Struct_1409084b0_obj1 layout");
 }
@@ -658,7 +658,7 @@ void BookMenu::LoadBook() {
 
     if (this->book && obj1) {
         if ((*(void* (**)(void*))(obj1->unk00)->unk48)(obj1)) {
-            void* ctrl = obj1->unk128;  // src: GUESS (low)
+            void* ctrl = obj1->ctrl;  // src: GUESS (low)
             if (ctrl) {
                 *(void**)&this->pageTexture = (*(void* (**)(void*))(*(char**)ctrl + 0x1b8))(ctrl);
             }

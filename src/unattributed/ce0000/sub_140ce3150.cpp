@@ -8,7 +8,7 @@ namespace {
 struct Struct_140ce3150_arr {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* elems;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -36,9 +36,9 @@ extern "C" char sub_140ce3150(Struct_140ce3150_arr* arr /* src: GUESS (medium) *
     allocFn.pad[1] = 0;
     try {
         // Inline storage at +8 unless the capacity sign bit marks a heap buffer.
-        char* elems = (char*)&arr->unk08;  // src: GUESS (medium)
+        char* elems = (char*)&arr->elems;  // src: GUESS (medium)
         if (arr->unk00 >= 0)
-            elems = (char*)arr->unk08;
+            elems = (char*)arr->elems;
         return BSTArrayBase_InsertUninitialized(&arr->unk18, &allocFn, elems, (unsigned int)arr->unk00 & 0x7FFFFFFFu, index, 4);
     } catch (...) {
         throw;

@@ -91,7 +91,7 @@ namespace {
 struct Struct_1408d5af0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* sharedRef;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d5af0_self) == 0x48, "Struct_1408d5af0_self layout");
 }
@@ -345,7 +345,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::Destruct_1408d5af0(char freeM
     // CombatPath::Stop: stop the path before the base destructor runs
     ((CombatPath*)self)->Stop();
     // refcounted member at +0x40: drop one ref, destroy when it hits zero
-    NiRefObject* sharedRef = (NiRefObject*)self->unk40;  // src: GUESS (low)
+    NiRefObject* sharedRef = (NiRefObject*)self->sharedRef;  // src: GUESS (low)
     if (sharedRef && _InterlockedExchangeAdd((volatile long*)&sharedRef->_refCount, -1) == 1)
         sharedRef->DeleteThis();
     // refcounted member at +0x38: drop one ref, destroy via vtable slot 0 when it hits zero

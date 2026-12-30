@@ -42,8 +42,8 @@ static_assert(sizeof(Struct_14111c4f0_a5) == 0x4, "Struct_14111c4f0_a5 layout");
 namespace {
 // Struct_14111c4f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14111c4f0_a2 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long verts;                    // 00  src: GUESS (low)
+    long long edges;                    // 08  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -85,8 +85,8 @@ extern "C" void sub_14111c4f0(
     if (hullCtx->unk10 == 1)
         return;
 
-    long long verts = hullCtx->unk00;
-    long long edges = hullCtx->unk08;
+    long long verts = hullCtx->verts;
+    long long edges = hullCtx->edges;
     uint16_t* startEdge = (uint16_t*)&((Struct_14111c4f0_edges_el*)edges)[edgeRec->unk02];
     uint16_t* curEdge = startEdge;
     float defaultScore = kFloat_4;

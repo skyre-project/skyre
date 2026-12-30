@@ -8,9 +8,9 @@ namespace {
 // Struct_141126170_rec: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141126170_rec {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int remainCapacity;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;           // 28
+    unsigned long long keyBase;           // 28  src: GUESS (low)
     int unk30;                          // 30
     unsigned char _pad_34[0xC];
 };
@@ -25,7 +25,7 @@ struct Struct_141126170_a2 {
     void* unk38;                        // 38
     void* unk40;                        // 40
     void* unk48;                        // 48
-    int unk50;                          // 50
+    int count;                          // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_141126170_a2) == 0x58, "Struct_141126170_a2 layout");
@@ -94,13 +94,13 @@ extern "C" int sub_141126170(Opaque_141126170_a1* lpCriticalSection /* src: GUES
         cur->unk08 = __rdtsc();
         tls->unk08 = (unsigned long long)&cur->unk10;
     }
-    int count = aabbJob->unk50;
+    int count = aabbJob->count;
     Struct_141126170_rec* rec = (Struct_141126170_rec*)aabbJob->unk48;
     if (count > 0) {
         unsigned n = count;
         do {
-            unsigned long long keyBase = rec->unk28;
-            unsigned remainCap = rec->unk20;
+            unsigned long long keyBase = rec->keyBase;
+            unsigned remainCap = rec->remainCapacity;
             rec->unk30 = 0;
             void* c0 = aabbJob->unk30;
             unsigned long long cursorKey = keyBase;

@@ -770,7 +770,7 @@ struct Struct_1409796c0_self {
     unsigned char _pad_1C4[0xFC];
     void* statsNodes;  // 2C0
     unsigned char _pad_2C8[0x8];
-    unsigned int unk2D0;  // 2D0
+    unsigned int callResult;  // 2D0  src: GUESS (low)
     unsigned char _pad_2D4[0x4];
 };
 static_assert(sizeof(Struct_1409796c0_self) == 0x2D8, "Struct_1409796c0_self layout");
@@ -1586,7 +1586,7 @@ long long StatsMenu::UpdateConstellationAnims() {
         functor.val = ((ActorValueInfo * (*)(unsigned int)) ActorValueList_GetActorValueInfo)(avId);
 L12: {
     // count of callbacks, then the last callback result
-    long long callResult = self->unk2D0;  // src: GUESS (medium)
+    long long callResult = self->callResult;  // src: GUESS (medium)
     if ((unsigned int)callResult) {
         void** cbIt = (void**)self->statsNodes;  // src: GUESS (medium)
         void** cbEnd = cbIt + (unsigned int)callResult;  // src: GUESS (medium)

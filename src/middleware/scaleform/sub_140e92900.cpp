@@ -19,7 +19,7 @@ struct Struct_140e92900_result {
     long long unk00;                    // 00
     long long unk08;                    // 08
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int style;                 // 14  src: GUESS (low)
     long long unk18;                    // 18
 };
 static_assert(sizeof(Struct_140e92900_result) == 0x20, "Struct_140e92900_result layout");
@@ -33,7 +33,7 @@ extern "C" __int64 sub_140e92900(GTessellator* self, GTessellator__ScanChainType
     if (((char*)result)[style]) {
         result = (Struct_140e92900_result*)(void*)object->monotone;
         if (result) {
-            if (result->unk14 != style) {
+            if (result->style != style) {
                 if (result->unk00) {
                     __m128i* newMonotone = (__m128i*)GTessellator_startMonotone_92f80(self, style);
                     __m128i* unk08 = (__m128i*)(void*)object->monotone;
@@ -46,7 +46,7 @@ extern "C" __int64 sub_140e92900(GTessellator* self, GTessellator__ScanChainType
                     result->unk18 = 0;
                 }
             }
-            result->unk14 = style;
+            result->style = style;
         } else {
             result = (Struct_140e92900_result*)GTessellator_startMonotone_92f80(self, style);
             *(void**)&object->monotone = result;

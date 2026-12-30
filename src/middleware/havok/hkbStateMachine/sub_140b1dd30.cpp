@@ -41,11 +41,11 @@ struct Struct_140b1dd30_internalStateOut {
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned int unk50;                 // 50
     unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned char unk64;                // 64
-    unsigned char unk65;                // 65
+    unsigned int currentStateID;                 // 58  src: GUESS (medium)
+    unsigned int stateID;                 // 5C  src: GUESS (medium)
+    unsigned int nextStartStateIndexOverride;                 // 60  src: GUESS (medium)
+    unsigned char stateOrTransitionChanged;                // 64  src: GUESS (medium)
+    unsigned char echoNextUpdate;                // 65  src: GUESS (medium)
     unsigned char _pad_66[0x2];
 };
 static_assert(sizeof(Struct_140b1dd30_internalStateOut) == 0x68, "Struct_140b1dd30_internalStateOut layout");
@@ -134,9 +134,9 @@ extern "C" void sub_140b1dd30(hkbStateMachine* self, Struct_140b1dd30_internalSt
     AssignRecords((char*)&internalStateOut->unk40, (char* const*)&self->delayedTransitions, self->delayedTransitions.size, 0x18, false);
     internalStateOut->unk50 = *(unsigned int*)&self->timeInState;
     internalStateOut->unk54 = *(unsigned int*)&self->lastLocalTime;
-    internalStateOut->unk58 = self->currentStateID;
-    internalStateOut->unk5C = self->previousStateID;
-    internalStateOut->unk60 = self->nextStartStateIndexOverride;
-    internalStateOut->unk64 = self->stateOrTransitionChanged;
-    internalStateOut->unk65 = self->echoNextUpdate;
+    internalStateOut->currentStateID = self->currentStateID;
+    internalStateOut->stateID = self->previousStateID;
+    internalStateOut->nextStartStateIndexOverride = self->nextStartStateIndexOverride;
+    internalStateOut->stateOrTransitionChanged = self->stateOrTransitionChanged;
+    internalStateOut->echoNextUpdate = self->echoNextUpdate;
 }

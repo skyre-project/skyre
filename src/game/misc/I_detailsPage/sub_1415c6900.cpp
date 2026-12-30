@@ -24,7 +24,7 @@ struct Struct_1415c6900_itemName;
 namespace {
 // Struct_1415c6900_itemName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c6900_itemName {
-    Struct_1415c6900_itemName* unk00;  // 00
+    Struct_1415c6900_itemName* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0xA8];
@@ -216,7 +216,7 @@ extern "C" void sub_1415c6900(Struct_1415c6900_page* page /* src: GUESS (medium)
 
         const Struct_1415c6900_itemName* itemName = (Struct_1415c6900_itemName*)page->unk68;  // src: GUESS (medium)
         if (itemName->unk18 >= 0x10)
-            itemName = itemName->unk00;
+            itemName = itemName->next;
         unsigned long long len = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (high) (strlen loop)
         do {
             ++len;

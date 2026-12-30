@@ -17,9 +17,9 @@ namespace {
 struct Struct_1414af2a0_self {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414af2a0_self) == 0x20, "Struct_1414af2a0_self layout");
@@ -48,7 +48,7 @@ extern "C" bool sub_1414af2a0(ScrapArr* scrap /* src: GUESS (high) */, unsigned 
     if (newCount == 0) {
         data = (Struct_1414af2a0_data*)self->unk08;
         if (data) {
-            remaining = self->unk18;
+            remaining = self->count;
             if (remaining) {
                 elem = (char*)&data->unk08;
                 do {
@@ -61,13 +61,13 @@ extern "C" bool sub_1414af2a0(ScrapArr* scrap /* src: GUESS (high) */, unsigned 
         goto done;
     }
 
-    oldCount = self->unk18;
+    oldCount = self->count;
     if (newCount == oldCount) {
         result = true;
         goto done;
     }
 
-    capacity = self->unk10;
+    capacity = self->capacity;
     if (newCount <= capacity) {
         if (newCount < oldCount) {
             BSScript_StringArray_DestroyEntries(scrap, newCount, oldCount - newCount);
@@ -84,13 +84,13 @@ extern "C" bool sub_1414af2a0(ScrapArr* scrap /* src: GUESS (high) */, unsigned 
     result = grown;
     if (!grown)
         return result;
-    oldCount = self->unk18;
+    oldCount = self->count;
 
 label15:
     // Construct the newly added range [oldCount, newCount).
     sub_1414ae980(scrap, oldCount, newCount - oldCount);
 
 done:
-    self->unk18 = newCount;
+    self->count = newCount;
     return result;
 }

@@ -173,7 +173,7 @@ extern "C" float DAT_142077628;
 namespace {
 // Struct_14018a8c0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018a8c0_holder {
-    void* unk00;  // 00
+    void* holderObj;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14018a8c0_holder) == 0x8, "Struct_14018a8c0_holder layout");
 }
@@ -409,7 +409,7 @@ bool ExtraAttachedArrows3D__DataItem::IsVisible() {
     SKD_FN(14018a8c0);
     Struct_14018a8c0_holder* holder /* src: GUESS (medium) */ = (Struct_14018a8c0_holder*)this;
     Struct_14018a8c0_target* target;  // src: GUESS (medium)
-    char* holderObj = (char*)holder->unk00;  // src: GUESS (medium)
+    char* holderObj = (char*)holder->holderObj;  // src: GUESS (medium)
     if (holderObj) {
         target = (Struct_14018a8c0_target*)(*(void* (**)(void*))(*(char**)holderObj + 0x28))(holderObj);
         if (!target)

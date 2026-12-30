@@ -26,7 +26,7 @@ namespace {
 // Struct_1403e8850_slotBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e8850_slotBase {
     unsigned char _pad_0[0x4A8];
-    void* unk4A8;  // 4A8
+    void* slotTable;  // 4A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e8850_slotBase) == 0x4B0, "Struct_1403e8850_slotBase layout");
 }
@@ -36,7 +36,7 @@ struct Struct_1403e8850_arr {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403e8850_arr) == 0x18, "Struct_1403e8850_arr layout");
@@ -69,7 +69,7 @@ void TESRace::CreateFacialBoneRegion(int slot /* src: GUESS (medium) */, Opaque_
     if (!entry)
         return;
     Struct_1403e8850_slotBase* slotBase = (Struct_1403e8850_slotBase*)(&((unsigned long long*)this)[(long long)slot]);  // src: GUESS (medium)
-    Struct_1403e8850_slotTable* slotTable = (Struct_1403e8850_slotTable*)slotBase->unk4A8;  // src: GUESS (medium)
+    Struct_1403e8850_slotTable* slotTable = (Struct_1403e8850_slotTable*)slotBase->slotTable;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
     if (!slotTable) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -79,7 +79,7 @@ void TESRace::CreateFacialBoneRegion(int slot /* src: GUESS (medium) */, Opaque_
             slotTable = (Struct_1403e8850_slotTable*)TESRace_FaceRelatedData_ctor(tableMem);
         else
             slotTable = 0;
-        slotBase->unk4A8 = slotTable;
+        slotBase->slotTable = slotTable;
     }
     Struct_1403e8850_arr* arr = (Struct_1403e8850_arr*)slotTable->unk98;  // src: GUESS (medium)
     if (!arr) {
@@ -89,14 +89,14 @@ void TESRace::CreateFacialBoneRegion(int slot /* src: GUESS (medium) */, Opaque_
         arr = (Struct_1403e8850_arr*)arrMem;
         if (arrMem) {
             BSTArrayHeapAllocator_ctor(arr);
-            BSTArrayBase_ctor(&arr->unk10);
+            BSTArrayBase_ctor(&arr->count);
         } else {
             arr = 0;
         }
         slotTable->unk98 = (char*)arr;
     }
     unsigned found = 0xFFFFFFFF;  // src: GUESS (medium)
-    unsigned count = arr->unk10;  // src: GUESS (medium)
+    unsigned count = arr->count;  // src: GUESS (medium)
     if (count) {
         while (found == 0xFFFFFFFF) {
             found = i;
@@ -113,7 +113,7 @@ void TESRace::CreateFacialBoneRegion(int slot /* src: GUESS (medium) */, Opaque_
         void* allocFunctor[4];  // src: GUESS (medium)
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor[1] = arr;
-        unsigned newIdx = BSTArrayBase_AddUninitialized(&arr->unk10, allocFunctor,  // src: GUESS (medium)
+        unsigned newIdx = BSTArrayBase_AddUninitialized(&arr->count, allocFunctor,  // src: GUESS (medium)
                                                         arr->unk08, 8);
         if (newIdx != 0xFFFFFFFF)
             ((void**)arr->unk00)[newIdx] = entry;

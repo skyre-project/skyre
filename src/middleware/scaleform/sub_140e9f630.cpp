@@ -8,7 +8,7 @@ namespace {
 // Struct_140e9f630_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9f630_a1 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long capacity;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140e9f630_a1) == 0x18, "Struct_140e9f630_a1 layout");
@@ -19,7 +19,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_140e9f630(Struct_140e9f630_a1* self, u64 capacity /* src: GUESS (medium) */, u64 extraTail /* src: GUESS (medium) */) {
     int statId;
     if (capacity <= self->unk10) {
-        self->unk08 = capacity;
+        self->capacity = capacity;
     } else {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(self->unk00));
         s64 end = capacity + extraTail;
@@ -27,9 +27,9 @@ extern "C" void sub_140e9f630(Struct_140e9f630_a1* self, u64 capacity /* src: GU
         if (end) {
             statId = 0xC3;
             self->unk00 = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (unsigned long long*)self, end, &statId);
-            self->unk08 = capacity;
+            self->capacity = capacity;
         } else {
-            self->unk08 = capacity;
+            self->capacity = capacity;
             self->unk00 = 0;
         }
     }

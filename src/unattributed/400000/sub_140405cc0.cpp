@@ -8,7 +8,7 @@ namespace {
 // Struct_140405cc0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140405cc0_refObj {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char layer;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140405cc0_refObj) == 0x161, "Struct_140405cc0_refObj layout");
 }
@@ -38,7 +38,7 @@ extern "C" void sub_140405cc0(NiObject* root /* src: GUESS (low) */, int* counts
                 Struct_140405cc0_refObj* refObj = (Struct_140405cc0_refObj*)colObj->referencedObject;  // src: GUESS (medium)
                 int layer;  // src: GUESS (low)
                 if (refObj)
-                    layer = refObj->unk160;
+                    layer = refObj->layer;
                 else
                     layer = 5;  // no ref object: treat as default layer 5
                 int bucket = layer - 4;  // src: GUESS (low)

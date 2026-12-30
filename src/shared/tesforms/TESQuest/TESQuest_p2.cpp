@@ -14,7 +14,7 @@ namespace {
 // Struct_1403d4fa0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d4fa0_e {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d4fa0_e) == 0x8, "Struct_1403d4fa0_e layout");
 }
@@ -25,7 +25,7 @@ struct Struct_1403d4fa0_arr {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d4fa0_arr) == 0x14, "Struct_1403d4fa0_arr layout");
 }
@@ -120,7 +120,7 @@ void TESQuest::ForceRefIntoAlias(unsigned stage, TESForm* ref) {
         Struct_1403d34a0* buckets = (Struct_1403d34a0*)this->refAliasMap.entries;
         if (buckets) {
             Struct_1403d4fa0_e* e = (Struct_1403d4fa0_e*)lookup((char*)buckets, this->refAliasMap.capacity, (char*)this->refAliasMap.sentinel, hashOut, id);
-            if (e) stored = e->unk04;
+            if (e) stored = e->count;
         }
     }
 
@@ -128,7 +128,7 @@ void TESQuest::ForceRefIntoAlias(unsigned stage, TESForm* ref) {
         this->ClearRefAlias(q);
 
         Struct_1403d4fa0_arr* arr = (Struct_1403d4fa0_arr*)&this->promotedRefs;  // BSTArray<u32> {data, cap, size}
-        unsigned size = arr->unk10;
+        unsigned size = arr->size;
         unsigned idx = 0xffffffffu;
         unsigned i = 0;
         bool add = true;
@@ -149,7 +149,7 @@ void TESQuest::ForceRefIntoAlias(unsigned stage, TESForm* ref) {
             AllocFunctor f;
             f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.arr = (char*)arr;
-            unsigned n = BSTArrayBase_AddUninitialized(&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 4);
+            unsigned n = BSTArrayBase_AddUninitialized(&arr->size, (IAllocatorFunctor*)&f, arr->unk08, 4);
             if (n != 0xffffffffu)
                 *(unsigned*)(*(char**)arr + 4ULL * n) = curHandle;
             BGSDynamicPersistenceManager_pInstance->PromoteReference(ref, this);
@@ -166,7 +166,7 @@ void TESQuest::ForceRefIntoAlias(unsigned stage, TESForm* ref) {
             unsigned count = 0;
             if (g_TESQuest_pNode16_2) {
                 Struct_1403d4fa0_e* e = (Struct_1403d4fa0_e*)lookup(g_TESQuest_pNode16_2, g_TESQuest_int, g_TESQuest_pNode16, hashOut, key);
-                if (e) count = e->unk04;
+                if (e) count = e->count;
             }
             hashOut = count + 1;
             unsigned key2 = ref->formID;

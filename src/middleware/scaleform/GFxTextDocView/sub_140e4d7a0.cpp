@@ -20,7 +20,7 @@ struct Struct_140e4d7a0_entry {
     unsigned char _pad_4[0x8];
     int unk0C;  // 0C
     unsigned char _pad_10[0x4];
-    int unk14;                          // 14
+    int intD;                          // 14  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x1];
     signed char unk1D;  // 1D
@@ -64,9 +64,9 @@ extern "C" char sub_140e4d7a0(GFxTextDocView* self /* src: GUESS (medium) */, un
     out[3] = (int)(long long)((float)intB - (float)shortC);
     int intD;  // src: GUESS (low)
     if (!((entry->unk00) >> 31))
-        intD = entry->unk14;
+        intD = entry->intD;
     else
-        intD = *(unsigned short*)&entry->unk14;
+        intD = *(unsigned short*)&entry->intD;
     *out = intD;
     int intE;  // src: GUESS (low)
     if (!((entry->unk00) >> 31))

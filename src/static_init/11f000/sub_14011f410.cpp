@@ -25,7 +25,7 @@ namespace {
 // Struct_14011f410_param_2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14011f410_param_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14011f410_param_2) == 0x14, "Struct_14011f410_param_2 layout");
 }
@@ -62,9 +62,9 @@ extern "C" void* sub_14011f410(long long* arrayRoot /* src: GUESS (medium) */, S
         Functor f;
         f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.owner = arrayRoot;
-        BSTArrayBase_InitialReserve((char*)&self->unk10, &f, sourceList->unk10, 0x28);
+        BSTArrayBase_InitialReserve((char*)&self->unk10, &f, sourceList->count, 0x28);
 
-        unsigned count = sourceList->unk10;
+        unsigned count = sourceList->count;
         if (count != 0) {
             long long* src = (long long*)*(long long*)sourceList;
             long long* end = src + (unsigned long long)count * 5;

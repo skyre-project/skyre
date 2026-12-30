@@ -43,7 +43,7 @@ namespace {
 // Struct_140fd83c0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd83c0_base {
     unsigned char _pad_0[0x4F8];
-    unsigned int unk4F8;  // 4F8
+    unsigned int index;  // 4F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd83c0_base) == 0x4FC, "Struct_140fd83c0_base layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140fd83c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd83c0_node {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long headPtr;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd83c0_node) == 0x20, "Struct_140fd83c0_node layout");
 }
@@ -73,8 +73,8 @@ extern "C" void sub_140fd83c0(void* self /* src: GUESS (medium) */, char drainAl
         unsigned int idx;  // src: GUESS (medium) ring index read from +0x4f8
         bool ok;  // src: GUESS (medium) CAS success flag
         do {
-            idx = base->unk4F8;
-            long prev = _InterlockedCompareExchange((volatile long*)&base->unk4F8,  // src: GUESS (low)
+            idx = base->index;
+            long prev = _InterlockedCompareExchange((volatile long*)&base->index,  // src: GUESS (low)
                                                     (idx + 1) & 0x1f, idx);
             ok = (unsigned int)prev == idx;
         } while (!ok);
@@ -95,9 +95,9 @@ extern "C" void sub_140fd83c0(void* self /* src: GUESS (medium) */, char drainAl
             if (node == 0) {
                 ok = false;
             } else {
-                *headPtr = node->unk18;
+                *headPtr = node->headPtr;
                 ok = true;
-                node->unk18 = 0;
+                node->headPtr = 0;
                 popped = node;
                 if (*headPtr == 0)
                     *(long long**)&((Struct_140fd83c0_unk208_el*)(((Struct_140fd83c0_base_2*)base)->unk208))[slot] = headPtr;  // src: GUESS (low) tail reset

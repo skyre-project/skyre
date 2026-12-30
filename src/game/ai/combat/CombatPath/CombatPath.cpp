@@ -330,7 +330,7 @@ struct Struct_1408d9320_dst {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int retVal;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1408d9320_dst) == 0x28, "Struct_1408d9320_dst layout");
@@ -370,7 +370,7 @@ struct Struct_1408d8c20_bucket {
     long long unk08;                    // 08
     long long unk10;                    // 10
     long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long nxt;                    // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d8c20_bucket) == 0x28, "Struct_1408d8c20_bucket layout");
 }
@@ -396,10 +396,10 @@ struct Struct_1408d9950_params {
     long unk08;                         // 08
     unsigned char _pad_C[0x4];
     float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float accelMult;                        // 14  src: GUESS (low)
+    float decelMult;                        // 18  src: GUESS (low)
+    float maxSpeed;                        // 1C  src: GUESS (low)
+    float minSpeed;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1408d9950_params) == 0x28, "Struct_1408d9950_params layout");
@@ -666,7 +666,7 @@ struct Struct_1408d96b0_mp {
     float unk10;                        // 10
     float unk14;                        // 14
     float unk18;                        // 18
-    float unk1C;                        // 1C
+    float maxVal;                        // 1C  src: GUESS (low)
     float unk20;                        // 20
 };
 static_assert(sizeof(Struct_1408d96b0_mp) == 0x24, "Struct_1408d96b0_mp layout");
@@ -761,7 +761,7 @@ namespace {
 // Struct_1408dc4d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dc4d0_owner {
     unsigned char _pad_0[0x148];
-    unsigned int unk148;  // 148
+    unsigned int stateIndex;  // 148  src: GUESS (low)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_1408dc4d0_owner) == 0x150, "Struct_1408dc4d0_owner layout");
@@ -906,25 +906,25 @@ void CombatPath::Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /
         if (registry->unk38 != 0 &&
             (bucket = (Struct_1408d8c20_bucket*)(registry->unk38 +
                                                  (unsigned long long)(registry->unk1C - 1U & hashBits[0]) * 0x28),
-             bucket->unk20 != 0)) {
+             bucket->nxt != 0)) {
             Struct_1408d8c20_bucket* prev = 0;  // src: GUESS (medium) (preceding node in chain)
             do {
                 if ((CombatPath*)bucket->unk00 == this) {
-                    Struct_1408d8c20_bucket* nxt = (Struct_1408d8c20_bucket*)bucket->unk20;  // src: GUESS (medium) (next node in chain)
+                    Struct_1408d8c20_bucket* nxt = (Struct_1408d8c20_bucket*)bucket->nxt;  // src: GUESS (medium) (next node in chain)
                     if ((long long*)nxt == (long long*)registry->unk28) {
                         if (prev != 0)
-                            prev->unk20 = (long long)registry->unk28;
-                        bucket->unk20 = 0;
+                            prev->nxt = (long long)registry->unk28;
+                        bucket->nxt = 0;
                         CombatPath_ReleaseMembers(&bucket->unk08);
                     } else {
-                        bucket->unk20 = 0;
+                        bucket->nxt = 0;
                         CombatPath_ReleaseMembers(&bucket->unk08);
                         if (nxt == 0) {
                             bucket->unk00 = 0;
                             bucket->unk08 = 0;
                             bucket->unk10 = 0;
                             bucket->unk18 = 0;
-                            bucket->unk20 = 0;
+                            bucket->nxt = 0;
                             *_errno() = 0x16;
                             _invalid_parameter_noinfo();
                         } else {
@@ -934,15 +934,15 @@ void CombatPath::Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /
                             t = nxt->unk18;
                             bucket->unk10 = nxt->unk10;
                             bucket->unk18 = t;
-                            bucket->unk20 = nxt->unk20;
+                            bucket->nxt = nxt->nxt;
                         }
-                        nxt->unk20 = 0;
+                        nxt->nxt = 0;
                     }
                     registry->unk20 = registry->unk20 + 1;
                     break;
                 }
                 prev = bucket;
-                bucket = (Struct_1408d8c20_bucket*)bucket->unk20;
+                bucket = (Struct_1408d8c20_bucket*)bucket->nxt;
             } while ((long long*)bucket != (long long*)registry->unk28);
         }
     }
@@ -1088,7 +1088,7 @@ long long CombatPath::AddPathRecord(unsigned* record /* src: GUESS (medium) */) 
             dst->unk18 = record[6];
             dst->unk1C = record[7];
             retVal = (unsigned)record[8];
-            dst->unk20 = retVal;
+            dst->retVal = retVal;
         }
     }
     if (ownerRef) {
@@ -1151,10 +1151,10 @@ void CombatPath::SetAccelerationDecelerationMult(float accelScale /* src: GUESS 
                 minSpeed = ((IMovementParameters*)params)->GetAngleAcceleration();
                 maxSpeed = ((float (*)(void*))(*(const IMovementParameters_vtbl**)params)->GetMaxRotationSpeed)(params);
                 params->unk10 = ((IMovementParameters*)params)->GetMaxSpeed();
-                params->unk14 = accelMult;
-                params->unk18 = decelMult;
-                params->unk1C = maxSpeed;
-                params->unk20 = minSpeed;
+                params->accelMult = accelMult;
+                params->decelMult = decelMult;
+                params->maxSpeed = maxSpeed;
+                params->minSpeed = minSpeed;
             }
         }
         if (params) {
@@ -1435,7 +1435,7 @@ void CombatPath::SetNormalizedSpeed(float newF10 /* src: GUESS (low) */) {
             mp->unk10 = newF10;
             mp->unk14 = savedF10;
             mp->unk18 = savedF18;
-            mp->unk1C = maxVal;
+            mp->maxVal = maxVal;
             mp->unk20 = savedF20;
             return;
         }
@@ -1499,11 +1499,11 @@ unsigned CombatPath::UpdateTargetState_1408dc4d0(unsigned* other /* src: GUESS (
         int otherState = other[5];  // src: GUESS (medium)
         if (((otherState - 1) & 0xFFFFFFFD) != 0 && (unsigned)(otherState - 1) <= 2 && (*(unsigned int*)this) == 0) {
             Struct_1408dc4d0_owner* owner = (Struct_1408dc4d0_owner*)((CombatPath*)other)->GetRequest();  // src: GUESS (medium)
-            unsigned long long stateIndex = owner->unk148;  // src: GUESS (medium)
+            unsigned long long stateIndex = owner->stateIndex;  // src: GUESS (medium)
             if ((unsigned)stateIndex != 0xFFFFFFFFu) {
                 char* table = (char*)this->pathController;  // src: GUESS (medium)
                 (*(unsigned int*)this) = *(unsigned*)(table + 8 * stateIndex);
-                *(unsigned int*)&this->retryTimer.startTime = *(unsigned*)(table + 8 * (unsigned long long)owner->unk148 + 4);
+                *(unsigned int*)&this->retryTimer.startTime = *(unsigned*)(table + 8 * (unsigned long long)owner->stateIndex + 4);
                 char* refObj = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)this, &refObj);
                 RefRel_1408dc4d0 refGuard(refObj);  // src: GUESS (low) (releases helper ref on scope exit)

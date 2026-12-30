@@ -22,7 +22,7 @@ namespace {
 // Struct_14050d480_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050d480_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* refHolder;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050d480_entry) == 0x28, "Struct_14050d480_entry layout");
 }
@@ -32,7 +32,7 @@ namespace {
 struct Struct_14050d480_refHolder {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14050d480_refHolder) == 0x18, "Struct_14050d480_refHolder layout");
@@ -57,14 +57,14 @@ extern "C" void sub_14050d480(clib::BSTScatterTable* self /* src: GUESS (medium)
             if (pairs[1]) {
                 Struct_14050d480_entry* entry = (Struct_14050d480_entry*)pairs[0];  // src: GUESS (medium) (refcounted entry)
                 if (entry) {
-                    Struct_14050d480_refHolder* refHolder = (Struct_14050d480_refHolder*)entry->unk20;  // src: GUESS (medium) (refcounted sub-object)
+                    Struct_14050d480_refHolder* refHolder = (Struct_14050d480_refHolder*)entry->refHolder;  // src: GUESS (medium) (refcounted sub-object)
                     if (refHolder) {
-                        long refCount = refHolder->unk10;  // src: GUESS (medium) (refcount field)
+                        long refCount = refHolder->refCount;  // src: GUESS (medium) (refcount field)
                         long expected, desired;  // src: GUESS (medium) (CAS loop values)
                         do {
                             expected = refCount;
                             desired = refCount - 0x1000;
-                            refCount = _InterlockedCompareExchange((volatile long*)&refHolder->unk10, desired, refCount);
+                            refCount = _InterlockedCompareExchange((volatile long*)&refHolder->refCount, desired, refCount);
                         } while (refCount != expected);
                         // Release the holder when the low-order refcount bits drop to zero.
                         if (((unsigned)desired & 0xFFFFF000u) == 0)

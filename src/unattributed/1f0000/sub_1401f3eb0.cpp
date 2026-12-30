@@ -21,9 +21,9 @@ struct Struct_1401f3eb0_map {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* sentinel;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* buckets;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f3eb0_map) == 0x38, "Struct_1401f3eb0_map layout");
 }
@@ -61,7 +61,7 @@ extern "C" void* sub_1401f3eb0(Struct_1401f3eb0_map* map /* src: GUESS (medium) 
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
 
-    Entry* buckets = (Entry*)map->unk30;  // src: GUESS (medium)
+    Entry* buckets = (Entry*)map->buckets;  // src: GUESS (medium)
     if (!buckets)
         return nullptr;
 
@@ -70,7 +70,7 @@ extern "C" void* sub_1401f3eb0(Struct_1401f3eb0_map* map /* src: GUESS (medium) 
         return nullptr;
 
     Entry* prev = nullptr;  // src: GUESS (medium)
-    Entry* sentinel = (Entry*)map->unk20;  // src: GUESS (medium)
+    Entry* sentinel = (Entry*)map->sentinel;  // src: GUESS (medium)
     while (cur->key != *key) {
         prev = cur;
         cur = cur->next;

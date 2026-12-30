@@ -29,7 +29,7 @@ struct Struct_1401b3670_target {
     float unk00;                        // 00
     float unk04;                        // 04
     float unk08;                        // 08
-    float unk0C;                        // 0C
+    float distSq;                        // 0C  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1401b3670_target) == 0x18, "Struct_1401b3670_target layout");
@@ -55,8 +55,8 @@ extern "C" __int64 sub_1401b3670(Struct_1401b3670_search* search /* src: GUESS (
             float dy = candidate->unk58 - target->unk04;  // src: GUESS (medium)
             float dz = candidate->unk5C - target->unk08;  // src: GUESS (medium)
             float distSq = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (medium)
-            if (distSq < target->unk0C) {
-                target->unk0C = distSq;
+            if (distSq < target->distSq) {
+                target->distSq = distSq;
                 // Slot holds a refcounted pointer to the current nearest candidate.
                 s64* slot = (s64*)target->unk10;  // src: GUESS (medium)
                 Struct_1401b3670_prev* prev = (Struct_1401b3670_prev*)*slot;  // src: GUESS (medium)

@@ -38,7 +38,7 @@ namespace {
 // Struct_1415a52e0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415a52e0_e {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int running;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
@@ -208,7 +208,7 @@ c_done:
         if (n == 0) {
             Struct_1415a52e0_e* e = (Struct_1415a52e0_e*)arr0->data;  // src: GUESS (medium)
             if (e && arr0->size) {
-                Struct_1415a52e0_inner* inner = (Struct_1415a52e0_inner*)(&e->unk10);  // src: GUESS (medium)
+                Struct_1415a52e0_inner* inner = (Struct_1415a52e0_inner*)(&e->running);  // src: GUESS (medium)
                 for (unsigned long long k = arr0->size; k; --k) {
                     if (*(void**)inner) {
                         BSTArrayHeapAllocator_Deallocate(inner);
@@ -476,7 +476,7 @@ stat:
                 }
             }
             Struct_1415a52e0_e* e = (Struct_1415a52e0_e*)(base + (unsigned long long)j * 0x30);  // src: GUESS (medium)
-            e->unk10 = running;
+            e->running = running;
             if (running < minStart)
                 minStart = running;
             if (!RD(&sizeTmp, 4, 1))

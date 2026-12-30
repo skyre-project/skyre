@@ -17,9 +17,9 @@ struct Struct_1415d3370_record {
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    unsigned int unk30;                 // 30
+    float extentX;                        // 28  src: GUESS (low)
+    float extentY;                        // 2C  src: GUESS (low)
+    unsigned int lastWord;                 // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d3370_record) == 0x34, "Struct_1415d3370_record layout");
 }
@@ -55,8 +55,8 @@ extern "C" void sub_1415d3370() {
     ResetActive_1415d3370();
     Struct_1415d3370_record* record = (Struct_1415d3370_record*)(g_MenuManager_UpdateViewportLayout_vector + (long long)g_MenuManager_UpdateViewportLayout_int_6 * 0x34);  // src: GUESS (medium) (0x34-byte table entry indexed by DAT_14369acb4)
     unsigned stateData[13];  // src: GUESS (medium) (13-dword record handed to sub_141180d70)
-    float extentX = record->unk28;  // src: GUESS (low) (float at entry +0x28)
-    float extentY = record->unk2C;  // src: GUESS (low) (float at entry +0x2c)
+    float extentX = record->extentX;  // src: GUESS (low) (float at entry +0x28)
+    float extentY = record->extentY;  // src: GUESS (low) (float at entry +0x2c)
     stateData[0] = record->unk00;
     stateData[1] = record->unk04;
     stateData[2] = record->unk08;
@@ -67,7 +67,7 @@ extern "C" void sub_1415d3370() {
     stateData[7] = record->unk1C;
     stateData[8] = record->unk20;
     stateData[9] = record->unk24;
-    unsigned lastWord = record->unk30;  // src: GUESS (low) (dword at entry +0x30)
+    unsigned lastWord = record->lastWord;  // src: GUESS (low) (dword at entry +0x30)
     *(float*)&stateData[10] = extentX;
     *(float*)&stateData[11] = extentY;
     stateData[12] = lastWord;

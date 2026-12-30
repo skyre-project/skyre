@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_14089fa20_o) == 0xD8, "Struct_14089fa20_o layout");
 namespace {
 // Struct_14089fa20_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089fa20_rec {
-    void* unk00;                        // 00
+    void* excluded;                        // 00  src: GUESS (low)
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
 };
@@ -65,7 +65,7 @@ struct Struct_14089fa20_e {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089fa20_e) == 0x18, "Struct_14089fa20_e layout");
 }
@@ -77,7 +77,7 @@ struct Struct_14089fa20_map {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* table;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_14089fa20_map) == 0x38, "Struct_14089fa20_map layout");
@@ -225,16 +225,16 @@ void CombatBehaviorFleeThroughDoor::Enter() {
                 unsigned hash;
                 BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp);
                 Struct_14089fa20_rec* rec = 0;  // src: GUESS (medium) map record {ref, time}
-                char* tbl = (char*)map->unk28;
+                char* tbl = (char*)map->table;
                 if (tbl) {
                     Struct_14089fa20_e* e = &((Struct_14089fa20_e*)tbl)[(hash & (unsigned)(map->unk0C - 1))];
-                    if (e->unk10) {
+                    if (e->next) {
                         for (;;) {
                             if ((char*)e->unk00 == g_CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp) {
                                 rec = (Struct_14089fa20_rec*)((char*)map->unk30 + e->unk08);
                                 break;
                             }
-                            e = (Struct_14089fa20_e*)e->unk10;
+                            e = (Struct_14089fa20_e*)e->next;
                             if ((char*)e == (char*)map->unk18) break;
                         }
                     }
@@ -245,7 +245,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
                     rec = (Struct_14089fa20_rec*)&none;
                 }
                 char* excluded = 0;  // src: GUESS (medium) last-used reference, still cooling down
-                if (*(float*)fCombatFleeLastDoorRestrictTime > *(float*)AITimer_fTimer - rec->unk08) excluded = (char*)rec->unk00;
+                if (*(float*)fCombatFleeLastDoorRestrictTime > *(float*)AITimer_fTimer - rec->unk08) excluded = (char*)rec->excluded;
 
                 TESForm* best = 0;  // src: GUESS (high) nearest candidate reference
                 float radius = *(float*)fCombatFleeDoorDistanceMax;  // src: GUESS (medium) search radius

@@ -9,7 +9,7 @@ namespace {
 // Struct_1415e2010_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e2010_entry {
     unsigned char _pad_0[0x80];
-    long long unk80;  // 80
+    long long entryName;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e2010_entry) == 0x88, "Struct_1415e2010_entry layout");
 }
@@ -50,8 +50,8 @@ extern "C" long long** sub_1415e2010(long long ctx /* src: GUESS (low) */, long 
             do {
                 // each entry is 0x170 bytes; name lives at entry[0x10]
                 Struct_1415e2010_entry* entry = (Struct_1415e2010_entry*)(byteOffset + base);  // src: GUESS (medium)
-                if (!FindMarketplaceItem(&entry->unk80)) {
-                    const char* entryName = (const char*)entry->unk80;  // src: GUESS (medium)
+                if (!FindMarketplaceItem(&entry->entryName)) {
+                    const char* entryName = (const char*)entry->entryName;  // src: GUESS (medium)
                     const char* nameStr = str_Empty_19;  // src: GUESS (medium)
                     StrTmp tmp;
                     tmp.a = 0;

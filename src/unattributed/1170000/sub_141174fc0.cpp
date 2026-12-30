@@ -26,7 +26,7 @@ namespace {
 struct Struct_141174fc0_refObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141174fc0_refObj) == 0x18, "Struct_141174fc0_refObj layout");
@@ -49,12 +49,12 @@ extern "C" void sub_141174fc0(clib::BSTScatterTable* self /* src: GUESS (medium)
                     if (entry) {
                         Struct_141174fc0_refObj* refObj = (Struct_141174fc0_refObj*)entry->unk20;  // src: GUESS (medium)
                         if (refObj) {
-                            long refCount = refObj->unk10;  // src: GUESS (medium)
+                            long refCount = refObj->refCount;  // src: GUESS (medium)
                             long expected, desired;  // src: GUESS (low)
                             do {
                                 expected = refCount;
                                 desired = refCount - 0x1000;
-                                refCount = _InterlockedCompareExchange((volatile long*)&refObj->unk10, desired, expected);
+                                refCount = _InterlockedCompareExchange((volatile long*)&refObj->refCount, desired, expected);
                             } while (refCount != expected);
                             // Last reference released: run the object's release slot.
                             if ((desired & 0xFFFFF000) == 0)

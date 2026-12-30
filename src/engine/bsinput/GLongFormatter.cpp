@@ -17,11 +17,11 @@ struct Struct_140d6fdf0_a1 {
     unsigned char unk25;                // 25
     unsigned char unk26;                // 26
     unsigned char _pad_27[0x1];
-    void* unk28;                        // 28
+    void* buffer;                        // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned char unk34;                // 34
     unsigned char _pad_35[0x3];
-    unsigned long long unk38;  // 38
+    unsigned long long capacity;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x1C];
     unsigned char unk5C[0x1];  // 5C only its address is used: extent unknown
 };
@@ -47,16 +47,16 @@ void* GLongFormatter::Construct_140d6fdf0(Struct_140e37ca0* owner /* src: GUESS 
     self->unk26 = (unk26 & 0xF1u) | 0x01u;
     self->unk25 = 0;
 
-    self->unk28 = 0;
+    self->buffer = 0;
     self->unk30 = (self->unk30 & 0xFFFFFFEAu) | 0x0Au;
     self->unk34 &= 0xFCu;
     _ReadWriteBarrier();
 
     self->unk00 = vtbl_141a2d0e0;
     self->unk18 = vtbl_141a2d160;
-    self->unk38 = capacity;
+    self->capacity = capacity;
     char* buf = (char*)&self->unk5C;
-    self->unk28 = buf;
+    self->buffer = buf;
     *buf = 0;
     return self;
 }

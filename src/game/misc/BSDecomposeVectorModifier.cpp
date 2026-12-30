@@ -65,14 +65,14 @@ struct Struct_140bb6470_self {
     unsigned char _pad_8[0x28];
     unsigned long long unk30;  // 30
     unsigned char _pad_38[0x10];
-    unsigned char unk48;  // 48
+    unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
     float unk50;  // 50
     unsigned char _pad_54[0xC];
     unsigned int unk60;                 // 60
     unsigned int unk64;                 // 64
     unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
+    unsigned int tailValue;                 // 6C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb6470_self) == 0x70, "Struct_140bb6470_self layout");
 }
@@ -160,7 +160,7 @@ void* BSDecomposeVectorModifier::Construct_140bb6470(BSDecomposeVectorModifier* 
     Struct_140bb6470_self* self /* src: GUESS (high) */ = (Struct_140bb6470_self*)this;  // src: GUESS (confidence: medium) (read off the code: src -> BSDecomposeVectorModifier)
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)mod);
     self->unk00 = hkbModifier_vftable;
-    self->unk48 = mod->enable;
+    self->enable = mod->enable;
     self->unk00 = BSDecomposeVectorModifier_vftable;
     _mm_store_ps(&self->unk50, _mm_load_ps((float*)&mod->vector));
     self->unk60 = mod->x;
@@ -168,6 +168,6 @@ void* BSDecomposeVectorModifier::Construct_140bb6470(BSDecomposeVectorModifier* 
     self->unk68 = mod->z;
     unsigned int tailValue = mod->unk6C;  // src: GUESS (medium)
     self->unk30 |= 2ULL;
-    self->unk6C = tailValue;
+    self->tailValue = tailValue;
     return self;
 }

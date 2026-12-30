@@ -7,7 +7,7 @@
 namespace {
 // Struct_1405569c0_expected: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405569c0_expected {
-    void* unk00;  // 00
+    void* exp;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405569c0_expected) == 0x8, "Struct_1405569c0_expected layout");
 }
@@ -39,15 +39,15 @@ __forceinline void Release(BSResource__StreamBase* obj /* src: GUESS (high) */) 
 }
 extern "C" bool sub_1405569c0(BSResourceCacheEntry* self /* src: GUESS (high) */, Struct_1405569c0_expected* newp /* src: GUESS (medium) */, Struct_1405569c0_expected* expected /* src: GUESS (medium) */) {
     char* old = (char*)self->stream;  // src: GUESS (medium)
-    Opaque_1405569c0_cur* cur = (Opaque_1405569c0_cur*)_InterlockedCompareExchange64((volatile long long*)&self->stream, (long long)newp->unk00, (long long)old);  // src: GUESS (medium)
-    Opaque_1405569c0_cur* exp = (Opaque_1405569c0_cur*)expected->unk00;  // src: GUESS (medium)
+    Opaque_1405569c0_cur* cur = (Opaque_1405569c0_cur*)_InterlockedCompareExchange64((volatile long long*)&self->stream, (long long)newp->exp, (long long)old);  // src: GUESS (medium)
+    Opaque_1405569c0_cur* exp = (Opaque_1405569c0_cur*)expected->exp;  // src: GUESS (medium)
     if (cur != exp) {
         if (cur) AddRef((BSResource__StreamBase*)cur);
-        expected->unk00 = cur;
+        expected->exp = cur;
         if (exp) Release((BSResource__StreamBase*)exp);
     }
-    if ((char*)expected->unk00 == old) {
-        char* nv = (char*)newp->unk00;  // src: GUESS (medium)
+    if ((char*)expected->exp == old) {
+        char* nv = (char*)newp->exp;  // src: GUESS (medium)
         if (old != nv) {
             if (nv) AddRef((BSResource__StreamBase*)nv);
             if (old) Release((BSResource__StreamBase*)old);

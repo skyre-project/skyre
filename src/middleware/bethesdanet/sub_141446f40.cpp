@@ -8,7 +8,7 @@ namespace {
 struct Struct_141446f40_p {
     unsigned char _pad_0[0x68];
     unsigned char unk68[0xC];           // 68  src: SHAPE (embedded object: address only)
-    unsigned int unk74;                 // 74
+    unsigned int err;                 // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141446f40_p) == 0x78, "Struct_141446f40_p layout");
 }
@@ -19,9 +19,9 @@ extern "C" void sub_141446f40(void* self /* src: GUESS (high) */) {
     Struct_141446f40_p* p = (Struct_141446f40_p*)self;
     if (!WinHttpQueryDataAvailable(*(HINTERNET*)&p->unk68, nullptr)) {
         DWORD err = GetLastError();
-        if (!p->unk74) {
+        if (!p->err) {
             if (err) {
-                p->unk74 = err;
+                p->err = err;
                 bnet_WinHttpDownloadRequest_CloseRequestHandle(self);
             }
         }

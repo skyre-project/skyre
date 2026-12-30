@@ -30,7 +30,7 @@ struct Struct_1401415f0_p {
     unsigned char _pad_D8[0x10];
     void* unkE8;                        // E8
     unsigned char _pad_F0[0x8];
-    unsigned int unkF8;                 // F8
+    unsigned int count;                 // F8  src: GUESS (low)
     unsigned char _pad_FC[0x4];
 };
 static_assert(sizeof(Struct_1401415f0_p) == 0x100, "Struct_1401415f0_p layout");
@@ -54,7 +54,7 @@ extern "C" void* sub_1401415f0(void* self /* src: GUESS (medium) */, unsigned fr
 
         Struct_1401415f0_arr* arr = (Struct_1401415f0_arr*)p->unkE8;
         if (arr != 0) {
-            unsigned long long cnt = p->unkF8;
+            unsigned long long cnt = p->count;
             if (cnt != 0) {
                 char* e = (char*)&arr->unk08;
                 do {
@@ -64,7 +64,7 @@ extern "C" void* sub_1401415f0(void* self /* src: GUESS (medium) */, unsigned fr
                 } while (--cnt != 0);
             }
             BSTArrayHeapAllocator_Deallocate((char*)&p->unkE8);
-            p->unkF8 = 0;
+            p->count = 0;
         }
         ReleaseEntryArray_0bf00((char*)&p->unkE8);
 

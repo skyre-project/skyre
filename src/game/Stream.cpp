@@ -62,7 +62,7 @@ namespace {
 struct Struct_1409ebe00_base {
     Struct_1409ebe00_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_1409ebe00_sink* unk10;       // 10
+    Struct_1409ebe00_sink* sink;       // 10  src: GUESS (low)
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
 };
@@ -186,13 +186,13 @@ unsigned long long Stream::WriteByte(char ch /* src: GUESS (medium) */) {
     char byte = ch;  // src: GUESS (medium)
     Struct_1409ebe00_base* base = (Struct_1409ebe00_base*)this;  // src: GUESS (medium)
     // Unbuffered path: no sink, or the sink flag is clear, so call the virtual write.
-    if (!base->unk18 || !base->unk10) {
+    if (!base->unk18 || !base->sink) {
         return (*(unsigned long long (**)(void*, long long, char*))(base->unk00)->unk28)(base, 1, &byte);
     }
     // Buffered path: reserve one byte of space first, then store it directly.
     unsigned int result = BSStorage_PrepareStreamBuffer(this, 1);  // src: GUESS (medium)
     if (result == 0) {
-        Struct_1409ebe00_sink* sink = base->unk10;  // src: GUESS (low)
+        Struct_1409ebe00_sink* sink = base->sink;  // src: GUESS (low)
         char* dst = (char*)sink->unk10;  // src: GUESS (low)
         *dst = byte;
         (*(char**)&sink->unk10)++;

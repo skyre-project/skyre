@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_140c9d0a0_a1) == 0x28, "Struct_140c9d0a0_a1 layout")
 namespace {
 // Struct_140c9d0a0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c9d0a0_a3 {
-    void* unk00;                        // 00
+    void* outXf;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
     void* unk18;                        // 18
@@ -82,7 +82,7 @@ extern "C" void sub_140c9d0a0(Struct_140c9d0a0_a1* input /* src: GUESS (medium) 
                                input->unk18->unk60, transform);
     hkSweptTransformUtil_lerp2((char*)(input->unk08->unk10) + 0x40,
                                input->unk18->unk60, outXf + 8);
-    bodiesOut->unk00 = outXf;
+    bodiesOut->outXf = outXf;
     bodiesOut->unk08 = outXf + 2;
     bodiesOut->unk20 = input->unk20;
     bodiesOut->unk18 = input->unk18;

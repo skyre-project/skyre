@@ -5,14 +5,14 @@ namespace {
 // Struct_1405fc1b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fc1b0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ctrl;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fc1b0_self) == 0x10, "Struct_1405fc1b0_self layout");
 }
 
 extern "C" long long sub_1405fc1b0(Struct_1405fc1b0_self* self /* src: GUESS (medium) */) {
     // Holder keeps a refcounted control block at +8.
-    volatile long* ctrl = (volatile long*)self->unk08;  // src: GUESS (medium)
+    volatile long* ctrl = (volatile long*)self->ctrl;  // src: GUESS (medium)
     long long ret = 0;  // src: GUESS (low)
     if (ctrl) {
         // Strong count at +8 of the block; last strong ref destroys the object.

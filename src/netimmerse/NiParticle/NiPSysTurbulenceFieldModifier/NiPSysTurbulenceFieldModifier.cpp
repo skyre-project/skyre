@@ -25,7 +25,7 @@ namespace {
 // Struct_140fbb920_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fbb920_found {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long valueOut;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fbb920_found) == 0x38, "Struct_140fbb920_found layout");
 }
@@ -34,8 +34,8 @@ namespace {
 // Struct_140fbb920_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fbb920_node {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long valueOut;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fbb920_node) == 0x18, "Struct_140fbb920_node layout");
 }
@@ -105,7 +105,7 @@ struct Struct_140fbb3c0_a3 {
     unsigned char _pad_0[0x7C];
     unsigned short unk7C;  // 7C
     unsigned char _pad_7E[0x12];
-    void* unk90;  // 90
+    void* verts;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fbb3c0_a3) == 0x98, "Struct_140fbb3c0_a3 layout");
 }
@@ -223,13 +223,13 @@ unsigned long long NiPSysTurbulenceFieldModifier::ProcessClone(NiCloningProcess*
     char* buckets = (char*)kCloning->cloneMap.entries;  // src: GUESS (medium) bucket array
     if (buckets) {
         Struct_140fbb920_node* node = (Struct_140fbb920_node*)(buckets + 0x18ULL * (hash & (unsigned int)(kCloning->cloneMap.capacity - 1)));  // src: GUESS (medium) bucket node
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140fbb920_node*)node->unk10;
+                node = (Struct_140fbb920_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)kCloning->cloneMap.sentinel)
                     goto LABEL_7;
             }
-            found = (Struct_140fbb920_found*)node->unk08;
+            found = (Struct_140fbb920_found*)node->valueOut;
         }
     }
 LABEL_7:
@@ -238,18 +238,18 @@ LABEL_7:
         BSCRC32_CRC_8Bytes(&hash, unk30Key);
         char* buckets2 = (char*)kCloning->cloneMap.entries;  // src: GUESS (medium) bucket array for unk30 key
         Struct_140fbb920_node* node2;  // src: GUESS (medium) bucket node for unk30 key
-        if (buckets2 && (node2 = (Struct_140fbb920_node*)(buckets2 + 0x18ULL * (hash & (unsigned int)(kCloning->cloneMap.capacity - 1))), node2->unk10)) {
+        if (buckets2 && (node2 = (Struct_140fbb920_node*)(buckets2 + 0x18ULL * (hash & (unsigned int)(kCloning->cloneMap.capacity - 1))), node2->next)) {
             while (node2->unk00 != unk30Key) {
-                node2 = (Struct_140fbb920_node*)node2->unk10;
+                node2 = (Struct_140fbb920_node*)node2->next;
                 if ((unsigned long long*)node2 == (unsigned long long*)kCloning->cloneMap.sentinel)
                     goto LABEL_12;
             }
-            valueOut = node2->unk08;
+            valueOut = node2->valueOut;
         } else {
         LABEL_12:
             valueOut = (unsigned long long)this->fieldObj;
         }
-        found->unk30 = valueOut;
+        found->valueOut = valueOut;
     }
     return valueOut;  // src: GUESS (low)
 }
@@ -332,7 +332,7 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: G
                             float py = firstTransform.trans[1];
                             float px = firstTransform.trans[0];
                             do {
-                                char* verts = (char*)particleData->unk90;
+                                char* verts = (char*)particleData->verts;
                                 const float* pos = positions + 3 * (size_t)i;
                                 float dx = pos[0] - px;
                                 float dy = pos[1] - py;
@@ -353,7 +353,7 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: G
                     } else {
                         uint16_t i = 0;
                         if (particleData->unk7C != 0) {
-                            char* verts = (char*)particleData->unk90;
+                            char* verts = (char*)particleData->verts;
                             do {
                                 float rx = RandUnit();
                                 float ry = RandUnit();
@@ -382,7 +382,7 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: G
                         float py = secondTransform.trans[1];
                         float px = secondTransform.trans[0];
                         do {
-                            float* v = (float*)((char*)particleData->unk90 + ((size_t)i << 5));
+                            float* v = (float*)((char*)particleData->verts + ((size_t)i << 5));
                             const float* pos = positions + 3 * (size_t)i;
                             float dx = pos[0] - px;
                             float dy = pos[1] - py;

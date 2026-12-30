@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_140f53620_vtbl) == 0x10, "Struct_140f53620_vtbl layo
 namespace {
 // Struct_1402d6180_elemSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d6180_elemSlot {
-    void* unk00;  // 00
+    void* tailElem;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d6180_elemSlot) == 0x8, "Struct_1402d6180_elemSlot layout");
 }
@@ -297,9 +297,9 @@ void NiTObjectArray::Resize(unsigned int newCount) {
     if (clampedCount < this->_freeIdx) {
         for (unsigned short idx = clampedCount; idx < this->_freeIdx; idx++) {  // src: GUESS (high)
             Struct_1402d6180_elemSlot* elemSlot = &((Struct_1402d6180_elemSlot*)this->_data)[(unsigned long long)idx];  // src: GUESS (high)
-            Struct_1402d6180_elem* elem = (Struct_1402d6180_elem*)elemSlot->unk00;  // src: GUESS (high)
+            Struct_1402d6180_elem* elem = (Struct_1402d6180_elem*)elemSlot->tailElem;  // src: GUESS (high)
             if (elem) {
-                elemSlot->unk00 = 0;
+                elemSlot->tailElem = 0;
                 if (_InterlockedExchangeAdd((long*)&elem->unk08, -1) == 1)
                     ((NiRefObject*)elem)->DeleteThis();
                 *(short*)&this->_size -= 1;
@@ -357,9 +357,9 @@ void NiTObjectArray::Resize(unsigned int newCount) {
         if (tailIdx < this->_capacity) {
             do {
                 Struct_1402d6180_elemSlot* tailSlot = &((Struct_1402d6180_elemSlot*)this->_data)[(unsigned long long)tailIdx];  // src: GUESS (medium)
-                Struct_1402d6180_tailElem* tailElem = (Struct_1402d6180_tailElem*)tailSlot->unk00;  // src: GUESS (medium)
+                Struct_1402d6180_tailElem* tailElem = (Struct_1402d6180_tailElem*)tailSlot->tailElem;  // src: GUESS (medium)
                 if (tailElem) {
-                    tailSlot->unk00 = 0;
+                    tailSlot->tailElem = 0;
                     if (_InterlockedExchangeAdd((long*)&tailElem->unk08, -1) == 1)
                         ((NiRefObject*)tailElem)->DeleteThis();
                 }

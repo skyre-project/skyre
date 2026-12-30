@@ -13,7 +13,7 @@ namespace {
 // Struct_14158f940_fetched: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14158f940_fetched {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* ref;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158f940_fetched) == 0x130, "Struct_14158f940_fetched layout");
 }
@@ -36,11 +36,11 @@ extern "C" __int64 sub_14158f940(Opaque_14158f940_self* self /* src: GUESS (high
             (*(void (**)(void*, void*))(*(char**)newRef + 0x138))(newRef, fetched);
         }
         // swap the object at +0x128 under refcount protocol: take a ref on the new one, release the old one
-        oldRef = (NiRefObject*)fetched->unk128;
+        oldRef = (NiRefObject*)fetched->ref;
         if (oldRef != newRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)&newRef->_refCount);
-            fetched->unk128 = newRef;
+            fetched->ref = newRef;
             if (oldRef) {
                 ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1);
                 if ((int)ret == 1)

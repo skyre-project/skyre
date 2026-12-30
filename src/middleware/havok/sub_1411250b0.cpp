@@ -17,7 +17,7 @@ namespace {
 // Struct_1411250b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411250b0_cur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -43,10 +43,10 @@ struct Struct_1411250b0_a2 {
     unsigned char _pad_28[0x8];
     void* unk30;                        // 30
     void* unk38;                        // 38
-    void* unk40;                        // 40
-    float unk48;                        // 48
+    void* aabbQuery;                        // 40  src: GUESS (low)
+    float maxDistance;                        // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    void* unk50;                        // 50
+    void* entries;                        // 50  src: GUESS (low)
     int unk58;                          // 58
     unsigned char _pad_5C[0x4];
 };
@@ -56,9 +56,9 @@ static_assert(sizeof(Struct_1411250b0_a2) == 0x60, "Struct_1411250b0_a2 layout")
 namespace {
 // Struct_1411250b0_col: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411250b0_col {
-    void* unk00;  // 00
+    void* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* motion;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411250b0_col) == 0x18, "Struct_1411250b0_col layout");
 }
@@ -69,9 +69,9 @@ struct Struct_1411250b0_input {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
+    float maxDistance;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
+    unsigned long long shapeKeyHandler;           // 18  src: GUESS (medium)
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
@@ -88,7 +88,7 @@ namespace {
 struct Struct_1411250b0_shape {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int collisionFilterInfo;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411250b0_shape) == 0x20, "Struct_1411250b0_shape layout");
@@ -190,7 +190,7 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = str_TtCollQueryWorldGetClosestPoints;
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
@@ -215,13 +215,13 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
     fixedCol.numPoints = 0;
     fixedCol.earlyOutDistance = 0x7f7fffee;
 
-    collector.shapeKeyHandler = input->unk18;
+    collector.shapeKeyHandler = input->shapeKeyHandler;
     collector.fixedCollector = &fixedCol;
     collector.field48 = input->unk00;
     collector.field50 = input->unk08;
     collector.field54 = input->unk0C;
-    collector.maxDistance = input->unk10;
-    collector.field60 = input->unk18;
+    collector.maxDistance = input->maxDistance;
+    collector.field60 = input->shapeKeyHandler;
     collector.field68 = input->unk20;
     collector.field70 = input->unk28;
     collector.transform0 = *(__m128*)&input->unk30[0];
@@ -229,12 +229,12 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
     collector.transform2 = *(__m128*)&input->unk50[0];
     collector.fieldC8 = input->unk90;
 
-    AabbQuery* aabbQuery = (AabbQuery*)queryJob->unk40;
+    AabbQuery* aabbQuery = (AabbQuery*)queryJob->aabbQuery;
 
     if (queryJob->unk58 > 0) {
         float scale = kFloat_0p5_copy3;
         do {
-            JobEntry* entries = (JobEntry*)queryJob->unk50;
+            JobEntry* entries = (JobEntry*)queryJob->entries;
             JobEntry* entry = &entries[idx];
 
             fixedCol.pointsBase = entry->results;
@@ -244,16 +244,16 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
             fixedCol.earlyOutDistance = 0x7f7fffee;
 
             Struct_1411250b0_col* col = (Struct_1411250b0_col*)entry->collidable;
-            Struct_1411250b0_shape* shape = (Struct_1411250b0_shape*)col->unk00;
-            void* motion = col->unk10;
-            float tolerance = queryJob->unk48 - (((Struct_1411250b0_unk20*)queryJob->unk20)->unk10 * scale);
+            Struct_1411250b0_shape* shape = (Struct_1411250b0_shape*)col->shape;
+            void* motion = col->motion;
+            float tolerance = queryJob->maxDistance - (((Struct_1411250b0_unk20*)queryJob->unk20)->unk10 * scale);
 
             (*(void (**)(void*, void*, float, __m128*))(shape->unk00 + 0x38))(
                 shape, motion, tolerance, aabb);
 
             collector.rootCollidable = entry->collidable;
-            collector.maxDistance = queryJob->unk48;
-            collector.collisionFilterInfo = shape->unk18;
+            collector.maxDistance = queryJob->maxDistance;
+            collector.collisionFilterInfo = shape->collisionFilterInfo;
 
             if (broadphase0) {
                 (*(void (**)(void*, __m128*, void**))(*(uint64_t*)broadphase0 + 0xa0))(

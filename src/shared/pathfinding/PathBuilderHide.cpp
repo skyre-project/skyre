@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_140502ce0_a1_unk00) == 0x18, "Struct_140502ce0_a1_un
 namespace {
 // Struct_140502ce0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140502ce0_a1 {
-    Struct_140502ce0_a1_unk00* unk00;  // 00
+    Struct_140502ce0_a1_unk00* pPos;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140502ce0_a1) == 0x8, "Struct_140502ce0_a1 layout");
 }
@@ -204,17 +204,17 @@ bool PathBuilderHide::BuildHidePath(void* a1__p, void* a2__p) {
     Struct_140502ce0_a1* pathSolution = (Struct_140502ce0_a1*)a2__p;
     bool res = false;
     // sub_1411b6f20 is BSPathingLocation::GetNavMeshAndTriangle
-    if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)&pathRequest->unk00->unk10)) {
+    if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)&pathRequest->pPos->unk10)) {
         RefPtr meshRef;  // src: GUESS (medium) navmesh ref from triangle lookup
         uint16_t triIndex = 0xFFFF;  // src: GUESS (medium) triangle index out-param
-        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&pathRequest->unk00->unk10, &meshRef.p, &triIndex)) {
+        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&pathRequest->pPos->unk10, &meshRef.p, &triIndex)) {
             PathNode startNode;  // src: GUESS (medium) start location for the query
             startNode.unk10 = 0;
             startNode.unk18 = 0;
             startNode.mesh = (char*)meshRef.p;
             startNode.tri = triIndex;
 
-            float* pPos = (float*)pathRequest->unk00;
+            float* pPos = (float*)pathRequest->pPos;
             float startPos[4];  // src: GUESS (medium) start position copied from location
             startPos[0] = pPos[4];
             startPos[1] = pPos[5];
@@ -227,7 +227,7 @@ bool PathBuilderHide::BuildHidePath(void* a1__p, void* a2__p) {
             navSingleton->GetAllLoadedNavmeshes2((long long)&navList);
 
             ScrapArr ctxBuf;  // src: GUESS (low) backing storage for ctxObj
-            Obj47 ctxObj((char*)pathRequest->unk00, &navList, &ctxBuf);  // src: GUESS (low) query context
+            Obj47 ctxObj((char*)pathRequest->pPos, &navList, &ctxBuf);  // src: GUESS (low) query context
 
             ScrapArr pathElems;  // src: GUESS (medium) result elements, stride 0x20
             ReserveScrap(pathElems, 0x20, 0x20);
@@ -265,21 +265,21 @@ bool PathBuilderHide::BuildHidePath(void* a1__p, void* a2__p) {
                 endPos[1] *= scale;
                 endPos[2] = (heightC + endPos[2]) * scale;
 
-                Struct_141204a20* out1 = (Struct_141204a20*)pathSolution->unk00;
+                Struct_141204a20* out1 = (Struct_141204a20*)pathSolution->pPos;
                 Opaque_140502ce0_r1* startNavInfo = (Opaque_140502ce0_r1*)BSNavmesh_QNavmeshInfo(startNode.mesh);
                 BSPathingSolution_AddVirtualPathingNode((char*)out1, startPos, startNavInfo);
 
-                Struct_141204a20* out2 = (Struct_141204a20*)pathSolution->unk00;
+                Struct_141204a20* out2 = (Struct_141204a20*)pathSolution->pPos;
                 Opaque_140502ce0_r2* endNavInfo = (Opaque_140502ce0_r2*)BSNavmesh_QNavmeshInfo((char*)mesh);
                 BSPathingSolution_AddVirtualPathingNode((char*)out2, endPos, endNavInfo);
 
-                BSPathingSolution_SetLoadedVirtualNodeIndices((char*)pathSolution->unk00, nullptr, (char*)1);
+                BSPathingSolution_SetLoadedVirtualNodeIndices((char*)pathSolution->pPos, nullptr, (char*)1);
 
                 u64 navInfo;  // src: GUESS (low) out-param from sub_1411cbfd0
-                BSPathingRequest_GetSmoothingParameters(pathRequest->unk00, &navInfo);
+                BSPathingRequest_GetSmoothingParameters(pathRequest->pPos, &navInfo);
 
                 Obj46 ctxAux(&pathElems, &navInfo);  // src: GUESS (low) auxiliary query context
-                res = BSPathing_RunWaterAndLedgeSplitPath(BSPathing_pInstance, pathRequest->unk00, pathSolution->unk00, &ctxAux, startPos, endPos, &pathElems, &pathAux);
+                res = BSPathing_RunWaterAndLedgeSplitPath(BSPathing_pInstance, pathRequest->pPos, pathSolution->pPos, &ctxAux, startPos, endPos, &pathElems, &pathAux);
             }
         }
     }

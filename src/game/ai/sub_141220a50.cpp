@@ -26,7 +26,7 @@ namespace {
 // Struct_141220a50_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141220a50_homeBucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141220a50_homeBucket) == 0x18, "Struct_141220a50_homeBucket layout");
 }
@@ -59,7 +59,7 @@ struct Opaque_141220a50_value;
 namespace {
 // Struct_141220a50_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141220a50_bucket {
-    char unk00;  // 00
+    char keyChar;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     Struct_141220a50_bucket* unk10;     // 10
@@ -126,20 +126,20 @@ extern "C" char sub_141220a50(Opaque_141220a50_mapObj* mapObj /* src: GUESS (low
             } else {
                 // Occupant belongs to another chain: move it to the free slot and relink its predecessor.
                 Struct_141220a50_cur_2* cur;  // src: GUESS (medium)
-                for (cur = (Struct_141220a50_cur_2*)homeBucket->unk10; (char*)cur != (char*)bucket; cur = (Struct_141220a50_cur_2*)cur->unk10)
+                for (cur = (Struct_141220a50_cur_2*)homeBucket->freeNode; (char*)cur != (char*)bucket; cur = (Struct_141220a50_cur_2*)cur->unk10)
                     homeBucket = (Struct_141220a50_homeBucket*)cur;
                 _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
                 *(char**)&freeNode->unk10 = (char*)bucket->unk10;
-                homeBucket->unk10 = (char*)freeNode;
+                homeBucket->freeNode = (char*)freeNode;
                 char* headNext = (char*)self_->unk10;  // src: GUESS (medium)
-                bucket->unk00 = *key;
+                bucket->keyChar = *key;
                 BSFixedString_ctor_b1040(&bucket->unk08, value);
                 *(char**)&bucket->unk10 = headNext;
             }
             return 1;
         } else {
             char* oldHead = (char*)self_->unk10;  // src: GUESS (medium)
-            bucket->unk00 = keyChar;
+            bucket->keyChar = keyChar;
             BSFixedString_ctor_b1040(&bucket->unk08, value);
             *(char**)&bucket->unk10 = oldHead;
             --*(int*)&self_->unk08;

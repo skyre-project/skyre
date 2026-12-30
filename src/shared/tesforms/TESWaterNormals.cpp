@@ -28,8 +28,8 @@ struct Struct_140528cd0_prop {
     unsigned char _pad_104[0xC];
     float unk110;  // 110
     unsigned char _pad_114[0x4];
-    float unk118;                       // 118
-    float unk11C;                       // 11C
+    float uvLast;                       // 118  src: GUESS (low)
+    float uvFourth;                       // 11C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140528cd0_prop) == 0x120, "Struct_140528cd0_prop layout");
 }
@@ -227,8 +227,8 @@ void TESWaterNormals::Update() {
     prop = (Struct_140528cd0_prop*)(long long)this->waterMaterial;
     float uvC = form->texScroll[2].red;  // src: GUESS (low)
     float uvD = form->texScroll[2].green;  // src: GUESS (low)
-    float uvLast = prop->unk118;
-    float uvFourth = prop->unk11C;
+    float uvLast = prop->uvLast;
+    float uvFourth = prop->uvFourth;
     _mm_storeu_ps(&prop->unk110, _mm_set_ps(uvFourth, uvLast, uvD, uvC));
 }
 

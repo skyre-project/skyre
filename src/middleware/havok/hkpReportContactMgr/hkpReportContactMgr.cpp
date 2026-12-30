@@ -123,9 +123,9 @@ namespace {
 // Struct_140b7e580_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7e580_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    unsigned short unk30;               // 30
+    void* bodyA;                        // 20  src: GUESS (low)
+    void* bodyB;                        // 28  src: GUESS (low)
+    unsigned short delay;               // 30  src: GUESS (medium)
     unsigned char _pad_32[0x6];
 };
 static_assert(sizeof(Struct_140b7e580_a1) == 0x38, "Struct_140b7e580_a1 layout");
@@ -135,7 +135,7 @@ namespace {
 // Struct_140b7e7b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7e7b0_a1 {
     unsigned char _pad_0[0x30];
-    unsigned short unk30;  // 30
+    unsigned short contactPointCallbackDelay;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b7e7b0_a1) == 0x32, "Struct_140b7e7b0_a1 layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_140b7e9f0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7e9f0_v3 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long world;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x280];
     short unk298;  // 298
     unsigned char _pad_29A[0x6];
@@ -204,7 +204,7 @@ namespace {
 struct Struct_140b7e8c0_a1 {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* entity;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b7e8c0_a1) == 0x30, "Struct_140b7e8c0_a1 layout");
 }
@@ -213,8 +213,8 @@ namespace {
 // Struct_140b7e9f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7e9f0_a1 {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long entity;                    // 20  src: GUESS (low)
+    long long entityB;                    // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b7e9f0_a1) == 0x30, "Struct_140b7e9f0_a1 layout");
 }
@@ -315,8 +315,8 @@ uint64_t hkpReportContactMgr::addContactPointImpl_140b7e580(uint64_t ctxA /* src
     SKD_FN(140b7e580);
     Struct_140b7e580_a1* a1 = (Struct_140b7e580_a1*)this;
     __m128* contactPt = (__m128*)a7__p;
-    __m128* bodyA = (__m128*)a1->unk20;
-    __m128* bodyB = (__m128*)a1->unk28;
+    __m128* bodyA = (__m128*)a1->bodyA;
+    __m128* bodyB = (__m128*)a1->bodyB;
 
     __m128 pos = contactPt[0];
     __m128 relA = _mm_sub_ps(pos, bodyA[0x1C]);
@@ -378,7 +378,7 @@ uint64_t hkpReportContactMgr::addContactPointImpl_140b7e580(uint64_t ctxA /* src
         return 0xFFFF;
     }
 
-    a1->unk30 = ev.delay;
+    a1->delay = ev.delay;
     return 0;
 }
 
@@ -411,9 +411,9 @@ unsigned __int64 hkpReportContactMgr::removeContactPointImpl_140b7e730(short cpI
 unsigned long long hkpReportContactMgr::processContactImpl_140b7e7b0(char* collidableA /* src: GUESS (medium) */, char* collidableB /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, void** input) {
     SKD_FN(140b7e7b0);
     Struct_140b7e7b0_a1* self = (Struct_140b7e7b0_a1*)this;
-    unsigned int unk30 = self->unk30;
+    unsigned int unk30 = self->contactPointCallbackDelay;
     unsigned long long result = (unsigned int)(unk30 - 1);
-    self->unk30 = unk30 - 1;
+    self->contactPointCallbackDelay = unk30 - 1;
     if ((unsigned short)unk30 == 0) {
         hkpEntity* entity = (hkpEntity*)(collidableB + ((Struct_140b7e7b0_a3*)collidableB)->unk20);
         unsigned long long event[262];
@@ -424,7 +424,7 @@ unsigned long long hkpReportContactMgr::processContactImpl_140b7e7b0(char* colli
         if (firstEntity->contactPointCallbackDelay < contactPointCallbackDelay)
             contactPointCallbackDelay = firstEntity->contactPointCallbackDelay;
         event[3] = (unsigned long long)input;
-        self->unk30 = contactPointCallbackDelay;
+        self->contactPointCallbackDelay = contactPointCallbackDelay;
         event[0x104] = (unsigned long long)self;
         long long pointBytes = (long long)(*(unsigned long long*)input) - (long long)input - 0x10;
         long long i = (int)(pointBytes / 0x30) - 1;
@@ -452,7 +452,7 @@ int hkpReportContactMgr::addToiImpl_140b7e8c0(void* bodyA /* src: GUESS (medium)
     c.v18 = contactPoint;
     ((Struct_140b7e8c0_a10*)out)->unk10 = 0x1000000;
     c.v21 = *projVel;
-    hkpRigidBody* entity = (hkpRigidBody*)self->unk28;
+    hkpRigidBody* entity = (hkpRigidBody*)self->entity;
     hkpRigidBody* unk20 = (hkpRigidBody*)self->unk20;
     c.v19 = gskCache;
     c.v20 = out;
@@ -481,9 +481,9 @@ unsigned __int64 hkpReportContactMgr::removeToiImpl_140b7e9f0(__int64 constraint
     SKD_FN(140b7e9f0);
     Struct_140b7e9f0_a1* self = (Struct_140b7e9f0_a1*)this;
     Frame f;
-    Struct_140b7e9f0_v3* entity = (Struct_140b7e9f0_v3*)self->unk20;
-    Struct_140b7e9f0_v4* entityB = (Struct_140b7e9f0_v4*)self->unk28;
-    __int64 world = entity->unk10;
+    Struct_140b7e9f0_v3* entity = (Struct_140b7e9f0_v3*)self->entity;
+    Struct_140b7e9f0_v4* entityB = (Struct_140b7e9f0_v4*)self->entityB;
+    __int64 world = entity->world;
     f.w = 0xFFFF;
     f.a1 = (__int64)self;
     f.a2 = constraintOwner;

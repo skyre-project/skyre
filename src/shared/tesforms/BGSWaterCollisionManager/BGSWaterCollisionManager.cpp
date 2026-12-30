@@ -140,7 +140,7 @@ namespace {
 // Struct_140524c10_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140524c10_owner {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (low)
 };
 }
 namespace {
@@ -384,7 +384,7 @@ namespace {
 // Struct_1405267c0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405267c0_node {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int flags;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x1C];
     char* unk28;  // 28
 };
@@ -398,7 +398,7 @@ struct Struct_140527270_self {
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140527270_self) == 0x20, "Struct_140527270_self layout");
@@ -423,7 +423,7 @@ void BGSWaterCollisionManager::PlaySplashEffects(bhkRigidBody* self, float thres
         Struct_140524c10_owner* owner = (Struct_140524c10_owner*)self->referencedObject;  // src: GUESS (low)
         unsigned flags = 0;  // src: GUESS (low)
         if (owner && (char*)owner != (char*)0xFFFFFFFFFFFFFFE0ULL)
-            flags = owner->unk2C;
+            flags = owner->flags;
         if (((unsigned char)flags & 0x7f) != 8) {
             float extraOffset = 0.0f;  // src: GUESS (low)
             if (owner) {
@@ -477,11 +477,11 @@ void BGSWaterCollisionManager::PlaySplashEffects(bhkRigidBody* self, float thres
 void BGSWaterCollisionManager::SetAllEnabled(char enable /* src: GUESS (medium) */) {
     SKD_FN(1405267c0);
     for (Struct_1405267c0_node* node = (Struct_1405267c0_node*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead; node; node = (Struct_1405267c0_node*)node->unk28) {  // src: GUESS (medium)
-        int flags = node->unk08;  // src: GUESS (medium)
+        int flags = node->flags;  // src: GUESS (medium)
         if (enable) {
-            node->unk08 = flags & 0xFFFFFFFE;
+            node->flags = flags & 0xFFFFFFFE;
         } else {
-            node->unk08 = flags | 1;
+            node->flags = flags | 1;
             ((BGSWaterCollisionManager__BGSWaterUpdateI*)node)->ResetPendingWaterUpdates();
         }
     }
@@ -494,7 +494,7 @@ void BGSWaterCollisionManager::SetAllEnabled(char enable /* src: GUESS (medium) 
 bool BGSWaterCollisionManager::FindByBodyId(void* self__p, uint64_t key /* src: GUESS (medium) */) {
     SKD_FN(140527270);
     Struct_140527270_self* self /* src: GUESS (medium) */ = (Struct_140527270_self*)self__p;
-    unsigned count = self->unk18;  // src: GUESS (medium) element count at +0x18
+    unsigned count = self->count;  // src: GUESS (medium) element count at +0x18
     unsigned found = 0xFFFFFFFFu;  // src: GUESS (high) sentinel for "not found"
     unsigned i = 0;  // src: GUESS (high) loop index
     while (i < count) {

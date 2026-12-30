@@ -27,7 +27,7 @@ static_assert(offsetof(Struct_140c25840_header, tau) == 0x8, "tau offset");
 struct Struct_140c25840_link {
     __m128 unk00;                       // 00
     __m128 unk10;                       // 10  weighted by the first body's inverse mass
-    __m128 unk20;                       // 20  weighted by the second body's inverse mass
+    __m128 rowB;                       // 20  weighted by the second body's inverse mass  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c25840_link) == 0x30, "Struct_140c25840_link layout");
 
@@ -103,7 +103,7 @@ extern "C" void sub_140c25840(int numLinks /* src: GUESS (high) */, float tau /*
     if (numLinks > 0) {
         const float cfmEps = cfm + kEpsilon;
         for (int i = 0; i < numLinks; ++i, ++link, ++bodyOffsets, ++entry) {
-            const __m128 rowB = link->unk20;
+            const __m128 rowB = link->rowB;
             const __m128 invA = InvMasses(accumulatorBase, bodyOffsets[0]);
             const __m128 weighted = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(rowB, rowB), InvMasses(accumulatorBase, bodyOffsets[1])),
                                                _mm_mul_ps(_mm_mul_ps(link->unk10, link->unk10), invA));

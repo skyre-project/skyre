@@ -94,7 +94,7 @@ namespace {
 // Struct_1409ec060_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ec060_node {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* next;                        // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409ec060_node) == 0x18, "Struct_1409ec060_node layout");
@@ -584,11 +584,11 @@ BSTStaticFreeList* BSTStaticFreeList::Construct_1409ec060() {
         Struct_1409ec060_node* node = (Struct_1409ec060_node*)pool;  // src: GUESS (medium) current node while chaining
         do {
             char* next = (char*)&node->unk10;  // src: GUESS (low)
-            node->unk08 = next;
+            node->next = next;
             node = (Struct_1409ec060_node*)next;
             --remaining;
         } while (remaining);
-        node->unk08 = 0;
+        node->next = 0;
         _mm_mfence();
         _InterlockedCompareExchange((volatile long*)&self->lock, 0, 1);
     } catch (...) {

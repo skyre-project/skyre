@@ -7,7 +7,7 @@ namespace {
 struct Struct_140d73df0_self {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long count;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_140d73df0_self) == 0x20, "Struct_140d73df0_self layout");
@@ -23,9 +23,9 @@ extern "C" void sub_140d73df0(Struct_140d73df0_self* self, Elem24* e) {
         self->unk00 += 1;
         return;
     }
-    unsigned long long cnt = self->unk10 + 1;
+    unsigned long long cnt = self->count + 1;
     unsigned long long grow;
-    if (cnt < self->unk10) {
+    if (cnt < self->count) {
         grow = cnt;
         if (self->unk18 >> 1 > cnt) goto LGrow;
         goto LStore;
@@ -37,7 +37,7 @@ LGrow:
     GArrayDataBase_Reserve_741d0(&self->unk08, &self->unk08, grow);
 LStore:
     unsigned long long base = self->unk08;
-    self->unk10 = cnt;
+    self->count = cnt;
     *(Elem24*)(base + cnt * 0x18 - 0x18) = *e;
     self->unk00 += 1;
 }

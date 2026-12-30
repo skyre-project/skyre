@@ -77,7 +77,7 @@ namespace {
 // Struct_14045d7e0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14045d7e0_found {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int index;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14045d7e0_found) == 0x18, "Struct_14045d7e0_found layout");
@@ -214,14 +214,14 @@ namespace {
 // Struct_14045e000_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045e000_state {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int budget;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     unsigned long long unk18;           // 18
-    void* unk20;                        // 20
+    void* handler;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x18];
-    void* unk40;  // 40
+    void* list;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045e000_state) == 0x48, "Struct_14045e000_state layout");
 }
@@ -263,7 +263,7 @@ void BGSProcedureAcquire::InitExecState(void*** request /* src: GUESS (low) */) 
         cachedIndex = 1;
         Struct_14045d7e0_found* found = (Struct_14045d7e0_found*)BGSProcedureBase_ParameterArray_GetParam(owner, 1, (Struct_14044bcd0*)(*request)[2]);  // src: GUESS (medium)
         if (found) {
-            cachedIndex = found->unk10;
+            cachedIndex = found->index;
         }
         procData->acquireCount = cachedIndex;
     }
@@ -531,14 +531,14 @@ void BGSProcedureAcquire::SubProcedureComplete(u64* arContext /* name src: FO4_P
         obj = 0;
     cost = obj->GetCount_A();
     if (abAcquired) {
-        budget = state->unk08;
+        budget = state->budget;
         if (cost >= budget) {
             // budget exhausted: clear it and drop the record
-            state->unk08 = 0;
+            state->budget = 0;
             ((void (*)(void* a))BGSProcessContext_SetNodeSucceeded)(arContext);
             goto LABEL_10;
         }
-        state->unk08 = budget - cost;
+        state->budget = budget - cost;
     }
     if (obj->GetHasFurtherTargets())  // class: GUESS (confidence: medium) (read, not recorded)
         ((IAITarget*)obj)->GetCount();  // class: GUESS (confidence: medium) (read, not recorded)
@@ -546,7 +546,7 @@ void BGSProcedureAcquire::SubProcedureComplete(u64* arContext /* name src: FO4_P
         BGSProcessContext_SetNodeFailed((char*)arContext);
 LABEL_10:
     // shared tail: detach the handler and reset the record state
-    handler = (char*)state->unk20;
+    handler = (char*)state->handler;
     if (handler) {
         keyOut = ((char* (*)(char*))(*(const IProcedureTreeExecState_vtbl**)handler)->QType)(handler);  // class: GUESS (confidence: medium) (read, not recorded)
         mgr = (Opaque_14045e000_mgr*)BGSProcedureTreeExecStateFactory_QInstance();
@@ -555,10 +555,10 @@ LABEL_10:
             ((void (*)(char*, char*))(*(const AutoRegisterCreator_vtbl**)entry)->Destroy)((char*)entry, handler);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     state->unk0C = BSUntypedPointerHandle_16_10_hNull;
-    list = (Opaque_14045e000_list*)state->unk40;
+    list = (Opaque_14045e000_list*)state->list;
     state->unk18 = 0;
     state->unk10 = 0;
-    state->unk20 = 0;
+    state->handler = 0;
     PackageTarget_SetTargType((char*)list, 0);
     stamp = BSUntypedPointerHandle_16_10_hNull;
     PackageTarget_SetTargReferenceHandle((char*)list, (char*)&stamp);

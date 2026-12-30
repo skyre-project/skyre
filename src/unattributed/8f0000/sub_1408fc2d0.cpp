@@ -6,7 +6,7 @@
 namespace {
 // Struct_1408fc2d0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fc2d0_base {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x68];          // 08  src: SHAPE (embedded object: address only)
     int unk70;                          // 70
@@ -29,7 +29,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 
 extern "C" void sub_1408fc2d0(int* rec /* src: GUESS (low) */) {
     Struct_1408fc2d0_base* base = (Struct_1408fc2d0_base*)rec;  // src: GUESS (medium)
-    int flags = base->unk00;  // src: GUESS (low)
+    int flags = base->flags;  // src: GUESS (low)
     char* entries = (char*)&base->unk08;  // src: GUESS (low)
     char* head = entries;  // src: GUESS (low)
     if (flags >= 0)

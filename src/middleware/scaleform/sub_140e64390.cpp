@@ -24,7 +24,7 @@ struct Struct_140e64390_ent {
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int style;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e64390_ent) == 0x1C, "Struct_140e64390_ent layout");
 }
@@ -54,7 +54,7 @@ extern "C" long long sub_140e64390(Struct_140e64390_a1* elem /* src: GUESS (low)
     unsigned base = oldSize;
     if (!oldSize) {
         base = 0;
-        elem->Style = ent->unk18;
+        elem->Style = ent->style;
     }
     unsigned n = ent->unk08;
     GArrayData_Resize_67f50(&elem->Coords, (unsigned)(2 * n + base));

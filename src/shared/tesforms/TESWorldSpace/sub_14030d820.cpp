@@ -15,7 +15,7 @@ namespace {
 // Struct_14030d820_files: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14030d820_files {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14030d820_files) == 0xC, "Struct_14030d820_files layout");
 }
@@ -31,7 +31,7 @@ extern "C" bool sub_14030d820(TESWorldSpace* self /* src: GUESS (high) */, int x
     int count = 0;  // src: GUESS (medium)
     Struct_14030d820_files* files = (Struct_14030d820_files*)*(char**)&self->sourceFiles.array;  // src: GUESS (medium)
     if (files)
-        count = files->unk08;
+        count = files->count;
     if (!count)
         return false;
     for (int i = count - 1; i >= 0; --i) {  // src: GUESS (medium)

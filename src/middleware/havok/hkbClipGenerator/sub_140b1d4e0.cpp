@@ -51,10 +51,10 @@ struct Struct_140b1d4e0_d {
     int unk50;                          // 50
     int unk54;                          // 54
     int unk58;                          // 58
-    int unk5C;                          // 5C
-    int unk60;                          // 60
-    unsigned char unk64;                // 64
-    unsigned char unk65;                // 65
+    int bufferSize;                          // 5C  src: GUESS (medium)
+    int echoBufferSize;                          // 60  src: GUESS (medium)
+    unsigned char atEnd;                // 64  src: GUESS (medium)
+    unsigned char ignoreStartTime;                // 65  src: GUESS (medium)
     unsigned char unk66;                // 66
     unsigned char _pad_67[0x1];
 };
@@ -91,10 +91,10 @@ extern "C" __int64 sub_140b1d4e0(hkbClipGenerator* clip /* src: GUESS (medium) *
     d->unk50 = *(int*)&s->localTime;
     d->unk54 = *(int*)&s->time;
     d->unk58 = *(int*)&s->previousUserControlledTimeFraction;
-    d->unk5C = s->bufferSize;
-    d->unk60 = s->echoBufferSize;
-    d->unk64 = s->atEnd;
-    d->unk65 = s->ignoreStartTime;
+    d->bufferSize = s->bufferSize;
+    d->echoBufferSize = s->echoBufferSize;
+    d->atEnd = s->atEnd;
+    d->ignoreStartTime = s->ignoreStartTime;
     __int64 result = (unsigned char)s->pingPongBackward;
     d->unk66 = result;
     return result;

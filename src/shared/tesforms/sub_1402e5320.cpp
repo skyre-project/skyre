@@ -6,9 +6,9 @@ namespace {
 // Struct_1402e5320_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e5320_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2C];
-    void* unk40;  // 40
+    void* childForm;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e5320_self) == 0x48, "Struct_1402e5320_self layout");
 }
@@ -18,12 +18,12 @@ extern "C" bool sub_1402e5320(Struct_1402e5320_self* self /* src: GUESS (medium)
     bool valid = false;  // src: GUESS (medium)
     if (!self)
         return valid;  // src: GUESS (low)
-    unsigned formFlags = self->unk10;  // src: GUESS (medium)
+    unsigned formFlags = self->formFlags;  // src: GUESS (medium)
     if (formFlags & 0x20)
         return valid;  // src: GUESS (low)
     if (formFlags & 0x4000)
         return valid;  // src: GUESS (low)
-    TESObject* childForm = (TESObject*)self->unk40;  // src: GUESS (medium)
+    TESObject* childForm = (TESObject*)self->childForm;  // src: GUESS (medium)
     if (!childForm)
         return valid;  // src: GUESS (low)
     int childFormType = childForm->formType;  // src: GUESS (medium)

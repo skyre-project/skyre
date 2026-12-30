@@ -16,7 +16,7 @@ namespace {
 // Struct_1405b5ff0_depCur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1405b5ff0_depCur {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* depId;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
 };
 static_assert(sizeof(Struct_1405b5ff0_depCur) == 0x28, "Struct_1405b5ff0_depCur layout");
@@ -35,16 +35,16 @@ namespace {
 // Struct_1405b5ff0_modInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405b5ff0_modInfo {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* description;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x78];
     unsigned int unk98;  // 98
     unsigned char _pad_9C[0x4C];
-    char* unkE8;  // E8
+    char* fallback;  // E8  src: GUESS (low)
     unsigned char _pad_F0[0x70];
     long long unk160;                   // 160
     long long unk168;                   // 168
     unsigned char _pad_170[0x50];
-    unsigned int unk1C0;  // 1C0
+    unsigned int numImages;  // 1C0  src: GUESS (low)
     unsigned char _pad_1C4[0x4];
 };
 static_assert(sizeof(Struct_1405b5ff0_modInfo) == 0x1C8, "Struct_1405b5ff0_modInfo layout");
@@ -54,7 +54,7 @@ namespace {
 // Struct_1405b5ff0_p0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405b5ff0_p0 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* idStr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -250,7 +250,7 @@ extern "C" void sub_1405b5ff0(SharedPtrArg* request /* src: GUESS (medium) */, b
         }
     } else {
         GFxValue rootObj;
-        char* idStr = (char*)record->unk08;
+        char* idStr = (char*)record->idStr;
         char* queryId = idStr ? idStr : str_Empty_19;
         ContentMenu_GetMovieMember(g_ContentMenu, queryId, (char*)&rootObj);
 
@@ -258,7 +258,7 @@ extern "C" void sub_1405b5ff0(SharedPtrArg* request /* src: GUESS (medium) */, b
             Struct_1405b5ff0_modInfo* modInfo = (Struct_1405b5ff0_modInfo*)(guard.ptr + 0x38);
             GFxValue strVal;
 
-            char* desc = modInfo->unk18;
+            char* desc = modInfo->description;
             GFxMovieView_CreateString(g_pMovieView, &strVal, desc ? desc : str_Empty_19);
             GFxValue_ObjectInterface_SetMember(rootObj.pObjectInterface, (char*)rootObj.data.obj, "description", &strVal, (rootObj.type & 0x8F) == 8);
 
@@ -300,7 +300,7 @@ extern "C" void sub_1405b5ff0(SharedPtrArg* request /* src: GUESS (medium) */, b
                 }
 
                 GFxValue depIdVal;
-                char* depId = depCur->unk18;
+                char* depId = depCur->depId;
                 GFxMovieView_CreateString(g_pMovieView, &depIdVal, depId ? depId : str_Empty_19);
 
                 GFxValue depObj;
@@ -311,7 +311,7 @@ extern "C" void sub_1405b5ff0(SharedPtrArg* request /* src: GUESS (medium) */, b
                 } else {
                     long long idx = BNETRequester_StartRequest_f4ee0(g_pRequester, 0xC, (void*)depIdVal.GetString(), false);
                     if (idx != -1) {
-                        char* fallback = modInfo->unkE8;
+                        char* fallback = modInfo->fallback;
                         BNETRequester_SetRequestText(g_pRequester, idx, fallback ? fallback : str_Empty_19);
                     }
                 }
@@ -355,7 +355,7 @@ extern "C" void sub_1405b5ff0(SharedPtrArg* request /* src: GUESS (medium) */, b
 
             GFxValue_ObjectInterface_SetMember(rootObj.pObjectInterface, (char*)rootObj.data.obj, "requiredDlcIds", &reqDlcIdsArr, (rootObj.type & 0x8F) == 8);
 
-            unsigned int numImages = modInfo->unk1C0;
+            unsigned int numImages = modInfo->numImages;
             if (numImages != 0) {
                 GFxValue contentIdVal;
                 GFxValue detailedImagesArr;

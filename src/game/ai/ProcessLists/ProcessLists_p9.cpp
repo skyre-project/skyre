@@ -121,7 +121,7 @@ struct Struct_14077a130_self {
     unsigned char _pad_F[0x1];
     unsigned long long unk10;           // 10
     unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int fRemoveExcessComplexDeadTime;                 // 1C  src: GUESS (low)
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
@@ -538,7 +538,7 @@ namespace {
 struct Struct_14077d0e0_self {
     unsigned char _pad_0[0x90];
     unsigned char allProcesses[0x18];          // 90  src: SHAPE (embedded object: address only)
-    void* unkA8;                        // A8
+    void* targetArr;                        // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14077d0e0_self) == 0xB0, "Struct_14077d0e0_self layout");
 }
@@ -622,7 +622,7 @@ namespace {
 // Struct_14077d7b0_queueIt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14077d7b0_queueIt {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* pathOwner;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_14077d7b0_queueIt) == 0x18, "Struct_14077d7b0_queueIt layout");
@@ -679,7 +679,7 @@ static_assert(sizeof(Struct_14077d7b0_reqRec) == 0x30, "Struct_14077d7b0_reqRec 
 namespace {
 // Struct_14077d7b0_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077d7b0_newEntry {
-    unsigned int unk00;                 // 00
+    unsigned int flagsSave;                 // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
     void* unk10;                        // 10
@@ -801,7 +801,7 @@ struct Struct_14077e5d0_self {
     unsigned char _pad_44[0x12C];
     unsigned int unk170;                // 170
     unsigned char _pad_174[0x4];
-    void* unk178;                       // 178
+    void* next;                       // 178  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14077e5d0_self) == 0x180, "Struct_14077e5d0_self layout");
 }
@@ -946,7 +946,7 @@ struct RefTemp {
 namespace {
 // Struct_14077eb20_handleList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077eb20_handleList {
-    void* unk00;                        // 00
+    void* handleArray;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -983,14 +983,14 @@ namespace {
 // Struct_14077ece0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14077ece0_slot {
     unsigned char _pad_0[0x90];
-    Struct_14077ece0_list* unk90;                        // 90
+    Struct_14077ece0_list* list;                        // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14077ece0_slot) == 0x98, "Struct_14077ece0_slot layout");
 }
 namespace {
 // Struct_14077ece0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077ece0_list {
-    void* unk00;                        // 00
+    void* handles;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -1048,7 +1048,7 @@ namespace {
 // Struct_140781d60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140781d60_self {
     unsigned char _pad_0[0xC8];
-    void* unkC8;                        // C8
+    void* bucket;                        // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140781d60_self) == 0xD0, "Struct_140781d60_self layout");
 }
@@ -1104,7 +1104,7 @@ namespace {
 // Struct_140782610_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140782610_node {
     Struct_140782610_unk00* unk00;                    // 00
-    Struct_140782610_node* unk08;                    // 08
+    Struct_140782610_node* next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140782610_node) == 0x10, "Struct_140782610_node layout");
 }
@@ -1168,14 +1168,14 @@ namespace {
 // Struct_140782740_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140782740_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140782740_node) == 0x10, "Struct_140782740_node layout");
 }
 namespace {
 // Struct_140782b50_handleArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140782b50_handleArray {
-    void* unk00;                        // 00
+    void* handles;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -1383,7 +1383,7 @@ struct Opaque_14078c200_callbackArg;
 namespace {
 // Struct_140784770_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140784770_item {
-    char unk00;                         // 00
+    char active;                         // 00  src: GUESS (low)
     unsigned char _pad_1[0x37];
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
@@ -1441,9 +1441,9 @@ struct LockGuard_140784fb0 {
 namespace {
 // Struct_140785240_refArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140785240_refArray {
-    void* unk00;                        // 00
+    void* items;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140785240_refArray) == 0x18, "Struct_140785240_refArray layout");
@@ -1825,9 +1825,9 @@ namespace {
 // Struct_140787d30_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140787d30_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* refs;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;                 // 18
+    unsigned int count;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140787d30_arr) == 0x20, "Struct_140787d30_arr layout");
@@ -2016,7 +2016,7 @@ char* ProcessLists::Construct_14077a130() {
   self->unkD0 = 0;
   self->unkD8 = 0;
   self->unkE0 = 0;
-  self->unk1C = fRemoveExcessComplexDeadTime;
+  self->fRemoveExcessComplexDeadTime = fRemoveExcessComplexDeadTime;
   self->unk90 = (unsigned long long)(&self->unk30);
   self->unk98 = (unsigned long long)(&self->unk60);
   self->unkA0 = (unsigned long long)(&self->unk78);
@@ -2225,7 +2225,7 @@ void ProcessLists::InitPackageLocations() {
                                 unsigned int tmpHandle;
                                 unsigned int* refId = ((Actor*)actor)->GetActorHandle(&tmpHandle);  // src: GUESS (medium) form id out-pointer
                                 LockGuard_14077d0e0 guard(ProcessArraysLock);
-                                HandleArray* targetArr = (HandleArray*)self->unkA8;  // src: GUESS (medium) target handle list
+                                HandleArray* targetArr = (HandleArray*)self->targetArr;  // src: GUESS (medium) target handle list
                                 unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of matching id
                                 unsigned int targetSize = targetArr->size;  // src: GUESS (medium) element count
                                 unsigned int scanIdx = 0;  // src: GUESS (high) linear scan counter
@@ -2291,7 +2291,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)queueIt, (char**)&handleOut);
             Actor* handleObj = (Actor*)handleOut;  // src: GUESS (medium)
             if (handleObj) {
-                Struct_14077d7b0_pathOwner* pathOwner = (Struct_14077d7b0_pathOwner*)queueIt->unk08;  // src: GUESS (medium)
+                Struct_14077d7b0_pathOwner* pathOwner = (Struct_14077d7b0_pathOwner*)queueIt->pathOwner;  // src: GUESS (medium)
                 if ((pathOwner->unk82 & 2) == 0) {
                     PathingCell* ownerRef = (PathingCell*)(*(char**)BSPathingLocation_GetCell((char*)&pathOwner->unk58));  // src: GUESS (low)
                     long long cellArgA = 0;  // src: GUESS (low)
@@ -2391,7 +2391,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
                         }
                         if (slotIdx != 0xffffffffu) {
                             Struct_14077d7b0_newEntry* newEntry = (Struct_14077d7b0_newEntry*)&((Struct_g_ProcessLists_ProcessInitPackageLocationsQueue_7d7b0_BSTArrayHeapAllocator_el*)(*(char**)&g_ProcessLists_ProcessInitPackageLocationsQueue_7d7b0_BSTArrayHeapAllocator))[slotIdx];  // src: GUESS (low)
-                            newEntry->unk00 = flagsSave;
+                            newEntry->flagsSave = flagsSave;
                             newEntry->unk08 = reqPair.lo;
                             if (reqPair.lo)
                                 _InterlockedIncrement((volatile long*)&((Struct_14077d7b0_lo*)reqPair.lo)->unk08[0]);
@@ -2497,11 +2497,11 @@ long long ProcessLists::RebuildActorsCloseToPlayer() {
 void ProcessLists::CalculateAliveActorList() {
     SKD_FN(14077e5d0);
     Struct_14077e5d0_self* self = (Struct_14077e5d0_self*)this;
-    for (L* i = (L*)self->unk178; i; self->unk178 = i) {
+    for (L* i = (L*)self->next; i; self->next = i) {
         L** pnext = &i->next;
         i = *pnext;
         *pnext = nullptr;
-        delete (L*)self->unk178;
+        delete (L*)self->next;
     }
     self->unk170 = 0;
 
@@ -2521,8 +2521,8 @@ void ProcessLists::CalculateAliveActorList() {
             if (h) {
                 if (self->unk170 != 0) {
                     L* node = new L(self->unk170);
-                    node->next = (L*)self->unk178;
-                    self->unk178 = node;
+                    node->next = (L*)self->next;
+                    self->next = node;
                 }
                 self->unk170 = h;
             }
@@ -2656,7 +2656,7 @@ long long ProcessLists::NullOutActorsPackage(TESPackage* packageType /* src: GUE
             unsigned entryIndex = 0;  // src: GUESS (high)
             if (handleList->unk10) {
                 do {
-                    char* handleArray = (char*)handleList->unk00;  // src: GUESS (medium)
+                    char* handleArray = (char*)handleList->handleArray;  // src: GUESS (medium)
                     Actor* resolved = 0;  // src: GUESS (high)
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(handleArray + 4 * entryIndex, &resolved);
                     Actor* actor = resolved;  // src: GUESS (medium)
@@ -2705,10 +2705,10 @@ void* ProcessLists::IterateMobs(unsigned* sink /* src: GUESS (low) */) {
     try {
         unsigned index = 0;  // src: GUESS (high) loop counter
         Struct_14077ece0_slot* slot = (Struct_14077ece0_slot*)&((Struct_14077ece0_self_el*)self)[(size_t)sink[2]];  // src: GUESS (medium) per-slot record
-        list = slot->unk90;
+        list = slot->list;
         if (list->unk10) {
             do {
-                char* handles = (char*)list->unk00;  // src: GUESS (medium) handle storage
+                char* handles = (char*)list->handles;  // src: GUESS (medium) handle storage
                 Struct_14077ece0_ref* ref = 0;  // src: GUESS (medium) resolved object
                 // resolve handle (BSPointerHandle::get)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0((char*)&((Struct_14077ece0_handles_el*)handles)[(size_t)index], &ref);
@@ -2721,7 +2721,7 @@ void* ProcessLists::IterateMobs(unsigned* sink /* src: GUESS (low) */) {
                         ((NiRefObject*)&refHeld->unk20)->DeleteThis();
                 }
                 ++index;
-                list = slot->unk90;
+                list = slot->list;
             } while (index < list->unk10);
         }
     } catch (...) {
@@ -2884,7 +2884,7 @@ void* ProcessLists::RemoveCrimesForYieldCheck(float maxAge /* src: GUESS (medium
                 done_bucket_remove:
                     bucket = prevNode;
                     if (!prevNode)
-                        bucket = (ListNode*)self->unkC8;
+                        bucket = (ListNode*)self->bucket;
 
                     if (outList->item) {
                         ListNode* n = new ListNode(outList->item);  // src: GUESS (medium) new output node
@@ -2929,7 +2929,7 @@ unsigned int ProcessLists::GetNumberofCrimes(unsigned int slot /* src: GUESS (me
             total = index + 1;
             if (!node->unk00)
                 total = index;
-            node = node->unk08;
+            node = node->next;
             index = total;
         } while (node);
         return total;  // src: GUESS (low)
@@ -2942,7 +2942,7 @@ unsigned int ProcessLists::GetNumberofCrimes(unsigned int slot /* src: GUESS (me
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleBits, &resolved);
         if (resolved == target)
             ++matches;
-        node = node->unk08;
+        node = node->next;
         RefGuard_140782610 guard(resolved);  // src: GUESS (low)
     } while (node);
     return matches;  // src: GUESS (low)
@@ -2979,7 +2979,7 @@ long long ProcessLists::GetCrimeinGlobalCrimeList_140782740(s64 expectedA /* src
     Struct_140782740_entry* entry = (Struct_140782740_entry*)node->unk00;  // src: GUESS (medium) list item
     if (!entry || match)
       break;
-    node = (Struct_140782740_node*)node->unk08;
+    node = (Struct_140782740_node*)node->next;
     unsigned rawC = entry->unk0C;  // src: GUESS (low) handle at +0xC
     Struct_140782740_refC* refC = 0;  // src: GUESS (medium) resolved ref
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&rawC, &refC);
@@ -3014,7 +3014,7 @@ void ProcessLists::RemoveActorInCombatFollowerFleeTargetLists(TESObjectREFR* con
     Struct_140782b50_handleArray* handleArray = (Struct_140782b50_handleArray*)*slot;  // src: GUESS (medium)
     if (handleArray) {
       for (unsigned i = 0; i < handleArray->unk10; ++i) {  // src: GUESS (medium)
-        char* handles = (char*)handleArray->unk00;  // src: GUESS (medium)
+        char* handles = (char*)handleArray->handles;  // src: GUESS (medium)
         Actor* handleOut = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(handles + 4 * (size_t)i, &handleOut);
         Actor* actor = handleOut;  // src: GUESS (high)
@@ -3336,7 +3336,7 @@ void ProcessLists::UpdateReferenceMuzzleFlashes(float delta /* src: GUESS (mediu
 
         bool removed = (item != nullptr);  // src: GUESS (low)
         if (item) {
-            char active = item->unk00;  // src: GUESS (low)
+            char active = item->active;  // src: GUESS (low)
             removed = (active == 0);
             unsigned handle = item->unk38;  // src: GUESS (medium)
             HandleGuard guard;  // src: GUESS (medium)
@@ -3419,9 +3419,9 @@ void ProcessLists::KillInterfaceTempEffects() {
     // array header at +0x128; spin lock at +0x140 guards it
     Struct_140785240_refArray* refArray = (Struct_140785240_refArray*)&this->interfaceEffects;  // src: GUESS (medium)
     SpinLockGuard lockGuard((unsigned*)&this->interfaceEffectsLock);  // src: GUESS (medium)
-    char** items = (char**)refArray->unk00;  // src: GUESS (medium)
+    char** items = (char**)refArray->items;  // src: GUESS (medium)
     if (items) {
-        unsigned count = refArray->unk10;  // src: GUESS (medium)
+        unsigned count = refArray->count;  // src: GUESS (medium)
         if (count) {
             size_t remaining = count;  // src: GUESS (high)
             do {
@@ -3435,7 +3435,7 @@ void ProcessLists::KillInterfaceTempEffects() {
             } while (remaining);
         }
         ((void (*)(void* holder /* src: GUESS (low) */))BSTArrayHeapAllocator_Deallocate)(refArray);
-        refArray->unk10 = 0;
+        refArray->count = 0;
     }
 }
 
@@ -3757,9 +3757,9 @@ void ProcessLists::GetActorsWithinRangeOfPointFilter_140787d30(void* b__p, float
     Opaque_1405cf7d0_target* b = (Opaque_1405cf7d0_target*)b__p;
     Struct_140787d30_arr* arr /* src: GUESS (medium) ref array */ = (Struct_140787d30_arr*)arr__p;
     Opaque_140787d30_e* e /* src: GUESS (low) */ = (Opaque_140787d30_e*)e__p;
-  void** refs = (void**)arr->unk08;  // src: GUESS (medium) element data pointer
+  void** refs = (void**)arr->refs;  // src: GUESS (medium) element data pointer
   if (refs) {
-    unsigned long long count = arr->unk18;  // src: GUESS (medium) element count
+    unsigned long long count = arr->count;  // src: GUESS (medium) element count
     if (count) {
       do {
         RelRef(*refs);
@@ -3767,7 +3767,7 @@ void ProcessLists::GetActorsWithinRangeOfPointFilter_140787d30(void* b__p, float
         --count;
       } while (count != 0);
     }
-    arr->unk18 = 0;
+    arr->count = 0;
   }
   // Pass this two-field record (array, e) by address to the callee.
   struct { char* arr; void* e; } callArgs;  // src: GUESS (medium) argument record

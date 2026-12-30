@@ -163,7 +163,7 @@ static_assert(sizeof(Struct_1404b2320_tintColor) == 0x10, "Struct_1404b2320_tint
 namespace {
 // Struct_1404b3210_bufPair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404b3210_bufPair {
-    unsigned long long unk00;           // 00
+    unsigned long long vertexData;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_1404b3210_bufPair) == 0x10, "Struct_1404b3210_bufPair layout");
@@ -682,7 +682,7 @@ namespace {
 // Struct_1404b2b90_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b2b90_res {
     unsigned char _pad_0[0x158];
-    unsigned short unk158;  // 158
+    unsigned short count;  // 158  src: GUESS (low)
     unsigned char _pad_15A[0x6];
 };
 static_assert(sizeof(Struct_1404b2b90_res) == 0x160, "Struct_1404b2b90_res layout");
@@ -1040,7 +1040,7 @@ void BSTempEffectSimpleDecal::ProcessShapeTriangles(BSTriShape* shape /* src: GU
     Struct_1404b3210_bufPair* bufPair = (Struct_1404b3210_bufPair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
 
     char* vertexData = (char*)rendererData->rawVertexData;  // src: GUESS (medium)
-    bufPair->unk00 = (uint64_t)vertexData;
+    bufPair->vertexData = (uint64_t)vertexData;
     bufPair->unk08 = (uint64_t)rendererData->rawIndexData;
 
     uint64_t vertexDesc = shape->vertexDesc.desc;  // src: GUESS (medium)
@@ -1492,7 +1492,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
         Struct_1404b2b90_res* res = (Struct_1404b2b90_res*)obj->AsTriShape();
         u64 count = 0;
         if (res)
-            count = res->unk158;
+            count = res->count;
         size_t sz = count * 6;
         Opaque_1404b0dc0_holder150* buf = (Opaque_1404b0dc0_holder150*)crt_NiMalloc(sz);
         *(void**)&this->vertexRemap = buf;

@@ -99,9 +99,9 @@ namespace {
 // Struct_140c7aeb0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7aeb0_v12 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long childShapeKey;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    Struct_140c7aeb0_v18* unk30;  // 30
+    Struct_140c7aeb0_v18* childShape;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7aeb0_v12) == 0x38, "Struct_140c7aeb0_v12 layout");
 }
@@ -142,7 +142,7 @@ extern "C" void* sub_140c7aeb0(hkpBvAgent* bvAgent /* src: GUESS (medium) */, hk
     static_assert(sizeof(slf_v26_t1) <= 0x4, "splitlocal_fix: pairKey overruns its retail slot");
     *reinterpret_cast<long long*>(slf_v26 + 0x10) = (long long)bodyA->motion;
     *reinterpret_cast<const void**>(slf_v26 + 0x18) = bodyA;
-    childShapeKey = bodyShape->unk20;
+    childShapeKey = bodyShape->childShapeKey;
     pairKey = 0xFFFFFFFFu;
     Coll c;
     c.vt = (void**)hkpFlagCdBodyPairCollector_vftable;
@@ -157,7 +157,7 @@ extern "C" void* sub_140c7aeb0(hkpBvAgent* bvAgent /* src: GUESS (medium) */, hk
             t2->unk08 = &q->unk10;
         }
         if (bvAgent->childAgent == nullptr) {
-            Struct_140c7aeb0_v18* childShape = bodyShape->unk30;
+            Struct_140c7aeb0_v18* childShape = bodyShape->childShape;
             childShapeKey = (__int64)childShape;
             pairKey = 0;
             hkpCollisionDispatcher* v19 = input->dispatcher;

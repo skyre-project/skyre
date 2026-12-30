@@ -6,7 +6,7 @@ namespace {
 // Struct_140eddd40_inputs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eddd40_inputs {
     float unk00;                        // 00
-    float unk04;                        // 04
+    float sample;                        // 04  src: GUESS (low)
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
     float unk10;  // 10
@@ -26,7 +26,7 @@ extern "C" float DAT_141b5be30;
 extern "C" float DAT_14181ab90;
 
 extern "C" char sub_140eddd40(Struct_140eddd40_inputs* inputs /* src: GUESS (low) */, float* outPitch /* src: GUESS (low) */, float* outAsin /* src: GUESS (low) */, float* outRoll /* src: GUESS (low) */) {
-    float sample = inputs->unk04;  // src: GUESS (low)
+    float sample = inputs->sample;  // src: GUESS (low)
     float asinAngle, negPitch;  // src: GUESS (low)
     // Input is clamped to the valid asin domain before the asin-like step.
     if (sample <= kFloat_Neg1)

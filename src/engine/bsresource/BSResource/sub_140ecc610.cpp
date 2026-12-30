@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140ecc610_innerStream) == 0x18, "Struct_140ecc610_in
 namespace {
 // Struct_140ecc610_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ecc610_self {
-    long long unk00;                    // 00
+    long long innerStream;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
     long long unk18;                    // 18
@@ -70,7 +70,7 @@ extern "C" int sub_140ecc610(Struct_140ecc610_self* self, void* dstBuf /* src: G
                 refillBytes = 0;
                 unsigned chunk = ((unsigned)byteCount + 0xfffu) & 0xfffff000u;  // src: GUESS (medium) 4K-aligned request
                 if (chunk != 0 && chunk < bufSize) bufSize = chunk;
-                BSResource__Stream* innerStream = (BSResource__Stream*)self->unk00;  // src: GUESS (medium) underlying stream
+                BSResource__Stream* innerStream = (BSResource__Stream*)self->innerStream;  // src: GUESS (medium) underlying stream
                 srcCursor = (void*)self->unk28;
                 if ((*(unsigned char*)&innerStream->flags & 1) == 0) {
                     status = ((int (*)(void*, void*, unsigned int, unsigned long long*))(*(const BSResource__Stream_vtbl**)innerStream)->DoRead)(innerStream, srcCursor, bufSize, &refillBytes);

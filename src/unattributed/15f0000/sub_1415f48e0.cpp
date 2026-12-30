@@ -17,7 +17,7 @@ namespace {
 // Struct_1415f48e0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f48e0_base {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;  // 98
+    unsigned int packed;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x3C];
     void* unkD8;  // D8
 };
@@ -33,8 +33,8 @@ extern "C" void sub_1415f48e0(Struct_1415f48e0_base* self /* src: GUESS (high) *
         if (held)
             GRefCountNTSImpl_Release(held);
         base->unkD8 = 0;  // release the held object
-        unsigned packed = base->unk98;  // src: GUESS (low)
+        unsigned packed = base->packed;  // src: GUESS (low)
         ((unsigned char*)&packed)[3] = level;  // top byte holds the level
-        base->unk98 = packed;
+        base->packed = packed;
     }
 }

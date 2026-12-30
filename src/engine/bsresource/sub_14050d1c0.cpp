@@ -24,11 +24,11 @@ namespace {
 // Struct_14050d1c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050d1c0_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050d1c0_self) == 0x28, "Struct_14050d1c0_self layout");
 }
@@ -39,9 +39,9 @@ extern "C" long long BSResource_FreeWithTag(void* p);  // 14050e0f0
 extern "C" long long sub_14050d1c0(Struct_14050d1c0_self* self /* src: GUESS (medium) */) {
     long long freeResult = 0;  // src: GUESS (medium) (holds return of sub_14050e0f0, the buffer free)
     try {
-        Struct_14050d1c0_entries* entries = (Struct_14050d1c0_entries*)self->unk20;  // src: GUESS (medium) (array base)
+        Struct_14050d1c0_entries* entries = (Struct_14050d1c0_entries*)self->entries;  // src: GUESS (medium) (array base)
         if (entries) {
-            unsigned count = self->unk04;  // src: GUESS (medium) (element count)
+            unsigned count = self->count;  // src: GUESS (medium) (element count)
             if (count) {
                 do {
                     --count;
@@ -52,14 +52,14 @@ extern "C" long long sub_14050d1c0(Struct_14050d1c0_self* self /* src: GUESS (me
                     }
                     ++entries;
                 } while (count);
-                entries = (Struct_14050d1c0_entries*)self->unk20;
+                entries = (Struct_14050d1c0_entries*)self->entries;
             }
             freeResult = BSResource_FreeWithTag(entries);  // src: GUESS (low)
-            *(long long*)&self->unk04 = 0;
-            self->unk20 = 0;
+            *(long long*)&self->count = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->count = 0;
             self->unk0C = 0;
         }
     } catch (...) {

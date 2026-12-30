@@ -17,10 +17,10 @@ struct Struct_14124fc10_a1_el {
 namespace {
 // Struct_14124fc10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14124fc10_node {
-    unsigned short unk00;               // 00
-    char unk02;                         // 02
-    char unk03;                         // 03
-    char unk04;                         // 04
+    unsigned short nodeType;               // 00  src: GUESS (low)
+    char flagA;                         // 02  src: GUESS (low)
+    char flagB;                         // 03  src: GUESS (low)
+    char flagC;                         // 04  src: GUESS (low)
     char unk05;                         // 05
     unsigned char _pad_6[0x2];
     unsigned char unk08[0x7F8];         // 08
@@ -57,10 +57,10 @@ extern "C" char* sub_14124fc10(Struct_14124b080* self /* src: GUESS (medium) */,
     }
     ++pool->unk38;
     pool->unk28 = &node->unk08;
-    node->unk04 = flagC;
-    node->unk00 = nodeType;
-    node->unk02 = flagA;
-    node->unk03 = flagB;
+    node->flagC = flagC;
+    node->nodeType = nodeType;
+    node->flagA = flagA;
+    node->flagB = flagB;
     *(unsigned short*)&node->unk05 = 0;
     if (flagB || flagC)
         node->unk05 = 1;

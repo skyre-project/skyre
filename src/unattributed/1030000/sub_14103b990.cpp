@@ -8,10 +8,10 @@ namespace {
 // Struct_14103b990_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14103b990_info {
     unsigned char _pad_0[0x3];
-    unsigned char unk03;                // 03
-    unsigned char unk04;                // 04
-    unsigned char unk05;                // 05
-    unsigned char unk06;                // 06
+    unsigned char indexBits;                // 03  src: GUESS (low)
+    unsigned char rBits;                // 04  src: GUESS (low)
+    unsigned char gBits;                // 05  src: GUESS (low)
+    unsigned char bBits;                // 06  src: GUESS (low)
     unsigned char _pad_7[0x1];
 };
 static_assert(sizeof(Struct_14103b990_info) == 0x8, "Struct_14103b990_info layout");
@@ -36,14 +36,14 @@ extern "C" void sub_14103b990(void* ctx /* src: GUESS (low) */, const BC7BlockEn
     (void)ctx;
     const Struct_14103b990_info* info = (Struct_14103b990_info*)&g_RefineEndpointPairComponent_data[20 * (size_t)(const uint8_t)params->mode];  // src: GUESS (low)
     uint8_t flag = params->isSigned;  // src: GUESS (low)
-    uint64_t indexBits = (const uint8_t)info->unk03;  // src: GUESS (medium)
+    uint64_t indexBits = (const uint8_t)info->indexBits;  // src: GUESS (medium)
     size_t count = 1ULL << indexBits;  // src: GUESS (medium)
 
-    uint8_t rBits = info->unk04;  // src: GUESS (medium)
+    uint8_t rBits = info->rBits;  // src: GUESS (medium)
     int redStart = DirectX_D3DX_BC6H_Unquantize(endpoints[0], rBits, flag);  // src: GUESS (medium)
-    uint8_t gBits = info->unk05;  // src: GUESS (medium)
+    uint8_t gBits = info->gBits;  // src: GUESS (medium)
     int greenStart = DirectX_D3DX_BC6H_Unquantize(endpoints[1], gBits, flag);  // src: GUESS (medium)
-    uint8_t bBits = info->unk06;  // src: GUESS (medium)
+    uint8_t bBits = info->bBits;  // src: GUESS (medium)
     int blueStart = DirectX_D3DX_BC6H_Unquantize(endpoints[2], bBits, flag);  // src: GUESS (medium)
 
     int redEnd = DirectX_D3DX_BC6H_Unquantize(endpoints[3], rBits, flag);  // src: GUESS (medium)

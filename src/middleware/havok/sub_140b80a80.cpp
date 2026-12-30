@@ -12,7 +12,7 @@ namespace {
 // Struct_140b80a80_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b80a80_v10 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int endTimeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -34,7 +34,7 @@ namespace {
 // Struct_140b80a80_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b80a80_v7 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
@@ -57,7 +57,7 @@ namespace {
 // Struct_140b80a80_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b80a80_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lastEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -68,7 +68,7 @@ namespace {
 // Struct_140b80a80_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b80a80_v9 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -91,27 +91,27 @@ extern "C" void sub_140b80a80(hkpDefaultWorldMaintenanceMgr* self, ahkpWorld* wo
         unk08->unk00 = str_LtMaintenance;
         unk08->unk10 = str_StSplit;
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk18;
     }
     hkpWorldOperationUtil_splitSimulationIslands(world);
     if (self->unk14 <= *stepInfo) {
         Struct_140b80a80_v9* monitorStream = (Struct_140b80a80_v9*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b80a80_v10* monitorEntry = (Struct_140b80a80_v10*)monitorStream->unk08;
+        Struct_140b80a80_v10* monitorEntry = (Struct_140b80a80_v10*)monitorStream->monitorEntry;
         if ((unsigned long long)monitorEntry < monitorStream->unk18) {
             monitorEntry->unk00 = str_StResetTime;
             unsigned long long endTimeStamp = __rdtsc();
-            monitorEntry->unk08 = endTimeStamp;
-            monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+            monitorEntry->endTimeStamp = endTimeStamp;
+            monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
         }
         hkpDefaultWorldMaintenanceMgr_resetWorldTime(self, world, stepInfo);
     }
     Struct_140b80a80_result* result = (Struct_140b80a80_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b80a80_v14* lastEntry = (Struct_140b80a80_v14*)result->unk08;
+    Struct_140b80a80_v14* lastEntry = (Struct_140b80a80_v14*)result->lastEntry;
     if ((unsigned long long)lastEntry < result->unk18) {
         lastEntry->unk00 = str_lt;
         unsigned long long t = __rdtsc();
         lastEntry->unk08 = t;
-        result->unk08 = (unsigned long long)&lastEntry->unk10;
+        result->lastEntry = (unsigned long long)&lastEntry->unk10;
     }
 }

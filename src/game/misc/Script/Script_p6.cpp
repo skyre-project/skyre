@@ -253,7 +253,7 @@ struct Struct_14033a6f0_threadData {
     unsigned char _pad_0[0x600];
     char unk600;  // 600
     unsigned char _pad_601[0x1F];
-    void* unk620;  // 620
+    void* quest;  // 620  src: GUESS (low)
 };
 }
 extern "C" char str_141838570[];
@@ -805,7 +805,7 @@ char Script::GetIsAliasRefConditionFunction(TESObjectREFR* self, unsigned aliasI
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
     Struct_14033a6f0_threadData* threadData = (Struct_14033a6f0_threadData*)tls[tlsSlot];  // src: GUESS (medium)
     // Current quest lives at +0x620 in thread data.
-    TESQuest* quest = (TESQuest*)threadData->unk620;  // src: GUESS (medium)
+    TESQuest* quest = (TESQuest*)threadData->quest;  // src: GUESS (medium)
     if (quest) {
         quest->GetAliasedRef(&aliasRefHandle, aliasId);
         if (self) {
@@ -829,7 +829,7 @@ char Script::IsInSameLocAsRefAliasConditionFunction(TESObjectREFR* self, unsigne
     int handle = (BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (medium) global handle key
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&handle, (long long*)&curRef.p);
     Struct_14033a6f0_threadData* threadData = (Struct_14033a6f0_threadData*)((void**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) TLS block
-    TESQuest* quest = (TESQuest*)threadData->unk620;  // src: GUESS (medium) per-thread quest
+    TESQuest* quest = (TESQuest*)threadData->quest;  // src: GUESS (medium) per-thread quest
     if (quest) {
         unsigned localHandle;  // src: GUESS (medium) handle out of CreateRefHandleByAliasID
         quest->GetAliasedRef(&localHandle, key);

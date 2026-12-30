@@ -29,7 +29,7 @@ namespace {
 // Struct_14082c780_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082c780_prev {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long sentinel;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14082c780_prev) == 0x10, "Struct_14082c780_prev layout");
 }
@@ -62,7 +62,7 @@ extern "C" unsigned char sub_14082c780(clib::BSTScatterTable* self, u64* key /* 
             unsigned long long* sentinel = (unsigned long long*)self->sentinel;  // src: GUESS (low)
             if (*link == sentinel) {
                 if (prev)
-                    prev->unk08 = (unsigned long long)sentinel;
+                    prev->sentinel = (unsigned long long)sentinel;
                 *link = 0;
             } else {
                 *link = 0;

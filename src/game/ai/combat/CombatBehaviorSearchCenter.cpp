@@ -56,7 +56,7 @@ struct Struct_1408c7f50_procObj {
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actor;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c7f50_procObj) == 0xD8, "Struct_1408c7f50_procObj layout");
 }
@@ -64,11 +64,11 @@ namespace {
 // Struct_1408c7f50_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c7f50_subObj {
     unsigned char _pad_0[0x100];
-    float unk100;                       // 100
-    float unk104;                       // 104
-    float unk108;                       // 108
+    float posX;                       // 100  src: GUESS (low)
+    float posY;                       // 104  src: GUESS (low)
+    float posZ;                       // 108  src: GUESS (low)
     unsigned char _pad_10C[0x4];
-    long long unk110;  // 110
+    long long cellPtr;  // 110  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c7f50_subObj) == 0x118, "Struct_1408c7f50_subObj layout");
 }
@@ -140,7 +140,7 @@ void CombatBehaviorSearchCenter::Enter() {
     Actor* actor;  // src: GUESS (medium) actor being resolved
     unsigned int handle;  // src: GUESS (medium) handle of actor
     if (procObj->unkC8 != 0) {
-        actor = (Actor*)procObj->unkD0;
+        actor = (Actor*)procObj->actor;
         handle = 0;
     } else {
         handle = procObj->unk28;
@@ -163,13 +163,13 @@ void CombatBehaviorSearchCenter::Enter() {
     Struct_1408c7f50_subObj* subObj = (Struct_1408c7f50_subObj*)*(char**)procObj2;  // src: GUESS (low) sub-object
 
     PosData pos;  // src: GUESS (medium) position and cell
-    float posX = subObj->unk100;  // src: GUESS (medium) position x
+    float posX = subObj->posX;  // src: GUESS (medium) position x
     pos.x = posX;
-    float posY = subObj->unk104;  // src: GUESS (medium) position y
+    float posY = subObj->posY;  // src: GUESS (medium) position y
     pos.y = posY;
-    float posZ = subObj->unk108;  // src: GUESS (medium) position z
+    float posZ = subObj->posZ;  // src: GUESS (medium) position z
     pos.z = posZ;
-    long long cellPtr = subObj->unk110;  // src: GUESS (medium) cell
+    long long cellPtr = subObj->cellPtr;  // src: GUESS (medium) cell
     pos.cell = cellPtr;
 
     if (cellPtr != 0) {

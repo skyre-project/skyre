@@ -246,7 +246,7 @@ namespace {
 struct Struct_140ef6a10_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef6a10_node) == 0x18, "Struct_140ef6a10_node layout");
 }
@@ -509,9 +509,9 @@ long long BSDismemberSkinInstance::RemapBoneTable(NiSkinInstance* dst /* src: GU
     Struct_140ef6a10_node* node;  // src: GUESS (medium)
     unsigned long long rootValue;  // src: GUESS (medium)
     if (buckets && (node = (Struct_140ef6a10_node*)(buckets + 0x18ULL * (hash & (unsigned)(map->capacity - 1))),
-                    *(unsigned long long*)&node->unk10)) {
+                    *(unsigned long long*)&node->next)) {
         while (node->unk00 != rootKey) {
-            node = (Struct_140ef6a10_node*)node->unk10;
+            node = (Struct_140ef6a10_node*)node->next;
             if ((char*)node == (char*)map->sentinel)
                 goto LABEL_5;
         }
@@ -535,9 +535,9 @@ long long BSDismemberSkinInstance::RemapBoneTable(NiSkinInstance* dst /* src: GU
             Struct_140ef6a10_node* node2;  // src: GUESS (medium)
             unsigned long long boneValue;  // src: GUESS (medium)
             if (buckets2 && (node2 = (Struct_140ef6a10_node*)(buckets2 + 0x18ULL * (hash & (unsigned)(map->capacity - 1))),
-                             *(unsigned long long*)&node2->unk10)) {
+                             *(unsigned long long*)&node2->next)) {
                 while (node2->unk00 != boneKey) {
-                    node2 = (Struct_140ef6a10_node*)node2->unk10;
+                    node2 = (Struct_140ef6a10_node*)node2->next;
                     if ((char*)node2 == (char*)map->sentinel)
                         goto LABEL_12;
                 }

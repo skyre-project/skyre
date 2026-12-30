@@ -15,7 +15,7 @@ namespace {
 struct Struct_140a31e60_functor {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int castId;                 // 0C  src: GUESS (low)
     void* unk10;                        // 10
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
@@ -58,7 +58,7 @@ extern "C" unsigned int sub_140a31e60(BSScript__Internal__VirtualMachine* self /
         unsigned* outA = srcA->GetHandle(&tmpA);  // src: GUESS (low)
         unsigned* outB = srcB->GetHandle(&tmpB);  // src: GUESS (low)
         functor->unk08 = 0;
-        functor->unk0C = castId;
+        functor->castId = castId;
         functor->unk00 = SkyrimScript_ScrollCastFunctor_vftable;
         functor->unk10 = target;
         functor->unk18 = *outB;

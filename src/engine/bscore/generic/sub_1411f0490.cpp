@@ -12,7 +12,7 @@ struct Struct_1411f0490_list {
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411f0490_list) == 0x20, "Struct_1411f0490_list layout");
@@ -33,7 +33,7 @@ extern "C" __int64 sub_1411f0490(_A0x39d57269__FindPreferredConnectedNavmeshInfo
     if (add) {
         Struct_1411f0490_list* list = (Struct_1411f0490_list*)self->foundInfos;  // src: GUESS (medium) holds the BSTArray owner
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of duplicate, or -1
-        unsigned count = list->unk18;  // src: GUESS (medium) element count
+        unsigned count = list->count;  // src: GUESS (medium) element count
         unsigned i = 0;  // src: GUESS (high) loop index
         if (count) {
             do {
@@ -55,7 +55,7 @@ extern "C" __int64 sub_1411f0490(_A0x39d57269__FindPreferredConnectedNavmeshInfo
                 void* allocArgs[4];  // src: GUESS (medium) allocator functor storage
                 allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 allocArgs[1] = list;
-                unsigned newIdx = BSTArrayBase_AddUninitialized(&list->unk18, allocArgs,  // src: GUESS (low)
+                unsigned newIdx = BSTArrayBase_AddUninitialized(&list->count, allocArgs,  // src: GUESS (low)
                                                                 list->unk10, 8u);  // src: GUESS (medium) grow and return new slot
                 ((float**)list->unk08)[(uint64_t)newIdx] = pos;
                 return 1;

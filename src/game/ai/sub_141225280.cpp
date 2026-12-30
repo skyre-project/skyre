@@ -84,7 +84,7 @@ struct Struct_141225280_ret {
     float unk40;                        // 40
     float unk44;                        // 44
     float unk48;                        // 48
-    float unk4C;                        // 4C
+    float speed;                        // 4C  src: GUESS (low)
     float unk50;                        // 50
     float unk54;                        // 54
     float unk58;                        // 58
@@ -250,7 +250,7 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         ret->unk40 = -atan2f(dir.z, FastSqrt(dy * dy + dx * dx));
         *(unsigned int*)&ret->unk44 = 0;
         ret->unk48 = atan2f(dx, dy);
-        *(unsigned int*)&ret->unk4C = 0;
+        *(unsigned int*)&ret->speed = 0;
         Vec3 pos;
         IMovementState* obj10 = self->movementState;
         ((void (*)(void*, Vec3*))(*(IMovementState_vtbl**)obj10)->DoGetEulerAngles)(obj10, &pos);
@@ -377,7 +377,7 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         ret->unk40 = moveVec.x;
         ret->unk44 = moveVec.y;
         ret->unk48 = moveVec.z;
-        ret->unk4C = newSpeed;
+        ret->speed = newSpeed;
 
         IMovementControllerRegisterInterface* obj60 = (IMovementControllerRegisterInterface*)self->registerInterface;
         void* ctx908 = obj60 ? obj60->GetInterface_3(IMovementQueryState_TypeString) : nullptr;
@@ -413,7 +413,7 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
             float rx = ret->unk40;
             float ry = ret->unk44;
             float rz = ret->unk48;
-            float rw = ret->unk4C;
+            float rw = ret->speed;
             Vec4 rot;
             rot.x = rx;
             rot.y = ry;
@@ -483,7 +483,7 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         ret->unk40 = pos.x;
         ret->unk44 = pos.y;
         ret->unk48 = pos.z;
-        *(unsigned int*)&ret->unk4C = 0;
+        *(unsigned int*)&ret->speed = 0;
         *(unsigned int*)&ret->unk50 = *(unsigned int*)&ret->unk40;
         *(unsigned int*)&ret->unk54 = *(unsigned int*)&ret->unk44;
         *(unsigned int*)&ret->unk58 = *(unsigned int*)&ret->unk48;

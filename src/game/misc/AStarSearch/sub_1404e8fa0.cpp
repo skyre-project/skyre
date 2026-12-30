@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1404e8fa0_self_2) == 0x170, "Struct_1404e8fa0_self_2
 namespace {
 // Struct_1404e8fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e8fa0_self {
-    char* unk00;                        // 00
+    char* ownerObj;                        // 00  src: GUESS (low)
     unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
     unsigned int unk118;                // 118
     unsigned char _pad_11C[0x4];
@@ -57,7 +57,7 @@ struct Struct_1404e8fa0_src {
     float unkC0;  // C0
     unsigned char _pad_C4[0x4];
     void* unkC8;                        // C8
-    unsigned int unkD0;                 // D0
+    unsigned int flags;                 // D0  src: GUESS (low)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_1404e8fa0_src) == 0xD8, "Struct_1404e8fa0_src layout");
@@ -78,13 +78,13 @@ extern "C" int* BSNavmeshArrayLock_ctor(void* self, void* src);  // 1411ead60
 extern "C" char* sub_1404e8fa0(Struct_1404e8fa0_self* self /* src: GUESS (medium) */, Struct_1404e8fa0_src* src /* src: GUESS (medium) */, char* ownerObj /* src: GUESS (low) */) {
     void* allocArgs1[2];  // src: GUESS (medium)
     void* allocArgs2[2];  // src: GUESS (medium)
-    self->unk00 = ownerObj;
+    self->ownerObj = ownerObj;
     BSNavmeshArrayLock_ctor(&self->unk08, ownerObj);  // BSTArray ctor at self+8
     float srcValue = src->unkC0;  // src: GUESS (low)
     float threshold = fPathingLargeActorRadius_Pathfinding;  // src: GUESS (low)
     float scaleA = fWaterTriangleCrossingCostMultiplier_Pathfinding;  // src: GUESS (low)
     float scaleB = fWaterTriangleCostMultiplier_Pathfinding;  // src: GUESS (low)
-    unsigned srcFlags = src->unkD0;  // src: GUESS (medium)
+    unsigned srcFlags = src->flags;  // src: GUESS (medium)
     bool flag40 = (srcFlags & 0x40) != 0;  // src: GUESS (high)
     bool flag20 = (srcFlags & 0x20) != 0;  // src: GUESS (high)
     bool flag10 = (srcFlags & 0x10) != 0;  // src: GUESS (high)

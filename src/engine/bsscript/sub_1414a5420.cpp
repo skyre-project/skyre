@@ -59,7 +59,7 @@ namespace {
 struct Struct_1414a5420_e {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_1414a5420_e* unk10;  // 10
+    Struct_1414a5420_e* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a5420_e) == 0x18, "Struct_1414a5420_e layout");
 }
@@ -489,12 +489,12 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                         unsigned char found = 0;
                         if (states.t.entries) {
                             Struct_1414a5420_e* e = &((Struct_1414a5420_e*)states.t.entries)[(unsigned long long)((states.t.cap - 1) & h)];
-                            for (bool k = e->unk10 == nullptr; !k; k = ((char*)e == (char*)states.t.sentinel)) {
+                            for (bool k = e->next == nullptr; !k; k = ((char*)e == (char*)states.t.sentinel)) {
                                 if ((const char*)e->unk00 == sname.h) {
                                     found = 1;
                                     break;
                                 }
-                                e = e->unk10;
+                                e = e->next;
                             }
                         }
                         if (found) {

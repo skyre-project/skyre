@@ -113,7 +113,7 @@ struct Struct_14149e2a0_record {
     long long unk70;                    // 70
     long long unk78;                    // 78
     int stackID;                        // 80  // src: FO4_PDB (confidence: medium) (BSScript::Stack::uiStackID)
-    int unk84;                          // 84
+    int valB;                          // 84  src: GUESS (low)
     long long unk88;                    // 88
     void* unk90;                        // 90
     long long unk98;                    // 98
@@ -145,7 +145,7 @@ namespace {
 // Struct_14149e660_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149e660_request {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int uiNumArgs;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14149e660_request) == 0x20, "Struct_14149e660_request layout");
@@ -251,7 +251,7 @@ namespace {
 // Struct_14149f110_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149f110_cur {
     unsigned char _pad_0[0x8];
-    Struct_14149f110_cur* unk08;  // 08
+    Struct_14149f110_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149f110_cur) == 0x10, "Struct_14149f110_cur layout");
 }
@@ -268,7 +268,7 @@ namespace {
 // Struct_14149f110_stack: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149f110_stack {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int count;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
     void* unk60;                        // 60
     unsigned char unk68;                // 68
@@ -644,7 +644,7 @@ char* BSScript__Stack::Stack(BSScript__SimpleAllocMemoryPagePolicy* ptrA /* src:
     *(int*)&record->unk70 = 0;
     record->unk78 = 0;
     record->stackID = valA;
-    record->unk84 = valB;
+    record->valB = valB;
     record->unk88 = 0;
     record->unk90 = sharedObj->unk00;
     // addref the shared object's refcount (+8) when it is non-null
@@ -764,7 +764,7 @@ unsigned int BSScript__Stack::PushFrame(Struct_14149ca70* apFunc /* name src: FO
     Struct_14149e660_request* akArguments /* name src: FO4_PDB */ = (Struct_14149e660_request*)akArguments__p;
     unsigned int result = 1;  // PR_FAILED
     if (apFunc->ptr && *apObjType) {
-        unsigned int uiNumArgs = akArguments->unk18;  // src: GUESS (low)
+        unsigned int uiNumArgs = akArguments->uiNumArgs;  // src: GUESS (low)
         if (uiNumArgs <= ((BSScript__IFunction*)apFunc->ptr)->GetStackFrameSize()) {  // src: GUESS (medium) capacity query
             result = BSScript_Stack_PushBlankFrame(this, ((BSScript__IFunction*)apFunc->ptr)->GetStackFrameSize(), 0);  // src: GUESS (medium)
             if (result == 0 && top) {
@@ -1032,22 +1032,22 @@ after2:
     }
 
     if (!(*(bool(__fastcall**)(void*, char*, char*))(*(char**)akStackCallbackSaveInterface + 0x8))(akStackCallbackSaveInterface, (char*)arkStorage, (char*)&stack->unk90) ||
-        BSStream_WriteUInt32((char*)arkStorage, stack->unk58)) {
+        BSStream_WriteUInt32((char*)arkStorage, stack->count)) {
         return false;
     }
 
     bool res = true;
-    unsigned int count = stack->unk58;
+    unsigned int count = stack->count;
     if (count) {
         ScrapPtrArray arr(count);
         Struct_14149f110_cur* cur = (Struct_14149f110_cur*)stack->unk60;
-        unsigned int idx = stack->unk58 - 1;
+        unsigned int idx = stack->count - 1;
         char buffer[1024];
 
         if (cur) {
             while (res) {
                 arr.data[idx] = cur;
-                cur = cur->unk08;
+                cur = cur->next;
                 if (idx) {
                     --idx;
                 } else {

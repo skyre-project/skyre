@@ -10,7 +10,7 @@ struct Struct_1406b7d50_owner {
     unsigned char _pad_0[0x40];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* entries;                        // 48  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
@@ -67,8 +67,8 @@ void IAnimationGraphManagerHolder::UpdateRagdollConstraints_b7d50(void* arg /* s
         if (owner->unk50 != 0) {
             do {
                 if (result != 1) break;
-                unsigned long long* entries = (unsigned long long*)&owner->unk48;  // src: GUESS (medium)
-                if (owner->unk40 >= 0) entries = (unsigned long long*)owner->unk48;
+                unsigned long long* entries = (unsigned long long*)&owner->entries;  // src: GUESS (medium)
+                if (owner->unk40 >= 0) entries = (unsigned long long*)owner->entries;
                 result = RagdollSystemUtils_UpdateRagdollConstraints_call(arg, entries + idx);
                 idx = (unsigned)idx + 1;
             } while ((unsigned)idx < owner->unk50);

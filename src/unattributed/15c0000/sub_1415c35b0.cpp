@@ -10,7 +10,7 @@ struct Struct_1415c35b0_obj {
     unsigned char _pad_0[0x70];
     char unk70;  // 70
     unsigned char _pad_71[0x7];
-    void* unk78;  // 78
+    void* name;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c35b0_obj) == 0x80, "Struct_1415c35b0_obj layout");
 }
@@ -37,7 +37,7 @@ extern "C" char sub_1415c35b0(Struct_1415c35b0_obj* obj /* src: GUESS (medium) *
     const char* cmpName = str_Empty_19;  // src: GUESS (low)
     if (argName)
         cmpName = argName;
-    const char* storedName = (const char*)obj->unk78;  // src: GUESS (medium)
+    const char* storedName = (const char*)obj->name;  // src: GUESS (medium)
     if (storedName)
         objName = storedName;
     bool matched;  // src: GUESS (medium)

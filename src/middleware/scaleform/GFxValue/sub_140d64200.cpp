@@ -30,7 +30,7 @@ namespace {
 struct Struct_140d64200_state {
     unsigned char _pad_0[0x120];
     long long unk120;                   // 120
-    long long unk128;                   // 128
+    long long persp;                   // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d64200_state) == 0x130, "Struct_140d64200_state layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d64200_state1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d64200_state1 {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* cxform;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d64200_state1) == 0x138, "Struct_140d64200_state1 layout");
 }
@@ -171,7 +171,7 @@ extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* 
                 }
                 if (persp != 0) {
                     Struct_140d64200_state* state = (Struct_140d64200_state*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
-                    state->unk128 = persp;
+                    state->persp = persp;
                 }
                 union {
                     char cxform[32];
@@ -180,7 +180,7 @@ extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* 
                 NiMatrix4_SetIdentity(cxform);
                 GFxCharacter_GetWorldMatrix3D(child, cxform);
                 Struct_140d64200_state1* state1 = (Struct_140d64200_state1*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
-                state1->unk130 = cxform;
+                state1->cxform = cxform;
                 Struct_140d64200_state2* state2 = (Struct_140d64200_state2*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
                 GScreenToWorld_GetWorldPoint(&state2->unk110, pt);
             } else {

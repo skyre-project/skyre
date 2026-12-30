@@ -10,7 +10,7 @@ struct Struct_140eabf30_table {
     unsigned char _pad_10[0x10];
     unsigned long long unk20;  // 20
     unsigned char _pad_28[0x18];
-    unsigned long long unk40;  // 40
+    unsigned long long wordPages;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eabf30_table) == 0x48, "Struct_140eabf30_table layout");
 }
@@ -26,7 +26,7 @@ extern "C" void sub_140eabf30(Struct_140eabf30_table* table /* src: GUESS (low) 
             unsigned* entry = (unsigned*)(page + 8 * pageSlot);  // src: GUESS (medium)
             if (count > 2) {
                 // Compare the word-pair at the start and end of the run in the second page table.
-                unsigned long long wordPages = table->unk40;  // src: GUESS (medium)
+                unsigned long long wordPages = table->wordPages;  // src: GUESS (medium)
                 unsigned short* runStart = (unsigned short*)(  // src: GUESS (low)
                     *(unsigned long long*)(wordPages + 8 * ((unsigned long long)*entry >> 6)) + 4ULL * (*entry & 0x3F));  // src: GUESS (medium)
                 unsigned short* runEnd = (unsigned short*)(  // src: GUESS (low)

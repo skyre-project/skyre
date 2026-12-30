@@ -23,7 +23,7 @@ struct Struct_1409257a0_obj {
     unsigned char _pad_60[0x8];
     unsigned int unk68;  // 68
     unsigned char _pad_6C[0xCC];
-    unsigned short unk138;  // 138
+    unsigned short mask;  // 138  src: GUESS (low)
     unsigned char _pad_13A[0x6];
 };
 static_assert(sizeof(Struct_1409257a0_obj) == 0x140, "Struct_1409257a0_obj layout");
@@ -199,7 +199,7 @@ void CraftingSubMenus__AlchemyMenu::SetCategories() {
         uint32_t n = obj->unk68;
         if (n) {
             do {
-                int mask = obj->unk138;
+                int mask = obj->mask;
                 if (_bittest((const long*)&mask, idx)) {
                     Struct_1409257a0_elem* elem = (Struct_1409257a0_elem*)((idx < n) ? *(char**)(obj->unk58 + idx * 8ULL) : nullptr);
                     uint32_t key = ((Struct_1409257a0_unk10*)elem->unk10)->unk14;
@@ -259,7 +259,7 @@ void CraftingSubMenus__AlchemyMenu::SetCategories() {
             do {
                 if (shift >= 0x20)
                     break;
-                int mask = obj->unk138;
+                int mask = obj->mask;
                 if (_bittest((const long*)&mask, idx)) {
                     Struct_1409257a0_elem* elem = (Struct_1409257a0_elem*)((idx < n) ? *(char**)(obj->unk58 + idx * 8ULL) : nullptr);
                     uint32_t key = ((Struct_1409257a0_unk10*)elem->unk10)->unk14;

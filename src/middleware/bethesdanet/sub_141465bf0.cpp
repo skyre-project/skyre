@@ -36,7 +36,7 @@ namespace {
 // Struct_141465bf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465bf0_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* subscribers;                        // 10  src: GUESS (low)
     char* unk18;                        // 18
     void* unk20;                        // 20
 };
@@ -65,7 +65,7 @@ extern "C" unsigned long long sub_141465bf0(Struct_141465bf0_a1* subscription) {
     if (result) {
         char* unk10 = (char*)&result->unk10;
         ((void (*)(void*))bnet_CriticalSection_Lock)(unk10);
-        Struct_141465bf0_v4* subscribers = (Struct_141465bf0_v4*)subscription->unk10;
+        Struct_141465bf0_v4* subscribers = (Struct_141465bf0_v4*)subscription->subscribers;
         if (subscribers) {
             Struct_141465bf0_v5* unk08 = (Struct_141465bf0_v5*)subscribers->unk08;
             char* guardAddr;

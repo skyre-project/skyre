@@ -85,7 +85,7 @@ struct Struct_140bcae70_a1 {
     unsigned char _pad_0[0x208];
     void* unk208;  // 208
     unsigned char _pad_210[0x10];
-    void* unk220;  // 220
+    void* headerSlot;  // 220  src: GUESS (low)
     unsigned char _pad_228[0x18];
     unsigned short unk240;  // 240
     unsigned char _pad_242[0x6];
@@ -235,7 +235,7 @@ struct MainObj {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bcae70(Struct_140bcae70_a1* source /* src: GUESS (medium) */, Struct_140bcae70_a2* dest /* src: GUESS (medium) */) {
-    void** headerSlot = (void**)source->unk220;
+    void** headerSlot = (void**)source->headerSlot;
     int i = 0;
     Struct_140bcae70_v6* v6 = (Struct_140bcae70_v6*)*headerSlot;
     if (v6->unk04 > 0) {
@@ -251,11 +251,11 @@ extern "C" void sub_140bcae70(Struct_140bcae70_a1* source /* src: GUESS (medium)
             ++i;
             offset += 0x10;
         } while (i < v6->unk04);
-        v6 = (Struct_140bcae70_v6*)*(char**)source->unk220;
+        v6 = (Struct_140bcae70_v6*)*(char**)source->headerSlot;
     }
     v6->unk32 = source->unk240;
 
     void* innerSlot = new ((char*)&dest->unk80) SubObj80(((char*)source));
-    new ((char*)dest) MainObj(source->unk208, source->unk220, innerSlot);
+    new ((char*)dest) MainObj(source->unk208, source->headerSlot, innerSlot);
     dest->unk7A = 0;
 }

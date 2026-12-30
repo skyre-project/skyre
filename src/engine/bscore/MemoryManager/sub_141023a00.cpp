@@ -13,12 +13,12 @@ namespace {
 struct Struct_141023a00_result {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long depth;           // 10  src: GUESS (low)
+    unsigned long long arraySize;           // 18  src: GUESS (low)
+    unsigned long long mipCount;           // 20  src: GUESS (low)
     unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int dxgiFormat;                 // 2C  src: GUESS (low)
+    unsigned int resourceDimension;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141023a00_result) == 0x38, "Struct_141023a00_result layout");
@@ -33,13 +33,13 @@ struct Struct_141023a00_ddsHeader {
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int depth;                 // 18  src: GUESS (low)
+    unsigned int mipCount;                 // 1C  src: GUESS (low)
     unsigned char _pad_20[0x2C];
     unsigned int unk4C;                 // 4C
     unsigned int unk50;                 // 50
     unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
+    unsigned int headerBits;                 // 58  src: GUESS (low)
     unsigned int unk5C;                 // 5C
     unsigned int unk60;                 // 60
     unsigned int unk64;                 // 64
@@ -48,10 +48,10 @@ struct Struct_141023a00_ddsHeader {
     unsigned int unk70;  // 70
     unsigned char _pad_74[0xC];
     unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
+    unsigned int dim;                 // 84  src: GUESS (low)
     unsigned char unk88;                // 88
     unsigned char _pad_89[0x3];
-    unsigned int unk8C;  // 8C
+    unsigned int arraySize;  // 8C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141023a00_ddsHeader) == 0x90, "Struct_141023a00_ddsHeader layout");
 }
@@ -70,38 +70,38 @@ extern "C" long long sub_141023a00(
         return 0x80070057LL;
     result->unk00 = 0;
     result->unk08 = 0;
-    result->unk10 = 0;
-    result->unk18 = 0;
-    result->unk20 = 0;
+    result->depth = 0;
+    result->arraySize = 0;
+    result->mipCount = 0;
     *(u64*)&result->unk28 = 0;
-    *(u64*)&result->unk30 = 0;
+    *(u64*)&result->resourceDimension = 0;
     if (bufferSize < 0x80)
         return 0x8007000DLL;
     if ((u32)ddsHeader->unk00 != 0x20534444 || (u32)ddsHeader->unk04 != 0x7C || (u32)ddsHeader->unk4C != 0x20)
         return 0x80004005LL;
-    u64 mipCount = (u32)ddsHeader->unk1C;  // src: GUESS (medium)
+    u64 mipCount = (u32)ddsHeader->mipCount;  // src: GUESS (medium)
     u64 depth = 1;  // src: GUESS (medium)
-    if (!ddsHeader->unk1C)
+    if (!ddsHeader->mipCount)
         mipCount = 1;
-    result->unk20 = mipCount;
+    result->mipCount = mipCount;
     u32* convFlagsOut = conversionFlags;  // src: GUESS (medium)
     if ((*(unsigned char*)&ddsHeader->unk50 & 4) != 0 && (u32)ddsHeader->unk54 == 0x30315844) {
         if (bufferSize < 0x94)
             return 0x80004005LL;
         if (conversionFlags)
             *conversionFlags |= 0x10000u;
-        u64 arraySize = (u32)ddsHeader->unk8C;  // src: GUESS (medium)
-        result->unk18 = arraySize;
+        u64 arraySize = (u32)ddsHeader->arraySize;  // src: GUESS (medium)
+        result->arraySize = arraySize;
         if (!arraySize)
             return 0x8007000DLL;
-        result->unk2C = ddsHeader->unk80;
-        u32 dim = ddsHeader->unk84;  // src: GUESS (medium)
+        result->dxgiFormat = ddsHeader->unk80;
+        u32 dim = ddsHeader->dim;  // src: GUESS (medium)
         if (dim == 2) {
             if ((*(unsigned char*)&ddsHeader->unk08 & 2) != 0 && (u32)ddsHeader->unk0C != 1)
                 return 0x8007000DLL;
             result->unk00 = (u32)ddsHeader->unk10;
             result->unk08 = 1;
-            result->unk30 = 2;
+            result->resourceDimension = 2;
         } else {
             if (dim != 3) {
                 if (dim == 4 && ((u32)ddsHeader->unk08 & 0x800000) != 0) {
@@ -109,44 +109,44 @@ extern "C" long long sub_141023a00(
                         return 0x80070032LL;
                     result->unk00 = (u32)ddsHeader->unk10;
                     result->unk08 = (u32)ddsHeader->unk0C;
-                    depth = (u32)ddsHeader->unk18;
-                    result->unk30 = 4;
+                    depth = (u32)ddsHeader->depth;
+                    result->resourceDimension = 4;
                     goto L27;
                 }
                 return 0x8007000DLL;
             }
             if ((ddsHeader->unk88 & 4) != 0) {
                 result->unk28 |= 4u;
-                result->unk18 = 6 * arraySize;
+                result->arraySize = 6 * arraySize;
             }
             result->unk00 = (u32)ddsHeader->unk10;
             result->unk08 = (u32)ddsHeader->unk0C;
-            result->unk30 = 3;
+            result->resourceDimension = 3;
         }
     L27:
-        result->unk10 = depth;
+        result->depth = depth;
     } else {
-        result->unk18 = 1;
+        result->arraySize = 1;
         int resourceDimension;  // src: GUESS (medium)
         if (((u32)ddsHeader->unk08 & 0x800000) != 0) {
             resourceDimension = 4;
             result->unk00 = (u32)ddsHeader->unk10;
             result->unk08 = (u32)ddsHeader->unk0C;
-            depth = (u32)ddsHeader->unk18;
+            depth = (u32)ddsHeader->depth;
         } else {
             if (((u32)ddsHeader->unk70 & 0x200) != 0) {
                 if (((u32)ddsHeader->unk70 & 0xFE00) != 0xFE00)
                     return 0x80070032LL;
                 result->unk28 |= 4u;
-                result->unk18 = 6;
+                result->arraySize = 6;
             }
             resourceDimension = 3;
             result->unk00 = (u32)ddsHeader->unk10;
             result->unk08 = (u32)ddsHeader->unk0C;
         }
         u32 dxgiFormat = 0;  // src: GUESS (medium)
-        result->unk10 = depth;
-        result->unk30 = resourceDimension;
+        result->depth = depth;
+        result->resourceDimension = resourceDimension;
         const u32* formatTable = (const u32*)(g_DirectX_WICToDXGI_data + 0x160);  // src: GUESS (medium)
         u64 entryIndex = 0;  // src: GUESS (medium)
         u64 entryOffset = 0;  // src: GUESS (medium)
@@ -158,7 +158,7 @@ extern "C" long long sub_141023a00(
                 if ((entryFlags & 4) != 0) {
                     matched = (u32)ddsHeader->unk54 == entry[4];
                 } else {
-                    u32 headerBits = ddsHeader->unk58;  // src: GUESS (low)
+                    u32 headerBits = ddsHeader->headerBits;  // src: GUESS (low)
                     u32 tableBits = entry[5];  // src: GUESS (low)
                     if ((entryFlags & 0x20) != 0) {
                         matched = headerBits == tableBits;
@@ -190,35 +190,35 @@ extern "C" long long sub_141023a00(
             if (entryOffset >= 0x1B8)
                 break;
         }
-        result->unk2C = dxgiFormat;
+        result->dxgiFormat = dxgiFormat;
         if (!dxgiFormat)
             return 0x80070032LL;
     }
     if ((options & 8) != 0) {
-        switch ((u32)result->unk2C) {
+        switch ((u32)result->dxgiFormat) {
         case 0x57:
-            result->unk2C = 0x1C;
+            result->dxgiFormat = 0x1C;
             if (convFlagsOut)
                 *convFlagsOut |= 4u;
             break;
         case 0x58:
-            result->unk2C = 0x1C;
+            result->dxgiFormat = 0x1C;
             goto L70;
         case 0x5A:
-            result->unk2C = 0x1B;
+            result->dxgiFormat = 0x1B;
             if (convFlagsOut)
                 *convFlagsOut |= 4u;
             break;
         case 0x5B:
-            result->unk2C = 0x1D;
+            result->dxgiFormat = 0x1D;
             if (convFlagsOut)
                 *convFlagsOut |= 4u;
             break;
         case 0x5C:
-            result->unk2C = 0x1B;
+            result->dxgiFormat = 0x1B;
             goto L70;
         case 0x5D:
-            result->unk2C = 0x1D;
+            result->dxgiFormat = 0x1D;
         L70:
             if (convFlagsOut)
                 *convFlagsOut |= 6u;
@@ -227,12 +227,12 @@ extern "C" long long sub_141023a00(
             break;
         }
     }
-    if ((options & 0x10) != 0 && (u32)((u32)result->unk2C - 0x55) <= 1) {
-        result->unk2C = 0x1C;
+    if ((options & 0x10) != 0 && (u32)((u32)result->dxgiFormat - 0x55) <= 1) {
+        result->dxgiFormat = 0x1C;
         if (convFlagsOut) {
             u32 flagsOut = *convFlagsOut | 1;  // src: GUESS (medium)
             *convFlagsOut = flagsOut;
-            if ((u32)result->unk2C == 0x55)
+            if ((u32)result->dxgiFormat == 0x55)
                 *convFlagsOut = flagsOut | 2;
         }
     }

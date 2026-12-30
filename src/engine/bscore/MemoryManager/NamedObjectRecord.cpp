@@ -18,7 +18,7 @@ namespace {
 struct Struct_1415beec0_srcIt {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    char* unk18;                        // 18
+    char* secondName;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
 };
 static_assert(sizeof(Struct_1415beec0_srcIt) == 0x28, "Struct_1415beec0_srcIt layout");
@@ -253,8 +253,8 @@ NamedObjectRecord* NamedObjectRecord::operator=(NamedObjectRecord* rhs /* src: G
             e->unk18 = 0;
             e->unk20 = 0;
             const char* secondName = str_Empty_19;
-            if (srcIt->unk18)
-                secondName = srcIt->unk18;
+            if (srcIt->secondName)
+                secondName = srcIt->secondName;
             BSString_Set_0d710(&e->unk18, secondName, 0);
         }
         ++srcIt;

@@ -13,11 +13,11 @@ struct BSScript__ByteCode__PackedInstructionStream;
 namespace {
 // Struct_1414a3170_srcBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a3170_srcBytes {
-    unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
-    unsigned char unk06;                // 06
-    unsigned char unk07;                // 07
-    unsigned long long unk08;           // 08
+    unsigned int numInstructionBits;                 // 00  src: GUESS (medium)
+    unsigned short jumpTargetBitCount;               // 04  src: GUESS (medium)
+    unsigned char variableBitCount;                // 06  src: GUESS (medium)
+    unsigned char memberVariableBitCount;                // 07  src: GUESS (medium)
+    unsigned long long instructions;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a3170_srcBytes) == 0x10, "Struct_1414a3170_srcBytes layout");
 }
@@ -94,14 +94,14 @@ long long BSScript__ByteCode__PackedInstructionStream::Adopt(void* srcBytes__p) 
     BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(dst);
     BSScript__ByteCode__PackedInstructionStream* dstBytes = dst;  // src: GUESS (medium)
     // Copy the 16-byte record field by field: 4 + 2 + 1 + 1 bytes, then one qword.
-    dstBytes->numInstructionBits = srcBytes->unk00;
-    dstBytes->jumpTargetBitCount = srcBytes->unk04;
-    dstBytes->localVariableBitCount = srcBytes->unk06;
-    dstBytes->memberVariableBitCount = srcBytes->unk07;
-    *(unsigned long long*)&dstBytes->instructions = srcBytes->unk08;
+    dstBytes->numInstructionBits = srcBytes->numInstructionBits;
+    dstBytes->jumpTargetBitCount = srcBytes->jumpTargetBitCount;
+    dstBytes->localVariableBitCount = srcBytes->variableBitCount;
+    dstBytes->memberVariableBitCount = srcBytes->memberVariableBitCount;
+    *(unsigned long long*)&dstBytes->instructions = srcBytes->instructions;
     // Clear the source record so it no longer owns the copied data.
-    *(uint64_t*)&srcBytes->unk00 = 0;
-    srcBytes->unk08 = 0;
+    *(uint64_t*)&srcBytes->numInstructionBits = 0;
+    srcBytes->instructions = 0;
     return 0;
 }
 

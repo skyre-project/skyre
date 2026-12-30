@@ -7,7 +7,7 @@ namespace {
 // Struct_140e36680_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e36680_obj {
     unsigned char _pad_0[0x5A];
-    short unk5A;  // 5A
+    short stamp;  // 5A  src: GUESS (low)
     unsigned char _pad_5C[0x6];
     unsigned short unk62;  // 62
     unsigned char _pad_64[0x4];
@@ -43,7 +43,7 @@ extern "C" __int64 sub_140e36680(__int64 unusedCtx /* src: GUESS (low) */, Struc
                         Struct_140e36680_obj* obj = (Struct_140e36680_obj*)*(__int64*)(objects->unk00 + 8 * objIndex);  // src: GUESS (medium)
                         objIndex++;
                         obj->unk62 |= 4;
-                        obj->unk5A = stamp;
+                        obj->stamp = stamp;
                     } while (objIndex < (unsigned __int64)objects->unk08);
                 }
             }

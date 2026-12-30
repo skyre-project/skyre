@@ -12,10 +12,10 @@ struct Struct_140d7ee50_v {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* fileOpener;                        // 18  src: GUESS (low)
+    unsigned long long resourceSize;           // 20  src: GUESS (low)
+    void* heapOwner;                        // 28  src: GUESS (low)
+    void* cacheOwner;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7ee50_v) == 0x38, "Struct_140d7ee50_v layout");
 }
@@ -38,35 +38,35 @@ extern "C" unsigned long long* sub_140d7ee50(unsigned long long* object /* src: 
         v->unk08 = 1;
         v->unk00 = DAT_141a2e210;
         GString_ctor_fc9d0(&v->unk10);
-        v->unk18 = 0;
-        v->unk28 = 0;
-        v->unk30 = 0;
+        v->fileOpener = 0;
+        v->heapOwner = 0;
+        v->cacheOwner = 0;
         BSFixedString_Set((unsigned long long*)&v->unk10, str);
-        v->unk20 = resourceSize;
+        v->resourceSize = resourceSize;
         if (fileOpener)
             RefCountImpl_AddRef(fileOpener);
         {
-            void* t = v->unk18;
+            void* t = v->fileOpener;
             if (t)
                 RefCountImpl_Release(t);
         }
-        v->unk18 = fileOpener;
+        v->fileOpener = fileOpener;
         if (heapOwner)
             RefCountImpl_AddRef(heapOwner);
         {
-            void* t = v->unk28;
+            void* t = v->heapOwner;
             if (t)
                 RefCountImpl_Release(t);
         }
-        v->unk28 = heapOwner;
+        v->heapOwner = heapOwner;
         if (cacheOwner)
             RefCountImpl_AddRef(cacheOwner);
         {
-            void* t = v->unk30;
+            void* t = v->cacheOwner;
             if (t)
                 RefCountImpl_Release(t);
         }
-        v->unk30 = cacheOwner;
+        v->cacheOwner = cacheOwner;
     } else {
         v = 0;
     }

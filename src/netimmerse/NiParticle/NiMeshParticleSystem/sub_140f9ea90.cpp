@@ -12,7 +12,7 @@ namespace {
 struct Struct_140f9ea90_listNode {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* ctl;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f9ea90_listNode) == 0x18, "Struct_140f9ea90_listNode layout");
 }
@@ -27,9 +27,9 @@ extern "C" void sub_140f9ea90(BSStripParticleSystem* self) {
     while (node) {
         Struct_140f9ea90_listNode* listNode = (Struct_140f9ea90_listNode*)node;  // src: GUESS (medium) (0x18-byte list node)
         node = listNode->unk00;
-        NiRefObject* ctl = (NiRefObject*)listNode->unk10;  // src: GUESS (medium) (refcounted control block)
+        NiRefObject* ctl = (NiRefObject*)listNode->ctl;  // src: GUESS (medium) (refcounted control block)
         if (ctl) {
-            listNode->unk10 = 0;
+            listNode->ctl = 0;
             NiRefObject* ctlBlock = ctl;  // src: GUESS (low) (control block for refcount release)
             // Drop one reference; the last owner runs the object's slot-1 destructor.
             if (_InterlockedExchangeAdd((volatile long*)&ctlBlock->_refCount, -1) == 1)

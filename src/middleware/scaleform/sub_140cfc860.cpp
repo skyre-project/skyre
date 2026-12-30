@@ -9,7 +9,7 @@
 namespace {
 // Struct_140cfc860_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfc860_ent {
-    unsigned long long unk00;           // 00
+    unsigned long long length;           // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
@@ -32,7 +32,7 @@ extern "C" void** sub_140cfc860(void** out, const char* str) {
             ent = (Struct_140cfc860_ent*)((AllocFn)(*(void***)GMemory_pGlobalHeap)[0x50 / 8])((void*)GMemory_pGlobalHeap, len + 0x10, 0);
             ((char*)ent)[len + 0xc] = 0;
             ent->unk08 = 1;
-            ent->unk00 = len;
+            ent->length = len;
             goto copy;
         }
     } else {

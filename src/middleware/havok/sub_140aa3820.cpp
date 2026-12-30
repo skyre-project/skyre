@@ -4,7 +4,7 @@
 namespace {
 // Struct_140aa3820_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aa3820_arr {
-    long long unk00;                    // 00
+    long long buffer;                    // 00  src: GUESS (low)
     int unk08;                          // 08
     int unk0C;                          // 0C
 };
@@ -15,13 +15,13 @@ extern "C" void* crt_memcpy(void* dst, const void* src, long long n);  // 1415a9
 extern "C" void sub_140aa3820(void** al, Struct_140aa3820_arr* arr, int es, void* buf, unsigned cap) {
     if (buf == 0 || (int)cap <= arr->unk08) {
         int tmp = es * cap;
-        void* r = (**(void* (**)(void*, long long, int, int*))(*(char**)al + 0x28))(al, arr->unk00, es * arr->unk0C, &tmp);
-        arr->unk00 = (long long)r;
+        void* r = (**(void* (**)(void*, long long, int, int*))(*(char**)al + 0x28))(al, arr->buffer, es * arr->unk0C, &tmp);
+        arr->buffer = (long long)r;
         arr->unk0C = tmp / es;
     } else {
-        crt_memcpy(buf, (void*)arr->unk00, arr->unk08 * es);
-        (**(void (**)(void*, long long, int))(*(char**)al + 0x20))(al, arr->unk00, (arr->unk0C & 0x3FFFFFFFu) * es);
-        arr->unk00 = (long long)buf;
+        crt_memcpy(buf, (void*)arr->buffer, arr->unk08 * es);
+        (**(void (**)(void*, long long, int))(*(char**)al + 0x20))(al, arr->buffer, (arr->unk0C & 0x3FFFFFFFu) * es);
+        arr->buffer = (long long)buf;
         *(unsigned int*)&arr->unk0C = cap | 0x80000000u;
     }
 }

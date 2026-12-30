@@ -23,7 +23,7 @@ struct Struct_14086f190_self {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* bucket;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086f190_self) == 0x28, "Struct_14086f190_self layout");
 }
@@ -33,7 +33,7 @@ extern "C" void EmptyFunction_6f510(void* node, void* sub);  // 14086f510
 extern "C" void BSFixedString_Release(void* node);  // 140eb1100
 
 extern "C" void sub_14086f190(Struct_14086f190_self* self) {
-    Struct_14086f190_bucket* bucket = (Struct_14086f190_bucket*)self->unk20;  // src: GUESS (medium) (bucket array pointer at +0x20)
+    Struct_14086f190_bucket* bucket = (Struct_14086f190_bucket*)self->bucket;  // src: GUESS (medium) (bucket array pointer at +0x20)
     if (bucket == 0) {
         *(long long*)&self->unk04 = 0;
         self->unk0C = 0;
@@ -50,12 +50,12 @@ extern "C" void sub_14086f190(Struct_14086f190_self* self) {
                 }
                 bucket = (Struct_14086f190_bucket*)&bucket->unk18;
             } while (remaining != 0);
-            bucket = (Struct_14086f190_bucket*)self->unk20;
+            bucket = (Struct_14086f190_bucket*)self->bucket;
         }
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(bucket, 0);
         *(long long*)&self->unk04 = 0;
-        self->unk20 = 0;
+        self->bucket = 0;
         self->unk0C = 0;
     }
 }

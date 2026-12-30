@@ -19,7 +19,7 @@ namespace {
 // Struct_1413f2020_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f2020_d {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
+    unsigned long long count;           // 30  src: GUESS (low)
     char* unk38;                        // 38
 };
 static_assert(sizeof(Struct_1413f2020_d) == 0x40, "Struct_1413f2020_d layout");
@@ -52,7 +52,7 @@ extern "C" int sub_1413f2020(char* root /* src: GUESS (medium) */, char* path /*
     Struct_1413f2020_d* d = (Struct_1413f2020_d*)node;
     unsigned long long first = pairs[0];
     Struct_1413f2020_cur* cur = (Struct_1413f2020_cur*)d->unk38;
-    unsigned long long count = d->unk30;
+    unsigned long long count = d->count;
     unsigned long long cap = (first == pairs[1]) ? 6ULL : ((long long)(pairs[2] - first) >> 4);
 
     if (count > cap) {
@@ -64,7 +64,7 @@ extern "C" int sub_1413f2020(char* root /* src: GUESS (medium) */, char* path /*
         }
     }
 
-    char* end = d->unk38 + 0x48ULL * d->unk30;
+    char* end = d->unk38 + 0x48ULL * d->count;
     if ((char*)cur == end)
         return err;
 
@@ -152,7 +152,7 @@ extern "C" int sub_1413f2020(char* root /* src: GUESS (medium) */, char* path /*
     next_iter:
         d = (Struct_1413f2020_d*)node;
         ++cur;
-        if ((char*)cur == d->unk38 + 0x48ULL * d->unk30)
+        if ((char*)cur == d->unk38 + 0x48ULL * d->count)
             return err;
     }
 

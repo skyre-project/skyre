@@ -23,11 +23,11 @@ namespace {
 // Struct_14032aa70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14032aa70_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0xC8];
-    void* unkD8;  // D8
+    void* entries;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14032aa70_self) == 0xE0, "Struct_14032aa70_self layout");
 }
@@ -36,9 +36,9 @@ extern "C" void EmptyFunction_2ac80(void*, void*);  // 14032ac80
 extern "C" void sub_14032aa70(Struct_14032aa70_self* self /* src: GUESS (low) */) {
     try {
         // Element array at +0xD8; each element is 0x18 bytes, with a pointer-sized field at +0x10.
-        Struct_14032aa70_entries* entries = (Struct_14032aa70_entries*)self->unkD8;  // src: GUESS (low)
+        Struct_14032aa70_entries* entries = (Struct_14032aa70_entries*)self->entries;  // src: GUESS (low)
         if (entries) {
-            unsigned int count = self->unk04;  // src: GUESS (low)
+            unsigned int count = self->count;  // src: GUESS (low)
             if (count) {
                 do {
                     --count;
@@ -50,11 +50,11 @@ extern "C" void sub_14032aa70(Struct_14032aa70_self* self /* src: GUESS (low) */
                     ++entries;
                 } while (count);
             }
-            *(long long*)&self->unk04 = 0;
-            self->unkD8 = 0;
+            *(long long*)&self->count = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->count = 0;
             self->unk0C = 0;
         }
     } catch (...) {

@@ -35,7 +35,7 @@ struct Struct_140e36770_node {
     int unk08;  // 08
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
-    long long unk18;                    // 18
+    long long hashKey;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e36770_node) == 0x20, "Struct_140e36770_node layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140e36770_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e36770_key {
     unsigned char _pad_0[0x8];
-    Struct_140e36770_key_unk08* unk08;  // 08
+    Struct_140e36770_key_unk08* text;  // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_140e36770_key) == 0x18, "Struct_140e36770_key layout");
@@ -79,9 +79,9 @@ static_assert(sizeof(Struct_140e36770_key) == 0x18, "Struct_140e36770_key layout
 namespace {
 // Struct_140e36770_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e36770_arr {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long elems;                    // 00  src: GUESS (low)
+    long long count;                    // 08  src: GUESS (medium)
+    long long capacity;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e36770_arr) == 0x18, "Struct_140e36770_arr layout");
 }
@@ -144,12 +144,12 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
     long long n = key->unk10;
     int flag = 0;
     const char* text;  // src: GUESS (medium)
-    if (n && *(unsigned short*)key->unk08 == 0x2E) {
+    if (n && *(unsigned short*)key->text == 0x2E) {
         flag = 1;
         --n;
-        text = (char*)&key->unk08->unk02;
+        text = (char*)&key->text->unk02;
     } else {
-        text = (char*)key->unk08;
+        text = (char*)key->text;
     }
     GString_AppendString_fde30(&keyString, (void*)text, n);
 
@@ -158,7 +158,7 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
     *flagPtr = flag;
     GString_assign_fd1f0(&node->unk10, &keyString);
     Struct_140e36770_base* base = (Struct_140e36770_base*)(keyString & 0xFFFFFFFFFFFFFFFCULL);
-    node->unk18 = (long long)Scaleform_String_BernsteinHashFunction(&base->unk0C,
+    node->hashKey = (long long)Scaleform_String_BernsteinHashFunction(&base->unk0C,
                                                                     base->unk00 & 0x7FFFFFFFFFFFFFFFULL, 0x1505) +
                   *flagPtr;
     long long index = GFxTextStyleManager_StringIntHashMap_FindIndex((char*)node, flagPtr);  // src: GUESS (medium)
@@ -196,14 +196,14 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
         }
         Struct_140e34760* owner = (Struct_140e34760*)map->unk08;  // src: GUESS (medium)
         newRecord = (unsigned long long)record;
-        unsigned long long hashKey = node->unk18;  // src: GUESS (medium)
+        unsigned long long hashKey = node->hashKey;  // src: GUESS (medium)
         callArgs[0] = flagPtr;
         callArgs[1] = &newRecord;
         BSScatterTable_Insert_34390(owner, owner, callArgs, hashKey);
     }
     Struct_140e36770_arr* arr = outArr;  // src: GUESS (medium)
-    unsigned long long count = arr->unk08;  // src: GUESS (medium)
-    unsigned long long capacity = arr->unk10;  // src: GUESS (medium)
+    unsigned long long count = arr->count;  // src: GUESS (medium)
+    unsigned long long capacity = arr->capacity;  // src: GUESS (medium)
     u64 newCount = count + 1;  // src: GUESS (medium)
     if (newCount >= count) {
         if (newCount >= capacity) {
@@ -215,8 +215,8 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
             GArrayDataBase_Reserve_37760(outArr, outArr, newCount);
         }
     }
-    long long* elems = (long long*)arr->unk00;  // src: GUESS (medium)
-    arr->unk08 = newCount;
+    long long* elems = (long long*)arr->elems;  // src: GUESS (medium)
+    arr->count = newCount;
     elems[newCount - 1] = (long long)record;
     unsigned int prevRef = _InterlockedExchangeAdd(  // src: GUESS (medium)
         (volatile long*)&base->unk08, -1);

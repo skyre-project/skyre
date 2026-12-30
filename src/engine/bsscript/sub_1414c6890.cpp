@@ -5,7 +5,7 @@ namespace {
 // Struct_1414c6890_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c6890_base {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -18,7 +18,7 @@ extern "C" long long BSScript_Internal_FunctionMessage_dtor(void* self);  // 141
 
 extern "C" void sub_1414c6890(ScrapArray* self /* src: GUESS (medium) */) {
     Struct_1414c6890_base* base = (Struct_1414c6890_base*)self;  // src: GUESS (low)
-    char* entries = base->unk08;  // src: GUESS (medium)
+    char* entries = base->entries;  // src: GUESS (medium)
     unsigned int* count = (unsigned int*)&base->unk18;  // src: GUESS (medium)
     try {
         if (entries) {

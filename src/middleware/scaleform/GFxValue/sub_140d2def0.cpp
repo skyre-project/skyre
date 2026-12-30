@@ -43,7 +43,7 @@ namespace {
 // Struct_140d2def0_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2def0_v19 {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long reference;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2def0_v19) == 0x10, "Struct_140d2def0_v19 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140d2def0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2def0_v9 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long frame;                    // 08  src: GUESS (low)
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
 };
@@ -108,7 +108,7 @@ extern "C" GASFunctionObject* sub_140d2def0(GASGlobalContext* self, GASString* f
     }
     if (!refCount)
         GASStringNode_ReleaseNode((Obj*)node);
-    long long result = hashSetBase->unk08;
+    long long result = hashSetBase->reference;
     if (result)
         return (GASFunctionObject*)result;
 
@@ -121,7 +121,7 @@ extern "C" GASFunctionObject* sub_140d2def0(GASGlobalContext* self, GASString* f
     if (unk00)
         unk00->unk10 = (unk00->unk10 + 1) & 0x8fffffff;
     val.sec = 0;
-    long long localFrame = foundRef->unk08;
+    long long localFrame = foundRef->frame;
     if (localFrame)
         GASFunctionRefBase_SetLocalFrame(&val, (char*)localFrame, foundRef->unk10 & 1);
 
@@ -140,8 +140,8 @@ extern "C" GASFunctionObject* sub_140d2def0(GASGlobalContext* self, GASString* f
         ++reference->unk10;
         reference->unk10 &= 0x8fffffff;
     }
-    release(builtinClassRegistrar->unk08);
-    builtinClassRegistrar->unk08 = (long long)reference;
+    release(builtinClassRegistrar->reference);
+    builtinClassRegistrar->reference = (long long)reference;
 
     // release the copy
     if ((val.flags & 2) == 0)
@@ -150,5 +150,5 @@ extern "C" GASFunctionObject* sub_140d2def0(GASGlobalContext* self, GASString* f
     if ((val.flags & 1) == 0)
         release(val.sec);
     val.sec = 0;
-    return (GASFunctionObject*)builtinClassRegistrar->unk08;
+    return (GASFunctionObject*)builtinClassRegistrar->reference;
 }

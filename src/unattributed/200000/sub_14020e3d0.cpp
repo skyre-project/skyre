@@ -39,7 +39,7 @@ struct Struct_14020e3d0_chainNode {
     long long unk00;                    // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020e3d0_chainNode) == 0x18, "Struct_14020e3d0_chainNode layout");
 }
@@ -59,7 +59,7 @@ struct Struct_14020e3d0_freeSlot {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020e3d0_freeSlot) == 0x18, "Struct_14020e3d0_freeSlot layout");
 }
@@ -99,7 +99,7 @@ extern "C" char sub_14020e3d0(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 chainNode->unk08 = *value;
                 return 1;
             }
-            chainNode = (Struct_14020e3d0_chainNode*)chainNode->unk10;
+            chainNode = (Struct_14020e3d0_chainNode*)chainNode->next;
         } while ((char*)chainNode != (char*)map->sentinel);
         int freeSlots = map->free;  // src: GUESS (medium)
         Struct_14020e3d0_freeSlot* freeSlot = 0;  // src: GUESS (medium)
@@ -122,14 +122,14 @@ extern "C" char sub_14020e3d0(clib::BSTScatterTableBody* map /* src: GUESS (medi
             long long savedNext = homeNode->unk10;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(freeSlot, key);
             freeSlot->unk08 = *value;
-            freeSlot->unk10 = savedNext;
+            freeSlot->next = savedNext;
             homeNode->unk10 = (long long)freeSlot;
         } else {
             // Occupant is out of its home bucket: unlink it from its chain and move it to the free slot
             for (Struct_14020e3d0_chainWalker* chainWalker = (Struct_14020e3d0_chainWalker*)prevHome->unk10; (char*)chainWalker != (char*)homeNode; chainWalker = (Struct_14020e3d0_chainWalker*)chainWalker->unk10) prevHome = (Struct_14020e3d0_prevHome*)chainWalker;  // src: GUESS (medium)
             ((long long*)freeSlot)[0] = ((long long*)homeNode)[0];
             *(long long*)&freeSlot->unk08 = *(long long*)&homeNode->unk08;
-            freeSlot->unk10 = homeNode->unk10;
+            freeSlot->next = homeNode->unk10;
             *(long long*)&prevHome->unk10 = (long long)freeSlot;
             long long endSentinel = (long long)map->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(homeNode, key);

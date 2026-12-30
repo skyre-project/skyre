@@ -106,7 +106,7 @@ struct Struct_140b28c00_outObj2 {
     unsigned char _pad_0[0x4];
     int unk04;  // 04
     unsigned char _pad_8[0x88];
-    short unk90;                        // 90
+    short numWeights;                        // 90  src: GUESS (low)
     short unk92;                        // 92
     short unk94;                        // 94
     unsigned char _pad_96[0x2];
@@ -321,7 +321,7 @@ extern "C" void sub_140b28c00(hkbKeyframeBonesModifier* mod /* name src: FO4_PDB
     if (outObj2->unk04 > 8) {
         int* weights = (int*)((char*)outObj2 + outObj2->unk94);
         if (outObj2->unk92 > 0) {
-            int numWeights = outObj2->unk90;
+            int numWeights = outObj2->numWeights;
             if (numWeights - 1 >= 0) {
                 __stosd((unsigned long*)weights, 0, (unsigned int)numWeights);
             }

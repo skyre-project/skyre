@@ -24,7 +24,7 @@ namespace {
 // Struct_140c44d00_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c44d00_child {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* innerTarget;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c44d00_child) == 0x38, "Struct_140c44d00_child layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140c44d30_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c44d30_owner {
     unsigned char _pad_0[0x58];
-    Struct_140c44d00_child* unk58;  // 58
+    Struct_140c44d00_child* innerObj;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c44d30_owner) == 0x60, "Struct_140c44d30_owner layout");
 }
@@ -69,7 +69,7 @@ long long BSiStateTaggingUtils__BSiStateTaggingStateListener::onEnterImplementat
     Struct_140c44d00_root* root = (Struct_140c44d00_root*)*owner;  // src: GUESS (medium) (object loaded from *owner)
     Struct_140c44d00_child* child = (Struct_140c44d00_child*)root->unk58;  // src: GUESS (medium) (sub-object at +0x58)
     if (child) {
-        BShkbAnimationGraph* target = (BShkbAnimationGraph*)child->unk30;  // src: GUESS (medium) (sub-object at +0x30)
+        BShkbAnimationGraph* target = (BShkbAnimationGraph*)child->innerTarget;  // src: GUESS (medium) (sub-object at +0x30)
         if (target) return InsertSortedRecord_ca490(target, ((Struct_140c44d00_this*)this)->unk10, ((Struct_140c44d00_this*)this)->unk14, arg3);
     }
     return (long long)root;
@@ -80,9 +80,9 @@ long long BSiStateTaggingUtils__BSiStateTaggingStateListener::onEnterImplementat
 long long BSiStateTaggingUtils__BSiStateTaggingStateListener::onExitImplementation_44d30(void** outRef /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */) {
     SKD_FN(140c44d30);
     Struct_140c44d30_owner* owner = (Struct_140c44d30_owner*)*outRef;  // src: GUESS (medium)
-    Struct_140c44d00_child* innerObj = owner->unk58;  // src: GUESS (medium)
+    Struct_140c44d00_child* innerObj = owner->innerObj;  // src: GUESS (medium)
     if (innerObj) {
-        BShkbAnimationGraph* innerTarget = (BShkbAnimationGraph*)innerObj->unk30;  // src: GUESS (medium)
+        BShkbAnimationGraph* innerTarget = (BShkbAnimationGraph*)innerObj->innerTarget;  // src: GUESS (medium)
         if (innerTarget) return BShkbAnimationGraph_RemoveVariableBinding(innerTarget, ((Struct_140c44d00_this*)this)->unk10, ((Struct_140c44d00_this*)this)->unk14, arg3);
     }
     return (long long)owner;

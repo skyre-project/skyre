@@ -34,11 +34,11 @@ namespace {
 // Struct_140e9b460_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9b460_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* pagesP;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x38];
-    void* unk58;  // 58
+    void* pagesV;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x30];
-    void* unk90;  // 90
+    void* pagesE;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9b460_self) == 0x98, "Struct_140e9b460_self layout");
 }
@@ -57,9 +57,9 @@ struct V2 {
 
 extern "C" void sub_140e9b460(Struct_140e9b460_self* edgeSet /* src: GUESS (medium) */, float width /* src: GUESS (low) */, float maxLength /* src: GUESS (low) */, unsigned int firstEdge /* src: GUESS (low) */, unsigned int lastEdge /* src: GUESS (low) */, float* outputX /* src: GUESS (medium) */, float* outputY /* src: GUESS (medium) */) {
     Struct_140e9b460_self* self = edgeSet;
-    unsigned long long* pagesV = (unsigned long long*)self->unk58;
-    unsigned long long* pagesE = (unsigned long long*)self->unk90;
-    unsigned long long* pagesP = (unsigned long long*)self->unk18;
+    unsigned long long* pagesV = (unsigned long long*)self->pagesV;
+    unsigned long long* pagesE = (unsigned long long*)self->pagesE;
+    unsigned long long* pagesP = (unsigned long long*)self->pagesP;
     const unsigned int* tbl = (const unsigned int*)DAT_141a40750;
 
     unsigned int e0 = ((unsigned int*)pagesE[firstEdge >> 6])[firstEdge & 0x3f];

@@ -15,7 +15,7 @@ namespace {
 // Struct_141624df0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141624df0_newRef {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* text;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141624df0_newRef) == 0x88, "Struct_141624df0_newRef layout");
 }
@@ -25,7 +25,7 @@ namespace {
 struct Struct_141624df0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x50];
-    void* unk58;  // 58
+    void* ref;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141624df0_self) == 0x60, "Struct_141624df0_self layout");
 }
@@ -35,19 +35,19 @@ extern "C" bool MarketplaceItem_HasID(const void* obj, void* str);  // 1401189f0
 extern "C" char DAT_141b58020[];
 
 extern "C" void sub_141624df0(Struct_141624df0_self* self, Struct_141624df0_newRef* newRef /* src: GUESS (medium) */) {
-    if (self->unk58) {
+    if (self->ref) {
         struct {
             const char* a;
             int b;
         } str_s = {};  // BSString {data, len|cap}: one object (callee reads +8..+0xb)
         const char*& str = str_s.a;  // src: GUESS (medium)
         int& strLen = str_s.b;  // src: GUESS (low)
-        const char* srcText = (const char*)newRef->unk80;  // src: GUESS (medium)
+        const char* srcText = (const char*)newRef->text;  // src: GUESS (medium)
         const char* text = srcText ? srcText : str_Empty_19;  // src: GUESS (medium)
         BSString_Set_0d710(&str_s, text, 0);
-        if (MarketplaceItem_HasID(self->unk58, &str)) {
+        if (MarketplaceItem_HasID(self->ref, &str)) {
             Struct_141624df0_vtbl* vtbl = (Struct_141624df0_vtbl*)self->unk00;  // src: GUESS (medium)
-            self->unk58 = newRef;
+            self->ref = newRef;
             (*(void (**)(void*))vtbl->unk70)(self);
         }
     }

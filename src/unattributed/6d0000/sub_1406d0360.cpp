@@ -9,7 +9,7 @@ namespace {
 // Struct_1406d0360_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d0360_node {
     void* unk00;                        // 00
-    Struct_1406d0360_node* unk08;       // 08
+    Struct_1406d0360_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d0360_node) == 0x10, "Struct_1406d0360_node layout");
 }
@@ -32,8 +32,8 @@ extern "C" void sub_1406d0360(Struct_1406d0360_list* list /* src: GUESS (medium)
     char* lastLink = 0;  // src: GUESS (medium) link field of the last node visited
     if (node) {
         do {
-            lastLink = (char*)&node->unk08;
-            node = node->unk08;
+            lastLink = (char*)&node->next;
+            node = node->next;
             *(void**)lastLink = 0;
             Struct_1406d0360_node* oldHead = (Struct_1406d0360_node*)list->unk08;  // src: GUESS (medium) head before this node is pushed
             if (oldHead) {

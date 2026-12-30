@@ -8,7 +8,7 @@ namespace {
 // Struct_1408116f0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408116f0_shape {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float radius;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408116f0_shape) == 0x10, "Struct_1408116f0_shape layout");
@@ -22,9 +22,9 @@ struct Struct_1408116f0_span {
     unsigned char unk02;                // 02
     unsigned char _pad_3[0x51];
     float unk54;                        // 54
-    void* unk58;                        // 58
+    void* items;                        // 58  src: GUESS (low)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1408116f0_span) == 0x70, "Struct_1408116f0_span layout");
@@ -65,7 +65,7 @@ struct ScrapFloatArray {
 }  // namespace
 
 extern "C" bool sub_1408116f0(Struct_1408116f0_span* span /* src: GUESS (low) */, Struct_1408116f0_shape* shape /* src: GUESS (low) */, ScrapFloatArray* out /* src: GUESS (medium) */) {
-    float radius = shape->unk08;
+    float radius = shape->radius;
     float spanLen = span->unk54;
     float req = (radius + radius) * fCombatCoverReservationWidthMult;
     float maxLen = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(req), _mm_set_ss(spanLen)));  // src: GUESS (medium)
@@ -73,8 +73,8 @@ extern "C" bool sub_1408116f0(Struct_1408116f0_span* span /* src: GUESS (low) */
 
     if (sub_140813bd0(shape, span)) {
         if (span->unk01) {
-            unsigned count = span->unk68;
-            SpanItem* items = (SpanItem*)span->unk58;
+            unsigned count = span->count;
+            SpanItem* items = (SpanItem*)span->items;
             if (!count || (items[0].unk0 == 0 && (items[0].end - items[0].start) >= maxLen)) {
                 unsigned idx;
                 {
@@ -87,9 +87,9 @@ extern "C" bool sub_1408116f0(Struct_1408116f0_span* span /* src: GUESS (low) */
             }
         }
         if (span->unk02) {
-            unsigned count = span->unk68;
+            unsigned count = span->count;
             SpanItem* items;
-            if (!count || ((items = (SpanItem*)span->unk58 + (count - 1)), items->unk0 == 0 && (items->end - items->start) >= maxLen)) {
+            if (!count || ((items = (SpanItem*)span->items + (count - 1)), items->unk0 == 0 && (items->end - items->start) >= maxLen)) {
                 float placement = span->unk54 - margin;  // src: GUESS (medium)
                 unsigned idx;
                 {
@@ -109,7 +109,7 @@ extern "C" bool sub_1408116f0(Struct_1408116f0_span* span /* src: GUESS (low) */
                 placement = margin;
             }
         }
-        unsigned count = span->unk68;
+        unsigned count = span->count;
         if (!count) {
             unsigned idx;
             {
@@ -123,7 +123,7 @@ extern "C" bool sub_1408116f0(Struct_1408116f0_span* span /* src: GUESS (low) */
             SpanItem* best = nullptr;
             float bestDist = kFloat_Max;
             unsigned i = 0;
-            SpanItem* base = (SpanItem*)span->unk58;
+            SpanItem* base = (SpanItem*)span->items;
             for (; i < count; ++i) {
                 SpanItem* cur = base + i;
                 if (cur->unk0 == 0) {

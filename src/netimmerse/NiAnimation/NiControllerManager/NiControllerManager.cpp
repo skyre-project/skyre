@@ -46,8 +46,8 @@ namespace {
 struct Struct_1401da490_appendRef_obj {
     unsigned char _pad_0[0xB0];
     char** unkB0;                       // B0
-    unsigned int unkB8;                 // B8
-    unsigned int unkBC;                 // BC
+    unsigned int capacity;                 // B8  src: GUESS (medium)
+    unsigned int size;                 // BC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401da490_appendRef_obj) == 0xC0, "Struct_1401da490_appendRef_obj layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_140f52b70_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f52b70_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140f52b70_rtti* unk08;  // 08
+    Struct_140f52b70_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f52b70_rtti) == 0x10, "Struct_140f52b70_rtti layout");
 }
@@ -119,7 +119,7 @@ namespace {
 struct Struct_1401da490_entry {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    Struct_1401da490_entry* unk10;      // 10
+    Struct_1401da490_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401da490_entry) == 0x18, "Struct_1401da490_entry layout");
 }
@@ -129,8 +129,8 @@ namespace {
 // Struct_140f523e0_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f523e0_n {
     unsigned long long unk00;           // 00
-    Struct_140f523e0_mappedRef* unk08;  // 08
-    Struct_140f523e0_n* unk10;          // 10
+    Struct_140f523e0_mappedRef* mappedRef;  // 08  src: GUESS (low)
+    Struct_140f523e0_n* next;          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f523e0_n) == 0x18, "Struct_140f523e0_n layout");
 }
@@ -208,8 +208,8 @@ inline unsigned long long lookup(char* map, unsigned hash, unsigned long long ke
 // Inlined NiTObjectArray<NiPointer<T>>::Add(*srcp) on the array at obj+0xb0 (cap +0xb8, size +0xbc).
 void appendRef(char* objArg, char** srcp) {
     Struct_1401da490_appendRef_obj* obj = (Struct_1401da490_appendRef_obj*)objArg;
-    unsigned cap = obj->unkB8;
-    if (obj->unkBC == cap) {
+    unsigned cap = obj->capacity;
+    if (obj->size == cap) {
         unsigned newCap = 2 * cap;
         if (!cap)
             newCap = 1;
@@ -217,7 +217,7 @@ void appendRef(char* objArg, char** srcp) {
             char** arr = 0;
             if (newCap) {
                 arr = (char**)NiTNewInterface_NiPointer_NiControllerSequence_Allocate(newCap);
-                for (unsigned n = 0; n < obj->unkBC; ++n) {
+                for (unsigned n = 0; n < obj->size; ++n) {
                     char* dst = arr[n];
                     char* src = (obj->unkB0)[n];
                     if (dst != src) {
@@ -236,12 +236,12 @@ void appendRef(char* objArg, char** srcp) {
                 operator_delete_array_sized(hdr, 8 * *hdr + 8);
             }
             obj->unkB0 = arr;
-            obj->unkB8 = newCap;
+            obj->capacity = newCap;
         }
     }
-    unsigned size = obj->unkBC;
+    unsigned size = obj->size;
     char** slot = obj->unkB0 + size;
-    obj->unkBC = size + 1;
+    obj->size = size + 1;
     char* old = *slot;
     char* src = *srcp;
     if (old != src) {
@@ -292,13 +292,13 @@ NiControllerSequence* NiControllerManager::GetSequenceByName(void* key /* src: G
     if (buckets) {
         unsigned long long bucketIndex = (this->stringMap.capacity - 1U) & hash[0];  // src: GUESS (medium) (power-of-two mask)
         Struct_1401da490_entry* entry = &((Struct_1401da490_entry*)buckets)[bucketIndex];  // src: GUESS (medium) (24-byte bucket)
-        if (entry->unk10 != 0) {
+        if (entry->next != 0) {
             do {
                 if (entry->unk00 == nameHandle.p) {
                     result = (NiControllerSequence*)entry->unk08;
                     break;
                 }
-                entry = entry->unk10;
+                entry = entry->next;
             } while ((long long*)entry != ((long long*)this->stringMap.sentinel));
         }
     }
@@ -597,18 +597,18 @@ long long NiControllerManager::ProcessClone(NiCloningProcess* cloning /* src: GU
         if (mapTable) {
             unsigned long long idx = keyHash & (cloning->cloneMap.capacity - 1);
             Struct_140f523e0_n* n = &((Struct_140f523e0_n*)mapTable)[idx];
-            while (n->unk10) {
+            while (n->next) {
                 if (n->unk00 == key) {
                     hitNode = n;
                     break;
                 }
-                n = n->unk10;
+                n = n->next;
                 if ((unsigned long long*)n == (unsigned long long*)cloning->cloneMap.sentinel)
                     break;
             }
         }
         if (hitNode) {
-            Struct_140f523e0_mappedRef* mappedRef = hitNode->unk08;  // src: GUESS (medium)
+            Struct_140f523e0_mappedRef* mappedRef = hitNode->mappedRef;  // src: GUESS (medium)
             if (mappedRef)
                 _InterlockedIncrement((volatile long*)&mappedRef->unk08);
             appendRef((char*)cloneMgr, (char**)&mappedRef);
@@ -648,7 +648,7 @@ bool NiControllerManager::TargetIsRequiredType() {
     if (!rtti)
         return 0;
     while ((char*)rtti != NiAVObject_ms_RTTI) {
-        rtti = rtti->unk08;  // walks the RTTI parent chain
+        rtti = rtti->next;  // walks the RTTI parent chain
         if (!rtti)
             return 0;
     }

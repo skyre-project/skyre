@@ -17,7 +17,7 @@ namespace {
 // Struct_140577dd0_cbStorage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140577dd0_cbStorage {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140577dd0_cbStorage) == 0x40, "Struct_140577dd0_cbStorage layout");
 }
@@ -39,10 +39,10 @@ extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
 extern "C" void* sub_140577dd0(Struct_140577dd0_self* self, unsigned int flags) {
     Struct_140577dd0_cbStorage* cbStorage = (Struct_140577dd0_cbStorage*)&self->unk38;
-    void* cb = cbStorage->unk38;
+    void* cb = cbStorage->callback;
     if (cb) {
         (*(void (**)(void*, bool))(*(char**)cb + 0x20))(cb, cb != cbStorage);
-        cbStorage->unk38 = nullptr;
+        cbStorage->callback = nullptr;
     }
 
     Struct_140577dd0_refObj* refObj = (Struct_140577dd0_refObj*)self->unk28;

@@ -120,7 +120,7 @@ namespace {
 // Struct_14150d240_lightList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150d240_lightList {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14150d240_lightList) == 0x14, "Struct_14150d240_lightList layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_1415120a0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415120a0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1415120a0_rtti* unk08;  // 08
+    Struct_1415120a0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415120a0_rtti) == 0x10, "Struct_1415120a0_rtti layout");
 }
@@ -167,7 +167,7 @@ struct Struct_14150d240_nodeList {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int endCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14150d240_nodeList) == 0x20, "Struct_14150d240_nodeList layout");
@@ -271,7 +271,7 @@ namespace {
 struct Struct_1415121a0_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1415121a0_list) == 0x18, "Struct_1415121a0_list layout");
@@ -317,7 +317,7 @@ namespace {
 // Struct_14150cd30_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150cd30_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14150cd30_rtti* unk08;  // 08
+    Struct_14150cd30_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14150cd30_rtti) == 0x10, "Struct_14150cd30_rtti layout");
 }
@@ -325,7 +325,7 @@ namespace {
 // Struct_14150cd30_rtti2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150cd30_rtti2 {
     unsigned char _pad_0[0x8];
-    Struct_14150cd30_rtti2* unk08;  // 08
+    Struct_14150cd30_rtti2* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14150cd30_rtti2) == 0x10, "Struct_14150cd30_rtti2 layout");
 }
@@ -369,7 +369,7 @@ namespace {
 // Struct_141511070_lightRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141511070_lightRef {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* lightObj;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141511070_lightRef) == 0x50, "Struct_141511070_lightRef layout");
 }
@@ -498,10 +498,10 @@ long long ShadowSceneNode::RemoveQueuedLight(long long* objRef /* src: GUESS (me
     Struct_14150d240_nodeList* nodeList = (Struct_14150d240_nodeList*)obj->lensFlareData;  // src: GUESS (low)
     if (nodeList) {
         long long it = 0;  // src: GUESS (medium)
-        if (nodeList->unk18)
+        if (nodeList->endCount)
             it = nodeList->unk08;
         while (true) {
-            long long endCount = nodeList->unk18;  // src: GUESS (medium)
+            long long endCount = nodeList->endCount;  // src: GUESS (medium)
             retval = (unsigned int)endCount ? nodeList->unk08 + 8 * endCount : 0LL;
             if (it == retval)
                 break;
@@ -514,7 +514,7 @@ long long ShadowSceneNode::RemoveQueuedLight(long long* objRef /* src: GUESS (me
             it += 8;
         }
     }
-    unsigned int count = lightList->unk10;  // src: GUESS (medium)
+    unsigned int count = lightList->count;  // src: GUESS (medium)
     unsigned int foundIndex = 0xFFFFFFFF;  // src: GUESS (medium)
     if (count) {
         do {
@@ -1030,7 +1030,7 @@ void ShadowSceneNode::SetLightFlagRecursive(char* node, bool setFlag, bool notif
                         matched = true;
                         break;
                     }
-                    rtti = rtti->unk08;
+                    rtti = rtti->next;
                 }
                 if (matched) {
                     uint32_t val = child->flags;  // src: GUESS (medium) current flags
@@ -1058,12 +1058,12 @@ char* ShadowSceneNode::UpdateLightList(void* list__p, NiCullingProcess* vol /* s
     Struct_1415121a0_list* list /* src: GUESS (medium) */ = (Struct_1415121a0_list*)list__p;
     char** cur;  // src: GUESS (medium)
     char* end;  // src: GUESS (medium)
-    if (list->unk10)
+    if (list->count)
         cur = (char**)list->unk00;
     else
         cur = 0;
     for (;;) {
-        unsigned count = list->unk10;  // src: GUESS (medium)
+        unsigned count = list->count;  // src: GUESS (medium)
         end = count ? (char*)list->unk00 + 8 * (unsigned long long)count : 0;
         if (cur == (char**)end)
             break;
@@ -1079,7 +1079,7 @@ char* ShadowSceneNode::UpdateLightList(void* list__p, NiCullingProcess* vol /* s
                 BSLight_RemoveFromPortalGraph(bsLight);
             long long slot = ((char*)cur - (char*)list->unk00) >> 3;  // src: GUESS (medium)
             ((void (*)(long long* arr, unsigned idx, unsigned count))BSTArray_RemoveRange_14530)((long long*)list, slot, 1);
-            if (list->unk10)
+            if (list->count)
                 cur = (char**)((char*)list->unk00 + 8 * (unsigned)slot);
             else
                 cur = 0;
@@ -1127,7 +1127,7 @@ unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(void* node__p, float 
                             foundRtti1 = true;
                             break;
                         }
-                        rtti = rtti->unk08;
+                        rtti = rtti->next;
                     }
                     NiAVObject* geometry = (NiAVObject*)(foundRtti1 ? child : nullptr);  // src: GUESS (medium)
                     if (geometry) {
@@ -1150,7 +1150,7 @@ unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(void* node__p, float 
                                 foundRtti2 = true;
                                 break;
                             }
-                            rtti2 = rtti2->unk08;
+                            rtti2 = rtti2->next;
                         }
                         Struct_14150cd30_target* target = (Struct_14150cd30_target*)(foundRtti2 ? (char*)geometry : nullptr);  // src: GUESS (medium)
                         if (target) {
@@ -1356,7 +1356,7 @@ bool ShadowSceneNode::ComputeAverageLightPos(float* samplePos /* src: GUESS (med
             do {
                 if (lightCount >= 100)
                     break;
-                Struct_141511070_lightObj* lightObj = (Struct_141511070_lightObj*)lightRef->unk48;  // src: GUESS (medium)
+                Struct_141511070_lightObj* lightObj = (Struct_141511070_lightObj*)lightRef->lightObj;  // src: GUESS (medium)
                 if ((lightObj->unkF4 & 1) == 0) {
                     float dx = lightObj->unkA0 - samplePos[0];  // src: GUESS (medium)
                     float dy = lightObj->unkA4 - samplePos[1];  // src: GUESS (medium)

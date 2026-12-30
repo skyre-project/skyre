@@ -10,9 +10,9 @@ struct Struct_140c228b0_v4 {
     unsigned char _pad_0[0x1];
     unsigned char unk01[0x3];           // 01  src: SHAPE (embedded object: address only)
     unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    unsigned short accumulatorBIndex;               // 06  src: GUESS (low)
+    long long runtime;                    // 08  src: GUESS (low)
+    long long constraintInstance;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c228b0_v4) == 0x18, "Struct_140c228b0_v4 layout");
 }
@@ -24,9 +24,9 @@ extern "C" float* sub_140c228b0(hkpConstraintQueryIn* constraintQueryIn, float**
     __int64 constraintInstance = (long long)constraintQueryIn->constraintInstance;
     float headerValue = *(float*)jacobian + kFloat_1p192093em7;
     jacobian->unk04 = w88;
-    jacobian->unk06 = accumulatorBIndex;
-    jacobian->unk08 = runtime;
-    jacobian->unk10 = constraintInstance;
+    jacobian->accumulatorBIndex = accumulatorBIndex;
+    jacobian->runtime = runtime;
+    jacobian->constraintInstance = constraintInstance;
     *(float*)jacobian = headerValue;
     *(char*)jacobian = 1;
     *((char*)jacobian->unk01) = flagByte;

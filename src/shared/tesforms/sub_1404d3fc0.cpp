@@ -30,7 +30,7 @@ struct Struct_1404d3fc0_n {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d3fc0_n) == 0x18, "Struct_1404d3fc0_n layout");
 }
@@ -98,13 +98,13 @@ extern "C" long long sub_1404d3fc0(Struct_1404cdfb0* posRef /* src: GUESS (high)
                 char* buckets = (char*)cells->cellMap.entries;
                 if (buckets) {
                     Struct_1404d3fc0_n* n = &((Struct_1404d3fc0_n*)buckets)[((unsigned long long)(cells->cellMap.capacity - 1) & h)];  // src: GUESS (low) (bucket node)
-                    bool end = n->unk10 == nullptr;  // src: GUESS (low)
+                    bool end = n->next == nullptr;  // src: GUESS (low)
                     while (!end) {
                         if (n->unk00 == key) {
                             found = (TESObjectCELL*)n->unk08;
                             break;
                         }
-                        n = (Struct_1404d3fc0_n*)n->unk10;
+                        n = (Struct_1404d3fc0_n*)n->next;
                         end = (char*)n == (char*)cells->cellMap.sentinel;
                     }
                 }

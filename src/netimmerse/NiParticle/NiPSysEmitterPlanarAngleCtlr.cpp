@@ -25,7 +25,7 @@ namespace {
 // Struct_140faee20_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140faee20_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140faee20_rtti* unk08;  // 08
+    Struct_140faee20_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faee20_rtti) == 0x10, "Struct_140faee20_rtti layout");
 }
@@ -49,7 +49,7 @@ struct Struct_140faee20_entry;
 namespace {
 // Struct_140faee20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140faee20_node {
-    Struct_140faee20_node* unk00;  // 00
+    Struct_140faee20_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140faee20_entry* unk10;  // 10
 };
@@ -140,7 +140,7 @@ bool NiPSysEmitterPlanarAngleCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx__p
     for (;;) {
         // walk the list until an entry whose +0x10 matches this controller's unk50
         entry = node->unk10;
-        node = node->unk00;
+        node = node->next;
         if (entry) {
             if ((char*)entry->unk10 == (char*)(*(void**)&this->modifierName)) break;
         }
@@ -149,7 +149,7 @@ bool NiPSysEmitterPlanarAngleCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx__p
     Struct_140faee20_rtti* rtti = (Struct_140faee20_rtti*)(*(void* (**)(void*))(entry->unk00)->unk10)(entry);  // src: GUESS (low)
     if (!rtti) goto fail;
     while ((char*)rtti != NiPSysEmitter_ms_RTTI) {
-        rtti = rtti->unk08;
+        rtti = rtti->next;
         if (!rtti) return 0;
     }
     return 1;

@@ -7,7 +7,7 @@ struct Opaque_14019aa30_data;
 namespace {
 // Struct_14019aa30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14019aa30_self {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
     unsigned char _pad_10[0x298];
@@ -20,7 +20,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 extern "C" long long sub_14019b540(void* p);
 
 extern "C" void sub_14019aa30(Struct_14019aa30_self* self /* src: GUESS (low) */) {
-    int flags = self->unk00;  // src: GUESS (low)
+    int flags = self->flags;  // src: GUESS (low)
     Opaque_14019aa30_data* data = (Opaque_14019aa30_data*)((flags >= 0) ? self->unk08 : (void*)&self->unk08);  // src: GUESS (low)
     unsigned* countPtr = (unsigned*)&self->unk2A8;  // src: GUESS (medium)
     if (data) {

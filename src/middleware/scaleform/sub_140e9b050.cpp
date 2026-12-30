@@ -21,7 +21,7 @@ struct Struct_140e9b050_a1 {
     unsigned long long unk40;  // 40
     unsigned char _pad_48[0x10];
     unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
+    unsigned long long buffer;           // 60  src: GUESS (low)
     unsigned long long unk68;           // 68
     unsigned long long unk70;           // 70
 };
@@ -39,22 +39,22 @@ extern "C" void sub_140e9b050(Struct_140e9b050_a1* self /* src: GUESS (medium) *
 
     if (count > self->unk70) {
         GMemoryHeap* alloc = GMemory_pGlobalHeap;
-        alloc->vtbl->Free(alloc, (void*)self->unk60);
+        alloc->vtbl->Free(alloc, (void*)self->buffer);
         self->unk70 = count;
         uint64_t newBuf = 0;
         if (count != 0) {
             alloc = GMemory_pGlobalHeap;
             int tag = 0x88;
-            newBuf = (uint64_t)alloc->vtbl->AllocAutoHeap_E(alloc, &self->unk60, count * 4, &tag);
+            newBuf = (uint64_t)alloc->vtbl->AllocAutoHeap_E(alloc, &self->buffer, count * 4, &tag);
         }
-        self->unk60 = newBuf;
+        self->buffer = newBuf;
     }
 
     uint64_t idx = 0;
     self->unk68 = count;
     if (*pCount != 0) {
         do {
-            ((uint32_t*)self->unk60)[idx] = idx;
+            ((uint32_t*)self->buffer)[idx] = idx;
             ++idx;
         } while (idx < *pCount);
         count = self->unk68;
@@ -64,7 +64,7 @@ extern "C" void sub_140e9b050(Struct_140e9b050_a1* self /* src: GUESS (medium) *
     ctx[0] = (uint64_t)self;
     ctx[1] = (uint64_t)pCount;
     _mm_store_si128((__m128i*)ctx, _mm_castps_si128(_mm_load_ps((const float*)ctx)));
-    G_QuickSortSliced_98d50((long long*)&self->unk60, 0, count, (char*)ctx);
+    G_QuickSortSliced_98d50((long long*)&self->buffer, 0, count, (char*)ctx);
 
     if (self->unk40 != 0) {
         do {

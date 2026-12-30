@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_140a77ec0_entry) == 0x38, "Struct_140a77ec0_entry la
 // Struct_140a77ec0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a77ec0_self {
     unsigned char _pad_0[0x18];
-    Struct_140a77ec0_entry** unk18;  // 18
+    Struct_140a77ec0_entry** entries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a77ec0_self) == 0x30, "Struct_140a77ec0_self layout");
@@ -33,30 +33,30 @@ extern "C" void sub_140a77ec0(Struct_140a77ec0_self* list /* src: GUESS (medium)
     if (!name)
         return;
     unsigned int index = 0;  // src: GUESS (high) loop index into the entry array
-    if (self->unk28) {
+    if (self->count) {
         for (;;) {
-            Struct_140a77ec0_entry** entries = self->unk18;  // src: GUESS (medium) entry pointer array
+            Struct_140a77ec0_entry** entries = self->entries;  // src: GUESS (medium) entry pointer array
             if (!_stricmp(*(const char**)entries[index]->unk00, name))
                 break;
             index = index + 1;
-            if (index >= (unsigned int)self->unk28)
+            if (index >= (unsigned int)self->count)
                 return;
         }
-        Struct_140a77ec0_entry* entry = self->unk18[index];  // src: GUESS (medium) matched entry
+        Struct_140a77ec0_entry* entry = self->entries[index];  // src: GUESS (medium) matched entry
         if (entry) {
             BSPlatform_ContentId_dtor(entry->unk10);
             BSFixedString_Release(entry->unk08);
             BSFixedString_Release(entry);
             operator_delete_sized(entry, 0x38);
         }
-        int count = self->unk28;  // src: GUESS (high) element count
-        Struct_140a77ec0_entry** entries = self->unk18;  // src: GUESS (medium) entry array base
+        int count = self->count;  // src: GUESS (high) element count
+        Struct_140a77ec0_entry** entries = self->entries;  // src: GUESS (medium) entry array base
         if (count == 1) {
             if (entries)
-                self->unk28 = 0;
+                self->count = 0;
         } else {
-            BSTArrayBase_MoveItems(&self->unk28, entries, index, index + 1, count - (int)index - 1, 8);
-            --self->unk28;
+            BSTArrayBase_MoveItems(&self->count, entries, index, index + 1, count - (int)index - 1, 8);
+            --self->count;
         }
     }
 }

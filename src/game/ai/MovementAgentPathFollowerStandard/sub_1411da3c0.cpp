@@ -51,7 +51,7 @@ namespace {
 // Struct_1411da3c0_dstElem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411da3c0_dstElem {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* ref;                        // 30  src: GUESS (medium)
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
     unsigned int unk40;                 // 40
@@ -86,11 +86,11 @@ extern "C" char sub_1411da3c0(unsigned* srcArr /* src: GUESS (medium) */, clib::
                     copied = copied + 1;
                     BSPathingLocation_assign(dstElem, srcElem - 0x40);
                     Struct_1411da3c0_srcRef* srcRef = (Struct_1411da3c0_srcRef*)((Struct_1411da3c0_srcElem*)srcElem)[-1].unk00;  // src: GUESS (low)
-                    Struct_1411da3c0_oldRef* oldRef = (Struct_1411da3c0_oldRef*)dstElem->unk30;  // src: GUESS (low)
+                    Struct_1411da3c0_oldRef* oldRef = (Struct_1411da3c0_oldRef*)dstElem->ref;  // src: GUESS (low)
                     if ((char*)srcRef != (char*)oldRef) {
                         if (srcRef)
                             _InterlockedIncrement((volatile long*)&srcRef->unk08);
-                        dstElem->unk30 = srcRef;
+                        dstElem->ref = srcRef;
                         if (oldRef) {
                             if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
                                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);

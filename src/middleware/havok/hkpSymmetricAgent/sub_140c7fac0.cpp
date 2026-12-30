@@ -8,11 +8,11 @@ namespace {
 // Struct_140c7fac0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7fac0_self {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSize;               // 08  src: GUESS (low)
     unsigned char _pad_A[0xE];
     void* unk18;                        // 18
     int unk20;                          // 20
-    int unk24;                          // 24
+    int capacity;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c7fac0_self) == 0x28, "Struct_140c7fac0_self layout");
 }
@@ -25,13 +25,13 @@ extern "C" void crt_global_delete();  // 141177a80
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140c7fac0(Struct_140c7fac0_self* a1, char deleteFlags /* src: GUESS (high) */) {
     Struct_140c7fac0_self* self = a1;
-    int capacity = self->unk24;
+    int capacity = self->capacity;
     self->unk20 = 0;
     if (capacity >= 0) {
         ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk18, 0x10 * (capacity & 0x3fffffff));
     }
     self->unk18 = 0;
-    self->unk24 = 0x80000000u;
+    self->capacity = 0x80000000u;
     self->unk00 = hkBaseObject_vftable;
     if ((deleteFlags & 1) == 0)
         return a1;
@@ -39,7 +39,7 @@ extern "C" void* sub_140c7fac0(Struct_140c7fac0_self* a1, char deleteFlags /* sr
         ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x68);
         return a1;
     }
-    unsigned short memSize = self->unk08;
+    unsigned short memSize = self->memSize;
     unsigned int allocSize = (memSize == 0xFFFF) ? 0x68u : (unsigned int)memSize;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;

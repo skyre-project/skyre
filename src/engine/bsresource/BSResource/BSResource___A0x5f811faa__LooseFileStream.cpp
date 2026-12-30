@@ -43,11 +43,11 @@ namespace {
 // Struct_140ed5e60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed5e60_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long fileSize;           // 08  src: GUESS (low)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0xF];
     unsigned long long unk20;           // 20
-    void* unk28;                        // 28
+    void* hdr;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed5e60_self) == 0x30, "Struct_140ed5e60_self layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140ed6180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed6180_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int fileSize;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x14];
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
     long long unk28;                    // 28
@@ -283,7 +283,7 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Open() {
         *baseStatus &= 0xA0000000u;
         *baseStatus |= (unsigned)status;
         if (status == 0) {
-            self->unk08 = (unsigned)fileSize;
+            self->fileSize = (unsigned)fileSize;
             if (self->unk10 & 2) {
                 unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
                 TagP outerTag(tagSlot, 0xA);  // src: GUESS (medium)
@@ -296,7 +296,7 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Open() {
                     bufSize = ((unsigned int (*)(void*))(*(const BSResource__Location_vtbl**)handle)->DoQBufferHint)(handle);  // class: RECORDED (memory, call not seen)
                     hdr = (Hdr*)MMAlloc(bufSize + 0x40);
                 }
-                self->unk28 = hdr;
+                self->hdr = hdr;
                 unsigned flagBits = *(unsigned*)&self->unk10;  // src: GUESS (medium)
                 hdr->f0 = 0;
                 hdr->base = baseStatus;
@@ -394,7 +394,7 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Seek(ptrdiff_t off, int when
     unsigned* baseWord = (unsigned*)((char*)self - 0x10);  // src: GUESS (medium) flags/status word of the base object
     if (self->unk28 != 0 || (unsigned char)(*baseWord >> 31) != 0) {
         // Buffered or async path: position is tracked in memory only.
-        unsigned long long fileSize = self->unk08;  // src: GUESS (medium) high-water size
+        unsigned long long fileSize = self->fileSize;  // src: GUESS (medium) high-water size
         posPtr = (long long*)&self->unk20;
         pos = *posPtr;
         if (whence) {
@@ -452,7 +452,7 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Seek(ptrdiff_t off, int when
 done:
     *out = pos;
     // Raise the high-water size if the new position passed it.
-    if ((unsigned long long)*posPtr > ((BSResource__StreamBase*)self)->totalSize) *(unsigned long long*)&self->unk08 = (unsigned)*posPtr;
+    if ((unsigned long long)*posPtr > ((BSResource__StreamBase*)self)->totalSize) *(unsigned long long*)&self->fileSize = (unsigned)*posPtr;
     return result;
 }
 

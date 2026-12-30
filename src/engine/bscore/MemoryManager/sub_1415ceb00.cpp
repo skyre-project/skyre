@@ -6,7 +6,7 @@
 namespace {
 // Struct_1415ceb00_nameSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ceb00_nameSlot {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ceb00_nameSlot) == 0x8, "Struct_1415ceb00_nameSlot layout");
 }
@@ -46,8 +46,8 @@ extern "C" void sub_1415ceb00(Opaque_1415ceb00_ctx* ctx /* src: GUESS (low) */, 
         char*** entryRef = *nameRef;  // src: GUESS (medium)
         Struct_1415ceb00_nameSlot* nameSlot = (Struct_1415ceb00_nameSlot*)*entryRef;  // src: GUESS (medium)
         const char* name = str_Empty_19;  // src: GUESS (medium)
-        if (nameSlot->unk00)
-            name = (char*)nameSlot->unk00;
+        if (nameSlot->name)
+            name = (char*)nameSlot->name;
         BSStr key;  // src: GUESS (medium)
         key.data = 0;
         key.len = 0;

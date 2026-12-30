@@ -24,7 +24,7 @@ namespace {
 // Struct_140734ab0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140734ab0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int flags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2C];
     Struct_140734ab0_obj_unk40* unk40;  // 40
 };
@@ -45,7 +45,7 @@ extern "C" MemoryManager DAT_14369a810;
 // Pushes obj onto the global list headed by DAT_143244288 after validation.
 extern "C" char sub_140734ab0(Struct_140734ab0_obj* obj /* src: GUESS (medium) */) {
     if (obj) {
-        unsigned flags = obj->unk10;  // src: GUESS (medium) (flags field at 0x10)
+        unsigned flags = obj->flags;  // src: GUESS (medium) (flags field at 0x10)
         if ((flags & 0x20) == 0 && (flags & 0x4000) == 0 && obj->unk40->unk1A == 0x1d && ((char* (*)(char*))TESObjectREFR_GetTeleport)((char*)obj)) {
             if (g_QueueObjectForDeferredProcessing_ptr) {
                 // Ensure the memory manager is initialised before allocating a node.

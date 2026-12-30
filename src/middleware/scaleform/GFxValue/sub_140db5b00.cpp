@@ -28,7 +28,7 @@ namespace {
 // Struct_140db5b00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db5b00_self {
     unsigned char _pad_0[0xA8];
-    Struct_140db5b00_v4* unkA8;  // A8
+    Struct_140db5b00_v4* nodeArray;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db5b00_self) == 0xB0, "Struct_140db5b00_self layout");
 }
@@ -52,11 +52,11 @@ extern "C" void sub_140db5b00(long long objectBase /* src: GUESS (medium) */, lo
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(objectBase, collectorRef);
     GASFunctionRefBase_ForEachChild_GC_15c20(objectBase + 0x78, collectorRef);
     GASFunctionRefBase_ForEachChild_GC_15c20(objectBase + 0x90, collectorRef);
-    Struct_140db5b00_v4* nodeArray = self->unkA8;
+    Struct_140db5b00_v4* nodeArray = self->nodeArray;
     if (nodeArray) {
         unsigned long long n = nodeArray->unk08;
         for (unsigned long long i = 0; i < n; ++i) {
-            Struct_140db5930* nodeEntry = (Struct_140db5930*)((char**)(*(char**)(self->unkA8)))[i];
+            Struct_140db5930* nodeEntry = (Struct_140db5930*)((char**)(*(char**)(self->nodeArray)))[i];
             if (nodeEntry) {
                 unsigned bumpedCount = ++nodeEntry->unk10;
                 if (bumpedCount & 0x70000000) {

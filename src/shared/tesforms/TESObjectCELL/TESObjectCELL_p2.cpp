@@ -181,7 +181,7 @@ struct Struct_1401ace20_eraseAt_ex {
     unsigned char _pad_0[0x118];
     char* unk118;  // 118
     unsigned char _pad_120[0x8];
-    unsigned char unk128[0x8];  // 128
+    unsigned char size[0x8];  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ace20_eraseAt_ex) == 0x130, "Struct_1401ace20_eraseAt_ex layout");
 }
@@ -394,7 +394,7 @@ namespace {
 // Struct_1402bd290_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402bd290_slotObj {
     void* unk00;                        // 00
-    char* unk08;                        // 08
+    char* slotTable;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402bd290_slotObj) == 0x10, "Struct_1402bd290_slotObj layout");
 }
@@ -403,7 +403,7 @@ namespace {
 // Struct_1402beb40_entryData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402beb40_entryData {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int typeBits;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402beb40_entryData) == 0x30, "Struct_1402beb40_entryData layout");
 }
@@ -478,7 +478,7 @@ namespace {
 struct Struct_1402d9100_nodeRef {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_1402d9100_nodeRef* unk08;  // 08
+    Struct_1402d9100_nodeRef* nextLargeAnimatedRef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d9100_nodeRef) == 0x10, "Struct_1402d9100_nodeRef layout");
 }
@@ -526,7 +526,7 @@ namespace {
 // Struct_1402b9750_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b9750_arr {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* nodeObj;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402b9750_arr) == 0x28, "Struct_1402b9750_arr layout");
 }
@@ -614,9 +614,9 @@ static_assert(sizeof(Struct_1402bfb10_obj) == 0x138, "Struct_1402bfb10_obj layou
 namespace {
 // Struct_1402c24e0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c24e0_cur {
-    unsigned int unk00;  // 00
+    unsigned int largeAnimatedRefs;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c24e0_cur) == 0x10, "Struct_1402c24e0_cur layout");
 }
@@ -638,8 +638,8 @@ namespace {
 // Struct_1402c7d20_resultPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c7d20_resultPtr {
     Struct_1402c7d20_unk00* unk00;      // 00
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* next;                        // 08  src: GUESS (medium)
+    long long vfn;                    // 10  src: GUESS (low)
     unsigned char _pad_18[0x100];
     void* unk118;  // 118
     unsigned char _pad_120[0x4];
@@ -654,7 +654,7 @@ namespace {
 struct Struct_1402cb870_extraList {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned int childCount;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -829,7 +829,7 @@ __forceinline void queue(char* holder /* src: GUESS (high) */, int kind /* src: 
 __forceinline u32* eraseAt(char* cell /* src: GUESS (high) */, u32* it /* src: GUESS (high) */) {
     Struct_1401ace20_eraseAt_ex* ex = (Struct_1401ace20_eraseAt_ex*)((TESObjectCELL*)cell)->loadedData;  // src: GUESS (medium) handle array owner
     char* data = ex->unk118;  // src: GUESS (medium) handle data
-    u32* sz = (u32*)ex->unk128;  // src: GUESS (medium) handle count
+    u32* sz = (u32*)ex->size;  // src: GUESS (medium) handle count
     long long idx = ((char*)it - data) >> 2;  // src: GUESS (medium) element index
     u32 size = *sz;  // src: GUESS (medium) current count
     u32 rem = size - (u32)idx - 1;  // src: GUESS (low) elements after idx
@@ -2439,7 +2439,7 @@ void TESObjectCELL::UpdateLightingAndProximity(float deltaTime /* src: GUESS (me
         Struct_1401d3420* sourceData = (Struct_1401d3420*)*(char**)&lightingTpl->sourceFiles.array;  // src: GUESS (low) (array data pointer)
         if (sourceData && sourceData->unk124 > 4) {
             Struct_1402b9750_arr* arr = (Struct_1402b9750_arr*)sourceData->unk118;  // src: GUESS (low) (sub-array base)
-            NiAVObject* nodeObj = (NiAVObject*)arr->unk20;  // src: GUESS (medium) (node passed to ref-tracked list)
+            NiAVObject* nodeObj = (NiAVObject*)arr->nodeObj;  // src: GUESS (medium) (node passed to ref-tracked list)
             if (nodeObj) {
                 UpdateData upd;
                 upd.dt = deltaTime;
@@ -2963,7 +2963,7 @@ void TESObjectCELL::AttachToPortalGraph() {
 
     NiNode* slotEntry = nullptr;  // src: GUESS (low) (entry passed to first slot call)
     if (slotObj) {
-        char* slotTable = slotObj->unk08;  // src: GUESS (low) (slot table of the holder)
+        char* slotTable = slotObj->slotTable;  // src: GUESS (low) (slot table of the holder)
         if (slotTable && ((NiNode*)slotTable)->children.size != 0)
             slotEntry = (NiNode*)*(char**)(*(char**)&((NiNode*)slotTable)->children.data);
     }
@@ -3358,7 +3358,7 @@ void* TESObjectCELL::Pick(void* target /* src: GUESS (low) */) {
             Struct_1406cd850* entry = (Struct_1406cd850*)((Struct_1402beb40_userData*)hkNode->userData)->unk10;  // src: GUESS (low)
             Struct_1402beb40_entryData* entryData = (Struct_1402beb40_entryData*)(entry ? (char*)&entry->unk20 : 0);  // src: GUESS (low)
             unsigned typeBits = 0;  // src: GUESS (medium)
-            if (entryData) typeBits = entryData->unk2C;
+            if (entryData) typeBits = entryData->typeBits;
             if ((typeBits & 0x7f) == 0x11) {
                 void* result = 0;  // src: GUESS (medium)
                 TESForm* lightingForm = (TESForm*)this->loadedData;  // src: GUESS (medium)
@@ -4255,53 +4255,53 @@ void TESObjectCELL::UpdateActivateParents() {
     Struct_1402c24e0_cur* prev = 0;  // src: GUESS (medium) -- last kept node
     Struct_1402c24e0_cur* cur = (Struct_1402c24e0_cur*)&holder->activatingRefs;  // src: GUESS (medium) -- current list node
     for (;;) {
-        if (cur->unk08 == nullptr && cur->unk00 == 0)
+        if (cur->next == nullptr && cur->largeAnimatedRefs == 0)
             return;
         TESObjectREFR* obj = 0;  // src: GUESS (medium) -- object resolved from the handle
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)cur, (char**)&obj);
         if (!obj || (unsigned char)TESObjectREFR_UpdateChildActivates((char*)obj)) {
             prev = cur;
-            cur = (Struct_1402c24e0_cur*)cur->unk08;
+            cur = (Struct_1402c24e0_cur*)cur->next;
         } else if (!prev) {
-            Struct_1402c24e0_cur* nx = (Struct_1402c24e0_cur*)cur->unk08;  // src: GUESS (medium) -- next node
+            Struct_1402c24e0_cur* nx = (Struct_1402c24e0_cur*)cur->next;  // src: GUESS (medium) -- next node
             if (nx) {
-                cur->unk08 = nx->unk08;
-                cur->unk00 = nx->unk00;
-                nx->unk08 = 0;
+                cur->next = nx->next;
+                cur->largeAnimatedRefs = nx->largeAnimatedRefs;
+                nx->next = 0;
                 freeNode((char*)nx);
             } else {
-                cur->unk00 = 0;
+                cur->largeAnimatedRefs = 0;
             }
         } else {
-            unsigned id = cur->unk00;  // src: GUESS (medium) -- handle id to dedupe
+            unsigned id = cur->largeAnimatedRefs;  // src: GUESS (medium) -- handle id to dedupe
             if (id) {
-                Struct_1402c24e0_cur* first = (Struct_1402c24e0_cur*)prev->unk08;  // src: GUESS (medium) -- node after prev
-                if (first || prev->unk00) {
+                Struct_1402c24e0_cur* first = (Struct_1402c24e0_cur*)prev->next;  // src: GUESS (medium) -- node after prev
+                if (first || prev->largeAnimatedRefs) {
                     Struct_1402c24e0_cur* node = prev;  // src: GUESS (medium) -- scan cursor
                     Struct_1402c24e0_cur* before = prev;  // src: GUESS (medium) -- node preceding scan cursor
-                    while (node->unk00 != id) {
+                    while (node->largeAnimatedRefs != id) {
                         before = node;
-                        node = (Struct_1402c24e0_cur*)node->unk08;
+                        node = (Struct_1402c24e0_cur*)node->next;
                         if (!node)
                             break;
                     }
                     if (node) {
                         if (node != prev) {
-                            before->unk08 = node->unk08;
-                            node->unk08 = 0;
+                            before->next = node->next;
+                            node->next = 0;
                             freeNode((char*)node);
                         } else if (first) {
-                            prev->unk08 = first->unk08;
-                            prev->unk00 = first->unk00;
-                            first->unk08 = 0;
+                            prev->next = first->next;
+                            prev->largeAnimatedRefs = first->largeAnimatedRefs;
+                            first->next = 0;
                             freeNode((char*)first);
                         } else {
-                            prev->unk00 = 0;
+                            prev->largeAnimatedRefs = 0;
                         }
                     }
                 }
             }
-            cur = (Struct_1402c24e0_cur*)prev->unk08;
+            cur = (Struct_1402c24e0_cur*)prev->next;
         }
         dropRef((char*)obj);
         if (!cur)
@@ -4828,11 +4828,11 @@ void* TESObjectCELL::InitHavok() {
         if (lazyPtr) {
             resultPtr = (Struct_1402c7d20_resultPtr*)this->loadedData;
             if (resultPtr) {
-                resultPtr = (Struct_1402c7d20_resultPtr*)resultPtr->unk08;
+                resultPtr = (Struct_1402c7d20_resultPtr*)resultPtr->next;
                 if (resultPtr) {
                     if (resultPtr->unk124 > 2) {
                         resultPtr = (Struct_1402c7d20_resultPtr*)resultPtr->unk118;
-                        long long vfnArg = resultPtr->unk10;  // src: GUESS (low) (argument for vtable call)
+                        long long vfnArg = resultPtr->vfn;  // src: GUESS (low) (argument for vtable call)
                         if (vfnArg) {
                             resultPtr = (Struct_1402c7d20_resultPtr*)((void* (*)(void*, long long, bool, void*, unsigned int, bool))(*(const bhkWorld_vtbl**)lazyPtr)->AddObjects)(  // class: RECORDED (receiver seen in the original game)
                                 lazyPtr, vfnArg, true, 0, 0u, false);
@@ -5197,12 +5197,12 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
                     ExtraDataList_AddEnableStateChild((char*)&linkedRef->extraList, handleOut);
                 }
             }
-            unsigned childCount = extraList->unk18;  // src: GUESS (medium)
+            unsigned childCount = extraList->childCount;  // src: GUESS (medium)
             if (childCount) {
                 uintptr_t offset = 0;
                 uintptr_t count = childCount;
                 do {
-                    char* base = (extraList->unk18 <= 1u) ? (char*)&extraList->unk10 : (char*)extraList->unk10;  // src: GUESS (low)
+                    char* base = (extraList->childCount <= 1u) ? (char*)&extraList->unk10 : (char*)extraList->unk10;  // src: GUESS (low)
                     TESForm* childForm = TESForm_GetFormByNumericID(*(unsigned*)(base + offset));  // src: GUESS (low)
                     if (childForm) {
                         TESObjectREFR* childRef = childForm->AsReference2();  // src: GUESS (low)
@@ -5527,12 +5527,12 @@ unsigned int TESObjectCELL::AddAnimatedRef(int* key /* src: GUESS (low) */) {
                     Struct_1402c24e0_cur* node = (Struct_1402c24e0_cur*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) list node
                     Struct_1402d9100_nodeRef* nodeRef = (Struct_1402d9100_nodeRef*)node;  // src: GUESS (low)
                     if (node) {
-                        node->unk00 = tmpl->largeAnimatedRefs;
-                        node->unk08 = 0;
+                        node->largeAnimatedRefs = tmpl->largeAnimatedRefs;
+                        node->next = 0;
                     } else {
                         nodeRef = 0;
                     }
-                    *(char**)&nodeRef->unk08 = (char*)tmpl->nextLargeAnimatedRef;
+                    *(char**)&nodeRef->nextLargeAnimatedRef = (char*)tmpl->nextLargeAnimatedRef;
                     tmpl->nextLargeAnimatedRef = nodeRef;
                     formKey = *key;
                 }

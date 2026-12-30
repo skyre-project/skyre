@@ -71,7 +71,7 @@ namespace {
 // Struct_140ad42b0_sub40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad42b0_sub40 {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* description;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad42b0_sub40) == 0x90, "Struct_140ad42b0_sub40 layout");
 }
@@ -168,7 +168,7 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* self /* src: GUESS (medium) */, 
 
     Struct_140ad42b0_sub50* sub50 = (Struct_140ad42b0_sub50*)*(char**)&((Struct_140ad5030*)(*context))->unk50;
     Struct_140ad42b0_sub40* sub40 = sub50->unk40;
-    DataDesc* desc = (DataDesc*)sub40->unk88;
+    DataDesc* desc = (DataDesc*)sub40->description;
     int64_t count = desc->count;
 
     ConstraintCinfo cinfo;

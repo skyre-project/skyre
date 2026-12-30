@@ -15,7 +15,7 @@ struct Struct_1411a4a70_a1 {
     unsigned char _pad_0[0x28];
     unsigned char unk28;  // 28
     unsigned char _pad_29[0x7];
-    void* unk30;  // 30
+    void* survivor;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a4a70_a1) == 0x38, "Struct_1411a4a70_a1 layout");
 }
@@ -32,7 +32,7 @@ extern "C" void* crt_memmove(void*, const void*, size_t);  // 1415a97f2
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1411a4a70(Struct_1411a4a70_a1* self /* src: GUESS (medium) */, Opaque_1411a4a70_a2* removed /* src: GUESS (low) */) {
     if (self->unk28) {
-        Arr* unk30 = (Arr*)self->unk30;
+        Arr* unk30 = (Arr*)self->survivor;
         unsigned int index = 0;
         if (unk30->count) {
             size_t curIndex = 0;
@@ -54,7 +54,7 @@ extern "C" void sub_1411a4a70(Struct_1411a4a70_a1* self /* src: GUESS (medium) *
                         crt_memmove(&unk30->data[curIndex], &unk30->data[curIndex + 1], 8 * (count - curIndex) - 8);
                         unk30->count = count - 1;
                     }
-                    object = (Arr*)self->unk30;
+                    object = (Arr*)self->survivor;
                     if (object->count == 1)
                         break;
                 }
@@ -69,10 +69,10 @@ extern "C" void sub_1411a4a70(Struct_1411a4a70_a1* self /* src: GUESS (medium) *
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->data);
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
             }
-            self->unk30 = survivor;
+            self->survivor = survivor;
             self->unk28 = 0;
         }
-    } else if (self->unk30 == removed) {
-        self->unk30 = nullptr;
+    } else if (self->survivor == removed) {
+        self->survivor = nullptr;
     }
 }

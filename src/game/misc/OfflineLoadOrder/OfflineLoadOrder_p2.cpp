@@ -17,7 +17,7 @@ namespace {
 // Struct_1415df5d0_modVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415df5d0_modVtbl {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* toggleFn;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415df5d0_modVtbl) == 0x38, "Struct_1415df5d0_modVtbl layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_1415e0160_menuObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e0160_menuObj {
     unsigned char _pad_0[0x70];
-    char* unk70;  // 70
+    char* childObj;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e0160_menuObj) == 0x78, "Struct_1415e0160_menuObj layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_1415df5d0_modState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415df5d0_modState {
     unsigned char _pad_0[0xE1];
-    unsigned char unkE1;  // E1
+    unsigned char enabled;  // E1  src: GUESS (low)
     unsigned char _pad_E2[0x6];
 };
 static_assert(sizeof(Struct_1415df5d0_modState) == 0xE8, "Struct_1415df5d0_modState layout");
@@ -129,18 +129,18 @@ void OfflineLoadOrder::ToggleSelectedModEnabled() {
     unsigned long long modIndex = owner->selectedIndex;  // src: GUESS (medium)
     Struct_1415df5d0_mod* mod = (Struct_1415df5d0_mod*)*(char**)((char*)owner->entries.data + modIndex * 8);  // src: GUESS (medium)
     Struct_1415df5d0_modVtbl* modVtbl = mod->unk00;  // src: GUESS (high)
-    void* toggleFn = modVtbl->unk30;  // src: GUESS (medium)
+    void* toggleFn = modVtbl->toggleFn;  // src: GUESS (medium)
     Struct_1415df5d0_modState* modData = mod->unkA0;  // src: GUESS (medium)
-    bool newEnabled = (modData->unkE1 == 0);  // src: GUESS (medium)
+    bool newEnabled = (modData->enabled == 0);  // src: GUESS (medium)
     // stock toggle is inlined; any other handler is called virtually
     if (toggleFn == (void*)sub_141600750)
-        modData->unkE1 = newEnabled;
+        modData->enabled = newEnabled;
     else
         ((void (*)(void*, bool))toggleFn)(mod, newEnabled);
     Struct_1415df5d0_modState* modState = mod->unkA0;  // src: GUESS (low)
     char* msgKey = str_EnableMod;  // src: GUESS (medium)
     // pick the message string from the post-toggle enabled state
-    if (modState->unkE1 != 0)
+    if (modState->enabled != 0)
         msgKey = str_DisableMod;
     u64* msgStr = StringInternMap_GetOrInsert(msgKey);  // src: GUESS (medium)
     UI_bottomBar_SetButtonText((Struct_1415e56b0*)this->unk58, 3, (const char*)msgStr);
@@ -227,7 +227,7 @@ void* OfflineLoadOrder::Init(MenuPageHost* owner /* src: GUESS (low) (stored at 
     UI_bottomBar_HideButton((char*)this->unk58, nullptr);
     UI_bottomBar_HideButton((char*)this->unk58, (void*)3);
     Struct_1415e0160_menuObj* menuObj = (Struct_1415e0160_menuObj*)this->unk58;  // src: GUESS (low) (object at +0x58)
-    char* childObj = menuObj->unk70;  // src: GUESS (low) (child at menuObj+0x70)
+    char* childObj = menuObj->childObj;  // src: GUESS (low) (child at menuObj+0x70)
     return (*(void* (**)(void*))(*(char**)childObj + 0xB0))(childObj);
 }
 

@@ -10,7 +10,7 @@ struct UI_element;
 namespace {
 // Struct_141619c20_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141619c20_out {
-    void* unk00;                        // 00
+    void* sizer;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
 };
@@ -49,7 +49,7 @@ struct BoxSizer {
 
 extern "C" void* sub_141619c20(Struct_141619c20_out* out, UI_ScrollingList* parent /* src: GUESS (low) */) throw(...) {
     BoxSizer* sizer = new BoxSizer((void*)parent);  // src: GUESS (medium)
-    out->unk00 = sizer;
+    out->sizer = sizer;
     // default size 55.0f stored in both fields
     out->unk0C = 0x425c0000;
     out->unk08 = 0x425c0000;

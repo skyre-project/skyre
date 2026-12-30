@@ -16,7 +16,7 @@ namespace {
 struct Struct_14106b940_a1 {
     Struct_14106b940_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* ctrl;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14106b940_a1) == 0x48, "Struct_14106b940_a1 layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_14106b940_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14106b940_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14106b940_node) == 0x128, "Struct_14106b940_node layout");
@@ -38,7 +38,7 @@ extern "C" uint32_t sub_14106b940(Struct_14106b940_a1* ownerObj /* src: GUESS (m
     if (!ownerObj)
         return 0;
 
-    char* ctrl = (char*)ownerObj->unk40;
+    char* ctrl = (char*)ownerObj->ctrl;
     if (ctrl) {
         char* sub = (*(char* (**)(char*))(*(char**)ctrl + 0x90))(ctrl);
         if (sub) {
@@ -51,7 +51,7 @@ extern "C" uint32_t sub_14106b940(Struct_14106b940_a1* ownerObj /* src: GUESS (m
     if (!node)
         return 0;
 
-    uint32_t count = node->unk122;
+    uint32_t count = node->count;
     if (!count)
         return 0;
 
@@ -60,7 +60,7 @@ extern "C" uint32_t sub_14106b940(Struct_14106b940_a1* ownerObj /* src: GUESS (m
     do {
         if (res == 1)
             break;
-        char* children = (char*)node->unk118;
+        char* children = (char*)node->children;
         res = sub_14106b940((Struct_14106b940_a1*)(*(char**)(children + offset)), keyBytes);
         ++i;
         offset += 8;

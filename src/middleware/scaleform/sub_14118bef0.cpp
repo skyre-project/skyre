@@ -29,7 +29,7 @@ struct Struct_14118bef0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
     unsigned char unk38[0x30];          // 38  src: SHAPE (embedded object: address only)
-    Struct_14118bef0_a1_unk68* unk68;   // 68
+    Struct_14118bef0_a1_unk68* context;   // 68  src: GUESS (low)
     void* unk70;                        // 70
     unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x30];          // 80  src: SHAPE (embedded object: address only)
@@ -67,7 +67,7 @@ struct SubresourceData {
 }
 
 extern "C" bool sub_14118bef0(Struct_14118bef0_a1* textureSet /* src: GUESS (medium) */, unsigned int texWidth /* src: GUESS (medium) */, unsigned int texHeight /* src: GUESS (medium) */, int extraMode /* src: GUESS (medium) */, int mipCount /* src: GUESS (medium) */) {
-    Struct_14118bef0_ctx* ctx = (Struct_14118bef0_ctx*)textureSet->unk68;
+    Struct_14118bef0_ctx* ctx = (Struct_14118bef0_ctx*)textureSet->context;
     if (!ctx || !ctx->unk490) {
         return false;
     }
@@ -98,36 +98,36 @@ extern "C" bool sub_14118bef0(Struct_14118bef0_a1* textureSet /* src: GUESS (med
     subres.sysMemPitch = d0->width;
     subres.sysMem = buf;
 
-    void* dev = textureSet->unk68->unk490;
+    void* dev = textureSet->context->unk490;
     int hr = (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
         dev, d0, &subres, &textureSet->unk70);
 
-    dev = textureSet->unk68->unk490;
+    dev = textureSet->context->unk490;
     hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
         dev, textureSet->unk70, nullptr, &textureSet->unk78);
 
-    dev = textureSet->unk68->unk490;
+    dev = textureSet->context->unk490;
     hr |= (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
         dev, d1, &subres, &textureSet->unkB0);
 
-    dev = textureSet->unk68->unk490;
+    dev = textureSet->context->unk490;
     hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
         dev, textureSet->unkB0, nullptr, &textureSet->unkC8);
 
-    dev = textureSet->unk68->unk490;
+    dev = textureSet->context->unk490;
     hr |= (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
         dev, d1, &subres, &textureSet->unkB8);
 
-    dev = textureSet->unk68->unk490;
+    dev = textureSet->context->unk490;
     hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
         dev, textureSet->unkB8, nullptr, &textureSet->unkD0);
 
     if (extraMode == 1) {
-        dev = textureSet->unk68->unk490;
+        dev = textureSet->context->unk490;
         hr |= (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
             dev, d0, &subres, &textureSet->unkC0);
 
-        dev = textureSet->unk68->unk490;
+        dev = textureSet->context->unk490;
         hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
             dev, textureSet->unkC0, nullptr, &textureSet->unkD8);
     }

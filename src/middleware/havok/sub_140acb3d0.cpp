@@ -33,8 +33,8 @@ struct Struct_140acb3d0_a1 {
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
     void* unk78;                        // 78
-    void* unk80;                        // 80
-    void* unk88;                        // 88
+    void* generator;                        // 80  src: GUESS (low)
+    void* bindings;                        // 88  src: GUESS (low)
     long long unk90;                    // 90
     long long unk98;                    // 98
     long long unkA0;                    // A0
@@ -102,10 +102,10 @@ extern "C" char* sub_140acb3d0(Struct_140acb3d0_a1* self /* src: GUESS (medium) 
     self->unk78 = 0;
     if (generator)
         generator->AddReference();
-    self->unk80 = generator;
+    self->generator = generator;
     if (bindings)
         bindings->AddReference();
-    self->unk88 = bindings;
+    self->bindings = bindings;
     self->unk90 = 0;
     self->unk98 = 0;
     self->unkA0 = 0;

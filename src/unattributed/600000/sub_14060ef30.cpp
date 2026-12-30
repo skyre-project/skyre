@@ -17,7 +17,7 @@ namespace {
 struct Struct_14060ef30_jobList {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* jobCursor;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14060ef30_jobList) == 0x18, "Struct_14060ef30_jobList layout");
 }
@@ -100,7 +100,7 @@ extern "C" void* sub_14060ef30(Opaque_14060ef30_reserved* reserved /* src: GUESS
         } else {
             char* argPtr = (char*)jobCursor[1];  // src: GUESS (medium) second slot of the table pair
             if (argPtr == str_JobListEnd) {
-                jobList->unk10 = jobCursor;
+                jobList->jobCursor = jobCursor;
                 break;
             }
             ((Fn4)BSJobs_JobList_AddJob)((char*)jobList, entry, nullptr, argPtr);

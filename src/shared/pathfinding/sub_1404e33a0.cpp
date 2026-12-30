@@ -22,7 +22,7 @@ namespace {
 // Struct_1404e33a0_squatterHome: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e33a0_squatterHome {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* prev;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e33a0_squatterHome) == 0x18, "Struct_1404e33a0_squatterHome layout");
 }
@@ -32,7 +32,7 @@ namespace {
 struct Struct_1404e33a0_freeSlot {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* retVal;                        // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_1404e33a0_freeSlot) == 0x18, "Struct_1404e33a0_freeSlot layout");
@@ -44,7 +44,7 @@ struct Struct_1404e33a0_probeNode {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e33a0_probeNode) == 0x18, "Struct_1404e33a0_probeNode layout");
 }
@@ -66,7 +66,7 @@ extern "C" unsigned long long sub_1404e33a0(Struct_1404e33a0* self /* src: GUESS
                 unsigned long long endNode = self->unk10;  // src: GUESS (medium)
                 homeSlot->unk00 = *key;
                 int* storedVal = (int*)(*value);  // src: GUESS (medium)
-                homeSlot->unk08 = storedVal;
+                homeSlot->retVal = storedVal;
                 homeSlot->unk10 = endNode;
                 self->unk08 = self->unk08 - 1;
                 return (unsigned long long)((unsigned long long)storedVal & 0xffffffffffffff00ULL) | 1;
@@ -77,7 +77,7 @@ extern "C" unsigned long long sub_1404e33a0(Struct_1404e33a0* self /* src: GUESS
                     probeNode->unk08 = *value;
                     return (unsigned long long)((unsigned long long)probeNode & 0xffffffffffffff00ULL) | 1;
                 }
-                probeNode = (Struct_1404e33a0_probeNode*)probeNode->unk10;
+                probeNode = (Struct_1404e33a0_probeNode*)probeNode->next;
             } while (&probeNode->unk00 != (int*)self->unk10);
             if (self->unk08 != 0) {
                 unsigned cursor = self->unk0C;  // src: GUESS (medium)
@@ -99,22 +99,22 @@ extern "C" unsigned long long sub_1404e33a0(Struct_1404e33a0* self /* src: GUESS
                         unsigned long long nextNode = homeSlot->unk10;  // src: GUESS (medium)
                         freeSlot->unk00 = *key;
                         retVal = (int*)(*value);
-                        freeSlot->unk08 = retVal;
+                        freeSlot->retVal = retVal;
                         freeSlot->unk10 = nextNode;
                         *(int**)&homeSlot->unk10 = &freeSlot->unk00;
                     } else {
                         Struct_1404e33a0_prev* prev;  // src: GUESS (medium)
-                        for (prev = (Struct_1404e33a0_prev*)squatterHome->unk10; &prev->unk00 != &homeSlot->unk00; prev = (Struct_1404e33a0_prev*)prev->unk10)
+                        for (prev = (Struct_1404e33a0_prev*)squatterHome->prev; &prev->unk00 != &homeSlot->unk00; prev = (Struct_1404e33a0_prev*)prev->unk10)
                             squatterHome = (Struct_1404e33a0_squatterHome*)&prev->unk00;
-                        unsigned long long tmp = (unsigned long long)homeSlot->unk08;  // src: GUESS (medium)
+                        unsigned long long tmp = (unsigned long long)homeSlot->retVal;  // src: GUESS (medium)
                         *(unsigned long long*)freeSlot = *(unsigned long long*)homeSlot;
-                        *(unsigned long long*)&freeSlot->unk08 = tmp;
+                        *(unsigned long long*)&freeSlot->retVal = tmp;
                         freeSlot->unk10 = homeSlot->unk10;
-                        squatterHome->unk10 = &freeSlot->unk00;
+                        squatterHome->prev = &freeSlot->unk00;
                         unsigned long long endNode = self->unk10;  // src: GUESS (medium)
                         homeSlot->unk00 = *key;
                         retVal = (int*)(*value);
-                        homeSlot->unk08 = retVal;
+                        homeSlot->retVal = retVal;
                         homeSlot->unk10 = endNode;
                     }
                     return (unsigned long long)((unsigned long long)retVal & 0xffffffffffffff00ULL) | 1;

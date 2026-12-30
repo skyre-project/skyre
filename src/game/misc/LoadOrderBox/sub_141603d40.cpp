@@ -21,7 +21,7 @@ namespace {
 // Struct_141603d40_firstEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141603d40_firstEntry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* firstEntryField;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141603d40_firstEntry) == 0x28, "Struct_141603d40_firstEntry layout");
 }
@@ -35,7 +35,7 @@ extern "C" void sub_141603d40(LoadOrderBox* self) {
     if (self->entries.size) {
         void** entryArray = (void**)(*(void**)&self->entries);  // src: GUESS (medium)
         Struct_141603d40_firstEntry* firstEntry = (Struct_141603d40_firstEntry*)*entryArray;  // src: GUESS (medium)
-        Opaque_141603d40_firstEntryField* firstEntryField = (Opaque_141603d40_firstEntryField*)firstEntry->unk20;  // src: GUESS (low)
+        Opaque_141603d40_firstEntryField* firstEntryField = (Opaque_141603d40_firstEntryField*)firstEntry->firstEntryField;  // src: GUESS (low)
         operator_delete_sized(firstEntryField, 0x34);
         unsigned index = 0;  // src: GUESS (medium)
         while (index < self->entries.size) {

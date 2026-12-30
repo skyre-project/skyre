@@ -29,7 +29,7 @@ namespace {
 // Struct_1414e3750_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e3750_ctx {
     Struct_1414e3750_unk00* unk00;      // 00
-    Struct_1414e3750_entryB* unk08;     // 08
+    Struct_1414e3750_entryB* entryB;     // 08  src: GUESS (low)
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
 };
@@ -62,7 +62,7 @@ long long BSScript__ParentTypeCheck::sub_1414e3750(char* func /* src: GUESS (med
     Struct_141492010* refHeld = 0;  // src: GUESS (medium) [retyped refHeld -> Struct_141492010: GUESS (confidence: low), read off the code]
     RefRel guard;  // src: GUESS (medium)
     guard.p = 0;
-    Struct_1414e3750_entryB* entryB = ctx->unk08;  // src: GUESS (low)
+    Struct_1414e3750_entryB* entryB = ctx->entryB;  // src: GUESS (low)
     volatile long* refCounted = (volatile long*)entryB->unk10;  // src: GUESS (low)
     if (refCounted) {
         refHeld = (Struct_141492010*)refCounted;
@@ -75,7 +75,7 @@ long long BSScript__ParentTypeCheck::sub_1414e3750(char* func /* src: GUESS (med
         int prevState = *errState;  // src: GUESS (medium)
         *errState = 0x14;
         const char* parentName = (const char*)refHeld->unk08;  // src: GUESS (medium)
-        const char* childName = *(const char**)(((char*)ctx->unk08) + 8);  // src: GUESS (medium)
+        const char* childName = *(const char**)(((char*)ctx->entryB) + 8);  // src: GUESS (medium)
         const char** funcNamePtr = (const char**)(*(const char* (**)(char*))(*(char**)func + 8))(func);  // src: GUESS (medium)
         crt_sprintf_s_18990(errorMsg, 0x400, "Error: Overridden function \"%s\" in object \"%s\" does not have the same signature as in parent object \"%s\".", *funcNamePtr, childName, parentName);
         BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->unk00->unk10, errorMsg, 2);

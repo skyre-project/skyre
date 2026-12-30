@@ -21,7 +21,7 @@ namespace {
 // Struct_140586c40_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140586c40_node {
     unsigned char _pad_0[0x8];
-    Struct_140586c40_ancestor* unk08;   // 08
+    Struct_140586c40_ancestor* ancestor;   // 08  src: GUESS (low)
     Struct_140586c40_probe* unk10;      // 10
     unsigned char _pad_18[0x28];
     Struct_140586c40_unk40* unk40;  // 40
@@ -41,7 +41,7 @@ namespace {
 // Struct_140586c40_ancestor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140586c40_ancestor {
     unsigned char _pad_0[0x8];
-    Struct_140586c40_ancestor* unk08;   // 08
+    Struct_140586c40_ancestor* next;   // 08  src: GUESS (medium)
     void* unk10;                        // 10
     unsigned char _pad_18[0x1];
     char unk19;  // 19
@@ -74,12 +74,12 @@ extern "C" void sub_140586c40(Opaque_140586c40_visitor* visitor /* src: GUESS (m
         }
         Struct_140586c40_probe* right = node->unk10;  // src: GUESS (high) right child link
         if (right->unk19) {  // right child is the nil sentinel
-            Struct_140586c40_ancestor* ancestor = node->unk08;  // src: GUESS (medium) parent link
+            Struct_140586c40_ancestor* ancestor = node->ancestor;  // src: GUESS (medium) parent link
             while (!ancestor->unk19) {
                 if ((char*)node != (char*)ancestor->unk10)
                     break;
                 node = (Struct_140586c40_node*)ancestor;
-                ancestor = ancestor->unk08;
+                ancestor = ancestor->next;
             }
             node = (Struct_140586c40_node*)ancestor;
         } else {

@@ -22,7 +22,7 @@ extern "C" __int64 NiColorKey_SaveBinary(__int64 context /* src: GUESS (medium) 
 namespace {
 // Struct_140f92580_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f92580_block {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f92580_block) == 0x10, "Struct_140f92580_block layout");
@@ -115,7 +115,7 @@ char NiStepColorKey::Insert(float value /* src: GUESS (low) */, void* records__p
     Struct_140f92580_block* block = (Struct_140f92580_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
     char* newData;  // src: GUESS (medium)
     if (block) {
-        block->unk00 = newCount;
+        block->count = newCount;
         newData = (char*)&block->unk08;
         EHVectorConstructorIterator(newData, 0x14, newCount, sub_140f92770, EmptyFunction_92780);
     } else {

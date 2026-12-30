@@ -62,7 +62,7 @@ namespace {
 // Struct_1404357a0_sub130: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404357a0_sub130 {
     unsigned char _pad_0[0x20];
-    Struct_1404357a0_ctrl* unk20;  // 20
+    Struct_1404357a0_ctrl* ctrl;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404357a0_sub130) == 0x28, "Struct_1404357a0_sub130 layout");
 }
@@ -308,7 +308,7 @@ bool BSFaceGenModel::LoadModelMesh(void* modelDB /* src: GUESS (medium) */, cons
                         char* ctrl = ctrlObj->controller;
                         Struct_1404357a0_sub130* sub130 = (Struct_1404357a0_sub130*)*(char**)&((BSGeometry*)ctrl)->skinInstance;
                         if (sub130) {
-                            *(char**)&sub130->unk20 = ctrl;
+                            *(char**)&sub130->ctrl = ctrl;
                             ctrlObj = (DataObj*)this->modelMeshData;
                         }
                         ((NiAVObject*)ctrlObj->controller)->flags |= 2u;

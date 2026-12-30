@@ -37,9 +37,9 @@ extern "C" float DAT_1420a15e8;
 namespace {
 // Struct_1408235b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408235b0_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
     float unk20;                        // 20
@@ -60,7 +60,7 @@ namespace {
 namespace {
 // Struct_140823820_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140823820_slot {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140823820_slot) == 0x8, "Struct_140823820_slot layout");
 }
@@ -134,9 +134,9 @@ void* CombatEquipment::Construct_140823250() {
 void CombatEquipment::Clear() {
     SKD_FN(1408235b0);
     Struct_1408235b0_self* self /* src: GUESS (medium) */ = (Struct_1408235b0_self*)this;
-    volatile long** entries = (volatile long**)self->unk00;  // src: GUESS (medium)
-    if (self->unk00) {
-        unsigned int count = self->unk10;  // src: GUESS (medium)
+    volatile long** entries = (volatile long**)self->entries;  // src: GUESS (medium)
+    if (self->entries) {
+        unsigned int count = self->count;  // src: GUESS (medium)
         if (count) {
             u64 remaining = count;  // src: GUESS (high)
             do {
@@ -148,7 +148,7 @@ void CombatEquipment::Clear() {
                 --remaining;
             } while (remaining);
         }
-        self->unk10 = 0;
+        self->count = 0;
     }
     self->unk18 = 0;
     self->unk20 = fCombatMaximumRange;
@@ -197,18 +197,18 @@ void CombatEquipment::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     while (i < count) {
         Struct_140823820_slot* slot = (Struct_140823820_slot*)(((void**)self->itemArray.data) + i);  // src: GUESS (medium) entry slot in the array
         CombatProjectileAimController* newRef = ReadTaggedObject_55090(apLoadGameBuffer);  // src: GUESS (medium) freshly read object pointer
-        NiRefObject* oldRef = (NiRefObject*)slot->unk00;  // src: GUESS (medium) previously held object
-        if (slot->unk00 != (void*)newRef) {
+        NiRefObject* oldRef = (NiRefObject*)slot->ref;  // src: GUESS (medium) previously held object
+        if (slot->ref != (void*)newRef) {
             // refcount lives at +8; take a reference on the new object before swapping
             if (newRef)
                 _InterlockedIncrement((volatile long*)(&newRef->_refCount));
-            slot->unk00 = newRef;
+            slot->ref = newRef;
             // drop the old reference; release through vtable slot 1 when it hits zero
             if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                 oldRef->DeleteThis();
         }
         // entry failed its validity check: remove it and shrink the count
-        if (!(*(unsigned char (**)(void*))(*(char**)slot->unk00 + 0x98))(slot->unk00)) {
+        if (!(*(unsigned char (**)(void*))(*(char**)slot->ref + 0x98))(slot->ref)) {
             NiTObjectArray_RemoveRange_2c510(self, i, 1);
             count--;
             continue;

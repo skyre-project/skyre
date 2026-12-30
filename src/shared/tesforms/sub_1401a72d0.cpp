@@ -7,7 +7,7 @@ namespace {
 // Struct_1401a72d0_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a72d0_world {
     unsigned char _pad_0[0xC701];
-    char unkC701;  // C701
+    char enabled;  // C701  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a72d0_world) == 0xC702, "Struct_1401a72d0_world layout");
 }
@@ -28,7 +28,7 @@ extern "C" long long sub_1401a72d0(Opaque_1401a72d0_unused* unused /* src: GUESS
         world = (Struct_1401a72d0_world*)*(long long*)*(char**)ExteriorCellSingleton_pInstance;  // fallback world when the cell is missing
     char enabled = disable ^ 1;  // src: GUESS (medium) negation of the disable flag
     if (world)
-        world->unkC701 = enabled;
+        world->enabled = enabled;
     bRagdollAnim_RagdollAnim = enabled;
     return (long long)world;  // src: GUESS (low)
 }

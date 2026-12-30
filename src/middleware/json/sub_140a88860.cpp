@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140a88860_a4) == 0x9, "Struct_140a88860_a4 layout");
 namespace {
 // Struct_140a88860_comments: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a88860_comments {
-    char* unk00;  // 00
+    char* strPtr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -29,7 +29,7 @@ namespace {
 struct Struct_140a88860_a1 {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long nodes;           // 20  src: GUESS (medium)
     long long unk28;                    // 28
     unsigned char _pad_30[0x40];
     void* unk70;                        // 70
@@ -38,7 +38,7 @@ struct Struct_140a88860_a1 {
     unsigned long long unk88;           // 88
     unsigned long long unk90;           // 90
     unsigned char unk98[0x10];          // 98  src: SHAPE (embedded object: address only)
-    unsigned long long unkA8;           // A8
+    unsigned long long length;           // A8  src: GUESS (low)
     unsigned char _pad_B0[0x8];
     unsigned int unkB8;                 // B8
     char unkBC;                         // BC
@@ -116,11 +116,11 @@ extern "C" bool sub_140a88860(Struct_140a88860_a1* self /* src: GUESS (medium) *
     std_string_assign_0d1b0((long long*)comments, str_Empty_19, 0);
     std_deque_Json_OurReader_ErrorInfo_Tidy(&self->unk28);
 
-    unsigned long long nodes = self->unk20;
+    unsigned long long nodes = self->nodes;
     if (nodes) {
         do {
             --nodes;
-            self->unk20 = nodes;
+            self->nodes = nodes;
         } while (nodes);
         self->unk18 = 0;
     }
@@ -150,11 +150,11 @@ extern "C" bool sub_140a88860(Struct_140a88860_a1* self /* src: GUESS (medium) *
     }
 
     if (self->unkC8) {
-        unsigned long long len = self->unkA8;
+        unsigned long long len = self->length;
         if (len) {
             char* strPtr = (char*)comments;
             if (comments->unk18 >= 0x10) {
-                strPtr = comments->unk00;
+                strPtr = comments->strPtr;
             }
             Json_Value_setComment((char*)root, strPtr, len, 2);
         }

@@ -13,7 +13,7 @@ namespace {
 // Struct_1402210a0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402210a0_container {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* entries;                        // 18  src: GUESS (low)
     unsigned short unk20;               // 20
     unsigned short unk22;               // 22
     unsigned short unk24;               // 24
@@ -34,7 +34,7 @@ extern "C" char sub_1402210a0(Struct_1402210a0_container* self /* src: GUESS (me
     unsigned count = container->unk22;  // src: GUESS (medium)
     if (!container->unk22)
         return 0;
-    void** entries = (void**)container->unk18;  // src: GUESS (medium)
+    void** entries = (void**)container->entries;  // src: GUESS (medium)
     void** cursor = entries;  // src: GUESS (medium)
     do {
         if (*(int*)*cursor == entryTag && *(long long*)((char*)*cursor + 8) == entryId)
@@ -66,7 +66,7 @@ extern "C" char sub_1402210a0(Struct_1402210a0_container* self /* src: GUESS (me
         unsigned short writeIdx = 0;  // src: GUESS (medium)
         if (oldCount) {
             do {
-                void** arr = (void**)container->unk18;  // src: GUESS (medium)
+                void** arr = (void**)container->entries;  // src: GUESS (medium)
                 Opaque_1402210a0_entry* entry = (Opaque_1402210a0_entry*)arr[readIdx];  // src: GUESS (medium)
                 if (entry) {
                     if (arr[writeIdx] != entry)
@@ -77,22 +77,22 @@ extern "C" char sub_1402210a0(Struct_1402210a0_container* self /* src: GUESS (me
             } while (readIdx < container->unk22);
         }
     }
-    void** oldEntries = (void**)container->unk18;  // src: GUESS (medium)
+    void** oldEntries = (void**)container->entries;  // src: GUESS (medium)
     container->unk22 = liveCount;
     container->unk20 = liveCount;
     if (!liveCount) {
-        container->unk18 = 0;
+        container->entries = 0;
         crt_NiFree((char*)oldEntries);
         return 1;
     }
-    container->unk18 = reinterpret_cast<void* (*)(long long)>(crt_NiMalloc)(8LL * liveCount);
+    container->entries = reinterpret_cast<void* (*)(long long)>(crt_NiMalloc)(8LL * liveCount);
     if (!container->unk22) {
         crt_NiFree((char*)oldEntries);
         return 1;
     }
     do {
         u64 idx = moved++;  // src: GUESS (medium)
-        void** dst = (void**)container->unk18;  // src: GUESS (medium)
+        void** dst = (void**)container->entries;  // src: GUESS (medium)
         dst[idx] = oldEntries[idx];
     } while (moved < container->unk22);
     crt_NiFree((char*)oldEntries);

@@ -34,7 +34,7 @@ namespace {
 // Struct_140c5f3b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5f3b0_a2 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* internedName;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5f3b0_a2) == 0x10, "Struct_140c5f3b0_a2 layout");
 }
@@ -62,6 +62,6 @@ extern "C" void** sub_140c5f3b0(hkDataObjectDict* self /* src: GUESS (medium) */
         internedName = 0;
     }
     out->unk00 = self;
-    out->unk08 = internedName;
+    out->internedName = internedName;
     return (void**)out;
 }

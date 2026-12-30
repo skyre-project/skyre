@@ -66,10 +66,10 @@ struct Struct_1411ecc00_src {
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     char* unk18;                        // 18
-    char* unk20;                        // 20
-    unsigned char unk28;                // 28
+    char* verts;                        // 20  src: GUESS (low)
+    unsigned char indexCount;                // 28  src: GUESS (low)
     unsigned char _pad_29[0x1];
-    unsigned char unk2A;  // 2A
+    unsigned char vertCount;  // 2A  src: GUESS (low)
     unsigned char _pad_2B[0x5];
 };
 static_assert(sizeof(Struct_1411ecc00_src) == 0x30, "Struct_1411ecc00_src layout");
@@ -124,8 +124,8 @@ struct Struct_1411ece40_dst {
     unsigned int unk14;                 // 14
     void* unk18;                        // 18
     void* unk20;                        // 20
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
+    unsigned short numTriangles;               // 28  src: GUESS (medium)
+    unsigned short numVertices;               // 2A  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411ece40_dst) == 0x30, "Struct_1411ece40_dst layout");
@@ -200,10 +200,10 @@ void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
     *(unsigned int*)&dst->max.x = src->unk0C;
     *(unsigned int*)&dst->max.y = src->unk10;
     *(unsigned int*)&dst->max.z = src->unk14;
-    unsigned char indexCount = src->unk28;  // src: GUESS (medium)
+    unsigned char indexCount = src->indexCount;  // src: GUESS (medium)
     void* retVal = (void*)(unsigned long long)indexCount;  // src: GUESS (low)
     dst->numTriangles = indexCount;
-    if (*(unsigned short*)&src->unk28) {
+    if (*(unsigned short*)&src->indexCount) {
         unsigned long long indexBytes = mul3sat(indexCount);  // src: GUESS (low)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -221,9 +221,9 @@ void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
             ((Struct_1411ecc00_unk18*)((char*)dst->triangles + dstOff))->unk02 = (unsigned char)(unsigned long long)retVal;
         }
     }
-    unsigned char vertCount = src->unk2A;  // src: GUESS (medium)
+    unsigned char vertCount = src->vertCount;  // src: GUESS (medium)
     dst->numVertices = vertCount;
-    if (*(unsigned short*)&src->unk2A) {
+    if (*(unsigned short*)&src->vertCount) {
         unsigned long long vertBytes = mul3sat(vertCount);  // src: GUESS (low)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -243,7 +243,7 @@ void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
             scaleZ = 250.0f / extentZ;
         if (dst->numVertices) {
             do {
-                char* srcVerts = src->unk20;  // src: GUESS (medium)
+                char* srcVerts = src->verts;  // src: GUESS (medium)
                 unsigned long long vi = vertIdx++;  // src: GUESS (low)
                 Struct_1411ecc00_out* out = (Struct_1411ecc00_out*)((Struct_1411ecc00_unk20_el*)dst->vertices)[vi].unk00;  // src: GUESS (medium)
                 out->unk00 = (unsigned char)(int)((((Struct_1411ecc00_srcVerts_el*)srcVerts)[vi].unk00 - dst->boundingBoxMin.x) * scaleX);
@@ -269,7 +269,7 @@ unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__
     arBounds->unk0C = *(unsigned int*)&src->unk0C;
     arBounds->unk10 = *(unsigned int*)&src->unk10;
     arBounds->unk14 = *(unsigned int*)&src->unk14;
-    arBounds->unk28 = src->numTriangles;
+    arBounds->numTriangles = src->numTriangles;
     unsigned char count16 = src->numTriangles;  // src: GUESS (medium) -- element count, 6 bytes each
     if (count16) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -292,7 +292,7 @@ unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__
                 ((unsigned char*)(src->triangles))[srcOff + 2];
         }
     }
-    arBounds->unk2A = src->numVertices;
+    arBounds->numVertices = src->numVertices;
     unsigned long long ret = src->numVertices;  // src: GUESS (medium) -- return value
     if ((unsigned char)ret) {
         if (MemoryManager_Instance_uiinitFence != 2) {

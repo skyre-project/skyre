@@ -65,7 +65,7 @@ struct Struct_1408bc3c0_c20 {
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actor;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bc3c0_c20) == 0xD8, "Struct_1408bc3c0_c20 layout");
 }
@@ -189,7 +189,7 @@ extern "C" void sub_1408bc3c0(SelfObj* self /* src: GUESS (high) */) {
         Actor* actor = nullptr;  // src: GUESS (medium) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
         unsigned int handle = 0;  // src: GUESS (medium)
         if (targetCtx->unkC8 != 0) {
-            actor = (Actor*)targetCtx->unkD0;
+            actor = (Actor*)targetCtx->actor;
         } else {
             handle = targetCtx->unk28;
         }

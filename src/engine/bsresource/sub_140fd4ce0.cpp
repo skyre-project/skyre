@@ -11,7 +11,7 @@ namespace {
 // Struct_140fd4ce0_last: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd4ce0_last {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int seen;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd4ce0_last) == 0x14, "Struct_140fd4ce0_last layout");
 }
@@ -21,7 +21,7 @@ namespace {
 struct Struct_140fd4ce0_cur {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int seen;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fd4ce0_cur) == 0x18, "Struct_140fd4ce0_cur layout");
@@ -43,24 +43,24 @@ extern "C" unsigned sub_140fd4ce0(BSResourceLoaderContext* owner /* src: GUESS (
         Struct_140fd4ce0_cur* cur = (Struct_140fd4ce0_cur*)holder->unk20;  // src: GUESS (medium) (node field of holder)
         node = (char*)cur;
         if (cur) {
-            long seen = cur->unk10;  // src: GUESS (medium) (refcount word)
+            long seen = cur->seen;  // src: GUESS (medium) (refcount word)
             long prev;  // src: GUESS (medium) (refcount before CAS)
             do {
                 prev = seen;
-                seen = _InterlockedCompareExchange((volatile long*)&cur->unk10, seen + 0x1000, seen);
+                seen = _InterlockedCompareExchange((volatile long*)&cur->seen, seen + 0x1000, seen);
             } while (seen != prev);
             cur = (Struct_140fd4ce0_cur*)node;
         }
         BSResourceRefPtr_CompareExchange(holder, &node, &acquired);
         cur = (Struct_140fd4ce0_cur*)node;
         if (cur) {
-            long seen = cur->unk10;  // src: GUESS (medium) (refcount word)
+            long seen = cur->seen;  // src: GUESS (medium) (refcount word)
             long prev;  // src: GUESS (medium) (refcount before CAS)
             long next;  // src: GUESS (medium) (refcount after decrement)
             do {
                 prev = seen;
                 next = seen - 0x1000;
-                seen = _InterlockedCompareExchange((volatile long*)&cur->unk10, seen - 0x1000, seen);
+                seen = _InterlockedCompareExchange((volatile long*)&cur->seen, seen - 0x1000, seen);
             } while (seen != prev);
             if (((unsigned)next & 0xFFFFF000u) == 0)
                 ((PolymorphicObject*)cur)->DeletingDtor(1);
@@ -77,13 +77,13 @@ extern "C" unsigned sub_140fd4ce0(BSResourceLoaderContext* owner /* src: GUESS (
         last = (Struct_140fd4ce0_last*)acquired;
     }
     if (last) {
-        long seen = last->unk10;  // src: GUESS (medium) (refcount word)
+        long seen = last->seen;  // src: GUESS (medium) (refcount word)
         long prev;  // src: GUESS (medium) (refcount before CAS)
         long next;  // src: GUESS (medium) (refcount after decrement)
         do {
             prev = seen;
             next = seen - 0x1000;
-            seen = _InterlockedCompareExchange((volatile long*)&last->unk10, seen - 0x1000, seen);
+            seen = _InterlockedCompareExchange((volatile long*)&last->seen, seen - 0x1000, seen);
         } while (seen != prev);
         if (((unsigned)next & 0xFFFFF000u) == 0)
             ((PolymorphicObject*)last)->DeletingDtor(1);

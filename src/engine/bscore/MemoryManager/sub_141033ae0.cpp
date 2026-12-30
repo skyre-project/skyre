@@ -9,7 +9,7 @@ namespace {
 // Struct_141033ae0_img: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141033ae0_img {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long rowPitch;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* unk28;  // 28
 };
@@ -59,11 +59,11 @@ extern "C" int sub_141033ae0(const ImageEntry* entries /* src: GUESS (medium) */
         size_t srcRowPitch = entries[i].rowPitch;  // src: GUESS (medium)
         for (size_t y = 0; y < height; ++y) {  // src: GUESS (high)
             // img+0x18 holds the destination row pitch
-            size_t dstRowPitch = img->unk18;  // src: GUESS (medium)
+            size_t dstRowPitch = img->rowPitch;  // src: GUESS (medium)
             size_t copyBytes = srcRowPitch < dstRowPitch ? srcRowPitch : dstRowPitch;  // src: GUESS (medium)
             crt_memcpy_s_33d30(dst, dstRowPitch, src, copyBytes);  // memcpy_s row copy
             src += srcRowPitch;
-            dst += (size_t)img->unk18;
+            dst += (size_t)img->rowPitch;
         }
     }
 

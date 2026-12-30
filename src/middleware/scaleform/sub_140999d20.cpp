@@ -29,7 +29,7 @@ namespace {
 // Struct_140999d20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140999d20_a1 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int flags;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char* unk10;  // 10
 };
@@ -142,7 +142,7 @@ __forceinline char* get_entry_str(ItemEntry* e) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140999d20(Struct_140999d20_a1* descriptionHost /* src: GUESS (low) */, ItemArray* itemArray /* src: GUESS (low) */, unsigned int itemIndex /* src: GUESS (low) */, void* movieView /* src: GUESS (medium) */) {
-    unsigned int flags = descriptionHost->unk08;
+    unsigned int flags = descriptionHost->flags;
     if (((flags & 0x8F) - 6) > 2 || !movieView)
         return;
 
@@ -241,6 +241,6 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* descriptionHost /* src: GUESS
         }
     }
 
-    char resolve = ((descriptionHost->unk08 & 0x8F) == 8);
+    char resolve = ((descriptionHost->flags & 0x8F) == 8);
     GFxValue_ObjectInterface_Invoke((void**)descriptionHost->unk00, descriptionHost->unk10, 0, "SetDescription", (char*)vals, 2, resolve);
 }

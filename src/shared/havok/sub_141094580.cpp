@@ -13,8 +13,8 @@ namespace {
 // Struct_141094580_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141094580_arr {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int count;                          // 08  src: GUESS (low)
+    int allocFlags;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141094580_arr) == 0x10, "Struct_141094580_arr layout");
 }
@@ -44,14 +44,14 @@ extern "C" unsigned int sub_141094580(NiStream* self, Struct_141094580_arr* arr 
     int readSize = 4;  // src: GUESS (medium)
     NiBinaryStream* obj = self->iStr;  // src: GUESS (medium)
     *(int*)&obj->_absoluteCurrentPos += ((StreamFn)obj->_readFn)(obj, &count, 4, &readSize, 1);
-    arr->unk08 = 0;
-    int allocFlags = arr->unk0C;  // src: GUESS (medium)
+    arr->count = 0;
+    int allocFlags = arr->allocFlags;  // src: GUESS (medium)
     if (allocFlags >= 0) {
         ((void (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
             hkContainerHeapAllocator_s_alloc, arr->unk00, ((unsigned int)allocFlags & 0x3fffffffu) << 4);
     }
     arr->unk00 = 0;
-    arr->unk0C = 0x80000000u;
+    arr->allocFlags = 0x80000000u;
     int countBefore = count;  // src: GUESS (medium)
     int n = count;  // src: GUESS (medium)
     if (n > 0) {
@@ -60,7 +60,7 @@ extern "C" unsigned int sub_141094580(NiStream* self, Struct_141094580_arr* arr 
         hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, arr, clamped, 0x10);
         n = count;
     }
-    arr->unk08 = countBefore;
+    arr->count = countBefore;
     unsigned int totalBytes = 0x10u * (unsigned int)n;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (medium)
     if (n) {

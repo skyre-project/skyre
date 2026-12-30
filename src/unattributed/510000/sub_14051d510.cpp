@@ -4,7 +4,7 @@
 namespace {
 // Struct_14051d510_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051d510_slot {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051d510_slot) == 0x8, "Struct_14051d510_slot layout");
 }
@@ -17,12 +17,12 @@ extern "C" void BGSTerrainVisibilityData_dtor(void* pp);  // 14051cf40
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_14051d510(Struct_14051d510_slot* slot /* src: GUESS (medium) */) {
-    Opaque_14051d510_buf* buf = (Opaque_14051d510_buf*)slot->unk00;  // src: GUESS (medium)
+    Opaque_14051d510_buf* buf = (Opaque_14051d510_buf*)slot->buffer;  // src: GUESS (medium)
     if (buf) {
         BGSTerrainVisibilityData_dtor(buf);
         operator_delete_sized(buf, 8u);
-        slot->unk00 = 0;
+        slot->buffer = 0;
     } else {
-        slot->unk00 = 0;
+        slot->buffer = 0;
     }
 }

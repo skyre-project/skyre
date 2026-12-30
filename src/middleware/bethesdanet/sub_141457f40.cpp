@@ -9,7 +9,7 @@ struct Struct_141457f40_src_off {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;  // 08
     unsigned char _pad_10[0x20];
-    void* unk30;  // 30
+    void* poly;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x18];
 };
 static_assert(sizeof(Struct_141457f40_src_off) == 0x50, "Struct_141457f40_src_off layout");
@@ -51,7 +51,7 @@ extern "C" uint64_t* sub_141457f40(uintptr_t a1, uintptr_t last /* src: GUESS (m
             }
             FixedString_Append_ae090(dst, str_ptr, src_off->unk08);
 
-            void* poly = src_off->unk30;
+            void* poly = src_off->poly;
             ScopedClone temp;
             ScopedClone* cloned = (*(ScopedClone * (**)(void*, ScopedClone*))(*(uintptr_t*)poly + 0x10))(poly, &temp);
 

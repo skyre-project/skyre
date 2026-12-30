@@ -45,11 +45,11 @@ namespace {
 // Struct_140824480_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140824480_obj {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleBits;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* list;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140824480_obj) == 0xD8, "Struct_140824480_obj layout");
 }
@@ -101,11 +101,11 @@ namespace {
 // Struct_140824bb0_controller: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140824bb0_controller {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int actorHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actor;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140824bb0_controller) == 0xD8, "Struct_140824bb0_controller layout");
 }
@@ -220,7 +220,7 @@ namespace {
 // Struct_140826ba0_Pairs_weapon: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140826ba0_Pairs_weapon {
     unsigned char _pad_0[0x19D];
-    unsigned char unk19D;  // 19D
+    unsigned char anim;  // 19D  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140826ba0_Pairs_weapon) == 0x19E, "Struct_140826ba0_Pairs_weapon layout");
 }
@@ -311,7 +311,7 @@ __forceinline void Append(char* arr, char* form) {  // BSTArray<TESForm*> {data 
 }
 __forceinline bool Pairs(Struct_140826ba0_Pairs_weapon* weapon, char* ammoArg) {
     TESAmmo* ammo = (TESAmmo*)ammoArg;
-    unsigned char anim = weapon->unk19D;
+    unsigned char anim = weapon->anim;
     return ((anim - 7) & 0xfd) == 0 && ammo->formType == 0x2a &&
            (unsigned)(((ammo->data_110.flags >> 2) & 1) ^ 1) == (unsigned)(anim == 9);
 }
@@ -427,10 +427,10 @@ bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInv
     unsigned handleBits;  // src: GUESS (low) handle bits for BSPointerHandle::get
     Actor* list;  // src: GUESS (low) entry container pointer
     if (obj->unkC8) {
-        list = (Actor*)obj->unkD0;
+        list = (Actor*)obj->list;
         handleBits = 0;
     } else {
-        handleBits = obj->unk28;
+        handleBits = obj->handleBits;
         list = 0;
     }
     Actor* resolved = 0;  // src: GUESS (low) out value of handle lookup
@@ -564,10 +564,10 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(int listKind /
     unsigned actorHandle;  // src: GUESS (medium)
     char* actor;  // src: GUESS (medium)
     if (controller->unkC8) {
-        actor = (char*)controller->unkD0;
+        actor = (char*)controller->actor;
         actorHandle = 0;
     } else {
-        actorHandle = controller->unk28;
+        actorHandle = controller->actorHandle;
         actor = 0;
     }
     Struct_140824bb0_actorRef* actorRef = 0;  // src: GUESS (medium)

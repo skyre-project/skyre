@@ -17,7 +17,7 @@ struct Struct_1405f9920_mem {
     void* unk18;                        // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int requestKind;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     int unk30;                          // 30
     int unk34;                          // 34
@@ -38,7 +38,7 @@ struct Struct_1405f9920_request {
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
+    void* defaultStr;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f9920_request) == 0x28, "Struct_1405f9920_request layout");
 }
@@ -105,7 +105,7 @@ extern "C" void sub_1405f9920(Struct_1405f9920_self* self /* src: GUESS (medium)
         mem->unk18 = 0;
         mem->unk20 = 0;
         BSString_Set_0d710(&mem->unk18, str, 0);
-        mem->unk28 = requestKind;
+        mem->requestKind = requestKind;
         mem->unk38 = 0;
         mem->unk40 = 0;
         BSPlatform_BSUserContentCollection_ctor((char*)&mem->unk48, (char*)src);
@@ -117,8 +117,8 @@ extern "C" void sub_1405f9920(Struct_1405f9920_self* self /* src: GUESS (medium)
     int* ref = &obj->unk10;  // src: GUESS (low)
     obj->unk30 = request->unk18;
     obj->unk34 = request->unk1C;
-    if (request->unk20)
-        defaultStr = (char*)request->unk20;
+    if (request->defaultStr)
+        defaultStr = (char*)request->defaultStr;
     BSString_Set_0d710(&obj->unk38, defaultStr, 0);
     Pair pair;  // src: GUESS (low)
     pair.a = 0;

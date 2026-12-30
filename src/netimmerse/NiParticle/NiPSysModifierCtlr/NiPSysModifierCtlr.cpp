@@ -26,7 +26,7 @@ namespace {
 // Struct_140fa0d30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa0d30_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa0d30_node) == 0x10, "Struct_140fa0d30_node layout");
 }
@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140fa0b70_ownerCtlr) == 0x60, "Struct_140fa0b70_owne
 namespace {
 // Struct_140fa0d30_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa0d30_cur {
-    Struct_140fa0d30_cur* unk00;  // 00
+    Struct_140fa0d30_cur* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140fa0d30_entry* unk10;  // 10
 };
@@ -71,7 +71,7 @@ namespace {
 struct Struct_140fa0b70_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa0b70_node) == 0x18, "Struct_140fa0b70_node layout");
 }
@@ -184,9 +184,9 @@ long long NiPSysModifierCtlr::ProcessClone(void* table /* src: GUESS (medium) */
     if (bucketBase) {
         result = 3LL * (bucketHash & (unsigned)(self->cloneMap.capacity - 1));
         Struct_140fa0b70_node* node = &((Struct_140fa0b70_node*)bucketBase)[(bucketHash & (unsigned)(self->cloneMap.capacity - 1))];  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140fa0b70_node*)node->unk10;
+                node = (Struct_140fa0b70_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)self->cloneMap.sentinel)
                     goto LABEL_7;
             }
@@ -202,9 +202,9 @@ LABEL_7:
         if (bucketBase2) {
             result = 3LL * (bucketHash & (unsigned)(self->cloneMap.capacity - 1));
             Struct_140fa0b70_node* node2 = &((Struct_140fa0b70_node*)bucketBase2)[(bucketHash & (unsigned)(self->cloneMap.capacity - 1))];  // src: GUESS (medium)
-            if (node2->unk10) {
+            if (node2->next) {
                 while (node2->unk00 != modifier) {
-                    node2 = (Struct_140fa0b70_node*)node2->unk10;
+                    node2 = (Struct_140fa0b70_node*)node2->next;
                     if ((unsigned long long*)node2 == (unsigned long long*)self->cloneMap.sentinel)
                         goto LABEL_15;
                 }
@@ -261,7 +261,7 @@ char NiPSysModifierCtlr::InterpTargetIsCorrectType(char* list /* src: GUESS (low
     if (!node)
         return 0;
     while ((char*)node != NiParticleSystem_ms_RTTI) {
-        node = (Struct_140fa0d30_node*)node->unk08;
+        node = (Struct_140fa0d30_node*)node->next;
         if (!node)
             return 0;
     }
@@ -274,7 +274,7 @@ char NiPSysModifierCtlr::InterpTargetIsCorrectType(char* list /* src: GUESS (low
         return 0;
     for (;;) {
         entry = cur->unk10;
-        cur = cur->unk00;
+        cur = cur->next;
         if (entry) {
             if ((char*)entry->unk10 == (char*)(*(void**)&this->modifierName))
                 return 1;

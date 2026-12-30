@@ -19,7 +19,7 @@ struct Struct_1401b3cf0_newRef;
 namespace {
 // Struct_1401b3cf0_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b3cf0_slotPtr {
-    Struct_1401b3cf0_newRef* unk00;  // 00
+    Struct_1401b3cf0_newRef* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b3cf0_slotPtr) == 0x8, "Struct_1401b3cf0_slotPtr layout");
 }
@@ -30,8 +30,8 @@ struct Struct_1401b3cf0_search {
     float unk00;                        // 00
     float unk04;                        // 04
     float unk08;                        // 08
-    float unk0C;                        // 0C
-    void* unk10;                        // 10
+    float distSq;                        // 0C  src: GUESS (low)
+    void* slotPtr;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401b3cf0_search) == 0x18, "Struct_1401b3cf0_search layout");
 }
@@ -56,16 +56,16 @@ extern "C" int sub_1401b3cf0(Struct_1401b3cf0_search* search /* src: GUESS (low)
     float distSq = dz * dz;  // src: GUESS (medium) (squared distance accumulator)
     distSq = distSq + dy * dy;
     distSq = distSq + dx * dx;
-    if (distSq < search->unk0C) {
-        Struct_1401b3cf0_slotPtr* slotPtr = (Struct_1401b3cf0_slotPtr*)search->unk10;  // src: GUESS (medium) (ref slot in search struct)
-        search->unk0C = distSq;
+    if (distSq < search->distSq) {
+        Struct_1401b3cf0_slotPtr* slotPtr = (Struct_1401b3cf0_slotPtr*)search->slotPtr;  // src: GUESS (medium) (ref slot in search struct)
+        search->distSq = distSq;
         char* newRef = (char*)*candidateOut;  // src: GUESS (medium) (new refcounted object)
-        Struct_1401b3cf0_oldRef* oldRef = (Struct_1401b3cf0_oldRef*)slotPtr->unk00;  // src: GUESS (medium) (previously held object)
+        Struct_1401b3cf0_oldRef* oldRef = (Struct_1401b3cf0_oldRef*)slotPtr->ref;  // src: GUESS (medium) (previously held object)
         // Take a reference on the new object before dropping the old one.
         if ((char*)oldRef != newRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)(newRef + 0x28));
-            *(char**)&slotPtr->unk00 = newRef;
+            *(char**)&slotPtr->ref = newRef;
             if (oldRef) {
                 volatile long* refCount = (volatile long*)&oldRef->unk28;  // src: GUESS (medium) (refcount field)
                 // Low 10 bits masked off: the object is destroyed when the count reaches zero.

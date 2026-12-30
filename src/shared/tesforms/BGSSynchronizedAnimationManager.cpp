@@ -113,7 +113,7 @@ namespace {
 struct Struct_1405504b0_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405504b0_list) == 0x18, "Struct_1405504b0_list layout");
@@ -521,11 +521,11 @@ void* BGSSynchronizedAnimationManager::RemoveScenesContainingReference(int* keyP
     LockGuard_1405504b0 guard{lock};  // src: GUESS (high) RAII unlock on every return path
     BSReadWriteLock_LockForWrite(lock);
     void** it = nullptr;  // src: GUESS (medium) iterator over the array
-    if (list->unk10)
+    if (list->count)
         it = (void**)list->unk00;
     Opaque_1405504b0_end* end;  // src: GUESS (medium) one past the last element
     for (;;) {
-        unsigned count = list->unk10;  // src: GUESS (medium) element count
+        unsigned count = list->count;  // src: GUESS (medium) element count
         char* data = (char*)list->unk00;  // src: GUESS (medium) array base
         end = (Opaque_1405504b0_end*)(count ? (void*)&((Struct_1405504b0_data_el*)data)[count] : nullptr);
         if (it == (void**)end)

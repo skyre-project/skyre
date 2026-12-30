@@ -45,7 +45,7 @@ struct Struct_140a29f30_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x20];
     long long _retType;                    // 28
-    char* unk30;                        // 30
+    char* paramInfo;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a29f30_self) == 0x38, "Struct_140a29f30_self layout");
 }
@@ -142,21 +142,21 @@ NativeFunction5* NativeFunction5::Construct_140a29f30(long long name /* src: GUE
     *tlsTag = 0x14;
     s64* argList = paramArgs;  // src: GUESS (low)
     self->_retType = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&paramArgs, (BSScript__IVirtualMachine*)*paramArgs);
-    Struct_140a29f30_paramInfo* paramInfo = (Struct_140a29f30_paramInfo*)self->unk30;  // src: GUESS (low)
+    Struct_140a29f30_paramInfo* paramInfo = (Struct_140a29f30_paramInfo*)self->paramInfo;  // src: GUESS (low)
     paramInfo->unk08 = *BSScript_TypeTraits_TESForm_QTypeInfo(&paramArgs, (BSScript__IVirtualMachine*)(*argList));
     // four param-type slots, each set to 4
     unsigned long long t = 0;  // src: GUESS (low)
     *(unsigned*)&t = 4;
-    ((Struct_140a29f30_unk30*)self->unk30)->unk18 = t;
+    ((Struct_140a29f30_unk30*)self->paramInfo)->unk18 = t;
     t = 0;
     *(unsigned*)&t = 4;
-    ((Struct_140a29f30_unk30*)self->unk30)->unk28 = t;
+    ((Struct_140a29f30_unk30*)self->paramInfo)->unk28 = t;
     t = 0;
     *(unsigned*)&t = 4;
-    ((Struct_140a29f30_unk30*)self->unk30)->unk38 = t;
+    ((Struct_140a29f30_unk30*)self->paramInfo)->unk38 = t;
     t = 0;
     *(unsigned*)&t = 4;
-    ((Struct_140a29f30_unk30*)self->unk30)->unk48 = t;
+    ((Struct_140a29f30_unk30*)self->paramInfo)->unk48 = t;
     *tlsTag = savedTlsTag;
     return this;  // src: GUESS (low)
 }

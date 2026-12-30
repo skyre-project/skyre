@@ -22,7 +22,7 @@ struct Struct_1412755e0_a2 {
     char* unk1478;                      // 1478
     char* unk1480;                      // 1480
     unsigned char _pad_1488[0x8];
-    long long unk1490;                  // 1490
+    long long count;                  // 1490  src: GUESS (low)
     unsigned char unk1498[0x8];         // 1498  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1412755e0_a2) == 0x14A0, "Struct_1412755e0_a2 layout");
@@ -138,7 +138,7 @@ extern "C" void sub_1412755e0(Struct_1412755e0_a1* self /* src: GUESS (medium) *
         }
     }
 
-    int64_t count = source->unk1490;
+    int64_t count = source->count;
     char* cur = source->unk1478;
     if (cur == source->unk1480) {
         cur = (char*)&source->unk1498;

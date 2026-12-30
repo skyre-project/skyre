@@ -72,9 +72,9 @@ namespace {
 // Struct_140b2cea0_otherData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2cea0_otherData {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* otherEventInfos;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    char* unk20;  // 20
+    char* otherVarInfos;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b2cea0_otherData) == 0x28, "Struct_140b2cea0_otherData layout");
 }
@@ -215,7 +215,7 @@ extern "C" void sub_140b2cea0(
 
                     Struct_140b2cea0_otherData* otherData = (Struct_140b2cea0_otherData*)(*(char**)&other->data);
                     char* selfData = ((char*)self->data);
-                    char* otherEventInfos = otherData->unk10;
+                    char* otherEventInfos = otherData->otherEventInfos;
                     ArrDataImpl* selfEventInfos = (ArrDataImpl*)&((hkbBehaviorGraphData*)selfData)->attributeDefaults.data;
                     if (selfEventInfos->size == (selfEventInfos->capAndFlags & 0x3FFFFFFF))
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)selfEventInfos, 4);
@@ -276,7 +276,7 @@ extern "C" void sub_140b2cea0(
 
                     Struct_140b2cea0_otherData* otherData = (Struct_140b2cea0_otherData*)(*(char**)&other->data);
                     char* selfData = ((char*)self->data);
-                    char* otherVarInfos = otherData->unk20;
+                    char* otherVarInfos = otherData->otherVarInfos;
                     ArrDataImpl* selfVarInfos = (ArrDataImpl*)&((hkbBehaviorGraphData*)selfData)->variableInfos.data;
                     if (selfVarInfos->size == (selfVarInfos->capAndFlags & 0x3FFFFFFF))
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)selfVarInfos, 6);

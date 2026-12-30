@@ -10,7 +10,7 @@ namespace {
 // Struct_14051da40_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14051da40_mgr_2 {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int slotIndex;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051da40_mgr_2) == 0xC4, "Struct_14051da40_mgr_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14051da40_job: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051da40_job {
     unsigned char _pad_0[0x18];
-    Struct_14051da40_job* unk18;  // 18
+    Struct_14051da40_job* pNext;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051da40_job) == 0x20, "Struct_14051da40_job layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14051da40_jobCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14051da40_jobCtx {
     void* unk00;                        // 00
-    Struct_14051da40_sub* unk08;        // 08
+    Struct_14051da40_sub* pSub;        // 08  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -94,9 +94,9 @@ extern "C" void sub_14051da40(Struct_14051da40_slot* mgr /* src: GUESS (medium) 
     unsigned int nextIdx;
     // several threads claim ring slots: CAS the index at +0xC0 forward (masked to 8 slots)
     do {
-        slotIdx = pool->unkC0;
+        slotIdx = pool->slotIndex;
         nextIdx = (slotIdx + 1) & 7;
-    } while (static_cast<unsigned int>(_InterlockedCompareExchange(reinterpret_cast<volatile long*>(&pool->unkC0),
+    } while (static_cast<unsigned int>(_InterlockedCompareExchange(reinterpret_cast<volatile long*>(&pool->slotIndex),
                                                                    static_cast<long>(nextIdx),
                                                                    static_cast<long>(slotIdx))) != slotIdx);
 
@@ -113,10 +113,10 @@ extern "C" void sub_14051da40(Struct_14051da40_slot* mgr /* src: GUESS (medium) 
         MergeSortLinkedList_1d8d0(slot, &pList, sortOrder);
         Struct_14051da40_job* pNode = pList;
         while (pNode) {
-            Struct_14051da40_job* pNext = pNode->unk18;
-            pNode->unk18 = nullptr;
+            Struct_14051da40_job* pNext = pNode->pNext;
+            pNode->pNext = nullptr;
             sub_14051fc10(ctx->unk00, pNode);
-            Struct_14051da40_sub* pSub = ctx->unk08;
+            Struct_14051da40_sub* pSub = ctx->pSub;
             if (pSub)
                 pSub->VFunc1();
             ++ctx->unk10;

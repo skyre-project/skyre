@@ -28,11 +28,11 @@ namespace {
 // Struct_140faa820_current: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140faa820_current {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
     unsigned char _pad_20[0x4];
-    unsigned char unk24;  // 24
+    unsigned char stride;  // 24  src: GUESS (low)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_140faa820_current) == 0x28, "Struct_140faa820_current layout");
@@ -95,8 +95,8 @@ __int64 NiPSysColorModifier::SetColorData(volatile long* newRef /* src: GUESS (m
     *(s64*)&this->loKeyTime = 0;  // src: GUESS (confidence: medium) (read off the code: member s64)
     Struct_140faa820_current* current = (Struct_140faa820_current*)*(__int64*)&this->colorData;  // src: GUESS (high)
     if (current) {
-        int count = current->unk10;  // src: GUESS (medium)
-        unsigned char stride = current->unk24;  // src: GUESS (low)
+        int count = current->count;  // src: GUESS (medium)
+        unsigned char stride = current->stride;  // src: GUESS (low)
         unsigned int* data = (unsigned int*)current->unk18;  // src: GUESS (low)
         if (count) {
             *(unsigned int*)&this->loKeyTime = *data;

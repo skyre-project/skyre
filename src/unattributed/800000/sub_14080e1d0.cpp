@@ -11,7 +11,7 @@ struct Struct_14080e1d0_self {
     unsigned char _pad_10[0x18];
     unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
-    int unk80;                          // 80
+    int state;                          // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_14080e1d0_self) == 0x88, "Struct_14080e1d0_self layout");
@@ -21,11 +21,11 @@ extern "C" bool AnimationSystemUtils_GetEventTimeFromClipData(MovementWeightedPo
 
 extern "C" char sub_14080e1d0(Struct_14080e1d0_self* self /* src: GUESS (medium) */, void* input /* src: GUESS (low) */, float* output /* src: GUESS (low) */) {
     // state is cached at +0x80; 0 means not yet computed
-    int state = self->unk80;  // src: GUESS (medium)
+    int state = self->state;  // src: GUESS (medium)
     if (!state) {
         // sub_1405477a0 is MovementControllerNPC::DispatchToCurrentTarget (comment only)
         state = 2 - ((unsigned char)AnimationSystemUtils_GetClipInfoFromEvent_477a0((Actor*)self->unk08, &self->unk28, &self->unk60) != 0);
-        self->unk80 = state;
+        self->state = state;
     }
     if (state == 2)
         return 0;

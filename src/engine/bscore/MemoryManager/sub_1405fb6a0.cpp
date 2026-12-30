@@ -33,7 +33,7 @@ namespace {
 struct Struct_1405fb6a0_list {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405fb6a0_list) == 0x18, "Struct_1405fb6a0_list layout");
@@ -43,7 +43,7 @@ namespace {
 // Struct_1405fb6a0_outPair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fb6a0_outPair {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* refCountObj;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fb6a0_outPair) == 0x10, "Struct_1405fb6a0_outPair layout");
 }
@@ -123,9 +123,9 @@ extern "C" void* sub_1405fb6a0(Struct_1405fb6a0_outPair* outPair /* src: GUESS (
         void* functorA[2];  // src: GUESS (low)
         functorA[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functorA[1] = innerVec;
-        BSTArrayBase_InitialReserve(&innerVec->unk10, functorA, list->unk10, 0x40);
+        BSTArrayBase_InitialReserve(&innerVec->unk10, functorA, list->count, 0x40);
         functorA[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        unsigned count = list->unk10;  // src: GUESS (medium)
+        unsigned count = list->count;  // src: GUESS (medium)
         if (count) {
             char* cur = (char*)list->unk00;  // src: GUESS (medium)
             char* end = (char*)list->unk00 + ((unsigned long long)count << 6);  // src: GUESS (medium)
@@ -143,11 +143,11 @@ extern "C" void* sub_1405fb6a0(Struct_1405fb6a0_outPair* outPair /* src: GUESS (
             }
         }
         outPair->unk00 = &refCountObj->unk10;
-        outPair->unk08 = refCountObj;
+        outPair->refCountObj = refCountObj;
         return outPair;  // src: GUESS (low)
     }
     refCountObj = 0;
     outPair->unk00 = &refCountObj->unk10;
-    outPair->unk08 = refCountObj;
+    outPair->refCountObj = refCountObj;
     return outPair;  // src: GUESS (low)
 }

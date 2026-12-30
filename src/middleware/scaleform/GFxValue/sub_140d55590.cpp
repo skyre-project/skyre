@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140d55590_v1) == 0x94, "Struct_140d55590_v1 layout")
 namespace {
 // Struct_140d55590_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55590_v4 {
-    char* unk00;  // 00
+    char* nextEntry;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x60];
     int unk68;  // 68
     unsigned char _pad_6C[0x4];
@@ -95,7 +95,7 @@ extern "C" void* sub_140d55590(GFxMovieRoot__ActionQueueSessionIterator* self) {
         if (!unk00)
             goto next;
     scan:
-        nextEntry = unk00->unk00;
+        nextEntry = unk00->nextEntry;
         if (unk00->unk68 == (int)self->SessionId)
             goto found;
         unk10 = (char*)unk00;
@@ -113,16 +113,16 @@ extern "C" void* sub_140d55590(GFxMovieRoot__ActionQueueSessionIterator* self) {
             *(char**)unk10 = nextEntry;
         else
             ((Struct_140d55590_v1_el*)actionQueue)[(long long)currentPrio].unk00 = nextEntry;
-        if (!unk00->unk00)
+        if (!unk00->nextEntry)
             ((Struct_140d55590_pActionQueue_el*)self->pActionQueue)[(long long)self->CurrentPrio].unk10 = unk10;
         queue = (Struct_140d55590_v7*)((Struct_140d55590_pActionQueue_el*)self->pActionQueue)[(long long)self->CurrentPrio].unk00;
         if ((char*)unk00 == queue->unk08) {
-            newTail = unk00->unk00;
+            newTail = unk00->nextEntry;
             if (!newTail)
                 newTail = unk10;
             queue->unk08 = newTail;
         }
-        unk00->unk00 = 0;
+        unk00->nextEntry = 0;
     }
 done:
     lastEntry = self->pLastEntry;

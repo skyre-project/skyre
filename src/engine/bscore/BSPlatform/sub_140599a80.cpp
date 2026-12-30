@@ -7,7 +7,7 @@ namespace {
 // Struct_140599a80_pendingNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140599a80_pendingNode {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* nextNode;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140599a80_pendingNode) == 0x30, "Struct_140599a80_pendingNode layout");
 }
@@ -62,7 +62,7 @@ extern "C" long long sub_140599a80(Struct_140588f30* recordsArg /* src: GUESS (m
     if (pendingNode) {
         char* nextNode;  // src: GUESS (high) next link saved before the node is freed
         do {
-            nextNode = pendingNode->unk28;
+            nextNode = pendingNode->nextNode;
             BSPlatform_ContentId_dtor(pendingNode);
             operator_delete_sized(pendingNode, 0x30);
             pendingNode = (Struct_140599a80_pendingNode*)nextNode;

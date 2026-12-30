@@ -16,7 +16,7 @@ namespace {
 // Struct_140bea380_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bea380_self {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
+    void* recursiveLock;                        // 58  src: GUESS (low)
     char unk60;                         // 60
     unsigned char _pad_61[0x7];
 };
@@ -27,7 +27,7 @@ extern "C" __declspec(dllimport) DWORD GetCurrentThreadId(void);
 
 extern "C" void sub_140bea380(Struct_140bea380_self* self /* src: GUESS (low) */) {
     if (self->unk60) {
-        volatile Struct_140bea380_recursiveLock* recursiveLock = (Struct_140bea380_recursiveLock*)self->unk58;  // src: GUESS (medium)
+        volatile Struct_140bea380_recursiveLock* recursiveLock = (Struct_140bea380_recursiveLock*)self->recursiveLock;  // src: GUESS (medium)
         if (recursiveLock) {
             _mm_lfence();
             if ((unsigned)*(volatile long*)recursiveLock == GetCurrentThreadId()) {

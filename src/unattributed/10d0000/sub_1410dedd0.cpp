@@ -19,7 +19,7 @@ namespace {
 // Struct_1410dedd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dedd0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* innerRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dedd0_self) == 0x18, "Struct_1410dedd0_self layout");
 }
@@ -33,7 +33,7 @@ extern "C" unsigned int sub_1410dedd0(Struct_1410dedd0_self* self /* src: GUESS 
     try {
         savedTag = *tlsTag;
         *tlsTag = 0x36;
-        Opaque_1410dedd0_innerRef* innerRef = (Opaque_1410dedd0_innerRef*)self->unk10;  // src: GUESS (medium)
+        Opaque_1410dedd0_innerRef* innerRef = (Opaque_1410dedd0_innerRef*)self->innerRef;  // src: GUESS (medium)
         if (innerRef) {
             Struct_1410dedd0_owner* owner = (Struct_1410dedd0_owner*)(hkpCharacterProxy_getShapePhantom(innerRef));  // src: GUESS (medium)
             if (owner) {

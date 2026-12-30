@@ -23,7 +23,7 @@ namespace {
 // Struct_14124fd30_newChunk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124fd30_newChunk {
     unsigned char _pad_0[0x5000];
-    char* unk5000;  // 5000
+    char* freeChunks;  // 5000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124fd30_newChunk) == 0x5008, "Struct_14124fd30_newChunk layout");
 }
@@ -87,12 +87,12 @@ extern "C" char* sub_14124fd30(Pool** poolRef /* src: GUESS (medium) */, s64 fir
     if (!chunk || (char*)node == (char*)&chunk->unk5000) {
         Struct_14124fd30_newChunk* newChunk = (Struct_14124fd30_newChunk*)pool->freeChunks;  // src: GUESS (high)
         if (newChunk)
-            pool->freeChunks = newChunk->unk5000;
+            pool->freeChunks = newChunk->freeChunks;
         else
             newChunk = (Struct_14124fd30_newChunk*)AllocateFromScrapHeap(pool, 0x5008);
-        newChunk->unk5000 = 0;
+        newChunk->freeChunks = 0;
         *pool->tailLink = (char*)newChunk;
-        pool->tailLink = &newChunk->unk5000;
+        pool->tailLink = &newChunk->freeChunks;
         pool->curChunk = (char*)newChunk;
         pool->cursor = (char*)newChunk;
         if (!pool->firstChunk)

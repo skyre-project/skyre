@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140eb2bb0_node) == 0x8, "Struct_140eb2bb0_node layou
 namespace {
 // Struct_140eb2bb0_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eb2bb0_n {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char _pad_10[0x8];
@@ -89,7 +89,7 @@ void** BucketTable::FindOrInsertString(const char* name /* src: GUESS (high) */,
     BSAutoLock_BSSpinLock_ctor(&g.l, BucketTable_GetSingleton() + ((unsigned long long)(hash & 0x1f) + 0x10000) * 8);
     Struct_140eb2bb0_node* node = &((Struct_140eb2bb0_node*)(BucketTable_GetSingleton()))[(unsigned long long)hash];  // src: GUESS (medium) -- bucket slot for hash
     Struct_140eb2bb0_n* n = (Struct_140eb2bb0_n*)node->unk00;  // src: GUESS (medium) -- current entry in the bucket chain
-    while (n != 0 && (((n->unk08 >> 15) & 1) != 0 || _stricmp((char*)&n->unk18, name) != 0)) n = (Struct_140eb2bb0_n*)n->unk00;
+    while (n != 0 && (((n->unk08 >> 15) & 1) != 0 || _stricmp((char*)&n->unk18, name) != 0)) n = (Struct_140eb2bb0_n*)n->next;
     if (n == 0) {
         BSStringPool_CreateEntry_b27d0(&n, name, hash, len, len + 1, 0);
     } else {

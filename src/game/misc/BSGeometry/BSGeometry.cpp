@@ -137,7 +137,7 @@ struct Struct_140efc810_decalSrc {
     unsigned int unkE4;                 // E4
     unsigned int unkE8;                 // E8
     unsigned int unkEC;                 // EC
-    float unkF0;                        // F0
+    float radius;                        // F0  src: GUESS (medium)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_140efc810_decalSrc) == 0xF8, "Struct_140efc810_decalSrc layout");
@@ -264,7 +264,7 @@ static_assert(sizeof(Struct_140fea5d0_AllocPair_streamObj) == 0x30, "Struct_140f
 namespace {
 // Struct_140fea5d0_parts1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fea5d0_parts1 {
-    unsigned long long unk00;  // 00
+    unsigned long long description;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x40];
     unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
 };
@@ -619,7 +619,7 @@ long long BSGeometry::UpdateWorldBound_140efc810() {
             *(unsigned*)&this->worldBound.center.x = decalSrc->unkE4;
             *(unsigned*)&this->worldBound.center.y = decalSrc->unkE8;
             *(unsigned*)&this->worldBound.center.z = decalSrc->unkEC;
-            this->worldBound.radius = decalSrc->unkF0;
+            this->worldBound.radius = decalSrc->radius;
         } else {
             Loc loc;
             loc.a = NiPoint3_ZERO;
@@ -908,7 +908,7 @@ bool BSGeometry::InterpolateSkinPartitions(BSGeometry* other /* src: GUESS (medi
             if (selfData->numPartitions < count) {
                 count = selfData->numPartitions;
             }
-            unsigned long long desc = parts1->unk00;
+            unsigned long long desc = parts1->description;
             unsigned long long stride = (desc * 4) & 0x3C;
             unsigned int totalSize = selfData->vertexCount * (unsigned int)stride;
 

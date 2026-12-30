@@ -15,7 +15,7 @@ namespace {
 // Struct_140cd8620_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd8620_table {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elems;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd8620_table) == 0x10, "Struct_140cd8620_table layout");
 }
@@ -40,9 +40,9 @@ extern "C" unsigned sub_140cd8620(Struct_140cd8620_table* table /* src: GUESS (l
         if (slot != 0xFFFFFFFF) {
             unsigned* elems;  // src: GUESS (medium) (inline or heap storage chosen by sign bit)
             if ((int)*(unsigned*)table >= 0)
-                elems = (unsigned int*)table->unk08;
+                elems = (unsigned int*)table->elems;
             else
-                elems = (unsigned int*)&table->unk08;
+                elems = (unsigned int*)&table->elems;
             _mm_storeu_ps((float*)ARRAY_ELEMENT(Struct_140cd8620_elems_el, elems, slot), _mm_loadu_ps((const float*)value));
         }
         return slot;  // src: GUESS (low)

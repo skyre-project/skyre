@@ -28,7 +28,7 @@ namespace {
 // Struct_141518010_leaf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141518010_leaf {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* matchObj;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141518010_leaf) == 0x130, "Struct_141518010_leaf layout");
 }
@@ -39,7 +39,7 @@ struct Struct_141518010_owner {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_141518010_owner) == 0x128, "Struct_141518010_owner layout");
@@ -53,7 +53,7 @@ extern "C" int sub_141518010(void* node /* src: GUESS (medium) */, Struct_141518
     if (!node) return 0;
     Struct_141518010_leaf* leaf = (Struct_141518010_leaf*)(*(void* (**)(void*))(*(char**)node + 0x38))(node);  // src: GUESS (medium) (leaf probe result)
     if (leaf) {
-        Struct_141518010_matchObj* matchObj = (Struct_141518010_matchObj*)leaf->unk128;  // src: GUESS (low) (object checked by vtable id)
+        Struct_141518010_matchObj* matchObj = (Struct_141518010_matchObj*)leaf->matchObj;  // src: GUESS (low) (object checked by vtable id)
         bool matched = false;  // src: GUESS (medium) (set when id matches)
         if (matchObj) {
             void* id = (*(void* (**)(void*))(*(char**)matchObj + 0x10))(matchObj);  // src: GUESS (medium) (type id)
@@ -72,7 +72,7 @@ extern "C" int sub_141518010(void* node /* src: GUESS (medium) */, Struct_141518
     Struct_141518010_owner* owner = (Struct_141518010_owner*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (medium) (child container)
     if (!owner) return 0;
     unsigned int index = 0;  // src: GUESS (high) (loop counter)
-    unsigned int count = owner->unk122;  // src: GUESS (medium) (child count)
+    unsigned int count = owner->count;  // src: GUESS (medium) (child count)
     if (!count) return 0;
     size_t offset = 0;  // src: GUESS (medium) (byte offset into child array)
     while (ret != 1) {

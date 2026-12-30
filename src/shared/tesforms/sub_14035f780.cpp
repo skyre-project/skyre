@@ -43,7 +43,7 @@ namespace {
 // Struct_14035f780_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035f780_node {
     Struct_14035f780_obj* unk00;        // 00
-    Struct_14035f780_node* unk08;       // 08
+    Struct_14035f780_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035f780_node) == 0x10, "Struct_14035f780_node layout");
 }
@@ -124,7 +124,7 @@ extern "C" bool sub_14035f780(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             }
             char* text = SkipIDTagPrefix((char**)obj);
             ConsoleLog_PrintLine(g_pConsoleLog, "%i %s %s", (unsigned)obj->unk1C, text, statusStr);
-            node = node->unk08;
+            node = node->next;
         }
     } else {
         TESQuest* curQuest = nullptr;

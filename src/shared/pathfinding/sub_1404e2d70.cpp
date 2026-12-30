@@ -52,7 +52,7 @@ namespace {
 // Struct_1404e2d70_walker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e2d70_walker {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e2d70_walker) == 0x18, "Struct_1404e2d70_walker layout");
 }
@@ -62,7 +62,7 @@ namespace {
 struct Struct_1404e2d70_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e2d70_bucket) == 0x18, "Struct_1404e2d70_bucket layout");
 }
@@ -108,7 +108,7 @@ extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium)
                 if (entries) {
                     int mask = self->unk04 - 1;  // src: GUESS (medium)
                     Struct_1404e2d70_bucket* bucket = (Struct_1404e2d70_bucket*)(entries + 0x18LL * (oldHash & (unsigned)mask));  // src: GUESS (medium)
-                    if (bucket->unk10) {
+                    if (bucket->freeSlot) {
                         int freeCount = self->unk08;  // src: GUESS (low)
                         Struct_1404e2d70_freeSlot* freeSlot = 0;  // src: GUESS (low)
                         if (freeCount) {
@@ -130,41 +130,41 @@ extern "C" long long sub_1404e2d70(Struct_1404e2a80* self /* src: GUESS (medium)
                             if (freeSlot) {
                                 *(Pair16*)freeSlot = *(Pair16*)oldEntry;
                                 freeSlot->unk10 = oldEntry->unk10;
-                                result = (unsigned long long)bucket->unk10;
+                                result = (unsigned long long)bucket->freeSlot;
                                 freeSlot->unk10 = result;
-                                bucket->unk10 = freeSlot;
+                                bucket->freeSlot = freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                result = (unsigned long long)bucket->unk10;
+                                result = (unsigned long long)bucket->freeSlot;
                                 freeSlot->unk10 = result;
-                                bucket->unk10 = 0;
+                                bucket->freeSlot = 0;
                             }
                         } else {
                             // Walk the chain to find the node pointing at bucket.
                             Struct_1404e2d70_walker* walker = (Struct_1404e2d70_walker*)prevBucket->unk10;  // src: GUESS (medium)
                             while ((char*)walker != (char*)bucket) {
                                 prevBucket = (Struct_1404e2d70_prevBucket*)walker;
-                                walker = (Struct_1404e2d70_walker*)walker->unk10;
+                                walker = (Struct_1404e2d70_walker*)walker->next;
                             }
                             if (freeSlot) {
                                 *(Pair16*)freeSlot = *(Pair16*)bucket;
-                                freeSlot->unk10 = (unsigned long long)bucket->unk10;
+                                freeSlot->unk10 = (unsigned long long)bucket->freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
                             prevBucket->unk10 = (char*)freeSlot;
                             *(Pair16*)bucket = *(Pair16*)oldEntry;
-                            *(unsigned long long*)&bucket->unk10 = oldEntry->unk10;
+                            *(unsigned long long*)&bucket->freeSlot = oldEntry->unk10;
                             result = self->unk10;
-                            *(unsigned long long*)&bucket->unk10 = result;
+                            *(unsigned long long*)&bucket->freeSlot = result;
                         }
                     } else {
                         *(Pair16*)bucket = *(Pair16*)oldEntry;
-                        *(unsigned long long*)&bucket->unk10 = oldEntry->unk10;
+                        *(unsigned long long*)&bucket->freeSlot = oldEntry->unk10;
                         result = self->unk10;
-                        *(unsigned long long*)&bucket->unk10 = result;
+                        *(unsigned long long*)&bucket->freeSlot = result;
                         (*(int*)&self->unk08)--;
                     }
                 }

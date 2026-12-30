@@ -13,7 +13,7 @@ struct Struct_1409e6f10_self {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
     int unk10;                          // 10
-    unsigned int unk14;                 // 14
+    unsigned int waitCapacity;                 // 14  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_1409e6f10_self) == 0x20, "Struct_1409e6f10_self layout");
@@ -32,7 +32,7 @@ extern "C" bool sub_1409e6f10(bool* flag /* src: GUESS (medium) */, int* args /*
     if (*flag) {
         int oldValue = self->unk10;  // src: GUESS (low)
         int delta = (unsigned)args[0] - (unsigned)oldValue;  // src: GUESS (low)
-        unsigned waitCap = self->unk14;  // src: GUESS (medium)
+        unsigned waitCap = self->waitCapacity;  // src: GUESS (medium)
         int sign = delta >> 31;  // src: GUESS (high)
         unsigned absDelta = (delta ^ sign) - sign;  // src: GUESS (high)
         if (waitCap && absDelta > waitCap) {

@@ -49,7 +49,7 @@ struct Struct_14067da60_owner {
     unsigned char _pad_0[0x40];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* childList;                        // 48  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
@@ -184,9 +184,9 @@ extern "C" unsigned char sub_14067da60(Actor* self) {
             Lock lock;
             BSAutoLock_BSSpinLock_ctor(&lock.lk, (char*)&owner->unkA0);
             for (unsigned i = 0; i < owner->unk50; ++i) {
-                char* childList = (char*)&owner->unk48;  // src: GUESS (medium)
+                char* childList = (char*)&owner->childList;  // src: GUESS (medium)
                 if (owner->unk40 >= 0)
-                    childList = (char*)owner->unk48;
+                    childList = (char*)owner->childList;
                 Opaque_14067da60_child* child = (Opaque_14067da60_child*)((char**)childList)[i];  // src: GUESS (medium)
                 if (child && *BShkbAnimationGraph_GetClassID((char*)child) == BShkbAnimationGraph_GraphTypeName) {
                     sub_140bdfc80(((char**)childList)[i] + 0xC0, &xform);

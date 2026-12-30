@@ -52,7 +52,7 @@ struct Struct_141184870_style {
     int unk04;                          // 04
     int unk08;                          // 08
     int unk0C;                          // 0C
-    float unk10;                        // 10
+    float weightF;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     unsigned char unk20;                // 20
@@ -166,7 +166,7 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
         break;
     }
     SetMoviePath_Thunk(&descA, &style->unk18);
-    float weightF = style->unk10;  // src: GUESS (medium) (text weight, scaled by 20)
+    float weightF = style->weightF;  // src: GUESS (medium) (text weight, scaled by 20)
     unsigned short weight16;  // src: GUESS (medium) (packed weight, clamped to 0xffff)
     if (3276.8 <= (double)weightF)
         weight16 = 0xffff;

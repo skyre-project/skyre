@@ -10,7 +10,7 @@ namespace {
 // Struct_14073e7b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073e7b0_node {
     unsigned char _pad_0[0x90];
-    unsigned long long unk90;  // 90
+    unsigned long long list;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14073e7b0_node) == 0x98, "Struct_14073e7b0_node layout");
 }
@@ -30,7 +30,7 @@ namespace {
 struct Struct_14073e7b0_effectList {
     void* world;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
     unsigned long long unk20;           // 20
@@ -100,7 +100,7 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
     unsigned int handle = TESActorBase_GetSex(actorRef);  // src: GUESS (low)
     WriteData((char*)saveBuf, &handle, 4u);
 
-    unsigned int count = effectList->unk10;  // src: GUESS (medium)
+    unsigned int count = effectList->count;  // src: GUESS (medium)
     WriteData((char*)saveBuf, &count, 4u);
 
     for (unsigned int i = 0; i < count; ++i) {
@@ -108,7 +108,7 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         Struct_14073e7b0_node* node = (Struct_14073e7b0_node*)*reinterpret_cast<unsigned long long*>(ref + 8LL * slot + 0x4A8);  // src: GUESS (low)
         unsigned short* entry = nullptr;  // src: GUESS (low)
         if (node) {
-            Struct_14073e7b0_list* list = (Struct_14073e7b0_list*)node->unk90;  // src: GUESS (low)
+            Struct_14073e7b0_list* list = (Struct_14073e7b0_list*)node->list;  // src: GUESS (low)
             if (list && i < list->unk10) {
                 entry = *reinterpret_cast<unsigned short**>(list->unk00 + 8ULL * i);
             }
@@ -146,7 +146,7 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         Struct_14073e7b0_node* node2 = (Struct_14073e7b0_node*)*reinterpret_cast<unsigned long long*>(listRef + 8LL * slot + 0x4A8);  // src: GUESS (low)
         unsigned short* entry2 = nullptr;  // src: GUESS (low)
         if (node2) {
-            Struct_14073e7b0_list* list2 = (Struct_14073e7b0_list*)node2->unk90;  // src: GUESS (low)
+            Struct_14073e7b0_list* list2 = (Struct_14073e7b0_list*)node2->list;  // src: GUESS (low)
             if (list2 && j < list2->unk10) {
                 entry2 = *reinterpret_cast<unsigned short**>(list2->unk00 + 8ULL * j);
             }

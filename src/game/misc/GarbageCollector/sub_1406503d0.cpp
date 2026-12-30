@@ -16,7 +16,7 @@ struct Struct_1406503d0_self {
     unsigned char _pad_34[0x4];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int count;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
     unsigned char unk50[0x18];          // 50
     unsigned char unk68[0x18];          // 68
@@ -43,7 +43,7 @@ extern "C" void GarbageCollector_ReleaseRefCountedEntries(void* p);  // 1406501b
 extern "C" void BSTArray_Clear_50110(void* p);  // 140650110
 
 extern "C" void sub_1406503d0(Struct_1406503d0_self* self /* src: GUESS (medium) */) {
-    unsigned count = self->unk48;  // src: GUESS (medium)
+    unsigned count = self->count;  // src: GUESS (medium)
     if (count) {
         int* entry = (int*)self->unk38;  // src: GUESS (medium)
         int* entryEnd = entry + count;  // src: GUESS (medium)
@@ -90,9 +90,9 @@ extern "C" void sub_1406503d0(Struct_1406503d0_self* self /* src: GUESS (medium)
     BSTSmartPointerArray_dtor_22980(&self->unk50);
     if (self->unk38) {
         BSTArrayHeapAllocator_Deallocate(&self->unk38);
-        self->unk48 = 0;
+        self->count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk48);
+    BSTArrayBase_dtor_e0ca0(&self->count);
     BSTArrayHeapAllocator_dtor(&self->unk38);
     if (self->unk20) {
         BSTArrayHeapAllocator_Deallocate(&self->unk20);

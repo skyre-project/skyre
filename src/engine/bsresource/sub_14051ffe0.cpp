@@ -37,8 +37,8 @@ namespace {
 // Struct_14051ffe0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051ffe0_self {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* slots;                        // 40  src: GUESS (low)
+    int capacity;                          // 48  src: GUESS (low)
     int unk4C;                          // 4C
     int unk50;                          // 50
     unsigned char _pad_54[0x8];
@@ -61,8 +61,8 @@ extern "C" void sub_14051ffe0(Struct_14051ffe0_self* self, Struct_14051ffe0_node
     state = 2;
     if (ReturnTrue_1d570(node, &node->unk28) &&
         _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
-        int capacity = self->unk48;  // src: GUESS (high)
-        char** slots = (char**)self->unk40;  // src: GUESS (high)
+        int capacity = self->capacity;  // src: GUESS (high)
+        char** slots = (char**)self->slots;  // src: GUESS (high)
         int mask = capacity - 1;  // src: GUESS (high)
         unsigned idx = (unsigned)mask & node->unk00;  // src: GUESS (medium)
         state = 3;

@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140d450b0_a1) == 0x8, "Struct_140d450b0_a1 layout");
 namespace {
 // Struct_140d450b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d450b0_p {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 00  src: GUESS (low)
+    unsigned long long mask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d450b0_p) == 0x10, "Struct_140d450b0_p layout");
 }
@@ -30,8 +30,8 @@ extern "C" void* sub_140d450b0(Struct_140d450b0_a1* hashSet /* src: GUESS (mediu
     Struct_140d450b0_p* p = hashSet->unk00;
     if (!p)
         return GHashSetBase_setRawCapacity_55800(hashSet, allocator, 8);
-    unsigned long long mask = p->unk08;
-    unsigned long long count = p->unk00;
+    unsigned long long mask = p->mask;
+    unsigned long long count = p->count;
     if (5 * count <= 4 * mask + 4)
         return (void*)count;
     return GHashSetBase_setRawCapacity_55800(hashSet, allocator, 2 * mask + 2);

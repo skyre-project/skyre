@@ -8,7 +8,7 @@ namespace {
 // Struct_140d6e9e0_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6e9e0_q {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
+    float widthRaw;                        // 08  src: GUESS (low)
     float unk0C;                        // 0C
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -24,7 +24,7 @@ extern "C" void sub_140d6e9e0(GRenderer* renderer /* src: GUESS (medium) */, Str
     _mm_storeu_ps(&p->S3DParams_DisplayWidthCm, _mm_loadu_ps((float*)q));
     p->S3DParams_EyeSeparationCm = q->unk10;
     if (p->S3DParams_DisplayWidthCm == 0.0f) {
-        double widthRaw = q->unk08;
+        double widthRaw = q->widthRaw;
         float d = 1.0f / q->unk0C;
         d = d / q->unk0C;
         d = d + 1.0f;

@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_1415fc3e0_item) == 0x10, "Struct_1415fc3e0_item layo
 namespace {
 // Struct_1415fc3e0_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415fc3e0_str {
-    Struct_1415fc3e0_str* unk00;  // 00
+    Struct_1415fc3e0_str* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -111,7 +111,7 @@ extern "C" void sub_1415fc3e0(SideBar* self /* src: GUESS (high) */, const char*
             Struct_1415fc3e0_item* item = (Struct_1415fc3e0_item*)*(char**)(begin + offset);  // src: GUESS (medium)
             Struct_1415fc3e0_str* str = (Struct_1415fc3e0_str*)&item->unk00->unk58;  // src: GUESS (medium)
             if (str->unk18 >= 0x10)
-                str = str->unk00;
+                str = str->next;
             if (strcmp(name, (char*)str) == 0) {
                 if (item->unk08 != 0) {
                     item->unk08 = 0;

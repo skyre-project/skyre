@@ -8,8 +8,8 @@ namespace {
 struct Struct_14050a660_info {
     long long unk00;  // 00
     unsigned char _pad_8[0x40];
-    short unk48;                        // 48
-    short unk4A;                        // 4A
+    short coordX;                        // 48  src: GUESS (low)
+    short coordY;                        // 4A  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_14050a660_info) == 0x50, "Struct_14050a660_info layout");
@@ -19,7 +19,7 @@ namespace {
 // Struct_14050a660_published: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050a660_published {
     unsigned char _pad_0[0x78];
-    void* unk78;                        // 78
+    void* info;                        // 78  src: GUESS (low)
     unsigned char unk80;                // 80
     unsigned char _pad_81[0x7];
 };
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14050a660_published) == 0x88, "Struct_14050a660_publ
 namespace {
 // Struct_14050a660_srcInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050a660_srcInfo {
-    long long unk00;                    // 00
+    long long ownerHandle;                    // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -52,7 +52,7 @@ struct Struct_14050a660_obj {
     void* unk60;                        // 60
     unsigned char _pad_68[0x8];
     long long unk70;                    // 70
-    long long unk78;                    // 78
+    long long ownerHandle;                    // 78  src: GUESS (low)
     unsigned short unk80;               // 80
     unsigned char unk82;                // 82
     unsigned char _pad_83[0x5];
@@ -79,7 +79,7 @@ struct NiBinaryStream;
 namespace {
 // Struct_14050a660_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050a660_outPtr {
-    void* unk00;  // 00
+    void* published;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050a660_outPtr) == 0x8, "Struct_14050a660_outPtr layout");
 }
@@ -108,7 +108,7 @@ extern "C" void sub_14050a660(void** src /* src: GUESS (low) */, char* unusedArg
     Struct_14050a660_obj* obj = (Struct_14050a660_obj*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (high) 0x88 object
     if (obj) {
         int savedValue = srcInfo->unk08;  // src: GUESS (low)
-        long long ownerHandle = srcInfo->unk00;  // src: GUESS (low)
+        long long ownerHandle = srcInfo->ownerHandle;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(obj);
         BSTArrayBase_ctor(&obj->unk10);
         (*(long long*)&obj->unk24) = 0;
@@ -119,7 +119,7 @@ extern "C" void sub_14050a660(void** src /* src: GUESS (low) */, char* unusedArg
         obj->unk5C = 0;
         obj->unk60 = g_BGSBttDB_DBTraits_Create_data;
         obj->unk70 = 0;
-        obj->unk78 = ownerHandle;
+        obj->ownerHandle = ownerHandle;
         obj->unk80 = 0;
         obj->unk82 = 1;
         g_BGSBttDB_DBTraits_Create_int = savedValue;
@@ -127,15 +127,15 @@ extern "C" void sub_14050a660(void** src /* src: GUESS (low) */, char* unusedArg
     } else {
         result = 0;
     }
-    outPtr->unk00 = result;
+    outPtr->published = result;
     BGSDistantTreeBlock_Read(result, (NiBinaryStream*)niStream);
-    Struct_14050a660_published* published = (Struct_14050a660_published*)outPtr->unk00;  // src: GUESS (medium) reloaded after post-init call
+    Struct_14050a660_published* published = (Struct_14050a660_published*)outPtr->published;  // src: GUESS (medium) reloaded after post-init call
     unsigned savedTag = *t;  // src: GUESS (low) saved TLS tag for restore
     *t = 0x57;
     published->unk80 = 1;
-    Struct_14050a660_info* info = (Struct_14050a660_info*)published->unk78;  // src: GUESS (low) nested record
-    int coordY = info->unk4A;  // src: GUESS (low)
-    int coordX = info->unk48;  // src: GUESS (low)
+    Struct_14050a660_info* info = (Struct_14050a660_info*)published->info;  // src: GUESS (low) nested record
+    int coordY = info->coordY;  // src: GUESS (low)
+    int coordX = info->coordX;  // src: GUESS (low)
     BGSTerrainManager_SetNeedsImmediateUpdate((BGSTerrainManager*)info->unk00, &coordX, &coordY);
     *t = savedTag;
     BSResourceNiBinaryStream_dtor_014c0(niStream);

@@ -7,8 +7,8 @@ namespace {
 // Struct_140221a90_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140221a90_owner {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    unsigned short unk58;               // 58
+    void* pointerTable;                        // 50  src: GUESS (low)
+    unsigned short entryCount;               // 58  src: GUESS (low)
     unsigned char _pad_5A[0x6];
 };
 static_assert(sizeof(Struct_140221a90_owner) == 0x60, "Struct_140221a90_owner layout");
@@ -32,10 +32,10 @@ extern "C" long long sub_140221a90(Struct_140221a90_owner* owner /* src: GUESS (
     unsigned int childIdx = 0;  // src: GUESS (medium)
     long long ret;  // src: GUESS (medium) (holds child-holder pointer, then child count)
     if (target) {
-        unsigned short entryCount = owner->unk58;  // src: GUESS (medium)
+        unsigned short entryCount = owner->entryCount;  // src: GUESS (medium)
         unsigned short entryIdx = 0;  // src: GUESS (medium)
         if (entryIdx < entryCount) {
-            long long* pointerTable = (long long*)owner->unk50;  // src: GUESS (medium)
+            long long* pointerTable = (long long*)owner->pointerTable;  // src: GUESS (medium)
             for (;;) {
                 if (pointerTable[entryIdx] == (long long)target) break;
                 ++entryIdx;

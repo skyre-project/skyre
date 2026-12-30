@@ -31,8 +31,8 @@ namespace {
 struct Struct_14032a3e0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* handler;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032a3e0_entry) == 0x18, "Struct_14032a3e0_entry layout");
 }
@@ -210,13 +210,13 @@ void BGSSoundDescriptorForm::ClearData() {
         if (buckets) {
             unsigned idx = (table->unk0C - 1) & hash;  // src: GUESS (low)
             Struct_14032a3e0_entry* entry = &((Struct_14032a3e0_entry*)buckets)[(unsigned long long)idx];  // src: GUESS (low)
-            if (entry->unk10) {
+            if (entry->next) {
                 while (entry->unk00 != typeKey) {
-                    entry = (Struct_14032a3e0_entry*)entry->unk10;
+                    entry = (Struct_14032a3e0_entry*)entry->next;
                     if ((char*)entry == (char*)table->unk18)
                         goto done;
                 }
-                BSTDerivedCreator* value = (BSTDerivedCreator*)entry->unk08;  // src: GUESS (low) (bucket value object)
+                BSTDerivedCreator* value = (BSTDerivedCreator*)entry->handler;  // src: GUESS (low) (bucket value object)
                 if (value)
                     value->Destroy(soundDescPtr);
             }
@@ -392,14 +392,14 @@ BGSSoundDescriptorForm* BGSSoundDescriptorForm::DeletingDtor(unsigned int flags 
         buckets = (char*)table->unkE0;
         if (buckets) {
             node = &((Struct_14032a3e0_entry*)buckets)[((unsigned long long)(table->unk0C - 1) & hash)];
-            for (done = node->unk10 == 0; !done; done = (char*)node == (char*)table->unk18) {
+            for (done = node->next == 0; !done; done = (char*)node == (char*)table->unk18) {
                 if (node->unk00 == descKey) {
-                    handler = node->unk08;
+                    handler = node->handler;
                     if (handler)
                         ((void (*)(void*, void*))(*(AutoRegisterCreator_vtbl**)handler)->Destroy)(handler, descriptor);  // class: RECORDED (receiver seen in the original game)
                     break;
                 }
-                node = (Struct_14032a3e0_entry*)node->unk10;
+                node = (Struct_14032a3e0_entry*)node->next;
             }
         }
         this->soundDescriptor = 0;

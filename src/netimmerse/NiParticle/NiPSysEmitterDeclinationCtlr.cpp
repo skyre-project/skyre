@@ -35,7 +35,7 @@ namespace {
 // Struct_140fade20_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fade20_result {
     unsigned char _pad_0[0x8];
-    Struct_140fade20_result* unk08;  // 08
+    Struct_140fade20_result* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fade20_result) == 0x10, "Struct_140fade20_result layout");
 }
@@ -50,7 +50,7 @@ struct Struct_140fade20_item;
 namespace {
 // Struct_140fade20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fade20_entry {
-    Struct_140fade20_entry* unk00;  // 00
+    Struct_140fade20_entry* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140fade20_item* unk10;  // 10
 };
@@ -150,7 +150,7 @@ bool NiPSysEmitterDeclinationCtlr::InterpTargetIsCorrectType(NiObjectNET* nodeOw
         goto fail;
     for (;;) {
         item = entry->unk10;
-        entry = entry->unk00;
+        entry = entry->next;
         if (item) {
             // match the entry whose key equals this controller's unk50
             if ((char*)item->unk10 == (char*)(*(void**)&this->modifierName))
@@ -163,7 +163,7 @@ bool NiPSysEmitterDeclinationCtlr::InterpTargetIsCorrectType(NiObjectNET* nodeOw
     if (result) {
         // scan the result chain for the reference singleton
         while ((char*)result != NiPSysEmitter_ms_RTTI) {
-            result = result->unk08;
+            result = result->next;
             if (!result)
                 return 0;
         }

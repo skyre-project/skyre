@@ -11,7 +11,7 @@ struct Struct_140b3df90_self {
     unsigned char _pad_0[0x70];
     void* unk70;                        // 70
     int unk78;                          // 78
-    int unk7C;                          // 7C
+    int capacityBits;                          // 7C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b3df90_self) == 0x80, "Struct_140b3df90_self layout");
 }
@@ -24,14 +24,14 @@ extern "C" void crt_global_delete();  // 141177a80
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b3df90(Struct_140b3df90_self* a1, unsigned char flags /* src: GUESS (medium) */) {
     Struct_140b3df90_self* self = a1;
-    int capacityBits = self->unk7C;
+    int capacityBits = self->capacityBits;
     self->unk78 = 0;
     if (capacityBits >= 0) {
         (*(void (**)(void*, void*, unsigned))(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(
             hkContainerHeapAllocator_s_alloc, self->unk70, ((unsigned)capacityBits & 0x3fffffffu) << 4);
     }
     self->unk70 = 0;
-    self->unk7C = 0x80000000u;
+    self->capacityBits = 0x80000000u;
     if (flags & 1) {
         if (flags & 4) {
             ((void (*)(void*, unsigned))crt_global_delete)(a1, 0x80);

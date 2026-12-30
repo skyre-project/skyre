@@ -19,7 +19,7 @@ struct Struct_14125d8d0_a1 {
     unsigned char _pad_0[0x1E0];
     Struct_14125d8d0_unk1E0_el* unk1E0;  // 1E0
     unsigned char _pad_1E8[0x8];
-    unsigned int unk1F0;  // 1F0
+    unsigned int count;  // 1F0  src: GUESS (low)
     unsigned char _pad_1F4[0x4];
 };
 static_assert(sizeof(Struct_14125d8d0_a1) == 0x1F8, "Struct_14125d8d0_a1 layout");
@@ -85,11 +85,11 @@ struct DstArray {
 
 extern "C" void sub_14125d8d0(Struct_14125d8d0_a1* source /* src: GUESS (medium) */, DstArray* dest /* src: GUESS (medium) */) {
     const char** cur = nullptr;
-    if (source->unk1F0)
+    if (source->count)
         cur = (const char**)source->unk1E0;
 
     while (true) {
-        unsigned int count = source->unk1F0;
+        unsigned int count = source->count;
         const char** end = count ? (const char**)(source->unk1E0)[count].unk00 : nullptr;
         if (cur == end)
             break;

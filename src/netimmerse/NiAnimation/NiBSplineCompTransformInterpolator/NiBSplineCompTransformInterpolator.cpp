@@ -34,7 +34,7 @@ struct Struct_140f79d30_srcBytes {
     float unk08;                        // 08
     float unk0C;                        // 0C
     unsigned char _pad_10[0xC];
-    float unk1C;  // 1C
+    float scale;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f79d30_srcBytes) == 0x20, "Struct_140f79d30_srcBytes layout");
 }
@@ -216,7 +216,7 @@ NiBSplineCompTransformInterpolator* NiBSplineCompTransformInterpolator::Construc
     pos[1] = srcBytes->unk04;
     pos[2] = srcBytes->unk08;
     quat = _mm_loadu_ps(&srcBytes->unk0C);
-    scale = srcBytes->unk1C;
+    scale = srcBytes->scale;
     _mm_storeu_ps(blk.quat, quat);
     blk.scale = scale;
     // base ctor: NiBSplineTransformInterpolator::NiBSplineTransformInterpolator

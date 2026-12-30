@@ -20,7 +20,7 @@ namespace {
 // Struct_1403f3300_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f3300_curNode {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
+    char* idleResult;                        // 30  src: GUESS (low)
     char* unk38;                        // 38
 };
 static_assert(sizeof(Struct_1403f3300_curNode) == 0x40, "Struct_1403f3300_curNode layout");
@@ -248,7 +248,7 @@ char** TESTopicInfo::GetResponseList(char** apList /* name src: FO4_PDB */) {
                                 TESForm* idleForm = TESForm_GetFormByNumericID(idleFormId);  // src: GUESS (medium)
                                 if (idleForm && idleForm->formType == FormType::kIdle)
                                     idleResult = (char*)idleForm;
-                                curNode->unk30 = idleResult;
+                                curNode->idleResult = idleResult;
                             }
                             break;
                         case 0x4D414E4C:

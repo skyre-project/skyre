@@ -40,8 +40,8 @@ namespace {
 struct Struct_140855090_e {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_140855090_factory* unk08;    // 08
-    void* unk10;                        // 10
+    Struct_140855090_factory* factory;    // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140855090_e) == 0x18, "Struct_140855090_e layout");
 }
@@ -111,12 +111,12 @@ CombatProjectileAimController* BGSLoadGameBuffer::ReadTaggedObject() {
                 if (*(long long*)(buckets + 0x10 + ix * 0x18) != 0) {
                     do {
                         if (e->unk00 == id) {
-                            Struct_140855090_factory* factory = e->unk08;  // src: GUESS (medium) (factory object)
+                            Struct_140855090_factory* factory = e->factory;  // src: GUESS (medium) (factory object)
                             if (factory != 0)
                                 obj = (CombatProjectileAimController*)(*(CreateFn*)(factory->unk00)->unk08)(factory);
                             break;
                         }
-                        e = (Struct_140855090_e*)e->unk10;
+                        e = (Struct_140855090_e*)e->next;
                     } while (&e->unk00 != (int*)((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->unk10);
                 }
             }

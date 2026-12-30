@@ -19,7 +19,7 @@ namespace {
 // Struct_14117ba40_v4: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14117ba40_v4 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int buttonKey;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x1];
     unsigned char unk0D;  // 0D
     unsigned char _pad_E[0xA];
@@ -34,7 +34,7 @@ namespace {
 // Struct_14117ba40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117ba40_a2 {
     long long unk00;                    // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     Struct_14117ba40_q* unk10;  // 10
 };
@@ -81,7 +81,7 @@ struct GV {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_14117ba40(ControlMap* controlMap, Struct_14117ba40_a2* mappingRequest /* src: GUESS (medium) */) {
-    int idx = mappingRequest->unk08;
+    int idx = mappingRequest->index;
     Struct_14117ba40_v3* inputMappings = &((Struct_14117ba40_v3*)controlMap->controlMap[0])[(long long)idx];
     Struct_14117ba40_v4* unk00 = 0;
     long long result;
@@ -93,7 +93,7 @@ extern "C" long long sub_14117ba40(ControlMap* controlMap, Struct_14117ba40_a2* 
         if ((long long)unk00 == result)
             break;
         if (unk00->unk0D) {
-            unsigned buttonKey = unk00->unk08;
+            unsigned buttonKey = unk00->buttonKey;
             void* buttonName = 0;
             GDelegatedFile_IsValid_f96c0(g_Main_ctor_ptr, idx, buttonKey, &buttonName);
             if (BSFixedString_length(&buttonName)) {

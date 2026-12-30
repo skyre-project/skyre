@@ -237,7 +237,7 @@ namespace {
 // Struct_140fe9120_frustum: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe9120_frustum {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int activeMask;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140fe9120_frustum) == 0x68, "Struct_140fe9120_frustum layout");
@@ -685,7 +685,7 @@ bool BSOcclusionPlane::WithinFrustumFullTest(void* frustum__p) {
         _mm_storeu_ps(corners + 4, cornerRow1);
         _mm_storeu_ps(corners + 8, cornerRow2);
     }
-    unsigned activeMask = frustum->unk60;  // src: GUESS (medium) planes in use
+    unsigned activeMask = frustum->activeMask;  // src: GUESS (medium) planes in use
     unsigned outMask0 = 0, outMask1 = 0, outMask2 = 0, outMask3 = 0;  // src: GUESS (medium) per-corner outside masks
     unsigned char allOutside = 1;  // src: GUESS (medium) cleared when a plane has all corners outside
     float* plane = (float*)frustum;  // src: GUESS (medium) walks the 6 {n,d} entries

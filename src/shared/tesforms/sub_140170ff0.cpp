@@ -21,7 +21,7 @@ namespace {
 struct Struct_140170ff0_src {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    long long unk28;                    // 28
+    long long crimeFaction;                    // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140170ff0_src) == 0x30, "Struct_140170ff0_src layout");
 }
@@ -62,6 +62,6 @@ extern "C" void sub_140170ff0(ExtraDataList* self /* src: GUESS (high) */, Struc
     } else {
         // existing entry: refresh its payload and the 8-byte field at +0x28
         ExtraFactionChanges_AddFactionChanges((char*)extra, (char*)&src->unk10);
-        *(long long*)&extra->crimeFaction = src->unk28;
+        *(long long*)&extra->crimeFaction = src->crimeFaction;
     }
 }

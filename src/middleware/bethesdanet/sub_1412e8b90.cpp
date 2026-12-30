@@ -19,7 +19,7 @@ namespace {
 // Struct_1412e8b90_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e8b90_a3 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* contentId;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e8b90_a3) == 0x28, "Struct_1412e8b90_a3 layout");
 }
@@ -143,7 +143,7 @@ extern "C" char* sub_1412e8b90(char* self /* src: GUESS (medium) */, unsigned lo
         bnet_UserRegistry_Find(&registryOut, key);
 
         if (std_shared_ptr_ReleaseAndTest(&SP(registryOut))) {
-            char* contentId = info->unk20;
+            char* contentId = info->contentId;
             if (contentId && *contentId) {
                 char* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
                 Out requestRef(registryOut);

@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140e28600_link) == 0x10, "Struct_140e28600_link layo
 namespace {
 // Struct_140e28600_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e28600_blk {
-    unsigned long long unk00;           // 00
+    unsigned long long link;           // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -25,10 +25,10 @@ namespace {
 // Struct_140e28600_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e28600_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* next;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
     unsigned char _pad_28[0x8];
-    unsigned short unk30;  // 30
+    unsigned short off;  // 30  src: GUESS (low)
     unsigned char _pad_32[0x6];
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
@@ -97,10 +97,10 @@ extern "C" bool sub_140e28600(Struct_140e28600_a1* iterator /* src: GUESS (mediu
             iterator->unk80 = 4;
             return record->state != 4;
         }
-        const uint8_t* p = (const uint8_t*)iterator->unk18;
+        const uint8_t* p = (const uint8_t*)iterator->next;
         if ((*p & 7) == 0) {
             GFxPathData_PathsIterator_Skip((uint8_t*)iterator + 0x10);
-            p = (const uint8_t*)iterator->unk18;
+            p = (const uint8_t*)iterator->next;
         }
         iterator->unk80 = 0;
         uint8_t b = *p;
@@ -139,17 +139,17 @@ extern "C" bool sub_140e28600(Struct_140e28600_a1* iterator /* src: GUESS (mediu
                 if (!next) {
                     next = ds->ptr2;
                 }
-                uintptr_t off = iterator->unk30;
+                uintptr_t off = iterator->off;
                 ++iterator->unk38;
                 const Struct_140e28600_blk* blk = (Struct_140e28600_blk*)((const uint8_t*)iterator->unk20 - off);
-                *(const uint8_t**)&iterator->unk18 = next;
+                *(const uint8_t**)&iterator->next = next;
                 if ((intptr_t)(next - (const uint8_t*)blk - 0xC) >= (intptr_t)(const int32_t)blk->unk08) {
-                    const Struct_140e28600_link* link = (Struct_140e28600_link*)blk->unk00;
+                    const Struct_140e28600_link* link = (Struct_140e28600_link*)blk->link;
                     const uint8_t* p = link ? (const uint8_t*)&link->unk0C : nullptr;
-                    *(const uint8_t**)&iterator->unk18 = p;
+                    *(const uint8_t**)&iterator->next = p;
                     if (link) {
                         *(const uint8_t**)&iterator->unk20 = p;
-                        iterator->unk30 = (uintptr_t)p - (uintptr_t)link;
+                        iterator->off = (uintptr_t)p - (uintptr_t)link;
                     }
                 }
             }

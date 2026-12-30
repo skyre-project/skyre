@@ -31,7 +31,7 @@ struct Struct_140654030_target {
     unsigned char _pad_0[0x40];
     unsigned char unk40;  // 40
     unsigned char _pad_41[0xE7];
-    unsigned long long unk128;  // 128
+    unsigned long long refOwner;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140654030_target) == 0x130, "Struct_140654030_target layout");
 }
@@ -41,7 +41,7 @@ namespace {
 struct Struct_140654030_stack {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int stackCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140654030_stack) == 0x18, "Struct_140654030_stack layout");
@@ -160,7 +160,7 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
                 if (ownedByPlayer)
                     req.refOwner = 0;
                 else
-                    req.refOwner = target->unk128;
+                    req.refOwner = target->refOwner;
                 req.refTarget = ownedByPlayer ? (unsigned long long)target : 0;
                 PlayerCharacter_RequestPositionPlayer(g_pPlayer, &req);
                 PlayerCharacter_HandlePositionPlayerRequest(g_pPlayer);
@@ -186,7 +186,7 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
             BGSSaveLoadManager_WriteSaveFile(pSaveLoadManager, (int*)&heldRefRaw);
         }
         Struct_140654030_stack* stack = (Struct_140654030_stack*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (medium) stack object
-        int stackCount = stack->unk10;  // src: GUESS (medium) entry count
+        int stackCount = stack->stackCount;  // src: GUESS (medium) entry count
         if (stackCount) {
             BGSSaveLoadFileEntry* savedRef = (BGSSaveLoadFileEntry*)((char**)stack->unk00)[(unsigned)(stackCount - 1)];  // src: GUESS (medium) top entry
             if (savedRef) {

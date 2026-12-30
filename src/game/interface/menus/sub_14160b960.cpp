@@ -23,7 +23,7 @@ namespace {
 // Struct_14160b960_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160b960_self {
     unsigned char _pad_0[0x28];
-    long long unk28;                    // 28
+    long long children;                    // 28  src: GUESS (low)
     long long unk30;                    // 30
     unsigned char _pad_38[0x10];
     long long unk48;  // 48
@@ -36,7 +36,7 @@ extern "C" void sub_1415e7590(UI_element* self, void* value);
 extern "C" unsigned long long sub_14160b960(Struct_14160b960_self* self /* src: GUESS (high) */, long long arg /* src: GUESS (medium) */) {
     self->unk48 = arg;
     u64 i = 0;  // src: GUESS (high)
-    long long children = self->unk28;  // src: GUESS (medium)
+    long long children = self->children;  // src: GUESS (medium)
     unsigned long long count = (self->unk30 - children) >> 3;  // src: GUESS (medium)
     if (count) {
         do {
@@ -58,7 +58,7 @@ extern "C" unsigned long long sub_14160b960(Struct_14160b960_self* self /* src: 
             } else {
                 fn(child, arg);
             }
-            children = self->unk28;
+            children = self->children;
             ++i;
             count = (self->unk30 - children) >> 3;
         } while (i < count);

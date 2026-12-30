@@ -15,7 +15,7 @@ struct Struct_140cfc5b0_buffer_b {
 namespace {
 // Struct_140cfc5b0_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfc5b0_buffer {
-    long long unk00;                    // 00
+    long long length;                    // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -34,7 +34,7 @@ extern "C" long long* sub_140cfc5b0(GString* outStr /* src: GUESS (medium) */, v
         buffer = (Struct_140cfc5b0_buffer*)obj->vtbl->Alloc_A(obj, length + 0x10, 0);
         *(char*)&((Struct_140cfc5b0_buffer_b*)((char*)buffer + length))->unk0C = 0;
         buffer->unk08 = 1;
-        buffer->unk00 = length;
+        buffer->length = length;
     } else {
         // Empty string: share the static buffer and bump its refcount.
         _InterlockedExchangeAdd(&g_GString_data, 1);

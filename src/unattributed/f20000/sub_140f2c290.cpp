@@ -8,9 +8,9 @@ namespace {
 struct Struct_140f2c290_self {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* origin;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
-    void* unk38;  // 38
+    void* fallback;  // 38  src: GUESS (low)
     unsigned char _pad_40[0xC];
     float unk4C;                        // 4C
     float unk50;                        // 50
@@ -35,7 +35,7 @@ struct Struct_140f2c290_self {
     unsigned char _pad_1A0[0x24];
     float unk1C4;  // 1C4
     unsigned char _pad_1C8[0x88];
-    float unk250;  // 250
+    float scale;  // 250  src: GUESS (low)
     unsigned char _pad_254[0x4];
 };
 static_assert(sizeof(Struct_140f2c290_self) == 0x258, "Struct_140f2c290_self layout");
@@ -45,8 +45,8 @@ extern "C" float DAT_1420cf200;
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (medium) */, const float* pointA /* src: GUESS (low) */, const float* pointB /* src: GUESS (low) */) {
-    float scale = self->unk250;  // src: GUESS (low)
-    const float* origin = (const float*)self->unk20;  // src: GUESS (low)
+    float scale = self->scale;  // src: GUESS (low)
+    const float* origin = (const float*)self->origin;  // src: GUESS (low)
 
     float originX = scale * self->unk4C + origin[0];  // src: GUESS (low)
     float originY = scale * self->unk50 + origin[1];  // src: GUESS (low)
@@ -113,7 +113,7 @@ extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (mediu
     if (edgeLen1 > eps) {
         float proj1 = (d1y * self->unkFC + d1x * self->unkF8) + d1z * self->unk100;  // src: GUESS (low)
         if (proj1 >= 0.0f && proj1 <= edgeLen1) {
-            const float* base1 = (const float*)self->unk38;  // src: GUESS (low)
+            const float* base1 = (const float*)self->fallback;  // src: GUESS (low)
             float t = proj1 / edgeLen1;  // src: GUESS (low)
             rz = (scale * base1[2] + origin[2]) + t * self->unk184;
             ry = (scale * base1[1] + origin[1]) + t * self->unk180;
@@ -127,7 +127,7 @@ extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (mediu
     } else if (edgeLen1 < -eps) {
         float proj1 = (d1y * self->unkFC + d1x * self->unkF8) + d1z * self->unk100;  // src: GUESS (low)
         if (proj1 >= edgeLen1 && proj1 <= 0.0f) {
-            const float* base1 = (const float*)self->unk38;  // src: GUESS (low)
+            const float* base1 = (const float*)self->fallback;  // src: GUESS (low)
             float t = proj1 / edgeLen1;  // src: GUESS (low)
             rz = (scale * base1[2] + origin[2]) + t * self->unk184;
             ry = (scale * base1[1] + origin[1]) + t * self->unk180;
@@ -144,7 +144,7 @@ extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (mediu
     if (edgeLen2 > eps) {
         float proj2 = (d1y * self->unkFC + d1x * self->unkF8) + d1z * self->unk100;  // src: GUESS (low)
         if (proj2 >= 0.0f && proj2 <= edgeLen2) {
-            const float* base2 = (const float*)self->unk38;  // src: GUESS (low)
+            const float* base2 = (const float*)self->fallback;  // src: GUESS (low)
             float t = proj2 / edgeLen2;  // src: GUESS (low)
             rz = (scale * base2[2] + origin[2]) + e1z * t;
             ry = (scale * base2[1] + origin[1]) + e1y * t;
@@ -158,7 +158,7 @@ extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (mediu
     } else if (edgeLen2 < -eps) {
         float proj2 = (d1y * self->unkFC + d1x * self->unkF8) + d1z * self->unk100;  // src: GUESS (low)
         if (proj2 >= edgeLen2 && proj2 <= 0.0f) {
-            const float* base2 = (const float*)self->unk38;  // src: GUESS (low)
+            const float* base2 = (const float*)self->fallback;  // src: GUESS (low)
             float t = proj2 / edgeLen2;  // src: GUESS (low)
             rz = (scale * base2[2] + origin[2]) + e1z * t;
             ry = (scale * base2[1] + origin[1]) + e1y * t;
@@ -171,7 +171,7 @@ extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (mediu
         }
     }
 
-    const float* fallback = (const float*)self->unk38;  // src: GUESS (low)
+    const float* fallback = (const float*)self->fallback;  // src: GUESS (low)
     rz = scale * fallback[2] + origin[2];
     ry = scale * fallback[1] + origin[1];
     rx = scale * fallback[0] + origin[0];

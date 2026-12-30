@@ -10,7 +10,7 @@ namespace {
 // Struct_140450980_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140450980_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int tlsGen;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140450980_tlsBlock) == 0x2A10, "Struct_140450980_tlsBlock layout");
@@ -20,8 +20,8 @@ namespace {
 // Struct_140450980_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140450980_node {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* keyHolder;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140450980_node) == 0x18, "Struct_140450980_node layout");
 }
@@ -59,7 +59,7 @@ void IAIWorldLocation::DispatchKeyedHandler() {
     if (self == nullptr) return;
     void** keyHolder = (void**)((void* (*)(void*))(*(const BGSAIWorldLocationPointRadius_vtbl**)self)->QType)(self);  // src: GUESS (low)
     Struct_140450980_tlsBlock* tlsBlock = (Struct_140450980_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (medium)
-    int tlsGen = tlsBlock->unk2A08;  // src: GUESS (medium)
+    int tlsGen = tlsBlock->tlsGen;  // src: GUESS (medium)
     if (tlsGen < AIProcess_ProcessLand_High_guard) {
         // double-checked init: the guard is re-tested under the lock
         crt_Init_thread_header(&AIProcess_ProcessLand_High_guard);
@@ -79,12 +79,12 @@ void IAIWorldLocation::DispatchKeyedHandler() {
         // bucket index from the low hash bits; walk the collision chain for the matching key
         unsigned long long bucket = (unsigned int)AIProcess_ProcessLand_High_static_qword - 1u & hashOut[0];  // src: GUESS (medium)
         Struct_140450980_node* node = &((Struct_140450980_node*)AIProcess_ProcessLand_High_static_ptr_2)[bucket];  // src: GUESS (medium)
-        if (node->unk10 != 0) {
+        if (node->next != 0) {
             while (node->unk00 != (unsigned long long)*keyHolder) {
-                node = (Struct_140450980_node*)node->unk10;
+                node = (Struct_140450980_node*)node->next;
                 if (node == AIProcess_ProcessLand_High_static_ptr) return;
             }
-            keyHolder = (void**)node->unk08;
+            keyHolder = (void**)node->keyHolder;
             if (keyHolder != 0) {
                 ((IBSTCreator*)keyHolder)->Destroy((void*)self);
             }

@@ -41,7 +41,7 @@ namespace {
 // Struct_140ed3410_bucketStart: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed3410_bucketStart {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed3410_bucketStart) == 0x18, "Struct_140ed3410_bucketStart layout");
 }
@@ -152,7 +152,7 @@ extern "C" long long sub_140ed3410(Struct_140ecfb80* self /* src: GUESS (high) *
                                 bucket->unk10 = (unsigned long long)freeSlot;
                             }
                         } else {
-                            for (Struct_140ed3410_iter* iter = (Struct_140ed3410_iter*)bucketStart->unk10; (char*)iter != (char*)bucket; iter = (Struct_140ed3410_iter*)iter->unk10)  // src: GUESS (medium)
+                            for (Struct_140ed3410_iter* iter = (Struct_140ed3410_iter*)bucketStart->freeSlot; (char*)iter != (char*)bucket; iter = (Struct_140ed3410_iter*)iter->unk10)  // src: GUESS (medium)
                                 bucketStart = (Struct_140ed3410_bucketStart*)iter;
                             if (freeSlot) {
                                 cpy24((Struct_140ed3410_cpy24_d*)freeSlot, (Struct_140ed3410_cpy24_d*)bucket);
@@ -160,7 +160,7 @@ extern "C" long long sub_140ed3410(Struct_140ecfb80* self /* src: GUESS (high) *
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            *(unsigned long long*)&bucketStart->unk10 = (unsigned long long)freeSlot;
+                            *(unsigned long long*)&bucketStart->freeSlot = (unsigned long long)freeSlot;
                             cpy24((Struct_140ed3410_cpy24_d*)bucket, (Struct_140ed3410_cpy24_d*)oldEntries);
                             newSize = self->unk10;
                             bucket->unk10 = newSize;

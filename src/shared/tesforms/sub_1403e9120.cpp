@@ -43,7 +43,7 @@ struct Struct_1403e9120_scrapTable {
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x14];
-    void* unk38;  // 38
+    void* entries;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e9120_scrapTable) == 0x40, "Struct_1403e9120_scrapTable layout");
 }
@@ -137,7 +137,7 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
     Struct_1403e9120_scrapTable* scrapTable = (Struct_1403e9120_scrapTable*)self->unk90;  // src: GUESS (medium)
     Struct_1403e9120_entry* cur = 0;
     Struct_1403e9120_entry* end = 0;
-    Struct_1403e9120_entry* entries = (Struct_1403e9120_entry*)scrapTable->unk38;
+    Struct_1403e9120_entry* entries = (Struct_1403e9120_entry*)scrapTable->entries;
     if (entries) {
         end = entries + scrapTable->unk1C;
         bool found = false;
@@ -154,7 +154,7 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
 
     for (;;) {
         Struct_1403e9120_scrapTable* t = (Struct_1403e9120_scrapTable*)self->unk90;
-        Struct_1403e9120_entry* d = (Struct_1403e9120_entry*)t->unk38;
+        Struct_1403e9120_entry* d = (Struct_1403e9120_entry*)t->entries;
         Struct_1403e9120_entry* curEnd = d ? (d + t->unk1C) : 0;
         if (cur == curEnd)
             break;

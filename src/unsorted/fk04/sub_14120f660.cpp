@@ -6,8 +6,8 @@ namespace {
 // Struct_14120f660_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120f660_data {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float low;                        // 20  src: GUESS (low)
+    float high;                        // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120f660_data) == 0x28, "Struct_14120f660_data layout");
 }
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_14120f660_data) == 0x28, "Struct_14120f660_data layo
 extern "C" float sub_14120f660(float val, const Struct_14120f660_data* data) {
     float sign = (val < 0.0f) ? -1.0f : 1.0f;
     float absVal = fabsf(val);
-    float low = data->unk20;
-    float high = data->unk24;
+    float low = data->low;
+    float high = data->high;
 
     if (absVal <= low) {
         if (low > 0.0f) {

@@ -15,7 +15,7 @@ namespace {
 // Struct_1412577a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412577a0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* pendingCallback;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412577a0_a2) == 0x40, "Struct_1412577a0_a2 layout");
 }
@@ -36,7 +36,7 @@ extern "C" long long sub_1412577a0(Struct_1412577a0_a1* mgr /* src: GUESS (low) 
             slf_buf_t1& callbackResult = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
             static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: callbackResult overruns its retail slot");
             callbackResult = 0;
-            void* o = func->unk38;
+            void* o = func->pendingCallback;
             if (o) {
                 callbackResult = (*(long long (**)(void*, void*))(*(char**)o + 0))(o, buf);
                 c = mgr->unkC8;
@@ -44,10 +44,10 @@ extern "C" long long sub_1412577a0(Struct_1412577a0_a1* mgr /* src: GUESS (low) 
             status = sub_1412bea20(c, buf);
         }
     }
-    void* pendingCallback = func->unk38;
+    void* pendingCallback = func->pendingCallback;
     if (pendingCallback) {
         (*(void (**)(void*, char))(*(char**)pendingCallback + 0x20))(pendingCallback, pendingCallback != func);
-        func->unk38 = 0;
+        func->pendingCallback = 0;
     }
     return status;
 }

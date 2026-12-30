@@ -11,7 +11,7 @@ namespace {
 struct Struct_140ad9310_s {
     void* unk00;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int count;                          // 0C  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140ad9310_s) == 0x18, "Struct_140ad9310_s layout");
@@ -61,12 +61,12 @@ extern "C" void** sub_140ad9310(hkbWorld* self) {
     Struct_140ad9310_s* s = (Struct_140ad9310_s*)self->unk150;
     if (s) {
         DeleteCriticalSection((LPCRITICAL_SECTION)&s->unk10);
-        int cnt = s->unk0C;
+        int cnt = s->count;
         s->unk08 = 0;
         if (cnt >= 0)
             FreeMem(s->unk00, (unsigned int)((unsigned int)cnt & 0x3fffffff) << 5);
         s->unk00 = 0;
-        s->unk0C = 0x80000000;
+        s->count = 0x80000000;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mm = tls->heap;
         mm->blockFree(s, 0x38);

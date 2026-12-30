@@ -7,7 +7,7 @@ namespace {
 // Struct_140b2c940_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2c940_a1 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* subRoot;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b2c940_a1) == 0x88, "Struct_140b2c940_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 struct Struct_140b2c940_item {
     unsigned char _pad_0[0x48];
     unsigned long long unk48;           // 48
-    void* unk50;                        // 50
+    void* childObj;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b2c940_item) == 0x58, "Struct_140b2c940_item layout");
 }
@@ -52,7 +52,7 @@ extern "C" void sub_140b2c940(Struct_140b2c940_a1* val /* src: GUESS (medium) */
         (*(void (**)(void*, char*, void*, const char*, void*))(*(char**)loader + 0x18))(
             loader, (char*)val, loadCtx, key, hkbBehaviorGraphClass);
         hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tbl, key, val);
-        void* subRoot = val->unk80;
+        void* subRoot = val->subRoot;
         int i = 0;
         arr.capacityAndFlags = 0x80000000;
         arr.data = 0;
@@ -63,7 +63,7 @@ extern "C" void sub_140b2c940(Struct_140b2c940_a1* val /* src: GUESS (medium) */
             do {
                 Struct_140b2c940_item* item = (Struct_140b2c940_item*)*(char**)((char*)arr.data + offset);
                 uintptr_t childKey = (uintptr_t)item->unk48 & ~(uintptr_t)1;
-                char* childObj = (char*)item->unk50;
+                char* childObj = (char*)item->childObj;
                 sub_140b2c940((Struct_140b2c940_a1*)childObj, loadCtx, (const char*)childKey, loader, tbl);
                 ++i;
                 offset += 8;

@@ -8,7 +8,7 @@ namespace {
 // Struct_1404107b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404107b0_self {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int stamp;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1404107b0_self) == 0x28, "Struct_1404107b0_self layout");
@@ -38,10 +38,10 @@ char SkySound::HandleCheckTime(int intervalMs /* src: GUESS (low) */) {
     SKD_FN(1404107b0);
     Struct_1404107b0_self* self /* src: GUESS (medium) */ = (Struct_1404107b0_self*)this;
     DWORD tick = GetTickCount();  // src: GUESS (high)
-    unsigned int stamp = self->unk20;  // src: GUESS (medium) packed timestamp + flag bit
+    unsigned int stamp = self->stamp;  // src: GUESS (medium) packed timestamp + flag bit
     if (tick <= (stamp & 0x7FFFFFFFu))
         return 0;
-    self->unk20 = (((unsigned int)(tick + intervalMs) ^ stamp) & 0x7FFFFFFFu) ^ stamp;
+    self->stamp = (((unsigned int)(tick + intervalMs) ^ stamp) & 0x7FFFFFFFu) ^ stamp;
     return 1;
 }
 

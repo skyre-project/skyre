@@ -143,7 +143,7 @@ struct Struct_141140bb0_face {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
     unsigned char unk28[0x28];  // +28
-    int unk50;  // 50
+    int compIndex;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_141140bb0_face) == 0x58, "Struct_141140bb0_face layout");
@@ -296,7 +296,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
     }
 
     for (Struct_141140bb0_face* face = (Struct_141140bb0_face*)mesh->unk30; face; face = (Struct_141140bb0_face*)face->unk00) {
-        intptr_t compIdx = face->unk50;
+        intptr_t compIdx = face->compIndex;
         if ((int)compIdx != -1) {
             if (!outBase[compIdx]) {
                 void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -306,7 +306,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                 outBase[compIdx] = (char*)obj;
                 obj->unk40 = mesh->unk40;
             }
-            Map* vmap = ((Map**)tempArr.data)[face->unk50];
+            Map* vmap = ((Map**)tempArr.data)[face->compIndex];
             Struct_141140bb0_newFace* newFace = (Struct_141140bb0_newFace*)hkgpAbstractMeshDefinitions_List_allocate_520d0(outBase[compIdx] + 0x28, face);
             unsigned long long* dstV = &newFace->unk10;
             intptr_t diff = (char*)face - (char*)newFace;
@@ -326,7 +326,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                 unsigned long long rawE = ((unsigned long long*)&face->unk28[0])[e];
                 unsigned long long eIdx = rawE & 3;
                 Struct_141140bb0_ePtr* ePtr = (Struct_141140bb0_ePtr*)(rawE & ~3ULL);
-                if (ePtr && ePtr->unk50 == face->unk50) {
+                if (ePtr && ePtr->unk50 == face->compIndex) {
                     unsigned long long key = (unsigned long long)ePtr + eIdx;
                     unsigned long long found = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(edgeMap, key, 0);
                     unsigned int fIdx = found & 3;

@@ -9,7 +9,7 @@ namespace {
 // Struct_140ee4630_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee4630_base {
     unsigned char _pad_0[0x2D8];
-    int unk2D8;                         // 2D8
+    int state;                         // 2D8  src: GUESS (low)
     unsigned char unk2DC;               // 2DC
     unsigned char _pad_2DD[0x13];
     void* unk2F0;  // 2F0
@@ -21,10 +21,10 @@ extern "C" long DAT_1420cedd0;
 extern "C" void* DAT_1420cedd8;
 extern "C" unsigned char sub_140ee4630(Struct_140ee4630_base* self /* src: GUESS (high) */) {
     Struct_140ee4630_base* base = self;  // src: GUESS (medium)
-    int state = base->unk2D8;  // src: GUESS (medium)
+    int state = base->state;  // src: GUESS (medium)
     if (state == 4) {
         NiThread_Resume_Thunk(base->unk2F0);
-        base->unk2D8 = 1;
+        base->state = 1;
     } else if ((unsigned)(state - 1) > 1) {
         return base->unk2DC;
     }
@@ -34,6 +34,6 @@ extern "C" unsigned char sub_140ee4630(Struct_140ee4630_base* self /* src: GUESS
     if (held)
         ((PolymorphicObject*)held)->DeletingDtor(1);
     base->unk2F0 = 0;
-    base->unk2D8 = 0;
+    base->state = 0;
     return base->unk2DC;
 }

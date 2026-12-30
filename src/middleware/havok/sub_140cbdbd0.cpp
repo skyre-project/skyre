@@ -9,7 +9,7 @@ namespace {
 // Struct_140cbdbd0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cbdbd0_p {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* variant;                        // 10  src: GUESS (low)
     unsigned char unk18;                // 18
     unsigned char unk19;                // 19
     unsigned char _pad_1A[0x6];
@@ -40,7 +40,7 @@ extern "C" unsigned char sub_140cbdbd0(ArrData* self /* src: GUESS (medium) */, 
         Struct_140cbdbd0_p* p = &((Struct_140cbdbd0_p*)self->data)[(long long)idx];
         self->size = idx + 1;
         _mm_storeu_si128((__m128i*)p, handleVec);
-        p->unk10 = variant;
+        p->variant = variant;
         p->unk19 = storeFlag != 0;
         p->unk18 = 1;
         return storeFlag != 0;

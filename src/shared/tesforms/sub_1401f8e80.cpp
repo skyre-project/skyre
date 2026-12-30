@@ -44,7 +44,7 @@ struct Struct_1401f8e80_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f8e80_bucket) == 0x18, "Struct_1401f8e80_bucket layout");
 }
@@ -99,12 +99,12 @@ extern "C" long long sub_1401f8e80(clib::BSTScatterTable* table /* src: GUESS (m
         if (buckets) {
             unsigned long long bucketIdx = (unsigned)hashKey & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
             bucket = (Struct_1401f8e80_bucket*)(buckets + 0x18ULL * bucketIdx);
-            if (!bucket->unk10) goto LABEL_8;
+            if (!bucket->next) goto LABEL_8;
         } else {
             goto LABEL_8;
         }
         while (bucket->unk00 != id) {
-            bucket = (Struct_1401f8e80_bucket*)bucket->unk10;
+            bucket = (Struct_1401f8e80_bucket*)bucket->next;
             if ((char*)bucket == (char*)table->sentinel) goto LABEL_8;
         }
         node = (Struct_1401f8e80_node*)bucket->unk08;

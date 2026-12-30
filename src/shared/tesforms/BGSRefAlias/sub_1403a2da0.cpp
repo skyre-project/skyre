@@ -26,7 +26,7 @@ namespace {
 // Struct_1403a2da0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a2da0_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
@@ -43,7 +43,7 @@ extern "C" void sub_1403a2da0(Struct_1403a2da0_self* self /* src: GUESS (low) */
     try {
         Struct_1403a2da0_arr* arr = (Struct_1403a2da0_arr*)self->unk20;  // src: GUESS (medium) element array
         if (arr) {
-            unsigned count = self->unk04;  // src: GUESS (high) count at +4
+            unsigned count = self->count;  // src: GUESS (high) count at +4
             if (count) {
                 do {
                     --count;
@@ -58,11 +58,11 @@ extern "C" void sub_1403a2da0(Struct_1403a2da0_self* self /* src: GUESS (low) */
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arr, false);
-            *(unsigned long long*)&self->unk04 = 0;
+            *(unsigned long long*)&self->count = 0;
             self->unk20 = 0;
             self->unk0C = 0;
         } else {
-            *(unsigned long long*)&self->unk04 = 0;
+            *(unsigned long long*)&self->count = 0;
             self->unk0C = 0;
         }
     } catch (...) {

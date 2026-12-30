@@ -8,7 +8,7 @@ struct Struct_1411a3590_e {
     long long unk00;                    // 00
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
-    long long unk10;                    // 10
+    long long ent;                    // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -75,7 +75,7 @@ extern "C" void sub_1411a3590(char* png, Struct_1411a3590_info* info, Struct_141
                     nm = nm + 1;
                 } while (c != '\0');
                 void* ent = png_malloc(png, (int)in->unk18 * 10);
-                e->unk10 = (long long)ent;
+                e->ent = (long long)ent;
                 memcpy(ent, (void*)in->unk10, (long long)(int)in->unk18 * 10);
                 i = i + 1;
                 e->unk18 = in->unk18;

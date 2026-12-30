@@ -6,7 +6,7 @@ namespace {
 // Struct_140d7cae0_srcState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7cae0_srcState {
     void* unk00;                        // 00
-    char* unk08;                        // 08
+    char* state;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7cae0_srcState) == 0x10, "Struct_140d7cae0_srcState layout");
 }
@@ -38,7 +38,7 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
 extern "C" unsigned long long sub_140d7cae0(Struct_140d7cae0_dstState* dstState /* src: GUESS (medium) */, Struct_140d7cae0_srcState* srcState /* src: GUESS (medium) */) {
     GString_assign_fd1f0((unsigned long long*)dstState, (unsigned long long*)srcState->unk00);
-    Struct_140d7cae0_state* state = (Struct_140d7cae0_state*)srcState->unk08;  // src: GUESS (medium) incoming state block at +0x8
+    Struct_140d7cae0_state* state = (Struct_140d7cae0_state*)srcState->state;  // src: GUESS (medium) incoming state block at +0x8
     if (state->unk00 == 0) {
         void* held = state->unk08;  // src: GUESS (medium) pointer held by incoming state
         if (held)

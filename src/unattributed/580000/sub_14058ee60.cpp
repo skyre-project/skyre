@@ -4,7 +4,7 @@
 namespace {
 // Struct_14058ee60_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058ee60_vec {
-    long long unk00;                    // 00
+    long long beginPtr;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
 };
@@ -15,7 +15,7 @@ extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 // sub_14058ee60: std::vector<CHN*> destructor body (free begin buffer, zero begin/end/cap)
 extern "C" __int64 sub_14058ee60(Struct_14058ee60_vec* vec /* src: GUESS (high) */) {
-    __int64 beginPtr = vec->unk00;  // src: GUESS (medium)
+    __int64 beginPtr = vec->beginPtr;  // src: GUESS (medium)
     s64 result;  // src: GUESS (low)
     if (beginPtr) {
         // Large blocks store the original allocation pointer just before the buffer.
@@ -27,7 +27,7 @@ extern "C" __int64 sub_14058ee60(Struct_14058ee60_vec* vec /* src: GUESS (high) 
         }
         ((void (*)(__int64))operator_delete_sized)(beginPtr);
         result = 0;
-        vec->unk00 = 0;
+        vec->beginPtr = 0;
         vec->unk08 = 0;
         vec->unk10 = 0;
     }

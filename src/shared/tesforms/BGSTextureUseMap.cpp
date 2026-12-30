@@ -32,7 +32,7 @@ namespace {
 struct Struct_140216a40_cacheMap {
     Struct_140216a40_unk00_2* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* buckets;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140216a40_cacheMap) == 0x18, "Struct_140216a40_cacheMap layout");
 }
@@ -40,8 +40,8 @@ namespace {
 // Struct_140216a40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140216a40_entry {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char unk0C;                // 0C
+    unsigned int entryKey;                 // 08  src: GUESS (low)
+    unsigned char use;                // 0C  src: GUESS (low)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_140216a40_entry) == 0x10, "Struct_140216a40_entry layout");
@@ -120,12 +120,12 @@ void BGSTextureUseMap::CollectTexUseDataRecursive(NiAVObject* node /* src: GUESS
             if (cacheMap) {
                 unsigned key = lookupKey;  // src: GUESS (medium)
                 unsigned bucketIdx = (*(unsigned (**)(char*, unsigned*))(cacheMap->unk00)->unk08)((char*)cacheMap, &key);  // src: GUESS (low)
-                char** buckets = (char**)cacheMap->unk10;  // src: GUESS (low)
+                char** buckets = (char**)cacheMap->buckets;  // src: GUESS (low)
                 for (Struct_140216a40_entry* entry = (Struct_140216a40_entry*)buckets[bucketIdx]; entry; entry = (Struct_140216a40_entry*)entry->unk00) {  // src: GUESS (low)
-                    unsigned entryKey = entry->unk08;  // src: GUESS (low)
+                    unsigned entryKey = entry->entryKey;  // src: GUESS (low)
                     unsigned searchKey = lookupKey;  // src: GUESS (low)
                     if ((*(bool (**)(char*, unsigned*, unsigned*))(cacheMap->unk00)->unk10)((char*)cacheMap, &searchKey, &entryKey)) {
-                        cachedUse = entry->unk0C;
+                        cachedUse = entry->use;
                         break;
                     }
                 }

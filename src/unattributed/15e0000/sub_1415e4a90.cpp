@@ -12,9 +12,9 @@ namespace {
 struct Struct_1415e4a90_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x3C];
-    void* unk40;  // 40
+    void* handler;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
-    void* unk58;  // 58
+    void* secondary;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e4a90_entry) == 0x60, "Struct_1415e4a90_entry layout");
 }
@@ -30,14 +30,14 @@ extern "C" long long sub_1415e4a90(int key /* src: GUESS (high) */, Opaque_1415e
         result = (long long)table;
         Struct_1415e4a90_entry* entry = (Struct_1415e4a90_entry*)table[i];  // src: GUESS (medium)
         if (key == entry->unk00) {
-            void* handler = entry->unk40;  // src: GUESS (low)
+            void* handler = entry->handler;  // src: GUESS (low)
             if (handler) {
                 int flagsCopy = flags;  // src: GUESS (low)
                 int args[10];  // src: GUESS (low)
                 args[0] = key;
                 result = (*(long long (**)(void*, int*, void*, int*))(*(char**)handler + 0x10))(handler, args, ctx, &flagsCopy);
             }
-            Opaque_1415e4a90_secondary* secondary = (Opaque_1415e4a90_secondary*)entry->unk58;  // src: GUESS (low)
+            Opaque_1415e4a90_secondary* secondary = (Opaque_1415e4a90_secondary*)entry->secondary;  // src: GUESS (low)
             if (secondary)
                 result = BSPlatform_DispatchEventToHandlers(secondary, key, ctx, flags);
         }

@@ -198,8 +198,8 @@ namespace {
 // Struct_140171e90_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140171e90_rec {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned short unk14;               // 14
+    unsigned int auiOutBaseID;                 // 10  src: GUESS (low)
+    unsigned short ausOutUniqueID;               // 14  src: GUESS (low)
     unsigned char _pad_16[0x2];
 };
 }
@@ -673,8 +673,8 @@ void ExtraDataList::GetUniqueID(unsigned short* ausOutUniqueID /* name src: FO4_
     // record type 0x9f is the extra entry carrying the id/count pair
     Struct_140171e90_rec* rec = (Struct_140171e90_rec*)self->GetExtraByType(0x9f);  // src: GUESS (medium)
     if (rec) {
-        *ausOutUniqueID = rec->unk14;
-        *auiOutBaseID = rec->unk10;
+        *ausOutUniqueID = rec->ausOutUniqueID;
+        *auiOutBaseID = rec->auiOutBaseID;
         return;
     }
     *ausOutUniqueID = 0;

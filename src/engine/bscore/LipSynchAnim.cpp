@@ -33,9 +33,9 @@ namespace {
 // Struct_1402431c0_lipOut: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402431c0_lipOut {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int audioSize;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x4];
-    unsigned int unk34;                 // 34
+    unsigned int audioOff;                 // 34  src: GUESS (low)
     void* unk38;                        // 38
 };
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_1402447f0_job: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402447f0_job {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long nextJob;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402447f0_job) == 0x20, "Struct_1402447f0_job layout");
 }
@@ -132,7 +132,7 @@ namespace {
 // Struct_1402447f0_jobCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402447f0_jobCtx {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* handler;                        // 08  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -238,12 +238,12 @@ char* LipSynchAnim::LoadFromStream(BSIStream* self) {
 done:
     if (isFuz(fuzHdr.magic) && lipOut) {
         unsigned audioOff = payloadBase + fuzHdr.lipSize;  // src: GUESS (medium)
-        lipOut->unk34 = audioOff;
+        lipOut->audioOff = audioOff;
         unsigned audioSize = streamSize(stream) - audioOff;  // src: GUESS (medium)
-        lipOut->unk2C = audioSize;
+        lipOut->audioSize = audioSize;
         lipOut->unk38 = mmAlloc(audioSize);
-        BSIOStreamTraits_Seek(stream, lipOut->unk34, 0);  // src: GUESS (low)
-        BSIOStreamTraits_Read(stream, lipOut->unk38, lipOut->unk2C);  // src: GUESS (low)
+        BSIOStreamTraits_Seek(stream, lipOut->audioOff, 0);  // src: GUESS (low)
+        BSIOStreamTraits_Read(stream, lipOut->unk38, lipOut->audioSize);  // src: GUESS (low)
     }
     return (char*)lipOut;  // src: GUESS (low)
 }
@@ -425,10 +425,10 @@ void LipSynchAnim::Compress(void* ctx__p, long long extra /* src: GUESS (low) */
         BSResource_MergeSortList((char*)queue, (long long*)&list, extra);
         Struct_1402447f0_job* job = list;  // src: GUESS (medium)
         while (job) {
-            Struct_1402447f0_job* nextJob = (Struct_1402447f0_job*)job->unk18;
-            job->unk18 = 0;
+            Struct_1402447f0_job* nextJob = (Struct_1402447f0_job*)job->nextJob;
+            job->nextJob = 0;
             BSTaskPool_ReleaseJob(ctx->unk00, (BSResourceEntry*)job);
-            LoadNotifyTarget* handler = (LoadNotifyTarget*)ctx->unk08;  // src: GUESS (low)
+            LoadNotifyTarget* handler = (LoadNotifyTarget*)ctx->handler;  // src: GUESS (low)
             if (handler)
                 handler->Notify();
             ++*(long*)&ctx->unk10;

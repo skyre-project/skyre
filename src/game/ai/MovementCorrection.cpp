@@ -68,9 +68,9 @@ struct Struct_14121a2f0_out {
     float v58[3];                       // 58
     float v64[3];                       // 64
     float v70[3];                       // 70
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
+    unsigned int correctionStartTime;                 // 7C  src: GUESS (medium)
+    unsigned int correctionEndTime;                 // 80  src: GUESS (medium)
+    unsigned int correctionStartRotateTime;                 // 84  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14121a2f0_out) == 0x88, "Struct_14121a2f0_out layout");
 extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float euler0 /* src: GUESS (low) */, float euler1 /* src: GUESS (low) */, float euler2 /* src: GUESS (low) */, void* rotOut /* src: GUESS (low) */);
@@ -393,9 +393,9 @@ bool MovementCorrection::ComputeCorrectionFixedDelta(MovementTweenerArbiter* nod
         out->euler[2] = fmodf(rz - negPi, twoPi) + pi;
     }
 
-    out->unk7C = state->correctionStartTime;
-    out->unk80 = state->correctionEndTime;
-    out->unk84 = state->correctionStartRotateTime;
+    out->correctionStartTime = state->correctionStartTime;
+    out->correctionEndTime = state->correctionEndTime;
+    out->correctionStartRotateTime = state->correctionStartRotateTime;
 
     out->v4c[0] = NiPoint3_ZERO;
     out->v4c[1] = g_HighProcessData_ctor_float;

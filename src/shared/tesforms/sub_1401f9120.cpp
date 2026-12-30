@@ -29,7 +29,7 @@ struct Struct_1401f9120_self {
     int unk0C;                          // 0C
     void* unk10;                        // 10
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* slots;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f9120_self) == 0x30, "Struct_1401f9120_self layout");
 }
@@ -42,7 +42,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401f9120(Struct_1401f9120_self* self /* src: GUESS (medium) */) {
     try {
-        Struct_1401f9120_slots* slots = (Struct_1401f9120_slots*)self->unk28;  // src: GUESS (medium)
+        Struct_1401f9120_slots* slots = (Struct_1401f9120_slots*)self->slots;  // src: GUESS (medium)
         if (slots) {
             int remaining = self->unk0C;  // src: GUESS (medium)
             if (remaining) {
@@ -61,14 +61,14 @@ extern "C" void sub_1401f9120(Struct_1401f9120_self* self /* src: GUESS (medium)
                     }
                     slot += 3;
                 } while (remaining);
-                slots = (Struct_1401f9120_slots*)self->unk28;
+                slots = (Struct_1401f9120_slots*)self->slots;
             }
             // Lazily initialise the allocator guard before freeing the slot array
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(slots, false);
             self->unk0C = 0;
-            self->unk28 = 0;
+            self->slots = 0;
         } else {
             self->unk0C = 0;
         }

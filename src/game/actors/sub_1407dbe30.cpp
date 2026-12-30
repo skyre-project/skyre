@@ -65,7 +65,7 @@ namespace {
 // Struct_1407dbe30_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dbe30_listNode {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dbe30_listNode) == 0x10, "Struct_1407dbe30_listNode layout");
 }
@@ -160,7 +160,7 @@ extern "C" void sub_1407dbe30(Struct_1407dbe30_self* self /* src: GUESS (high) *
                                 found = true;
                                 break;
                             }
-                            listNode = (Struct_1407dbe30_listNode*)listNode->unk08;
+                            listNode = (Struct_1407dbe30_listNode*)listNode->next;
                         }
                         bhkWorldObject* owner = (bhkWorldObject*)(found ? bodyNode : 0);  // src: GUESS (medium) owner of matching node
                         if (owner) {

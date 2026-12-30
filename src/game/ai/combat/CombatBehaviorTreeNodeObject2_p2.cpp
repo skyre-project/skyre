@@ -24,7 +24,7 @@ namespace {
 // Struct_140892270_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140892270_cur {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* hashMap;                        // 18  src: GUESS (low)
     Struct_140892270_cur* unk20;        // 20
     unsigned char _pad_28[0x130];
     Struct_140892270_cur* unk158;  // 158
@@ -45,9 +45,9 @@ namespace {
 // Struct_140892270_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140892270_node {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int offset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140892270_node) == 0x18, "Struct_140892270_node layout");
 }
@@ -61,8 +61,8 @@ struct Struct_140892270_hashMap {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* buckets;                        // 28  src: GUESS (low)
+    void* storage;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140892270_hashMap) == 0x38, "Struct_140892270_hashMap layout");
 }
@@ -100,34 +100,34 @@ long long CombatBehaviorTreeNodeObject2::Enter_CombatBehaviorSetBlackboardData(v
     Struct_140892270_cur* cur = threadCtx->unk6A0;  // src: GUESS (low)
     cur = cur->unk158;
     cur = cur->unk20;
-    Struct_140892270_hashMap* hashMap = (Struct_140892270_hashMap*)cur->unk18;  // src: GUESS (medium)
+    Struct_140892270_hashMap* hashMap = (Struct_140892270_hashMap*)cur->hashMap;  // src: GUESS (medium)
     float cbResult = ((float (*)(void))(((Struct_140892270_this*)this)->unk30))();  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-    char* buckets = (char*)hashMap->unk28;  // src: GUESS (medium)
+    char* buckets = (char*)hashMap->buckets;  // src: GUESS (medium)
     unsigned offset;  // src: GUESS (medium)
     Struct_140892270_node* node;  // src: GUESS (medium)
     unsigned mask = hashMap->unk0C - 1;  // src: GUESS (low)
     unsigned long long bucketIdx = (unsigned long long)mask & (unsigned long long)hash;  // src: GUESS (low)
-    if (buckets && (node = &((Struct_140892270_node*)buckets)[bucketIdx], node->unk10)) {
+    if (buckets && (node = &((Struct_140892270_node*)buckets)[bucketIdx], node->next)) {
         while (node->unk00 != key) {
-            node = (Struct_140892270_node*)node->unk10;
+            node = (Struct_140892270_node*)node->next;
             if ((char*)node == (char*)hashMap->unk18)
                 goto LABEL5;
         }
-        offset = node->unk08;
+        offset = node->offset;
     } else {
     LABEL5:
         // Miss: grow storage and insert a new entry for this key
-        ByteBuffer_ReserveAdvance(&hashMap->unk30, &o, 4);
-        char* storage = (char*)hashMap->unk30;  // src: GUESS (medium)
+        ByteBuffer_ReserveAdvance(&hashMap->storage, &o, 4);
+        char* storage = (char*)hashMap->storage;  // src: GUESS (medium)
         offset = o.v;
         unsigned slotOff = offset;  // src: GUESS (low)
         long long keyPair = (long long)key;  // src: GUESS (low)
         *(unsigned*)(storage + offset) = 0xFF7FFFFF;
         BSTHashMap_Insert_644c0(&hashMap->unk08, &keyPair, &slotOff, &hash);
     }
-    char* base = (char*)hashMap->unk30;  // src: GUESS (medium)
+    char* base = (char*)hashMap->storage;  // src: GUESS (medium)
     *(float*)(base + offset) = cbResult;
     return (long long)base;
 }

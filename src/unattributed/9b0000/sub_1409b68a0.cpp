@@ -25,7 +25,7 @@ namespace {
 // Struct_1409b68a0_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b68a0_prevNode {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b68a0_prevNode) == 0x18, "Struct_1409b68a0_prevNode layout");
 }
@@ -71,7 +71,7 @@ struct Struct_1409b68a0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409b68a0_node* unk10;       // 10
+    Struct_1409b68a0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b68a0_node) == 0x18, "Struct_1409b68a0_node layout");
 }
@@ -133,7 +133,7 @@ extern "C" char sub_1409b68a0(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)map->sentinel);
         // Key not found: take a free slot for the new node.
         count = map->free;
@@ -163,11 +163,11 @@ extern "C" char sub_1409b68a0(clib::BSTScatterTableBody* map /* src: GUESS (medi
             bucket->unk10 = freeSlot;
         } else {
             // Occupant is out of its home bucket: move it to the free slot, put the new key in its place.
-            for (walk = (Struct_1409b68a0_walk*)prevNode->unk10; (char*)walk != (char*)bucket; walk = (Struct_1409b68a0_walk*)walk->unk10)
+            for (walk = (Struct_1409b68a0_walk*)prevNode->freeSlot; (char*)walk != (char*)bucket; walk = (Struct_1409b68a0_walk*)walk->unk10)
                 prevNode = (Struct_1409b68a0_prevNode*)walk;
             *(__m128i*)freeSlot = *(__m128i*)bucket;
             freeSlot->unk10 = bucket->unk10;
-            prevNode->unk10 = (char*)freeSlot;
+            prevNode->freeSlot = (char*)freeSlot;
             head = (char*)map->sentinel;
             bucket->unk00 = *key;
             *(volatile long**)&bucket->unk08 = *value;

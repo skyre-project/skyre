@@ -4,7 +4,7 @@
 namespace {
 // Struct_140a87730_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a87730_a1 {
-    double unk00;                       // 00
+    double number;                       // 00  src: GUESS (low)
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
 };
@@ -21,7 +21,7 @@ extern "C" char sub_140a87730(Struct_140a87730_a1* self /* src: GUESS (high) */)
         return 1;
     if (self->unk08 != 3)
         return 0;
-    double number = self->unk00;
+    double number = self->number;
     double Y;
-    return self->unk00 >= 0.0 && number < 1.844674407370955e19 && modf(number, &Y) == 0.0;
+    return self->number >= 0.0 && number < 1.844674407370955e19 && modf(number, &Y) == 0.0;
 }

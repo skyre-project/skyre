@@ -43,7 +43,7 @@ namespace {
 // Struct_140d3e830_v7: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140d3e830_v7 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long allocHeap;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned short unk20;               // 20
@@ -85,7 +85,7 @@ struct Struct_140d3e830_v40 {
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long listenerBase;           // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3e830_v40) == 0x40, "Struct_140d3e830_v40 layout");
 }
@@ -271,7 +271,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
         unk2648 += 0x50;
         *(unsigned long long*)((char*)unk2660 - 8) = 0;
         *(unsigned long long*)unk2660 = 0;
-        unk2660->unk08 = allocHeap;
+        unk2660->allocHeap = allocHeap;
         unk2660->unk10 = 0;
         unk2660->unk18 = 0;
         unk2660->unk20 = 0;
@@ -376,7 +376,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
         newListener->unk20 = 0;
         newListener->unk28 = 0;
         newListener->unk30 = 0;
-        newListener->unk38 = listenerBase;
+        newListener->listenerBase = listenerBase;
     }
     GFxFontManagerStates* fontManagerStates = self->pFontManagerStates;
     if (fontManagerStates)

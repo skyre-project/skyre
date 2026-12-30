@@ -30,7 +30,7 @@ namespace {
 // Struct_1410f9b40_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f9b40_prevNode {
     unsigned char _pad_0[0x1010];
-    Struct_1410f9b40_followingNode* unk1010;  // 1010
+    Struct_1410f9b40_followingNode* nextNode;  // 1010  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410f9b40_prevNode) == 0x1018, "Struct_1410f9b40_prevNode layout");
 }
@@ -52,7 +52,7 @@ extern "C" void sub_1410f9b40(Struct_1410f9b40_listHead* listHead /* src: GUESS 
         char* nextNode = (char*)listNode->unk1010;  // src: GUESS (medium)
         // unlink node from the list: fix predecessor, or move the head
         if (prevNode)
-            *(char**)&prevNode->unk1010 = nextNode;
+            *(char**)&prevNode->nextNode = nextNode;
         else
             *(void**)&listHead->unk00 = nextNode;
         Struct_1410f9b40_followingNode* followingNode = (Struct_1410f9b40_followingNode*)listNode->unk1010;  // src: GUESS (medium)

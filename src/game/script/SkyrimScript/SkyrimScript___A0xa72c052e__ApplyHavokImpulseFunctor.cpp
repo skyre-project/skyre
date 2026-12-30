@@ -60,7 +60,7 @@ namespace {
 // Struct_140a43ca0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a43ca0_entry {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* body;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a43ca0_entry) == 0x20, "Struct_140a43ca0_entry layout");
 }
@@ -202,7 +202,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::sub_14
                 do {
                     Struct_140a43ca0_entry* entry = (Struct_140a43ca0_entry*)*(char**)((char*)arr.data + offset);
                     if (entry) {
-                        bhkRigidBody* body = (bhkRigidBody*)entry->unk18;
+                        bhkRigidBody* body = (bhkRigidBody*)entry->body;
                         if (body) {
                             float f = TESHavokUtilities_ScaleGameplayImpulseForce(this->magnitude, body, false);
                             float z = f * this->impulseAxis.z;

@@ -65,7 +65,7 @@ namespace {
 // Struct_1410e5720_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e5720_entry {
     unsigned char _pad_0[0x54];
-    unsigned short unk54;  // 54
+    unsigned short ref;  // 54  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410e5720_entry) == 0x56, "Struct_1410e5720_entry layout");
 }
@@ -355,7 +355,7 @@ part_loop: {
                 flag = 0;
                 Struct_1410e5720_entry* entry = (Struct_1410e5720_entry*)(base + pOff);
                 for (;;) {
-                    uint16_t ref = entry->unk54;
+                    uint16_t ref = entry->ref;
                     void* target = (ref == 0xFFFF)
                                        ? (void*)entry
                                        : (void*)&((Struct_hkpCompressedMeshShape_bigVertices_data_el*)self->bigVertices.data)[(uint64_t)ref];

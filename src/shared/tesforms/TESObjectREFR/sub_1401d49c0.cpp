@@ -6,7 +6,7 @@ namespace {
 // Struct_1401d49c0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d49c0_cursor {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d49c0_cursor) == 0x10, "Struct_1401d49c0_cursor layout");
 }
@@ -58,7 +58,7 @@ extern "C" void sub_1401d49c0(Opaque_1401d49c0_ctx* ctx /* src: GUESS (low) */, 
         Struct_1401d49c0_cursor* cursor = (Struct_1401d49c0_cursor*)(*(void* (**)(void*))(*(char**)node + 0x10))(node);  // src: GUESS (low)
         if (cursor) {
             while ((char*)cursor != BSDebrisNode_ms_RTTI) {
-                cursor = (Struct_1401d49c0_cursor*)cursor->unk08;
+                cursor = (Struct_1401d49c0_cursor*)cursor->next;
                 if (!cursor)
                     goto LABEL_10;
             }

@@ -32,7 +32,7 @@ namespace {
 struct Struct_1407d7c20_self {
     unsigned char _pad_0[0x10];
     Struct_1407d7c20_self_unk10* unk10;  // 10
-    void* unk18;                         // 18
+    void* refCountedObj;                         // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407d7c20_self) == 0x20, "Struct_1407d7c20_self layout");
 }
@@ -54,7 +54,7 @@ extern "C" void sub_1407d7c20(Struct_1407d7c20_self* self /* src: GUESS (high) *
         if (_InterlockedExchangeAdd((volatile long*)&subObjectRef->_refCount, -1) == 1)
             subObjectRef->DeleteThis();
     }
-    Struct_1407d7c20_refCountedObj* refCountedObj = (Struct_1407d7c20_refCountedObj*)self->unk18;  // src: GUESS (medium)
+    Struct_1407d7c20_refCountedObj* refCountedObj = (Struct_1407d7c20_refCountedObj*)self->refCountedObj;  // src: GUESS (medium)
     if (refCountedObj) {
         if (_InterlockedExchangeAdd((volatile long*)&refCountedObj->unk08, -1) == 1)
             ((PolymorphicObject*)refCountedObj)->DeletingDtor(1);

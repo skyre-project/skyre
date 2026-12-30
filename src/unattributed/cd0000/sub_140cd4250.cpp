@@ -10,7 +10,7 @@ namespace {
 // Struct_140cd4250_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd4250_node {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* ref;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140cd4250_node) == 0x18, "Struct_140cd4250_node layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_140cd4250_bucketHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd4250_bucketHead {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd4250_bucketHead) == 0x18, "Struct_140cd4250_bucketHead layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_140cd4250_next {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* ref;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140cd4250_next) == 0x18, "Struct_140cd4250_next layout");
@@ -61,19 +61,19 @@ extern "C" unsigned int** sub_140cd4250(clib::BSTScatterTableBody* self, unsigne
             Struct_140cd4250_bucketHead* bucketHead = &((Struct_140cd4250_bucketHead*)self->entries)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium) (first node in bucket)
             if ((unsigned int*)bucketHead != (unsigned int*)node) {
                 Struct_140cd4250_cur* cur;  // src: GUESS (medium) (walks bucket chain)
-                for (cur = (Struct_140cd4250_cur*)bucketHead->unk10; (unsigned int*)cur != (unsigned int*)node; cur = (Struct_140cd4250_cur*)cur->unk10)
+                for (cur = (Struct_140cd4250_cur*)bucketHead->sentinel; (unsigned int*)cur != (unsigned int*)node; cur = (Struct_140cd4250_cur*)cur->unk10)
                     bucketHead = (Struct_140cd4250_bucketHead*)cur;
-                bucketHead->unk10 = (char*)self->sentinel;
+                bucketHead->sentinel = (char*)self->sentinel;
             }
             next = (Struct_140cd4250_next*)node;
         } else {
             *(unsigned int*)node = next->unk00;
-            volatile signed __int32* oldRef = *(volatile signed __int32**)&node->unk08;  // src: GUESS (medium) (refcounted owner before copy)
-            volatile signed __int32* newRef = (volatile int*)next->unk08;  // src: GUESS (medium) (refcounted owner of next)
+            volatile signed __int32* oldRef = *(volatile signed __int32**)&node->ref;  // src: GUESS (medium) (refcounted owner before copy)
+            volatile signed __int32* newRef = (volatile int*)next->ref;  // src: GUESS (medium) (refcounted owner of next)
             if (oldRef != newRef) {
                 if (newRef)
                     _InterlockedIncrement((volatile long*)(newRef + 2));
-                *(volatile signed __int32**)&node->unk08 = newRef;
+                *(volatile signed __int32**)&node->ref = newRef;
                 if (oldRef && _InterlockedExchangeAdd((volatile long*)(oldRef + 2), 0xFFFFFFFF) == 1)
                     ((void(__fastcall*)(volatile signed __int32*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)(oldRef);  // class: GUESS (confidence: high) (read, not recorded)
             }
@@ -85,7 +85,7 @@ extern "C" unsigned int** sub_140cd4250(clib::BSTScatterTableBody* self, unsigne
     L17:
         next->unk10 = 0;
         {
-            volatile signed __int32* ref = (volatile int*)next->unk08;  // src: GUESS (medium) (release the erased node's owner)
+            volatile signed __int32* ref = (volatile int*)next->ref;  // src: GUESS (medium) (release the erased node's owner)
             if (ref && _InterlockedExchangeAdd((volatile long*)(ref + 2), 0xFFFFFFFF) == 1)
                 ((void(__fastcall*)(volatile signed __int32*))(*(const NiRefObject_vtbl**)ref)->DeleteThis)(ref);  // class: GUESS (confidence: high) (read, not recorded)
         }

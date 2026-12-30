@@ -11,7 +11,7 @@ namespace {
 // Struct_1405fb350_sharedOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fb350_sharedOut {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long blk;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fb350_sharedOut) == 0x10, "Struct_1405fb350_sharedOut layout");
 }
@@ -139,6 +139,6 @@ extern "C" uint64_t* sub_1405fb350(Struct_1405fb350_sharedOut* sharedOut /* src:
                                    const ArrSource* items /* src: GUESS (medium) */) {
     RefBlock* blk = new RefBlock(id, name, flags, items);  // src: GUESS (high)
     sharedOut->unk00 = (uint64_t)blk + 0x10;  // ptr to object, ctrl block at +0x10 offset of blk
-    sharedOut->unk08 = (uint64_t)blk;
+    sharedOut->blk = (uint64_t)blk;
     return (uint64_t*)sharedOut;  // src: GUESS (low)
 }

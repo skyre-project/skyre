@@ -8,7 +8,7 @@ namespace {
 // Struct_141256800_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141256800_obj {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141256800_obj) == 0x40, "Struct_141256800_obj layout");
 }
@@ -41,7 +41,7 @@ extern "C" __int64 sub_141256800(Struct_141256800_self* self, Struct_141256800_o
             Buf64 b;
             __int64& copy = *reinterpret_cast<__int64*>(b.d + 0x38);
             copy = 0;
-            char* unk38 = obj->unk38;
+            char* unk38 = obj->function;
             if (unk38) {
                 copy = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, &b);
                 unkC8 = self->unkC8;
@@ -49,10 +49,10 @@ extern "C" __int64 sub_141256800(Struct_141256800_self* self, Struct_141256800_o
             result = sub_1412beae0(unkC8, &b);
         }
     }
-    char* function = obj->unk38;
+    char* function = obj->function;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)obj);
-        obj->unk38 = 0;
+        obj->function = 0;
     }
     return result;
 }

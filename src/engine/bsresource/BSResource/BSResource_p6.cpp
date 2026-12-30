@@ -32,7 +32,7 @@ struct Struct_1407c8140_self {
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407c8140_self) == 0x28, "Struct_1407c8140_self layout");
 }
@@ -49,7 +49,7 @@ long long BSResource::ClearEntryArray_1407c8140(void* self__p) {
     SKD_FN(1407c8140);
     Struct_1407c8140_self* self /* src: GUESS (medium) */ = (Struct_1407c8140_self*)self__p;
     long long ret;  // src: GUESS (low)
-    Struct_1407c8140_entries* entries = (Struct_1407c8140_entries*)self->unk20;  // src: GUESS (high)
+    Struct_1407c8140_entries* entries = (Struct_1407c8140_entries*)self->entries;  // src: GUESS (high)
     if (entries) {
         int remaining = self->unk04;  // src: GUESS (high)
         if (remaining) {
@@ -66,13 +66,13 @@ long long BSResource::ClearEntryArray_1407c8140(void* self__p) {
                 }
                 ++entries;
             } while (remaining);
-            entries = (Struct_1407c8140_entries*)self->unk20;
+            entries = (Struct_1407c8140_entries*)self->entries;
         }
         if (*(int*)MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
         ret = ((long long (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entries, false);
         *(long long*)&self->unk04 = 0;
-        self->unk20 = 0;
+        self->entries = 0;
         self->unk0C = 0;
     } else {
         *(long long*)&self->unk04 = 0;

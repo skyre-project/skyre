@@ -210,7 +210,7 @@ namespace {
 struct Struct_14086e000_nodeList {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14086e000_nodeList) == 0x18, "Struct_14086e000_nodeList layout");
@@ -222,7 +222,7 @@ struct Struct_14086e1c0_array {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086e1c0_array) == 0x14, "Struct_14086e1c0_array layout");
 }
@@ -245,7 +245,7 @@ struct Struct_14086e340_self {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14086e340_self) == 0x20, "Struct_14086e340_self layout");
@@ -256,7 +256,7 @@ namespace {
 struct Struct_14086e370_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086e370_node) == 0x18, "Struct_14086e370_node layout");
 }
@@ -468,7 +468,7 @@ namespace {
 // Struct_14086e5d0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086e5d0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* ownerObj;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_14086e5d0_entry) == 0x18, "Struct_14086e5d0_entry layout");
@@ -479,12 +479,12 @@ struct Struct_14086e5d0_self {
     void* defaultThread;                // 00  // src: FO4_PDB (confidence: high) (CombatBehaviorController::pDefaultThread)
     long long unk08;                    // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int childCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x18];
     unsigned int unk34;                 // 34
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x14];
-    void* unk50;  // 50
+    void* list;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x18];
     unsigned char unk70[0x1];  // 70 only its address is used: extent unknown
 };
@@ -713,12 +713,12 @@ void CombatBehaviorController::AddThreads(void* nodeList__p) {
     if (currentIdx < insertAfter)
         insertAfter = currentIdx;
     Struct_14086e000_nodeArray* nodeArray = (Struct_14086e000_nodeArray*)&nodeArr->threadArray.data;  // src: GUESS (medium)
-    unsigned count = nodeList->unk10;  // src: GUESS (medium)
+    unsigned count = nodeList->count;  // src: GUESS (medium)
     unsigned needed = count + nodeArray->unk10;  // src: GUESS (medium)
     if (needed > nodeArray->unk08) {
         Functor functor = {vtbl_1417e16e8, (char*)nodeArray};  // src: GUESS (low)
         BSTArrayBase_SetAllocSize(&nodeArray->unk10, &functor, nodeArray->unk08, needed, 8);
-        count = nodeList->unk10;
+        count = nodeList->count;
     }
     for (unsigned i = 0; i < count;) {  // src: GUESS (medium)
         void** srcData = (void**)nodeList->unk00;  // src: GUESS (medium)
@@ -727,7 +727,7 @@ void CombatBehaviorController::AddThreads(void* nodeList__p) {
         if (BSTArrayBase_InsertUninitialized(&nodeArray->unk10, &functor, nodeArray->unk00, nodeArray->unk08, idx, 8))
             ((void**)nodeArray->unk00)[idx] = srcData[i];
         ++i;
-        count = nodeList->unk10;
+        count = nodeList->count;
     }
     if (cur->unk00) {
         for (long long j = (long long)(int)(count - 1); j >= 0; --j)  // src: GUESS (medium)
@@ -741,7 +741,7 @@ void CombatBehaviorController::QueueThread(long long item /* src: GUESS (medium)
     char* self = (char*)this;
     if (core1_tls6a0 != 0) {
         Struct_14086e1c0_array* array = (Struct_14086e1c0_array*)(self + 0x58);  // src: GUESS (medium) pointer array at this+0x58
-        unsigned count = array->unk10;  // src: GUESS (medium) element count
+        unsigned count = array->count;  // src: GUESS (medium) element count
         unsigned foundIdx = 0xffffffff;  // src: GUESS (medium) index of existing occurrence
         unsigned i = 0;  // src: GUESS (high) loop index
         if (count != 0) {
@@ -757,7 +757,7 @@ void CombatBehaviorController::QueueThread(long long item /* src: GUESS (medium)
         }
         // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
         BSTArrayAllocatorFunctorImage functor = {vtbl_1417e16e8, (char*)array};  // src: GUESS (medium) allocator functor pair
-        unsigned newIdx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&array->unk10, &functor, array->unk08, 8);  // src: GUESS (medium) index of appended slot
+        unsigned newIdx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&array->count, &functor, array->unk08, 8);  // src: GUESS (medium) index of appended slot
         if (newIdx != 0xffffffff) ((long long*)(*(char**)array))[(unsigned long long)newIdx] = item;
     }
 }
@@ -802,7 +802,7 @@ void* CombatBehaviorController::RemoveThread(CombatBehaviorThread* target /* src
 void* CombatBehaviorController::GetThread(uint32_t key) {
     SKD_FN(14086e340);
     const Struct_14086e340_self* self = (const Struct_14086e340_self*)this;
-    uint32_t count = self->unk18;
+    uint32_t count = self->count;
     uint32_t i = 0;
     if (count) {
         char* const* data = (char* const* const)self->unk08;
@@ -827,9 +827,9 @@ CombatBehaviorResource* CombatBehaviorController::GetResource(unsigned long long
     BSCRC32_CRC_8Bytes(&hash, *key);
     // 0x34 lies in the header's padding; bucket count is read raw
     char* table = *(char**)&self->threadArray.size;  // src: GUESS (medium) bucket array base
-    if (table && (node = &((Struct_14086e370_node*)table)[(hash & (unsigned)(self->interruptedThreadStack.pad0C - 1))], node->unk10)) {
+    if (table && (node = &((Struct_14086e370_node*)table)[(hash & (unsigned)(self->interruptedThreadStack.pad0C - 1))], node->next)) {
         while (node->unk00 != *key) {
-            node = (Struct_14086e370_node*)node->unk10;
+            node = (Struct_14086e370_node*)node->next;
             if ((unsigned long long*)node == (unsigned long long*)(*(void**)&self->threadArray))
                 goto LABEL_5;
         }
@@ -1074,7 +1074,7 @@ __int64 CombatBehaviorController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
     if ((&self->unk08) == nullptr)
         childCount = 0;
     else
-        childCount = self->unk18;
+        childCount = self->childCount;
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, childCount);
     if (childCount) {
         __int64 idOffset = 0;  // src: GUESS (medium) byte offset into the child pointer array
@@ -1092,11 +1092,11 @@ __int64 CombatBehaviorController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
     entry = nullptr;
     entryEnd = nullptr;
     {
-        char* list = (char*)self->unk50;  // src: GUESS (medium) base of the entry list
+        char* list = (char*)self->list;  // src: GUESS (medium) base of the entry list
         if (list) {
             entryEnd = list + 0x18 * (uintptr_t)self->unk34;
             found = 0;
-            entry = (Struct_14086e5d0_entry*)self->unk50;
+            entry = (Struct_14086e5d0_entry*)self->list;
             do {
                 if ((char*)entry >= entryEnd)
                     break;
@@ -1111,7 +1111,7 @@ __int64 CombatBehaviorController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
     ownerObj = (CombatBehaviorResource*)flagWord;
     __int64 listEndAddr;  // src: GUESS (medium) end address of the entry list, re-read each pass
     while (1) {
-        char* curList = (char*)self->unk50;  // src: GUESS (medium) re-read each pass
+        char* curList = (char*)self->list;  // src: GUESS (medium) re-read each pass
         listEndAddr = curList ? (__int64)(curList + 0x18 * (uintptr_t)self->unk34) : 0;
         if ((char*)entry == (char*)listEndAddr)
             break;
@@ -1119,7 +1119,7 @@ __int64 CombatBehaviorController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
         idWord = nullptr;
         if (entry) {
             BSFixedString_assign_b11e0(&idWord, entry);
-            ownerObj = (CombatBehaviorResource*)entry->unk08;
+            ownerObj = (CombatBehaviorResource*)entry->ownerObj;
             entryPtr = idWord;
         }
         BGSSaveGameBuffer_SaveString(buf, entryPtr, 0);

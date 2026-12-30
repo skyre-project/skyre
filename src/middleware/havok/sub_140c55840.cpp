@@ -26,7 +26,7 @@ struct Struct_140c55840_a1 {
     int unk08;  // 08
     unsigned char _pad_C[0x2C];
     char* unk38;                        // 38
-    char* unk40;                        // 40
+    char* pData;                        // 40  src: GUESS (low)
     char* unk48;                        // 48
 };
 static_assert(sizeof(Struct_140c55840_a1) == 0x50, "Struct_140c55840_a1 layout");
@@ -66,7 +66,7 @@ extern "C" void sub_140c55840(Struct_140c55840_a1* scanState /* src: GUESS (medi
             diff.v0 = _mm_sub_ps(pVec[0], tmp.v0);
             diff.v1 = _mm_sub_ps(pVec[1], tmp.v1);
             do {
-                char* pData = scanState->unk40;
+                char* pData = scanState->pData;
                 uint8_t flags = (uint8_t)pData[off64] >> (2 * axis);
                 if ((flags & 3) == 0) {
                     float v = *pVal;
@@ -92,7 +92,7 @@ extern "C" void sub_140c55840(Struct_140c55840_a1* scanState /* src: GUESS (medi
         } while (i >= 0);
 
         if (bestIdx >= 0) {
-            char* pData = scanState->unk40;
+            char* pData = scanState->pData;
             int64_t idxOff = (int64_t)bestIdx << 6;
             int code = 3;
             if (!(*(float*)(pData + idxOff + 0x14LL * bestAxis + 4) >= *outVal))

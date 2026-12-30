@@ -13,7 +13,7 @@ namespace {
 struct Struct_1403aefc0_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403aefc0_entry) == 0x18, "Struct_1403aefc0_entry layout");
@@ -28,7 +28,7 @@ extern "C" void sub_1403aefc0(long long* slots /* src: GUESS (medium) */, TESNPC
         do {
             Struct_1403aefc0_entry* entry = (Struct_1403aefc0_entry*)*slots;  // src: GUESS (medium) slot's record pointer
             if (entry) {
-                unsigned long long count = entry->unk10;  // src: GUESS (medium) entry count
+                unsigned long long count = entry->count;  // src: GUESS (medium) entry count
                 if ((unsigned int)count) {
                     unsigned int** begin = (unsigned int**)entry->unk00;  // src: GUESS (medium) entry array start
                     unsigned int** end = &begin[count];  // src: GUESS (medium) one past last element

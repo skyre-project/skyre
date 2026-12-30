@@ -13,7 +13,7 @@ namespace {
 // Struct_1405da420_bestEffect: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405da420_bestEffect {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* next;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405da420_bestEffect) == 0xA0, "Struct_1405da420_bestEffect layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1405da420_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405da420_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405da420_node) == 0x10, "Struct_1405da420_node layout");
 }
@@ -78,11 +78,11 @@ void PeakValueModifierEffect::FindAndLinkPeakEffect() {
             if (candidate->flags & 0x400)
                 fallbackEffect = candidate;
         }
-        node = (Struct_1405da420_node*)node->unk08;
+        node = (Struct_1405da420_node*)node->next;
     } while (node);
     if (bestEffect) {
-        ActiveEffect* prevNext = (ActiveEffect*)bestEffect->unk98;  // src: GUESS (medium) relink previous next
-        bestEffect->unk98 = (char*)this;
+        ActiveEffect* prevNext = (ActiveEffect*)bestEffect->next;  // src: GUESS (medium) relink previous next
+        bestEffect->next = (char*)this;
         this->next = prevNext;
     } else {
     L17:

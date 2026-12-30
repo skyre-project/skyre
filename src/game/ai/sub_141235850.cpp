@@ -17,7 +17,7 @@ namespace {
 // Struct_141235850_ctrl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141235850_ctrl {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* pathQuery;                        // 08  src: GUESS (low)
     float unk10;                        // 10
     float unk14;                        // 14
     float unk18;                        // 18
@@ -100,7 +100,7 @@ extern "C" bool sub_141235850(Struct_141235850_ctrl* ctrl /* src: GUESS (medium)
 
     float originX = NiPoint3_ZERO;
     float originY = g_HighProcessData_ctor_float;
-    void* obj1 = ctrl->unk08;  // src: GUESS (medium) (target object)
+    void* obj1 = ctrl->pathQuery;  // src: GUESS (medium) (target object)
     pb.f_18 = rotationSpeed;
     float originZ = g_HighProcessData_ctor_float_2;
     pb.v4.z = originZ;
@@ -156,10 +156,10 @@ extern "C" bool sub_141235850(Struct_141235850_ctrl* ctrl /* src: GUESS (medium)
     float tz = (ax * mat[6] + ay * mat[7] + az * mat[8]) + ctrl->unk18;  // src: GUESS (medium) (world-space Z)
 
     float radius;  // src: GUESS (low) (attenuation radius out)
-    void* pathQuery = ctrl->unk08;  // src: GUESS (medium) (target object)
+    void* pathQuery = ctrl->pathQuery;  // src: GUESS (medium) (target object)
     bool res;  // src: GUESS (high) (result flag returned to caller)
     if (((bool (*)(void*, Vec3*, float*))((const IMovementQueryPathFollowing_vtbl*)(*(char**)pathQuery))->GetCurrentGoalAndRadius)(pathQuery, &pos2, &radius) &&
-        ((bool (*)(void*, Vec3*))((const IMovementQueryPathFollowing_vtbl*)(*(char**)ctrl->unk08))->GetCurrentGoalAngle)(ctrl->unk08, &rot2)) {
+        ((bool (*)(void*, Vec3*))((const IMovementQueryPathFollowing_vtbl*)(*(char**)ctrl->pathQuery))->GetCurrentGoalAngle)(ctrl->pathQuery, &rot2)) {
         res = true;
         float goalDeltaX = tx - pos2.x;  // src: GUESS (low) (offset from target)
         float goalDeltaY = ty - pos2.y;

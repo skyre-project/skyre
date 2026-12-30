@@ -8,7 +8,7 @@ namespace {
 struct Struct_140dd9a00_v6 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8E];
-    unsigned short unk96;  // 96
+    unsigned short flags;  // 96  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd9a00_v6) == 0x98, "Struct_140dd9a00_v6 layout");
 }
@@ -24,13 +24,13 @@ extern "C" long long sub_140dd9a00(GFxButtonCharacter* self) {
                 Struct_140dd9a00_v6* savedResult = (Struct_140dd9a00_v6*)result;
                 if (savedResult) {
                     bool hasGrid = (*(unsigned char*)&self->Flags & 1) != 0 || parentHasGrid;
-                    unsigned short unk96 = savedResult->unk96;
+                    unsigned short unk96 = savedResult->flags;
                     unsigned short newFlags = unk96 | 1;
                     unsigned short clearedFlags = unk96 & 0xFFFE;
                     if (!hasGrid)
                         newFlags = clearedFlags;
                     char* unk00 = (char*)savedResult->unk00;
-                    savedResult->unk96 = newFlags;
+                    savedResult->flags = newFlags;
                     result = (char*)((*(long long (**)(void*))(unk00 + 0xa0))(savedResult));
                 }
                 wideIndex = ++index;

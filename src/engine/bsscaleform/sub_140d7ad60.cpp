@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140d7ad60_keyRef) == 0x8, "Struct_140d7ad60_keyRef l
 namespace {
 // Struct_140d7ad60_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7ad60_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long index;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -53,13 +53,13 @@ extern "C" unsigned long long sub_140d7ad60(Struct_140d5d610* hashSet /* src: GU
                                     ((Struct_140d7ad60_unk00*)hashSet->unk00)->unk08;
         unsigned long long index = bucket;  // src: GUESS (medium) running index along the collision chain
         Struct_140d7ad60_entry* entry = (Struct_140d7ad60_entry*)&((Struct_140d7ad60_unk00_el*)hashSet->unk00)[bucket].unk10[0];  // src: GUESS (medium) current entry
-        if (entry->unk00 == 0xFFFFFFFFFFFFFFFEull || entry->unk08 != bucket)
+        if (entry->index == 0xFFFFFFFFFFFFFFFEull || entry->unk08 != bucket)
             return 0xFFFFFFFFFFFFFFFFull;
         // walk the chain until a live entry with an equal key is found
         while (entry->unk08 != bucket ||
                GString_CompareNoCase((const char*)((entry->unk10 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
                                      (const char*)((*(unsigned long long*)keyRef->unk00 & 0xFFFFFFFFFFFFFFFCull) + 0xC))) {
-            index = entry->unk00;
+            index = entry->index;
             if (index == 0xFFFFFFFFFFFFFFFFull)
                 return 0xFFFFFFFFFFFFFFFFull;
             entry = (Struct_140d7ad60_entry*)&((Struct_140d7ad60_unk00_el*)hashSet->unk00)[index].unk10[0];

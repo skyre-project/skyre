@@ -46,7 +46,7 @@ struct Struct_140ba0d80_self {
     int unk10;                          // 10
     unsigned char _pad_14[0x14];
     void* unk28;                        // 28
-    int unk30;                          // 30
+    int count;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140ba0d80_self) == 0x38, "Struct_140ba0d80_self layout");
@@ -70,7 +70,7 @@ extern "C" void sub_140ba0d80(Struct_140ba0d80_self* self, char* phantom) {
             }
         }
     }
-    long long n = self->unk30;
+    long long n = self->count;
     int idx = 0;
     if (n > 0) {
         void** arr = (void**)self->unk28;
@@ -79,8 +79,8 @@ extern "C" void sub_140ba0d80(Struct_140ba0d80_self* self, char* phantom) {
     }
     idx = -1;
 found:
-    self->unk30 -= 1;
-    int cnt = self->unk30;
+    self->count -= 1;
+    int cnt = self->count;
     if (cnt != idx) {
         void** arr = (void**)self->unk28;
         arr[idx] = arr[cnt];

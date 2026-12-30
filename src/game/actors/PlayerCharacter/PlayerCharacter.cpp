@@ -671,7 +671,7 @@ struct Struct_14073f670_map {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* buckets;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -691,7 +691,7 @@ namespace {
 // Struct_140754110_lastOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140754110_lastOwner {
     unsigned char _pad_0[0x430];
-    long long unk430;  // 430
+    long long world;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140754110_lastOwner) == 0x438, "Struct_140754110_lastOwner layout");
 }
@@ -702,7 +702,7 @@ namespace {
 // Struct_140754bb0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140754bb0_v14 {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long lightRef;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140754bb0_v14) == 0x50, "Struct_140754bb0_v14 layout");
 }
@@ -730,7 +730,7 @@ struct Struct_140754790_copied {
     unsigned char _pad_0[0x4];
     unsigned char unk04;  // 04
     unsigned char _pad_5[0x3];
-    unsigned int unk08;  // 08
+    unsigned int state;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140754790_copied) == 0xC, "Struct_140754790_copied layout");
 }
@@ -771,7 +771,7 @@ namespace {
 // Struct_1407450b0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407450b0_subObj {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* ctrl;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407450b0_subObj) == 0x38, "Struct_1407450b0_subObj layout");
 }
@@ -780,7 +780,7 @@ namespace {
 // Struct_140754110_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140754110_v12 {
     unsigned char _pad_0[0x30];
-    hkpEntity* unk30;  // 30
+    hkpEntity* entity;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140754110_v12) == 0x38, "Struct_140754110_v12 layout");
 }
@@ -805,7 +805,7 @@ static_assert(sizeof(Struct_1407559f0_manager) == 0x8, "Struct_1407559f0_manager
 namespace {
 // Struct_1407559f0_managerSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407559f0_managerSlot {
-    Struct_1407559f0_manager* unk00;  // 00
+    Struct_1407559f0_manager* manager;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407559f0_managerSlot) == 0x8, "Struct_1407559f0_managerSlot layout");
 }
@@ -849,7 +849,7 @@ namespace {
 struct Struct_140751870_hkObj {
     Struct_140751870_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_140751870_controller* unk10;  // 10
+    Struct_140751870_controller* controller;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140751870_hkObj) == 0x18, "Struct_140751870_hkObj layout");
 }
@@ -2043,7 +2043,7 @@ char* PlayerCharacter::Construct() {
         map->unk08 = 0x25;
         map->unk18 = 0;
         Opaque_14073f670_buckets* buckets = (Opaque_14073f670_buckets*)crt_NiMalloc(0x128);
-        map->unk10 = buckets;
+        map->buckets = buckets;
         memset(buckets, 0, 8ULL * map->unk08);
         map->unk00 = vtbl_141929680;
     }
@@ -2510,7 +2510,7 @@ long long PlayerCharacter::ClearCellsIfTargetNotLoaded(TESObjectCELL* target /* 
         if (comp) {
             Struct_1407450b0_subObj* subObj = (Struct_1407450b0_subObj*)((void* (*)(void*))(*(const NiAVObject_vtbl**)comp)->AsNode)(comp);  // src: GUESS (low)
             if (subObj) {
-                char* ctrl = (char*)subObj->unk30;  // src: GUESS (low)
+                char* ctrl = (char*)subObj->ctrl;  // src: GUESS (low)
                 if (ctrl)
                     (*(void (**)(void*, void*))(*(char**)ctrl + 0x1C0))(ctrl, compCopy);
             }
@@ -3554,7 +3554,7 @@ void PlayerCharacter::StartGrabObject() {
                 Struct_140751870_hkObj* hkObj = (Struct_140751870_hkObj*)collObj;  // src: GUESS (low)
                 if (collObj) {
                     if (((bhkWorldObject*)hkObj)->GetWorld1()) {  // class: GUESS (confidence: medium) (read, not recorded)
-                        Struct_140751870_controller* controller = hkObj->unk10;  // src: GUESS (low)
+                        Struct_140751870_controller* controller = hkObj->controller;  // src: GUESS (low)
                         float threshold = 0.0f;  // src: GUESS (medium)
                         if (controller) threshold = bhkRigidBody_GetInverseMass((char*)&controller->unk150);
                         if (*(float*)fGrabMaxWeightWalking >= threshold) {
@@ -3596,7 +3596,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
                 Struct_140754110_v12* entryOwner = (Struct_140754110_v12*)((Struct_140754110_i*)entrySlots[i])->unk10;
                 hkpEntity* entity;
                 if (entryOwner)
-                    entity = entryOwner->unk30;
+                    entity = entryOwner->entity;
                 else
                     entity = (hkpEntity*)lastOwner;
                 if (entity) {
@@ -3605,13 +3605,13 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
                     guard.p = (long long)lastOwner;
                     guard.st = 1;
                     if (lastOwner) {
-                        long long world = lastOwner->unk430;
+                        long long world = lastOwner->world;
                         if (world)
                             bhkWorld_LockForWrite((void*)world);
                     }
                     hkpEntity_Activate(entity);
                     if (lastOwner) {
-                        long long v15 = lastOwner->unk430;
+                        long long v15 = lastOwner->world;
                         if (v15)
                             bhkWorld_UnlockForWrite((void*)v15);
                         lastOwner = 0;
@@ -3683,7 +3683,7 @@ void PlayerCharacter::PlayMagicFailureSound(unsigned kind /* src: GUESS (medium)
         Struct_140754790_copied* copied = (Struct_140754790_copied*)this->PlayASound((unsigned*)buf, record->formID, nullptr, 1);  // src: GUESS (low)
         handle->soundID = *(unsigned*)copied;
         (*(unsigned char*)&handle->assumeSuccess) = copied->unk04;
-        handle->state = copied->unk08;
+        handle->state = copied->state;
     }
 }
 
@@ -3725,7 +3725,7 @@ void PlayerCharacter::EnableTorchLight() {
         }
     }
     Struct_140754bb0_v14* lightObject = (Struct_140754bb0_v14*)(isFirstPerson ? *(long long*)&this->firstPersonLight : *(long long*)&this->thirdPersonLight);
-    if (lightObject) lightRef = lightObject->unk48;
+    if (lightObject) lightRef = lightObject->lightRef;
     TESObjectREFR_SetLight(this, lightRef);
 }
 
@@ -3877,7 +3877,7 @@ char PlayerCharacter::OnPlayerAction(int opcode /* src: GUESS (low) */, TESActio
 void PlayerCharacter::SetAIDriven(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1407559f0);
     Struct_1407559f0_managerSlot* managerSlot = (Struct_1407559f0_managerSlot*)((char** (*)(void*))Actor_QMovementControllerNPC)(this);  // src: GUESS (low)
-    Struct_1407559f0_manager* manager = managerSlot->unk00;  // src: GUESS (medium)
+    Struct_1407559f0_manager* manager = managerSlot->manager;  // src: GUESS (medium)
     char* vtbl = (char*)manager->unk00;  // src: GUESS (medium)
     if (flag) {
         (*(void (**)(void*))(vtbl + 0x60))(manager);

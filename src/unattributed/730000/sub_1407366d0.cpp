@@ -22,7 +22,7 @@ namespace {
 // Struct_1407366d0_defaultObjMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407366d0_defaultObjMgr {
     unsigned char _pad_0[0x1D8];
-    void* unk1D8;  // 1D8
+    void* idleSource;  // 1D8  src: GUESS (low)
     unsigned char _pad_1E0[0xA17];
     char unkBF7;  // BF7
 };
@@ -78,7 +78,7 @@ struct Vec3 {
 extern "C" unsigned char sub_1407366d0(AIProcess* actionCtx /* src: GUESS (medium) */, Actor* actor /* src: GUESS (high) */, unsigned char actionFlags /* src: GUESS (low) */, const float* position /* src: GUESS (medium) */, float zOffset /* src: GUESS (medium) */, TESIdleForm* targetRef /* src: GUESS (low) */, s64* resultOut /* src: GUESS (medium) */) {
     Struct_1407366d0_defaultObjMgr* defaultObjMgr = (Struct_1407366d0_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
     BGSKeyword* idleSource = 0;  // src: GUESS (low)
-    if (defaultObjMgr->unkBF7) idleSource = (BGSKeyword*)defaultObjMgr->unk1D8;
+    if (defaultObjMgr->unkBF7) idleSource = (BGSKeyword*)defaultObjMgr->idleSource;
     ActionObj actionObj;  // src: GUESS (medium)
     ActionInput_ctor((ActionInput*)&actionObj, 2, actor, idleSource, 0);
     ActionOutput_ctor(actionObj.sub);

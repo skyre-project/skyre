@@ -12,11 +12,11 @@ namespace {
 struct Struct_140ec77b0_self {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    int flags;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0xC];
-    void* unk30;  // 30
+    void* state;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec77b0_self) == 0x38, "Struct_140ec77b0_self layout");
 }
@@ -27,12 +27,12 @@ extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* mm, void* p, int f
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 extern "C" void sub_140ec77b0(Struct_140ec77b0_self* self) {
-    Struct_140f02100* state = (Struct_140f02100*)self->unk30;  // src: GUESS (medium) decompression state pointer at +0x30
+    Struct_140f02100* state = (Struct_140f02100*)self->state;  // src: GUESS (medium) decompression state pointer at +0x30
     if (state) {
         self->unk08 = (unsigned)(*(unsigned int*)&state->unk08 - self->unk20);
         sub_1415aea90((void*)state->unk00);
-        int flags = self->unk10;  // src: GUESS (medium) allocation flags, tested for 0x40/0x80
-        Struct_140f02100* block = (Struct_140f02100*)self->unk30;  // src: GUESS (medium) block to free
+        int flags = self->flags;  // src: GUESS (medium) allocation flags, tested for 0x40/0x80
+        Struct_140f02100* block = (Struct_140f02100*)self->state;  // src: GUESS (medium) block to free
         if (flags & 0x40) {
             BSResource_ReadBuffer_Deallocate(block);
         } else {
@@ -45,5 +45,5 @@ extern "C" void sub_140ec77b0(Struct_140ec77b0_self* self) {
             }
         }
     }
-    self->unk30 = 0;
+    self->state = 0;
 }

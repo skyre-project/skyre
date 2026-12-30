@@ -9,7 +9,7 @@ namespace {
 struct Struct_1405b1bf0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405b1bf0_a1) == 0x18, "Struct_1405b1bf0_a1 layout");
@@ -52,10 +52,10 @@ struct GFxVal {
 }
 
 extern "C" void sub_1405b1bf0(Struct_1405b1bf0_a1* list /* src: GUESS (medium) */, Struct_1405b1bf0_a2* movieArray /* src: GUESS (medium) */) {
-    unsigned int count = list->unk10;
+    unsigned int count = list->count;
     char* cur = count ? (char*)list->unk00 : nullptr;
     while (true) {
-        unsigned int n = list->unk10;
+        unsigned int n = list->count;
         char* end = n ? ((char*)list->unk00 + static_cast<uintptr_t>(n) * 0x2a8) : nullptr;
         if (cur == end)
             break;

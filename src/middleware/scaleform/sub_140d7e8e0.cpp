@@ -5,8 +5,8 @@
 namespace {
 // Struct_140d7e8e0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7e8e0_p {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 00  src: GUESS (low)
+    unsigned long long capacity;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7e8e0_p) == 0x10, "Struct_140d7e8e0_p layout");
 }
@@ -17,8 +17,8 @@ extern "C" unsigned long long sub_140d7e8e0(void** table /* src: GUESS (medium) 
     Struct_140d7e8e0_p* p = (Struct_140d7e8e0_p*)*table;
     if (!p)
         return (unsigned long long)GHashSetBase_setRawCapacity_83670(table, heapHint, 8);
-    unsigned long long cap = p->unk08;
-    unsigned long long count = p->unk00;
+    unsigned long long cap = p->capacity;
+    unsigned long long count = p->count;
     if (count * 5 > cap * 4 + 4)
         return (unsigned long long)GHashSetBase_setRawCapacity_83670(table, heapHint, cap * 2 + 2);
     return count;

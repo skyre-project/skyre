@@ -33,7 +33,7 @@ namespace {
 struct Struct_140532820_argTable {
     Struct_140532820_unk00_el* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140532820_argTable) == 0x18, "Struct_140532820_argTable layout");
@@ -75,7 +75,7 @@ BGSStoryEventManager* BGSStoryEventArgs::Construct_140532820(unsigned int eventK
     unsigned int key = ((Struct_140532820_self*)self)->unk04;  // src: GUESS (high)
     if (key != 0xFFFFFFFFu && argBuf) {
         Struct_140532820_argTable* argTable = (Struct_140532820_argTable*)BGSStoryEventManager_GetEventMemberArray(BGSStoryEventManager_func(), key);  // src: GUESS (medium)
-        if (argTable && argTable->unk10) {
+        if (argTable && argTable->count) {
             unsigned int idx = 0;  // src: GUESS (medium)
             unsigned int count;  // src: GUESS (medium)
             do {
@@ -83,18 +83,18 @@ BGSStoryEventManager* BGSStoryEventArgs::Construct_140532820(unsigned int eventK
                 if (argType == 0 || argType == 3) {
                     ((unsigned long long*)((Struct_140532820_self_h*)self)->unk08)[idx] = *(unsigned int*)argBuf;
                     argBuf += 4;
-                    count = argTable->unk10;
+                    count = argTable->count;
                     if (idx + 1 < count) {
                         unsigned int nextType = argTable->unk00[idx + 1].unk00;  // src: GUESS (medium)
                         int nextSize = (nextType == 0 || nextType == 3) ? 4 : 8;  // src: GUESS (low)
-                        count = argTable->unk10;
+                        count = argTable->count;
                         if (nextSize == 8 && ((unsigned long long)argBuf & 7))
                             argBuf += 4;
                     }
                 } else {
                     ((unsigned long long*)((Struct_140532820_self_h*)self)->unk08)[idx] = *(unsigned long long*)argBuf;
                     argBuf += 8;
-                    count = argTable->unk10;
+                    count = argTable->count;
                 }
                 ++idx;
             } while (idx < count);

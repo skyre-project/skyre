@@ -40,7 +40,7 @@ struct Struct_141527e60_selfBytes {
     unsigned char _pad_0[0xA0];
     void* parentDiffuseTexture;                        // A0
     void* parentNormalTexture;                        // A8
-    void* unkB0;                        // B0
+    void* rootMaterial;                        // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141527e60_selfBytes) == 0xB8, "Struct_141527e60_selfBytes layout");
 }
@@ -176,11 +176,11 @@ void* BSLightingShaderMaterialLODLandscape::ReceiveValuesFromRootMaterial(char a
     void* rootMaterial = (void*)(unsigned long long)a_backLighting;  // src: GUESS (low)
     BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(self, a_skinned, a_rimLighting, a_softLighting, a_backLighting, a_MSN, unkArg7, unkArg8);
     // Each slot takes a reference on the shared root material if it is still empty.
-    if (!selfBytes->unkB0) {
+    if (!selfBytes->rootMaterial) {
         rootMaterial = g_pNiSourceTexture_12;
         if (rootMaterial) {
             _InterlockedIncrement((volatile long*)&((NiRefObject*)rootMaterial)->_refCount);
-            selfBytes->unkB0 = rootMaterial;
+            selfBytes->rootMaterial = rootMaterial;
         }
     }
     if (!selfBytes->parentNormalTexture) {

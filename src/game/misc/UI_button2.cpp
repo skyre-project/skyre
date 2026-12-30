@@ -18,7 +18,7 @@ namespace {
 // Struct_1416093d0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1416093d0_owner {
     unsigned char _pad_0[0x98];
-    int unk98;  // 98
+    int stateId;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x3C];
     void* unkD8;  // D8
 };
@@ -54,20 +54,20 @@ void UI_button2::SetActive(bool flag /* src: GUESS (low) */) {
     if (flag) {
         int stateId = this->unk94;  // src: GUESS (medium)
         this->unk60 = 0;
-        if (owner->unk98 != stateId) {
+        if (owner->stateId != stateId) {
             void* oldPtr = owner->unkD8;  // src: GUESS (low)
             if (oldPtr) GRefCountNTSImpl_Release(oldPtr);
             owner->unkD8 = 0;
-            owner->unk98 = stateId;
+            owner->stateId = stateId;
         }
         if (this->unk68) SetColorFromPackedARGB(this, this->unk9C);
     } else {
         this->unk60 = 2;
-        if (owner->unk98 != 0x61A0A0A0) {
+        if (owner->stateId != 0x61A0A0A0) {
             void* oldPtr = owner->unkD8;  // src: GUESS (low)
             if (oldPtr) GRefCountNTSImpl_Release(oldPtr);
             owner->unkD8 = 0;
-            owner->unk98 = 0x61A0A0A0;
+            owner->stateId = 0x61A0A0A0;
         }
         if (this->unk68) {
             // 0x3DCCCCCD is 0.1f stored as raw bits

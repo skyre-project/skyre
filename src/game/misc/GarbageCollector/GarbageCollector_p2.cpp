@@ -82,7 +82,7 @@ struct Struct_14064e290_dedupArr {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14064e290_dedupArr) == 0x18, "Struct_14064e290_dedupArr layout");
@@ -325,7 +325,7 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
     if (core1_tlsFlag678) {
         Struct_14064e290_dedupArr* dedupArr = (Struct_14064e290_dedupArr*)((Struct_14064e290_garbageCollection*)this->garbageCollection)->queuedUniqueObjects;  // src: GUESS (medium) -- de-duplicated pointer array
         unsigned matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium) -- index of an equal entry, or -1
-        unsigned count = dedupArr->unk10;  // src: GUESS (medium) -- element count
+        unsigned count = dedupArr->count;  // src: GUESS (medium) -- element count
         unsigned i = 0;  // src: GUESS (low) -- scan index
         if (count) {
             while (matchIdx == 0xFFFFFFFFu) {
@@ -340,7 +340,7 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
         insert:
             long long item = *pendingItem;  // src: GUESS (medium) -- value to insert
             Functor_14064e290 functor = {vtbl_1417e16e8, (char*)dedupArr};  // src: GUESS (medium) -- growth functor for the array
-            unsigned idx = BSTArrayBase_AddUninitialized(&dedupArr->unk10, &functor, dedupArr->unk08, 8);  // src: GUESS (medium) -- slot index
+            unsigned idx = BSTArrayBase_AddUninitialized(&dedupArr->count, &functor, dedupArr->unk08, 8);  // src: GUESS (medium) -- slot index
             if (idx != 0xFFFFFFFFu) {
                 ((long long*)dedupArr->unk00)[idx] = item;
                 if (item) _InterlockedIncrement((volatile long*)&((Struct_14064e290_pendingItem*)item)->unk08[0]);  // take a reference on the stored item

@@ -19,7 +19,7 @@ namespace {
 // Struct_14117e160_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117e160_v2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117e160_v2) == 0x18, "Struct_14117e160_v2 layout");
 }
@@ -45,7 +45,7 @@ extern "C" void sub_14117e160(GMemoryHeapPT* self) {
     listEnd = ((char*)((Struct_14117e160_self_3*)self)->unk88) ? ((char*)((Struct_14117e160_self_3*)self)->unk80) : nullptr;
     while ((char*)unk90 != listEnd) {
         (*(void (**)(void*))(*(char**)unk90 + 0xF8))(unk90);
-        unk90 = (Struct_14117e160_v2*)unk90->unk10;
+        unk90 = (Struct_14117e160_v2*)unk90->next;
     }
     GHeapAllocEngine_ReleaseCachedMem(self->pEngine);
     LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_14117e160_self_3*)self)->unk98);

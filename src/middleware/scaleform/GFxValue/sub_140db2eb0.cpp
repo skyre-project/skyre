@@ -68,7 +68,7 @@ struct Struct_140db2eb0_a1 {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x30];
-    void* unk68;                        // 68
+    void* emptyNode;                        // 68  src: GUESS (low)
     void* unk70;                        // 70
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
@@ -117,7 +117,7 @@ extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /
     self->__vftable = GASStringObject_vftable;
     self->objectInterfaceVtable = GASStringObject_vftable_GASObjectInterface;
     Struct_140db2eb0_v8* unk68 = (Struct_140db2eb0_v8*)((Struct_140db2eb0_stringContext*)(*stringContext))->unk10;
-    self->unk68 = unk68;
+    self->emptyNode = unk68;
     ++unk68->unk10;
     if (!self->pProto) {
         Struct_140db2eb0_v9* unk20 = (Struct_140db2eb0_v9*)self->objectInterfaceVtable;
@@ -154,10 +154,10 @@ extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /
     self->unk70 = DAT_141a335e8;
     Struct_140db2eb0_v13* emptyNode = (Struct_140db2eb0_v13*)((Struct_140db2eb0_stringContext*)(*stringContext))->unk2B0;
     ++emptyNode->unk10;
-    Struct_140db2eb0_v14* previousNode = (Struct_140db2eb0_v14*)self->unk68;
+    Struct_140db2eb0_v14* previousNode = (Struct_140db2eb0_v14*)self->emptyNode;
     if ((previousNode->unk10)-- == 1)
         GASStringNode_ReleaseNode((Obj*)previousNode);
-    self->unk68 = emptyNode;
+    self->emptyNode = emptyNode;
     flags = 1;
     GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk70, (long long)self, (long long*)stringContext, (long long*)DAT_141a33190, (unsigned long long)&flags);
     return (char*)self;

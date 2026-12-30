@@ -8,7 +8,7 @@ namespace {
 // Struct_14123e230_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123e230_slot {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14123e230_slot) == 0x10, "Struct_14123e230_slot layout");
@@ -32,7 +32,7 @@ extern "C" long long sub_14123e230(clib::BSScrapArray<void>* self /* src: GUESS 
         if (idx != 0xFFFFFFFFu) {
             Struct_14123e230_slot* slot = &((Struct_14123e230_slot*)self->data)[(unsigned long long)idx];  // src: GUESS (low) destination element
             slot->unk00 = (unsigned long long)element->data;
-            slot->unk08 = element->capacity;
+            slot->capacity = element->capacity;
         }
     } catch (...) {
         throw;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1410a2190_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a2190_v14 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int endTimeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -20,7 +20,7 @@ namespace {
 // Struct_1410a2190_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a2190_v7 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -42,7 +42,7 @@ namespace {
 // Struct_1410a2190_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410a2190_v13 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -77,7 +77,7 @@ extern "C" unsigned long long sub_1410a2190(__m128i* self, Opaque_1410a2190_a2* 
     if ((char*)unk08 < (char*)Value->unk18) {
         unk08->unk00 = str_TtConstraintProjector;
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
     Cons c;
@@ -100,14 +100,14 @@ extern "C" unsigned long long sub_1410a2190(__m128i* self, Opaque_1410a2190_a2* 
     c.r[2].u = 0x80000000;
     hkpConstraintProjectorInternal_project(&c, constraints, root, timestep);
     Struct_1410a2190_v13* monitorStream = (Struct_1410a2190_v13*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410a2190_v14* monitorEntry = (Struct_1410a2190_v14*)monitorStream->unk08;
+    Struct_1410a2190_v14* monitorEntry = (Struct_1410a2190_v14*)monitorStream->monitorEntry;
     unsigned long long endTimeWord;
     if ((char*)monitorEntry < (char*)monitorStream->unk18) {
         monitorEntry->unk00 = str_Et;
         unsigned long long endTimeStamp = __rdtsc();
         endTimeWord = (endTimeStamp >> 32) << 32;
-        monitorEntry->unk08 = endTimeStamp;
-        monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+        monitorEntry->endTimeStamp = endTimeStamp;
+        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return hkpConstraintProjectorInternal_dtor(&c, endTimeWord, monitorStream);
 }

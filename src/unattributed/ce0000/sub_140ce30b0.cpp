@@ -5,7 +5,7 @@
 namespace {
 // Struct_140ce30b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce30b0_self {
-    int unk00;  // 00
+    int capField;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
     unsigned int unk18;                 // 18
@@ -29,7 +29,7 @@ extern "C" bool sub_140ce30b0(Struct_140ce30b0_self* self /* src: GUESS (medium)
     {
         // Allocator functor wraps the array header so the callee can grow it.
         Functor allocator = {vtbl_141974168, (char*)self};  // src: GUESS (medium)
-        int32_t capField = self->unk00;  // src: GUESS (medium)
+        int32_t capField = self->capField;  // src: GUESS (medium)
         uint32_t cap = (uint32_t)capField & 0x7FFFFFFFu;  // src: GUESS (high)
         char* dataSlot = (char*)&self->unk08;  // src: GUESS (high)
         // High bit of capField set means data is stored inline.
@@ -38,7 +38,7 @@ extern "C" bool sub_140ce30b0(Struct_140ce30b0_self* self /* src: GUESS (medium)
         inserted = BSTArrayBase_InsertUninitialized(&self->unk18, &allocator, dataPtr, cap, index, 4);  // src: GUESS (low)
         if (inserted) {
             // Re-read the inline flag because the call may have reallocated.
-            uint32_t* dst = (self->unk00 < 0) ? (uint32_t*)dataSlot : *(uint32_t**)dataSlot;  // src: GUESS (medium)
+            uint32_t* dst = (self->capField < 0) ? (uint32_t*)dataSlot : *(uint32_t**)dataSlot;  // src: GUESS (medium)
             dst[index] = *elem;
         }
     }

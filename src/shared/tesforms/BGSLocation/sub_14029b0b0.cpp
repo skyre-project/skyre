@@ -9,7 +9,7 @@ struct Struct_14029b0b0_node {
     int unk04;                          // 04
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029b0b0_node) == 0x18, "Struct_14029b0b0_node layout");
 }
@@ -37,7 +37,7 @@ extern "C" bool sub_14029b0b0(int id /* src: GUESS (high) lookup key */, int* ou
     if (g_BGSLocation_ptr != 0) {
         // 0x18-byte nodes: { int key; int a; int b; pad; next ptr at +0x10 }
         Struct_14029b0b0_node* node = &((Struct_14029b0b0_node*)g_BGSLocation_ptr)[(unsigned long long)((g_BGSLocation_index - 1u) & hash)];  // src: GUESS (medium) bucket node
-        if (node->unk10 != nullptr) {
+        if (node->next != nullptr) {
             do {
                 if (node->unk00 == id) {
                     out[0] = node->unk04;
@@ -45,7 +45,7 @@ extern "C" bool sub_14029b0b0(int id /* src: GUESS (high) lookup key */, int* ou
                     found = true;
                     break;
                 }
-                node = (Struct_14029b0b0_node*)node->unk10;
+                node = (Struct_14029b0b0_node*)node->next;
             } while ((char*)node != PTR_DAT_14207b730);
         }
     }

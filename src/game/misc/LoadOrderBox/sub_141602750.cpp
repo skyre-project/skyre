@@ -17,7 +17,7 @@ namespace {
 // Struct_141602750_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141602750_entry {
     unsigned char _pad_0[0xA0];
-    char* unkA0;  // A0
+    char* entrySub;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141602750_entry) == 0xA8, "Struct_141602750_entry layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_141602750_entrySub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141602750_entrySub {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* lookupName;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141602750_entrySub) == 0x88, "Struct_141602750_entrySub layout");
 }
@@ -58,7 +58,7 @@ struct Struct_141602750_ref {
     unsigned char _pad_88[0x50];
     char unkD8;  // D8
     unsigned char _pad_D9[0x8];
-    unsigned char unkE1;  // E1
+    unsigned char flagValue;  // E1  src: GUESS (low)
     unsigned char _pad_E2[0x6];
 };
 static_assert(sizeof(Struct_141602750_ref) == 0xE8, "Struct_141602750_ref layout");
@@ -79,9 +79,9 @@ extern "C" char sub_141602750(LoadOrderBox* self, Struct_141602750_ref* ref /* s
         char* lookupName = str_Empty_19;  // src: GUESS (medium)
         char* inputName = (char*)ref->unk80;  // src: GUESS (medium)
         Struct_141602750_entry* entry = (Struct_141602750_entry*)*(char**)((char*)(*(void**)&self->entries) + entryIndex * 8);  // src: GUESS (medium)
-        Struct_141602750_entrySub* entrySub = (Struct_141602750_entrySub*)entry->unkA0;  // src: GUESS (medium)
-        if (entrySub->unk80)
-            lookupName = (char*)entrySub->unk80;
+        Struct_141602750_entrySub* entrySub = (Struct_141602750_entrySub*)entry->entrySub;  // src: GUESS (medium)
+        if (entrySub->lookupName)
+            lookupName = (char*)entrySub->lookupName;
         char* matchName = str_Empty_19;  // src: GUESS (medium)
         if (inputName)
             matchName = (char*)ref->unk80;
@@ -94,8 +94,8 @@ extern "C" char sub_141602750(LoadOrderBox* self, Struct_141602750_ref* ref /* s
     }
     // Copy the byte at +0xD8 from ref into the matched entry's sub-object.
     Struct_141602750_entry* entry = (Struct_141602750_entry*)*(char**)((char*)(*(void**)&self->entries) + entryIndex * 8);  // src: GUESS (low)
-    ((Struct_141602750_unkA0*)entry->unkA0)->unkD8 = ref->unkD8;
-    unsigned char flagValue = ref->unkE1;  // src: GUESS (medium)
+    ((Struct_141602750_unkA0*)entry->entrySub)->unkD8 = ref->unkD8;
+    unsigned char flagValue = ref->flagValue;  // src: GUESS (medium)
     Struct_141602750_entryObj* entryObj = (Struct_141602750_entryObj*)*(char**)((char*)(*(void**)&self->entries) + entryIndex * 8);  // src: GUESS (medium)
     VFn vfn = (VFn)((void**)entryObj->unk00)[6];  // src: GUESS (medium)
     // If the slot-6 function is the default handler, write the flag directly; otherwise call it.

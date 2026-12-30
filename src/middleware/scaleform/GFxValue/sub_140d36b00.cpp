@@ -11,7 +11,7 @@ namespace {
 struct Struct_140d36b00_a1 {
     unsigned char _pad_0[0xB8];
     void* unkB8;                        // B8
-    void* unkC0;                        // C0
+    void* next;                        // C0  src: GUESS (low)
     unsigned char _pad_C8[0x20];
     unsigned int unkE8;  // E8
     unsigned char _pad_EC[0x4];
@@ -34,14 +34,14 @@ extern "C" void sub_140d36b00(Struct_140d36b00_a1* self /* src: GUESS (medium) *
                     break;
                 i = (Struct_140d310b0*)i->unkB8;
             }
-            Opaque_140d36b00_next* next = (Opaque_140d36b00_next*)(self->unkC0);
+            Opaque_140d36b00_next* next = (Opaque_140d36b00_next*)(self->next);
             if (i)
                 i->unkC0 = next;
             else
                 *(void**)&movieRoot->pPlayListOptHead = next;
         }
         self->unkE8 &= ~0x80000u;
-        self->unkC0 = nullptr;
+        self->next = nullptr;
         movieRoot->Flags |= 0x400u;
     }
 }

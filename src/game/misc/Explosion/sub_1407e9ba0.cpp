@@ -11,9 +11,9 @@ namespace {
 struct Struct_1407e9ba0_allocator {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
-    long long unk10;                    // 10
-    int unk18;                          // 18
+    int ownedUnits;                          // 0C  src: GUESS (low)
+    long long blockCur;                    // 10  src: GUESS (low)
+    int unitCount;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1407e9ba0_allocator) == 0x20, "Struct_1407e9ba0_allocator layout");
@@ -37,10 +37,10 @@ extern "C" char DAT_1420bce08[];
 extern "C" __int64 hkLifoAllocator_slowBlockFree(void* a, __int64 b, unsigned int c);  // 140aa3430
 
 extern "C" __int64 sub_1407e9ba0(Struct_1407e9ba0_allocator* allocator /* src: GUESS (medium) */) {
-    __int64 blockCur = allocator->unk10;  // src: GUESS (low)
+    __int64 blockCur = allocator->blockCur;  // src: GUESS (low)
     if (blockCur == (long long)allocator->unk00)
         allocator->unk08 = 0;
-    int unitCount = allocator->unk18;  // src: GUESS (low)
+    int unitCount = allocator->unitCount;  // src: GUESS (low)
     // Per-thread heap record, looked up through the TLS slot.
     hkMemoryRouter* threadHeap = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     int allocSize = ((unitCount << 6) + 0x7F) & 0xFFFFFF80;  // src: GUESS (low)
@@ -53,12 +53,12 @@ extern "C" __int64 sub_1407e9ba0(Struct_1407e9ba0_allocator* allocator /* src: G
     else
         *(long long*)&threadHeap->stack.cur = blockCur;
     allocator->unk08 = 0;
-    int ownedUnits = allocator->unk0C;  // src: GUESS (low)
+    int ownedUnits = allocator->ownedUnits;  // src: GUESS (low)
     // Free the owned buffer through the allocator object's vtable slot 4 (+0x20).
     if (ownedUnits >= 0)
         ret = ((__int64 (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
             hkContainerHeapAllocator_s_alloc, allocator->unk00, ownedUnits << 6);
     allocator->unk00 = 0;
-    allocator->unk0C = 0x80000000;
+    allocator->ownedUnits = 0x80000000;
     return ret;  // src: GUESS (low)
 }

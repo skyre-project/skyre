@@ -41,7 +41,7 @@ namespace {
 // Struct_1409492e0_eff: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409492e0_eff {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEff;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409492e0_eff) == 0x18, "Struct_1409492e0_eff layout");
 }
@@ -245,7 +245,7 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
     if (curLen == 0) {
         if (magicItem) {
             while (eff) {
-                Struct_1409492e0_baseEff* baseEff = (Struct_1409492e0_baseEff*)eff->unk10;
+                Struct_1409492e0_baseEff* baseEff = (Struct_1409492e0_baseEff*)eff->baseEff;
                 if (((baseEff->unk68 >> 15) & 1) == 0) {
                     if (hasPrev)
                         strcat_s(destination, 0x800, ". ");

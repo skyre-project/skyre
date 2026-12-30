@@ -4,7 +4,7 @@
 namespace {
 // Struct_1412b3bd0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b3bd0_i {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* unk10;  // 10
 };
@@ -20,7 +20,7 @@ extern "C" long long sub_1412b3bd0(void* object /* src: GUESS (low) */, char* no
     long long result;
     for (; !((char*)i)[0x19]; prevNode = (char*)i) {
         sub_1412b3bd0(object, i->unk10);
-        i = (Struct_1412b3bd0_i*)i->unk00;
+        i = (Struct_1412b3bd0_i*)i->next;
         result = ((long long (*)(void*, int))operator_delete_sized)(prevNode, 0x30);
     }
     return result;

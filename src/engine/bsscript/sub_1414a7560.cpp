@@ -42,7 +42,7 @@ struct Struct_1414a7560_freeSlot {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long nextLink;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a7560_freeSlot) == 0x20, "Struct_1414a7560_freeSlot layout");
 }
@@ -121,7 +121,7 @@ retry:
             BSFixedString_ctor_b1040(freeSlot, key);
             BSFixedString_ctor_b1040((unsigned long long*)freeSlot + 1, val);
             freeSlot->unk10 = val->unk08;
-            freeSlot->unk18 = nextLink;
+            freeSlot->nextLink = nextLink;
             homeSlot->unk18 = (unsigned long long)freeSlot;
         } else {
             // home slot holds a foreign entry: move it to the free slot and relink its predecessor

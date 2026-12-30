@@ -43,7 +43,7 @@ namespace {
 // Struct_141563880_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141563880_head {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* freeSlot;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141563880_head) == 0x10, "Struct_141563880_head layout");
 }
@@ -139,7 +139,7 @@ extern "C" void sub_141563880(clib::BSTScatterTableBody* table /* src: GUESS (lo
                                 bucket->unk08 = 0;
                             }
                         } else {
-                            for (Struct_141563880_walk* walk = (Struct_141563880_walk*)head->unk08; (char*)walk != (char*)bucket; walk = (Struct_141563880_walk*)walk->unk08)  // src: GUESS (medium)
+                            for (Struct_141563880_walk* walk = (Struct_141563880_walk*)head->freeSlot; (char*)walk != (char*)bucket; walk = (Struct_141563880_walk*)walk->unk08)  // src: GUESS (medium)
                                 head = (Struct_141563880_head*)walk;
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
@@ -147,7 +147,7 @@ extern "C" void sub_141563880(clib::BSTScatterTableBody* table /* src: GUESS (lo
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            head->unk08 = (char*)freeSlot;
+                            head->freeSlot = (char*)freeSlot;
                             _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)oldNode));
                             *(void**)&bucket->unk08 = table->sentinel;
                         }

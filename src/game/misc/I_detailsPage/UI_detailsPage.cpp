@@ -55,8 +55,8 @@ namespace {
 // Struct_1415c8860_val: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_val {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float pictureWidth;                        // 08  src: GUESS (low)
+    float pictureHeight;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c8860_val) == 0x10, "Struct_1415c8860_val layout");
 }
@@ -231,7 +231,7 @@ namespace {
 struct Struct_1415c8860_obj1A8 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0xA8];
-    long long unkB0;  // B0
+    long long textureSlot;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c8860_obj1A8) == 0xB8, "Struct_1415c8860_obj1A8 layout");
 }
@@ -242,7 +242,7 @@ struct Struct_1415c8860_v132 {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
     unsigned char unk0C[0x8];           // 0C
-    float unk14;                        // 14
+    float measuredWidth;                        // 14  src: GUESS (low)
     float unk18;                        // 18
     unsigned char _pad_1C[0x14];
     Struct_1415c8860_p* unk30;  // 30
@@ -293,7 +293,7 @@ struct Struct_1415ca750_button {
     unsigned char _pad_A[0x5A];
     unsigned int unk64;                    // 64
     void* unk68;                           // 68
-    Struct_1415ca750_button_unk70* unk70;  // 70
+    Struct_1415ca750_button_unk70* lastResult;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ca750_button) == 0x78, "Struct_1415ca750_button layout");
 }
@@ -507,7 +507,7 @@ static_assert(sizeof(Struct_1415c7e60_input) == 0x1F4, "Struct_1415c7e60_input l
 // Struct_1415c7e60_text: UI_Text with the members this function uses; src: SHAPE (unk<offset>)
 struct Struct_1415c7e60_text {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;  // 98  colour
+    unsigned int color;  // 98  colour  src: GUESS (low)
     unsigned char _pad_9C[0x3C];
     void* unkD8;  // D8  the text as laid out for that colour
 };
@@ -549,7 +549,7 @@ struct Struct_1415c7e60_history {
 // Struct_1415c7e60_page: UI_detailsPage with the members this function uses; src: SHAPE (unk<offset>)
 struct Struct_1415c7e60_page {
     unsigned char _pad_0[0x60];
-    Struct_1415c7e60_history* unk60;  // 60
+    Struct_1415c7e60_history* history;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x8];
     Struct_1415c7e60_button** unk70;  // 70  the buttons
     unsigned char _pad_78[0x10];
@@ -557,13 +557,13 @@ struct Struct_1415c7e60_page {
     int unk8C;                          // 8C  where the player was before the screenshots
     unsigned char _pad_90[0x40];
     int unkD0;                          // D0  the chosen button
-    int unkD4;                          // D4  how many there are
+    int count;                          // D4  how many there are  src: GUESS (low)
     unsigned char _pad_D8[0x8];
     Struct_1415c7e60_button* unkE0;  // E0  the button below them
     unsigned char _pad_E8[0x18];
     Struct_1415c7e60_description* unk100;  // 100
     unsigned char _pad_108[0x88];
-    DetailsPageEntry* unk190;  // 190
+    DetailsPageEntry* screenshots;  // 190  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c7e60_page) == 0x198, "Struct_1415c7e60_page layout");
 
@@ -606,8 +606,8 @@ __forceinline void Accept(Struct_1415c7e60_page* page) {
     if (page->unk88 == kFocus_LowerButton) {
         ((void (*)(Struct_1415c7e60_button* button))UI_Button3_Activate)(page->unkE0);
     } else if (page->unk88 == kFocus_Buttons) {
-        if (page->unkD0 >= page->unkD4) {
-            ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->unk190, false);
+        if (page->unkD0 >= page->count) {
+            ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->screenshots, false);
             page->unk8C = page->unk88;
             page->unk88 = kFocus_Screenshots;
         } else {
@@ -623,12 +623,12 @@ __forceinline void Accept(Struct_1415c7e60_page* page) {
 }
 
 __forceinline void SetTextColor(Struct_1415c7e60_text* text, unsigned int color) {
-    if (text->unk98 == color)
+    if (text->color == color)
         return;
     if (text->unkD8)
         GRefCountNTSImpl_Release(text->unkD8);
     text->unkD8 = nullptr;
-    text->unk98 = color;
+    text->color = color;
 }
 
 // The second button goes back to its plain look.
@@ -646,13 +646,13 @@ __forceinline void FadeSecondButton(Struct_1415c7e60_page* page) {
 __forceinline void Cancel(Struct_1415c7e60_page* page) {
     if (page->unk88 == kFocus_Screenshots) {
         page->unk88 = page->unk8C;
-        ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->unk190, true);
-        ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, true);
+        ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->screenshots, true);
+        ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->screenshots, true);
     } else {
         FadeSecondButton(page);
-        const Struct_1415c7e60_history* history = page->unk60;
+        const Struct_1415c7e60_history* history = page->history;
         const unsigned long long count = (unsigned long long)(history->last - history->first);
-        UIPageManager_NavigateToPage_ee420(page->unk60, count <= 1 ? 0 : history->first[count - 2], nullptr, true);
+        UIPageManager_NavigateToPage_ee420(page->history, count <= 1 ? 0 : history->first[count - 2], nullptr, true);
     }
     PlaySound("UIMenuCancel");
 }
@@ -673,26 +673,26 @@ __forceinline void Up(Struct_1415c7e60_page* page, bool withSound) {
         return;
     if (withSound)
         PlaySound("UIMenuFocus");
-    if (page->unkD0 < page->unkD4) {
+    if (page->unkD0 < page->count) {
         ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), false);
         page->unkD0 = above;
         ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, above), true);
         return;
     }
-    page->unkD0 = page->unkD4 - 1;
+    page->unkD0 = page->count - 1;
     ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), true);
-    ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, false);
+    ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->screenshots, false);
 }
 
 // Below the last button are the screenshots.
 __forceinline void Down(Struct_1415c7e60_page* page, int below) {
-    const int count = page->unkD4;
+    const int count = page->count;
     ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), false);
     page->unkD0 = below;
     if (below < count)
         ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, below), true);
     else
-        ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, true);
+        ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->screenshots, true);
 }
 
 __forceinline void DownWithController(Struct_1415c7e60_page* page) {
@@ -707,7 +707,7 @@ __forceinline void DownWithController(Struct_1415c7e60_page* page) {
     if (page->unk88 != kFocus_Buttons)
         return;
     const int index = page->unkD0;
-    const int below = index + 1 <= page->unkD4 ? index + 1 : page->unkD4;
+    const int below = index + 1 <= page->count ? index + 1 : page->count;
     if (below == index)
         return;
     PlaySound("UIMenuFocus");
@@ -728,14 +728,14 @@ __forceinline void DownWithKeys(Struct_1415c7e60_page* page) {
     if (page->unk88 != kFocus_Buttons)
         return;
     const int index = page->unkD0;
-    const int below = index + 1 > page->unkD4 ? 4 : index + 1;  // retail jumps to 4 here, not to the count
+    const int below = index + 1 > page->count ? 4 : index + 1;  // retail jumps to 4 here, not to the count
     if (below == index)
         return;
     Down(page, below);
 }
 
 __forceinline void ShowScreenshot(Struct_1415c7e60_page* page, bool next) {
-    DetailsPageEntry* screenshots = page->unk190;
+    DetailsPageEntry* screenshots = page->screenshots;
     const int shown = screenshots->state;
     int index;
     if (!next) {
@@ -750,7 +750,7 @@ __forceinline void ShowScreenshot(Struct_1415c7e60_page* page, bool next) {
 }
 
 __forceinline bool OnScreenshots(const Struct_1415c7e60_page* page) {
-    return page->unk88 == kFocus_Screenshots || page->unkD0 >= page->unkD4;
+    return page->unk88 == kFocus_Screenshots || page->unkD0 >= page->count;
 }
 
 // With the keys, left goes from the description back to the buttons and lights the frame up at once.
@@ -785,7 +785,7 @@ __forceinline void Right(Struct_1415c7e60_page* page) {
 }
 
 __forceinline void GoToPage(Struct_1415c7e60_page* page, int target) {
-    UIPageManager_NavigateToPage_ee420(page->unk60, target, nullptr, false);
+    UIPageManager_NavigateToPage_ee420(page->history, target, nullptr, false);
     PlaySound("UIMenuOK");
 }
 
@@ -879,7 +879,7 @@ namespace {
 // Struct_1415cc240_p180: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cc240_p180 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float barLeft;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     float unk18;  // 18
 };
@@ -984,7 +984,7 @@ struct Struct_1415cc240_btn {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x3C];
-    float unk58;                        // 58
+    float buttonValue;                        // 58  src: GUESS (low)
     float unk5C;                        // 5C
     unsigned char _pad_60[0x8];
     void* unk68;  // 68
@@ -994,13 +994,13 @@ static_assert(sizeof(Struct_1415cc240_btn) == 0x70, "Struct_1415cc240_btn layout
 namespace {
 // Struct_1415cc240_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cc240_item {
-    void* unk00;                        // 00
+    void* saleWidget;                        // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned char unk14[0x8];           // 14
     unsigned char unk1C[0x8];           // 1C
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* textSizer;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415cc240_item) == 0x30, "Struct_1415cc240_item layout");
 }
@@ -1677,7 +1677,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
 
     UIImageTextureSlot* textureSlot = (UIImageTextureSlot*)RecordCache_GetTexture(((Struct_1415c8860_unk68*)this->unk68)->unk100);
     Struct_1415c8860_obj1A8* obj1A8 = (Struct_1415c8860_obj1A8*)this->unk1A8;
-    obj1A8->unkB0 = (long long)textureSlot;
+    obj1A8->textureSlot = (long long)textureSlot;
 
     float w = 50.0f;
     float h = 50.0f;
@@ -1709,8 +1709,8 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         float pictureWidth = 50.0f;
         float pictureHeight = 50.0f;
         if (val) {
-            pictureHeight = val->unk0C;
-            pictureWidth = val->unk08;
+            pictureHeight = val->pictureHeight;
+            pictureWidth = val->pictureWidth;
         }
         rect142[0] = 0.0f;
         rect142[1] = 0.0f;
@@ -2103,7 +2103,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         rTmp[3] = 20.0f;
         if (saleRect->unk00 == (void*)vtbl_141b59880) {
             (*(uint64_t*)&saleRect->unk0C) = 0;
-            saleRect->unk14 = measuredWidth;
+            saleRect->measuredWidth = measuredWidth;
             saleRect->unk18 = 20.0f;
         } else {
             (*(void(__fastcall**)(void*, __m128*))((uint64_t)saleRect->unk00 + 0x40))(saleRect, &rectTmp);
@@ -2151,11 +2151,11 @@ __int64 UI_detailsPage::ResetButtons(__int64 unused /* src: GUESS (low) */) {
             button->unk64 = 2;
             if (child)
                 UI_Text_SetColor((char*)child, 0x61a0a0a0);
-            lastResult = (Struct_1415ca750_lastResult*)button->unk70;
+            lastResult = (Struct_1415ca750_lastResult*)button->lastResult;
             if (lastResult) {
                 lastResult->unkA0 = 0x3DCCCCCD;
-                button->unk70->unkA4 = 0x3DCCCCCD;
-                lastResult = (Struct_1415ca750_lastResult*)button->unk70;
+                button->lastResult->unkA4 = 0x3DCCCCCD;
+                lastResult = (Struct_1415ca750_lastResult*)button->lastResult;
                 lastResult->unkA8 = 0x3DCCCCCD;
             }
         } else {
@@ -2388,7 +2388,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
             (*(uint64_t*)&btn->unk0C) = 0;
             btn->unk14 = 0x44960000;
             btn->unk18 = 0x42820000;
-            float buttonValue = btn->unk58;  // src: GUESS (confidence: low)
+            float buttonValue = btn->buttonValue;  // src: GUESS (confidence: low)
             float diff = limit - buttonValue;
             float v5c = btn->unk5C;
             char* sub = (char*)btn->unk68;
@@ -2633,9 +2633,9 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     StorageSpaceBar_InitLayout((char*)bar);
 
     Struct_1415cc240_p180* storageBar = (Struct_1415cc240_p180*)this->unk180;
-    float barLeft = storageBar->unk10;
+    float barLeft = storageBar->barLeft;
     float dx = kFloat_1370 - barLeft;
-    storageBar->unk10 = barLeft + dx;
+    storageBar->barLeft = barLeft + dx;
     storageBar->unk18 = dx + storageBar->unk18;
 
     DownloadProgressBar* dlBar = (DownloadProgressBar*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0xA0, 0, false);
@@ -2685,10 +2685,10 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     if (vt148 == vtbl_141b5a398) {
         Struct_1415cc240_item* item = (Struct_1415cc240_item*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x30, 0, false);
         if (item) {
-            item->unk00 = saleWidget;
+            item->saleWidget = saleWidget;
             (*(uint64_t*)&item->unk14) = 0;
             (*(uint64_t*)&item->unk1C) = 0;
-            item->unk28 = textSizer;
+            item->textSizer = textSizer;
             item->unk08 = 0;
             item->unk10 = 0;
             *(__m128*)&item->unk14 = *(__m128*)saleWidget->unk0C;

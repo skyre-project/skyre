@@ -30,7 +30,7 @@ struct Struct_141055b50_a1 {
     unsigned char _pad_20[0x20];
     Struct_141055b50_v4* unk40;         // 40
     unsigned char unk48[0xAC];          // 48  src: SHAPE (embedded object: address only)
-    unsigned int unkF4;                 // F4
+    unsigned int flags;                 // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141055b50_a1) == 0xF8, "Struct_141055b50_a1 layout");
 }
@@ -60,9 +60,9 @@ extern "C" void sub_141055b50(Struct_141055b50_a1* object /* src: GUESS (low) */
         if (unk40) unk10 = unk40->unk10;
         if (!unk40 || !unk10 || unk10[0x160] != 1) {
             bool isIdentity = NiTransform_IsIdentity(&object->unk48);
-            unsigned unkF4 = object->unkF4;
+            unsigned unkF4 = object->flags;
             unsigned newFlags = isIdentity ? (unkF4 | 0x200u) : (unkF4 & 0xFFFFFDFFu);
-            object->unkF4 = newFlags;
+            object->flags = newFlags;
         }
     }
     for (unsigned i = 0; i < node->unk122; i++)

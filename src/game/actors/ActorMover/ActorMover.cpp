@@ -117,7 +117,7 @@ namespace {
 struct Struct_140792260_matchObj {
     char* unk00;                        // 00
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    char* unk10;                        // 10
+    char* resultObj;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140792260_matchObj) == 0x18, "Struct_140792260_matchObj layout");
 }
@@ -615,7 +615,7 @@ bool ActorMover::GetNextTeleportDoorOnLoadedPath(unsigned* outValue /* src: GUES
                     Obj48 record;  // src: GUESS (medium)
                     float zOut = 0.0f;  // src: GUESS (low)
                     if (queryObj->GetNextAction(&matchObj, &zOut, record.d) && (((MovementMessage*)matchObj)->GetType() == MovementMessageActivateDoor_GetClassType())) {
-                        PathingDoor* resultObj = (PathingDoor*)matchObj->unk10;  // src: GUESS (low)
+                        PathingDoor* resultObj = (PathingDoor*)matchObj->resultObj;  // src: GUESS (low)
                         volatile long* resultRefCount = (volatile long*)&resultObj->_refCount;  // src: GUESS (low)
                         if (resultObj)
                             _InterlockedIncrement(resultRefCount);

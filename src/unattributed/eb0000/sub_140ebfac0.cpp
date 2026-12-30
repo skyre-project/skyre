@@ -6,7 +6,7 @@
 namespace {
 // Struct_140ebfac0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebfac0_out {
-    void* unk00;  // 00
+    void* allocated;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ebfac0_out) == 0x8, "Struct_140ebfac0_out layout");
 }
@@ -32,6 +32,6 @@ extern "C" unsigned int sub_140ebfac0(Opaque_140ebfac0_reserved* reserved /* src
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_140ebfac0_allocated* allocated = (Opaque_140ebfac0_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);  // src: GUESS (medium)
-    out->unk00 = allocated;
+    out->allocated = allocated;
     return allocated ? count : 0;
 }

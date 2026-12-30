@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_140511c20_flagPtr) == 0x8, "Struct_140511c20_flagPtr
 namespace {
 // Struct_140511c20_flags: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511c20_flags {
-    Struct_140511c20_flagPtr* unk00;  // 00
+    Struct_140511c20_flagPtr* flagPtr;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140511c20_flags) == 0x8, "Struct_140511c20_flags layout");
 }
@@ -106,10 +106,10 @@ static_assert(sizeof(Struct_140511c20_sub) == 0x28, "Struct_140511c20_sub layout
 namespace {
 // Struct_140511c20_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140511c20_table {
-    void* unk00;                        // 00
+    void* entryArr;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x10];
-    int unk1C;  // 1C
+    int lockVal;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140511c20_table) == 0x20, "Struct_140511c20_table layout");
 }
@@ -152,23 +152,23 @@ struct EntryRef {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140511c20(Struct_140511c20_table* table /* src: GUESS (low) */, Struct_140511c20_flags* flags /* src: GUESS (medium) */) {
     // spin-acquire the table lock (count in low bits of 0x1C)
-    long lockVal = table->unk1C;  // src: GUESS (medium)
+    long lockVal = table->lockVal;  // src: GUESS (medium)
     long expected;  // src: GUESS (medium)
     do {
         expected = lockVal & 0x7FFFFFFF;
-        lockVal = _InterlockedCompareExchange((volatile long*)&table->unk1C, expected + 1, expected);
+        lockVal = _InterlockedCompareExchange((volatile long*)&table->lockVal, expected + 1, expected);
     } while (lockVal != expected);
 
     unsigned int idx = 0;  // src: GUESS (high)
     if (table->unk08 > 0) {
         do {
-            char** entryArr = (char**)table->unk00;  // src: GUESS (medium)
+            char** entryArr = (char**)table->entryArr;  // src: GUESS (medium)
             Struct_140511c20_entry* entry = (Struct_140511c20_entry*)entryArr[idx];  // src: GUESS (medium)
             if (entry && (char*)entry != g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry) {
                 unsigned int state = (entry->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
                 if ((state & 0xEFFFFFFFu) == 0) {
-                    EntryRef ref(((char**)table->unk00)[idx]);  // src: GUESS (medium)
-                    Struct_140511c20_flagPtr* flagPtr = flags->unk00;  // src: GUESS (medium)
+                    EntryRef ref(((char**)table->entryArr)[idx]);  // src: GUESS (medium)
+                    Struct_140511c20_flagPtr* flagPtr = flags->flagPtr;  // src: GUESS (medium)
                     Struct_140511c20_sub* sub = ((Struct_140511c20_p*)ref.p)->unk28;  // src: GUESS (medium)
                     if (sub) {
                         Struct_140511c20_obj* obj = sub->unk10;  // src: GUESS (medium)
@@ -194,6 +194,6 @@ extern "C" void sub_140511c20(Struct_140511c20_table* table /* src: GUESS (low) 
     }
 
     // release the lock and fence before returning
-    _InterlockedDecrement((volatile long*)&table->unk1C);
+    _InterlockedDecrement((volatile long*)&table->lockVal);
     _mm_mfence();
 }

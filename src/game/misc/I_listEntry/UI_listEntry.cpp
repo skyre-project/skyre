@@ -39,7 +39,7 @@ namespace {
 struct Struct_141624510_bar {
     unsigned char _pad_0[0x70];
     float unk70;                        // 70
-    float unk74;                        // 74
+    float secondaryVal;                        // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141624510_bar) == 0x78, "Struct_141624510_bar layout");
 }
@@ -512,7 +512,7 @@ void UI_listEntry::UpdateEntryText() {
             int secondaryVal = data3->unkE8 ? data3->unkD0 : data3->unkC8;  // src: GUESS (low) secondary value
             Struct_141624510_bar* bar = (Struct_141624510_bar*)this->unkC0;  // src: GUESS (medium) bar/gauge object
             bar->unk70 = data3->unkCC;
-            bar->unk74 = secondaryVal;
+            bar->secondaryVal = secondaryVal;
             CreationsMenuItem_SetupSaleBadge(this->unkC0);
             char* barVt = (char*)this->unkC0;  // src: GUESS (medium) bar/gauge object
             if (*(void**)barVt == (void*)vtbl_141b5bb10) {

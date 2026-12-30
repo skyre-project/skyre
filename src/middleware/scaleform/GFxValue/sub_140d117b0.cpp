@@ -17,7 +17,7 @@ namespace {
 // Struct_140d117b0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d117b0_p {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* userHandle;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d117b0_p) == 0x10, "Struct_140d117b0_p layout");
 }
@@ -32,10 +32,10 @@ extern "C" char sub_140d117b0(GASObjectInterface* self) {
     char r = 0;
     *(char**)self = DAT_141a27e60;
     if (p) {
-        char* userHandle = (char*)p->unk08;
+        char* userHandle = (char*)p->userHandle;
         if (userHandle) {
             sub_140cf8160(userHandle, 0, 0, 0);
-            (*(void (**)(char*, char*, void*))(*(char**)p->unk08 + 8))((char*)p->unk08, (char*)p->unk00, self);
+            (*(void (**)(char*, char*, void*))(*(char**)p->userHandle + 8))((char*)p->userHandle, (char*)p->unk00, self);
             p = (Struct_140d117b0_p*)(*(void**)&self->pUserDataHolder);
         }
         r = ((char (*)(GMemoryHeap*, char*))((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free)((GMemoryHeap*)GMemory_pGlobalHeap, (char*)p);

@@ -8,8 +8,8 @@ namespace {
 // Struct_140495f90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140495f90_entry {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* handler;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140495f90_entry) == 0x18, "Struct_140495f90_entry layout");
 }
@@ -25,13 +25,13 @@ extern "C" __int64 sub_140495f90(void) {
     if (buckets) {
         unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(mgr->unk0C - 1);  // src: GUESS (medium) masked by bucket count - 1
         Struct_140495f90_entry* entry = (Struct_140495f90_entry*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium) 0x18-byte bucket node
-        if (entry->unk10) {
+        if (entry->next) {
             u64 key = BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName;
             while (entry->unk00 != key) {
-                entry = (Struct_140495f90_entry*)entry->unk10;  // walk the collision chain
+                entry = (Struct_140495f90_entry*)entry->next;  // walk the collision chain
                 if ((char*)entry == (char*)mgr->unk18) return key;
             }
-            char* handler = (char*)entry->unk08;  // src: GUESS (medium) object whose vtable is dispatched
+            char* handler = (char*)entry->handler;  // src: GUESS (medium) object whose vtable is dispatched
             if (handler) {
                 __int64 result = (*(__int64 (**)(void*))(*(char**)handler + 8))(handler);  // src: GUESS (low) vtable slot 1 result
                 if (result)

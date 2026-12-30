@@ -13,9 +13,9 @@ namespace {
 // Struct_140248dc0_cam: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140248dc0_cam {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float worldX;                        // 6C  src: GUESS (low)
+    float worldY;                        // 70  src: GUESS (low)
+    float worldZ;                        // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140248dc0_cam) == 0x78, "Struct_140248dc0_cam layout");
 }
@@ -28,11 +28,11 @@ struct Struct_140248dc0_v3 {
     float unk18;                        // 18
     float unk1C;                        // 1C
     unsigned char _pad_20[0x18];
-    float unk38;                        // 38
-    float unk3C;                        // 3C
+    float minX;                        // 38  src: GUESS (low)
+    float minY;                        // 3C  src: GUESS (low)
     float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
+    float maxX;                        // 44  src: GUESS (low)
+    float maxY;                        // 48  src: GUESS (low)
     float unk4C;                        // 4C
     unsigned char _pad_50[0x8];
     void* unk58;                        // 58
@@ -125,10 +125,10 @@ void LocalMapCamera__DefaultState::Update_140248dc0() {
         float cosA = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
         float negSinA = -sinA;
 
-        float minX = mapCamera->unk38;
-        float minY = mapCamera->unk3C;
-        float maxX = mapCamera->unk44;
-        float maxY = mapCamera->unk48;
+        float minX = mapCamera->minX;
+        float minY = mapCamera->minY;
+        float maxX = mapCamera->maxX;
+        float maxY = mapCamera->maxY;
 
         Vec3 corners[4];
         corners[0].x = minX;
@@ -258,9 +258,9 @@ void LocalMapCamera__DefaultState::Update_140248dc0() {
         float worldZ = mapCamera->unk40 + 100.0f;
 
         Struct_140248dc0_cam* cam = (Struct_140248dc0_cam*)camGuard.p;
-        cam->unk6C = worldX;
-        cam->unk70 = worldY;
-        cam->unk74 = worldZ;
+        cam->worldX = worldX;
+        cam->worldY = worldY;
+        cam->worldZ = worldZ;
 
         UpdateData upd;
         NiAVObject_Update((NiAVObject*)camGuard.p, &upd);

@@ -11,8 +11,8 @@ struct Opaque_14018fe30_buffer;
 namespace {
 // Struct_14018fe30_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018fe30_hdr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* buffer;                        // 00  src: GUESS (low)
+    unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14018fe30_hdr) == 0x10, "Struct_14018fe30_hdr layout");
@@ -26,7 +26,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 
 extern "C" void sub_14018fe30(Struct_14018fe30_hdr* hdr /* src: GUESS (high) */) {
-    unsigned int count = hdr->unk08;  // src: GUESS (medium) element count at +8
+    unsigned int count = hdr->count;  // src: GUESS (medium) element count at +8
     if (count > 1) {
         u64 overflowHi = 0;  // src: GUESS (medium) high half of the 64x64 product
         unsigned long long allocSize = _umul128(8, count, &overflowHi);  // src: GUESS (medium)
@@ -37,7 +37,7 @@ extern "C" void sub_14018fe30(Struct_14018fe30_hdr* hdr /* src: GUESS (high) */)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time MM init
         }
         Opaque_14018fe30_buffer* buffer = (Opaque_14018fe30_buffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // MemoryManager::GetThreadScrapHeap  // src: GUESS (medium)
-        hdr->unk00 = buffer;
+        hdr->buffer = buffer;
         crt_memset(buffer, 0, count << 3);  // zero-fill
     }
 }

@@ -71,7 +71,7 @@ namespace {
 // Struct_140df00a0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df00a0_a4 {
     Struct_140df00a0_f* unk00;          // 00
-    unsigned int unk08;                 // 08
+    unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140df00a0_a4) == 0x10, "Struct_140df00a0_a4 layout");
@@ -115,7 +115,7 @@ __forceinline RectF TargetRect(char* a1) {
 
 extern "C" long long sub_140df00a0(GFxDisplayContext* displayContext /* src: GUESS (medium) */, GFxDisplayContextFilters* state /* src: GUESS (medium) */, GFxCharacter* a3, Struct_140df00a0_a4* rec /* src: GUESS (low) */, bool isFinal /* src: GUESS (medium) */) {
     (void)(void*)a3;
-    unsigned count = rec->unk08;
+    unsigned count = rec->count;
     void* r = (void*)((GFxRenderConfig*)((void*)displayContext->pRenderConfig))->pRenderer;
     if ((void*)displayContext->pRealParentMatrix3D)
         ((void (*)(void*, void*))VT(r)[0xb8 / 8])(r, (void*)displayContext->pRealParentMatrix3D);

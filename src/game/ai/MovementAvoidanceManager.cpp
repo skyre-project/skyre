@@ -63,7 +63,7 @@ namespace {
 // Struct_140793730_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140793730_dst {
     unsigned char _pad_0[0x2C];
-    float unk2C;                        // 2C
+    float distanceSquared;                        // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140793730_dst) == 0x30, "Struct_140793730_dst layout");
 }
@@ -254,7 +254,7 @@ unsigned int MovementAvoidanceManager::GetNClosestActorsWithinRangeOfPoint(float
                 Struct_140793730_dst* dst = (Struct_140793730_dst*)(arr.data)[idx].unk00;
                 for (int k = 0; k < 11; ++k)
                     ((unsigned*)dst)[k] = w[k];
-                dst->unk2C = distanceSquared;
+                dst->distanceSquared = distanceSquared;
             }
         }
     }

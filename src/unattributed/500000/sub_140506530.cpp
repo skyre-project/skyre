@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_140506530_flagPtr) == 0x8, "Struct_140506530_flagPtr
 namespace {
 // Struct_140506530_flagSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506530_flagSrc {
-    Struct_140506530_flagPtr* unk00;  // 00
+    Struct_140506530_flagPtr* flagPtr;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506530_flagSrc) == 0x8, "Struct_140506530_flagSrc layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140506530_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506530_node {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* shader;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506530_node) == 0x130, "Struct_140506530_node layout");
 }
@@ -111,7 +111,7 @@ namespace {
 // Struct_140506530_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140506530_owner {
     unsigned char _pad_0[0x8];
-    Struct_140506530_owner_unk08* unk08;  // 08
+    Struct_140506530_owner_unk08* cellInfo;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506530_owner) == 0x10, "Struct_140506530_owner layout");
 }
@@ -122,7 +122,7 @@ struct Struct_140506530_self {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x10];
-    int unk1C;  // 1C
+    int lockVal;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506530_self) == 0x20, "Struct_140506530_self layout");
 }
@@ -158,11 +158,11 @@ struct EntryGuard {
 
 extern "C" void sub_140506530(Struct_140506530_self* self /* src: GUESS (medium) */, Struct_140506530_flagSrc* flagSrc /* src: GUESS (low) */) {
     // Take a shared lock on the array (count in low 31 bits, high bit = writer).
-    signed __int32 lockVal = self->unk1C;  // src: GUESS (medium)
+    signed __int32 lockVal = self->lockVal;  // src: GUESS (medium)
     signed __int32 expected;  // src: GUESS (high)
     do {
         expected = lockVal & 0x7FFFFFFF;
-        lockVal = _InterlockedCompareExchange((volatile long*)&self->unk1C, expected + 1, expected);
+        lockVal = _InterlockedCompareExchange((volatile long*)&self->lockVal, expected + 1, expected);
     } while (lockVal != expected);
 
     for (unsigned int i = 0; i < self->unk08; ++i) {  // src: GUESS (high)
@@ -175,12 +175,12 @@ extern "C" void sub_140506530(Struct_140506530_self* self /* src: GUESS (medium)
                 _InterlockedIncrement((volatile long*)&entryRef->unk0C);
                 EntryGuard guard{(char*)entryRef};  // src: GUESS (medium)
 
-                Struct_140506530_flagPtr* flagPtr = flagSrc->unk00;  // src: GUESS (medium)
+                Struct_140506530_flagPtr* flagPtr = flagSrc->flagPtr;  // src: GUESS (medium)
                 unsigned int idx = 0;  // src: GUESS (medium)
                 Struct_140506530_owner* owner = (Struct_140506530_owner*)entryRef->unk28;  // src: GUESS (medium)
-                if (owner->unk08->unk124 != 0) {
+                if (owner->cellInfo->unk124 != 0) {
                     do {
-                        Struct_140506530_cellInfo* cellInfo = (Struct_140506530_cellInfo*)owner->unk08;  // src: GUESS (medium)
+                        Struct_140506530_cellInfo* cellInfo = (Struct_140506530_cellInfo*)owner->cellInfo;  // src: GUESS (medium)
                         NiObject* target;  // src: GUESS (low)
                         if (idx >= cellInfo->unk124) {
                             target = nullptr;
@@ -191,13 +191,13 @@ extern "C" void sub_140506530(Struct_140506530_self* self /* src: GUESS (medium)
                             target = (NiObject*)inner->AsSubIndexTriShape();
                         }
                         Struct_140506530_node* node = (Struct_140506530_node*)target->AsSubIndexTriShape();  // src: GUESS (low)
-                        BSShaderProperty* shader = (BSShaderProperty*)node->unk128;  // src: GUESS (medium)
+                        BSShaderProperty* shader = (BSShaderProperty*)node->shader;  // src: GUESS (medium)
                         if (shader) {
                             shader->SetFlags(0x37, flagPtr->unk00);
                         }
                         ++idx;
                         owner = (Struct_140506530_owner*)entryRef->unk28;
-                    } while (idx < owner->unk08->unk124);
+                    } while (idx < owner->cellInfo->unk124);
                 }
 
                 guard.p = nullptr;  // release the guard; the unlock is done below
@@ -221,6 +221,6 @@ extern "C" void sub_140506530(Struct_140506530_self* self /* src: GUESS (medium)
     }
 
     // Release the shared lock.
-    _InterlockedDecrement((volatile long*)&self->unk1C);
+    _InterlockedDecrement((volatile long*)&self->lockVal);
     _mm_mfence();
 }

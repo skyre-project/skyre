@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140d92130_holder) == 0x188, "Struct_140d92130_holder
 // Struct_140d92130_state: the object at +0x180; range pointer at +0x10 and flag word at +0x88; src: SHAPE (class not known)
 struct Struct_140d92130_state {
     unsigned char _pad_0[0x10];
-    Struct_140d92130_range* unk10;  // 10
+    Struct_140d92130_range* range;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x70];
     unsigned short unk88;  // 88  bit 0 and bit 1 are read
     unsigned char _pad_8A[0x6];
@@ -66,7 +66,7 @@ extern "C" unsigned long long sub_140d92130(Struct_140d92130_owner* self /* src:
     if (!state)
         return 0;
 
-    Struct_140d92130_range* range = state->unk10;
+    Struct_140d92130_range* range = state->range;
     unsigned long long value = range->unk40;
     if (value < range->unk38)
         return range->unk38;

@@ -14,7 +14,7 @@ struct Struct_14052f7b0_a0 {
 namespace {
 // Struct_14052f7b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052f7b0_node {
-    long long unk00;                    // 00
+    long long next;                    // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     long long unk10;  // 10
@@ -34,7 +34,7 @@ extern "C" bool sub_14052f7b0(void** self, unsigned* key, s64* out) {
             *out = node->unk10;
             return true;
         }
-        node = (Struct_14052f7b0_node*)node->unk00;
+        node = (Struct_14052f7b0_node*)node->next;
     }
     return false;
 }

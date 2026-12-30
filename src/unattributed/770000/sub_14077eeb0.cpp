@@ -20,7 +20,7 @@ namespace {
 // Struct_14077eeb0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14077eeb0_owner {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* handleArray;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0x4];
@@ -35,7 +35,7 @@ struct Struct_14077eeb0_refr {
     Struct_14077eeb0_unk20* unk20;      // 20
     long unk28;                         // 28
     unsigned char _pad_2C[0xCC];
-    void* unkF8;  // F8
+    void* proc;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14077eeb0_refr) == 0x100, "Struct_14077eeb0_refr layout");
 }
@@ -48,17 +48,17 @@ extern "C" char DAT_1420cc2f0[];
 
 extern "C" void sub_14077eeb0(Struct_14077eeb0_owner* owner /* src: GUESS (low) */, int* value /* src: GUESS (low) */) {
     for (unsigned i = 0; i < owner->unk40; ++i) {
-        char* handleArray = (char*)owner->unk30;  // src: GUESS (medium) handle array
+        char* handleArray = (char*)owner->handleArray;  // src: GUESS (medium) handle array
         AIProcess* resolved = 0;  // src: GUESS (medium) out-param of BSPointerHandle::get
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(handleArray + 4 * i, &resolved);
         Struct_14077eeb0_refr* refr = (Struct_14077eeb0_refr*)resolved;  // src: GUESS (medium) resolved object
         if (refr) {
-            AIProcess* proc = (AIProcess*)refr->unkF8;  // src: GUESS (medium) process pointer at +0xF8
+            AIProcess* proc = (AIProcess*)refr->proc;  // src: GUESS (medium) process pointer at +0xF8
             TESPackage* pkg = proc->currentPackage.package;  // src: GUESS (low) package pointer
             if ((pkg && pkg->packData.packType == 0x1c) ||
                 (proc && BSSoundHandle_IsValid(AIProcess_GetSoundHandle(proc, 0)))) {
-                if (*value == *AIProcess_GetSoundHandle((AIProcess*)(refr->unkF8), 0))
-                    AIProcess_SetSoundHandle((AIProcess*)refr->unkF8, 0, BSSoundHandle_NullHandle);
+                if (*value == *AIProcess_GetSoundHandle((AIProcess*)(refr->proc), 0))
+                    AIProcess_SetSoundHandle((AIProcess*)refr->proc, 0, BSSoundHandle_NullHandle);
             }
         }
         if (refr) {

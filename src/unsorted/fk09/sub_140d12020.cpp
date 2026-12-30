@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140d12020_a1) == 0x8, "Struct_140d12020_a1 layout");
 namespace {
 // Struct_140d12020_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d12020_p {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 00  src: GUESS (low)
+    unsigned long long capacity;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d12020_p) == 0x10, "Struct_140d12020_p layout");
 }
@@ -32,8 +32,8 @@ extern "C" void* sub_140d12020(Struct_140d12020_a1* table /* src: GUESS (medium)
     Struct_140d12020_p* p = table->unk00;
     if (!p)
         return GHashSetBase_setRawCapacity_14d00(table, heapOwner, 8);
-    unsigned long long cap = p->unk08;
-    unsigned long long count = p->unk00;
+    unsigned long long cap = p->capacity;
+    unsigned long long count = p->count;
     if (5 * count <= 4 * cap + 4)
         return (void*)count;
     return GHashSetBase_setRawCapacity_14d00(table, heapOwner, 2 * cap + 2);

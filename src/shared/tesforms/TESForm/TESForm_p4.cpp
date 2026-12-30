@@ -75,11 +75,11 @@ namespace {
 // Struct_1401e5860_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e5860_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* slots;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401e5860_table) == 0x30, "Struct_1401e5860_table layout");
 }
@@ -171,9 +171,9 @@ TESForm* TESForm::GetFormByNumericID(unsigned key /* src: GUESS (high) */) {
     if (table) {
         unsigned hash;  // src: GUESS (high)
         BSCRC32_CRC_4Bytes(&hash, key);
-        Entry* slots = (Entry*)table->unk28;  // src: GUESS (medium)
+        Entry* slots = (Entry*)table->slots;  // src: GUESS (medium)
         if (slots) {
-            unsigned capacity = table->unk0C;  // src: GUESS (medium)
+            unsigned capacity = table->capacity;  // src: GUESS (medium)
             Entry* slot = &slots[hash & (capacity - 1)];  // src: GUESS (medium)
             if (slot->next) {
                 do {

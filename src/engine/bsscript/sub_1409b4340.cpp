@@ -39,7 +39,7 @@ struct Struct_1409b4340_a1 {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;                        // 98
+    void* buckets;                        // 98  src: GUESS (low)
     unsigned char unkA0[0x1];           // A0 only its address is used: extent unknown
 };
 static_assert(sizeof(Struct_1409b4340_a1) == 0xA8, "Struct_1409b4340_a1 layout");
@@ -51,7 +51,7 @@ struct Struct_1409b4340_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4340_node) == 0x18, "Struct_1409b4340_node layout");
 }
@@ -87,11 +87,11 @@ extern "C" __int64 sub_1409b4340(Struct_1409b4340_a1* table /* src: GUESS (mediu
     entryRef = nullptr;
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
-    char* buckets = (char*)table->unk98;  // src: GUESS (medium)
+    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     bool hit = false;  // src: GUESS (medium)
     if (buckets) {
         Struct_1409b4340_node* node = &((Struct_1409b4340_node*)buckets)[(unsigned long long)(hash & (table->unk7C - 1))];  // src: GUESS (medium)
-        bool i = (node->unk10 == nullptr);
+        bool i = (node->next == nullptr);
         for (; !i; i = ((char*)node == (char*)table->unk88)) {
             if (node->unk00 == key) {
                 volatile signed __int32* refCount = (volatile int*)node->unk08;  // src: GUESS (medium)
@@ -105,7 +105,7 @@ extern "C" __int64 sub_1409b4340(Struct_1409b4340_a1* table /* src: GUESS (mediu
                 lockPtr = (Struct_1409b4340_lockPtr*)lockSlot;
                 goto LABEL_9;
             }
-            node = (Struct_1409b4340_node*)node->unk10;
+            node = (Struct_1409b4340_node*)node->next;
         }
     }
 LABEL_9:

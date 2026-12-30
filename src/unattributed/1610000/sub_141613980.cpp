@@ -41,7 +41,7 @@ struct Struct_141613980_self {
     float unk84;                        // 84
     float unk88;                        // 88
     int unk8C;                          // 8C
-    unsigned int unk90;                 // 90
+    unsigned int flags;                 // 90  src: GUESS (low)
     unsigned char unk94[0x8];           // 94
     float unk9C;                        // 9C
     unsigned char _pad_A0[0x30];
@@ -74,7 +74,7 @@ extern "C" void** sub_141613980(Struct_141613980_self* self /* src: GUESS (high)
         (*(unsigned long long*)&self->unk94) = 0;
         self->unk84 = oldValue;
         self->unk88 = target;
-        self->unk90 = flags;
+        self->flags = flags;
         self->unk8C = 1;
     }
     Struct_141613980_sub1* sub1 = self->unkD0;  // src: GUESS (medium)

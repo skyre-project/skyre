@@ -48,7 +48,7 @@ namespace {
 // Struct_1411c2fa0_dstTriRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c2fa0_dstTriRec {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int flags;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411c2fa0_dstTriRec) == 0x10, "Struct_1411c2fa0_dstTriRec layout");
 }
@@ -59,7 +59,7 @@ struct Struct_1411c2fa0_startRef;
 namespace {
 // Struct_1411c2fa0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c2fa0_ctx {
-    Struct_1411c2fa0_startRef* unk00;   // 00
+    Struct_1411c2fa0_startRef* startRef;   // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_1411c2fa0_ctx) == 0x10, "Struct_1411c2fa0_ctx layout");
@@ -81,7 +81,7 @@ struct Struct_1411c2fa0_startRef {
     long long unk00;                    // 00
     unsigned short unk08;               // 08
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edge;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -143,7 +143,7 @@ inline void nudge(float* p, long long nav, unsigned tri) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1411c2fa0(Struct_1411c2fa0_ctx* ctx /* src: GUESS (medium) */, long long ptrIn /* src: GUESS (low) */, Struct_1411c2fa0_filter* filter /* src: GUESS (high) */, Struct_1411c2fa0_startRef* out /* src: GUESS (high) */) {
-    Struct_1411c2fa0_startRef* startRef = ctx->unk00;  // src: GUESS (medium)
+    Struct_1411c2fa0_startRef* startRef = ctx->startRef;  // src: GUESS (medium)
     long long startNav = startRef->unk00;  // src: GUESS (medium)
     unsigned char ok = startNav != 0;  // src: GUESS (medium)
     if (!startNav)
@@ -161,7 +161,7 @@ extern "C" long long sub_1411c2fa0(Struct_1411c2fa0_ctx* ctx /* src: GUESS (medi
     State S;
     S.nav = startNav;
     S.tri = startRef->unk08;
-    unsigned edge = startRef->unk10;  // src: GUESS (medium)
+    unsigned edge = startRef->edge;  // src: GUESS (medium)
     S.c = edge;
     S.pos[0] = startRef->unk18;
     S.pos[1] = startRef->unk1C;
@@ -195,8 +195,8 @@ extern "C" long long sub_1411c2fa0(Struct_1411c2fa0_ctx* ctx /* src: GUESS (medi
                 if (BSNavmesh_GetMatchingEdge_e0100(&S, &N)) {
                     Struct_1411c2fa0_dstTriRec* srcTriRec = (Struct_1411c2fa0_dstTriRec*)(S.nav ? (long long)((BSNavmesh*)S.nav)->triangles.data + 0x10 * (unsigned long long)S.tri : 0);  // src: GUESS (medium)
                     Struct_1411c2fa0_dstTriRec* dstTriRec = (Struct_1411c2fa0_dstTriRec*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)N.nav)->triangles.data))[(unsigned long long)N.tri];  // src: GUESS (medium)
-                    if (srcTriRec && dstTriRec && !(srcTriRec->unk0C & 0x200)) {
-                        int dstFlags = dstTriRec->unk0C;  // src: GUESS (medium)
+                    if (srcTriRec && dstTriRec && !(srcTriRec->flags & 0x200)) {
+                        int dstFlags = dstTriRec->flags;  // src: GUESS (medium)
                         if (!((dstFlags & 0x200) || (edgeRec && *edgeRec)) && !(*(unsigned char*)filter->unk00 && (dstFlags & 0x10))) {
                             if (PathSmootherAddNodeForLargeZDeltaFunctor_call(filter->unk08, &S, &N, edgeRec)) {
                                 long long vfilter = *(long long*)filter->unk10;  // src: GUESS (medium)
@@ -253,7 +253,7 @@ extern "C" long long sub_1411c2fa0(Struct_1411c2fa0_ctx* ctx /* src: GUESS (medi
             goto LABEL_49;
     }
 LABEL_49:
-    out->unk10 = edge;
+    out->edge = edge;
     out->unk08 = S.tri;
     out->unk00 = S.nav;
     out->unk18 = S.pos[0];
@@ -262,7 +262,7 @@ LABEL_49:
     if (ok) {
         unsigned outTri = out->unk08;  // src: GUESS (medium)
         t = tgt[2];
-        out->unk10 = 0xFFFFFFFF;
+        out->edge = 0xFFFFFFFF;
         BSNavmesh_ComputeTriangleZForLocation(S.nav, outTri, tgt, &t);  // clamp end position to the navmesh
         out->unk18 = tgt[0];
         out->unk20 = t;

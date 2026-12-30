@@ -22,7 +22,7 @@ namespace {
 // Struct_1408bc7f0_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bc7f0_threadBlock {
     unsigned char _pad_0[0x6A0];
-    unsigned long long unk6A0;  // 6A0
+    unsigned long long tlsSlot;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bc7f0_threadBlock) == 0x6A8, "Struct_1408bc7f0_threadBlock layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_1408bc7f0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bc7f0_tlsSlot {
     unsigned char _pad_0[0x158];
-    unsigned long long unk158;  // 158
+    unsigned long long tlsSub;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bc7f0_tlsSlot) == 0x160, "Struct_1408bc7f0_tlsSlot layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1408bc7f0_tlsSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bc7f0_tlsSub {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* handleSrc;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bc7f0_tlsSub) == 0x28, "Struct_1408bc7f0_tlsSub layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_1408bc7f0_handleSrc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bc7f0_handleSrc {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -206,9 +206,9 @@ static_assert(offsetof(AllocatedObj, f58) == 0x58, "AllocatedObj layout");
 extern "C" void sub_1408bc7f0(RefObj** outRef /* src: GUESS (medium) */) {
     // thread-local block -> per-thread state chain (offsets from the TLS index DAT_14369a278)
     Struct_1408bc7f0_threadBlock* threadBlock = (Struct_1408bc7f0_threadBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    Struct_1408bc7f0_tlsSlot* tlsSlot = (Struct_1408bc7f0_tlsSlot*)threadBlock->unk6A0;  // src: GUESS (medium)
-    Struct_1408bc7f0_tlsSub* tlsSub = (Struct_1408bc7f0_tlsSub*)tlsSlot->unk158;  // src: GUESS (medium)
-    Struct_1408bc7f0_handleSrc* handleSrc = (Struct_1408bc7f0_handleSrc*)tlsSub->unk20;  // src: GUESS (medium)
+    Struct_1408bc7f0_tlsSlot* tlsSlot = (Struct_1408bc7f0_tlsSlot*)threadBlock->tlsSlot;  // src: GUESS (medium)
+    Struct_1408bc7f0_tlsSub* tlsSub = (Struct_1408bc7f0_tlsSub*)tlsSlot->tlsSub;  // src: GUESS (medium)
+    Struct_1408bc7f0_handleSrc* handleSrc = (Struct_1408bc7f0_handleSrc*)tlsSub->handleSrc;  // src: GUESS (medium)
 
     char* refPtr;  // src: GUESS (medium)
     unsigned int handleId;  // src: GUESS (medium)
@@ -216,7 +216,7 @@ extern "C" void sub_1408bc7f0(RefObj** outRef /* src: GUESS (medium) */) {
         refPtr = (char*)handleSrc->unkD0;
         handleId = 0;
     } else {
-        handleId = handleSrc->unk28;
+        handleId = handleSrc->handleId;
         refPtr = nullptr;
     }
 

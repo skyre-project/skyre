@@ -18,7 +18,7 @@ namespace {
 struct Struct_1411aa740_rec {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* buffer;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
     long long unk18;                    // 18
 };
@@ -64,7 +64,7 @@ extern "C" void sub_1411aa740(char* png, PngInfoStruct* info, unsigned length) {
         return;
     }
     long long n = -1;
-    rec->unk08 = buf;
+    rec->buffer = buf;
     rec->unk00 = 0xffffffffu;
     rec->unk10 = p;
     do { n++; } while (p[n] != 0);

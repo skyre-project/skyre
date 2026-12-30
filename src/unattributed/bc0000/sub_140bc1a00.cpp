@@ -7,7 +7,7 @@ struct Struct_140bc1a00_self {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned char unk28[0x1];  // 28 only its address is used: extent unknown
 };
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140bc1a00_self) == 0x30, "Struct_140bc1a00_self layo
 extern "C" int FindAnimationGraphChannel(void*, void*, int, void*);  // 140bc21e0
 
 extern "C" long long sub_140bc1a00(Struct_140bc1a00_self* self /* src: GUESS (medium) */) {
-    unsigned count = self->unk20;  // src: GUESS (medium) entry count at +0x20
+    unsigned count = self->count;  // src: GUESS (medium) entry count at +0x20
     long long lastResult = count;  // src: GUESS (medium) returned when the loop does not run
     if (count) {
         char** entry = (char**)self->unk10;  // src: GUESS (medium) array base at +0x10

@@ -35,8 +35,8 @@ namespace {
 // Struct_14050f770_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050f770_self {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* table;                        // 40  src: GUESS (low)
+    int capacity;                          // 48  src: GUESS (low)
     int unk4C;                          // 4C
     int unk50;                          // 50
     unsigned char _pad_54[0x8];
@@ -90,11 +90,11 @@ extern "C" void sub_14050f770(Struct_14050f770_self* self, Struct_14050f770_node
     state = 2;
     if (ReturnTrue_0a8a0(node, &node->unk28) &&
         _InterlockedCompareExchange(&node->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
-        int cap = self->unk48;  // src: GUESS (medium)
+        int cap = self->capacity;  // src: GUESS (medium)
         int mask = cap - 1;  // src: GUESS (medium)
         unsigned idx = (unsigned)mask & node->unk00;  // src: GUESS (medium)
         state = 3;
-        char** tbl = (char**)self->unk40;  // src: GUESS (high)
+        char** tbl = (char**)self->table;  // src: GUESS (high)
         while (tbl[idx] != (char*)node) {
             idx = (unsigned)mask & (5 * idx + 1);
             if (!--cap) goto done;

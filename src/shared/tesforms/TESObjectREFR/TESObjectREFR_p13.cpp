@@ -47,9 +47,9 @@ struct TESObjectREFR;
 namespace {
 // Struct_140301be0_currNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140301be0_currNode {
-    int unk00;  // 00
+    int chainId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140301be0_currNode) == 0x10, "Struct_140301be0_currNode layout");
 }
@@ -218,7 +218,7 @@ BSMultiBoundRoom* TESObjectREFR::GetMultiBoundRoom(int* key /* src: GUESS (mediu
                 Struct_140301be0_currNode* currNode = (Struct_140301be0_currNode*)(node + 0x10);  // src: GUESS (medium)
                 if (currNode) {
                     do {
-                        if (!currNode->unk00) break;
+                        if (!currNode->chainId) break;
                         ObjHold other;  // src: GUESS (medium)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(currNode, &other.p);
                         if (other.p) {
@@ -228,10 +228,10 @@ BSMultiBoundRoom* TESObjectREFR::GetMultiBoundRoom(int* key /* src: GUESS (mediu
                             else
                                 refHandle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
                             ExtraDataList_AddRoomLinkedRoomRef(&((TESObjectREFR*)other.p)->extraList, &refHandle);  // src: GUESS (low)
-                            int chainId = currNode->unk00;  // src: GUESS (high)
+                            int chainId = currNode->chainId;  // src: GUESS (high)
                             ExtraDataList_AddRoomLinkedRoomRef(tbl, &chainId);
                         }
-                        currNode = (Struct_140301be0_currNode*)currNode->unk08;
+                        currNode = (Struct_140301be0_currNode*)currNode->next;
                     } while (currNode);
                 }
             }

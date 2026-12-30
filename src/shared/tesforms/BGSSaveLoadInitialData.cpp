@@ -385,7 +385,7 @@ struct Struct_1406218e0_placement {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
     unsigned char _pad_8[0x24];
-    unsigned char unk2C;  // 2C
+    unsigned char refFlags;  // 2C  src: GUESS (low)
     unsigned char _pad_2D[0x3];
 };
 static_assert(sizeof(Struct_1406218e0_placement) == 0x30, "Struct_1406218e0_placement layout");
@@ -938,7 +938,7 @@ TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: G
                 ref = 0;
             }
         }
-        unsigned char refFlags = placement->unk2C;  // src: GUESS (medium)
+        unsigned char refFlags = placement->refFlags;  // src: GUESS (medium)
         if (!ref) {
             Explosion* newRefOut = 0;  // src: GUESS (low)
             char refType = 0x3D;  // src: GUESS (medium)

@@ -32,7 +32,7 @@ struct Struct_1408578c0_src {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408578c0_src) == 0x20, "Struct_1408578c0_src layout");
@@ -55,7 +55,7 @@ struct Functor {
 }
 
 extern "C" char sub_1408578c0(Struct_1408578c0_src* src /* src: GUESS (medium) */, clib::BSTArray<void>* dst /* src: GUESS (medium) */) {
-    unsigned count = src->unk18;  // src: GUESS (medium) source element count
+    unsigned count = src->count;  // src: GUESS (medium) source element count
     if (dst->size >= count) {
         unsigned long long index = 0;  // src: GUESS (medium) destination index
         if (count) {
@@ -78,7 +78,7 @@ extern "C" char sub_1408578c0(Struct_1408578c0_src* src /* src: GUESS (medium) *
                     }
                     ++srcIt;
                 } while (srcIt != srcEnd);
-                count = src->unk18;
+                count = src->count;
             }
         }
         BSTSmartPointerArray_Resize_58090((char*)dst, count);
@@ -99,7 +99,7 @@ extern "C" char sub_1408578c0(Struct_1408578c0_src* src /* src: GUESS (medium) *
     {
         unsigned dstSize = dst->size;  // src: GUESS (medium) destination size
         unsigned long long dstIdx = 0;  // src: GUESS (medium) destination index
-        unsigned srcCount = src->unk18;  // src: GUESS (medium) source element count
+        unsigned srcCount = src->count;  // src: GUESS (medium) source element count
         if (srcCount) {
             char** srcIt = (char**)src->unk08;  // src: GUESS (medium) source iterator
             char** srcEnd = srcIt + srcCount;  // src: GUESS (medium) source end

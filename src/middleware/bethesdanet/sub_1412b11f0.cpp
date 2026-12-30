@@ -14,7 +14,7 @@ namespace {
 // Struct_1412b11f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b11f0_self {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -54,7 +54,7 @@ extern "C" bool sub_1412b11f0(Struct_1412b11f0_self* self, unsigned want /* src:
         r = true;
         goto done;
     }
-    oldCapacity = self->unk08;
+    oldCapacity = self->capacity;
     if (want <= oldCapacity) {
         if (want < oldCount) {
             sub_1412af5c0(self, want, oldCount - want);

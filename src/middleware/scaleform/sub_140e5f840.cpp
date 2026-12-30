@@ -5,7 +5,7 @@ namespace {
 struct Struct_140e5f840_a {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5f840_a) == 0x18, "Struct_140e5f840_a layout");
 }
@@ -14,7 +14,7 @@ extern "C" void GArrayDataBase_GFxAmpMovieFunctionStats_FuncStats_Reserve(void* 
 // sub_140e5f840: container resize-to-n with capacity growth/shrink hint, stores size at +8
 extern "C" void sub_140e5f840(Struct_140e5f840_a* self, unsigned long long n) {
     Struct_140e5f840_a* a = self;
-    unsigned long long cap = a->unk10;
+    unsigned long long cap = a->capacity;
     if (n >= a->unk08) {
         if (n >= cap) {
             GArrayDataBase_GFxAmpMovieFunctionStats_FuncStats_Reserve(self, self, n + (n >> 2));

@@ -44,7 +44,7 @@ struct Struct_140c6aa80_a1 {
     unsigned long long unk78;           // 78
     unsigned int unk80;                 // 80
     unsigned int unk84;                 // 84
-    void* unk88;                        // 88
+    void* listener;                        // 88  src: GUESS (low)
     unsigned long long unk90;           // 90
     unsigned int unk98;                 // 98
     unsigned int unk9C;                 // 9C
@@ -95,7 +95,7 @@ extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* writer /* src: GUESS (medium
     writer->unk78 = 0;
     writer->unk80 = 0;
     writer->unk84 = 0x80000000;
-    writer->unk88 = listener;
+    writer->listener = listener;
     writer->unk90 = 0;
     writer->unk98 = 0;
     writer->unk9C = 0xFFFFFFFF;

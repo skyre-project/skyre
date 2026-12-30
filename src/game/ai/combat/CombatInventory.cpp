@@ -279,7 +279,7 @@ namespace {
 // Struct_140823df0_arraySlot: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140823df0_arraySlot {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int arrayCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140823df0_arraySlot) == 0x18, "Struct_140823df0_arraySlot layout");
@@ -297,7 +297,7 @@ namespace {
 // Struct_140823ef0_slotPtr: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140823ef0_slotPtr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140823ef0_slotPtr) == 0x18, "Struct_140823ef0_slotPtr layout");
@@ -306,7 +306,7 @@ namespace {
 // Struct_140823ef0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140823ef0_list {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* listData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -321,7 +321,7 @@ namespace {
 // Struct_140823ef0_subObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140823ef0_subObj {
     unsigned char _pad_0[0xA8];
-    Struct_140823ef0_list* unkA8;  // A8
+    Struct_140823ef0_list* list;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140823ef0_subObj) == 0xB0, "Struct_140823ef0_subObj layout");
 }
@@ -512,7 +512,7 @@ namespace {
 // Struct_140824a00_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140824a00_refObj {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long type;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140824a00_refObj) == 0x38, "Struct_140824a00_refObj layout");
 }
@@ -527,11 +527,11 @@ namespace {
 // Struct_140824a00_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140824a00_owner {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int keyIndex;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* keyPtr;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140824a00_owner) == 0xD8, "Struct_140824a00_owner layout");
 }
@@ -669,11 +669,11 @@ namespace {
 // Struct_140825900_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140825900_inner {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleVal;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    Struct_140825900_basePtr* unkD0;  // D0
+    Struct_140825900_basePtr* basePtr;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140825900_inner) == 0xD8, "Struct_140825900_inner layout");
 }
@@ -813,14 +813,14 @@ namespace {
 // Struct_140825f10_raceForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140825f10_raceForm {
     unsigned char _pad_0[0xA8];
-    unsigned long long unkA8;  // A8
+    unsigned long long raceSpells;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140825f10_raceForm) == 0xB0, "Struct_140825f10_raceForm layout");
 }
 namespace {
 // Struct_140825f10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140825f10_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long itemKey;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_140825f10_entry) == 0x10, "Struct_140825f10_entry layout");
@@ -830,9 +830,9 @@ namespace {
 struct Struct_140825f10_obj {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long primaryKey;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    unsigned long long unk30;  // 30
+    unsigned long long secondaryKey;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140825f10_obj) == 0x38, "Struct_140825f10_obj layout");
 }
@@ -969,7 +969,7 @@ struct Struct_1408269a0_bucket {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1408269a0_bucket) == 0x18, "Struct_1408269a0_bucket layout");
@@ -1010,7 +1010,7 @@ namespace {
 // Struct_140827300_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140827300_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140827300_node) == 0x10, "Struct_140827300_node layout");
 }
@@ -1426,7 +1426,7 @@ struct Struct_1408299d0_owner {
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    Struct_1408299d0_resolvedObj* unkD0;  // D0
+    Struct_1408299d0_resolvedObj* resolvedObj;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408299d0_owner) == 0xD8, "Struct_1408299d0_owner layout");
 }
@@ -1561,7 +1561,7 @@ void CombatInventory::Clear() {
         do {
             char* entryArray = *(char**)arraySlot;  // src: GUESS (medium)
             if (entryArray) {
-                unsigned arrayCount = arraySlot->unk10;  // src: GUESS (medium)
+                unsigned arrayCount = arraySlot->arrayCount;  // src: GUESS (medium)
                 if (arrayCount) {
                     unsigned arrayRemaining = arrayCount;  // src: GUESS (high)
                     char* arrayEntry = entryArray;  // src: GUESS (medium)
@@ -1575,7 +1575,7 @@ void CombatInventory::Clear() {
                     } while (arrayRemaining);
                 }
                 ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(arraySlot);
-                arraySlot->unk10 = 0;
+                arraySlot->arrayCount = 0;
             }
             ++arraySlot;
             --arrayIdx;
@@ -1639,7 +1639,7 @@ void CombatInventory::Init() {
     do {
         RefObj** arr = *(RefObj***)slotPtr;
         if (arr) {
-            uint32_t count = slotPtr->unk10;
+            uint32_t count = slotPtr->count;
             if (count) {
                 u64 remaining = count;  // src: GUESS (low)
                 do {
@@ -1652,7 +1652,7 @@ void CombatInventory::Init() {
                 } while (remaining);
             }
             ((void (*)(void** holder))BSTArrayHeapAllocator_Deallocate)((void**)slotPtr);
-            slotPtr->unk10 = 0;
+            slotPtr->count = 0;
         }
         ++slotPtr;
         --slotCount;
@@ -1680,10 +1680,10 @@ void CombatInventory::Init() {
     unsigned int idx = 0;
     Struct_140823ef0_subObj* subObj = (Struct_140823ef0_subObj*)*(char**)&act->data.objectReference;
     while (true) {
-        Struct_140823ef0_list* list = subObj->unkA8;
+        Struct_140823ef0_list* list = subObj->list;
         if (!list || idx >= list->unk20)
             break;
-        void** listData = (void**)list->unk10;
+        void** listData = (void**)list->listData;
         CombatInventory_AddItem_26ba0(self, listData[idx]);
         ++idx;
     }
@@ -1809,10 +1809,10 @@ float CombatInventory::CalculateMaximumDPS() {
     unsigned keyIdx;  // src: GUESS (medium)
     TESObjectREFR* keyPtr;  // src: GUESS (medium) [retyped keyPtr -> TESObjectREFR: GUESS (confidence: medium), read off the code]
     if (owner->unkC8) {
-        keyPtr = (TESObjectREFR*)owner->unkD0;
+        keyPtr = (TESObjectREFR*)owner->keyPtr;
         keyIdx = 0;
     } else {
-        keyIdx = owner->unk28;
+        keyIdx = owner->keyIndex;
         keyPtr = 0;
     }
     struct Key {
@@ -1845,7 +1845,7 @@ float CombatInventory::CalculateMaximumDPS() {
     TESAmmo* typeArg = 0;  // src: GUESS (low)
     // Type argument is only taken when the object's virtual query reports kind 2.
     if (((unsigned int (*)(char*))(*(const CombatInventoryItem_vtbl**)refObj)->GetType)((char*)refObj) == 2)
-        typeArg = (TESAmmo*)refObj->unk30;
+        typeArg = (TESAmmo*)refObj->type;
     float result = CombatUtilities_CalculateItemDPS(keyPtr, ((Struct_140824a00_unk00*)refSlot->unk00)->unk10, typeArg);
     return result;
 }
@@ -2125,10 +2125,10 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     Struct_140825900_basePtr* basePtr;  // src: GUESS (low) -- resolved owner pointer
     unsigned int handleVal;  // src: GUESS (low) -- handle used to resolve basePtr
     if (inner->unkC8 != 0) {
-        basePtr = inner->unkD0;
+        basePtr = inner->basePtr;
         handleVal = 0;
     } else {
-        handleVal = inner->unk28;
+        handleVal = inner->handleVal;
         basePtr = nullptr;
     }
 
@@ -2397,7 +2397,7 @@ void CombatInventory::UpdateInventory() {
 
     if (invChanges) {
         while (InventoryChanges_GetNextItem(invChanges, iter.base, (void**)&itemEntry, 0)) {
-            uint64_t itemKey = itemEntry->unk00;
+            uint64_t itemKey = itemEntry->itemKey;
             uint32_t h = 0;
             BSCRC32_CRC_8Bytes(&h, itemKey);
             if (entries) {
@@ -2515,7 +2515,7 @@ void CombatInventory::UpdateInventory() {
     uint32_t raceSpellIdx = 0;
     Struct_140825f10_raceForm* raceForm = (Struct_140825f10_raceForm*)((Struct_140825f10_actor*)actor)->unk40;  // src: GUESS (low)
     while (true) {
-        Struct_140825f10_raceSpells* raceSpells = (Struct_140825f10_raceSpells*)raceForm->unkA8;  // src: GUESS (low)
+        Struct_140825f10_raceSpells* raceSpells = (Struct_140825f10_raceSpells*)raceForm->raceSpells;  // src: GUESS (low)
         if (!raceSpells || raceSpellIdx >= raceSpells->unk20)
             break;
         uint64_t spell = *(uint64_t*)(raceSpells->unk10 + 8ULL * raceSpellIdx);
@@ -2579,10 +2579,10 @@ void CombatInventory::UpdateInventory() {
                 if (cur == end)
                     break;
                 Struct_140825f10_obj* obj = (Struct_140825f10_obj*)*cur;
-                uint64_t primaryKey = obj->unk10;
+                uint64_t primaryKey = obj->primaryKey;
                 uint64_t secondaryKey = 0;
                 if ((*(uint32_t (**)(uint64_t))(obj->unk00 + 0x48))((uint64_t)obj) == 2)
-                    secondaryKey = obj->unk30;
+                    secondaryKey = obj->secondaryKey;
 
                 uint32_t primaryHash = 0;
                 BSCRC32_CRC_8Bytes(&primaryHash, primaryKey);
@@ -2756,7 +2756,7 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
     long long key = ((int (*)(volatile int*))(*(const CombatInventoryItem_vtbl**)ref)->GetCategory)(ref);  // src: GUESS (medium) bucket key
     Struct_1408269a0_bucket* bucket = (Struct_1408269a0_bucket*)(self + key * 0x18 + 8);  // src: GUESS (medium) sorted table for key
     unsigned pos = 0xFFFFFFFFu;  // src: GUESS (medium) insert position, 0xFFFFFFFF = not found
-    int count = bucket->unk10;  // src: GUESS (medium) element count
+    int count = bucket->count;  // src: GUESS (medium) element count
     int lo = 0;  // src: GUESS (medium) binary search low bound
     if (count) {
         int hi = count - 1;  // src: GUESS (medium) binary search high bound
@@ -2790,7 +2790,7 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
     void* allocArgs[2];  // src: GUESS (medium) args for growth call
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocArgs[1] = bucket;
-    if (BSTArrayBase_InsertUninitialized(&bucket->unk10, allocArgs, bucket->unk00, bucket->unk08, pos, 8)) {
+    if (BSTArrayBase_InsertUninitialized(&bucket->count, allocArgs, bucket->unk00, bucket->unk08, pos, 8)) {
         volatile int** slot = (volatile int**)(&((void**)bucket->unk00)[(long long)pos]);  // src: GUESS (medium) destination slot
         *slot = ref;
         volatile int* cur = ref;  // src: GUESS (medium) slot value being stored
@@ -2834,7 +2834,7 @@ __int64 CombatInventory::StoreItemData(Struct_1408272b0* ctx /* src: GUESS (low)
                     int count = (short)ExtraDataList_GetCount_648f0((void*)node->unk00);  // src: GUESS (low)
                     adjusted -= count;
                 }
-                node = (Struct_140827300_node*)node->unk08;
+                node = (Struct_140827300_node*)node->next;
             }
         }
     }
@@ -3674,7 +3674,7 @@ void CombatInventory::VerifyEquippedItems() {
     Struct_1408299d0_resolvedObj* resolvedObj;  // src: GUESS (medium) (object resolved from owner)
     unsigned handle;  // src: GUESS (medium) (owner handle, zero when unresolved)
     if (owner->unkC8 != 0) {
-        resolvedObj = owner->unkD0;
+        resolvedObj = owner->resolvedObj;
         handle = 0;
     } else {
         handle = owner->unk28;

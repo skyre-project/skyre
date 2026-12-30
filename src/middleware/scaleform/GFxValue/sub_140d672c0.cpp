@@ -45,7 +45,7 @@ namespace {
 // Struct_140d672c0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d672c0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCountBits;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d672c0_v8) == 0x14, "Struct_140d672c0_v8 layout");
 }
@@ -78,9 +78,9 @@ extern "C" void sub_140d672c0(GASMovieClipObject* self, char* stringContext, GAS
     {
         Struct_140d672c0_v8* unk10 = (Struct_140d672c0_v8*)self->RefCount;
         if (unk10) {
-            unsigned refCountBits = unk10->unk10;
+            unsigned refCountBits = unk10->refCountBits;
             if (refCountBits & 0x3FFFFFFu) {
-                unk10->unk10 = refCountBits - 1;
+                unk10->refCountBits = refCountBits - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk10);
             }
         }

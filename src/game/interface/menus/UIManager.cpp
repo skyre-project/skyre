@@ -84,11 +84,11 @@ struct Struct_1415f02b0_child {
     void* unk00;  // 00
     unsigned char _pad_8[0xC];
     float unk14;                        // 14
-    float unk18;                        // 18
+    float extent;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x34];
     int unk50;  // 50
     unsigned char _pad_54[0x4];
-    void* unk58;                        // 58
+    void* helper;                        // 58  src: GUESS (low)
     char* unk60;                        // 60
 };
 static_assert(sizeof(Struct_1415f02b0_child) == 0x68, "Struct_1415f02b0_child layout");
@@ -224,11 +224,11 @@ long long UIManager::Refresh() {
         float extent = ceilf((float)g_MenuManager_UpdateViewportLayout_int_3 / g_MenuManager_UpdateViewportLayout_float);  // src: GUESS (low) (ceil of int/float ratio)
         *(unsigned long long*)((Struct_1415f02b0_child_2*)child)->unk0C = 0;
         child->unk14 = 3840.0f;
-        child->unk18 = extent;
+        child->extent = extent;
         child->unk50 = 10;
         ((char*)child)[0x92] = 0;
         Struct_1415e4ea0* helper = (Struct_1415e4ea0*)(new Helper(((char*)child)));  // src: GUESS (medium) (0x90-byte helper stored in child+0x58)
-        child->unk58 = helper;
+        child->helper = helper;
         UI_bottomBar_Initialize(helper, ui_mgr);
         if (child->unk00 == (void*)vtbl_141b58240)
             CreationsMenu_RebuildBottomBar(child);

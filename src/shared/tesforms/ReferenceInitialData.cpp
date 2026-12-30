@@ -18,7 +18,7 @@ struct Opaque_140620360_flaggedObj;
 namespace {
 // Struct_140620360_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140620360_outRef {
-    void* unk00;  // 00
+    void* flaggedObj;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140620360_outRef) == 0x8, "Struct_140620360_outRef layout");
 }
@@ -46,7 +46,7 @@ unsigned char ReferenceInitialData::GetLocationCellAndWorld(void* arpCell__p, vo
     Struct_140620360_outRef* arpWorld /* name src: FO4_PDB */ = (Struct_140620360_outRef*)arpWorld__p;
     TESForm* lookupResult = TESForm_GetFormByNumericID(ref->locationID);  // lookup keyed by the first dword of ref (src: GUESS (low))
     unsigned char found = GetLocationCellOrWorld(lookupResult, arpCell, arpWorld);  // src: GUESS (low)
-    if (arpWorld->unk00) {
+    if (arpWorld->flaggedObj) {
         float posX = ref->locationX;  // src: GUESS (medium)
         int truncX = posX;  // src: GUESS (low)
         float floorX = truncX;  // src: GUESS (low)
@@ -59,16 +59,16 @@ unsigned char ReferenceInitialData::GetLocationCellAndWorld(void* arpCell__p, vo
         if (posY - floorY < 0.0f)
             floorY = floorY - 1.0f;
         int lo = (int)floorY >> 12;  // src: GUESS (low)
-        arpCell->unk00 = TESForm_LookupFormByID((TESWorldSpace*)arpWorld->unk00, hi, lo);
+        arpCell->flaggedObj = TESForm_LookupFormByID((TESWorldSpace*)arpWorld->flaggedObj, hi, lo);
     }
-    TESForm* obj = (TESForm*)arpCell->unk00;  // src: GUESS (medium)
+    TESForm* obj = (TESForm*)arpCell->flaggedObj;  // src: GUESS (medium)
     if (obj && ((obj->formFlags >> 13) & 1)) {
         Opaque_140620360_flaggedObj* flaggedObj;  // src: GUESS (medium)
         if (((char*)obj)[0x40] & 1)
             flaggedObj = 0;
         else
             flaggedObj = (Opaque_140620360_flaggedObj*)((Struct_140620360_obj*)obj)->unk128;
-        arpWorld->unk00 = flaggedObj;
+        arpWorld->flaggedObj = flaggedObj;
     }
     return found;  // src: GUESS (low)
 }

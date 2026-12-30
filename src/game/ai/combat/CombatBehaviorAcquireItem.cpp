@@ -91,7 +91,7 @@ struct Struct_140877320_mgr {
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    char* unkD0;  // D0
+    char* actor;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140877320_mgr) == 0xD8, "Struct_140877320_mgr layout");
 }
@@ -355,7 +355,7 @@ void CombatBehaviorAcquireItem::Update() {
         Struct_140877320_actor* actor;  // src: GUESS (medium)
         unsigned h;  // src: GUESS (medium)
         if (mgr->unkC8) {
-            actor = (Struct_140877320_actor*)mgr->unkD0;
+            actor = (Struct_140877320_actor*)mgr->actor;
             h = 0;
         } else {
             h = mgr->unk28;
@@ -389,7 +389,7 @@ void CombatBehaviorAcquireItem::Update() {
         char* actor;  // src: GUESS (medium)
         unsigned h;  // src: GUESS (medium)
         if (mgr->unkC8) {
-            actor = mgr->unkD0;
+            actor = mgr->actor;
             h = 0;
         } else {
             h = mgr->unk28;
@@ -454,7 +454,7 @@ void CombatBehaviorAcquireItem::Update() {
                 Struct_140877320_actor* actor;  // src: GUESS (medium)
                 unsigned hp;  // src: GUESS (medium)
                 if (mgr->unkC8) {
-                    actor = (Struct_140877320_actor*)mgr->unkD0;
+                    actor = (Struct_140877320_actor*)mgr->actor;
                     hp = 0;
                 } else {
                     hp = mgr->unk28;

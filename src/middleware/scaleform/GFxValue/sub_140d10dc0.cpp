@@ -39,7 +39,7 @@ namespace {
 // Struct_140d10dc0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d10dc0_t {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long mask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d10dc0_t) == 0x10, "Struct_140d10dc0_t layout");
 }
@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_140d10dc0_n) == 0x10, "Struct_140d10dc0_n layout");
 extern "C" long long sub_140d10dc0(long long* members /* src: GUESS (medium) */, long long* keyHolder /* src: GUESS (high) */) {
     Struct_140d10dc0_t* t = (Struct_140d10dc0_t*)*members;
     if (!t) return -1;
-    unsigned long long mask = t->unk08;
+    unsigned long long mask = t->mask;
     Struct_140d10dc0_key* key = (Struct_140d10dc0_key*)*keyHolder;
     unsigned long long idx = (unsigned long long)key->unk14 & mask;
     unsigned long long result = idx;

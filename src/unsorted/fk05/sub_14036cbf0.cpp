@@ -15,7 +15,7 @@ struct Struct_14036cbf0_a1 {
     int unk40;  // 40
     unsigned char _pad_44[0x4];
     void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    unsigned int count;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0x4C];
     unsigned int unkA0;  // A0
     unsigned char _pad_A4[0x4];
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14036cbf0_a1) == 0xA8, "Struct_14036cbf0_a1 layout")
 namespace {
 // Struct_14036cbf0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14036cbf0_a2 {
-    void* unk00;  // 00
+    void* cmd;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14036cbf0_a2) == 0x8, "Struct_14036cbf0_a2 layout");
 }
@@ -106,7 +106,7 @@ extern "C" void sub_14036cbf0(Struct_14036cbf0_a1* graphs /* src: GUESS (low) */
     TagScope tag(0x3A);
     SpinLockGuard guard((volatile unsigned long*)&graphs->unkA0);
 
-    uint32_t count = graphs->unk50;
+    uint32_t count = graphs->count;
     for (uint32_t i = 0; i < count; ++i) {
         BShkbAnimationGraph** base = (BShkbAnimationGraph**)&graphs->unk48;
         if (graphs->unk40 >= 0) {
@@ -117,7 +117,7 @@ extern "C" void sub_14036cbf0(Struct_14036cbf0_a1* graphs /* src: GUESS (low) */
             u64* p = (u64*)BShkbAnimationGraph_GetClassID(elem);
             if (*p == BShkbAnimationGraph_GraphTypeName) {
                 BShkbAnimationGraph* graph = base[i];
-                AnimationGraphVariableKey* cmd = (AnimationGraphVariableKey*)variableKey->unk00;
+                AnimationGraphVariableKey* cmd = (AnimationGraphVariableKey*)variableKey->cmd;
                 GraphVarTypeQuery query((uint64_t)cmd->variableName);
                 sub_140bca0d0(graph, &query);
                 switch (query.type) {

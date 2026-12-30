@@ -19,7 +19,7 @@ namespace {
 struct Struct_14019b2d0_table {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* entryArray;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019b2d0_table) == 0x10, "Struct_14019b2d0_table layout");
 }
@@ -34,14 +34,14 @@ extern "C" BOOL sub_14019b2d0(Struct_14019b2d0_table* table /* src: GUESS (mediu
     Struct_14019b2d0_entry* entry;  // src: GUESS (medium)
     long long entryArray;  // src: GUESS (medium)
     for (i = 0; i < table->unk00; ++i) {
-        entry = (Struct_14019b2d0_entry*)*(long long*)((char*)table->unk08 + 0x10 * i + 8);
+        entry = (Struct_14019b2d0_entry*)*(long long*)((char*)table->entryArray + 0x10 * i + 8);
         if (entry) {
             while (entry->unk18)
                 PrunePendingNodeList((long long*)entry);
             operator_delete_sized(entry, 0x28);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
-    entryArray = (long long)table->unk08;
+    entryArray = (long long)table->entryArray;
     // Once-guard: the MM teardown init runs unless the flag is already 2.
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

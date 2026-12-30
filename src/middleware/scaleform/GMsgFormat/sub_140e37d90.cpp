@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140e37d90_self) == 0x1E8, "Struct_140e37d90_self lay
 namespace {
 // Struct_140e37d90_pool: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e37d90_pool {
-    void* unk00;  // 00
+    void* allocator;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x200];
     void* unk208;                       // 208
     unsigned long long unk210;          // 210
@@ -37,7 +37,7 @@ extern "C" int sub_140e37d90(Struct_140e37d90_self* self /* src: GUESS (high) */
         do {
             char* obj;  // src: GUESS (medium) -- pooled block for this iteration
             if (pool->unk210 < 0x30u) {
-                char* allocator = (char*)pool->unk00;  // src: GUESS (medium)
+                char* allocator = (char*)pool->allocator;  // src: GUESS (medium)
                 if (!allocator)
                     allocator = GMemory_pGlobalHeap;
                 obj = (*(char* (**)(char*, int, int, int))(*(char**)allocator + 0x48))(allocator, 0x30, 8, 0);

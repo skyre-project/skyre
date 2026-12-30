@@ -52,7 +52,7 @@ namespace {
 // Struct_1408aa950_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408aa950_tls {
     unsigned char _pad_0[0x6A0];
-    char* unk6A0;  // 6A0
+    char* mgr;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408aa950_tls) == 0x6A8, "Struct_1408aa950_tls layout");
 }
@@ -90,11 +90,11 @@ namespace {
 // Struct_1408aa950_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aa950_ctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int actorHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actor;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408aa950_ctx) == 0xD8, "Struct_1408aa950_ctx layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_1408aa950_ctx2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aa950_ctx2 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int targetHandle;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0xC];
@@ -242,7 +242,7 @@ namespace {
 // Struct_1408aae50_settings: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aae50_settings {
     unsigned char _pad_0[0x19C];
-    float unk19C;                       // 19C
+    float dist;                       // 19C  src: GUESS (low)
     float unk1A0;                       // 1A0
     unsigned char _pad_1A4[0x4];
 };
@@ -318,24 +318,24 @@ void CombatBehaviorGroundAttack::Enter() {
     SKD_FN(1408aa950);
     if (unsigned_CombatBehaviorGroundAttack_uiActiveCount > 1 || unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount > 1) {
         Struct_1408aa950_tls* tls = (Struct_1408aa950_tls*)((char**)__readgsqword(0x58))[_tls_index];
-        char* mgr = tls->unk6A0;
+        char* mgr = tls->mgr;
         CombatBehaviorThread_SetStatus(mgr, (char*)1);
         CombatBehaviorThread_Ascend(mgr);
         return;
     }
 
     Struct_1408aa950_tls* tls = (Struct_1408aa950_tls*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408aa950_mgr* mgr = (Struct_1408aa950_mgr*)tls->unk6A0;
+    Struct_1408aa950_mgr* mgr = (Struct_1408aa950_mgr*)tls->mgr;
     Struct_1408aa950_ctx* ctx = (Struct_1408aa950_ctx*)((Struct_1408aa950_unk158*)mgr->unk158)->unk20;
 
     // first query handle: actor ref (inline ptr when handle is 0)
     Actor* actor;  // src: GUESS (medium) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned int actorHandle;  // src: GUESS (medium)
     if (ctx->unkC8 != 0) {
-        actor = (Actor*)ctx->unkD0;
+        actor = (Actor*)ctx->actor;
         actorHandle = 0;
     } else {
-        actorHandle = ctx->unk28;
+        actorHandle = ctx->actorHandle;
         actor = nullptr;
     }
 
@@ -346,7 +346,7 @@ void CombatBehaviorGroundAttack::Enter() {
     if (actorHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorPair.h, &actorGuard.p);
         actor = (Actor*)actorGuard.p;
-        mgr = (Struct_1408aa950_mgr*)tls->unk6A0;
+        mgr = (Struct_1408aa950_mgr*)tls->mgr;
     }
     Actor* actorSaved = actor;  // src: GUESS (medium)
 
@@ -358,7 +358,7 @@ void CombatBehaviorGroundAttack::Enter() {
         target = (char*)ctx2->unkD8;
         targetHandle = 0;
     } else {
-        targetHandle = ctx2->unk2C;
+        targetHandle = ctx2->targetHandle;
         target = nullptr;
     }
 
@@ -376,7 +376,7 @@ void CombatBehaviorGroundAttack::Enter() {
     if (!actor->IsMountedBy(g_pPlayer) ||
         (pos[0] = NiPoint3_ZERO, pos[1] = g_HighProcessData_ctor_float, pos[2] = g_HighProcessData_ctor_float_2,
          PlayerCharacter_IsValidMountLandingSpot((char*)g_pPlayer, target, pos))) {
-        Struct_1408aa950_subctx* subctx = (Struct_1408aa950_subctx*)*(char**)(*(char**)(((Struct_1408aa950_unk6A0*)tls->unk6A0)->unk158 + 0x20) + 0x10);
+        Struct_1408aa950_subctx* subctx = (Struct_1408aa950_subctx*)*(char**)(*(char**)(((Struct_1408aa950_unk6A0*)tls->mgr)->unk158 + 0x20) + 0x10);
         float xmm6_val = subctx->unk1A0;
         float xmm7_val = subctx->unk1A8;
         float xmm8_val = actor->GetBoundRadius();
@@ -574,7 +574,7 @@ void CombatBehaviorGroundAttack::Update() {
             guard2.ptr = (char*)ptr2;
 
             Struct_1408aae50_settings* settings = manager2->unk158->unk20->unk10;  // src: GUESS (medium)
-            float dist = settings->unk19C;  // src: GUESS (medium)
+            float dist = settings->dist;  // src: GUESS (medium)
             Actor* actor = (Actor*)guard1.ptr;  // src: GUESS (medium)
             if (CombatUtilities_CalculateDistanceSquared_6a730(actor, ptr2) >= dist * dist) {
                 float param3 = settings->unk1A0;  // src: GUESS (low)

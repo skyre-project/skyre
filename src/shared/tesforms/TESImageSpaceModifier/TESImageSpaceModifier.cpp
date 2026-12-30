@@ -188,7 +188,7 @@ namespace {
 // Struct_1402a78a0_ownerHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a78a0_ownerHolder {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* ref;                        // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
 };
@@ -198,10 +198,10 @@ namespace {
 // Struct_1402a78a0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a78a0_owner {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    unsigned int capacity;                 // 20  src: GUESS (low)
     unsigned char unk24;                // 24
     unsigned char _pad_25[0x3];
 };
@@ -533,14 +533,14 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
     float ratio = g_Main_OnIdle_float / (this->data).duration;  // src: GUESS (medium)
     if (ratio == 0.0f || ratio == 1.0f)
         return 0;
-    Struct_1402a78a0_owner* owner = (Struct_1402a78a0_owner*)ownerHolder->unk28;  // src: GUESS (medium)
+    Struct_1402a78a0_owner* owner = (Struct_1402a78a0_owner*)ownerHolder->ref;  // src: GUESS (medium)
     int count;  // src: GUESS (medium)
     unsigned int capacity;  // src: GUESS (medium)
     char* data;  // src: GUESS (medium)
     unsigned char flag;  // src: GUESS (low)
     if (owner) {
-        count = owner->unk10;
-        capacity = owner->unk20;
+        count = owner->count;
+        capacity = owner->capacity;
         flag = owner->unk24;
         data = (char*)owner->unk18;
     } else {
@@ -572,12 +572,12 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
     if (outIdx < lastIdx)
         crt_memcpy(elems + 0x14ULL * outIdx, data + 0x14ULL * outIdx + 0x14, (unsigned int)(20u * (lastIdx - outIdx)));
     if (lastIdx == 0) {
-        NiColorData* obj = (NiColorData*)ownerHolder->unk28;  // src: GUESS (low)
+        NiColorData* obj = (NiColorData*)ownerHolder->ref;  // src: GUESS (low)
         if (obj)
             obj->ReplaceAnim(0, 0, 0);
         return 1;
     }
-    if (ownerHolder->unk28 == nullptr) {
+    if (ownerHolder->ref == nullptr) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         NiColorData* newOwner = (NiColorData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
@@ -592,18 +592,18 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
         } else {
             newRef = 0;
         }
-        NiRefObject* old = (NiRefObject*)ownerHolder->unk28;  // src: GUESS (medium)
+        NiRefObject* old = (NiRefObject*)ownerHolder->ref;  // src: GUESS (medium)
         if (((char*)old) != (char*)newRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)&*(int*)&newRef->_refCount);
-            ownerHolder->unk28 = newRef;
+            ownerHolder->ref = newRef;
             if (old) {
                 if (_InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
                     old->DeleteThis();
             }
         }
     }
-    ((NiColorData*)ownerHolder->unk28)->ReplaceAnim(elems, lastIdx, capacity);
+    ((NiColorData*)ownerHolder->ref)->ReplaceAnim(elems, lastIdx, capacity);
     ownerHolder->unk30 = 0;
     return 1;
 }

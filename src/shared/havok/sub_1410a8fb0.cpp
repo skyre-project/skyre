@@ -29,7 +29,7 @@ namespace {
 // Struct_1410a8fb0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410a8fb0_src {
     unsigned char _pad_0[0xA8];
-    void* unkA8;  // A8
+    void* entryArray;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a8fb0_src) == 0xB0, "Struct_1410a8fb0_src layout");
 }
@@ -42,7 +42,7 @@ extern "C" void sub_1410a8fb0(Struct_1410a8fb0_self* self /* src: GUESS (medium)
     if (self->unkD8 > 0) {
         s64 entryOffset = 0;  // src: GUESS (medium) byte offset of source entry, stride 0x60
         do {
-            char* srcEntryArray = (char*)src->unkA8;  // src: GUESS (medium) source entry array
+            char* srcEntryArray = (char*)src->entryArray;  // src: GUESS (medium) source entry array
             unsigned int srcCount = *(unsigned int*)(srcEntryArray + entryOffset + 0x48);  // src: GUESS (medium) count passed as a3
             Opaque_1410a8fb0_srcPtr* srcPtr = (Opaque_1410a8fb0_srcPtr*)*(char**)(srcEntryArray + entryOffset + 0x40);  // src: GUESS (medium) pointer passed as a2
             hkArray_AssignUInt16Copy((char*)(self->unkD0)->unk40 + (long long)entryIndex * 0x60, srcPtr, srcCount);

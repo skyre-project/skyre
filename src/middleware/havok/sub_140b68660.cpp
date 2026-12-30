@@ -55,7 +55,7 @@ namespace {
 // Struct_140b68660_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b68660_v10 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -81,11 +81,11 @@ extern "C" void sub_140b68660(hkpEntity* entity, hkpCollisionEvent* event) {
             void* listener = ((void**)entity->contactListeners.data)[i];
             (*(void (**)(void*, void*, void*))(*(char**)listener + 8))(listener, event, Value);
             Struct_140b68660_v10* monitorStream = (Struct_140b68660_v10*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b68660_v11* monitorEntry = (Struct_140b68660_v11*)monitorStream->unk08;
+            Struct_140b68660_v11* monitorEntry = (Struct_140b68660_v11*)monitorStream->monitorEntry;
             if ((unsigned long long)monitorEntry < monitorStream->unk18) {
                 monitorEntry->unk00 = str_Et;
                 monitorEntry->unk08 = __rdtsc();
-                monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+                monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
             }
         }
     }

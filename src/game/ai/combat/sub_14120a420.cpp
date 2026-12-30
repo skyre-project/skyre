@@ -27,7 +27,7 @@ namespace {
 // Struct_14120a420_filterHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120a420_filterHolder {
     unsigned char _pad_0[0x8];
-    Struct_14120a420_filter* unk08;  // 08
+    Struct_14120a420_filter* filter;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120a420_filterHolder) == 0x10, "Struct_14120a420_filterHolder layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_14120a420_triA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120a420_triA {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int triFlags;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120a420_triA) == 0x10, "Struct_14120a420_triA layout");
 }
@@ -67,8 +67,8 @@ extern "C" unsigned int sub_14120a420(Struct_14120a420_filterHolder* filterHolde
     Struct_14120a420_triA* triA = &((Struct_14120a420_triA*)navRefA->unk00->unk28)[navRefA->unk08];  // src: GUESS (medium)
     Opaque_14120a420_triB* triB = (Opaque_14120a420_triB*)&((Struct_14120a420_unk28_el*)navRefB->unk00->unk28)[navRefB->unk08];  // src: GUESS (medium)
     if (triB && triA) {
-        Struct_14120a420_filter* filter = filterHolder->unk08;  // src: GUESS (medium)
-        unsigned triFlags = triA->unk0C;  // src: GUESS (medium)
+        Struct_14120a420_filter* filter = filterHolder->filter;  // src: GUESS (medium)
+        unsigned triFlags = triA->triFlags;  // src: GUESS (medium)
         if ((triFlags & filter->unk54) == 0 && (triFlags & filter->unk50) == filter->unk50)
             return (unsigned int)(bool)(true);
     }

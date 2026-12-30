@@ -27,7 +27,7 @@ namespace {
 struct Struct_14054fe30_arr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14054fe30_arr) == 0x18, "Struct_14054fe30_arr layout");
@@ -44,7 +44,7 @@ struct Struct_14054fe30_e {
     unsigned char _pad_24[0x4];
     void* unk28;  // 28
     unsigned char _pad_30[0x40];
-    unsigned int unk70;  // 70
+    unsigned int scount;  // 70  src: GUESS (low)
     unsigned char _pad_74[0x1C];
     unsigned int unk90;  // 90
     unsigned char _pad_94[0x4];
@@ -103,13 +103,13 @@ extern "C" void sub_14054fe30(Struct_14054fe30_a1* manager /* src: GUESS (medium
     WriteLockGuard wlock((char*)&manager->unk20);
 
     char** it = nullptr;
-    if (arr->unk10)
+    if (arr->count)
         it = (char**)arr->unk00;
 
     unsigned int threshold = appTimer - 1000 * (int)(long long)fMaxTimeToMarkSec_Animation;
 
     while (true) {
-        unsigned int count = arr->unk10;
+        unsigned int count = arr->count;
         char** end = count ? ((char**)arr->unk00 + count) : nullptr;
         if (it == end)
             break;
@@ -128,7 +128,7 @@ extern "C" void sub_14054fe30(Struct_14054fe30_a1* manager /* src: GUESS (medium
                 if (threshold > e->unk98) {
                     ReadLockGuard rlock((unsigned*)&e->unk10);
                     SubEntry* sit;
-                    if (e->unk70) {
+                    if (e->scount) {
                         sit = (SubEntry*)&e->unk28;
                         if (e->unk20 >= 0)
                             sit = (SubEntry*)e->unk28;
@@ -136,7 +136,7 @@ extern "C" void sub_14054fe30(Struct_14054fe30_a1* manager /* src: GUESS (medium
                         sit = nullptr;
                     }
                     while (true) {
-                        unsigned int scount = e->unk70;
+                        unsigned int scount = e->scount;
                         SubEntry* send;
                         if (scount) {
                             SubEntry* sbase = (SubEntry*)&e->unk28;

@@ -20,16 +20,16 @@ struct Struct_141470940_a1 {
     unsigned char _pad_0[0x11];
     unsigned char unk11[0x7];           // 11  src: SHAPE (embedded object: address only)
     void* unk18;                        // 18
-    char* unk20;                        // 20
-    char* unk28;                        // 28
+    char* dataBegin;                        // 20  src: GUESS (low)
+    char* inlineEnd;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned long long unk38;           // 38
+    unsigned long long queued;           // 38  src: GUESS (low)
     unsigned char unk40[0x100];         // 40  src: SHAPE (embedded object: address only)
     void* unk140;                       // 140
     unsigned char unk148[0x28];         // 148  src: SHAPE (embedded object: address only)
-    char* unk170;                       // 170
+    char* pending;                       // 170  src: GUESS (low)
     unsigned char _pad_178[0x8];
-    void* unk180;                       // 180
+    void* topicRef;                       // 180  src: GUESS (low)
     unsigned char unk188[0x8];          // 188  src: SHAPE (embedded object: address only)
     char unk190;                        // 190
     unsigned char _pad_191[0x3];
@@ -149,15 +149,15 @@ extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) 
 
     bnet_TaskList_TakeNewTasks_Thunk(self);
 
-    char* inlineEnd = self->unk28;
-    char* dataBegin = self->unk20;
+    char* inlineEnd = self->inlineEnd;
+    char* dataBegin = self->dataBegin;
     char* cursor = dataBegin;
     char* end;
     if (dataBegin == inlineEnd) {
         cursor = (char*)&self->unk40;
-        end = (char*)self + ((self->unk38 + 4) << 4);
+        end = (char*)self + ((self->queued + 4) << 4);
     } else {
-        end = dataBegin + (self->unk38 << 4);
+        end = dataBegin + (self->queued << 4);
     }
 
     if (cursor != end) {
@@ -200,7 +200,7 @@ extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) 
 
             if (handleValue) {
                 long long zeroId = 0;
-                void* topicRef = self->unk180;
+                void* topicRef = self->topicRef;
                 void* raw = g_bnet_ModDetails_dtor_pItem(0x368);
                 void* newTask;
                 {
@@ -214,13 +214,13 @@ extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) 
                 _InterlockedExchange8((volatile char*)&self->unk198, 0);
             } else {
                 self->unk194 = 0;
-                Struct_141470940_p170* pending = (Struct_141470940_p170*)self->unk170;
+                Struct_141470940_p170* pending = (Struct_141470940_p170*)self->pending;
                 pending->unk88 = 0x3000000000002ULL;
-                char* p170_call = self->unk170;
+                char* p170_call = self->pending;
                 void* res = (*(void* (**)(char*))(*(uint64_t*)p170_call + 0x10))(p170_call);
                 self->unk140 = res;
-                void* old170 = self->unk170;
-                self->unk170 = nullptr;
+                void* old170 = self->pending;
+                self->pending = nullptr;
                 {
                     ScopedTaskRec task(old170, bnet_DeleteObject_09e30);
                     bnet_JobQueueSet_Push_dd9e0((char**)&self->unk188, (long long*)&task);
@@ -230,17 +230,17 @@ extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) 
         }
     } else {
         char* queueRef = (*(char* (**)(char*))(*(uint64_t*)self + 0x40))((char*)self);
-        int64_t queued = self->unk38;
+        int64_t queued = self->queued;
         int64_t count = (*(int64_t (**)(char*))(*(uint64_t*)queueRef + 0x28))(queueRef);
         if (count + queued == 0) {
             if (self->unk190 != 0) {
-                Struct_141470940_p170* pending = (Struct_141470940_p170*)self->unk170;
+                Struct_141470940_p170* pending = (Struct_141470940_p170*)self->pending;
                 pending->unk88 = 0x200000000000BULL;
             }
-            char* p170_call = self->unk170;
+            char* p170_call = self->pending;
             self->unk140 = (*(void* (**)(char*))(*(uint64_t*)p170_call + 0x10))(p170_call);
-            void* old170 = self->unk170;
-            self->unk170 = nullptr;
+            void* old170 = self->pending;
+            self->pending = nullptr;
             {
                 ScopedTaskRec task(old170, bnet_DeleteObject_09e30);
                 bnet_JobQueueSet_Push_dd9e0((char**)&self->unk188, (long long*)&task);

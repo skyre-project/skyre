@@ -15,7 +15,7 @@ namespace {
 // Struct_140ab95e0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab95e0_v8 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long nextAddress;           // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_140ab95e0_v8) == 0x18, "Struct_140ab95e0_v8 layout");
@@ -28,7 +28,7 @@ extern "C" long long sub_140ab95e0(void** blocks, int numBlocks) {
     for (long long index = 1; index < savedNumBlocks; ++index) {
         Struct_140ab95e0_v8* nextBlock = (Struct_140ab95e0_v8*)blocks[index];
         unsigned long long unk08 = currentBlock->unk08;
-        unsigned long long nextAddress = nextBlock->unk08;
+        unsigned long long nextAddress = nextBlock->nextAddress;
         if (nextAddress < unk08 || nextAddress >= (unsigned long long)currentBlock->unk10 + unk08) {
             i += nextBlock->unk10;
             currentBlock = (Struct_140ab95e0_v4*)nextBlock;

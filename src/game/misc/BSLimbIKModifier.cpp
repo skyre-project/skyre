@@ -301,12 +301,12 @@ namespace {
 struct Struct_140bb9aa0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned char unk48;  // 48
+    unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
     unsigned int unk50;                 // 50
     unsigned int unk54;                 // 54
-    unsigned short unk58;               // 58
-    unsigned short unk5A;               // 5A
+    unsigned short startBoneIndex;               // 58  src: GUESS (medium)
+    unsigned short endBoneIndex;               // 5A  src: GUESS (medium)
     unsigned int unk5C;                 // 5C
     unsigned int unk60;                 // 60
     unsigned int unk64;                 // 64
@@ -682,12 +682,12 @@ void* BSLimbIKModifier::Construct_140bb9aa0(BSLimbIKModifier* mod /* name src: F
     Struct_140bb9aa0_self* self /* src: GUESS (high) */ = (Struct_140bb9aa0_self*)this;
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)mod);
     self->unk00 = hkbModifier_vftable;
-    self->unk48 = mod->enable;
+    self->enable = mod->enable;
     self->unk00 = BSLimbIKModifier_vftable;
     self->unk50 = *(uint32_t*)&mod->limitAngleDegrees;
     self->unk54 = *(uint32_t*)&mod->currentAngle;
-    self->unk58 = mod->startBoneIndex;
-    self->unk5A = mod->endBoneIndex;
+    self->startBoneIndex = mod->startBoneIndex;
+    self->endBoneIndex = mod->endBoneIndex;
     self->unk5C = *(uint32_t*)&mod->gain;
     self->unk60 = *(uint32_t*)&mod->boneRadius;
     self->unk64 = *(uint32_t*)&mod->castOffset;

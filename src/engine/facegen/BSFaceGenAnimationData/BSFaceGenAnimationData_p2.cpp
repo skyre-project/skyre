@@ -48,10 +48,10 @@ namespace {
 // Struct_1404251b0_slots: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404251b0_slots {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float pitchNegNorm;                        // 20  src: GUESS (low)
+    float headingNegNorm;                        // 24  src: GUESS (low)
+    float headingPosNorm;                        // 28  src: GUESS (low)
+    float pitchPosNorm;                        // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404251b0_slots) == 0x30, "Struct_1404251b0_slots layout");
 }
@@ -350,7 +350,7 @@ namespace {
 // Struct_1404231a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404231a0_self {
     unsigned char _pad_0[0x12C];
-    float unk12C;  // 12C
+    float elapsed;  // 12C  src: GUESS (low)
     unsigned char _pad_130[0xF8];
     void* unk228;  // 228
 };
@@ -582,8 +582,8 @@ void BSFaceGenAnimationData::SetEyesLookAt(float heading /* src: GUESS (medium) 
     if (clampedHeading < 0.0f) {
         if (arrayLen > 0xA) {
             Struct_1404251b0_slots* slots = (Struct_1404251b0_slots*)*(char**)&this->modifier3.values;  // src: GUESS (medium)
-            if (0.0f != slots->unk28) {
-                *(unsigned*)&slots->unk28 = 0;
+            if (0.0f != slots->headingPosNorm) {
+                *(unsigned*)&slots->headingPosNorm = 0;
                 this->modifier3.isUpdated = false;
                 arrayLen = this->modifier3.count;
             }
@@ -591,8 +591,8 @@ void BSFaceGenAnimationData::SetEyesLookAt(float heading /* src: GUESS (medium) 
         float headingNegNorm = clampedHeading / headingMin;  // src: GUESS (medium)
         if (arrayLen > 9) {
             Struct_1404251b0_slots* slots = (Struct_1404251b0_slots*)*(char**)&this->modifier3.values;  // src: GUESS (medium)
-            if (headingNegNorm != slots->unk24) {
-                slots->unk24 = headingNegNorm;
+            if (headingNegNorm != slots->headingNegNorm) {
+                slots->headingNegNorm = headingNegNorm;
                 this->modifier3.isUpdated = false;
             }
         }
@@ -600,16 +600,16 @@ void BSFaceGenAnimationData::SetEyesLookAt(float heading /* src: GUESS (medium) 
         float headingPosNorm = clampedHeading / pitchLimit;  // src: GUESS (medium)
         if (arrayLen > 0xA) {
             Struct_1404251b0_slots* slots = (Struct_1404251b0_slots*)*(char**)&this->modifier3.values;  // src: GUESS (medium)
-            if (headingPosNorm != slots->unk28) {
-                slots->unk28 = headingPosNorm;
+            if (headingPosNorm != slots->headingPosNorm) {
+                slots->headingPosNorm = headingPosNorm;
                 this->modifier3.isUpdated = false;
                 arrayLen = this->modifier3.count;
             }
         }
         if (arrayLen > 9) {
             Struct_1404251b0_slots* slots = (Struct_1404251b0_slots*)*(char**)&this->modifier3.values;  // src: GUESS (medium)
-            if (0.0f != slots->unk24) {
-                *(unsigned*)&slots->unk24 = 0;
+            if (0.0f != slots->headingNegNorm) {
+                *(unsigned*)&slots->headingNegNorm = 0;
                 this->modifier3.isUpdated = false;
             }
         }
@@ -618,8 +618,8 @@ void BSFaceGenAnimationData::SetEyesLookAt(float heading /* src: GUESS (medium) 
     if (clampedPitch < 0.0f) {
         if (arrayLen > 0xB) {
             Struct_1404251b0_slots* slots = (Struct_1404251b0_slots*)*(char**)&this->modifier3.values;  // src: GUESS (medium)
-            if (0.0f != slots->unk2C) {
-                *(unsigned*)&slots->unk2C = 0;
+            if (0.0f != slots->pitchPosNorm) {
+                *(unsigned*)&slots->pitchPosNorm = 0;
                 this->modifier3.isUpdated = false;
                 arrayLen = this->modifier3.count;
             }
@@ -627,8 +627,8 @@ void BSFaceGenAnimationData::SetEyesLookAt(float heading /* src: GUESS (medium) 
         float pitchNegNorm = clampedPitch / pitchMin;  // src: GUESS (medium)
         if (arrayLen > 8) {
             Struct_1404251b0_slots* slots = (Struct_1404251b0_slots*)*(char**)&this->modifier3.values;  // src: GUESS (medium)
-            if (pitchNegNorm != slots->unk20) {
-                slots->unk20 = pitchNegNorm;
+            if (pitchNegNorm != slots->pitchNegNorm) {
+                slots->pitchNegNorm = pitchNegNorm;
                 this->modifier3.isUpdated = false;
             }
         }
@@ -636,16 +636,16 @@ void BSFaceGenAnimationData::SetEyesLookAt(float heading /* src: GUESS (medium) 
         float pitchPosNorm = clampedPitch / headingLimit;  // src: GUESS (medium)
         if (arrayLen > 0xB) {
             Struct_1404251b0_slots* slots = (Struct_1404251b0_slots*)*(char**)&this->modifier3.values;  // src: GUESS (medium)
-            if (pitchPosNorm != slots->unk2C) {
-                slots->unk2C = pitchPosNorm;
+            if (pitchPosNorm != slots->pitchPosNorm) {
+                slots->pitchPosNorm = pitchPosNorm;
                 this->modifier3.isUpdated = false;
                 arrayLen = this->modifier3.count;
             }
         }
         if (arrayLen > 8) {
             Struct_1404251b0_slots* slots = (Struct_1404251b0_slots*)*(char**)&this->modifier3.values;  // src: GUESS (medium)
-            if (0.0f != slots->unk20) {
-                *(unsigned*)&slots->unk20 = 0;
+            if (0.0f != slots->pitchNegNorm) {
+                *(unsigned*)&slots->pitchNegNorm = 0;
                 this->modifier3.isUpdated = false;
             }
         }
@@ -1043,7 +1043,7 @@ void BSFaceGenAnimationData::ReleaseLipHandleIfFinished() {
         return;
 
     Struct_1404231a0* heldObj = (Struct_1404231a0*)self->unk228;  // src: GUESS (low) same pointer re-read before use
-    float elapsed = self->unk12C;  // src: GUESS (medium) timer value at +0x12C
+    float elapsed = self->elapsed;  // src: GUESS (medium) timer value at +0x12C
     float scale = kFloat_0p03333334;  // src: GUESS (low) per-unit multiplier from global
     int32_t* bounds = (int32_t*)heldObj->unk28;  // src: GUESS (low) pair of ints at +0x28
     int32_t extent = bounds[1];  // src: GUESS (low) second int of the pair

@@ -16,7 +16,7 @@ namespace {
 struct Struct_1405ad6a0_container {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405ad6a0_container) == 0x18, "Struct_1405ad6a0_container layout");
@@ -54,7 +54,7 @@ extern "C" void sub_1405ad6a0(Rec* srcRec /* src: GUESS (medium) */, int doRecor
     unsigned status = 0xfffffff6u;  // src: GUESS (low)
 
     if (!doRecords) {
-        unsigned count = container->unk10;  // src: GUESS (low)
+        unsigned count = container->count;  // src: GUESS (low)
         if (count) {
             char* elem = (char*)container->unk00;  // src: GUESS (low)
             char* end = elem + 0x2A8ull * count;  // src: GUESS (low)

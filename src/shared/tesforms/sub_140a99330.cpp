@@ -18,7 +18,7 @@ struct Opaque_140a99330_w;
 namespace {
 // Struct_140a99330_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a99330_s {
-    void* unk00;                        // 00
+    void* strm;                        // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -26,14 +26,14 @@ struct Struct_140a99330_s {
     unsigned char _pad_1C[0x4];
     void* unk20;                        // 20
     int unk28;                          // 28
-    int unk2C;                          // 2C
+    int wrap;                          // 2C  src: GUESS (low)
     long long unk30;                    // 30
     unsigned char _pad_38[0x4];
     char unk3C;  // 3C
     unsigned char _pad_3D[0x3];
     int unk40;                          // 40
-    int unk44;                          // 44
-    int unk48;                          // 48
+    int wsize;                          // 44  src: GUESS (low)
+    int windowBits;                          // 48  src: GUESS (low)
     int unk4C;                          // 4C
     void* unk50;                        // 50
     int unk58;                          // 58
@@ -41,7 +41,7 @@ struct Struct_140a99330_s {
     void* unk60;                        // 60
     void* unk68;                        // 68
     int unk70;                          // 70
-    int unk74;                          // 74
+    int hbits;                          // 74  src: GUESS (low)
     int unk78;                          // 78
     int unk7C;                          // 7C
     unsigned int unk80;                 // 80
@@ -55,7 +55,7 @@ struct Struct_140a99330_s {
     unsigned int unkA4;                 // A4
     unsigned int unkA8;                 // A8
     int unkAC;                          // AC
-    unsigned int unkB0;                 // B0
+    unsigned int strategy;                 // B0  src: GUESS (low)
     unsigned int unkB4;                 // B4
     unsigned int unkB8;                 // B8
     unsigned char _pad_BC[0x162C];
@@ -85,7 +85,7 @@ struct Struct_140a99330_strm {
     void* unk38;                        // 38
     void* unk40;                        // 40
     int unk48;                          // 48
-    unsigned int unk4C;                 // 4C
+    unsigned int adler;                 // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a99330_strm) == 0x50, "Struct_140a99330_strm layout");
 }
@@ -124,23 +124,23 @@ extern "C" int sub_140a99330(Struct_140a99330_strm* strm, unsigned level, int me
     Struct_140a99330_s* s = (Struct_140a99330_s*)((ZAlloc)strm->unk30)(strm->unk40, 1, 0x1720);
     if (s == 0) return -4;
     strm->unk28 = s;
-    s->unk48 = windowBits;
+    s->windowBits = windowBits;
     int wsize = 1 << (windowBits & 31);
-    s->unk00 = strm;
-    s->unk2C = wrap;
+    s->strm = strm;
+    s->wrap = wrap;
     s->unk30 = 0;
-    s->unk44 = wsize;
+    s->wsize = wsize;
     s->unk4C = wsize - 1;
     int hbits = 1 << ((memLevel + 7) & 31);
-    s->unk74 = hbits;
+    s->hbits = hbits;
     s->unk7C = hbits - 1;
     s->unk78 = memLevel + 7;
     s->unk80 = (unsigned)(memLevel + 9) / 3;
     Opaque_140a99330_w* w = (Opaque_140a99330_w*)((ZAlloc)strm->unk30)(strm->unk40, wsize, 2);
     s->unk50 = w;
-    Opaque_140a99330_pv* pv = (Opaque_140a99330_pv*)((ZAlloc)strm->unk30)(strm->unk40, s->unk44, 2);
+    Opaque_140a99330_pv* pv = (Opaque_140a99330_pv*)((ZAlloc)strm->unk30)(strm->unk40, s->wsize, 2);
     s->unk60 = pv;
-    Opaque_140a99330_hd* hd = (Opaque_140a99330_hd*)((ZAlloc)strm->unk30)(strm->unk40, s->unk74, 2);
+    Opaque_140a99330_hd* hd = (Opaque_140a99330_hd*)((ZAlloc)strm->unk30)(strm->unk40, s->hbits, 2);
     s->unk1718 = 0;
     unsigned lit = 1u << ((memLevel + 6) & 31);
     s->unk16F0 = lit;
@@ -151,7 +151,7 @@ extern "C" int sub_140a99330(Struct_140a99330_strm* strm, unsigned level, int me
     s->unk18 = litb * 4;
     if (s->unk50 != 0 && s->unk60 != 0 && s->unk68 != 0 && ov != 0) {
         s->unkAC = lvl;
-        s->unkB0 = strategy;
+        s->strategy = strategy;
         s->unk3C = 8;
         s->unk16F8 = ov + ((unsigned long long)litb & ~1ull);
         s->unk16E8 = ov + (unsigned long long)litb * 3;
@@ -161,12 +161,12 @@ extern "C" int sub_140a99330(Struct_140a99330_strm* strm, unsigned level, int me
             strm->unk0C = 0;
             strm->unk20 = 0;
             strm->unk48 = 2;
-            int wr = st->unk2C;
+            int wr = st->wrap;
             st->unk20 = st->unk10;
             st->unk28 = 0;
             if (wr < 0) {
                 wr = -wr;
-                st->unk2C = wr;
+                st->wrap = wr;
             }
             st->unk08 = wr != 0 ? 0x2a : 0x71;
             unsigned adler;
@@ -174,13 +174,13 @@ extern "C" int sub_140a99330(Struct_140a99330_strm* strm, unsigned level, int me
                 adler = crc32(0, 0, 0);
             else
                 adler = adler32(0, 0, 0);
-            strm->unk4C = adler;
+            strm->adler = adler;
             st->unk40 = 0;
             sub_140a9c300(st);
             st = (Struct_140a99330_s*)strm->unk28;
-            st->unk58 = st->unk44 * 2;
+            st->unk58 = st->wsize * 2;
             F_(unsigned short, F_(char*, st, 0x68), (unsigned long long)(F_(int, st, 0x74) - 1) * 2) = 0;
-            crt_memset(st->unk68, 0, (unsigned long long)(st->unk74 - 1) * 2);
+            crt_memset(st->unk68, 0, (unsigned long long)(st->hbits - 1) * 2);
             long long cfg = st->unkAC;
             st->unkA8 = F_(unsigned short, str_Empty_10, cfg * 0x10 + 2);
             st->unkB4 = F_(unsigned short, str_Empty_10, cfg * 0x10 + 0);

@@ -36,7 +36,7 @@ namespace {
 struct Struct_141136470_a1 {
     unsigned char _pad_0[0x10];
     Struct_141136470_a1_unk10* unk10;   // 10
-    unsigned short unk18;               // 18
+    unsigned short rootIndex;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x2];
     int unk1C;                          // 1C
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
@@ -48,7 +48,7 @@ namespace {
 // Struct_141136470_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141136470_node {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long firstPtr;           // 10  src: GUESS (low)
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x6];
 };
@@ -86,7 +86,7 @@ extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_visitNodes(char* 
 
 }  // namespace
 extern "C" void sub_141136470(Struct_141136470_a1* tree /* src: GUESS (medium) */) {
-    unsigned short rootIdx = tree->unk18;
+    unsigned short rootIdx = tree->rootIndex;
 
     ArrData arr4;
     ArrData arr3;
@@ -104,7 +104,7 @@ extern "C" void sub_141136470(Struct_141136470_a1* tree /* src: GUESS (medium) *
     if (n3 > 0) {
         do {
             unsigned short val = ((unsigned short*)arr3.data)[i];
-            if (val != tree->unk18) {
+            if (val != tree->rootIndex) {
                 hkAabbTreeNodeManager_deleteNode_37250((char*)&tree->unk20, val);
                 n3 = arr3.size;
             }
@@ -156,14 +156,14 @@ extern "C" void sub_141136470(Struct_141136470_a1* tree /* src: GUESS (medium) *
         if (finalCount == 1) {
             uint64_t firstPtr = *(uint64_t*)ptrsData;
             Struct_141136470_node* node = (Struct_141136470_node*)tree->unk10;
-            node->unk10 = firstPtr;
+            node->firstPtr = firstPtr;
             node->unk18 |= 0x8000u;
             tree->unk10->unk1A = 0x7FFF;
         } else {
             hkAabbTree_buildBranch_333d0((char*)tree, arr2.data, ptrsData, finalCount, tree->unk10, &arr4, 1);
         }
 
-        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_refitNode((char*)tree, tree->unk10, tree->unk18, 0x7FFF);
+        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_refitNode((char*)tree, tree->unk10, tree->rootIndex, 0x7FFF);
         hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_visitNodes((char*)tree, tree->unk10, 0);
 
         arr1.size = 0;

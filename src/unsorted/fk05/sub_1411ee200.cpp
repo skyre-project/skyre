@@ -8,7 +8,7 @@ namespace {
 // Struct_1411ee200_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ee200_a3 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* otherData;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -95,7 +95,7 @@ extern "C" float sub_1411ee200(void* a1, const char* point /* src: GUESS (low) *
     Tri** data = arr.data;
     if ((const uint32_t)excluded->unk28 > 0) {
         do {
-            Tri** otherData = (Tri**)excluded->unk18;
+            Tri** otherData = (Tri**)excluded->otherData;
             int idx = -1;
             uint32_t k = 0;
             if (count) {

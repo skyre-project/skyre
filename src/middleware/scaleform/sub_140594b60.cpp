@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_140594b60_string) == 0x10, "Struct_140594b60_string 
 struct Struct_140594b60_item {
     unsigned char _pad_0[0x8];
     Struct_140594b60_string unk08;      // 08  destroyed here
-    int unk18;                          // 18
+    int itemCount;                          // 18  src: GUESS (low)
 };
 static_assert(offsetof(Struct_140594b60_item, unk08) == 0x8, "item unk08");
-static_assert(offsetof(Struct_140594b60_item, unk18) == 0x18, "item unk18");
+static_assert(offsetof(Struct_140594b60_item, itemCount) == 0x18, "item unk18");
 
 // Struct_140594b60_request: the request record passed to the requester; src: SHAPE (unk<offset>)
 struct Struct_140594b60_request {
@@ -121,7 +121,7 @@ __forceinline void SetString(Struct_140594b60_string* s, const char* text, unsig
 
 extern "C" void sub_140594b60(Opaque_140594b60_producer* self /* src: GUESS (high) */, Struct_140594b60_item* item /* src: GUESS (high) */) {
     (void)self;
-    const int itemCount = item->unk18;
+    const int itemCount = item->itemCount;
 
     Struct_140594b60_request request;
     request.unk00 = 1;

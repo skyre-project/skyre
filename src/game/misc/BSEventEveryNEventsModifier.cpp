@@ -70,12 +70,12 @@ static_assert(sizeof(Struct_140bb72f0_rng_block) == 0x80, "Struct_140bb72f0_rng_
 namespace {
 // Struct_140bb70c0_buffer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb70c0_buffer {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long retval;                    // 00  src: GUESS (low)
+    int capacity;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     int unk10;                          // 10
     int unk14;                          // 14
-    long long unk18;                    // 18
+    long long treeNode;                    // 18  src: GUESS (low)
     char unk20;                         // 20
     unsigned char _pad_21[0x7];
 };
@@ -146,7 +146,7 @@ __int64 BSEventEveryNEventsModifier::handleEvent(Struct_140bb70c0* arContext /* 
             if (retval) {
                 if (!buffer)
                     buffer = (Struct_140bb70c0_buffer*)((Struct_140bb70c0_unk00*)arContext->unk00)->unk80;
-                Struct_140bb70c0_treeNode* treeNode = (Struct_140bb70c0_treeNode*)buffer->unk18;  // src: GUESS (low)
+                Struct_140bb70c0_treeNode* treeNode = (Struct_140bb70c0_treeNode*)buffer->treeNode;  // src: GUESS (low)
                 __int64 idx = this->eventToSendId;  // src: GUESS (low)
                 __m128i record;  // src: GUESS (low)
                 ((Struct_140bb70c0_record*)(&record))->unk08 = (long long)this->eventToSendPayload;
@@ -158,7 +158,7 @@ __int64 BSEventEveryNEventsModifier::handleEvent(Struct_140bb70c0* arContext /* 
                         idx = (unsigned int)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&treeNode->unk20, (int)idx + 1, -1);
                     }
                 }
-                int capacity = buffer->unk08;  // src: GUESS (medium)
+                int capacity = buffer->capacity;  // src: GUESS (medium)
                 *(int*)&record = idx;
                 if (buffer->unk14 >= capacity) {
                     int newCapacity;  // src: GUESS (medium)
@@ -168,10 +168,10 @@ __int64 BSEventEveryNEventsModifier::handleEvent(Struct_140bb70c0* arContext /* 
                         newCapacity = 8;
                     hkbEventQueue_Reserve(buffer, newCapacity);
                 }
-                if (buffer->unk10 == buffer->unk08)
+                if (buffer->unk10 == buffer->capacity)
                     buffer->unk10 = 0;
                 __int64 slotOffset = 3LL * buffer->unk10;  // src: GUESS (low)
-                retval = buffer->unk00;
+                retval = buffer->retval;
                 _mm_storeu_si128((__m128i*)&((Struct_140bb70c0_retval*)(&((unsigned long long*)retval)[slotOffset]))->unk00[0], record);
                 ((Struct_140bb70c0_retval*)(&((unsigned long long*)retval)[slotOffset]))->unk10 = (__int64)this;
                 ++buffer->unk10;

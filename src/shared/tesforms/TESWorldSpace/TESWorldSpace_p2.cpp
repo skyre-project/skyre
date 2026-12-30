@@ -47,7 +47,7 @@ struct Struct_14030efb0_map {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* buckets;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -69,8 +69,8 @@ struct Opaque_14030efb0_buckets;
 namespace {
 // Struct_14030efb0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030efb0_list {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* ref;                        // 00  src: GUESS (low)
+    void* spareLink;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14030efb0_list) == 0x10, "Struct_14030efb0_list layout");
 }
@@ -406,14 +406,14 @@ namespace {
 // Struct_14030f470_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030f470_entry {
     unsigned char _pad_0[0x8];
-    Struct_14030f470_entry* unk08;  // 08
+    Struct_14030f470_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030f470_entry) == 0x10, "Struct_14030f470_entry layout");
 }
 namespace {
 // Struct_14030f470_tableObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030f470_tableObj {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -733,7 +733,7 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
                         map->unk08 = 0x25;
                         map->unk18 = 0;
                         Opaque_14030efb0_buckets* buckets /* src: GUESS (medium) */ = (Opaque_14030efb0_buckets*)crt_NiMalloc(0x128);
-                        map->unk10 = buckets;
+                        map->buckets = buckets;
                         memset(buckets, 0, 8ull * map->unk08);
                         map->unk00 = NiTPointerMap_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
                     }
@@ -741,7 +741,7 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
                 }
                 unsigned key /* src: GUESS (medium) */ = ((unsigned)gx << 16) | (unsigned short)gy;
                 unsigned idx /* src: GUESS (medium) */ = CallSlot<unsigned>(&NiTMapBase_vtbl::KeyToHashIndex, map, key);  // class: GUESS (confidence: medium) (read, not recorded)
-                Node* e /* src: GUESS (low) */ = ((Node**)map->unk10)[idx];
+                Node* e /* src: GUESS (low) */ = ((Node**)map->buckets)[idx];
                 Struct_14030efb0_list* list /* src: GUESS (medium) */ = 0;
                 bool have /* src: GUESS (medium) */ = false;
                 for (; e; e = e->next) {
@@ -754,8 +754,8 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
                 if (!have || !list) {
                     Struct_14030efb0_list* nl /* src: GUESS (medium) */ = (Struct_14030efb0_list*)MMAlloc(0x10);
                     if (nl) {
-                        nl->unk00 = 0;
-                        nl->unk08 = 0;
+                        nl->ref = 0;
+                        nl->spareLink = 0;
                     }
                     Struct_14030efb0_m2* tableRec /* src: GUESS (low) */ = (Struct_14030efb0_m2*)this->overlappedMultiboundMap;
                     unsigned slotIndex /* src: GUESS (low) */ = CallSlot<unsigned>(&NiTMapBase_vtbl::KeyToHashIndex, tableRec, key);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -778,16 +778,16 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
                     }
                     list = nl;
                 }
-                if (list->unk00) {
+                if (list->ref) {
                     Struct_14030efb0_list* spareLink /* src: GUESS (low) */ = (Struct_14030efb0_list*)MMAlloc(0x10);
                     if (spareLink) {
-                        spareLink->unk00 = list->unk00;
-                        spareLink->unk08 = 0;
+                        spareLink->ref = list->ref;
+                        spareLink->spareLink = 0;
                     }
-                    spareLink->unk08 = list->unk08;
-                    list->unk08 = spareLink;
+                    spareLink->spareLink = list->spareLink;
+                    list->spareLink = spareLink;
                 }
-                list->unk00 = ref;
+                list->ref = ref;
             }
         }
     }
@@ -1036,8 +1036,8 @@ void* TESWorldSpace::ClearFormHashTable() {
             do {
                 Struct_14030f470_tableObj* curTable = (Struct_14030f470_tableObj*)owner->overlappedMultiboundMap;  // src: GUESS (medium) table reloaded each pass
                 Struct_14030f470_chain* chain = (Struct_14030f470_chain*)node->unk10;  // src: GUESS (medium) per-entry node list head
-                if (node->unk00) {
-                    node = (Struct_14030f470_tableObj*)node->unk00;
+                if (node->next) {
+                    node = (Struct_14030f470_tableObj*)node->next;
                 } else {
                     unsigned nextIdx = ((unsigned int (*)(void*, unsigned int))(*(const NiTMapBase_vtbl**)curTable)->KeyToHashIndex)(curTable, node->unk08) + 1;  // src: GUESS (medium) next bucket index from vcall hash
                     unsigned nextBucketCount = curTable->unk08;  // src: GUESS (medium) bucket count
@@ -1056,8 +1056,8 @@ void* TESWorldSpace::ClearFormHashTable() {
                 }
                 if (chain) {
                     for (Struct_14030f470_entry* entry = (Struct_14030f470_entry*)chain->unk08; entry; chain->unk08 = entry) {  // src: GUESS (medium) walk list entries
-                        long long* nextLink = (long long*)&entry->unk08;  // src: GUESS (low) link field of entry
-                        entry = entry->unk08;
+                        long long* nextLink = (long long*)&entry->next;  // src: GUESS (low) link field of entry
+                        entry = entry->next;
                         *nextLink = 0;
                         TESObjectREFR* head = (TESObjectREFR*)chain->unk08;  // src: GUESS (low) entry being freed
                         if (head) {

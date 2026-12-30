@@ -46,7 +46,7 @@ namespace {
 // Struct_14086c310_nMesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086c310_nMesh {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     Struct_14086c310_unk28_el* unk28;  // 28
 };
@@ -242,7 +242,7 @@ extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* u
             curPos.y = py;
             curPos.z = pz;
 
-            float* verts = (float*)nMesh->unk10;
+            float* verts = (float*)nMesh->verts;
             uint16_t* triPtr = (uint16_t*)(nMesh->unk28)[nTri].unk00;
             uint16_t firstVertex = triPtr[0];
             uint16_t secondVertex = triPtr[1];
@@ -273,7 +273,7 @@ extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* u
         }
 
         if (flagEnd) {
-            float* verts = (float*)nMesh->unk10;
+            float* verts = (float*)nMesh->verts;
             uint16_t* triPtr = (uint16_t*)(nMesh->unk28)[nTri].unk00;
             uint16_t firstVertex = triPtr[0];
             uint16_t secondVertex = triPtr[1];

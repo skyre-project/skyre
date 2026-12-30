@@ -19,7 +19,7 @@ namespace {
 // Struct_140d73010_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d73010_mgr {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* fac;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d73010_mgr) == 0x28, "Struct_140d73010_mgr layout");
 }
@@ -28,10 +28,10 @@ namespace {
 // Struct_140d73010_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d73010_alloc {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* pParentFmt;                        // 08  src: GUESS (medium)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
-    int unk18;  // 18
+    int adj;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -151,10 +151,10 @@ extern "C" void sub_140d73010(GDoubleFormatter* doubleFmt /* src: GUESS (medium)
                 if (alloc) {
                     double d = doubleFmt->Value;
                     double adj = (d > 0.0) ? (d + 0.5) : (d - 0.5);
-                    alloc->unk08 = doubleFmt->pParentFmt;
+                    alloc->pParentFmt = doubleFmt->pParentFmt;
                     alloc->unk00 = vtbl_141a2d290;
                     alloc->unk10 = 0;
-                    alloc->unk18 = adj;
+                    alloc->adj = adj;
                     alloc->unk20 = 0;
                     alloc->unk28 = 0;
                     alloc->unk30 = 0;
@@ -177,7 +177,7 @@ extern "C" void sub_140d73010(GDoubleFormatter* doubleFmt /* src: GUESS (medium)
             break;
         default: {
             Struct_140d73010_mgr* mgr = (Struct_140d73010_mgr*)doubleFmt->pParentFmt;
-            void* fac = mgr->unk20;
+            void* fac = mgr->fac;
             if (fac) {
                 char dummy;
                 InitStruct init = {(char*)mgr, &str, &dummy};

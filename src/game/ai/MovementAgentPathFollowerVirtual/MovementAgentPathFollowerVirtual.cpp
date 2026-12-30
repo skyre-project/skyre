@@ -116,8 +116,8 @@ struct Struct_14122a080_self {
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    char* unk28;                        // 28
-    void* unk30;                        // 30
+    char* firstVal;                        // 28  src: GUESS (low)
+    void* secondPtr;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14122a080_self) == 0x38, "Struct_14122a080_self layout");
 }
@@ -146,7 +146,7 @@ namespace {
 struct Struct_14122a080_firstNow {
     void* unk00;  // 00
     unsigned char _pad_8[0xF0];
-    void* unkF8;  // F8
+    void* cache;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122a080_firstNow) == 0x100, "Struct_14122a080_firstNow layout");
 }
@@ -156,10 +156,10 @@ namespace {
 struct Struct_14122a270_self {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
+    int state;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* refA;                        // 28  src: GUESS (low)
+    void* refB;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14122a270_self) == 0x38, "Struct_14122a270_self layout");
 }
@@ -352,36 +352,36 @@ void MovementAgentPathFollowerVirtual::SetNewPath(int64_t* newFirst /* src: GUES
     SKD_FN(14122a080);
     Struct_14122a080_self* self /* src: GUESS (medium) */ = (Struct_14122a080_self*)this;
     LockGuard_14122a080 g((char*)&self->unk18);
-    if (*newSecond != (volatile long*)self->unk30) {
+    if (*newSecond != (volatile long*)self->secondPtr) {
         int64_t newFirstVal = *newFirst;  // src: GUESS (medium)
-        Struct_14122a080_oldFirst* oldFirst = (Struct_14122a080_oldFirst*)self->unk28;  // src: GUESS (medium)
+        Struct_14122a080_oldFirst* oldFirst = (Struct_14122a080_oldFirst*)self->firstVal;  // src: GUESS (medium)
         if ((char*)newFirstVal != (char*)oldFirst) {
             if (newFirstVal) _InterlockedIncrement((volatile long*)&((Struct_14122a080_newFirst*)newFirstVal)->unk08[0]);
-            *(int64_t*)&self->unk28 = newFirstVal;
+            *(int64_t*)&self->firstVal = newFirstVal;
             if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->unk08, -1) == 1)
                 ((PolymorphicObject*)oldFirst)->DeletingDtor(1);
         }
         volatile long* newSecondPtr = *newSecond;  // src: GUESS (medium)
-        volatile long* oldSecond = (volatile long*)self->unk30;  // src: GUESS (medium)
+        volatile long* oldSecond = (volatile long*)self->secondPtr;  // src: GUESS (medium)
         if (newSecondPtr != oldSecond) {
             if (newSecondPtr) _InterlockedIncrement(newSecondPtr);
-            *(volatile long**)&self->unk30 = newSecondPtr;
+            *(volatile long**)&self->secondPtr = newSecondPtr;
             if (oldSecond && _InterlockedExchangeAdd(oldSecond, -1) == 1) {
                 BSPathingSolution_dtor((char*)oldSecond);
                 operator_delete_sized((void*)oldSecond, 0xb0);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             }
         }
-        BSPathingRequest* first = (BSPathingRequest*)self->unk28;  // src: GUESS (medium)
+        BSPathingRequest* first = (BSPathingRequest*)self->firstVal;  // src: GUESS (medium)
         if (!first->defaultParameters) {
             int64_t cache = 0;  // src: GUESS (medium)
             // retail +0xcb: mov rcx,[rbx-0x10]; mov rax,[rcx]; call [rax+0x70] -- the OBJECT is the pointer kept at a1-0x10
             IMovementState* owner = (IMovementState*)((Struct_14122a080_self_b*)self)[-1].unk00;  // src: GUESS (medium)
             ((void (*)(void*, long long*))(*(const IMovementState_vtbl**)owner)->DoMakeDefaultMovementParameters)(owner, &cache);
-            Struct_14122a080_firstNow* firstNow = (Struct_14122a080_firstNow*)self->unk28;  // src: GUESS (medium)
-            PathingRequestFlee* oldCache = (PathingRequestFlee*)firstNow->unkF8;  // src: GUESS (medium) [retyped oldCache -> PathingRequestFlee: GUESS (confidence: medium), read off the code]
+            Struct_14122a080_firstNow* firstNow = (Struct_14122a080_firstNow*)self->firstVal;  // src: GUESS (medium)
+            PathingRequestFlee* oldCache = (PathingRequestFlee*)firstNow->cache;  // src: GUESS (medium) [retyped oldCache -> PathingRequestFlee: GUESS (confidence: medium), read off the code]
             if ((char*)cache != (char*)oldCache) {
                 if (cache) _InterlockedIncrement((volatile long*)&((Struct_14122a080_cache*)cache)->unk08[0]);
-                *(int64_t*)&firstNow->unkF8 = cache;
+                *(int64_t*)&firstNow->cache = cache;
                 if (oldCache && _InterlockedExchangeAdd((volatile long*)&oldCache->_refCount, -1) == 1)
                     ((PolymorphicObject*)oldCache)->DeletingDtor(1);
             }
@@ -422,28 +422,28 @@ void MovementAgentPathFollowerVirtual::ClearPath() {
     SKD_FN(14122a270);
     Struct_14122a270_self* self /* src: GUESS (high) */ = (Struct_14122a270_self*)this;
     LockGuard_14122a270 guard((char*)&self->unk18);  // scope lock on the object's lock slot (src: GUESS (low))
-    PathingRequestStopMoving* refA = (PathingRequestStopMoving*)self->unk28;  // src: GUESS (medium) [retyped refA -> PathingRequestStopMoving: GUESS (confidence: medium), read off the code]
+    PathingRequestStopMoving* refA = (PathingRequestStopMoving*)self->refA;  // src: GUESS (medium) [retyped refA -> PathingRequestStopMoving: GUESS (confidence: medium), read off the code]
     if (refA) {
-        self->unk28 = 0;
+        self->refA = 0;
         if (_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
             ((PolymorphicObject*)refA)->DeletingDtor(1);
     }
-    volatile long* refB = (volatile long*)self->unk30;  // src: GUESS (medium)
+    volatile long* refB = (volatile long*)self->refB;  // src: GUESS (medium)
     if (refB) {
-        self->unk30 = 0;
+        self->refB = 0;
         if (_InterlockedExchangeAdd(refB, -1) == 1) {
             BSPathingSolution_dtor((char*)refB);
             operator_delete_sized((void*)refB, 0xb0);
         }
     }
-    int state = self->unk20;  // src: GUESS (medium)
+    int state = self->state;  // src: GUESS (medium)
     if (state) {
         int next = state - 1;  // src: GUESS (low)
         if (next) {
             if (next == 1)
-                self->unk20 = 0;
+                self->state = 0;
         } else {
-            self->unk20 = 3;
+            self->state = 3;
         }
     }
 }

@@ -25,7 +25,7 @@ namespace {
 // Struct_140a19850_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a19850_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a19850_node) == 0x10, "Struct_140a19850_node layout");
 }
@@ -37,9 +37,9 @@ struct Struct_140a19850_cb {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int stackId;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* scriptObject;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a19850_cb) == 0x20, "Struct_140a19850_cb layout");
 }
@@ -282,7 +282,7 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
                         BSString_Set_0d710(elem, s, 0);
                     }
                 }
-                node = (Struct_140a19850_node*)node->unk08;
+                node = (Struct_140a19850_node*)node->next;
             } while (node);
         }
 
@@ -309,8 +309,8 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
         if (cb) {
             cb->unk08 = 0;
             cb->unk00 = vtbl_14199b750;
-            cb->unk10 = stackId;
-            cb->unk18 = scriptObject;
+            cb->stackId = stackId;
+            cb->scriptObject = scriptObject;
             if (scriptObject) {
                 _InterlockedIncrement(&scriptObject->refCount);
             }

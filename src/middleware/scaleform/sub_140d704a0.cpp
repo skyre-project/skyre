@@ -9,7 +9,7 @@ namespace {
 // Struct_140d704a0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d704a0_a3 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long providerRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d704a0_a3) == 0x18, "Struct_140d704a0_a3 layout");
 }
@@ -37,12 +37,12 @@ extern "C" void* sub_140d704a0(GResourceFormatter* self, GMsgFormat* msgFormat, 
     *(void**)self = DAT_141a2d200;
     ((char*)self)[0x10] = 0;
     _mm_storeu_si128((__m128i*)&self->Value, _mm_loadu_si128((const __m128i*)resourceName));
-    unsigned long long unk10 = resourceName->unk10;
+    unsigned long long unk10 = resourceName->providerRef;
     *(unsigned long long*)&self->pRP = 0;
     self->Value_RC_Provider = unk10;
     self->Result_pStr = 0;
     self->Result_Size = 0;
-    unsigned long long providerRef = resourceName->unk10;
+    unsigned long long providerRef = resourceName->providerRef;
     *(unsigned long long*)&self->pRP = providerRef;
     if (!providerRef) {
         char* localeProvider = (char*)msgFormat->pLocaleProvider;

@@ -74,7 +74,7 @@ namespace {
 // Struct_1410005b0_match: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410005b0_match {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* typeKey;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410005b0_match) == 0x38, "Struct_1410005b0_match layout");
 }
@@ -241,7 +241,7 @@ char BSNodeReferences::AddParentRef(BSStream* arStream /* name src: FO4_PDB */, 
     if (apObject) {
         Struct_1410005b0_match* match = IsKindOf_1005b0(apObject, NiAVObject_ms_RTTI) ? (Struct_1410005b0_match*)apObject : 0;  // src: GUESS (medium)
         if (match) {
-            Struct_1410005b0_typeKey* typeKey = (Struct_1410005b0_typeKey*)match->unk30;  // src: GUESS (medium)
+            Struct_1410005b0_typeKey* typeKey = (Struct_1410005b0_typeKey*)match->typeKey;  // src: GUESS (medium)
             if (typeKey && arStream->FindObjectByName((char*)typeKey->unk10)) {
                 ((ReferenceArray_1005b0*)&this->refNodeA)->Add(match);
                 return 1;

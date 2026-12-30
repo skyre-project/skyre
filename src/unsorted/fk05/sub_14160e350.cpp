@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_14160e350_a1_unk28) == 0x10, "Struct_14160e350_a1_un
 namespace {
 // Struct_14160e350_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160e350_a1 {
-    unsigned int unk00;                 // 00
+    unsigned int state;                 // 00  src: GUESS (low)
     float unk04;                        // 04
     float unk08;                        // 08
     unsigned char _pad_C[0x8];
@@ -101,7 +101,7 @@ extern "C" float UIText_MeasureSelectedString_f50e0(char* self);  // 1415f50e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14160e350(Struct_14160e350_a1* layoutState /* src: GUESS (medium) */) {
-    uint32_t state = layoutState->unk00;
+    uint32_t state = layoutState->state;
     RectF rect;
 
     if (state == 5) {

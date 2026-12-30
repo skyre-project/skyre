@@ -26,7 +26,7 @@ struct Struct_1409ebe60_hdr {
     unsigned char _pad_8[0x4];
     char unk0C;  // 0C
     unsigned char _pad_D[0x3];
-    Struct_1409ebe60_buf* unk10;        // 10
+    Struct_1409ebe60_buf* buffer;        // 10  src: GUESS (low)
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
 };
@@ -41,11 +41,11 @@ extern "C" int sub_1409ebe60(Stream* s, unsigned int value /* src: GUESS (medium
     if (hdr->unk0C)
         value = _byteswap_ulong(value);
     // No direct buffer (flag clear or buffer ptr null): fall back to the stream's virtual write at slot 5
-    if (!hdr->unk18 || !hdr->unk10)
+    if (!hdr->unk18 || !hdr->buffer)
         return (*(int (**)(Stream*, unsigned long long, unsigned int*))(hdr->unk00)->unk28)(s, 4, &value);
     int ensureSpaceResult = BSStorage_PrepareStreamBuffer(s, 4);  // src: GUESS (medium)
     if (!ensureSpaceResult) {
-        Struct_1409ebe60_buf* buf = hdr->unk10;  // src: GUESS (medium)
+        Struct_1409ebe60_buf* buf = hdr->buffer;  // src: GUESS (medium)
         *(unsigned int*)buf->unk10 = value;
         *(char**)&buf->unk10 += 4;
     }

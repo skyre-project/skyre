@@ -13,7 +13,7 @@ namespace {
 // Struct_140913be0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140913be0_self {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* entries;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
     unsigned int unk88;  // 88
     unsigned char _pad_8C[0x4];
@@ -51,7 +51,7 @@ extern "C" int sub_140913be0(Struct_140913be0_self* self) {
         target = (TESObjectREFR*)heldRef;
     unsigned index;  // src: GUESS (high) loop counter over self's array
     for (index = 0; index < self->unk88; ++index) {
-        char** entries = (char**)self->unk78;  // src: GUESS (medium) entry array at self+0x78
+        char** entries = (char**)self->entries;  // src: GUESS (medium) entry array at self+0x78
         TESForm* entry = (TESForm*)entries[index];  // src: GUESS (medium) current entry
         if (entry && (char)entry->formType == 0x2e && target) {
             char ok = (*(char (**)(char*))(*(char**)entry + 0x308))((char*)entry);  // src: GUESS (low) vfunc 0x308 result flag

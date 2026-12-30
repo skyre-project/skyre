@@ -50,7 +50,7 @@ struct Struct_1414b5a10_arr {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int arrSize;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1414b5a10_arr) == 0x18, "Struct_1414b5a10_arr layout");
@@ -500,7 +500,7 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
             SpinLockGuard lock2((unsigned*)&this->profilePolicy);
             Struct_1414b5a10_arr* arr = (Struct_1414b5a10_arr*)&this->objectTypeToTypeID.allocPad;
             unsigned idx = 0xFFFFFFFF;
-            unsigned arrSize = arr->unk10;
+            unsigned arrSize = arr->arrSize;
             unsigned i = 0;
             if (arrSize) {
                 do {
@@ -516,7 +516,7 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
                 unsigned newIdx;
                 {
                     AllocFunctorScope func(((char*)arr));
-                    newIdx = BSTArrayBase_AddUninitialized(&arr->unk10, &func, arr->unk08, 8u);
+                    newIdx = BSTArrayBase_AddUninitialized(&arr->arrSize, &func, arr->unk08, 8u);
                 }
                 if (newIdx != 0xFFFFFFFF) {
                     ((volatile long**)(*(void**)arr))[newIdx] = held;

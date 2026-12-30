@@ -17,10 +17,10 @@ struct Opaque_141026e70_outCtx;
 namespace {
 // Struct_141026e70_outStruct: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141026e70_outStruct {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long queryA;           // 00  src: GUESS (low)
+    unsigned long long queryB;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long slotCount;           // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
@@ -39,9 +39,9 @@ extern "C" int sub_141026e70(unsigned int flags /* src: GUESS (medium) (tested a
         return 0x80004003;
     unsigned int slotCount = 1;  // src: GUESS (low) (default count, overwritten when flag 0x10 set)
     unsigned int okValue = 0;  // src: GUESS (low) (returned on success)
-    outStruct->unk00 = 0;
-    outStruct->unk08 = 0;
-    outStruct->unk18 = 0;
+    outStruct->queryA = 0;
+    outStruct->queryB = 0;
+    outStruct->slotCount = 0;
     outStruct->unk28 = 0;
     outStruct->unk30 = 3;
     outStruct->unk10 = 1;
@@ -52,15 +52,15 @@ extern "C" int sub_141026e70(unsigned int flags /* src: GUESS (medium) (tested a
     unsigned char infoBuf[48];  // src: GUESS (low) (scratch passed to queryObjB +0x20)
     int hr = (*(int (**)(void*, unsigned int*, unsigned int*))(*(char**)queryObjB + 0x18))(queryObjB, &queryA, &queryB);  // src: GUESS (low) (HRESULT of first query on queryObjB)
     if (hr >= 0) {
-        outStruct->unk00 = queryA;
-        outStruct->unk08 = queryB;
+        outStruct->queryA = queryA;
+        outStruct->queryB = queryB;
         if (flags & 0x10) {
             hr = (*(int (**)(void*, unsigned int*))(*(char**)queryObjA + 0x60))(queryObjA, &countOut);
             if (hr < 0)
                 return hr;  // src: GUESS (low)
             slotCount = countOut;
         }
-        outStruct->unk18 = slotCount;
+        outStruct->slotCount = slotCount;
         hr = (*(int (**)(void*, unsigned char*))(*(char**)queryObjB + 0x20))(queryObjB, infoBuf);
         if (hr >= 0) {
             int subResult = DirectX_DetermineFormat(infoBuf, flags, outCtx);  // src: GUESS (medium) (result stored at +0x2c)

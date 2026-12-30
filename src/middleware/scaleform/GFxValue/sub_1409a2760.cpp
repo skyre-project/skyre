@@ -21,7 +21,7 @@ struct Struct_1409a2760_params {
     unsigned char _pad_0[0x10];
     double unk10;  // 10
     unsigned char _pad_18[0x10];
-    double unk28;  // 28
+    double expected;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a2760_params) == 0x30, "Struct_1409a2760_params layout");
 }
@@ -109,7 +109,7 @@ struct FxResponseArgs1 {
 
 extern "C" void sub_1409a2760(Journal_QuestsTab* tabMenu /* src: GUESS (medium) */) {
     Struct_1409a2760_params* params = (Struct_1409a2760_params*)tabMenu->titleList.value;
-    int expected = (int)(long long)params->unk28;
+    int expected = (int)(long long)params->expected;
     Struct_1409a2760_form* form = (Struct_1409a2760_form*)TESForm_GetFormByNumericID(params->unk10);
     if (form && form->unk1A == 0x4D && form->unk50 == expected) {
         bool cur = TESQuest_GetActive((char*)form) != 0;

@@ -85,7 +85,7 @@ namespace {
 struct Struct_140acdd80_a2 {
     unsigned char _pad_0[0x48];
     void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* outputPtr;                        // 50  src: GUESS (low)
     unsigned char _pad_58[0x8];
     void* unk60;  // 60
     unsigned char _pad_68[0x12];
@@ -151,13 +151,13 @@ __forceinline __m128 NormVec(__m128 v5) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140acdd80(hkbBehaviorGraph* self, Struct_140acdd80_a2* object /* src: GUESS (low) */) {
-    __int64* unk50 = (long long*)object->unk50;
+    __int64* unk50 = (long long*)object->outputPtr;
     Struct_140acdd80_v4* trackHeader = (Struct_140acdd80_v4*)*unk50;
     __int64 unk14 = trackHeader->unk14;
     __m128 rootVec = *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->unk10[0];
     *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->unk10[0] = NormVec(rootVec);
 
-    long long* output = (long long*)object->unk50;
+    long long* output = (long long*)object->outputPtr;
     int numBones;
     if (((Struct_140acdd80_v15*)(*output))->unk04 <= 2)
         numBones = 0;
@@ -168,7 +168,7 @@ extern "C" __int64 sub_140acdd80(hkbBehaviorGraph* self, Struct_140acdd80_a2* ob
     if (numBones > 0) {
         hkbGeneratorOutput_FillMissingBones((char*)output, (char*)skeleton->unk38);
         int cnt = numBones;
-        char* p = (char*)(*(long long*)object->unk50) + ((Struct_140acdd80_unk50*)(*(long long*)object->unk50))->unk34 + 0x10;
+        char* p = (char*)(*(long long*)object->outputPtr) + ((Struct_140acdd80_unk50*)(*(long long*)object->outputPtr))->unk34 + 0x10;
         do {
             __m128 w = *(__m128*)p;
             *(__m128*)p = NormVec(w);
@@ -178,7 +178,7 @@ extern "C" __int64 sub_140acdd80(hkbBehaviorGraph* self, Struct_140acdd80_a2* ob
     }
 
     if (object->unk7A && numBones) {
-        __int64* outputPtr = (long long*)object->unk50;
+        __int64* outputPtr = (long long*)object->outputPtr;
         Struct_140acdd80_v28* reloadedHeader = (Struct_140acdd80_v28*)*outputPtr;
         int unk30 = skeleton->unk30;
         int numPoses = (reloadedHeader->unk04 <= 2) ? 0 : reloadedHeader->unk32;

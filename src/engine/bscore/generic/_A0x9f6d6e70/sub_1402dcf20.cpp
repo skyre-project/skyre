@@ -9,7 +9,7 @@ struct Struct_1402dcf20_self {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* buckets;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -28,8 +28,8 @@ extern "C" void sub_1402dcf20(Struct_1402dcf20_self* self) {
     if (self->unk08 != 0) {
         unsigned int bucketIndex = 0;  // src: GUESS (medium) loop index over bucket count
         do {
-            while (((void**)self->unk10)[bucketIndex] != nullptr) {
-                void** buckets = (void**)self->unk10;  // src: GUESS (medium) bucket head array at +0x10
+            while (((void**)self->buckets)[bucketIndex] != nullptr) {
+                void** buckets = (void**)self->buckets;  // src: GUESS (medium) bucket head array at +0x10
                 Struct_1402dcf20_entry* entry = (Struct_1402dcf20_entry*)buckets[bucketIndex];  // src: GUESS (medium) head entry popped from the bucket
                 buckets[bucketIndex] = entry->unk00;  // pop: head becomes entry's next link
                 void** vtbl = *(void***)self;  // src: GUESS (medium) vtable of self

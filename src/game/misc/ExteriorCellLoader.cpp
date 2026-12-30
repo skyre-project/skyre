@@ -66,7 +66,7 @@ namespace {
 struct Struct_1402a1d90_probe {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_1402a1d90_probe* unk10;  // 10
+    Struct_1402a1d90_probe* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a1d90_probe) == 0x18, "Struct_1402a1d90_probe layout");
 }
@@ -76,8 +76,8 @@ namespace {
 struct Struct_1402a1d90_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long cellForm;                    // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a1d90_node) == 0x18, "Struct_1402a1d90_node layout");
 }
@@ -138,7 +138,7 @@ namespace {
 struct Struct_1402a1950_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_1402a1950_node* unk10;  // 10
+    Struct_1402a1950_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a1950_node) == 0x18, "Struct_1402a1950_node layout");
 }
@@ -150,7 +150,7 @@ struct Struct_1402a1950_self {
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* bucketArray;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402a1950_self) == 0x38, "Struct_1402a1950_self layout");
 }
@@ -190,7 +190,7 @@ static_assert(sizeof(Struct_1402a1aa0_prevRef) == 0x10, "Struct_1402a1aa0_prevRe
 namespace {
 // Struct_1402a1aa0_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a1aa0_outRef {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a1aa0_outRef) == 0x8, "Struct_1402a1aa0_outRef layout");
 }
@@ -202,7 +202,7 @@ struct Struct_1402a1aa0_table {
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* buckets;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402a1aa0_table) == 0x38, "Struct_1402a1aa0_table layout");
 }
@@ -211,8 +211,8 @@ namespace {
 struct Struct_1402a1aa0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* ref;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a1aa0_node) == 0x18, "Struct_1402a1aa0_node layout");
 }
@@ -268,7 +268,7 @@ namespace {
 struct Struct_1402a19f0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_1402a19f0_node* unk10;  // 10
+    Struct_1402a19f0_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a19f0_node) == 0x18, "Struct_1402a19f0_node layout");
 }
@@ -297,7 +297,7 @@ namespace {
 struct Struct_1402a1b90_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_1402a1b90_node* unk10;  // 10
+    Struct_1402a1b90_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a1b90_node) == 0x18, "Struct_1402a1b90_node layout");
 }
@@ -330,13 +330,13 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
     char* bucketArr = (char*)worldSpace->cellMap.entries;  // src: GUESS (medium)
     if (bucketArr) {
         Struct_1402a1d90_node* node = &((Struct_1402a1d90_node*)bucketArr)[(hashes[0] & ((u32)worldSpace->cellMap.capacity - 1))];  // src: GUESS (low)
-        bool end = node->unk10 == nullptr;  // src: GUESS (low)
+        bool end = node->next == nullptr;  // src: GUESS (low)
         for (; !end; end = (char*)node == (char*)worldSpace->cellMap.sentinel) {
             if ((u32)node->unk00 == cellKey) {
-                cellForm = (Struct_1402a1d90_cellForm*)node->unk08;
+                cellForm = (Struct_1402a1d90_cellForm*)node->cellForm;
                 break;
             }
-            node = (Struct_1402a1d90_node*)node->unk10;
+            node = (Struct_1402a1d90_node*)node->next;
         }
     }
     BSReadWriteLock_UnlockForRead(CellMapLock);
@@ -357,13 +357,13 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
         bool found = false;  // src: GUESS (medium) -- a task for this key is already queued
         if (taskArr) {
             Struct_1402a1d90_probe* probe = &((Struct_1402a1d90_probe*)taskArr)[(hashes[1] & ((u32)this->queuedCellMap.capacity - 1))];  // src: GUESS (low)
-            if (probe->unk10) {
+            if (probe->next) {
                 for (;;) {
                     if ((u32)probe->unk00 == cellKey) {
                         found = true;
                         break;
                     }
-                    probe = probe->unk10;
+                    probe = probe->next;
                     if ((char*)probe == (char*)this->queuedCellMap.sentinel) break;
                 }
             }
@@ -468,16 +468,16 @@ __int64 ExteriorCellLoader::CellIsQueued(short keyHi /* src: GUESS (medium) */, 
     unsigned bucket;  // src: GUESS (medium)
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&bucket, key);
     Struct_1402a1950_self* self = map;
-    char* bucketArray = (char*)self->unk30;  // src: GUESS (medium)
+    char* bucketArray = (char*)self->bucketArray;  // src: GUESS (medium)
     unsigned char found = 0;  // src: GUESS (high)
     if (bucketArray) {
         Struct_1402a1950_node* node = (Struct_1402a1950_node*)(bucketArray + 0x18ULL * (bucket & (unsigned)(self->unk14 - 1)));  // src: GUESS (medium)
-        for (bool atEnd = node->unk10 == nullptr; !atEnd; atEnd = (char*)node == (char*)self->unk20) {  // src: GUESS (medium)
+        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)self->unk20) {  // src: GUESS (medium)
             if (node->unk00 == key) {
                 found = 1;
                 break;
             }
-            node = node->unk10;
+            node = node->next;
         }
     }
     return found;  // src: GUESS (low)
@@ -490,9 +490,9 @@ void ExteriorCellLoader::GetQueuedCell(short keyHi /* src: GUESS (medium) */, un
     Struct_1402a1aa0_table* table /* src: GUESS (medium) */ = (Struct_1402a1aa0_table*)this;
     Struct_1402a1aa0_outRef* outRef /* src: GUESS (medium) */ = (Struct_1402a1aa0_outRef*)outRef__p;
     unsigned int key = ((unsigned int)(int)keyHi << 16) | (unsigned int)keyLo;  // src: GUESS (medium)
-    Struct_1402a1aa0_oldRef* oldRef = (Struct_1402a1aa0_oldRef*)outRef->unk00;  // src: GUESS (high)
+    Struct_1402a1aa0_oldRef* oldRef = (Struct_1402a1aa0_oldRef*)outRef->ref;  // src: GUESS (high)
     if (oldRef) {
-        outRef->unk00 = 0;
+        outRef->ref = 0;
         // Release the previously held reference; free the object when the count hits zero.
         if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
@@ -501,25 +501,25 @@ void ExteriorCellLoader::GetQueuedCell(short keyHi /* src: GUESS (medium) */, un
     BSReadWriteLock_LockForRead(table);
     unsigned int hash;  // src: GUESS (medium)
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
-    char* buckets = (char*)table->unk30;  // src: GUESS (medium)
+    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (buckets) {
         Struct_1402a1aa0_node* node = (Struct_1402a1aa0_node*)(buckets + 0x18 * (hash & (unsigned int)(table->unk14 - 1)));  // src: GUESS (medium)
-        if (node->unk10 != nullptr) {
+        if (node->next != nullptr) {
             for (;;) {
                 if (node->unk00 == key) {
-                    void* prevRef = outRef->unk00;  // src: GUESS (medium)
-                    Struct_1402a1aa0_newRef* newRef = (Struct_1402a1aa0_newRef*)node->unk08;  // src: GUESS (medium)
+                    void* prevRef = outRef->ref;  // src: GUESS (medium)
+                    Struct_1402a1aa0_newRef* newRef = (Struct_1402a1aa0_newRef*)node->ref;  // src: GUESS (medium)
                     if (prevRef != newRef) {
                         // Take a reference on the new value before swapping it in.
                         if (newRef)
                             _InterlockedIncrement((volatile long*)&newRef->unk08);
-                        outRef->unk00 = newRef;
+                        outRef->ref = newRef;
                         if (prevRef && _InterlockedExchangeAdd((volatile long*)((Struct_1402a1aa0_prevRef*)prevRef)->unk08, -1) == 1)
                             ((PolymorphicObject*)prevRef)->DeletingDtor(1);
                     }
                     break;
                 }
-                node = (Struct_1402a1aa0_node*)node->unk10;
+                node = (Struct_1402a1aa0_node*)node->next;
                 if ((char*)node == (char*)table->unk20)
                     break;
             }
@@ -658,13 +658,13 @@ char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
         u64 bucketIdx = (unsigned)(table->queuedCellMap.capacity - 1);  // src: GUESS (low) bucket mask
         bucketIdx &= hashValue;
         Struct_1402a19f0_node* node = (Struct_1402a19f0_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium) chain node, 0x18 stride
-        bool atEnd = node->unk10 == nullptr;  // src: GUESS (medium) chain terminator check
+        bool atEnd = node->next == nullptr;  // src: GUESS (medium) chain terminator check
         while (!atEnd) {
             if (node->unk00 == key) {
                 found = 1;
                 break;
             }
-            node = node->unk10;
+            node = node->next;
             atEnd = (char*)node == (char*)table->queuedCellMap.sentinel;
         }
     }
@@ -697,9 +697,9 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
     if (buckets) {
         unsigned long long bucketIdx = (unsigned long long)(queue->unk14 - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         node = (Struct_1402a1b90_node*)(buckets + bucketIdx * 0x18);
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != cellKey) {
-                node = node->unk10;
+                node = node->next;
                 if ((char*)node == (char*)queue->unk20)
                     goto LABEL_11;
             }

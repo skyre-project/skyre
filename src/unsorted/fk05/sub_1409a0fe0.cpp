@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1409a0fe0_unk00) == 0x388, "Struct_1409a0fe0_unk00 l
 namespace {
 // Struct_1409a0fe0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a0fe0_a2 {
-    void* unk00;  // 00
+    void* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a0fe0_a2) == 0x8, "Struct_1409a0fe0_a2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1409a0fe0_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a0fe0_res {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* mgr;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a0fe0_res) == 0x38, "Struct_1409a0fe0_res layout");
 }
@@ -161,9 +161,9 @@ extern "C" unsigned char sub_1409a0fe0(TESObjectCELL* self, Struct_1409a0fe0_a2*
             Struct_1409a0fe0_sub* sub = obj->unk40;
             if (hasBit28(sub->unk10)) {
                 Struct_1409a0fe0_res* res = (Struct_1409a0fe0_res*)(*(char* (**)(void*))(obj->unk00)->unk380)(obj);
-                void* mgr = res->unk30;
+                void* mgr = res->mgr;
                 (*(void (**)(void*, char*))(*(char**)mgr + 0x1C0))(mgr, (char*)res);
-                void* ctx = context->unk00;
+                void* ctx = context->context;
                 (*(void (**)(void*, char*, bool))(*(char**)ctx + 0x1A8))(ctx, (char*)res, true);
             }
         }

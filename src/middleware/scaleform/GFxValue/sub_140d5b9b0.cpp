@@ -161,7 +161,7 @@ struct Struct_140d5b9b0_a2 {
     unsigned int unk4C;                 // 4C
     unsigned int unk50;                 // 50
     int unk54;                          // 54
-    int unk58;                          // 58
+    int rid;                          // 58  src: GUESS (low)
     unsigned short unk5C;               // 5C
     unsigned char unk5E;                // 5E
     unsigned char unk5F;                // 5F
@@ -342,7 +342,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
         local140[1] = pcharCreateOverride[1];
         characterCreateInfo = local140;
     } else {
-        int rid = position->unk58;
+        int rid = position->rid;
         long long tmp[2];
         characterCreateInfo = (unsigned long long*)GFxMovieDefImpl_GetCharacterCreateInfo(self->pDefImpl, tmp, &rid);
     }
@@ -351,7 +351,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
     char* resourceOwner = (char*)rec[0];
     if (!resourceOwner) {
         Struct_140d5b9b0_v17* characterHandle = (Struct_140d5b9b0_v17*)self->pNameHandle;
-        int missingId = *(unsigned short*)&position->unk58;
+        int missingId = *(unsigned short*)&position->rid;
         if (!characterHandle) characterHandle = (Struct_140d5b9b0_v17*)GFxASCharacter_CreateCharacterHandle((char*)self);
         GFxLogBase_GFxCharacter_LogError((char*)&self->unk18, "%s, GFxSprite::AddDisplayObject(): unknown cid = %d\n", *(const char**)characterHandle->unk18,
                                          missingId);
@@ -383,7 +383,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
         }
         if (ret0) return 0;
         if (!goto48) {
-            if (!character || character->unk24 < -1 || character->unk20 != position->unk58) {
+            if (!character || character->unk24 < -1 || character->unk20 != position->rid) {
                 goto48 = true;
             } else {
                 char* v25pp;
@@ -424,7 +424,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                         ((unsigned long long*)&((Struct_140d5b9b0_node*)node)->unk38[0])[1] = position->unk40;
                         unsigned char unk5F = position->unk5F;
                         ((Struct_140d5b9b0_node*)node)->unk54 = position->unk54;
-                        ((Struct_140d5b9b0_node*)node)->unk58 = position->unk58;
+                        ((Struct_140d5b9b0_node*)node)->unk58 = position->rid;
                         ((Struct_140d5b9b0_node*)node)->unk5C = position->unk5C;
                         ((Struct_140d5b9b0_node*)node)->unk5E = position->unk5E;
                         ((Struct_140d5b9b0_node*)node)->unk48 = position->unk48;
@@ -458,7 +458,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
     // LABEL_48
     unsigned long long creationData = rec[1];
     self->pRoot->Flags |= 0x400;
-    int unk58 = position->unk58;
+    int unk58 = position->rid;
     GFxSprite* ch = (GFxSprite*)((char* (*)(void*, void*, int*, unsigned long long))VT(resourceOwner, 0x48))(resourceOwner, self, &unk58, creationData);
     unsigned short flags = ch->Flags;
     GFxSprite* pcharacter = 0;

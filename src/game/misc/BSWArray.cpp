@@ -20,7 +20,7 @@ namespace {
 // Struct_1410021b0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410021b0_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 }
 // Opaque_1410021b0_result: an object the code only passes on; src: SHAPE (class not known)
@@ -115,7 +115,7 @@ void* BSWArray::Find(NiIntegersExtraData* self) {
         if (rtti) {
             // walk the RTTI parent chain looking for the target type
             while ((char*)rtti != BSWArray_ms_RTTI) {
-                rtti = (Struct_1410021b0_rtti*)rtti->unk08;
+                rtti = (Struct_1410021b0_rtti*)rtti->next;
                 if (!rtti)
                     break;
             }

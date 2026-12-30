@@ -14,7 +14,7 @@ struct Struct_140a76bb0_found {
     unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk48[0x30];          // 48  src: SHAPE (embedded object: address only)
     unsigned char unk78[0x20];          // 78  src: SHAPE (embedded object: address only)
-    char* unk98;                        // 98
+    char* foundName;                        // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a76bb0_found) == 0xA0, "Struct_140a76bb0_found layout");
 }
@@ -41,7 +41,7 @@ extern "C" void sub_140a76bb0(Struct_140a6b3e0* self /* src: GUESS (high) */, BS
             found = (Struct_140a76bb0_found*)((char**)array->data)[index];
             if (self->unk98)
                 selfName = (char*)self->unk98;
-            const char* foundName = found->unk98;  // src: GUESS (medium)
+            const char* foundName = found->foundName;  // src: GUESS (medium)
             if (foundName)
                 otherName = foundName;
             int cmp;  // src: GUESS (medium) strcmp-style result
@@ -70,7 +70,7 @@ extern "C" void sub_140a76bb0(Struct_140a6b3e0* self /* src: GUESS (high) */, BS
         }
         if (destroy) {
             if (found) {
-                FreeBlockAndNull(&found->unk98);
+                FreeBlockAndNull(&found->foundName);
                 FreeBlockAndNull_Member08(&found->unk78);
                 BSPlatform_ContentId_dtor(&found->unk48);
                 BSTArray_BSFixedString_dtor(&found->unk30);

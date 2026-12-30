@@ -15,7 +15,7 @@ namespace {
 // Struct_1412730a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412730a0_a1 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -57,7 +57,7 @@ extern "C" bool sub_1412730a0(Struct_1412730a0_a1* pointerArray /* src: GUESS (m
         unsigned cnt = pointerArray->unk10;
         if (want == cnt)
             goto done;
-        unsigned cap = pointerArray->unk08;
+        unsigned cap = pointerArray->capacity;
         if (want <= cap) {
             if (want < cnt)
                 BSTArray_BSTSmartPointer_DestroyRange(pointerArray, want, cnt - want);

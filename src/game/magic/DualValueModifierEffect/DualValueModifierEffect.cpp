@@ -17,7 +17,7 @@ namespace {
 // Struct_1405c6820_avOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c6820_avOwner {
     unsigned char _pad_0[0xBC];
-    float unkBC;  // BC
+    float secondaryWeight;  // BC  src: GUESS (low)
     unsigned char _pad_C0[0x20];
     int unkE0;  // E0
     unsigned char _pad_E4[0x4];
@@ -65,7 +65,7 @@ DualValueModifierEffect* DualValueModifierEffect::Construct(Actor* ctorArg1 /* s
         if (avOwner->unkE0 == -1)
             secondaryWeight = 0.0f;
         else
-            secondaryWeight = avOwner->unkBC;
+            secondaryWeight = avOwner->secondaryWeight;
         this->secondaryAVWeight = secondaryWeight;
     } catch (...) {
         throw;

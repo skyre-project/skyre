@@ -12,7 +12,7 @@ struct Struct_140a7bad0_other {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long sibling;                    // 18  src: GUESS (medium)
     long long unk20;                    // 20
 };
 static_assert(sizeof(Struct_140a7bad0_other) == 0x28, "Struct_140a7bad0_other layout");
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140a7bad0_other) == 0x28, "Struct_140a7bad0_other la
 namespace {
 // Struct_140a7bad0_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7bad0_raw {
-    long long unk00;                    // 00
+    long long count;                    // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140a7bad0_raw) == 0x10, "Struct_140a7bad0_raw layout");
@@ -71,7 +71,7 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* valueOut /* src: GUESS (m
     unsigned int flagsWord = valueOut->valueType & 0xFFFFFEFFu;
     valueOut->valueType = flagsWord;
     valueOut->child = 0;
-    valueOut->sibling = other->unk18;
+    valueOut->sibling = other->sibling;
     valueOut->parent = other->unk20;
 
     switch ((char)flagsWord) {
@@ -119,7 +119,7 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* valueOut /* src: GUESS (m
         __int64 cnt = 3;
         void* arr;
         if (raw) {
-            raw->unk00 = cnt;
+            raw->count = cnt;
             arr = &raw->unk08;
             EHVectorConstructorIterator(arr, 8, 3, (void(__cdecl*)(void*)) & sub_140a7b150, (void(__cdecl*)(void*)) & sub_140a7c680);
         } else {

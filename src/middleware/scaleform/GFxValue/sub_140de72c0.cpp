@@ -11,9 +11,9 @@ namespace {
 // Struct_140de72c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de72c0_a1 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    void* viewStats;                        // 08  src: GUESS (low)
+    unsigned int swdHandle;                 // 10  src: GUESS (low)
+    unsigned int swfOffset;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de72c0_a1) == 0x18, "Struct_140de72c0_a1 layout");
 }
@@ -21,12 +21,12 @@ extern "C" void* GTimer_GetProfileTicks();  // 140df0ed0
 extern "C" void GFxAmpViewStats_PushCallstack(void* p, unsigned int a, unsigned int b, void* c);  // 140deab40
 
 extern "C" void* sub_140de72c0(Struct_140de72c0_a1* self, Opaque_140de72c0_a2* viewStats, unsigned int swdHandle, unsigned int swfOffset) {
-    self->unk08 = viewStats;
-    self->unk10 = swdHandle;
-    self->unk14 = swfOffset;
+    self->viewStats = viewStats;
+    self->swdHandle = swdHandle;
+    self->swfOffset = swfOffset;
     if (viewStats) {
         Opaque_140de72c0_v* v = (Opaque_140de72c0_v*)(GTimer_GetProfileTicks());
-        Opaque_140de72c0_v8* unk08 = (Opaque_140de72c0_v8*)(self->unk08);
+        Opaque_140de72c0_v8* unk08 = (Opaque_140de72c0_v8*)(self->viewStats);
         self->unk00 = v;
         GFxAmpViewStats_PushCallstack(unk08, swdHandle, swfOffset, v);
         return self;

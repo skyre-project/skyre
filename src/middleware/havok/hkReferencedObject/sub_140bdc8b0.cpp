@@ -11,7 +11,7 @@ namespace {
 // Struct_140bdc8b0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdc8b0_holder {
     unsigned char _pad_0[0x58];
-    long long unk58;  // 58
+    long long resolver;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bdc8b0_holder) == 0x60, "Struct_140bdc8b0_holder layout");
 }
@@ -85,7 +85,7 @@ extern "C" unsigned sub_140bdc8b0(Node* node /* src: GUESS (high) */, Visitor* v
     Struct_140bdc8b0_holder* holder = (Struct_140bdc8b0_holder*)visitor->resolverHolder;
     long long resolver;
     if (holder)
-        resolver = holder->unk58;
+        resolver = holder->resolver;
     else
         resolver = 0;
     if (!node || !resolver)

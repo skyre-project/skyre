@@ -51,8 +51,8 @@ namespace {
 // Struct_140ea2540_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea2540_e {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long freeSlot;                    // 10  src: GUESS (low)
+    long long homeSlot;                    // 18  src: GUESS (low)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     long long unk30;                    // 30
 };
@@ -117,7 +117,7 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
                 long long unk10 = ((Struct_140ea2540_tbl_el*)tbl)[homeSlot].unk10;
                 Struct_140ea2540_e* e = (Struct_140ea2540_e*)((Struct_140ea2540_tbl_el*)tbl)[homeSlot].unk00;
                 if (unk10 == -2) {
-                    e->unk10 = -1;
+                    e->freeSlot = -1;
                     _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)&((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk20));
                     e->unk30 = ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk30;
                 } else {
@@ -126,15 +126,15 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
                         freeSlot = tbl->unk08 & (freeSlot + 1);
                     } while (((Struct_140ea2540_tbl_el*)tbl)[freeSlot].unk10 != -2);
                     Struct_140ea2540_p* p = (Struct_140ea2540_p*)((Struct_140ea2540_tbl_el*)tbl)[freeSlot].unk00;
-                    long long unk18 = e->unk18;
+                    long long unk18 = e->homeSlot;
                     if (unk18 == (long long)homeSlot) {
                         p->unk10 = unk10;
-                        p->unk18 = e->unk18;
+                        p->unk18 = e->homeSlot;
                         _mm_storeu_si128((__m128i*)&p->unk20, _mm_loadu_si128((const __m128i*)&e->unk20));
                         p->unk30 = e->unk30;
                         _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)&((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk20));
                         long long x = ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk30;
-                        e->unk10 = freeSlot;
+                        e->freeSlot = freeSlot;
                         e->unk30 = x;
                     } else {
                         Struct_140e9ebb0* q = (Struct_140e9ebb0*)(&((Struct_140ea2540_tbl_el*)tbl)[unk18].unk10);
@@ -144,17 +144,17 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
                             i = q->unk00;
                         }
                         p->unk10 = unk10;
-                        p->unk18 = e->unk18;
+                        p->unk18 = e->homeSlot;
                         _mm_storeu_si128((__m128i*)&p->unk20, _mm_loadu_si128((const __m128i*)&e->unk20));
                         p->unk30 = e->unk30;
                         q->unk00 = (long long)freeSlot;
                         _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)&((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk20));
                         long long x = ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk30;
-                        e->unk10 = -1;
+                        e->freeSlot = -1;
                         e->unk30 = x;
                     }
                 }
-                e->unk18 = homeSlot;
+                e->homeSlot = homeSlot;
                 ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->unk10 = -2;
             }
             offset += 0x28;

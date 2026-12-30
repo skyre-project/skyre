@@ -38,7 +38,7 @@ namespace {
 // Struct_1408daf80_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408daf80_held {
     unsigned char _pad_0[0x100];
-    unsigned int unk100;  // 100
+    unsigned int actor;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x24];
     unsigned int unk128;  // 128
 };
@@ -87,7 +87,7 @@ void CombatPathRequestOrbit::SetupRequest(CombatPathT* other /* src: GUESS (medi
     if (held)
         _InterlockedIncrement((volatile long*)((Struct_1408daf80_held_2*)held)->unk08);
     held->unk128 = self->unk08;
-    held->unk100 = other->actor;
+    held->actor = other->actor;
     // Drop the temporary reference; the last release runs the object's slot-0 virtual (destructor).
     if (_InterlockedExchangeAdd((volatile long*)((Struct_1408daf80_held_2*)held)->unk08, -1) == 1)
         ((PolymorphicObject*)((char*)held))->DeletingDtor(1);

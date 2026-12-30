@@ -9,7 +9,7 @@
 namespace {
 // Struct_140fcb470_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fcb470_entry {
-    void* unk00;  // 00
+    void* sentinel;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fcb470_entry) == 0x8, "Struct_140fcb470_entry layout");
 }
@@ -55,8 +55,8 @@ extern "C" long long sub_140fcb470(long long owner /* src: GUESS (medium) */, St
     AcquireLock_140fcb470((volatile long*)&table->unk1C);
     char* sentinel = g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry;
     Struct_140fcb470_entry* entry = (Struct_140fcb470_entry*)BSScatterTable_FindKeyOrFreeSlot(table, key, sentinel);  // src: GUESS (medium) hash slot for key
-    if (entry && sentinel != (char*)entry->unk00) {
-        entry->unk00 = sentinel;
+    if (entry && sentinel != (char*)entry->sentinel) {
+        entry->sentinel = sentinel;
         ++table->unk0C;  // removed-entry count (tombstones)
         --table->unk10;  // live entry count
         // rehash once more than half of a large table is tombstones

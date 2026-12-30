@@ -24,8 +24,8 @@ namespace {
 // Struct_1410d91b0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d91b0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* shapeA;                        // 08  src: GUESS (low)
+    void* shapeB;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d91b0_p) == 0x18, "Struct_1410d91b0_p layout");
 }
@@ -53,9 +53,9 @@ extern "C" void sub_1410d91b0(Array24* entryList /* src: GUESS (medium) */, int3
     for (int32_t i = *startIdx; i < entryList->size; ++i) {
         const uint8_t* flags = flagInfo->flags;
         Struct_1410d91b0_p* p = (Struct_1410d91b0_p*)((Struct_1410d91b0_data_ptr*)entryList->data[i].ptr)->unk60;
-        Struct_1410d91b0_c1* shapeA = (Struct_1410d91b0_c1*)p->unk08;
+        Struct_1410d91b0_c1* shapeA = (Struct_1410d91b0_c1*)p->shapeA;
         if (flags[shapeA->unkFC] == 0x10) {
-            Struct_1410d91b0_c1* shapeB = (Struct_1410d91b0_c1*)p->unk10;
+            Struct_1410d91b0_c1* shapeB = (Struct_1410d91b0_c1*)p->shapeB;
             if (flags[shapeB->unkFC] == 0x10) {
                 int32_t idx = (*startIdx)++;
                 Elem24* base = entryList->data;

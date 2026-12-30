@@ -21,14 +21,14 @@ namespace {
 struct Struct_141375500_a1 {
     unsigned char _pad_0[0x120];
     unsigned char unk120[0x48];         // 120  src: SHAPE (embedded object: address only)
-    void* unk168;                       // 168
+    void* req;                       // 168  src: GUESS (low)
     unsigned char _pad_170[0x20];
-    unsigned long long unk190;  // 190
+    unsigned long long expected;  // 190  src: GUESS (low)
     unsigned char _pad_198[0x80];
     void* unk218;  // 218
     unsigned char _pad_220[0x4];
     unsigned int unk224;                // 224
-    char* unk228;                       // 228
+    char* headerText;                       // 228  src: GUESS (low)
     char* unk230;                       // 230
     unsigned char _pad_238[0x10];
     unsigned char unk248[0xFA3];        // 248  src: SHAPE (embedded object: address only)
@@ -76,7 +76,7 @@ struct HeaderMap {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141375500(Struct_141375500_a1* self /* src: GUESS (medium) */) {
-    int err = bnet_WinHttp_ReadHeaders(self->unk218, &self->unk228);
+    int err = bnet_WinHttp_ReadHeaders(self->unk218, &self->headerText);
     if (err) {
         if (self->unk224 == 0) {
             self->unk224 = err;
@@ -85,9 +85,9 @@ extern "C" void sub_141375500(Struct_141375500_a1* self /* src: GUESS (medium) *
         return;
     }
 
-    if (self->unk190 != kUnknownFileSize) {
+    if (self->expected != kUnknownFileSize) {
         unsigned long long networkId = bnet_GetNetwork_B618_7b480();
-        char* headerText = self->unk228;
+        char* headerText = self->headerText;
         if (headerText == self->unk230) {
             headerText = (char*)&self->unk248;
         }
@@ -124,11 +124,11 @@ extern "C" void sub_141375500(Struct_141375500_a1* self /* src: GUESS (medium) *
             buf[len] = 0;
 
             unsigned long long parsed = ((unsigned long long (*)(char*))sub_1413da870)(buf);
-            if (parsed != self->unk190) {
+            if (parsed != self->expected) {
                 if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 3)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 3) {
-                        void* req = self->unk168;
-                        unsigned long long expected = self->unk190;
+                        void* req = self->req;
+                        unsigned long long expected = self->expected;
                         long long url = (*(long long (**)(void*))(*(char**)req + 0x70))(req);
                         bnet_Log_BDK_Network_74e30(
                             3u,
@@ -138,8 +138,8 @@ extern "C" void sub_141375500(Struct_141375500_a1* self /* src: GUESS (medium) *
                             parsed);
                     }
                     if (bnet_Logger_GoesToReport(3, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                        void* req = self->unk168;
-                        unsigned long long expected = self->unk190;
+                        void* req = self->req;
+                        unsigned long long expected = self->expected;
                         long long url = (*(long long (**)(void*))(*(char**)req + 0x70))(req);
                         bnet_ReportLog_bdk_network_74e70(
                             (void*)3,

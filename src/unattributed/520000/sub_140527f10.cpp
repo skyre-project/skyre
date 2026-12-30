@@ -75,7 +75,7 @@ struct Struct_140527f10_self {
     unsigned char _pad_0[0x1C];
     unsigned int unk1C;  // 1C
     unsigned char _pad_20[0x20];
-    Struct_140527f10_sibling* unk40;    // 40
+    Struct_140527f10_sibling* sibling;    // 40  src: GUESS (low)
     void* unk48;                        // 48
 };
 static_assert(sizeof(Struct_140527f10_self) == 0x50, "Struct_140527f10_self layout");
@@ -134,7 +134,7 @@ extern "C" void sub_140527f10(Struct_140527f10_self* selfRef /* src: GUESS (medi
             NiAVObject_Update((NiAVObject*)child->unk28, (NiUpdateData*)g_TESObjectREFR_SetZPositionAndUpdate_pNiUpdateData);
         }
     }
-    Struct_140527f10_sibling* sibling = self->unk40;  // src: GUESS (low) secondary pointer at +0x40
+    Struct_140527f10_sibling* sibling = self->sibling;  // src: GUESS (low) secondary pointer at +0x40
     if (sibling)
         sibling->unk20 = *(unsigned int*)&srcData->unk08;
 }

@@ -23,7 +23,7 @@ struct Opaque_140637fd0_copied;
 namespace {
 // Struct_140637c30_dataPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140637c30_dataPtr {
-    unsigned short unk00;  // 00
+    unsigned short strLength;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_140637c30_dataPtr) == 0x8, "Struct_140637c30_dataPtr layout");
@@ -197,7 +197,7 @@ void BGSLoadGameBuffer::LoadStringA_140637c30(void* out /* src: GUESS (high) */)
     SKD_FN(140637c30);
     unsigned cursor = this->bufferPosition;  // src: GUESS (medium)
     Struct_140637c30_dataPtr* dataPtr = (Struct_140637c30_dataPtr*)((unsigned long long)cursor + (unsigned long long)this->buffer);  // src: GUESS (medium)
-    unsigned short strLen = dataPtr->unk00;  // src: GUESS (high)
+    unsigned short strLen = dataPtr->strLength;  // src: GUESS (high)
     this->bufferPosition = cursor + 2;
     char strBuf[0x400];  // src: GUESS (high)
     if (strLen != 0) {

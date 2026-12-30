@@ -43,9 +43,9 @@ namespace {
 // Struct_140642960_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140642960_o {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* body;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    char* unk30;  // 30
+    char* hitNode;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140642960_o) == 0x38, "Struct_140642960_o layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_140642960_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140642960_t {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642960_t) == 0x10, "Struct_140642960_t layout");
 }
@@ -91,7 +91,7 @@ static_assert(sizeof(Struct_140642960_owner) == 0x20, "Struct_140642960_owner la
 namespace {
 // Struct_140642960_hitBody: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140642960_hitBody {
-    void* unk00;  // 00
+    void* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];
     signed char unk20;  // 20
     unsigned char _pad_21[0x7];
@@ -308,11 +308,11 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* ref, BGSImpactDataSet* im
                         kind = true;
                         break;
                     }
-                    t = (Struct_140642960_t*)t->unk08;
+                    t = (Struct_140642960_t*)t->next;
                 }
                 Struct_140642960_o* o = (Struct_140642960_o*)(kind ? obj : nullptr);
                 if (o) {
-                    Struct_140642960_body* body = (Struct_140642960_body*)o->unk10;
+                    Struct_140642960_body* body = (Struct_140642960_body*)o->body;
                     Struct_140642960_sub* sub = (Struct_140642960_sub*)(body ? (char*)&body->unk20 : nullptr);
                     int fi = 0;
                     if (body && sub) fi = sub->unk2C;
@@ -364,11 +364,11 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* ref, BGSImpactDataSet* im
                     if (owner && (user = (bhkRefObject*)owner->unk18) != nullptr) {
                         Struct_140642960_o* o = (Struct_140642960_o*)bhkWorldObject_GetAVObject_48090((char*)user, 0);
                         hitNode = (char*)o;
-                        if (o && o->unk30) hitNode = o->unk30;
+                        if (o && o->hitNode) hitNode = o->hitNode;
                     }
                 }
             } else {
-                bhkWorldObject* shape = (bhkWorldObject*)hitBody->unk00;
+                bhkWorldObject* shape = (bhkWorldObject*)hitBody->shape;
                 bhkShape* collisionShape;
                 if (shape && (collisionShape = (bhkShape*)shape->referencedObject) != nullptr) material = bhkShape_func((char*)collisionShape, lastKey);
                 hitNode = bhkUtilFunctions_GetNiAVObject((char*)hitBody);

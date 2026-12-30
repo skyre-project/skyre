@@ -268,7 +268,7 @@ namespace {
 // Struct_1403020c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403020c0_entry {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int index;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1403020c0_entry) == 0x40, "Struct_1403020c0_entry layout");
@@ -334,7 +334,7 @@ namespace {
 // Struct_140302d50_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140302d50_entry {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float entryTime;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140302d50_entry) == 0x8, "Struct_140302d50_entry layout");
 }
@@ -393,7 +393,7 @@ namespace {
 struct Struct_1403037b0_v3_1403037b0 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_1403037b0_v3_1403037b0* unk08;  // 08
+    Struct_1403037b0_v3_1403037b0* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403037b0_v3_1403037b0) == 0x10, "Struct_1403037b0_v3 layout");
 }
@@ -542,7 +542,7 @@ extern "C" void CreateRefHandle(unsigned int* out, TESObjectREFR* p);  // 14017e
 namespace {
 // Struct_1406ef680_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ef680_a2 {
-    void* unk00;                        // 00
+    void* actor;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x20];          // 10
@@ -590,7 +590,7 @@ struct Struct_140734960_a2 {
     unsigned char unk08[0x8];           // 08
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int entryCount;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     char unk28;  // 28
     unsigned char _pad_29[0x7];
@@ -604,8 +604,8 @@ extern "C" unsigned char TESFurniture_CanSleepOn(TESFurniture* a);  // 14026e6a0
 namespace {
 // Struct_1407420f0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407420f0_cur {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long headValue;                    // 00  src: GUESS (low)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407420f0_cur) == 0x10, "Struct_1407420f0_cur layout");
 }
@@ -779,7 +779,7 @@ namespace {
 // Struct_1402e5fe0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e5fe0_node {
     unsigned char _pad_0[0x8];
-    Struct_1402e5fe0_node* unk08;  // 08
+    Struct_1402e5fe0_node* next;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -812,7 +812,7 @@ struct Struct_1402e63f0_childOwner {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 }
@@ -1305,7 +1305,7 @@ long long TESObjectREFR::RemoveLinkLines() {
                 do {
                     Struct_1403020c0_entry* entry = (Struct_1403020c0_entry*)((char**)*(char**)&node->children.data)[idx];  // src: GUESS (medium)
                     if (entry)
-                        entry->unk38 = idx;  // reindex: parentIndex slot (0x38)
+                        entry->index = idx;  // reindex: parentIndex slot (0x38)
                     idx = idx + 1;
                     resultVal = node->children.freeIdx;
                 } while (idx < (unsigned int)resultVal);
@@ -1454,7 +1454,7 @@ long long TESObjectREFR::UpdateChildActivates() {
         char** nextLink = &*(char**)&node->unk08;  // src: GUESS (medium)
         if (!node->unk08 && !node->unk00) break;
         Struct_140302d50_entry* entry = node->unk00;  // src: GUESS (medium)
-        float entryTime = entry->unk04;  // src: GUESS (medium)
+        float entryTime = entry->entryTime;  // src: GUESS (medium)
         cursor = node->unk08;
         if (entryTime > listTime) {
             if (entryTime > limit) {
@@ -1548,7 +1548,7 @@ int TESObjectREFR::AttachAllChildRef3D() {
                         NiAVObject* vf = child->Get3D2();
                         ((void (*)(void* a, TESObjectREFR* b, NiAVObject* c))sub_1403044d0)(attachNode, child, vf);
                     }
-                    childCursor = childCursor->unk08;
+                    childCursor = childCursor->next;
                     Ref g{((char*)child)};
                 } while (childCursor);
             }
@@ -1722,7 +1722,7 @@ char TESObjectREFR::EvaluateAliasFillCriteria(void* a2__p) {
     TESObjectREFR* const self_ = this;
     TESObjectREFR* candidate = this;
     if (!criteria) return 1;
-    Actor* actor = (Actor*)(criteria->unk00);
+    Actor* actor = (Actor*)(criteria->actor);
     if (!this) return 0;
     unsigned flags = self_->formFlags;
     if ((flags & 0x20) != 0 || (flags & 0x4000) != 0 || (flags & 0x800) != 0)
@@ -1828,7 +1828,7 @@ char TESObjectREFR::TryRegisterInteractionCandidate(void* a2__p) {
         if (obj->IsChild() && !((unsigned char (*)(Actor* a, TESObjectREFR* b))Actor_CanChildUseObject)(obj, self))
             return 0;
     }
-    unsigned int entryCount = criteria->unk20;  // src: GUESS (medium) (list count at +0x20)
+    unsigned int entryCount = criteria->entryCount;  // src: GUESS (medium) (list count at +0x20)
     u64 index = 0;  // src: GUESS (medium) (scan loop index)
     unsigned int foundIndex = 0xFFFFFFFF;  // src: GUESS (medium) (match position, 0xFFFFFFFF = none)
     if (!entryCount)
@@ -1880,8 +1880,8 @@ void TESObjectREFR::ReleaseDistantDeferredObjects() {
             do {
                 cursor = (Struct_1407420f0_cur*)&g_RemoveFromGlobalSimpleList_data;
                 for (;;) {
-                    headValue = cursor->unk00;
-                    NiAVObject* obj = (NiAVObject*)((*(void* (**)(long long))(*(char**)cursor->unk00 + 0x380))(cursor->unk00));  // src: GUESS (medium)
+                    headValue = cursor->headValue;
+                    NiAVObject* obj = (NiAVObject*)((*(void* (**)(long long))(*(char**)cursor->headValue + 0x380))(cursor->headValue));  // src: GUESS (medium)
                     if (!obj)
                         break;
                     if (!((PlayerCharacter*)this)->IsConflictingObject(obj)) {
@@ -1889,7 +1889,7 @@ void TESObjectREFR::ReleaseDistantDeferredObjects() {
                         bhkWorld_EnableCollision(obj, 1, 1, 0);
                         break;
                     }
-                    cursor = (Struct_1407420f0_cur*)cursor->unk08;
+                    cursor = (Struct_1407420f0_cur*)cursor->next;
                     if (!cursor)
                         return;
                 }
@@ -1899,9 +1899,9 @@ void TESObjectREFR::ReleaseDistantDeferredObjects() {
                 Struct_1407420f0_cur* cur = (Struct_1407420f0_cur*)&g_RemoveFromGlobalSimpleList_data;  // src: GUESS (medium)
                 Struct_1407420f0_cur* prev = (Struct_1407420f0_cur*)&g_RemoveFromGlobalSimpleList_data;  // src: GUESS (medium) [retyped prev -> Struct_1407420f0_cur: GUESS (confidence: low), read off the code]
                 bool found = true;  // src: GUESS (medium)
-                while (cur->unk00 != headValue) {
+                while (cur->headValue != headValue) {
                     prev = cur;
-                    cur = (Struct_1407420f0_cur*)cur->unk08;
+                    cur = (Struct_1407420f0_cur*)cur->next;
                     if (!cur) {
                         found = false;
                         break;
@@ -1920,8 +1920,8 @@ void TESObjectREFR::ReleaseDistantDeferredObjects() {
                         BSSimpleList_Clear_7f6b0((long long*)entry, 0, 0);
                         released = (long long)entry;
                     } else {
-                        prev->unk08 = cur->unk08;
-                        cur->unk08 = 0;
+                        prev->next = cur->next;
+                        cur->next = 0;
                         BSSimpleList_Clear_7f6b0((long long*)cur, 0, 0);
                         released = (long long)cur;
                     }
@@ -2128,7 +2128,7 @@ char TESObjectREFR::RemoveAddonNodes(BSFadeNode* self) {
     Struct_1402e5fe0_node* node = (Struct_1402e5fe0_node*)self->GetRTTI();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
     if (node) {
         while ((char*)node != BSValueNode_ms_RTTI) {
-            node = node->unk08;
+            node = node->next;
             if (!node)
                 goto LABEL_20;
         }
@@ -2201,7 +2201,7 @@ void TESObjectREFR::RandomizeAddons(NiObjectNET* self_1402e63f0, float value /* 
 
     Struct_1402e63f0_childOwner* childOwner = (Struct_1402e63f0_childOwner*)(long long)self->AsNode();  // src: GUESS (medium)
     if (childOwner != 0) {
-        unsigned short childCount = childOwner->unk122;  // src: GUESS (medium)
+        unsigned short childCount = childOwner->childCount;  // src: GUESS (medium)
         for (unsigned int idx = 0; idx < childCount; ++idx)  // src: GUESS (medium)
             TESObjectREFR::RandomizeAddons(((NiAVObject*)((long long**)childOwner->unk118)[(long long)idx]), value);
     }

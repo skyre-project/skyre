@@ -6,7 +6,7 @@ namespace {
 // Struct_141083040_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141083040_child {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* handles;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141083040_child) == 0x438, "Struct_141083040_child layout");
 }
@@ -40,13 +40,13 @@ extern "C" void sub_141083040(Struct_141083040_owner* owner /* src: GUESS (mediu
             guard.p = (char*)child;
             guard.st = 1;
             if (child) {
-                char* handles = (char*)child->unk430;  // src: GUESS (medium) handle table at +0x430
+                char* handles = (char*)child->handles;  // src: GUESS (medium) handle table at +0x430
                 if (handles)
                     bhkWorld_LockForWrite(handles);
             }
             hkpEntity_deactivate(inner);
             if (child) {
-                char* handles2 = (char*)child->unk430;  // src: GUESS (medium) reloaded after cleanup
+                char* handles2 = (char*)child->handles;  // src: GUESS (medium) reloaded after cleanup
                 if (handles2)
                     bhkWorld_UnlockForWrite(handles2);
             }

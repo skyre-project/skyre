@@ -57,7 +57,7 @@ namespace {
 struct Struct_1407b5e70_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b5e70_node) == 0x18, "Struct_1407b5e70_node layout");
 }
@@ -69,9 +69,9 @@ struct Struct_1407b5a30_table {
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* sentinel;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* buckets;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407b5a30_table) == 0x40, "Struct_1407b5a30_table layout");
 }
@@ -288,7 +288,7 @@ namespace {
 // Struct_1407b60f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b60f0_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;                 // 24
+    unsigned int count;                 // 24  src: GUESS (low)
     unsigned long long unk28;           // 28
     unsigned char _pad_30[0x10];
     unsigned long long unk40;           // 40
@@ -321,7 +321,7 @@ BSEventNotifyControl StaticAvoidNodeManager::ProcessEvent(const CellAttachDetach
                 u64* keyPtr = &((unsigned long long*)list->unk00)[(unsigned long long)index];  // src: GUESS (medium)
                 unsigned hash;  // src: GUESS (medium) hash of the key
                 BSCRC32_CRC_8Bytes(&hash, *keyPtr);  // CRC32Calculator::SizeOf64
-                char* buckets = (char*)table->unk38;  // src: GUESS (low)
+                char* buckets = (char*)table->buckets;  // src: GUESS (low)
                 if (buckets) {
                     Struct_1407b5a30_node* node = &((Struct_1407b5a30_node*)buckets)[((unsigned long long)hash & (unsigned)(table->unk1C - 1))];  // src: GUESS (medium)
                     if (node->unk10) {
@@ -329,11 +329,11 @@ BSEventNotifyControl StaticAvoidNodeManager::ProcessEvent(const CellAttachDetach
                         while (node->unk00 != *keyPtr) {
                             prev = node;
                             node = (Struct_1407b5a30_node*)node->unk10;
-                            if ((unsigned long long*)node == (unsigned long long*)table->unk28)
+                            if ((unsigned long long*)node == (unsigned long long*)table->sentinel)
                                 goto LABEL_19;
                         }
                         Struct_1407b5a30_node* next = (Struct_1407b5a30_node*)node->unk10;  // src: GUESS (medium)
-                        unsigned long long sentinel = (unsigned long long)table->unk28;  // src: GUESS (medium)
+                        unsigned long long sentinel = (unsigned long long)table->sentinel;  // src: GUESS (medium)
                         if ((unsigned long long)next == sentinel) {
                             if (prev)
                                 prev->unk10 = sentinel;
@@ -472,13 +472,13 @@ int StaticAvoidNodeManager::GetAvoidNodesForNavmesh(unsigned long long arNavmesh
         if (buckets) {
             unsigned long long bucketIndex = (unsigned long long)(this->avoidNodeMap.capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium) -- mask by bucket count
             Struct_1407b5e70_node* node = &((Struct_1407b5e70_node*)buckets)[bucketIndex];  // src: GUESS (medium) -- 0x18-byte entries
-            for (bool atEnd = node->unk10 == 0; !atEnd;  // src: GUESS (low) -- chain-end flag
+            for (bool atEnd = node->next == 0; !atEnd;  // src: GUESS (low) -- chain-end flag
                  atEnd = (char*)node == (char*)(this->avoidNodeMap.sentinel)) {
                 if (node->unk00 == arNavmeshInfo) {
                     result = BSScrapArray_CopyFromBSTArray(node->unk08, arOutStaticNodes);
                     break;
                 }
-                node = (Struct_1407b5e70_node*)node->unk10;
+                node = (Struct_1407b5e70_node*)node->next;
             }
         }
     }
@@ -604,7 +604,7 @@ int StaticAvoidNodeManager::Clear() {
     unsigned long long slotBase = self->unk40;  // src: GUESS (medium)
     char found;  // src: GUESS (low)
     if (slotBase) {
-        slotsEnd = slotBase + 0x18ull * self->unk24;
+        slotsEnd = slotBase + 0x18ull * self->count;
         found = 0;
         cursor = self->unk40;
         do {
@@ -621,7 +621,7 @@ int StaticAvoidNodeManager::Clear() {
     for (;;) {
         unsigned long long base = self->unk40;  // src: GUESS (medium)
         if (base) {
-            endTag = base + 0x18ull * self->unk24;
+            endTag = base + 0x18ull * self->count;
             oldBuf = (Struct_1407b60f0_base*)self->unk40;
         } else {
             endTag = 0;
@@ -647,7 +647,7 @@ int StaticAvoidNodeManager::Clear() {
         } while (cursor < slotsEnd && !((Struct_1407b60f0_cursor*)cursor)->unk10);
     }
     if (oldBuf) {
-        int count = self->unk24;  // src: GUESS (medium)
+        int count = self->count;  // src: GUESS (medium)
         if (count) {
             unsigned long long* slot = &oldBuf->unk10;  // src: GUESS (medium)
             do {
@@ -668,7 +668,7 @@ int StaticAvoidNodeManager::Clear() {
         self->unk40 = 0;
     }
     }
-    self->unk24 = 0;
+    self->count = 0;
     self->unk28 = 0;
     Struct_1407b60f0_guardObj* guardObj = lockObj;  // src: GUESS (medium) (guard lock to release)
     if (guardObj) {

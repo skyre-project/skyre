@@ -5,7 +5,7 @@ namespace {
 // Struct_140d65850_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d65850_a1 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long size;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_140d65850_a1) == 0x18, "Struct_140d65850_a1 layout");
@@ -15,7 +15,7 @@ extern "C" void GArrayDataBase_GASValue_Reserve_50560(void* a, long long b, unsi
 
 // Vector resize (0x20-byte elements): destroy tail on shrink, grow via realloc, store new size.
 extern "C" void sub_140d65850(Struct_140d65850_a1* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
-    unsigned long long unk08 = self->unk08;
+    unsigned long long unk08 = self->size;
     if (newSize < unk08) {
         char* cursor = (char*)(0x20 * unk08 + (unsigned long long)self->unk00 - 0x20);
         unsigned long long remaining = unk08 - newSize;
@@ -32,5 +32,5 @@ extern "C" void sub_140d65850(Struct_140d65850_a1* self, long long pheapAddr /* 
     } else if (newSize >= (unsigned long long)self->unk10) {
         GArrayDataBase_GASValue_Reserve_50560(self, pheapAddr, newSize + (newSize >> 2));
     }
-    self->unk08 = newSize;
+    self->size = newSize;
 }

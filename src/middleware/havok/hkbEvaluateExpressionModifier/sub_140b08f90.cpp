@@ -61,7 +61,7 @@ namespace {
 struct Struct_140b08f90_v10 {
     unsigned char _pad_0[0x50];
     Struct_140b08f90_unk60_el* unk50;   // 50
-    int unk58;                          // 58
+    int count;                          // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
     Struct_140b08f90_unk60_el* unk60;  // 60
 };
@@ -92,7 +92,7 @@ namespace {
 // Struct_140b08f90_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b08f90_v9 {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* graphData;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x48];
     Struct_140b08f90_v9_unkD8* unkD8;  // D8
 };
@@ -108,8 +108,8 @@ extern "C" char sub_140b08f90(int varIdx /* src: GUESS (low) */, Struct_140b08f9
     Struct_140b08f90_v7* unk88 = unk08->unk88;
     long long translateId = hkbSymbolIdMap_translateId(unk08->unkC8, ((Struct_140b08f90_unk58*)pa->unk00->unk58)->unkC8, varIdx);
     Struct_140b08f90_v9* unk58 = (Struct_140b08f90_v9*)(pa->unk00)->unk58;
-    Struct_140b08f90_v10* graphData = (Struct_140b08f90_v10*)unk58->unk88;
-    int cnt = graphData->unk58;
+    Struct_140b08f90_v10* graphData = (Struct_140b08f90_v10*)unk58->graphData;
+    int cnt = graphData->count;
     bool g = cnt > 0;
     char ret = g;
     char* unk20 = unk88->unk20;

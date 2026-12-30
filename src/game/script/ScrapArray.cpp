@@ -36,7 +36,7 @@ namespace {
 // Struct_14116c380_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14116c380_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -114,7 +114,7 @@ void ScrapArray::Clear_14116c380() {
     SKD_FN(14116c380);
     Struct_14116c380_self* self = (Struct_14116c380_self*)this;  // src: GUESS (high)
     try {
-        void** entries = (void**)self->unk08;  // src: GUESS (medium)
+        void** entries = (void**)self->entries;  // src: GUESS (medium)
         unsigned int* countPtr = (unsigned int*)&self->unk18;  // src: GUESS (medium)
         if (entries) {
             if (*countPtr) {

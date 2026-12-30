@@ -26,7 +26,7 @@ namespace {
 struct Struct_1405ddca0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long entryObj;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ddca0_entry) == 0x10, "Struct_1405ddca0_entry layout");
 }
@@ -53,7 +53,7 @@ extern "C" bool sub_1405ddca0(int* handle /* src: GUESS (high) */, s64* outPtr /
     unsigned entryIndex = handleBits & 0xFFFFF;  // src: GUESS (medium)
     unsigned flagBits = handleBits & 0x3F00000;  // src: GUESS (low)
     Struct_1405ddca0_entry* entry = &((Struct_1405ddca0_entry*)BSPointerHandleManager_5_HandleEntries)[(size_t)entryIndex];  // src: GUESS (medium)
-    long long entryObj = entry->unk08;  // src: GUESS (low)
+    long long entryObj = entry->entryObj;  // src: GUESS (low)
     long long newObj = entryObj - 0x20;  // src: GUESS (low)
     if (entryObj == 0) newObj = 0;
     long long curObj = *outPtr;  // src: GUESS (medium)

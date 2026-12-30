@@ -16,7 +16,7 @@ struct Struct_141138db0_self {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    int capCount;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141138db0_self) == 0x18, "Struct_141138db0_self layout");
 }
@@ -27,7 +27,7 @@ extern "C" char DAT_141a98718[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141138db0(Struct_141138db0_self* self) {
     self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_AllHitsCollector_vftable;
-    int capCount = self->unk14;
+    int capCount = self->capCount;
     self->unk10 = 0;
     if (capCount >= 0) {
         typedef void (*FreeFn)(void*, void*, unsigned int);
@@ -35,7 +35,7 @@ extern "C" void** sub_141138db0(Struct_141138db0_self* self) {
         fn(hkContainerHeapAllocator_s_alloc, self->unk08, 8 * capCount);
     }
     self->unk08 = 0;
-    self->unk14 = 0x80000000u;
+    self->capCount = 0x80000000u;
     self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_vftable;
     return (void**)hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_vftable;
 }

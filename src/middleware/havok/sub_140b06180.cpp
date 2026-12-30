@@ -27,7 +27,7 @@ namespace {
 // Struct_140b06180_self: the part of an object this function uses; src: SHAPE (a view, the class is hkbCharacterControllerModifier, field names from there)
 struct Struct_140b06180_self {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;                 // 50
+    unsigned int subV;                 // 50  src: GUESS (low)
     unsigned int unk54;                 // 54
     unsigned int unk58;                 // 58
     unsigned int unk5C;                 // 5C
@@ -55,7 +55,7 @@ namespace {
 // Struct_140b06180_pOut: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b06180_pOut {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short off;  // 14  src: GUESS (low)
     unsigned char _pad_16[0xBC];
     short unkD2;                        // D2
     short unkD4;                        // D4
@@ -78,7 +78,7 @@ namespace {
 // Struct_140b06180_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b06180_cur {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -89,7 +89,7 @@ namespace {
 // Struct_140b06180_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b06180_curEnd {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -181,7 +181,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = str_TtCharacterControllerModifier;
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
@@ -190,7 +190,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
         Struct_140b06180_out* out = (Struct_140b06180_out*)*inOut;
         if (out->unk04 > 12) {
             __m128 zero = _mm_setzero_ps();
-            *(__m128*)&self->unk50 = zero;
+            *(__m128*)&self->subV = zero;
             if (self->timestep > 0.0f) {
                 void* cc = ((Struct_140b06180_context*)(*context))->unk38;
                 self->isTouchingGround = (*(uint8_t(__fastcall**)(void*))(*(uintptr_t*)cc + 0x40))(cc);
@@ -206,21 +206,21 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                         if (self->initialVelocityCoordinates != 0) {
                             __m128 v = *(__m128*)self->initialVelocity;
                             Struct_140b06180_pOut* pOut = (Struct_140b06180_pOut*)*inOut;
-                            intptr_t off = pOut->unk14;
+                            intptr_t off = pOut->off;
                             __m128 q = *(__m128*)&((Struct_140b06180_pOut_b*)((char*)pOut + off))->unk10[0];
                             imp = RotateDir(q, v);
                         } else {
                             imp = *(__m128*)self->initialVelocity;
                         }
-                        *(__m128*)&self->unk50 = _mm_add_ps(*(__m128*)&self->unk50, imp);
+                        *(__m128*)&self->subV = _mm_add_ps(*(__m128*)&self->subV, imp);
                         self->isInitialVelocityAdded = 1;
                     }
                     if (doAddVel) {
-                        *(__m128*)&self->unk50 = _mm_add_ps(*(__m128*)&self->unk50, *velPtr);
+                        *(__m128*)&self->subV = _mm_add_ps(*(__m128*)&self->subV, *velPtr);
                     }
                 } else {
                     Struct_140b06180_pOut* pOut = (Struct_140b06180_pOut*)*inOut;
-                    intptr_t off = pOut->unk14;
+                    intptr_t off = pOut->off;
                     __m128* pTrans = *(__m128**)&((Struct_140b06180_context*)(*context))->unk88;
                     __m128 q0 = pTrans[1];
                     __m128 v0 = pTrans[0];
@@ -235,7 +235,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                     __m128 rot2 = RotateInvDir(q1, diff);
 
                     __m128 invDt = _mm_set_ss(kFloat_1_copy10 / self->timestep);
-                    *(__m128*)&self->unk50 = _mm_mul_ps(rot2, _mm_shuffle_ps(invDt, invDt, 0x00));
+                    *(__m128*)&self->subV = _mm_mul_ps(rot2, _mm_shuffle_ps(invDt, invDt, 0x00));
 
                     if (self->forceDownwardMomentum != 0) {
                         __m128* upPtr = hkbContext_getWorldUpWS(context);
@@ -250,7 +250,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                         _mm_store_ss((float*)&dotSpill, vpz);
                         __m128 minDot = _mm_min_ss(_mm_set_ss(dotSpill), zero);
                         if (_mm_comilt_ss(minDot, zero)) {
-                            __m128 curV = *(__m128*)&self->unk50;
+                            __m128 curV = *(__m128*)&self->subV;
                             __m128 cp = _mm_mul_ps(curV, up);
                             __m128 cpy = _mm_shuffle_ps(cp, cp, 0x55);
                             cpy = _mm_add_ss(cpy, cp);
@@ -260,8 +260,8 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                             __m128 minVec = _mm_shuffle_ps(minDot, minDot, 0x00);
                             __m128 cpVec = _mm_shuffle_ps(cpz, cpz, 0x00);
                             __m128 subV = _mm_sub_ps(curV, _mm_mul_ps(cpVec, up));
-                            *(__m128*)&self->unk50 = subV;
-                            *(__m128*)&self->unk50 = _mm_add_ps(_mm_mul_ps(minVec, *upPtr), subV);
+                            *(__m128*)&self->subV = subV;
+                            *(__m128*)&self->subV = _mm_add_ps(_mm_mul_ps(minVec, *upPtr), subV);
                         }
                     }
                 }
@@ -269,7 +269,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                 if (self->isTouchingGround == 0 && self->applyGravity != 0) {
                     __m128 dt = _mm_set_ss(self->timestep);
                     dt = _mm_shuffle_ps(dt, dt, 0x00);
-                    *(__m128*)&self->unk50 = _mm_add_ps(_mm_mul_ps(dt, *(__m128*)self->gravity), *(__m128*)&self->unk50);
+                    *(__m128*)&self->subV = _mm_add_ps(_mm_mul_ps(dt, *(__m128*)self->gravity), *(__m128*)&self->subV);
                 }
                 *(uint32_t*)&self->timestep = 0;
             }
@@ -277,7 +277,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
             Struct_140b06180_pOut* pOut = (Struct_140b06180_pOut*)*inOut;
             uint32_t* dst = (uint32_t*)((char*)pOut + pOut->unkD4);
             if (pOut->unkD2 > 0) {
-                dst[0] = self->unk50;
+                dst[0] = self->subV;
                 dst[1] = self->unk54;
                 dst[2] = self->unk58;
                 dst[3] = self->unk5C;
@@ -295,7 +295,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
     if ((uint64_t)curEnd < tlsEnd->unk18) {
         curEnd->unk00 = str_Et;
         uint64_t tsc = __rdtsc();
-        curEnd->unk08 = tsc;
+        curEnd->tsc = tsc;
         tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
     }
 }

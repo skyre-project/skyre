@@ -34,7 +34,7 @@ namespace {
 // Struct_140392ab0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140392ab0_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140392ab0_prev) == 0x18, "Struct_140392ab0_prev layout");
 }
@@ -64,7 +64,7 @@ struct Struct_140392ab0_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_140392ab0_node* unk10;  // 10
+    Struct_140392ab0_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140392ab0_node) == 0x18, "Struct_140392ab0_node layout");
 }
@@ -109,7 +109,7 @@ retry:
                 node->unk08 = *value;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->sentinel);
         freeCount = self->free;
         freeNode = 0;
@@ -138,11 +138,11 @@ retry:
             bucket->unk10 = freeNode;
         } else {
             // Occupant is displaced: move it to the free slot and take its place.
-            for (it = (Struct_140392ab0_it*)prev->unk10; (char*)it != (char*)bucket; it = (Struct_140392ab0_it*)it->unk10)
+            for (it = (Struct_140392ab0_it*)prev->freeNode; (char*)it != (char*)bucket; it = (Struct_140392ab0_it*)it->unk10)
                 prev = (Struct_140392ab0_prev*)it;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
             freeNode->unk10 = bucket->unk10;
-            prev->unk10 = (char*)freeNode;
+            prev->freeNode = (char*)freeNode;
             head = (char*)self->sentinel;
             bucket->unk00 = *key;
             bucket->unk08 = *value;

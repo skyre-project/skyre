@@ -5,7 +5,7 @@ namespace {
 // Struct_1412c3060_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c3060_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* refBlock;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412c3060_a1) == 0x18, "Struct_1412c3060_a1 layout");
 }
@@ -16,7 +16,7 @@ typedef __int64 (*VFnRel)(void*);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1412c3060(Struct_1412c3060_a1* self /* src: GUESS (medium) */, char freeSelf /* src: GUESS (medium) */) {
-    volatile long* refBlock = (volatile long*)self->unk10;
+    volatile long* refBlock = (volatile long*)self->refBlock;
     __int64 result = 0;
     if (refBlock) {
         result = (unsigned int)_InterlockedExchangeAdd(refBlock + 2, 0xFFFFFFFF);

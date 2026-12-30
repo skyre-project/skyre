@@ -8,7 +8,7 @@ namespace {
 // Struct_140e11da0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e11da0_self {
     float unk00;                        // 00
-    unsigned int unk04;                 // 04
+    unsigned int dimension;                 // 04  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -25,7 +25,7 @@ extern "C" long long sub_140e11da0(Struct_140e11da0_self* self /* src: GUESS (me
     float ceiled = crt_ceilf(value);  // src: GUESS (high) ceil of input, per the header comment
     s64 ceilInt = ceiled;  // src: GUESS (medium)
     unsigned dimension = 2u * (unsigned)ceilInt;  // src: GUESS (medium)
-    self->unk04 = dimension;
+    self->dimension = dimension;
     long long result = 1u - (dimension >> 1);
     u64 capacity = (unsigned)(dimension << 8);  // src: GUESS (medium)
     self->unk08 = result;

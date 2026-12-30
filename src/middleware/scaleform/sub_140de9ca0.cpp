@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140de9ca0_tbl) == 0x10, "Struct_140de9ca0_tbl layout
 namespace {
 // Struct_140de9ca0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de9ca0_a2 {
-    unsigned long long unk00;           // 00
+    unsigned long long foundMap;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_140de9ca0_a2) == 0x10, "Struct_140de9ca0_a2 layout");
@@ -71,7 +71,7 @@ extern "C" unsigned long long* sub_140de9ca0(unsigned long long* map /* src: GUE
         foundMap = nullptr;
         unk00 = 0;
     }
-    out->unk00 = (unsigned long long)foundMap;
+    out->foundMap = (unsigned long long)foundMap;
     out->unk08 = unk00;
     return (unsigned long long*)out;
 }

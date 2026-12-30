@@ -5,13 +5,13 @@ namespace {
 // Struct_14152b120_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14152b120_self {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* buffer;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14152b120_self) == 0x48, "Struct_14152b120_self layout");
 }
 
 extern "C" void sub_14152b120(Struct_14152b120_self* self, int idx, const float* val) {
-    float* buf = (float*)self->unk40;
+    float* buf = (float*)self->buffer;
     int base = idx * 4;
     float w = val[3];
     float z = val[2];

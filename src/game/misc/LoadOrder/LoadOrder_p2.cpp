@@ -123,7 +123,7 @@ namespace {
 // Struct_1415f6d60_modData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f6d60_modData {
     unsigned char _pad_0[0xE1];
-    char unkE1;                         // E1
+    char enabled;                         // E1  src: GUESS (low)
     char unkE2;                         // E2
     unsigned char _pad_E3[0x5];
 };
@@ -201,16 +201,16 @@ void LoadOrder::ToggleModEnabled() {
         if (!g_UI_DialogMessage_dtor_pUI_DialogMessage)
             UIMessageManager_CreateDialogMessage(&menuName, internedStr);
     } else {
-        unsigned char newEnabled = (modData->unkE1 == 0);  // src: GUESS (medium)
+        unsigned char newEnabled = (modData->enabled == 0);  // src: GUESS (medium)
         void* setEnabledFn = entry->unk00->unk30;  // src: GUESS (medium)
         if (setEnabledFn == (void*)sub_141600750) {
             // default setter: write the enabled flag directly
-            modData->unkE1 = newEnabled;
+            modData->enabled = newEnabled;
         } else {
             ((void (*)(void*, unsigned char))setEnabledFn)(entry, newEnabled);
         }
         Struct_1415f6d60_modData* refreshedData = entry->unkA0;  // src: GUESS (low)
-        const char* stateKey = (refreshedData->unkE1 == 0) ? str_EnableMod : str_DisableMod;  // src: GUESS (medium)
+        const char* stateKey = (refreshedData->enabled == 0) ? str_EnableMod : str_DisableMod;  // src: GUESS (medium)
         u64* internedState = StringInternMap_GetOrInsert(stateKey);  // src: GUESS (medium)
         UI_bottomBar_SetButtonText(this->unk58, 5u, internedState);
         char* uiObj = ((Struct_1415f6d60_unk58*)this->unk58)->unk70;  // src: GUESS (low)

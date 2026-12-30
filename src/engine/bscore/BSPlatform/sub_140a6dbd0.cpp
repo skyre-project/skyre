@@ -33,9 +33,9 @@ struct Struct_140a6dbd0_self {
     unsigned char _pad_5C[0x4];
     unsigned unk60;  // 60
     unsigned char _pad_64[0x4];
-    void* unk68;                        // 68
-    void* unk70;                        // 70
-    unsigned char unk78;                // 78
+    void* modTime;                        // 68  src: GUESS (low)
+    void* contextPtr;                        // 70  src: GUESS (low)
+    unsigned char flags;                // 78  src: GUESS (low)
     unsigned char _pad_79[0x7];
 };
 static_assert(sizeof(Struct_140a6dbd0_self) == 0x80, "Struct_140a6dbd0_self layout");
@@ -88,9 +88,9 @@ extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium
     BSString_Set_0d710(&self->unk40, name, 0);
     BSTArrayHeapAllocator_ctor(&self->unk50);
     BSTArrayBase_ctor(&self->unk60);
-    self->unk68 = modTime;
-    self->unk70 = contextPtr;
-    self->unk78 = flags;
+    self->modTime = modTime;
+    self->contextPtr = contextPtr;
+    self->flags = flags;
     if (list->unk10) {
         do {
             Opaque_140a6dbd0_elem* elem = (Opaque_140a6dbd0_elem*)list->unk00;  // src: GUESS (medium)

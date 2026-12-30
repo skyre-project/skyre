@@ -10,7 +10,7 @@ struct Struct_140d747d0_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
-    int unk20;                          // 20
+    int maxValue;                          // 20  src: GUESS (low)
     int unk24;                          // 24
     long long unk28;                    // 28
     unsigned char _pad_30[0x20];
@@ -31,7 +31,7 @@ extern "C" void* sub_140d747d0(GSemaphore* self, int maxValue, unsigned char mul
     p->unk18 = GSemaphore_vftable_GAcquireInterface;
     GMutex_ctor(&p->unk28, 1, 0);
     GWaitCondition_ctor(&p->unk50);
-    p->unk20 = maxValue;
+    p->maxValue = maxValue;
     p->unk24 = 0;
     return p;
 }

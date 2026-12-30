@@ -8,7 +8,7 @@ struct Opaque_1406e3f40_ctx;
 namespace {
 // Struct_1406e3f40_pivot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e3f40_pivot {
-    unsigned char unk00;  // 00
+    unsigned char pivotValue;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1406e3f40_pivot) == 0x8, "Struct_1406e3f40_pivot layout");
@@ -36,7 +36,7 @@ extern "C" void sub_1406e3f40(ByteArray* array /* src: GUESS (medium) */, Opaque
             if (start < hi) {
                 while (true) {
                     data = array->data;
-                    uint8_t pivotValue = pivot->unk00;  // src: GUESS (medium)
+                    uint8_t pivotValue = pivot->pivotValue;  // src: GUESS (medium)
                     while (data[j] > pivotValue) {
                         if (i >= --j)
                             goto partitioned;

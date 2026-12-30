@@ -18,7 +18,7 @@ struct Struct_1405276f0_list {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x10];          // 08
-    unsigned int unk18;                 // 18
+    unsigned int elemCount;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1405276f0_list) == 0x20, "Struct_1405276f0_list layout");
@@ -43,7 +43,7 @@ struct ScrapFunctor {
 }  // namespace
 
 extern "C" void sub_1405276f0(Struct_1405276f0_list* list /* src: GUESS (low) */, Struct_1405276f0* target /* src: GUESS (low) */) {
-    uintptr_t elemCount = list->unk18;  // src: GUESS (medium)
+    uintptr_t elemCount = list->elemCount;  // src: GUESS (medium)
     if (!elemCount)
         return;
     char** begin = (char**)(&list->unk08);  // src: GUESS (medium)

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140de9b70_entries) == 0x18, "Struct_140de9b70_entrie
 namespace {
 // Struct_140de9b70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de9b70_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long index;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -66,10 +66,10 @@ extern "C" long long* sub_140de9b70(s64* table /* src: GUESS (medium) */, Struct
         bucket_hash = (keyFirst + 0x5D02F409D62AEE81ULL * keySeventh + 0xD7C3E496A311B1BFULL * keyEighth + 0x9B302C28162C613FULL * keySixth + 0xFC5D1543EC5F01ULL * keyFifth + 0x1003FULL * (keySecond + 0x1003FULL * (keyThird + 0x1003FULL * keyFourth)) - 0x514D9AFBC3E934FBULL) & entries->unk08;
         index = bucket_hash;
         entry = (Struct_140de9b70_entry*)((char*)&entries->unk10 + 0x20 * bucket_hash);
-        if (entry->unk00 != 0xFFFFFFFFFFFFFFFEULL && entry->unk08 == bucket_hash) {
+        if (entry->index != 0xFFFFFFFFFFFFFFFEULL && entry->unk08 == bucket_hash) {
             // walk the collision chain until the stored key matches
             while (entry->unk08 != bucket_hash || entry->unk10 != *(unsigned long long*)key) {
-                index = entry->unk00;
+                index = entry->index;
                 if (index == -1)
                     goto LABEL_8;
                 entry = (Struct_140de9b70_entry*)((char*)&entries->unk10 + 0x20 * (unsigned long long)index);

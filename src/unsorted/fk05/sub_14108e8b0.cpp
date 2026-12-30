@@ -20,7 +20,7 @@ struct Struct_14108e8b0_shapeA;
 namespace {
 // Struct_14108e8b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108e8b0_a2 {
-    Struct_14108e8b0_shapeA* unk00;  // 00
+    Struct_14108e8b0_shapeA* shapeB;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108e8b0_a2) == 0x8, "Struct_14108e8b0_a2 layout");
 }
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_14108e8b0_a2) == 0x8, "Struct_14108e8b0_a2 layout");
 namespace {
 // Struct_14108e8b0_disp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108e8b0_disp {
-    void* unk00;  // 00
+    void* table;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108e8b0_disp) == 0x8, "Struct_14108e8b0_disp layout");
 }
@@ -143,11 +143,11 @@ extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* controller /* src: GUESS (low
         disp = (Struct_14108e8b0_disp*)controller->unk10->unkC8;
     }
 
-    char* tbl = (char*)disp->unk00;
+    char* tbl = (char*)disp->table;
     Struct_14108e8b0_inner* inner = (Struct_14108e8b0_inner*)controller->unk148->unk10;
     char* cdBodyA = inner ? (char*)&inner->unk20 : nullptr;
     Struct_14108e8b0_shapeA* shapeA = (Struct_14108e8b0_shapeA*)*(char**)cdBodyA;
-    Struct_14108e8b0_shapeA* shapeB = query->unk00;
+    Struct_14108e8b0_shapeA* shapeB = query->shapeB;
     if (!shapeB)
         return false;
 

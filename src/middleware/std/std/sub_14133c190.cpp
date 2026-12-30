@@ -25,8 +25,8 @@ namespace {
 // Struct_14133c190_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14133c190_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    unsigned long long unk48;           // 48
+    void* listener;                        // 40  src: GUESS (low)
+    unsigned long long context;           // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14133c190_a1) == 0x50, "Struct_14133c190_a1 layout");
 }
@@ -128,9 +128,9 @@ extern "C" void sub_14133c190(Struct_14133c190_a1* owner /* src: GUESS (low) */,
             ++cur;
         }
     }
-    void* listener = owner->unk40;
+    void* listener = owner->listener;
     if (listener) {
-        int64_t ctx = owner->unk48;
+        int64_t ctx = owner->context;
         int32_t code = errorCode;
         (*(void (**)(void*, int32_t*, int64_t*, char**))(*(char**)listener + 0x10))(
             listener, &code, &ctx, &arr.data);

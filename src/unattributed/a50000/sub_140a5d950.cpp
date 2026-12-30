@@ -19,7 +19,7 @@ struct Struct_140a5d950_self {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140a5d950_self) == 0x20, "Struct_140a5d950_self layout");
@@ -28,17 +28,17 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void* sub_140a5d950(Struct_140a5d950_self* self /* src: GUESS (medium) */, Struct_140a5d950_out* out /* src: GUESS (medium) */, u64* ptr /* src: GUESS (medium) */) {
     Opaque_140a5d950_base* base = (Opaque_140a5d950_base*)self->unk08;  // src: GUESS (medium)
-    int count = self->unk18;  // src: GUESS (medium)
+    int count = self->count;  // src: GUESS (medium)
     long long index = (long long)(*ptr - (unsigned long long)base) >> 3;  // src: GUESS (medium)
     if (count == 1) {
         if (base) {
-            self->unk18 = 0;
+            self->count = 0;
             count = 0;
         }
     } else {
-        BSTArrayBase_MoveItems(&self->unk18, base, index, (int)index + 1, count - (int)index - 1, 8);
-        (self->unk18)--;
-        count = self->unk18;
+        BSTArrayBase_MoveItems(&self->count, base, index, (int)index + 1, count - (int)index - 1, 8);
+        (self->count)--;
+        count = self->count;
     }
     if (count)
         out->unk00 = (char*)self->unk08 + 8 * (unsigned int)index;

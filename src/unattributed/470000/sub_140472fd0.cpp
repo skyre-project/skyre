@@ -11,8 +11,8 @@ namespace {
 // Struct_140472fd0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140472fd0_bucket {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    Struct_140472fd0_bucket* unk10;     // 10
+    void* handler;                        // 08  src: GUESS (low)
+    Struct_140472fd0_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140472fd0_bucket) == 0x18, "Struct_140472fd0_bucket layout");
 }
@@ -30,15 +30,15 @@ extern "C" __int64 sub_140472fd0() {
         // Mask the hash into the bucket range (power-of-two size).
         unsigned long long bucketIndex = (unsigned long long)(mgr->unk0C - 1) & (unsigned long long)hash;  // src: GUESS (high)
         Struct_140472fd0_bucket* bucket = (Struct_140472fd0_bucket*)(buckets + bucketIndex * 24);  // src: GUESS (medium) 24-byte bucket entry
-        if (bucket->unk10) {
+        if (bucket->next) {
             Struct_140472fd0_bucket* cur = bucket;  // src: GUESS (medium) chain node walk
             ret = BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName;
             while (cur->unk00 != BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName) {
-                cur = cur->unk10;
+                cur = cur->next;
                 if ((char*)cur == (char*)mgr->unk18)
                     return ret;  // src: GUESS (low)
             }
-            char* handler = (char*)cur->unk08;  // src: GUESS (low) object from matching node
+            char* handler = (char*)cur->handler;  // src: GUESS (low) object from matching node
             if (handler) {
                 ret = (*(__int64 (**)(void*))(*(char**)handler + 8))(handler);
                 if (ret)

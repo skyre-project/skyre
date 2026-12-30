@@ -63,7 +63,7 @@ namespace {
 struct Struct_1402f69f0_slot {
     Struct_1402f69f0_unk00* unk00;  // 00
     unsigned char _pad_8[0x20];
-    Struct_1402f69f0_tlsCache* unk28;  // 28
+    Struct_1402f69f0_tlsCache* tlsCache;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x4];
     unsigned long unk34;  // 34
 };
@@ -175,9 +175,9 @@ namespace {
 // Struct_1402f6d40_handleMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f6d40_handleMap {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* bucketHeads;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402f6d40_handleMap) == 0x18, "Struct_1402f6d40_handleMap layout");
 }
@@ -313,7 +313,7 @@ long long CheckWithinMultiBoundTask::Finish_1402f69f0() {
     Struct_1402f69f0_slot* slot = (Struct_1402f69f0_slot*)((void**)slotPool->queues)[slotIndex];  // src: GUESS (medium)
     Struct_1402f69f0_node* guardNode;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor((void**)&guardNode, &slot->unk34);
-    Struct_1402f69f0_tlsCache* tlsCache = slot->unk28;  // src: GUESS (medium)
+    Struct_1402f69f0_tlsCache* tlsCache = slot->tlsCache;  // src: GUESS (medium)
     void* threadSlot = TlsGetValue(tlsCache->unk04);  // src: GUESS (medium)
     if (!threadSlot) {
         threadSlot = 0;
@@ -378,9 +378,9 @@ void CheckWithinMultiBoundTask::DoAttachments() {
     SKD_FN(1402f6d40);
     Struct_1402f6d40_handleMap* handleMap = (Struct_1402f6d40_handleMap*)((long long* (*)())SAttach_QAttachMap)();  // src: GUESS (medium) handle map from global accessor
     unsigned int bucketIdx = 0;  // src: GUESS (medium) current bucket scan index
-    unsigned int bucketCount = handleMap->unk08;  // src: GUESS (medium) number of buckets
+    unsigned int bucketCount = handleMap->bucketCount;  // src: GUESS (medium) number of buckets
     if (bucketCount) {
-        MapItem** bucketHeads = (MapItem**)handleMap->unk10;  // src: GUESS (medium) bucket head array
+        MapItem** bucketHeads = (MapItem**)handleMap->bucketHeads;  // src: GUESS (medium) bucket head array
         MapItem* item = nullptr;
         while (true) {
             item = bucketHeads[bucketIdx];

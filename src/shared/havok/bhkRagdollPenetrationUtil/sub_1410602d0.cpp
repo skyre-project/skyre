@@ -14,9 +14,9 @@ namespace {
 // Struct_1410602d0_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410602d0_slots {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long firstRef;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long thirdRef;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410602d0_slots) == 0x20, "Struct_1410602d0_slots layout");
 }
@@ -42,10 +42,10 @@ struct TagScope {
 extern "C" void sub_1410602d0(Struct_1410602d0_slots* slots /* src: GUESS (medium) */) {
     {
         TagScope g(0x36);  // src: GUESS (medium)
-        Opaque_1410602d0_c1* firstRef = (Opaque_1410602d0_c1*)slots->unk08;  // src: GUESS (medium)
+        Opaque_1410602d0_c1* firstRef = (Opaque_1410602d0_c1*)slots->firstRef;  // src: GUESS (medium)
         if (firstRef)
             hkReferencedObject_RemoveReference((RefObj*)firstRef);
-        Opaque_1410602d0_c3* thirdRef = (Opaque_1410602d0_c3*)slots->unk18;  // src: GUESS (medium)
+        Opaque_1410602d0_c3* thirdRef = (Opaque_1410602d0_c3*)slots->thirdRef;  // src: GUESS (medium)
         if (thirdRef)
             hkReferencedObject_RemoveReference((RefObj*)thirdRef);
         void** v = (void**)slots->unk10;  // src: GUESS (medium)

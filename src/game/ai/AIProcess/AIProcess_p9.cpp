@@ -80,7 +80,7 @@ struct Struct_140723b60_proxy {
     void* unk00;  // 00
     unsigned char _pad_8[0x1D8];
     unsigned char unk1E0[0x18];         // 1E0
-    void* unk1F8;                       // 1F8
+    void* world;                       // 1F8  src: GUESS (low)
     unsigned char _pad_200[0x18];
     unsigned int unk218;                // 218
     unsigned int unk21C;                // 21C
@@ -478,7 +478,7 @@ LABEL_34: {
             proxy->unk218 &= ~0x100u;
             proxy->unk244 = 0;
             ((void (*)(char*, float*, long long))(*(const bhkCharacterController_vtbl**)((char*)proxy))->GetPositionImpl)((char*)proxy, dir, 1);  // class: GUESS (confidence: medium) (read, not recorded)
-            Opaque_140723b60_world* world = (Opaque_140723b60_world*)proxy->unk1F8;  // src: GUESS (low)
+            Opaque_140723b60_world* world = (Opaque_140723b60_world*)proxy->world;  // src: GUESS (low)
             proxy->unk240 = dir[2] * 69.991249f;
             unsigned idx = hkpCharacterContext_getState((char*)&proxy->unk1E0);  // src: GUESS (low)
             char* obj = hkpCharacterStateManager_getState((char*)world, idx);  // src: GUESS (low)

@@ -13,7 +13,7 @@ namespace {
 // Struct_140d65b60_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d65b60_v5 {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int matchFontFlags;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d65b60_v5) == 0x20, "Struct_140d65b60_v5 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d65b60_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d65b60_v7 {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* pdefImpl;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d65b60_v7) == 0x50, "Struct_140d65b60_v7 layout");
 }
@@ -41,7 +41,7 @@ extern "C" void sub_140d65b60(GFxSprite* self, GFxFontResource* pfont) {
     if (!(void*)rootNode->pFontManager) return;
 
     Struct_140d65b60_v5* unk18 = (Struct_140d65b60_v5*)pfont->pFont;
-    unsigned matchFontFlags = unk18->unk1C;
+    unsigned matchFontFlags = unk18->matchFontFlags;
     void* fontHandle = 0;
 
     if ((matchFontFlags >> 6) & 1) {
@@ -56,7 +56,7 @@ extern "C" void sub_140d65b60(GFxSprite* self, GFxFontResource* pfont) {
     } else {
         Struct_140d65b60_v7* unk28 = (Struct_140d65b60_v7*)pfont->pBinding;
         void* pdefImpl = 0;
-        if (unk28) pdefImpl = unk28->unk48;
+        if (unk28) pdefImpl = unk28->pdefImpl;
         char* obj = (char*)self->pRoot->pHeap;
         void* handleMemory = ((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x40, 0);
         if (handleMemory)

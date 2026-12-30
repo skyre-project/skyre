@@ -104,7 +104,7 @@ namespace {
 // Struct_1407fcd40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fcd40_entry {
     unsigned char _pad_0[0x8];
-    Struct_1407fcd40_entry* unk08;  // 08
+    Struct_1407fcd40_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fcd40_entry) == 0x10, "Struct_1407fcd40_entry layout");
 }
@@ -724,7 +724,7 @@ namespace {
 struct Struct_1407eaf20_self {
     unsigned char _pad_0[0xA0];
     long long unkA0;                    // A0
-    void* unkA8;                        // A8
+    void* hitNode;                        // A8  src: GUESS (low)
     unsigned char _pad_B0[0x124];
     unsigned int unk1D4;  // 1D4
     unsigned char _pad_1D8[0x8];
@@ -942,7 +942,7 @@ char Projectile::FindBlastNodes(NiAVObject* apRoot /* name src: FO4_PDB */, unsi
     if (entry) {
         // walk the entry's link chain (+0x8) looking for the target
         while ((char*)entry != BSBlastNode_ms_RTTI) {
-            entry = entry->unk08;
+            entry = entry->next;
             if (!entry)
                 goto LABEL_8;
         }
@@ -1746,17 +1746,17 @@ void Projectile::ClearHitList() {
     Struct_1407eaf20_self* self = (Struct_1407eaf20_self*)this;
     self->unk1E0 = 0;
     Struct_1407eaf20_hitNode* hitNode;  // src: GUESS (medium) list node at +0xa8, {value, next}
-    while ((hitNode = (Struct_1407eaf20_hitNode*)self->unkA8, hitNode != 0) || self->unkA0 != 0) {
+    while ((hitNode = (Struct_1407eaf20_hitNode*)self->hitNode, hitNode != 0) || self->unkA0 != 0) {
         Struct_1407f6c40* payload = (Struct_1407f6c40*)self->unkA0;  // src: GUESS (medium) head value at +0xa0
         if (payload != 0) {
             Projectile_ImpactData_dtor(payload);
             ((void (*)(void*, unsigned long long))operator_delete_sized)(payload, 0x50);
-            hitNode = (Struct_1407eaf20_hitNode*)self->unkA8;
+            hitNode = (Struct_1407eaf20_hitNode*)self->hitNode;
         }
         if (hitNode == 0) {
             self->unkA0 = 0;
         } else {
-            *(long long*)&self->unkA8 = hitNode->unk08;
+            *(long long*)&self->hitNode = hitNode->unk08;
             self->unkA0 = hitNode->unk00;
             hitNode->unk08 = 0;
             hitNode->unk00 = 0;

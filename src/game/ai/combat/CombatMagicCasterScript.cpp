@@ -48,7 +48,7 @@ struct Struct_140838340_node {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140838340_node) == 0x18, "Struct_140838340_node layout");
 }
@@ -60,7 +60,7 @@ struct Struct_140838340_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* bucketHead;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_140838340_table) == 0x38, "Struct_140838340_table layout");
@@ -156,17 +156,17 @@ bool CombatMagicCasterScript::CheckShouldEquip(CombatInventoryItemMagicT* apComb
         BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)MagicScriptRestrictionTimerKey);
         Struct_140838340_node* node = 0;  // src: GUESS (medium) (hash bucket node)
         float* thresholds;  // src: GUESS (medium) (pair of floats from table)
-        char* bucketHead = (char*)table->unk28;  // src: GUESS (medium)
+        char* bucketHead = (char*)table->bucketHead;  // src: GUESS (medium)
         bool found = false;  // src: GUESS (high) (lookup hit flag)
         if (bucketHead) {
             node = (Struct_140838340_node*)(bucketHead + 0x18 * (hashKey & (unsigned)(table->unk0C - 1)));
-            while (node->unk10 != nullptr) {
+            while (node->next != nullptr) {
                 if ((char*)node->unk00 == MagicScriptRestrictionTimerKey) {
                     thresholds = (float*)((char*)table->unk30 + node->unk08);
                     found = true;
                     break;
                 }
-                node = (Struct_140838340_node*)node->unk10;
+                node = (Struct_140838340_node*)node->next;
                 if ((char*)node == (char*)table->unk18) break;
             }
         }

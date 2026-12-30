@@ -14,7 +14,7 @@ namespace {
 // Struct_140e7dc40_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e7dc40_p {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* chunks;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e7dc40_p) == 0x20, "Struct_140e7dc40_p layout");
 }
@@ -26,7 +26,7 @@ extern "C" unsigned int sub_140e7dc40(Struct_140e7dc40_a1* self /* src: GUESS (m
     unsigned int i = GFxFontCompactor_GlyphEnd((char*)self, start);  // retail passes the caller's own argument on (it was left to chance; droppedarg_audit.py, 2026-11-11)
     if (start < i) {
         Struct_140e7dc40_p* p = (Struct_140e7dc40_p*)self->unk18;
-        char** chunks = (char**)p->unk18;
+        char** chunks = (char**)p->chunks;
         while (start < i) {
             unsigned int lo = start & 0xFFF;
             unsigned int hi = start++ >> 0xC;

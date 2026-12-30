@@ -30,7 +30,7 @@ namespace {
 // Struct_140b23f30_srcBits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b23f30_srcBits {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int numWords;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -161,7 +161,7 @@ extern "C" void sub_140b23f30(char* dst, void* unused, char* dstBits, Struct_140
         return;
     }
 
-    const long long numWords = srcBits->unk08;
+    const long long numWords = srcBits->numWords;
     int bone = 0;  // ebx
     int base = 0;  // ecx: first bit of the current byte
     for (long long w = 0; w < numWords; ++w) {

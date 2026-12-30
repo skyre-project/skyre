@@ -76,7 +76,7 @@ namespace {
 // Struct_140d1bc20_freeSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1bc20_freeSlot {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long link;                    // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
     long long unk20;  // 20
@@ -132,7 +132,7 @@ extern "C" void sub_140d1bc20(Struct_140d1e7a0* pt, void* ctx, GASBitmapFilterCt
                 0x1003f +
             0xb8908ffcb768f005ULL + *(unsigned char*)&home->unk18;
         if ((h2 & mask) == hash) {
-            freeSlot->unk10 = link;
+            freeSlot->link = link;
             freeSlot->unk18 = home->unk18;
             char* o = (char*)home->unk20;
             long long copy = 0;
@@ -150,7 +150,7 @@ extern "C" void sub_140d1bc20(Struct_140d1e7a0* pt, void* ctx, GASBitmapFilterCt
                 k = nx * 3 + 2;
                 nx = ((unsigned long long*)base)[k];
             }
-            freeSlot->unk10 = link;
+            freeSlot->link = link;
             freeSlot->unk18 = home->unk18;
             char* o = (char*)home->unk20;
             long long copy = 0;

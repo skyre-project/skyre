@@ -9,7 +9,7 @@ struct Struct_140fce480_freed;
 namespace {
 // Struct_140fce480_freed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fce480_freed {
-    Struct_140fce480_freed* unk00;  // 00
+    Struct_140fce480_freed* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -38,7 +38,7 @@ extern "C" __int64 sub_140fce480(Struct_140fce480_listHead* listHead /* src: GUE
     if (node) {
         do {
             Struct_140fce480_freed* freed = node;  // src: GUESS (medium) node being released this iteration
-            node = node->unk00;
+            node = node->next;
             freed->unk10 = 0;  // clear the node's back-pointer before release
             freeResult = ((FreeFn)operator_delete_sized)(freed, 0x18);
         } while (node);

@@ -11,7 +11,7 @@ struct Struct_140cf6f90_e {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int index;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140cf6f90_e) == 0x20, "Struct_140cf6f90_e layout");
@@ -32,16 +32,16 @@ __forceinline unsigned char bit27(unsigned f) {
 extern "C" void sub_140cf6f90(GRefCountCollector_323* pool, Struct_140cf6f90_e* e) {
     unsigned f = e->unk10;
     if (hiBit(f) && !(bit27(f) & 1)) {
-        unsigned idx = e->unk18;
+        unsigned idx = e->index;
         if ((unsigned long long)(idx + 1) != pool->unk10) {
             unsigned long long** pages = (unsigned long long**)pool->unk28;
             pages[idx >> 10][idx & 0x3ff] = pool->unk30 * 2 | 1;
-            pool->unk30 = e->unk18;
+            pool->unk30 = e->index;
         } else {
             GArrayPagedBase_GRefCountBaseGC_323_Resize(&pool->unk10, idx);
         }
         f = e->unk10 & 0x7fffffffu;
         e->unk10 = f;
-        if (!(bit27(f) & 1)) e->unk18 = 0xffffffffu;
+        if (!(bit27(f) & 1)) e->index = 0xffffffffu;
     }
 }

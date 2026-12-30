@@ -41,7 +41,7 @@ namespace {
 struct Struct_1411f3850_node {
     unsigned long long unk00;           // 00
     Struct_1411f3850_entry* unk08;      // 08
-    Struct_1411f3850_node* unk10;       // 10
+    Struct_1411f3850_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3850_node) == 0x18, "Struct_1411f3850_node layout");
 }
@@ -54,7 +54,7 @@ struct Struct_1411f3850_table {
     unsigned char _pad_10A8[0x8];
     void* unk10B0;  // 10B0
     unsigned char _pad_10B8[0x8];
-    void* unk10C0;  // 10C0
+    void* buckets;  // 10C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f3850_table) == 0x10C8, "Struct_1411f3850_table layout");
 }
@@ -82,10 +82,10 @@ extern "C" bool sub_1411f3850(s64* ownerPtr /* src: GUESS (low) */, u64* keyPtr 
     unsigned long long key = *keyPtr;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, key);
-    char* buckets = (char*)table->unk10C0;  // src: GUESS (medium)
+    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (buckets) {
         Struct_1411f3850_node* node = (Struct_1411f3850_node*)(buckets + 0x18ull * (hash & (unsigned)(table->unk10A4 - 1)));  // src: GUESS (medium)
-        for (bool atEnd = node->unk10 == nullptr; !atEnd; atEnd = (char*)node == (char*)table->unk10B0) {  // src: GUESS (low)
+        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->unk10B0) {  // src: GUESS (low)
             if (node->unk00 == key) {
                 Struct_1411f3850_entry* entry = node->unk08;  // src: GUESS (medium)
                 if (entry) {
@@ -96,7 +96,7 @@ extern "C" bool sub_1411f3850(s64* ownerPtr /* src: GUESS (low) */, u64* keyPtr 
                 ((Struct_1411f3850_p*)g.p)->unk89 = 1;
                 break;
             }
-            node = node->unk10;
+            node = node->next;
         }
     }
     if (lockAddr)

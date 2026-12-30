@@ -17,7 +17,7 @@ namespace {
 // Struct_141220250_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141220250_home {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141220250_home) == 0x18, "Struct_141220250_home layout");
 }
@@ -41,7 +41,7 @@ struct Struct_141220250_freeNode {
     char unk00;  // 00
     unsigned char _pad_1[0x7];
     unsigned long long unk08;           // 08
-    Struct_141220250_freeNode* unk10;   // 10
+    Struct_141220250_freeNode* next;   // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141220250_freeNode) == 0x18, "Struct_141220250_freeNode layout");
 }
@@ -56,7 +56,7 @@ struct Opaque_141220250_value;
 namespace {
 // Struct_141220250_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141220250_bucket {
-    char unk00;  // 00
+    char keyByte;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     Struct_141220250_bucket* unk10;     // 10
@@ -108,7 +108,7 @@ reload:
                 BSFixedString_assign_b11e0((char**)&node->unk08, (char**)value);
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->unk10);
         count = self->unk08;
         freeNode = 0;
@@ -136,22 +136,22 @@ reload:
             next = (char*)bucket->unk10;
             freeNode->unk00 = *key;
             BSFixedString_ctor_b1040((void**)&freeNode->unk08, (void* const*)value);
-            *(char**)&freeNode->unk10 = next;
+            *(char**)&freeNode->next = next;
             *(char**)&bucket->unk10 = (char*)freeNode;
         } else {
-            for (it = (Struct_141220250_it*)home->unk10; (char*)it != (char*)bucket; it = (Struct_141220250_it*)it->unk10)
+            for (it = (Struct_141220250_it*)home->freeNode; (char*)it != (char*)bucket; it = (Struct_141220250_it*)it->unk10)
                 home = (Struct_141220250_home*)it;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-            *(unsigned long long*)&freeNode->unk10 = (unsigned long long)bucket->unk10;
-            home->unk10 = (char*)freeNode;
+            *(unsigned long long*)&freeNode->next = (unsigned long long)bucket->unk10;
+            home->freeNode = (char*)freeNode;
             head = (char*)self->unk10;
-            bucket->unk00 = *key;
+            bucket->keyByte = *key;
             BSFixedString_ctor_b1040((void**)&bucket->unk08, (void* const*)value);
             *(char**)&bucket->unk10 = head;
         }
     } else {
         head = (char*)self->unk10;
-        bucket->unk00 = keyByte;
+        bucket->keyByte = keyByte;
         BSFixedString_ctor_b1040((void**)&bucket->unk08, (void* const*)value);
         *(char**)&bucket->unk10 = head;
         --*(int*)&self->unk08;

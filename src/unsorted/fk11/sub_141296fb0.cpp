@@ -17,7 +17,7 @@ namespace {
 // Struct_141296fb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141296fb0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* fnObj;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141296fb0_a2) == 0x40, "Struct_141296fb0_a2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_141296fb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141296fb0_a1 {
     unsigned char _pad_0[0x98];
-    void* unk98;                        // 98
+    void* noteId;                        // 98  src: GUESS (low)
     unsigned short unkA0;               // A0
     unsigned char _pad_A2[0x6];
 };
@@ -326,8 +326,8 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* mod /* src: GUESS (low) *
             cb.vtbl = vtbl_141ad4858;
 
             const char* noteId = str_Empty_19;
-            if (mod->unk98) {
-                noteId = (const char*)mod->unk98;
+            if (mod->noteId) {
+                noteId = (const char*)mod->noteId;
             }
             void** clientPtr = sub_1412b71c0();
             char* modId = BSPlatform_ContentId_GetText((char*)mod);
@@ -373,11 +373,11 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* mod /* src: GUESS (low) *
         FreeBlockAndNull((void**)&str.data);
     }
 
-    void* fnObj = request->unk38;
+    void* fnObj = request->fnObj;
     if (fnObj) {
         bool notSelf = (uint64_t)fnObj != (uint64_t)request;
         (*(void (**)(void*, bool))(*(char**)fnObj + 0x20))(fnObj, notSelf);
-        request->unk38 = nullptr;
+        request->fnObj = nullptr;
     }
     return result;
 }

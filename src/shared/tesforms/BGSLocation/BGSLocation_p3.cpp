@@ -76,7 +76,7 @@ namespace {
 struct Struct_140299ca0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_140299ca0_node* unk08;  // 08
+    Struct_140299ca0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140299ca0_node) == 0x10, "Struct_140299ca0_node layout");
 }
@@ -91,7 +91,7 @@ struct Struct_140299ca0_map {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* table;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140299ca0_map) == 0x30, "Struct_140299ca0_map layout");
 }
@@ -261,16 +261,16 @@ bool BGSLocation::LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name
                             if (map) {
                                 unsigned h;  // src: GUESS (low)
                                 BSCRC32_CRC_4Bytes(&h, rec[0]);
-                                char* tbl = (char*)map->unk28;  // src: GUESS (low)
+                                char* tbl = (char*)map->table;  // src: GUESS (low)
                                 if (tbl) {
                                     Struct_140299ca0_node* node = &((Struct_140299ca0_node*)tbl)[(h & (map->unk0C - 1))];  // src: GUESS (low)
-                                    if (node->unk08) {
+                                    if (node->next) {
                                         for (;;) {
                                             if (node->unk00 == rec[0]) {
                                                 present = true;
                                                 break;
                                             }
-                                            node = node->unk08;
+                                            node = node->next;
                                             if ((char*)node == (char*)map->unk18)
                                                 break;
                                         }

@@ -18,7 +18,7 @@ struct Struct_140321950_form {
     unsigned char _pad_0[0x1A];
     signed char unk1A;  // 1A
     unsigned char _pad_1B[0x6D];
-    unsigned char unk88[0x8];  // 88
+    unsigned char refArr[0x8];  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140321950_form) == 0x90, "Struct_140321950_form layout");
 }
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_1403212d0_data_el) == 0x10, "Struct_1403212d0_data_e
 namespace {
 // Struct_140321200_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140321200_arr {
-    void* unk00;  // 00
+    void* refs;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -192,8 +192,8 @@ namespace {
 // Struct_140321560_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140321560_obj {
     unsigned char _pad_0[0x120];
-    void* unk120;                       // 120
-    void* unk128;                       // 128
+    void* subRefB;                       // 120  src: GUESS (low)
+    void* subRefA;                       // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140321560_obj) == 0x130, "Struct_140321560_obj layout");
 }
@@ -272,7 +272,7 @@ void BGSMaterialObject::ClearData() {
     *tag = 0x65;
     BSTArray_Clear(&this->fileData, true);
     Struct_140321200_arr* arr = (Struct_140321200_arr*)&this->properties;  // src: GUESS (medium) pointer array field
-    volatile long** refs = (volatile long**)arr->unk00;  // src: GUESS (medium) array of refcounted pointers
+    volatile long** refs = (volatile long**)arr->refs;  // src: GUESS (medium) array of refcounted pointers
     if (refs) {
         unsigned n = arr->unk10;  // src: GUESS (medium) element count
         if (n) {
@@ -426,7 +426,7 @@ void BGSMaterialObject::ReleaseAllProperties() {
         if (formIt == formEnd) break;
         Struct_140321950_form* form = (Struct_140321950_form*)*formIt;  // src: GUESS (medium)
         if (form != 0 && form->unk1A == 0x7e) {
-            Arr* refArr = (Arr*)form->unk88;  // src: GUESS (medium)
+            Arr* refArr = (Arr*)form->refArr;  // src: GUESS (medium)
             RC** refs = refArr->data;  // src: GUESS (medium)
             if (refs != 0) {
                 unsigned refCount = refArr->pad[0];  // src: GUESS (medium)
@@ -476,7 +476,7 @@ void BGSMaterialObject::UpdatePropertiesFromModel() {
         if (child) {
             Struct_140321560_obj* obj = (Struct_140321560_obj*)(*(char* (**)(void*))(*(char**)child + 0x38))(child);  // src: GUESS (low) sub-object source
             if (obj) {
-                RefObj_140321560* subRefA = (RefObj_140321560*)obj->unk128;  // src: GUESS (low) first sub-object ref
+                RefObj_140321560* subRefA = (RefObj_140321560*)obj->subRefA;  // src: GUESS (low) first sub-object ref
                 if (subRefA) {
                     PtrArray* arr = (PtrArray*)&self->unk88;  // src: GUESS (medium) sub-object array at +0x88
                     AllocFunctor fn(arr);  // src: GUESS (low) allocator functor for the array growth
@@ -487,7 +487,7 @@ void BGSMaterialObject::UpdatePropertiesFromModel() {
                             _InterlockedIncrement(&subRefA->refCount);
                     }
                 }
-                RefObj_140321560* subRefB = (RefObj_140321560*)obj->unk120;  // src: GUESS (low) second sub-object ref
+                RefObj_140321560* subRefB = (RefObj_140321560*)obj->subRefB;  // src: GUESS (low) second sub-object ref
                 if (subRefB) {
                     PtrArray* arr = (PtrArray*)&self->unk88;  // src: GUESS (medium) sub-object array at +0x88
                     AllocFunctor fn(arr);  // src: GUESS (low) allocator functor for the array growth

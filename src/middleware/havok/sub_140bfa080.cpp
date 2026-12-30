@@ -17,7 +17,7 @@ struct Struct_140bfa080_self {
     unsigned char _pad_0[0x10];
     void* threadIdsSharingCaches;                        // 10
     int unk18;                          // 18
-    int unk1C;                          // 1C
+    int capacityAndFlags;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bfa080_self) == 0x20, "Struct_140bfa080_self layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140bfa080(Struct_140bfa080_self* cacheSet /* src: GUESS (med
             --idx;
         } while (idx >= 0);
     }
-    int capacityAndFlags = self->unk1C;
+    int capacityAndFlags = self->capacityAndFlags;
     self->unk18 = 0;
     if (capacityAndFlags >= 0) {
         void** vt = *(void***)hkContainerHeapAllocator_s_alloc;
@@ -56,5 +56,5 @@ extern "C" void sub_140bfa080(Struct_140bfa080_self* cacheSet /* src: GUESS (med
             (capacityAndFlags & 0x3fffffff) << 4);
     }
     self->threadIdsSharingCaches = 0;
-    self->unk1C = 0x80000000;
+    self->capacityAndFlags = 0x80000000;
 }

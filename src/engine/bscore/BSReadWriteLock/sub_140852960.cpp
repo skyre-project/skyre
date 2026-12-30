@@ -13,7 +13,7 @@ namespace {
 struct Struct_140852960_self {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    char* unk20;                        // 20
+    char* hashMap;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140852960_self) == 0x28, "Struct_140852960_self layout");
 }
@@ -24,7 +24,7 @@ struct Struct_140852960_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140852960_entry) == 0x18, "Struct_140852960_entry layout");
 }
@@ -53,21 +53,21 @@ extern "C" void sub_140852960(Struct_140852960_self* self, int* bitIndex, TESObj
         BSPointerHandleManager_GetHandle(&id, ref);
     else
         id = BSUntypedPointerHandle_16_10_hNull;
-    Struct_140851a00* hashMap = (Struct_140851a00*)self->unk20;  // src: GUESS (medium)
+    Struct_140851a00* hashMap = (Struct_140851a00*)self->hashMap;  // src: GUESS (medium)
     unsigned int hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, id);
     bool found = false;  // src: GUESS (medium)
     unsigned long long val = 0;  // src: GUESS (medium)
     if (hashMap->unk28 != nullptr) {
         Struct_140852960_entry* entry = &((Struct_140852960_entry*)hashMap->unk28)[(unsigned long long)((hashMap->unk0C - 1u) & hash)];  // src: GUESS (medium)
-        bool atEnd = entry->unk10 == nullptr;  // src: GUESS (medium)
+        bool atEnd = entry->next == nullptr;  // src: GUESS (medium)
         while (val = 0, !atEnd) {
             if (entry->unk00 == id) {
                 val = entry->unk08;
                 found = true;
                 break;
             }
-            entry = (Struct_140852960_entry*)entry->unk10;
+            entry = (Struct_140852960_entry*)entry->next;
             atEnd = (char*)entry == (char*)hashMap->unk18;
         }
     }
@@ -77,6 +77,6 @@ extern "C" void sub_140852960(Struct_140852960_self* self, int* bitIndex, TESObj
     unsigned long long bit = 1ull << ((unsigned char)*bitIndex & 0x3f);  // src: GUESS (medium)
     if ((mask & bit) == 0) {
         unsigned long long nm = bit | mask;  // src: GUESS (medium)
-        BSTScatterTable_int_T_insert_or_assign((char*)&((Struct_140851a00*)self->unk20)->unk08[0], &id, &nm, &hash);
+        BSTScatterTable_int_T_insert_or_assign((char*)&((Struct_140851a00*)self->hashMap)->unk08[0], &id, &nm, &hash);
     }
 }

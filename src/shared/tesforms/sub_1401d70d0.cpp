@@ -7,8 +7,8 @@
 namespace {
 // Struct_1401d70d0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d70d0_node {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long next;                    // 00  src: GUESS (medium)
+    int nodeKey;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_1401d70d0_node) == 0x10, "Struct_1401d70d0_node layout");
@@ -38,10 +38,10 @@ extern "C" void sub_1401d70d0(Struct_1401d70d0_self* self, int* key /* src: GUES
             *(int*)&self->unk18 = (int)self->unk18 + 1;  // element count
             return;
         }
-        int nodeKey = node->unk08;  // src: GUESS (medium)
+        int nodeKey = node->nodeKey;  // src: GUESS (medium)
         int probeKey = *key;  // src: GUESS (medium)
         if (((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)self)->IsKeysEqual)(self, &probeKey, &nodeKey) != 0) break;  // class: GUESS (confidence: medium) (read, not recorded)
-        node = (Struct_1401d70d0_node*)node->unk00;
+        node = (Struct_1401d70d0_node*)node->next;
     }
     node->unk0C = val;  // update value of matching node
 }

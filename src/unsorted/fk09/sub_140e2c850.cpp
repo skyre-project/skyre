@@ -13,7 +13,7 @@ namespace {
 // Struct_140e2c850_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2c850_p {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long capacity;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2c850_p) == 0x10, "Struct_140e2c850_p layout");
 }
@@ -34,7 +34,7 @@ extern "C" void sub_140e2c850(Struct_140e2c850_self* self, Opaque_140e2c850_a2* 
         BSScatterTable_Resize_2e1c0(self, a2, 8);
         return;
     }
-    size_t cap = p->unk08;
+    size_t cap = p->capacity;
     if (p->unk00 * 5 > cap * 4 + 4) {
         BSScatterTable_Resize_2e1c0(self, a2, cap * 2 + 2);
     }

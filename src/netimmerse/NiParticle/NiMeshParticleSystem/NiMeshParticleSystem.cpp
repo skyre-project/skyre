@@ -48,7 +48,7 @@ namespace {
 // Struct_140f9e620_listener: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9e620_listener {
     unsigned char _pad_0[0x8];
-    Struct_140f9e620_listener* unk08;  // 08
+    Struct_140f9e620_listener* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9e620_listener) == 0x10, "Struct_140f9e620_listener layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140f9e820_particleData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f9e820_particleData {
     unsigned char _pad_0[0xA8];
-    void* unkA8;  // A8
+    void* subObject;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f9e820_particleData) == 0xB0, "Struct_140f9e820_particleData layout");
 }
@@ -88,10 +88,10 @@ namespace {
 // Struct_140f9e970_srcData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f9e970_srcData {
     unsigned char _pad_0[0xE4];
-    unsigned int unkE4;                 // E4
+    unsigned int centerXBits;                 // E4  src: GUESS (low)
     unsigned int unkE8;                 // E8
-    unsigned int unkEC;                 // EC
-    float unkF0;                        // F0
+    unsigned int centerZBits;                 // EC  src: GUESS (low)
+    float radius;                        // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_140f9e970_srcData) == 0xF8, "Struct_140f9e970_srcData layout");
@@ -212,7 +212,7 @@ unsigned int NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData* data /* src:
             Struct_140f9e620_listener* listener = (Struct_140f9e620_listener*)((void* (*)(void*))(*(const NiTimeController_vtbl**)controller)->GetRTTI)(controller);  // src: GUESS (low) listener chain head
             if (listener) {
                 while (listener != (void*)NiPSysUpdateCtlr_ms_RTTI) {
-                    listener = listener->unk08;
+                    listener = listener->next;
                     if (!listener)
                         goto LABEL_14;
                 }
@@ -272,9 +272,9 @@ void* NiMeshParticleSystem::SetSelectiveUpdateFlags(char* selectiveUpdate /* src
     NiParticleSystem_SetSelectiveUpdateFlags(this, selectiveUpdate, true, rigid);
     // The object at particleData+0xa8 has no header here, so it stays as raw char* arithmetic.
     Struct_140f9e820_particleData* particleData = (Struct_140f9e820_particleData*)this->particleData;
-    (*(void (**)(void*, char*, bool, char*))(*(char**)(particleData->unkA8) + 0x158))(particleData->unkA8, selectiveUpdate, true, rigid);
+    (*(void (**)(void*, char*, bool, char*))(*(char**)(particleData->subObject) + 0x158))(particleData->subObject, selectiveUpdate, true, rigid);
     *rigid = 0;
-    Struct_140f9e820_subObject* subObject = (Struct_140f9e820_subObject*)particleData->unkA8;  // src: GUESS (medium)
+    Struct_140f9e820_subObject* subObject = (Struct_140f9e820_subObject*)particleData->subObject;  // src: GUESS (medium)
     subObject->unkF4 &= ~0x10u;
     return subObject;  // src: GUESS (low)
 }
@@ -295,20 +295,20 @@ long long NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData /* name src
     SKD_FN(140f9e8d0);
     NiParticleSystem_UpdateWorldData();
     Struct_140f9e820_particleData* particleBlock = (Struct_140f9e820_particleData*)this->particleData;  // src: GUESS (medium) (particleData field, raw block for +0xa8 access)
-    Struct_140f9e8d0_subObj* subObj = (Struct_140f9e8d0_subObj*)particleBlock->unkA8;  // src: GUESS (low) (sub-object at +0xa8, shape only)
+    Struct_140f9e8d0_subObj* subObj = (Struct_140f9e8d0_subObj*)particleBlock->subObject;  // src: GUESS (low) (sub-object at +0xa8, shape only)
     // Copy the world transform (rotation rows and translation) into the sub-object.
     _mm_storeu_ps((float*)&subObj->unk48, _mm_loadu_ps((float*)((char*)this + 0x7c)));
     _mm_storeu_ps((float*)&subObj->unk58, _mm_loadu_ps((float*)((char*)this + 0x8c)));
     subObj->unk68 = *(unsigned*)((char*)this + 0x9c);
-    Struct_140f9e8d0_target* target = (Struct_140f9e8d0_target*)particleBlock->unkA8;  // src: GUESS (low) (same sub-object reloaded)
+    Struct_140f9e8d0_target* target = (Struct_140f9e8d0_target*)particleBlock->subObject;  // src: GUESS (low) (same sub-object reloaded)
     target->unk6C = *(unsigned*)((char*)this + 0xa0);
     target->unk70 = *(unsigned*)((char*)this + 0xa4);
     target->unk74 = *(unsigned*)((char*)this + 0xa8);
     __m128 absMask = _mm_load_ps((const float*)kMask_AllA);  // src: GUESS (medium) (and-mask over scalar, abs-like)
     _mm_store_ss(&target->unk78, _mm_and_ps(_mm_load_ss((const float*)((char*)this + 0xac)), absMask));
-    Opaque_140f9e8d0_obj* obj = (Opaque_140f9e8d0_obj*)*(char**)(particleBlock->unkA8);  // src: GUESS (low) (kept: load is part of codegen)
-    obj = (Opaque_140f9e8d0_obj*)*(char**)particleBlock->unkA8;
-    return (*(long long (**)(void*, long long))(*(char**)(particleBlock->unkA8) + 0x180))(particleBlock->unkA8, (long long)apData);
+    Opaque_140f9e8d0_obj* obj = (Opaque_140f9e8d0_obj*)*(char**)(particleBlock->subObject);  // src: GUESS (low) (kept: load is part of codegen)
+    obj = (Opaque_140f9e8d0_obj*)*(char**)particleBlock->subObject;
+    return (*(long long (**)(void*, long long))(*(char**)(particleBlock->subObject) + 0x180))(particleBlock->subObject, (long long)apData);
 }
 
 // sub_140f9e970  name: NiMeshParticleSystem::UpdateWorldBound  // src: COMMONLIB (vtable slot 0x2f: void UpdateWorldBound() override)
@@ -317,11 +317,11 @@ unsigned int NiMeshParticleSystem::UpdateWorldBound() {
     ((BSGeometry*)this)->UpdateWorldBound_140efc810();
     // particle data's +0xA8 field holds the bound source used for this system's world bound
     Struct_140f9e970_srcData* srcData = ((Struct_140f9e970_particleData*)this->particleData)->unkA8;  // src: GUESS (low)
-    unsigned int centerXBits = srcData->unkE4;  // src: GUESS (low)
-    float radius = srcData->unkF0;  // src: GUESS (medium)
+    unsigned int centerXBits = srcData->centerXBits;  // src: GUESS (low)
+    float radius = srcData->radius;  // src: GUESS (medium)
     *(unsigned int*)&this->worldBound.center.x = centerXBits;
     *(unsigned int*)&this->worldBound.center.y = srcData->unkE8;
-    unsigned int centerZBits = srcData->unkEC;  // src: GUESS (low)
+    unsigned int centerZBits = srcData->centerZBits;  // src: GUESS (low)
     *(unsigned int*)&this->worldBound.center.z = centerZBits;
     this->worldBound.radius = radius;
     return centerZBits;  // src: GUESS (low)

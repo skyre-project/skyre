@@ -11,7 +11,7 @@ namespace {
 // Struct_1409bc0c0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409bc0c0_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int itemCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char* unk10;  // 10
     unsigned char _pad_18[0x10];
@@ -108,7 +108,7 @@ unsigned SkyrimScript__ObjectBindPolicy::ClearAllCallbacks() {
     if ((char*)entry != lastEntry) {
         do {
             char* entryKey = *(char**)entry;  // src: GUESS (medium)
-            unsigned itemCount = entry->unk08;  // src: GUESS (medium)
+            unsigned itemCount = entry->itemCount;  // src: GUESS (medium)
             char* itemData = (itemCount <= 1) ? (char*)&entry->unk10 : entry->unk10;  // src: GUESS (medium)
             unsigned idx = 0;  // src: GUESS (medium)
             if (itemCount) {
@@ -117,7 +117,7 @@ unsigned SkyrimScript__ObjectBindPolicy::ClearAllCallbacks() {
                     if (item->unk00 && (item->unk08 || item->unk10))
                         ((void (*)(char*, char*, void*, void*))(*(SkyrimScript__ObjectBindPolicy_vtbl**)(this))->Unk_09)((char*)this, entryKey, item, &item->unk08);
                     ++idx;
-                } while (idx < entry->unk08);
+                } while (idx < entry->itemCount);
             }
             do
                 ++entry;

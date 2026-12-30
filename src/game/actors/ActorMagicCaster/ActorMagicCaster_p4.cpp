@@ -124,7 +124,7 @@ namespace {
 // Struct_1405c0ea0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c0ea0_node {
     unsigned char _pad_0[0x8];
-    Struct_1405c0ea0_node* unk08;  // 08
+    Struct_1405c0ea0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c0ea0_node) == 0x10, "Struct_1405c0ea0_node layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_1405c19f0_innerObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c19f0_innerObj {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* innerChild;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c19f0_innerObj) == 0x38, "Struct_1405c19f0_innerObj layout");
 }
@@ -343,7 +343,7 @@ void ActorMagicCaster::DetachEnchantmentVisuals() {
                         if (node) {
                             // walk the list until the sentinel; a null link means no match
                             while (node != (void*)ReferenceEffect_ms_RTTI) {
-                                node = node->unk08;
+                                node = node->next;
                                 if (!node)
                                     goto LABEL_11;
                             }
@@ -391,7 +391,7 @@ long long ActorMagicCaster::DetachLight() {
         releaseResult = (long long)*lightSlot;
         Struct_1405c19f0_innerObj* innerObj = (Struct_1405c19f0_innerObj*)*(char**)((char*)*lightSlot + 0x48);  // src: GUESS (low) sub-object at +0x48
         if (innerObj) {
-            char* innerChild = (char*)innerObj->unk30;  // src: GUESS (low) child at +0x30
+            char* innerChild = (char*)innerObj->innerChild;  // src: GUESS (low) child at +0x30
             if (innerChild)
                 releaseResult = (*(long long (**)(void*, void*))(*(char**)innerChild + 0x1c0))(innerChild, innerObj);
         }

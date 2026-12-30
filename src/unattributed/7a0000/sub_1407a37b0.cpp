@@ -26,7 +26,7 @@ namespace {
 // Struct_1407a37b0_prevFree: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a37b0_prevFree {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long resultVal;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407a37b0_prevFree) == 0x18, "Struct_1407a37b0_prevFree layout");
 }
@@ -103,9 +103,9 @@ extern "C" unsigned long long sub_1407a37b0(Struct_1407a3560* self /* src: GUESS
                         if ((unsigned long long*)dstEntry == chainHead) {
                             if (prevFree) {
                                 *(Slot16*)prevFree = *(Slot16*)oldBuckets;
-                                prevFree->unk10 = oldBuckets[2];
+                                prevFree->resultVal = oldBuckets[2];
                                 resultVal = dstEntry->unk10;
-                                prevFree->unk10 = resultVal;
+                                prevFree->resultVal = resultVal;
                                 dstEntry->unk10 = (unsigned long long)prevFree;
                             } else {
                                 *_errno() = 0x16;
@@ -120,7 +120,7 @@ extern "C" unsigned long long sub_1407a37b0(Struct_1407a3560* self /* src: GUESS
                                 chainHead = walk;
                             if (prevFree) {
                                 *(Slot16*)prevFree = *(Slot16*)dstEntry;
-                                prevFree->unk10 = dstEntry->unk10;
+                                prevFree->resultVal = dstEntry->unk10;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();

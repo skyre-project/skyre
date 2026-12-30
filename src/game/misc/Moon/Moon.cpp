@@ -56,7 +56,7 @@ namespace {
 // Struct_14040d930_prop: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040d930_prop {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* texture;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040d930_prop) == 0xA0, "Struct_14040d930_prop layout");
 }
@@ -527,10 +527,10 @@ unsigned int Moon::Update_14040e0f0(Sky* sky /* src: GUESS (high) */) {
         BSShaderManager_GetTexture(pickSource((char*)this), 1, (void**)&texture, 0);
         Struct_14040e0f0_newTexture* newTexture = (Struct_14040e0f0_newTexture*)texture;  // src: GUESS (medium)
         if (newTexture) {
-            char* oldTexture = shaderProp->unk98;  // src: GUESS (medium)
+            char* oldTexture = shaderProp->texture;  // src: GUESS (medium)
             if (oldTexture != (char*)newTexture) {
                 _InterlockedIncrement((volatile long*)&newTexture->unk08);
-                shaderProp->unk98 = (char*)newTexture;
+                shaderProp->texture = (char*)newTexture;
                 if (oldTexture)
                     relObj_14040e0f0(oldTexture);
             }

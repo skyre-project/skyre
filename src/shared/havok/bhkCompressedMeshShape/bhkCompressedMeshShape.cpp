@@ -79,7 +79,7 @@ struct Struct_1410a9e80_shape {
     unsigned char _pad_A[0x16];
     void* unk20;  // 20
     unsigned char _pad_28[0x108];
-    void* unk130;  // 130
+    void* ref;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a9e80_shape) == 0x138, "Struct_1410a9e80_shape layout");
 }
@@ -148,7 +148,7 @@ namespace {
 struct Struct_1410a9d30_block {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* ref;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     unsigned char _pad_18[0x8];
@@ -446,7 +446,7 @@ long long bhkCompressedMeshShape::CreateCinfo(bool* wasNull /* src: GUESS (high)
         Struct_1410a9d30_block* block = (Struct_1410a9d30_block*)heap->Allocate(0x30, 0x10);  // src: GUESS (medium)
         if (block) {
             block->unk00 = 0;
-            block->unk08 = 0;
+            block->ref = 0;
             block->unk10 = 0;
             _mm_storeu_si128((__m128i*)&block->unk20, _mm_loadu_si128((__m128i*)kVec4_1));
         } else {
@@ -456,12 +456,12 @@ long long bhkCompressedMeshShape::CreateCinfo(bool* wasNull /* src: GUESS (high)
         if (owner->referencedObject) {
             bhkShape_GetCinfo((u64*)owner, block);
             Struct_1410a9d30_source* source = (Struct_1410a9d30_source*)owner->referencedObject;  // src: GUESS (low)
-            NiRefObject* oldRef = (NiRefObject*)block->unk08;  // src: GUESS (low)
+            NiRefObject* oldRef = (NiRefObject*)block->ref;  // src: GUESS (low)
             volatile long* newRef = (volatile long*)owner->data;  // src: GUESS (low)
             if ((volatile long*)oldRef != newRef) {
                 if (newRef)
                     _InterlockedIncrement(newRef + 2);
-                *(volatile long**)&block->unk08 = newRef;
+                *(volatile long**)&block->ref = newRef;
                 if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                     oldRef->DeleteThis();
             }
@@ -489,12 +489,12 @@ void bhkCompressedMeshShape::Init_1410a9e80(char* input /* src: GUESS (low) */) 
     shape->unk20 = vtbl_141a8ba50;
 
     RefObj* ref = (RefObj*)((Struct_1410a9e80_input*)input)->unk08;  // src: GUESS (low) input+0x08 object ref
-    shape->unk130 = ref;
+    shape->ref = ref;
     ref = (RefObj*)((Struct_1410a9e80_input*)input)->unk08;
     if (ref) {
         _InterlockedIncrement(&ref->refCount);
     }
-    shape->unk130 = ref;
+    shape->ref = ref;
 
     sub_1410e5f90(shape, (char*)&((Struct_1410a9e80_input*)input)->unk20[0]);
 

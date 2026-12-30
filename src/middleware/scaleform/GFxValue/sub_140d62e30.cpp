@@ -37,7 +37,7 @@ namespace {
 // Struct_140d62e30_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d62e30_v2 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int frameCount;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned char unk28;  // 28
     unsigned char _pad_29[0x7];
@@ -55,7 +55,7 @@ extern "C" long long sub_140d62e30(Struct_140d62e30_a1* sprite /* src: GUESS (me
         char* o = (char*)sprite->pDef;
         frameCount = (*(unsigned int (**)(void*))(*(char**)o + 0x50))(o);
     } else {
-        frameCount = rootNode->unk20;
+        frameCount = rootNode->frameCount;
     }
     char* o2 = (char*)sprite->pDef;
     unsigned int result = (*(unsigned int (**)(void*))(*(char**)o2 + 0x50))(o2);

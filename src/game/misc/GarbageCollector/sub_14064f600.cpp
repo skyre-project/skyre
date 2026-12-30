@@ -14,7 +14,7 @@ namespace {
 struct Struct_14064f600_self {
     unsigned char _pad_0[0x50];
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    int unk60;                          // 60
+    int size;                          // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14064f600_self) == 0x68, "Struct_14064f600_self layout");
@@ -47,7 +47,7 @@ struct RefRelease {
 }
 
 extern "C" __int64 sub_14064f600(Struct_14064f600_self* self /* src: GUESS (high) */) {
-    int size = self->unk60;  // src: GUESS (medium)
+    int size = self->size;  // src: GUESS (medium)
     if (!size)
         return 0;
     unsigned lastIdx = size - 1;  // src: GUESS (high)
@@ -62,7 +62,7 @@ extern "C" __int64 sub_14064f600(Struct_14064f600_self* self /* src: GUESS (high
     }
     BSTArrayBase_MoveItems(&arr->unk10, arr->unk00, lastIdx, arr->unk10 - toRelease, toRelease, 8);
     --*(int*)&arr->unk10;
-    if (!self->unk60) {
+    if (!self->size) {
         // Array is empty: reset the allocator with the default capacity.
         void* allocArgs[2];  // src: GUESS (medium)
         allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

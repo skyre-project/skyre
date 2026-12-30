@@ -39,9 +39,9 @@ struct Struct_14018adb0_form {
     float unk6C;                        // 6C
     float unk70;                        // 70
     float unk74;                        // 74
-    float unk78;                        // 78
+    float range;                        // 78  src: GUESS (low)
     unsigned char _pad_7C[0x7C];
-    unsigned long long unkF8;  // F8
+    unsigned long long packedKey;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14018adb0_form) == 0x100, "Struct_14018adb0_form layout");
 }
@@ -84,11 +84,11 @@ void ExtraAttachedArrows3D__DataItem::FinishLoadGame(NiNode* manager /* src: GUE
     if (form == 0)
         return;
 
-    unsigned long long packedKey = form->unkF8;  // src: GUESS (low) (low 16 bits used as id)
+    unsigned long long packedKey = form->packedKey;  // src: GUESS (low) (low 16 bits used as id)
     float savedX = form->unk6C;  // src: GUESS (low) (saved transform float)
     float savedY = form->unk70;  // src: GUESS (low) (saved transform float)
     float savedZ = form->unk74;  // src: GUESS (low) (saved transform float)
-    float savedRange = form->unk78;  // src: GUESS (low) (saved transform float)
+    float savedRange = form->range;  // src: GUESS (low) (saved transform float)
     unsigned long long saved48 = form->unk48;  // src: GUESS (low) (saved field)
     unsigned long long saved50 = form->unk50;  // src: GUESS (low) (saved field)
     unsigned long long saved58 = form->unk58;  // src: GUESS (low) (saved field)

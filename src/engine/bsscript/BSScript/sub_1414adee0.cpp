@@ -42,7 +42,7 @@ struct Struct_1414adee0_freeSlot {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    Struct_1414adee0_freeSlot* unk10;  // 10
+    Struct_1414adee0_freeSlot* nextInChain;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414adee0_freeSlot) == 0x18, "Struct_1414adee0_freeSlot layout");
 }
@@ -53,7 +53,7 @@ struct Struct_1414adee0_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_1414adee0_node* unk10;  // 10
+    Struct_1414adee0_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414adee0_node) == 0x18, "Struct_1414adee0_node layout");
 }
@@ -108,7 +108,7 @@ top:
                 node->unk08 = *value;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)table->sentinel);
         freeCount = table->free;
         freeSlot = 0;
@@ -132,13 +132,13 @@ top:
             nextInChain = (char*)bucket->unk10;
             BSFixedString_ctor_b1040(freeSlot, key);
             freeSlot->unk08 = *value;
-            *(char**)&freeSlot->unk10 = nextInChain;
+            *(char**)&freeSlot->nextInChain = nextInChain;
             bucket->unk10 = freeSlot;
         } else {
             for (walker = (Struct_1414adee0_walker*)newBucket->unk10; (char*)walker != (char*)bucket; walker = (Struct_1414adee0_walker*)walker->unk10)
                 newBucket = (Struct_1414adee0_newBucket*)walker;
             *(__m128i*)freeSlot = *(__m128i*)bucket;
-            *(unsigned long long*)&freeSlot->unk10 = (unsigned long long)bucket->unk10;
+            *(unsigned long long*)&freeSlot->nextInChain = (unsigned long long)bucket->unk10;
             newBucket->unk10 = (char*)freeSlot;
             sentinel = (Struct_1414adee0_freeSlot*)*(char**)&table->sentinel;
             BSFixedString_ctor_b1040(bucket, key);

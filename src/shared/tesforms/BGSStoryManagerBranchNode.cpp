@@ -92,9 +92,9 @@ struct Struct_140535660_nextNode {
 namespace {
 // Struct_140535660_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140535660_children {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 }
@@ -267,14 +267,14 @@ __int64 BGSStoryManagerBranchNode::AddChild(BGSStoryManagerNodeBase* child /* sr
             unsigned slot = BSTArrayBase_AddUninitialized(&static_cast<BGSStoryManagerBranchNode*>(self)->children.size, (IAllocatorFunctor*)&allocator, static_cast<BGSStoryManagerBranchNode*>(self)->children.capacity, 8);  // src: GUESS (medium)
             ret = slot;
             if (slot != 0xFFFFFFFF) {
-                char** items = (char**)children->unk00;  // src: GUESS (medium)
+                char** items = (char**)children->items;  // src: GUESS (medium)
                 items[slot] = (char*)child;
             }
         } else {
-            bool inserted = BSTArrayBase_InsertUninitialized(&static_cast<BGSStoryManagerBranchNode*>(self)->children.size, (void**)&allocator, (char*)children->unk00, static_cast<BGSStoryManagerBranchNode*>(self)->children.capacity, insertIdx, 8);  // src: GUESS (medium)
+            bool inserted = BSTArrayBase_InsertUninitialized(&static_cast<BGSStoryManagerBranchNode*>(self)->children.size, (void**)&allocator, (char*)children->items, static_cast<BGSStoryManagerBranchNode*>(self)->children.capacity, insertIdx, 8);  // src: GUESS (medium)
             ret = inserted;
             if (inserted) {
-                char** items = (char**)children->unk00;  // src: GUESS (low)
+                char** items = (char**)children->items;  // src: GUESS (low)
                 items[insertIdx] = (char*)child;
             }
         }
@@ -282,7 +282,7 @@ __int64 BGSStoryManagerBranchNode::AddChild(BGSStoryManagerNodeBase* child /* sr
             BGSStoryManagerNodeBase* prevSibling = 0;  // src: GUESS (medium)
             if ((int)insertIdx <= -1) {
                 insertIdx = 0xFFFFFFFF;
-                unsigned count = children->unk10;  // src: GUESS (medium)
+                unsigned count = children->count;  // src: GUESS (medium)
                 unsigned scan = 0;  // src: GUESS (low)
                 if (count != 0) {
                     do {
@@ -290,19 +290,19 @@ __int64 BGSStoryManagerBranchNode::AddChild(BGSStoryManagerNodeBase* child /* sr
                         if (insertIdx != 0xFFFFFFFF) break;
                         unsigned pos = scan++;  // src: GUESS (low)
                         insertIdx = curIdx;
-                        if (((char**)children->unk00)[pos] != (char*)child) insertIdx = 0xFFFFFFFF;
+                        if (((char**)children->items)[pos] != (char*)child) insertIdx = 0xFFFFFFFF;
                     } while (scan < count);
                 }
             }
             if (insertIdx != 0)
-                prevSibling = (BGSStoryManagerNodeBase*)((char**)children->unk00)[(unsigned)(insertIdx - 1)];
+                prevSibling = (BGSStoryManagerNodeBase*)((char**)children->items)[(unsigned)(insertIdx - 1)];
             child->previousSibling = prevSibling;
             unsigned lastIdx = static_cast<BGSStoryManagerBranchNode*>(self)->children.size - 1;  // src: GUESS (medium)
             ret = lastIdx;
             if ((int)insertIdx < (int)lastIdx) {
-                Struct_140535660_nextNode* nextNode = (Struct_140535660_nextNode*)((char**)children->unk00)[insertIdx + 1];  // src: GUESS (medium)
+                Struct_140535660_nextNode* nextNode = (Struct_140535660_nextNode*)((char**)children->items)[insertIdx + 1];  // src: GUESS (medium)
                 nextNode->unk30 = child;
-                ret = (__int64)children->unk00;
+                ret = (__int64)children->items;
             }
             child->parent = (BGSStoryManagerBranchNode*)self;
         }

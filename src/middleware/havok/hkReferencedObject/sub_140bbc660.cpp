@@ -22,7 +22,7 @@ struct Struct_140bbc660_x {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x10];
-    char* unk38;  // 38
+    char* table;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbc660_x) == 0x40, "Struct_140bbc660_x layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140bbc660_e2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbc660_e2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* binding;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbc660_e2) == 0x18, "Struct_140bbc660_e2 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140bbc660_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bbc660_v1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* animation;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbc660_v1) == 0x20, "Struct_140bbc660_v1 layout");
 }
@@ -56,7 +56,7 @@ extern "C" unsigned sub_140bbc660(hkbCharacter* self, BSSynchronizedClipGenerato
     if (!tbl) {
         Struct_140bbc660_x* x = (Struct_140bbc660_x*)self->setup;
         if (!x) return 0;
-        tbl = (hkbAnimationBindingSet*)x->unk38;
+        tbl = (hkbAnimationBindingSet*)x->table;
         if (!tbl) return 0;
     }
     hkbClipGenerator* y = other->clipGenerator;
@@ -70,15 +70,15 @@ extern "C" unsigned sub_140bbc660(hkbCharacter* self, BSSynchronizedClipGenerato
     if (!e2) return 0;
     hkaAnimationBinding* animationBinding = (hkaAnimationBinding*)((Struct_140bbc660_s1*)arr[s1])->unk10;
     if (!animationBinding) return 0;
-    Struct_140bbc660_v1* cachedBinding = (Struct_140bbc660_v1*)e2->unk10;
+    Struct_140bbc660_v1* cachedBinding = (Struct_140bbc660_v1*)e2->binding;
     if (!cachedBinding) {
         Struct_140bbc660_x* x = (Struct_140bbc660_x*)self->setup;
-        if (x) *(void**)&e2->unk10 = hkaMirroredAnimation_createMirroredBinding(x->unk20, animationBinding, other->syncAnimPrefix);
+        if (x) *(void**)&e2->binding = hkaMirroredAnimation_createMirroredBinding(x->unk20, animationBinding, other->syncAnimPrefix);
         hkaAnimationBinding_ctor(*ARRAY_ELEMENT(void*, tbl->bindings.data, s2), other->syncAnimPrefix, arg);
     } else {
         if (animationBinding->animation) hkReferencedObject_AddReference((hkReferencedObject*)animationBinding->animation, self, &arr[s1]);
-        if (cachedBinding->unk18) hkReferencedObject_RemoveReference(cachedBinding->unk18);
-        cachedBinding->unk18 = animationBinding->animation;
+        if (cachedBinding->animation) hkReferencedObject_RemoveReference(cachedBinding->animation);
+        cachedBinding->animation = animationBinding->animation;
     }
     return 1;
 }

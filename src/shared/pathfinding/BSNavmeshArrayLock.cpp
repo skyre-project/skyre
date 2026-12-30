@@ -39,9 +39,9 @@ __forceinline void DecRef(long long* p) {
 namespace {
 // Struct_1411eb3c0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411eb3c0_arr {
-    unsigned int unk00;  // 00
+    unsigned int hdr;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x104];
-    unsigned int unk108;  // 108
+    unsigned int count;  // 108  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411eb3c0_arr) == 0x10C, "Struct_1411eb3c0_arr layout");
 }
@@ -98,11 +98,11 @@ char BSNavmeshArrayLock::SetSize(unsigned newCount /* src: GUESS (high) */) {
     if (newCount == 0) {
         unsigned* slots = (unsigned*)arr + 2;  // src: GUESS (medium) element storage base
         unsigned* buf = slots;  // src: GUESS (medium) data pointer
-        if ((int)arr->unk00 >= 0) buf = *(unsigned**)slots;
+        if ((int)arr->hdr >= 0) buf = *(unsigned**)slots;
         if (buf != 0) {
-            unsigned long long remaining = arr->unk108;  // src: GUESS (medium) element count
-            if ((int)arr->unk00 >= 0) slots = *(unsigned**)slots;
-            if (arr->unk108 != 0) {
+            unsigned long long remaining = arr->count;  // src: GUESS (medium) element count
+            if ((int)arr->hdr >= 0) slots = *(unsigned**)slots;
+            if (arr->count != 0) {
                 do {
                     long long* elem = *(long long**)slots;  // src: GUESS (medium) NiPointer target
                     if (elem != 0) {
@@ -115,21 +115,21 @@ char BSNavmeshArrayLock::SetSize(unsigned newCount /* src: GUESS (high) */) {
             }
         }
     } else {
-        unsigned oldCount = arr->unk108;  // src: GUESS (medium) current count
+        unsigned oldCount = arr->count;  // src: GUESS (medium) current count
         u64 oldCountWide = oldCount;  // src: GUESS (medium) widened copy
         if (newCount == oldCount) {
             ok = 1;
         } else {
-            unsigned hdr = arr->unk00;  // src: GUESS (medium) capacity word
+            unsigned hdr = arr->hdr;  // src: GUESS (medium) capacity word
             if ((hdr & 0x7fffffff) < newCount) {
                 if ((hdr & 0x7fffffff) == 0)
                     ok = BSTSmallArrayHeapAllocatorCore_Allocate(arr, newCount, 8, 0x100);  // src: GUESS (low)
                 else
                     ok = BSTSmallArrayHeapAllocatorCore_Reallocate(arr, newCount, oldCountWide, 0, 0, 8, 0x100);  // src: GUESS (low)
                 if (ok == 0) return 0;
-                oldCount = arr->unk108;
+                oldCount = arr->count;
                 oldCountWide = oldCount;
-                hdr = arr->unk00;
+                hdr = arr->hdr;
             } else if (newCount < oldCount) {
                 BSTArray_NiPointer_ReleaseRange_eafe0(arr, newCount, oldCount - newCount);
                 goto done;
@@ -148,6 +148,6 @@ char BSNavmeshArrayLock::SetSize(unsigned newCount /* src: GUESS (high) */) {
         }
     }
 done:
-    arr->unk108 = newCount;
+    arr->count = newCount;
     return ok;  // src: GUESS (low)
 }

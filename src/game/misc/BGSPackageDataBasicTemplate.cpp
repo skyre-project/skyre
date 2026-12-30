@@ -62,7 +62,7 @@ namespace {
 // Struct_14044e6c0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044e6c0_found {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044e6c0_found) == 0x14, "Struct_14044e6c0_found layout");
 }
@@ -150,7 +150,7 @@ long long BGSPackageDataBasicTemplate::Assign(BGSPackageDataFloat* src /* src: G
     SKD_FN(14044e6c0);
     Struct_14044e6c0_found* found = (Struct_14044e6c0_found*)RTDynamicCast_a97da(src, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataBasicTemplate_float_RefkPackageDataFloatTypeName_ReffPackageDataFloatDefault, 0);  // src: GUESS (medium)
     if (found) {
-        found = (Struct_14044e6c0_found*)found->unk10;
+        found = (Struct_14044e6c0_found*)found->next;
         ((Struct_14044e6c0_this*)this)->unk10 = (unsigned int)(unsigned long long)found;
     }
     return (long long)found;

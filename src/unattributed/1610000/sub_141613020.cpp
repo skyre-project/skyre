@@ -9,12 +9,12 @@ namespace {
 // Struct_141613020_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613020_base {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
+    void* entries;                        // 58  src: GUESS (low)
     long long unk60;                    // 60
     unsigned char _pad_68[0x8];
     int unk70;                          // 70
-    int unk74;                          // 74
-    int unk78;                          // 78
+    int focusBase;                          // 74  src: GUESS (low)
+    int focusStep;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_141613020_base) == 0x80, "Struct_141613020_base layout");
@@ -29,7 +29,7 @@ extern "C" void sub_141613020(Struct_141613020_base* self /* src: GUESS (medium)
     int newFocus = focusBase + 4 * focusStep;  // src: GUESS (low) combined focus index
     int curFocus = base->unk70;  // src: GUESS (medium) current focus index
     if ((float)newFocus != (float)curFocus) {
-        char* entries = (char*)base->unk58;  // src: GUESS (medium) entry vector begin
+        char* entries = (char*)base->entries;  // src: GUESS (medium) entry vector begin
         long long count = (base->unk60 - (long long)entries) >> 3;  // src: GUESS (medium) entry count
         float countF = count;  // src: GUESS (low) count as float
         if (count < 0)
@@ -39,12 +39,12 @@ extern "C" void sub_141613020(Struct_141613020_base* self /* src: GUESS (medium)
                 void* prevEntry = *(void**)(entries + (unsigned long long)curFocus * 8);  // src: GUESS (medium) previously focused entry
                 (*(void (**)(void*, unsigned char))(*(char**)prevEntry + 0x78))(prevEntry, 0);  // unfocus previous
             }
-            base->unk78 = focusStep;
-            base->unk74 = focusBase;
+            base->focusStep = focusStep;
+            base->focusBase = focusBase;
             base->unk70 = newFocus;
             SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
             if (base->unk70 >= 0) {
-                char* entriesNow = (char*)base->unk58;  // src: GUESS (medium) entry vector begin
+                char* entriesNow = (char*)base->entries;  // src: GUESS (medium) entry vector begin
                 unsigned long long index = base->unk70;  // src: GUESS (medium) new focus index
                 if (index < (unsigned long long)((base->unk60 - (long long)entriesNow) >> 3)) {
                     void* newEntry = *(void**)(entriesNow + index * 8);  // src: GUESS (medium) newly focused entry

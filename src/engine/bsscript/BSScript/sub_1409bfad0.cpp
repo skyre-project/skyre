@@ -19,7 +19,7 @@ namespace {
 // Struct_1409bfad0_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bfad0_home {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* freeSlot;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bfad0_home) == 0x30, "Struct_1409bfad0_home layout");
 }
@@ -97,12 +97,12 @@ extern "C" char sub_1409bfad0(clib::BSTScatterTableBody* self /* src: GUESS (med
             bucket->unk28 = freeSlot;
         } else {
             // occupant belongs to another chain: move it to the free slot and relink
-            for (walk = (Struct_1409bfad0_walk*)home->unk28; (char*)walk != (char*)bucket; walk = (Struct_1409bfad0_walk*)walk->unk28)
+            for (walk = (Struct_1409bfad0_walk*)home->freeSlot; (char*)walk != (char*)bucket; walk = (Struct_1409bfad0_walk*)walk->unk28)
                 home = (Struct_1409bfad0_home*)walk;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)bucket));
             _mm_storeu_si128((__m128i*)&freeSlot->unk10, _mm_loadu_si128((const __m128i*)&bucket->unk10));
             _mm_storeu_si128((__m128i*)&freeSlot->unk20, _mm_loadu_si128((const __m128i*)&bucket->unk20));
-            *(void**)&home->unk28 = freeSlot;
+            *(void**)&home->freeSlot = freeSlot;
             BSScript_CopyTaggedValue(bucket, self->sentinel, key, value);
         }
     } else {

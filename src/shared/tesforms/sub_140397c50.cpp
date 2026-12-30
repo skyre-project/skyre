@@ -6,9 +6,9 @@
 namespace {
 // Struct_140397c50_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140397c50_arr {
-    long long unk00;  // 00
+    long long elems;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int elemCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140397c50_arr) == 0x18, "Struct_140397c50_arr layout");
@@ -16,15 +16,15 @@ static_assert(sizeof(Struct_140397c50_arr) == 0x18, "Struct_140397c50_arr layout
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" bool sub_140397c50(Struct_140397c50_arr* arr /* src: GUESS (medium) */, s64* target /* src: GUESS (medium) */) {
-    unsigned elemCount = arr->unk10;  // src: GUESS (medium) count at +0x10
-    int* countField = (int*)&arr->unk10;  // src: GUESS (medium) count stored at +0x10
+    unsigned elemCount = arr->elemCount;  // src: GUESS (medium) count at +0x10
+    int* countField = (int*)&arr->elemCount;  // src: GUESS (medium) count stored at +0x10
     unsigned scanIdx = 0;  // src: GUESS (high) linear search index
     int foundIndex = -1;  // src: GUESS (high) -1 means not found
     if (elemCount) {
         while (foundIndex == -1) {
             foundIndex = scanIdx;
             unsigned curIdx = scanIdx++;  // src: GUESS (medium) element being compared
-            if (((long long*)arr->unk00)[curIdx] != *target)
+            if (((long long*)arr->elems)[curIdx] != *target)
                 foundIndex = -1;
             if (scanIdx >= elemCount) {
                 if (foundIndex == -1)
@@ -32,7 +32,7 @@ extern "C" bool sub_140397c50(Struct_140397c50_arr* arr /* src: GUESS (medium) *
                 break;
             }
         }
-        long long elems = arr->unk00;  // src: GUESS (medium) element array base
+        long long elems = arr->elems;  // src: GUESS (medium) element array base
         if (elemCount == 1) {
             if (elems)
                 *countField = 0;

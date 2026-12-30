@@ -31,7 +31,7 @@ struct Struct_140434470_bucket {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    void* bucketList;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140434470_bucket) == 0x18, "Struct_140434470_bucket layout");
 }
@@ -53,9 +53,9 @@ struct Struct_140434470_entry {
     unsigned char _pad_4[0x8];
     long unk0C;  // 0C
     unsigned char _pad_10[0x8];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    void* unk28;                        // 28
+    long long bucketList;                    // 18  src: GUESS (low)
+    long long helper;                    // 20  src: GUESS (low)
+    void* sharedRef;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140434470_entry) == 0x30, "Struct_140434470_entry layout");
 }
@@ -64,8 +64,8 @@ namespace {
 // Struct_140434470_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140434470_obj {
     unsigned char _pad_0[0x40];
-    long long unk40;                    // 40
-    unsigned int unk48;                 // 48
+    long long table;                    // 40  src: GUESS (low)
+    unsigned int tableSize;                 // 48  src: GUESS (low)
     unsigned int unk4C;                 // 4C
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x8];
@@ -120,11 +120,11 @@ extern "C" char sub_140434470(Struct_140434470_self* self /* src: GUESS (medium)
         head = (Struct_140434470_entry*)*bucketList;
         if (*bucketList) {
             entry = (Struct_140434470_entry*)*bucketList;
-            *bucketList = head->unk18;
+            *bucketList = head->bucketList;
             popped = 1;
-            head->unk18 = 0;
+            head->bucketList = 0;
             if (!*bucketList)
-                bucket->unk10 = bucketList;
+                bucket->bucketList = bucketList;
         } else {
             popped = 0;
         }
@@ -136,11 +136,11 @@ extern "C" char sub_140434470(Struct_140434470_self* self /* src: GUESS (medium)
         if (_InterlockedCompareExchange((long*)&((Struct_140434470_owner*)(*owner))->unk5C[0], 0x80000000, 0))
             goto LABEL_34;
         removeState = 2;
-        if (BSFaceGenDB_TRI_DBTraits_IsReleasable(entry, &entry->unk28) && _InterlockedCompareExchange(&entry->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
+        if (BSFaceGenDB_TRI_DBTraits_IsReleasable(entry, &entry->sharedRef) && _InterlockedCompareExchange(&entry->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
             // Remove the entry from the owner's hash table if it is present.
-            tableSize = obj->unk48;
+            tableSize = obj->tableSize;
             removeState = 3;
-            table = obj->unk40;
+            table = obj->table;
             tableMask = (int)tableSize - 1;
             probeIdx = (unsigned int)(tableSize - 1) & entry->unk00;
             while (*ARRAY_ELEMENT(long long, table, probeIdx) != (long long)entry) {
@@ -156,16 +156,16 @@ extern "C" char sub_140434470(Struct_140434470_self* self /* src: GUESS (medium)
             _mm_mfence();
         }
         obj->unk5C = 0;
-        if (!removeState || (removeState == 3 && BSFaceGenDB_TRI_DBTraits_IsReleasable(entry, &entry->unk28) && _InterlockedCompareExchange(&entry->unk0C, 0x70000000, 0x40000000) == 0x40000000)) {
+        if (!removeState || (removeState == 3 && BSFaceGenDB_TRI_DBTraits_IsReleasable(entry, &entry->sharedRef) && _InterlockedCompareExchange(&entry->unk0C, 0x70000000, 0x40000000) == 0x40000000)) {
             // Drop the entry's reference and free it when the last one goes.
-            sub_140427c60(&entry->unk28);
+            sub_140427c60(&entry->sharedRef);
             if (entry) {
-                sharedRef = (long*)entry->unk28;
+                sharedRef = (long*)entry->sharedRef;
                 if (sharedRef && _InterlockedExchangeAdd(sharedRef, 0xFFFFFFFF) == 1) {
                     BSFaceGenDB_TRI_TriData_dtor(sharedRef);
                     operator_delete_sized(sharedRef, 0x60);
                 }
-                helper = (Struct_140434470_helper*)entry->unk20;
+                helper = (Struct_140434470_helper*)entry->helper;
                 if (!helper)
                     goto LABEL_33;
                 curVal = helper->unk10;

@@ -69,11 +69,11 @@ namespace {
 struct Struct_1409bafd0_self {
     unsigned char _pad_0[0x4];
     int unk04;                          // 04
-    int unk08;                          // 08
+    int available;                          // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* table;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bafd0_self) == 0x28, "Struct_1409bafd0_self layout");
 }
@@ -92,7 +92,7 @@ void SetEntry_1409bafd0(Struct_1409bafd0_node* slot, const unsigned long long& k
 // GetNewEntry_1409bafd0: the free cursor at map+0xC walks down the table to a node with no next; null when none is free
 Struct_1409bafd0_node* GetNewEntry_1409bafd0(Struct_1409bafd0_self* map, Struct_1409bafd0_node* table) {
     Struct_1409bafd0_node* result = 0;
-    const int available = map->unk08;
+    const int available = map->available;
     if (available != 0) {
         const unsigned int mask = map->unk04 - 1;
         do {
@@ -101,7 +101,7 @@ Struct_1409bafd0_node* GetNewEntry_1409bafd0(Struct_1409bafd0_self* map, Struct_
             if (!candidate->unk10)
                 result = candidate;
         } while (!result);
-        map->unk08 = available - 1;
+        map->available = available - 1;
     }
     return result;
 }
@@ -113,12 +113,12 @@ extern "C" bool sub_1409bafd0(Struct_1409bafd0_self* mapBase /* src: GUESS (medi
     BSCRC32_CRC_8Bytes(&keyHash, key);
     const unsigned hash = keyHash;
     for (;;) {
-        Struct_1409bafd0_node* table = (Struct_1409bafd0_node*)mapBase->unk20;
+        Struct_1409bafd0_node* table = (Struct_1409bafd0_node*)mapBase->table;
         if (table) {
             Struct_1409bafd0_node* bucket = &table[hash & (unsigned)(mapBase->unk04 - 1)];
             if (!bucket->unk10) {
                 SetEntry_1409bafd0(bucket, key, value, (Struct_1409bafd0_node*)mapBase->unk10);
-                --mapBase->unk08;
+                --mapBase->available;
                 return true;
             }
             // home slot is occupied: search the chain for an existing key first

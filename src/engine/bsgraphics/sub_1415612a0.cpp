@@ -10,7 +10,7 @@ struct MemoryManager;
 namespace {
 // Struct_1415612a0_freeList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415612a0_freeList {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415612a0_freeList) == 0x8, "Struct_1415612a0_freeList layout");
 }
@@ -75,14 +75,14 @@ extern "C" void* sub_1415612a0(int key /* src: GUESS (medium) */, Struct_1415612
     // lock lives in the word after the list head
     SpinLockGuard guard((volatile unsigned long*)((void**)freeList + 1));  // src: GUESS (medium) (RAII lock on the word after the head)
     Node16* res;  // src: GUESS (medium)
-    if (freeList && (res = (Node16*)freeList->unk00) != nullptr) {
+    if (freeList && (res = (Node16*)freeList->next) != nullptr) {
         Node16* cur;  // src: GUESS (medium)
         cur = res;
         if (key) {
             res->key = key;
-            cur = (Node16*)freeList->unk00;
+            cur = (Node16*)freeList->next;
         }
-        freeList->unk00 = cur->next;
+        freeList->next = cur->next;
         res->next = nullptr;
     } else {
         res = new Node16(key);

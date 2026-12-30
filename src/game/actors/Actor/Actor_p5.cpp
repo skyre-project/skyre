@@ -108,7 +108,7 @@ namespace {
 // Struct_1406a2830_unkWorld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a2830_unkWorld {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* broadphase;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a2830_unkWorld) == 0x90, "Struct_1406a2830_unkWorld layout");
 }
@@ -782,7 +782,7 @@ unsigned int Actor::CalculateLOS(Actor* target /* src: GUESS (high) */, float ma
             {
                 WorldLockGuard lockGuard(hkpWorld);
                 Struct_1406a2830_unkWorld* unkWorld = (Struct_1406a2830_unkWorld*)((bhkSerializable*)bhkWorld)->GetWorld1();  // src: GUESS (low)
-                hkpBroadPhase* broadphase = (hkpBroadPhase*)unkWorld->unk88;  // src: GUESS (medium)
+                hkpBroadPhase* broadphase = (hkpBroadPhase*)unkWorld->broadphase;  // src: GUESS (medium)
                 int reqSize = broadphase->getAabbCacheSize();  // src: GUESS (low)
                 lifoGuard.size = reqSize;
                 if (reqSize) {

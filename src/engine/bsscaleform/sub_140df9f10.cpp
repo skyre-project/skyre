@@ -54,7 +54,7 @@ namespace {
 struct Struct_140df9f10_target {
     void* unk00;  // 00
     unsigned char _pad_8[0x14];
-    unsigned int unk1C;  // 1C
+    unsigned int flagsB;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df9f10_target) == 0x20, "Struct_140df9f10_target layout");
 }
@@ -103,7 +103,7 @@ extern "C" void sub_140df9f10(Struct_140df9f10* entry /* src: GUESS (medium) */)
             name = ((const char* (*)(void*))(*(const FontFace_vtbl**)target)->GetName)(target);  // class: GUESS (confidence: low) (placeholder: class not known)
         }
         unsigned long long flagsA = (unsigned int)entry->unk10;  // src: GUESS (low)
-        unsigned long long flagsB = target->unk1C;  // src: GUESS (low)
+        unsigned long long flagsB = target->flagsB;  // src: GUESS (low)
         u64 len = -1;  // src: GUESS (medium)
         do { ++len; } while (name[len]);
         unsigned long long nameHash = GString_BernsteinHashFunctionCIS(name, len, 0x1505);  // src: GUESS (medium)

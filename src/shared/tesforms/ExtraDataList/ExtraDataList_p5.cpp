@@ -41,7 +41,7 @@ namespace {
 // Struct_140173db0_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140173db0_found {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* extraData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140173db0_found) == 0x18, "Struct_140173db0_found layout");
 }
@@ -71,7 +71,7 @@ namespace {
 struct Struct_140173db0_created {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* extraData;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
     void* unk20;                        // 20
 };
@@ -251,20 +251,20 @@ void* ExtraDataList::SetWaterData(BGSWaterCollisionManager__bhkWaterfall* extraD
             if (created) {
                 created->unk08 = 0;
                 created->unk00 = ExtraWaterData_vftable;
-                created->unk10 = 0;
+                created->extraData = 0;
                 created->unk18 = 0;
                 created->unk20 = 0;
                 result = this->Add((BSExtraData*)created);
-                created->unk10 = extraData;
+                created->extraData = extraData;
                 return result;
             }
             found = 0;
             result = this->Add(0);
         }
-        found->unk10 = extraData;
+        found->extraData = extraData;
     } else if (result) {
         result = 0;
-        found->unk10 = 0;
+        found->extraData = 0;
     }
     return result;
 }

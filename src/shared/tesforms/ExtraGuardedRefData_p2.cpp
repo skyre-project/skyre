@@ -15,7 +15,7 @@ struct Struct_1401866b0_entriesPtr_el {
 namespace {
 // Struct_1401866b0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401866b0_dst {
-    unsigned int unk00;                 // 00
+    unsigned int formKey;                 // 00  src: GUESS (low)
     unsigned int unk04;                 // 04
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
@@ -55,7 +55,7 @@ void ExtraGuardedRefData::AddGuard(Actor* ref /* src: GUESS (medium) */, unsigne
         foundIndex = BSTArrayBase_AddUninitialized(&this->guards.size, &functor, this->guards.capacity, 0xc);  // append new slot
     }
     Struct_1401866b0_dst* dst = (Struct_1401866b0_dst*)&((Struct_1401866b0_entriesPtr_el*)(*entriesPtr))[(unsigned long long)foundIndex];  // src: GUESS (medium)  -- 12-byte entry
-    dst->unk00 = formKey;
+    dst->formKey = formKey;
     dst->unk04 = val;
     dst->unk08 = flag;
 }

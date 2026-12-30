@@ -55,7 +55,7 @@ struct Struct_140527480_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk18;                 // 18
+    unsigned int count;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140527480_entry) == 0x20, "Struct_140527480_entry layout");
@@ -220,7 +220,7 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
     reserveFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     for (unsigned long long off = 0, c = n; c; off += 8, --c) {  // src: GUESS (medium)
         Struct_140527480_entry* entry = (Struct_140527480_entry*)*(char**)(*(char**)&self->unk10 + off);  // src: GUESS (medium)
-        unsigned cnt = entry->unk18;  // src: GUESS (medium)
+        unsigned cnt = entry->count;  // src: GUESS (medium)
         if (!cnt)
             continue;
         char* p = (char*)&entry->unk08;  // src: GUESS (medium)

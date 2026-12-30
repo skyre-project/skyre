@@ -95,7 +95,7 @@ namespace {
 // Struct_141047920_hkObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141047920_hkObj {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* streamable;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141047920_hkObj) == 0x18, "Struct_141047920_hkObj layout");
 }
@@ -206,9 +206,9 @@ static_assert(sizeof(Struct_1410484b0_obj) == 0x50, "Struct_1410484b0_obj layout
 namespace {
 // Struct_1410484b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410484b0_entry {
-    long long unk00;  // 00
+    long long lastSyncTime;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
-    unsigned char unk28;  // 28
+    unsigned char syncDirty;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_1410484b0_entry) == 0x30, "Struct_1410484b0_entry layout");
@@ -249,7 +249,7 @@ struct Struct_141047be0_state {
     unsigned char _pad_0[0x2];
     unsigned short unk02;  // 02
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* link;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
     int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -279,7 +279,7 @@ namespace {
 // Struct_141048300_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141048300_inner {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int fieldWord;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141048300_inner) == 0x50, "Struct_141048300_inner layout");
 }
@@ -345,7 +345,7 @@ long long bhkWorldObject::RegisterStreamables_141047920(NiStream* stream) {
     if (refSlot) {
         Struct_141047920_hkObj* hkObj = (Struct_141047920_hkObj*)*(char**)refSlot;  // src: GUESS (low) object held in slot
         if (hkObj) {
-            bhkWorldObject* streamable = (bhkWorldObject*)hkObj->unk10;  // src: GUESS (low) streamable child
+            bhkWorldObject* streamable = (bhkWorldObject*)hkObj->streamable;  // src: GUESS (low) streamable child
             if (streamable)
                 // vtable slot 0x1A (+0xD0): RegisterStreamables on the child
                 streamable->RegisterStreamables(stream);
@@ -589,8 +589,8 @@ unsigned long long bhkWorldObject::GetCollisionFilterInfo(HavokCachedTransform* 
     long long obj = (long long)self->referencedObject;  // src: GUESS (medium) referenced object address
     Struct_1410484b0_entry* entry = (Struct_1410484b0_entry*)(obj ? (char*)&((hkpWorldObject*)obj)->collidable.shape : (char*)0);  // src: GUESS (medium) entry inside referenced object
     if (entry) {
-        out->lastSyncTime = entry->unk00;
-        out->syncDirty = entry->unk28;
+        out->lastSyncTime = entry->lastSyncTime;
+        out->syncDirty = entry->syncDirty;
     }
     out->collisionLayer = 0;
     obj = (long long)self->referencedObject;
@@ -615,12 +615,12 @@ __int64 bhkWorldObject::CopyMembers_47be0(bhkSerializable* context /* src: GUESS
     Opaque_141047be0_slot* slot;  // src: GUESS (low)
     Struct_141047be0_state* state /* src: GUESS (low) */ = (Struct_141047be0_state*)self->CreateCinfo((bool*)&slot);
     state->unk20 = 0;
-    Struct_141047be0_link* link /* src: GUESS (low) */ = (Struct_141047be0_link*)state->unk08;
+    Struct_141047be0_link* link /* src: GUESS (low) */ = (Struct_141047be0_link*)state->link;
     if (link) {
         bhkShape* target /* src: GUESS (low) */ = (bhkShape*)link->unk10;
         if (target) {
             if (!((unsigned char (*)(void*, void*))(*(bhkShape_vtbl**)target)->CanShare)(target, other))
-                state->unk08 = ((Struct_141047be0_other*)(target->CreateClone(other)))->unk10;
+                state->link = ((Struct_141047be0_other*)(target->CreateClone(other)))->unk10;
         }
     }
     state->unk02 = 0;
@@ -635,7 +635,7 @@ long long bhkWorldObject::SetCollisionGroup(int highBits /* src: GUESS (low) */)
     Struct_141048300_inner* inner = (Struct_141048300_inner*)*(char**)&self->referencedObject;  // src: GUESS (medium)
     unsigned fieldWord = 0;  // src: GUESS (medium)
     if (inner && ((char*)((Struct_141048300_inner_2*)inner)->unk20) != 0)
-        fieldWord = inner->unk4C;
+        fieldWord = inner->fieldWord;
     return bhkWorldObject_SetCollisionFilter(self, (unsigned short)fieldWord | ((unsigned)highBits << 16));
 }
 

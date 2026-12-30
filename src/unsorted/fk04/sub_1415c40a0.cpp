@@ -13,14 +13,14 @@ struct Struct_1415c40a0_a1 {
     unsigned int unk74;                 // 74
     float unk78;                        // 78
     unsigned char unk7C[0x8];           // 7C
-    char unk84;                         // 84
+    char level;                         // 84  src: GUESS (low)
     unsigned char _pad_85[0x3];
 };
 static_assert(sizeof(Struct_1415c40a0_a1) == 0x88, "Struct_1415c40a0_a1 layout");
 }
 
 extern "C" void sub_1415c40a0(Struct_1415c40a0_a1* object /* src: GUESS (low) */, uint8_t level /* src: GUESS (low) */) {
-    object->unk84 = level;
+    object->level = level;
     float v = level;
     if (v != object->unk70) {
         float unk68;

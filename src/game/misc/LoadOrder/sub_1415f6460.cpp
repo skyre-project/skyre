@@ -9,14 +9,14 @@ struct Struct_1415f6460_entry;
 // Struct_1415f6460_owner: the object passed in; only the list pointer at +0x68 is used; src: SHAPE (a view, class not known)
 struct Struct_1415f6460_owner {
     unsigned char _pad_0[0x68];
-    Struct_1415f6460_list* unk68;  // 68
+    Struct_1415f6460_list* list;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f6460_owner) == 0x70, "Struct_1415f6460_owner layout");
 
 // Struct_1415f6460_list: the list of entries and the current index; src: SHAPE (class not known)
 struct Struct_1415f6460_list {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58  current index
+    unsigned int index;  // 58  current index  src: GUESS (low)
     unsigned char _pad_5C[0x24];
     Struct_1415f6460_entry** unk80;  // 80  array of entry pointers, indexed by the current index
     unsigned char _pad_88[0x8];
@@ -41,8 +41,8 @@ extern "C" unsigned long long SendMarketplaceEvent_c1cc0(unsigned int code /* sr
 extern "C" unsigned long long sub_1415f6460(Struct_1415f6460_owner* self /* src: GUESS (high) */, void* unusedRdx /* src: GUESS (low) */,
                                             void* extraR8 /* src: GUESS (low) */, void* extraR9 /* src: GUESS (low) */) {
     (void)unusedRdx;
-    Struct_1415f6460_list* list = self->unk68;
-    unsigned int index = list->unk58;
+    Struct_1415f6460_list* list = self->list;
+    unsigned int index = list->index;
     unsigned long long result = index;
     if ((int)index < list->unk90 && index != 0) {
         Struct_1415f6460_entry* entry = list->unk80[index];

@@ -16,7 +16,7 @@ namespace {
 // Struct_140e3b630_recordArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3b630_recordArray {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long recordCount;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3b630_recordArray) == 0x10, "Struct_140e3b630_recordArray layout");
 }
@@ -25,7 +25,7 @@ extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
 extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
 
 extern "C" long long sub_140e3b630(Struct_140e3b630_recordArray* recordArray /* src: GUESS (medium) */) {
-    s64 recordCount /* src: GUESS (medium) */ = recordArray->unk08;
+    s64 recordCount /* src: GUESS (medium) */ = recordArray->recordCount;
     if (recordCount) {
         // Walk records from last to first; each record is 0x88 bytes.
         char* record /* src: GUESS (medium) */ = (char*)((Struct_140e3b630_el*)recordArray->unk00)[recordCount - 1].unk20;

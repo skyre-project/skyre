@@ -287,7 +287,7 @@ namespace {
 struct Struct_1411d3920_cur {
     void* unk00;  // 00
     unsigned char _pad_8[0xC8];
-    unsigned int unkD0;  // D0
+    unsigned int flags;  // D0  src: GUESS (low)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_1411d3920_cur) == 0xD8, "Struct_1411d3920_cur layout");
@@ -312,7 +312,7 @@ struct Struct_1411d3c00_entry {
     unsigned char _pad_0[0x3B];
     unsigned char unk3B;  // 3B
     unsigned char _pad_3C[0x4];
-    float unk40;  // 40
+    float scale;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1411d3c00_entry) == 0x48, "Struct_1411d3c00_entry layout");
@@ -960,7 +960,7 @@ unsigned int MovementPathManagerArbiter::SetGoal(void** srcRef /* src: GUESS (me
         }
         {
             Struct_1411d3920_cur* cur = (Struct_1411d3920_cur*)(*(void**)&self->agentsA.size);  // src: GUESS (medium)
-            if (cur && (cur->unkD0 & 0x100) != 0)
+            if (cur && (cur->flags & 0x100) != 0)
                 MovementPathManagerArbiter_SetStaticPathState((MovementPathManagerArbiter*)((char*)self - 0x18), 0);
         }
     }
@@ -977,7 +977,7 @@ LABEL_17: {
 }
     {
         Struct_1411d3920_cur* curRef = (Struct_1411d3920_cur*)(*(void**)&self->agentsA.size);  // src: GUESS (medium)
-        unsigned int flags = curRef->unkD0;  // src: GUESS (medium)
+        unsigned int flags = curRef->flags;  // src: GUESS (medium)
         unsigned int flagShift = flags >> 9;  // src: GUESS (low)
         if ((flags & 0x200) == 0 && (((Struct_1411d3920_self_2*)self)->unk20)) {
             do {
@@ -1084,7 +1084,7 @@ int MovementPathManagerArbiter::UpdatePathRecord() {
             BSPathingLocation_assign((Rec*)(self->unk38 + 0x10), (const Rec*)record);
             Struct_1411d3c00_entry* entry = (Struct_1411d3c00_entry*)self->unk38;  // src: GUESS (medium) current record
             float scale = MovementPathManagerArbiter_GetHeadingDelta(*(void**)((char*)self - 8));  // src: GUESS (low) scale from outer object
-            entry->unk40 = scale;
+            entry->scale = scale;
             entry->unk3B = 1;
             if (self->unk20) {
                 do {

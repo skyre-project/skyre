@@ -25,7 +25,7 @@ namespace {
 // Struct_1406b8770_homeOfOther: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b8770_homeOfOther {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b8770_homeOfOther) == 0x18, "Struct_1406b8770_homeOfOther layout");
 }
@@ -61,7 +61,7 @@ struct Struct_1406b8770_probe {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_1406b8770_probe* unk10;      // 10
+    Struct_1406b8770_probe* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b8770_probe) == 0x18, "Struct_1406b8770_probe layout");
 }
@@ -105,7 +105,7 @@ retry:
                 probe->unk08 = *value;
                 return 1;
             }
-            probe = probe->unk10;
+            probe = probe->next;
         } while ((char*)probe != (char*)self->unk10);
 
         freeCount = self->unk08;
@@ -134,11 +134,11 @@ retry:
             *(unsigned long long*)&freeSlot->unk10 = oldNext;
             home->unk10 = freeSlot;
         } else {
-            for (walk = (Struct_1406b8770_walk*)homeOfOther->unk10; (char*)walk != (char*)home; walk = (Struct_1406b8770_walk*)walk->unk10)
+            for (walk = (Struct_1406b8770_walk*)homeOfOther->freeSlot; (char*)walk != (char*)home; walk = (Struct_1406b8770_walk*)walk->unk10)
                 homeOfOther = (Struct_1406b8770_homeOfOther*)walk;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)home));
             freeSlot->unk10 = home->unk10;
-            homeOfOther->unk10 = (char*)freeSlot;
+            homeOfOther->freeSlot = (char*)freeSlot;
             chainHead = (char*)self->unk10;
             home->unk00 = *key;
             home->unk08 = *value;

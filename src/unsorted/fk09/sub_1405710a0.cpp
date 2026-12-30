@@ -52,7 +52,7 @@ namespace {
 // Struct_1405710a0_ptr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405710a0_ptr1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long loadSize;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405710a0_ptr1) == 0x10, "Struct_1405710a0_ptr1 layout");
 }
@@ -161,7 +161,7 @@ extern "C" void sub_1405710a0(Struct_1405710a0_a1_2* gfxHost /* src: GUESS (low)
         slotGuardA.p.ptr = ptr1;
         slotGuardA.p.ref = ref1;
 
-        unsigned int loadSize = ptr1->unk08;
+        unsigned int loadSize = ptr1->loadSize;
 
         FuncStorage fn;
         fn.slots[0] = vtbl_1418eef70;

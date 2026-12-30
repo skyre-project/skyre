@@ -42,7 +42,7 @@ struct Struct_140cff7e0_strData_c {
 namespace {
 // Struct_140cff7e0_strData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cff7e0_strData {
-    unsigned long long unk00;           // 00
+    unsigned long long length;           // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
@@ -104,7 +104,7 @@ extern "C" unsigned long long* sub_140cff7e0(u64* reader /* src: GUESS (low) */,
                 strData = (Struct_140cff7e0_strData*)((void* (*)(void*, unsigned long long, unsigned long long))(*(const GMemoryHeap_vtbl**)allocator)->Alloc_A)(allocator, newLen + 0x10, 0);
                 ((Struct_140cff7e0_strData_b*)((char*)strData + newLen))->unk0C = 0;
                 strData->unk08 = 1;
-                strData->unk00 = newLen;
+                strData->length = newLen;
             } else {
                 _InterlockedExchangeAdd(&g_GString_data, 1);
             }

@@ -30,7 +30,7 @@ namespace {
 // Struct_141127f70_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141127f70_a2 {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* rayIndices;                        // 30  src: GUESS (low)
     int unk38;                          // 38
     int unk3C;                          // 3C
     void* unk40;                        // 40
@@ -93,7 +93,7 @@ extern "C" long long sub_141127f70(Opaque_141127f70_p* p, Struct_141127f70_a2* b
     float X = bundleJob->unk54;
     bundleJob->unk70 = 0;
     bundleJob->unk80 = 0;
-    void* rayIndices = bundleJob->unk30;
+    void* rayIndices = bundleJob->rayIndices;
     if (rayIndices)
         hkpAutoRayBundle_buildBundlesFromIndices(rayIndices, bundleJob->unk3C, bundleJob->unk40, bundleJob->unk48,
                                                  bundleJob->unk50, X, x7, bundleJob->unk60, bundleJob->unk68,

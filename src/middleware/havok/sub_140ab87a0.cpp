@@ -12,7 +12,7 @@ struct Struct_140ab87a0_v5 {
     long long unk10;                    // 10
     int unk18;                          // 18
     unsigned char unk1C[0xC];  // +1C
-    long long unk28;  // 28
+    long long info;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ab87a0_v5) == 0x30, "Struct_140ab87a0_v5 layout");
 }
@@ -58,7 +58,7 @@ extern "C" hkTrackerScanSnapshot__Block* sub_140ab87a0(hkTrackerScanSnapshot* se
         }
     }
     if (free) {
-        free->unk28 = info;
+        free->info = info;
         free->unk00 = next;
         free->unk08 = key;
         free->unk10 = parent;

@@ -21,7 +21,7 @@ namespace {
 // Struct_1412ecb80_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ecb80_a3 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412ecb80_a3) == 0x14, "Struct_1412ecb80_a3 layout");
 }
@@ -174,7 +174,7 @@ extern "C" bool sub_1412ecb80(long long translator /* src: GUESS (low) */, const
                             Functor f;
                             f.vt = vtbl_1417e16e8;
                             f.arr = entries;
-                            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&entries->unk10, &f, (unsigned)((long long*)entries)[1], 0x10);
+                            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&entries->count, &f, (unsigned)((long long*)entries)[1], 0x10);
                             f.vt = vtbl_1417e1408;
                             if (idx != 0xFFFFFFFFu) {
                                 Struct_1412ecb80_ent* ent = (Struct_1412ecb80_ent*)((unsigned long long)idx * 0x10 + *(long long*)entries);
@@ -219,7 +219,7 @@ extern "C" bool sub_1412ecb80(long long translator /* src: GUESS (low) */, const
         }
         vector_Tidy_Thunk(vec);
     }
-    unsigned cnt = entries->unk10;
+    unsigned cnt = entries->count;
     Json_Value_dtor(n88.b);
     return cnt > 0;
 }

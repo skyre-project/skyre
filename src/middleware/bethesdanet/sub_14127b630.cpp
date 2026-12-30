@@ -21,7 +21,7 @@ namespace {
 // Struct_14127b630_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127b630_a2 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* fnSrc;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127b630_a2) == 0x40, "Struct_14127b630_a2 layout");
 }
@@ -154,19 +154,19 @@ extern "C" uint64_t sub_14127b630(uint64_t contextKey /* src: GUESS (medium) */,
                 asyncReq->unk00 = vtbl_141ad16e8;
                 Struct_14127b630_fnDst* fnDst = (Struct_14127b630_fnDst*)&asyncReq->unk48;
                 fnDst->unk38 = nullptr;
-                char* fnSrc = callback->unk38;
+                char* fnSrc = callback->fnSrc;
                 if (fnSrc) {
                     if (fnSrc == (char*)callback) {
                         void* cloned = (*(void* (**)(char*, char*))(*(uint64_t*)fnSrc + 0x8))(fnSrc, (char*)fnDst);
                         fnDst->unk38 = cloned;
-                        char* cur = callback->unk38;
+                        char* cur = callback->fnSrc;
                         if (cur) {
                             (*(void (**)(char*, bool))(*(uint64_t*)cur + 0x20))(cur, cur != (char*)callback);
-                            callback->unk38 = nullptr;
+                            callback->fnSrc = nullptr;
                         }
                     } else {
                         fnDst->unk38 = fnSrc;
-                        callback->unk38 = nullptr;
+                        callback->fnSrc = nullptr;
                     }
                 }
             } else {
@@ -182,10 +182,10 @@ extern "C" uint64_t sub_14127b630(uint64_t contextKey /* src: GUESS (medium) */,
         bnet_FixedVector_dtor_81c90(&params);
     }
 
-    char* rem = callback->unk38;
+    char* rem = callback->fnSrc;
     if (rem) {
         (*(void (**)(char*, bool))(*(uint64_t*)rem + 0x20))(rem, rem != (char*)callback);
-        callback->unk38 = nullptr;
+        callback->fnSrc = nullptr;
     }
     return reqId;
 }

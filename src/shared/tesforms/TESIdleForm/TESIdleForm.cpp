@@ -211,7 +211,7 @@ struct Struct_1403b8b50_child {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x4];
-    unsigned int unk14;  // 14
+    unsigned int count;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned char unk20[0x8];           // 20
     void* unk28;                        // 28
@@ -813,7 +813,7 @@ void TESIdleForm::ClearAnimationRecords() {
         if (cur) {
             Struct_1403b8b50_child* child = (Struct_1403b8b50_child*)cur->unk08;  // src: GUESS (medium)
             if (child) {
-                unsigned int count = child->unk14;  // src: GUESS (medium)
+                unsigned int count = child->count;  // src: GUESS (medium)
                 unsigned int i = 0;  // src: GUESS (medium)
                 if (count) {
                     do {
@@ -822,7 +822,7 @@ void TESIdleForm::ClearAnimationRecords() {
                             entry->__vecDelDtor(1);
                         ++i;
                     } while (i < count);
-                    count = child->unk14;
+                    count = child->count;
                 }
 
                 unsigned int j = 0;  // src: GUESS (medium)
@@ -830,9 +830,9 @@ void TESIdleForm::ClearAnimationRecords() {
                     do {
                         size_t idx = j++;  // src: GUESS (medium)
                         ((unsigned long long*)child->unk08)[idx] = 0;
-                    } while (j < child->unk14);
+                    } while (j < child->count);
                 }
-                *(unsigned long long*)&child->unk14 = 0;
+                *(unsigned long long*)&child->count = 0;
 
                 unsigned int k = 0;  // src: GUESS (medium)
                 unsigned int count2 = child->unk34;  // src: GUESS (medium)

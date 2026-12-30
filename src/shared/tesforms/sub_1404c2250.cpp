@@ -10,7 +10,7 @@ namespace {
 // Struct_1404c2250_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c2250_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404c2250_self) == 0x14, "Struct_1404c2250_self layout");
 }
@@ -52,7 +52,7 @@ extern "C" void sub_1404c2250(Struct_1404c2250_self* self, RefObj30** item /* sr
     {
         WriteLockGuard lk(NavMeshArray_ArrayAccessLock);
         unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) index of matching entry, sentinel if none
-        unsigned count = self->unk10;  // src: GUESS (medium) array element count
+        unsigned count = self->count;  // src: GUESS (medium) array element count
         unsigned idx = 0;  // src: GUESS (medium) scan cursor
         if (count) {
             do {

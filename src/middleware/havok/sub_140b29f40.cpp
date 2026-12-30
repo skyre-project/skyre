@@ -95,8 +95,8 @@ namespace {
 // Struct_140b29f40_cc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b29f40_cc {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    char unk20;                         // 20
+    void* saveA;                        // 18  src: GUESS (medium)
+    char saveB;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140b29f40_cc) == 0x28, "Struct_140b29f40_cc layout");
@@ -236,8 +236,8 @@ extern "C" void sub_140b29f40(Graph* self, Ctx* ctx, Opaque_140b29f40_out* out) 
         hkbUtils_collectActiveNodesLeafFirst(self->behavior, self, 1, self->active, self->map, self->list, old, map, ctx, true, out);
         Struct_140b29f40_cc* cc = ctx->charCtx;
         if (!cc) cc = (ctx->character)->unk80;
-        bool saveB = cc->unk20 != 0;
-        void* saveA = cc->unk18;
+        bool saveB = cc->saveB != 0;
+        void* saveA = cc->saveA;
         NodeArr* a = self->active;
         *((char*)a->data + (long long)a->size * 0x90 - 0xc) = 0;
         if (n > 0) {
@@ -250,8 +250,8 @@ extern "C" void sub_140b29f40(Graph* self, Ctx* ctx, Opaque_140b29f40_out* out) 
                     if (*(char*)&((Struct_140b29f40_info*)((char*)info + off))->unk88) {
                         Struct_140b29f40_beh* beh = (Struct_140b29f40_beh*)((Struct_140b29f40_info*)((char*)info + off))->unk60;
                         ctx->behavior = (char*)beh;
-                        cc->unk18 = beh->unkB8;
-                        cc->unk20 = 1;
+                        cc->saveA = beh->unkB8;
+                        cc->saveB = 1;
                         void** clone = hkbBehaviorGraph_getNodeClone_ce3b0(self, node);
                         int rr = hkbBindable_copyVariablesToMembers(clone, ctx, false);
                         ((void (*)(void*, void*))(*(void***)clone)[0x38 / 8])(clone, ctx);
@@ -272,8 +272,8 @@ extern "C" void sub_140b29f40(Graph* self, Ctx* ctx, Opaque_140b29f40_out* out) 
             ((void (*)(void*, void*, int))(*(const hkMemoryAllocator_vtbl**)r2->heap)->blockFree)(r2->heap, old, 0x10);
         }
         self->dirty = 0;
-        cc->unk18 = saveA;
-        cc->unk20 = saveB;
+        cc->saveA = saveA;
+        cc->saveB = saveB;
         hkbBehaviorGraph_discardUnusedStateListenerClones(self);
         void* att = ctx->character->unk78;
         if (att && ((Struct_140b29f40_att*)(hkbWorld_getListeners(att)))->unk08 > 0) {

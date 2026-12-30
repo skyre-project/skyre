@@ -16,11 +16,11 @@ struct Struct_1411aae80_png {
 namespace {
 // Struct_1411aae80_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411aae80_rec {
-    unsigned int unk00;  // 00
+    unsigned int comp;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* text;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    unsigned long long newlen;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411aae80_rec) == 0x20, "Struct_1411aae80_rec layout");
 }
@@ -75,10 +75,10 @@ extern "C" void sub_1411aae80(char* png, PngInfoStruct* info, unsigned len) {
         png_warning_a16f0(png, "Not enough memory to process zTXt chunk.");
         png_free(png, text);
     } else {
-        rec->unk00 = comp;
-        rec->unk08 = text;
+        rec->comp = comp;
+        rec->text = text;
         rec->unk10 = text + prefix;
-        rec->unk18 = newlen;
+        rec->newlen = newlen;
         int r = png_set_text_2(png, info, rec, 1);
         png_free(png, rec);
         png_free(png, text);

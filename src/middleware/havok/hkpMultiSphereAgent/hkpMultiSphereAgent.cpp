@@ -29,9 +29,9 @@ struct Opaque_140c8e8f0_a5;
 namespace {
 // Struct_140c8e8f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8e8f0_a2 {
-    void* unk00;  // 00
+    void* basePtr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* orig;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8e8f0_a2) == 0x18, "Struct_140c8e8f0_a2 layout");
 }
@@ -112,8 +112,8 @@ void hkpMultiSphereAgent::processCollision_140c8e8f0(void* a2__p, void* a3__p, v
     Opaque_140c8e8f0_a3* bodyB = (Opaque_140c8e8f0_a3*)a3__p;
     Opaque_140c8e8f0_a4* collisionIn = (Opaque_140c8e8f0_a4*)a4__p;
     Opaque_140c8e8f0_a5* collectorOut = (Opaque_140c8e8f0_a5*)a5__p;
-    const TransformContext* src = (const TransformContext*)shapeCtx->unk10;
-    const char* basePtr = (const char*)shapeCtx->unk00;
+    const TransformContext* src = (const TransformContext*)shapeCtx->orig;
+    const char* basePtr = (const char*)shapeCtx->basePtr;
 
     TransformContext localCtx;
     localCtx.m0 = src->m0;
@@ -145,7 +145,7 @@ void hkpMultiSphereAgent::processCollision_140c8e8f0(void* a2__p, void* a3__p, v
     q.parentInput = shapeCtx;
 
     for (; count >= 0; --count, ++entry) {
-        const __m128* orig = (const __m128*)shapeCtx->unk10;
+        const __m128* orig = (const __m128*)shapeCtx->orig;
         uintptr_t idx = (uintptr_t)entry->offsetIndex + 3;
         const __m128* vecPtr = (const __m128*)(basePtr + idx * 16);
         __m128 v = *vecPtr;

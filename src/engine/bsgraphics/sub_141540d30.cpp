@@ -6,7 +6,7 @@ namespace {
 struct Struct_141540d30_self {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* third;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141540d30_self) == 0x18, "Struct_141540d30_self layout");
 }
@@ -15,6 +15,6 @@ extern "C" long long sub_141540d30(Struct_141540d30_self* self) {
     (*(void (**)(void*, int))(*(char**)first + 0x48))(first, 0);
     void* second = self->unk08;  // src: GUESS (low)
     (*(void (**)(void*, int))(*(char**)second + 0x48))(second, 0);
-    void* third = self->unk10;  // src: GUESS (low)
+    void* third = self->third;  // src: GUESS (low)
     return (*(long long (**)(void*, int))(*(char**)third + 0x48))(third, 0);
 }

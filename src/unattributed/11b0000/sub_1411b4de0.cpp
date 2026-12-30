@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1411b4de0_finalSlot) == 0x8, "Struct_1411b4de0_final
 namespace {
 // Struct_1411b4de0_heap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b4de0_heap {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -79,7 +79,7 @@ extern "C" bool sub_1411b4de0(Struct_1411b4de0_heap* heap /* src: GUESS (medium)
     index = 0;
     if (count) {
         do {
-            elements = (char*)heap->unk00;
+            elements = (char*)heap->elements;
             byteOffset = 8 * index;
             prevCount = count;
             target = (Opaque_1411b4de0_target*)*(void**)(elements + byteOffset);
@@ -96,7 +96,7 @@ extern "C" bool sub_1411b4de0(Struct_1411b4de0_heap* heap /* src: GUESS (medium)
                 newCount = heap->unk10 - 1;
                 heap->unk10 = newCount;
                 if ((unsigned)index < (newCount >> 1)) {
-                    slot = (Struct_1411b4de0_finalSlot*)((char*)heap->unk00 + byteOffset);
+                    slot = (Struct_1411b4de0_finalSlot*)((char*)heap->elements + byteOffset);
                     if (slot) {
                         movedItem = slot->unk00;
                         movedKey = slot->unk00;
@@ -111,16 +111,16 @@ extern "C" bool sub_1411b4de0(Struct_1411b4de0_heap* heap /* src: GUESS (medium)
                         while (1) {
                             child = 2 * hole + 1;
                             if (child < newCount - 1) {
-                                leftChild = (Struct_1411b4de0_childItem*)((char**)heap->unk00)[(size_t)child];
-                                rightChild = (Struct_1411b4de0_childItem*)((char**)heap->unk00)[(size_t)(2 * hole + 2)];
+                                leftChild = (Struct_1411b4de0_childItem*)((char**)heap->elements)[(size_t)child];
+                                rightChild = (Struct_1411b4de0_childItem*)((char**)heap->elements)[(size_t)(2 * hole + 2)];
                                 if (!leftChild || (rightChild && leftChild->unk0C > rightChild->unk0C))
                                     child = 2 * hole + 2;
                             }
-                            childItem = (Struct_1411b4de0_childItem*)((char**)heap->unk00)[(size_t)child];
-                            childSlot = &((Struct_1411b4de0_childSlot*)heap->unk00)[(size_t)child];
+                            childItem = (Struct_1411b4de0_childItem*)((char**)heap->elements)[(size_t)child];
+                            childSlot = &((Struct_1411b4de0_childSlot*)heap->elements)[(size_t)child];
                             if (!childItem || (movedKey && childItem->unk0C > movedKey->unk0C))
                                 goto LABEL_24;
-                            holeSlot = &((Struct_1411b4de0_childSlot*)heap->unk00)[(size_t)hole];
+                            holeSlot = &((Struct_1411b4de0_childSlot*)heap->elements)[(size_t)hole];
                             if (!holeSlot)
                                 goto LABEL_22;
                             if (!childSlot) {
@@ -140,7 +140,7 @@ extern "C" bool sub_1411b4de0(Struct_1411b4de0_heap* heap /* src: GUESS (medium)
                         }
                     LABEL_24:
                         if (hole != (unsigned)index) {
-                            finalSlot = &((Struct_1411b4de0_finalSlot*)heap->unk00)[(size_t)hole];
+                            finalSlot = &((Struct_1411b4de0_finalSlot*)heap->elements)[(size_t)hole];
                             if (finalSlot) {
                                 finalSlot->unk00 = movedItem;
                             } else {

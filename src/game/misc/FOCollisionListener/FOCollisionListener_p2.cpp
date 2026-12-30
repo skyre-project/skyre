@@ -56,7 +56,7 @@ namespace {
 // Struct_1403fc0f0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fc0f0_handle {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* rigidBody;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403fc0f0_handle) == 0x18, "Struct_1403fc0f0_handle layout");
 }
@@ -102,10 +102,10 @@ struct CountReset {
 namespace {
 // Struct_1403fc3c0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403fc3c0_e {
-    void* unk00;                        // 00
-    float unk08;                        // 08
+    void* refA;                        // 00  src: GUESS (low)
+    float damage;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* refB;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403fc3c0_e) == 0x18, "Struct_1403fc3c0_e layout");
 }
@@ -145,7 +145,7 @@ void FOCollisionListener::DealObjectDamage() {
 
         Struct_1403fc0f0_handle* handle = (Struct_1403fc0f0_handle*)it->a;  // src: GUESS (low) entry handle
         if (handle && it->f > 0.0f) {
-            hkpRigidBody* rigidBody = (hkpRigidBody*)(handle->unk10);
+            hkpRigidBody* rigidBody = (hkpRigidBody*)(handle->rigidBody);
             Struct_1403fc0f0_v10* collisionObj;
             TESObjectREFR* hitRef = (TESObjectREFR*)((rigidBody && (collisionObj = (Struct_1403fc0f0_v10*)bhkNiCollisionObject_Getbhk(rigidBody)) != 0) ? collisionObj->unk10 : nullptr);
 
@@ -280,21 +280,21 @@ void FOCollisionListener::StoreObjectDamageHelper(float f /* src: GUESS (low) */
             if (insertIdx != 0xFFFFFFFFu) {
                 char* d = *(char**)arrayPtr;
                 Struct_1403fc3c0_e* e = (Struct_1403fc3c0_e*)(d + ((unsigned long long)insertIdx * 3) * 8);  // src: GUESS (low)
-                e->unk00 = refA;
+                e->refA = refA;
                 if (refA) {
                     _InterlockedIncrement((volatile long*)&refA->unk08);
                     refB = refBSaved;
                     refA = (Struct_1403fc3c0_refA*)retainedRef;
                 }
-                e->unk00 = refA;
-                e->unk08 = damage;
-                e->unk10 = refB;
+                e->refA = refA;
+                e->damage = damage;
+                e->refB = refB;
                 if (refB) {
                     _InterlockedIncrement((volatile long*)&refB->refCount);
                     refB = refBSaved;
                     refA = (Struct_1403fc3c0_refA*)retainedRef;
                 }
-                e->unk10 = refB;
+                e->refB = refB;
             }
             (void)damageCopy;
             if (refB)

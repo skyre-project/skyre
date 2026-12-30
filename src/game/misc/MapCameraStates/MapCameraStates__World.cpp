@@ -38,7 +38,7 @@ namespace {
 struct Struct_140997a50_mapMgr {
     unsigned char _pad_0[0x4C];
     float unk4C;                        // 4C
-    void* unk50;                        // 50
+    void* world;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140997a50_mapMgr) == 0x58, "Struct_140997a50_mapMgr layout");
 }
@@ -85,8 +85,8 @@ namespace {
 // Struct_140997a50_mgr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140997a50_mgr2 {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float moveX;                        // 10  src: GUESS (low)
+    float moveY;                        // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140997a50_mgr2) == 0x18, "Struct_140997a50_mgr2 layout");
 }
@@ -98,8 +98,8 @@ namespace {
 // Struct_140997a50_camOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140997a50_camOut {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
+    float finalX;                        // 6C  src: GUESS (low)
+    float finalY;                        // 70  src: GUESS (low)
     float unk74;                        // 74
 };
 static_assert(sizeof(Struct_140997a50_camOut) == 0x78, "Struct_140997a50_camOut layout");
@@ -213,9 +213,9 @@ namespace {
 // Struct_1409976d0_pickResult: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409976d0_pickResult {
     unsigned char _pad_0[0x8];
-    Struct_1409976d0_hitObj* unk08;  // 08
+    Struct_1409976d0_hitObj* hitObj;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* hitNode;  // 18  src: GUESS (low)
 };
 }
 extern "C" char* TESWorldSpace_GetTerrainManager(TESWorldSpace* a);
@@ -250,7 +250,7 @@ namespace {
 // Struct_140998060_viewParams: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140998060_viewParams {
     unsigned int unk00;                 // 00
-    float unk04;                        // 04
+    float viewY;                        // 04  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -487,7 +487,7 @@ void MapCameraStates__World::Update_140997a50() {
     }
 
     NiPtrGuard camGuard;
-    float* world = (float*)mapMgr->unk50;  // src: GUESS (medium) worldspace, float bounds at 0x70..0x73
+    float* world = (float*)mapMgr->world;  // src: GUESS (medium) worldspace, float bounds at 0x70..0x73
     if (TESCamera_GetCameraRoot((char*)mapMgr, (void**)&camGuard.p) && world) {
         Struct_140996740* northData = (Struct_140996740*)TESWorldSpace_GetWorldMapData(world);  // src: GUESS (low) heading source
         float pitchRel = *(float*)(((char*)this) + 0x54) - (northData->unk18 * 0.017453292f);  // src: GUESS (medium) degrees->radians
@@ -533,8 +533,8 @@ void MapCameraStates__World::Update_140997a50() {
 
         float panSpeed = ((fMapWorldMaxPanSpeed_MapMenu - fMapWorldMinPanSpeed_MapMenu) * *(float*)(((char*)this) + 0x58)) + fMapWorldMinPanSpeed_MapMenu;
         Struct_140997a50_mgr2* mgr2 = (Struct_140997a50_mgr2*)*(char**)(((char*)this) + 0x10);
-        float moveY = mgr2->unk14;  // src: GUESS (low) pan input
-        float moveX = mgr2->unk10;  // src: GUESS (low) pan input
+        float moveY = mgr2->moveY;  // src: GUESS (low) pan input
+        float moveX = mgr2->moveX;  // src: GUESS (low) pan input
         float moveLen = 0.0f;
 
         if (moveX != NiPoint3_ZERO || moveY != g_HighProcessData_ctor_float || g_HighProcessData_ctor_float_2 != 0.0f) {
@@ -636,8 +636,8 @@ void MapCameraStates__World::Update_140997a50() {
         float finalX = (((zoomMax * *(float*)(((char*)this) + 0x44)) + *(float*)(((char*)this) + 0x38)) + *(float*)(((char*)this) + 0x2C)) + *(float*)(((char*)this) + 0x20);
 
         Struct_140997a50_camOut* camOut = (Struct_140997a50_camOut*)camGuard.p;
-        camOut->unk6C = finalX;
-        camOut->unk70 = finalY;
+        camOut->finalX = finalX;
+        camOut->finalY = finalY;
         camOut->unk74 = finalZ + newZ;
 
         UpdateDataScope updateScope;
@@ -717,10 +717,10 @@ unsigned char MapCameraStates__World::PickLand(TESWorldSpace* self, float x /* s
         Struct_1409976d0_pickResult* pickResult = (Struct_1409976d0_pickResult*)sub_1405166e0(TESWorldSpace_GetTerrainManager(self), origin, 1);  // src: GUESS (medium)
         bool needFallback = true;  // src: GUESS (medium)
         if (pickResult) {
-            Struct_1409976d0_hitObj* hitObj = pickResult->unk08;  // src: GUESS (medium)
+            Struct_1409976d0_hitObj* hitObj = pickResult->hitObj;  // src: GUESS (medium)
             if (hitObj) {
                 if (hitObj->unkF0 == 0) {
-                    NiAVObject* hitNode = (NiAVObject*)pickResult->unk18;  // src: GUESS (low)
+                    NiAVObject* hitNode = (NiAVObject*)pickResult->hitNode;  // src: GUESS (low)
                     if (hitNode) {
                         s64 zero = 0;  // src: GUESS (low)
                         NiAVObject_Update(hitNode, &zero);
@@ -768,7 +768,7 @@ unsigned char MapCameraStates__World::Init(void* viewParams__p) {
     const Struct_140998060_viewParams* viewParams /* src: GUESS (low) */ = (const Struct_140998060_viewParams*)viewParams__p;
     ((void (*)(MapCameraStates__World* a1))sub_1409984b0)((MapCameraStates__World*)((Struct_140998060_self*)this));
     *(uint32_t*)&((Struct_140998060_self*)this)->unk20 = viewParams->unk00;
-    float viewY = viewParams->unk04;  // src: GUESS (low)
+    float viewY = viewParams->viewY;  // src: GUESS (low)
     ((Struct_140998060_self*)this)->unk24 = viewY;
     ((Struct_140998060_self*)this)->unk28 = viewParams->unk08;
 

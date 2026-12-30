@@ -55,7 +55,7 @@ namespace {
 // Struct_14118daa0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118daa0_arr {
     Struct_14118daa0_unk00_el* unk00;   // 00
-    unsigned long long unk08;           // 08
+    unsigned long long size;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_14118daa0_arr) == 0x18, "Struct_14118daa0_arr layout");
@@ -143,9 +143,9 @@ extern "C" void sub_14118daa0(GVClass_141ab7768* self /* src: GUESS (medium) */)
 
     Struct_14118daa0_arr* arr = (Struct_14118daa0_arr*)&self->unk748;
     RenderStateEntry entry;
-    sub_141187220((char*)&entry, (char*)arr->unk00 + 0xF0ULL * arr->unk08 - 0xF0);
+    sub_141187220((char*)&entry, (char*)arr->unk00 + 0xF0ULL * arr->size - 0xF0);
 
-    uint64_t unk08 = arr->unk08;
+    uint64_t unk08 = arr->size;
     uint64_t unk10 = arr->unk10;
     uint64_t newSize = unk08 - 1;
     uint64_t reserveCount;
@@ -161,7 +161,7 @@ extern "C" void sub_14118daa0(GVClass_141ab7768* self /* src: GUESS (medium) */)
     GArrayDataBase_GRendererD3D1x_RTState_Reserve((void**)arr, arr, reserveCount);
 
 LABEL_12:
-    arr->unk08 = newSize;
+    arr->size = newSize;
     if (newSize > unk08) {
         char* unk00 = (char*)(arr->unk00)[unk08].unk00;
         Struct_14118daa0_v11* cursor = (Struct_14118daa0_v11*)(unk00 + 0xB4);

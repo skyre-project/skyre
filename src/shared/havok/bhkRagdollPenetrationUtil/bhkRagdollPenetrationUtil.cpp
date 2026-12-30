@@ -29,9 +29,9 @@ namespace {
 // Struct_141060190_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141060190_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* refA;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* refB;                        // 18  src: GUESS (low)
     char* unk20;                        // 20
 };
 static_assert(sizeof(Struct_141060190_entry) == 0x28, "Struct_141060190_entry layout");
@@ -178,10 +178,10 @@ void bhkRagdollPenetrationUtil::Clear() {
             continue;
         unsigned savedTag = *tag.p;  // src: GUESS (medium) (tag value saved before entry release)
         *tag.p = 0x36;
-        Opaque_141060190_refA* refA = (Opaque_141060190_refA*)entry->unk08;  // src: GUESS (medium)
+        Opaque_141060190_refA* refA = (Opaque_141060190_refA*)entry->refA;  // src: GUESS (medium)
         if (refA)
             hkReferencedObject_RemoveReference((RefObj*)refA);
-        Opaque_141060190_refB* refB = (Opaque_141060190_refB*)entry->unk18;  // src: GUESS (medium)
+        Opaque_141060190_refB* refB = (Opaque_141060190_refB*)entry->refB;  // src: GUESS (medium)
         if (refB)
             hkReferencedObject_RemoveReference((RefObj*)refB);
         void** obj = (void**)entry->unk10;  // src: GUESS (medium)

@@ -105,7 +105,7 @@ namespace {
 // Struct_140d3f930_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f930_chain {
     unsigned char _pad_0[0xC0];
-    char* unkC0;  // C0
+    char* next;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3f930_chain) == 0xC8, "Struct_140d3f930_chain layout");
 }
@@ -113,7 +113,7 @@ static_assert(sizeof(Struct_140d3f930_chain) == 0xC8, "Struct_140d3f930_chain la
 namespace {
 // Struct_140d3f930_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f930_cur {
-    Struct_140d3f930_rcobj* unk00;      // 00
+    Struct_140d3f930_rcobj* rcobj;      // 00  src: GUESS (low)
     unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
     char* unk28;                        // 28
 };
@@ -124,7 +124,7 @@ namespace {
 // Struct_140d3f930_k: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f930_k {
     char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* pLoadQueueMTHead;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f930_k) == 0x10, "Struct_140d3f930_k layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_140d3f930_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f930_link {
     unsigned char _pad_0[0x8];
-    Struct_140d3f930_link* unk08;  // 08
+    Struct_140d3f930_link* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     Struct_140d3f930_unk20* unk20;  // 20
 };
@@ -153,7 +153,7 @@ namespace {
 // Struct_140d3f930_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f930_tbl {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long mask;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d3f930_tbl) == 0x18, "Struct_140d3f930_tbl layout");
@@ -318,7 +318,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
     unsigned long long idx = 0;
     char** it;
     if (tbl) {
-        unsigned long long mask = tbl->unk08;
+        unsigned long long mask = tbl->mask;
         unsigned long long* e = (unsigned long long*)&tbl->unk10;
         do {
             if (*e != 0xfffffffffffffffeULL) break;
@@ -338,7 +338,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
                 Struct_140d3f930_cur* cur = (Struct_140d3f930_cur*)node;
                 node = cur->unk28;
                 GASValue_dtor((char*)&cur->unk08);
-                Struct_140d3f930_rcobj* rcobj = cur->unk00;
+                Struct_140d3f930_rcobj* rcobj = cur->rcobj;
                 int old = (rcobj->unk10)--;
                 if (old == 1) GASStringNode_ReleaseNode(rcobj);
                 HFree(cur);
@@ -373,7 +373,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
         do {
             ++total;
             link->unk20->unkC8 = 1;
-            link = link->unk08;
+            link = link->next;
         } while (link);
         if (total) {
             unsigned int done;
@@ -402,7 +402,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
     }
 
     for (Struct_140d3f930_k* k = (Struct_140d3f930_k*)self->pLoadQueueMTHead; k; k = (Struct_140d3f930_k*)self->pLoadQueueMTHead) {
-        self->pLoadQueueMTHead = k->unk08;
+        self->pLoadQueueMTHead = k->pLoadQueueMTHead;
         (*(void (**)(char*, int))(k->unk00))((char*)k, 1);
     }
 
@@ -416,8 +416,8 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
 
     Struct_140d3f930_chain* chain = (Struct_140d3f930_chain*)(*(void**)&self->pUnloadListHead);
     while (chain) {
-        char* next = chain->unkC0;
-        chain->unkC0 = 0;
+        char* next = chain->next;
+        chain->next = 0;
         GRefCountNTSImpl_Release(chain);
         chain = (Struct_140d3f930_chain*)next;
     }

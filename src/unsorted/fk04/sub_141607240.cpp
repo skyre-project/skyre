@@ -11,11 +11,11 @@ struct Struct_141607240_a2 {
     unsigned char _pad_0[0x38];
     unsigned char unk38;  // 38
     unsigned char _pad_39[0x13];
-    unsigned char unk4C;  // 4C
+    unsigned char down;  // 4C  src: GUESS (low)
     unsigned char _pad_4D[0x12B];
     unsigned char unk178;  // 178
     unsigned char _pad_179[0x13];
-    unsigned char unk18C;  // 18C
+    unsigned char enter;  // 18C  src: GUESS (low)
     unsigned char _pad_18D[0x3];
 };
 static_assert(sizeof(Struct_141607240_a2) == 0x190, "Struct_141607240_a2 layout");
@@ -25,8 +25,8 @@ extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* self, int index);  // 141
 extern "C" unsigned long long UI_button2_Activate(UIButtonControl* a1);  // 141609bc0
 
 extern "C" void sub_141607240(UI_Dialog* dialog /* src: GUESS (medium) */, Struct_141607240_a2* input /* src: GUESS (medium) */) {
-    uint8_t enter = input->unk18C;
-    input->unk18C = 0;
+    uint8_t enter = input->enter;
+    input->enter = 0;
     if (enter) {
         intptr_t idx = dialog->unk80;
         if (idx >= 0) {
@@ -54,8 +54,8 @@ extern "C" void sub_141607240(UI_Dialog* dialog /* src: GUESS (medium) */, Struc
         return;
     }
 
-    uint8_t down = input->unk4C;
-    input->unk4C = 0;
+    uint8_t down = input->down;
+    input->down = 0;
     if (down) {
         int next = dialog->unk80 + 1;
         char** begin = (char**)dialog->unk88;

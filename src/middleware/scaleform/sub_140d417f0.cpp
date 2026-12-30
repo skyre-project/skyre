@@ -9,7 +9,7 @@ namespace {
 // Struct_140d417f0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d417f0_e {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int wch;                          // 04  src: GUESS (low)
     unsigned int unk08;                 // 08
 };
 static_assert(sizeof(Struct_140d417f0_e) == 0xC, "Struct_140d417f0_e layout");
@@ -40,7 +40,7 @@ extern "C" long long sub_140d417f0(Struct_140d417f0_a1* eventRing /* src: GUESS 
     Struct_140d417f0_e* e = (Struct_140d417f0_e*)(&((unsigned int*)eventRing)[r]);
     *(int*)e = 1;
     e->unk08 = 0x80000000u;
-    e->unk04 = wch;
+    e->wch = wch;
     ((char*)e)[0xc] = ctrl;
     ((char*)e)[0xd] = 1;
     return r;

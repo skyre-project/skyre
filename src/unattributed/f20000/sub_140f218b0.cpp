@@ -13,8 +13,8 @@ struct Struct_140f218b0_ctx {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    int extraA;                          // 18  src: GUESS (medium)
+    int extraB;                          // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f218b0_ctx) == 0x20, "Struct_140f218b0_ctx layout");
 }
@@ -25,7 +25,7 @@ struct Struct_140f218b0_self {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140f218b0_self) == 0x128, "Struct_140f218b0_self layout");
@@ -45,17 +45,17 @@ struct CallCtx {
 }
 
 extern "C" int sub_140f218b0(Struct_140f218b0_self* self /* src: GUESS (medium) */, float scale /* src: GUESS (low) */, Struct_140f213a0* query /* src: GUESS (low) */, Struct_140f218b0_ctx* ctx /* src: GUESS (low) */) {
-    unsigned int count = self->unk122;  // src: GUESS (high) table count
+    unsigned int count = self->count;  // src: GUESS (high) table count
     int index = 0;  // src: GUESS (high) loop counter
-    if (!self->unk122)
+    if (!self->count)
         return 0;
     for (long long offset = 0;; offset += 8) {  // src: GUESS (high) byte offset into table
         Opaque_140f218b0_entry* entry = (Opaque_140f218b0_entry*)*(void**)((char*)self->unk118 + offset);  // src: GUESS (medium) table entry
         if (entry) {
             CallCtx c;  // src: GUESS (medium) call context
             c.src = ctx->unk08;
-            c.extraA = ctx->unk18;
-            c.extraB = ctx->unk1C;
+            c.extraA = ctx->extraA;
+            c.extraB = ctx->extraB;
             c.obj = entry;
             c.flag = 0;
             c.mode = 2;

@@ -27,7 +27,7 @@ namespace {
 // Struct_140af9290_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af9290_item {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int stateIndex;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af9290_item) == 0x6C, "Struct_140af9290_item layout");
 }
@@ -61,8 +61,8 @@ extern "C" unsigned int sub_140af9290(hkbStateMachine* self /* src: GUESS (high)
             long long stateOff = 8;
             do {
                 Struct_140af9290_item* item = (Struct_140af9290_item*)*(char**)(stateOff + (char*)self->states.data);
-                if (!item->unk68)
-                    item->unk68 = stateIdx;
+                if (!item->stateIndex)
+                    item->stateIndex = stateIdx;
                 hkMapBase_insert_a6a60((Map*)self->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc,
                                        (unsigned long long)(long long)((Struct_140af9290_data*)(*(char**)(stateOff + (char*)self->states.data)))->unk68,
                                        (unsigned long long)(long long)stateIdx++);

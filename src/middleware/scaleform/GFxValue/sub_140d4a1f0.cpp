@@ -7,7 +7,7 @@ struct Struct_140d4a1f0_a1 {
     unsigned char _pad_0[0x29];
     char unk29;  // 29
     unsigned char _pad_2A[0x22];
-    unsigned int unk4C;                 // 4C
+    unsigned int nextPos;                 // 4C  src: GUESS (low)
     int unk50;                          // 50
     int unk54;                          // 54
     unsigned char _pad_58[0x8];
@@ -21,17 +21,17 @@ extern "C" void GFxStream_SetPosition(char* a, int b);  // 140d79cc0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d4a1f0(Struct_140d4a1f0_a1* stream /* src: GUESS (medium) */) {
     int r8 = stream->unk50;
-    unsigned int edx = stream->unk4C;
+    unsigned int edx = stream->nextPos;
     stream->unk29 = 0;
     if ((int)(r8 - edx) < 1) {
         GFxStream_PopulateBuffer1((char*)stream);
-        edx = stream->unk4C;
+        edx = stream->nextPos;
         r8 = stream->unk50;
     }
     unsigned char bl = *(unsigned char*)((char*)stream->unk60 + (unsigned long long)edx);
     unsigned int nextPos = edx + 1;
     int ecx = stream->unk54 - r8;
-    stream->unk4C = nextPos;
+    stream->nextPos = nextPos;
     GFxStream_SetPosition((char*)stream, ecx - 1 + (int)nextPos);
     return bl >> 7;
 }

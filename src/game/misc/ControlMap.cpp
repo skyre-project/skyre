@@ -229,7 +229,7 @@ namespace {
 struct Struct_140cf03e0_block {
     long long unk00;                    // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140cf03e0_block) == 0x18, "Struct_140cf03e0_block layout");
@@ -396,7 +396,7 @@ namespace {
 struct Struct_140cf1150_list {
     Struct_140cf1150_unk00_el* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140cf1150_list) == 0x18, "Struct_140cf1150_list layout");
@@ -424,7 +424,7 @@ namespace {
 struct Struct_140cf1200_entry {
     void* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140cf1200_entry) == 0x18, "Struct_140cf1200_entry layout");
@@ -783,7 +783,7 @@ void* ControlMap::ClearControlMap() {
     if (slotArray) {
       long long entry = slotArray->unk00;  // src: GUESS (medium)
       if (entry) {
-        unsigned int count = slotArray->unk10;  // src: GUESS (medium)
+        unsigned int count = slotArray->count;  // src: GUESS (medium)
         if (count) {
           u64 left = count;  // src: GUESS (low)
           do {
@@ -794,7 +794,7 @@ void* ControlMap::ClearControlMap() {
           } while (left);
         }
         BSTArrayHeapAllocator_Deallocate(slotArray);
-        slotArray->unk10 = 0;
+        slotArray->count = 0;
       }
       Struct_140cf03e0_block* block = (Struct_140cf03e0_block*)*slotPtr;  // src: GUESS (medium)
       if (block) {
@@ -876,7 +876,7 @@ char ControlMap::GetMappingFromEventName(u64* key /* src: GUESS (medium) */, int
     if (!bucket)
         return 0;
     Struct_140cf1150_list* list = (Struct_140cf1150_list*)(bucket + (long long)recordIndex * 0x18);  // src: GUESS (medium)
-    unsigned int count = list->unk10;  // src: GUESS (medium)
+    unsigned int count = list->count;  // src: GUESS (medium)
     Struct_140cf1150_cur* cur = (Struct_140cf1150_cur*)(count ? (char*)list->unk00 : 0);  // src: GUESS (medium)
     for (;;) {
         char* end = count ? (char*)(list->unk00)[count].unk00 : 0;  // src: GUESS (medium)
@@ -904,9 +904,9 @@ unsigned short ControlMap::GetMappings(int index /* src: GUESS (medium) */, unsi
     unsigned short cursor = 3;  // starts after the 3-byte header (src: GUESS (low))
     *out = 2;
     Struct_140cf1200_entry* entry = &self->unk60[index];  // src: GUESS (medium)
-    Struct_140cf1200_base* base = (Struct_140cf1200_base*)((entry->unk10) ? (char*)entry->unk00 : 0);  // src: GUESS (medium)
+    Struct_140cf1200_base* base = (Struct_140cf1200_base*)((entry->count) ? (char*)entry->unk00 : 0);  // src: GUESS (medium)
     for (char* rec = (char*)&base->unk08; ; rec += 0x18) {  // src: GUESS (medium)
-        unsigned int count = entry->unk10;  // src: GUESS (high)
+        unsigned int count = entry->count;  // src: GUESS (high)
         char* recEnd = count ? (char*)entry->unk00 + 0x18 * count : 0;  // src: GUESS (medium)
         if (rec - 8 == recEnd || cursor >= capacity)
             break;

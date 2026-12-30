@@ -32,7 +32,7 @@ struct Struct_1404cdf30_entry {
     unsigned char _pad_0[0x8];
     unsigned short unk08;  // 08
     unsigned char _pad_A[0x6];
-    int unk10;  // 10
+    int bitIndex;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404cdf30_entry) == 0x18, "Struct_1404cdf30_entry layout");
@@ -59,7 +59,7 @@ extern "C" char sub_1404cdf30(Opaque_1404cdf30_obj* obj /* src: GUESS (medium) *
     ((unsigned int*)&key.q)[1] = srcHi;
     key.w = srcWord;
     short result = sub_1411df430((BSNavmesh*)(*owner), &key);  // src: GUESS (medium) 16-bit lookup result
-    long long bitIndex = entry->unk10;  // src: GUESS (medium) bit position within the slot
+    long long bitIndex = entry->bitIndex;  // src: GUESS (medium) bit position within the slot
     // Slot array lives at owner->0x28, each slot is 0x10 bytes, selected by entry->8.
     Struct_1404cdf30_slot* slot = (Struct_1404cdf30_slot*)(*(char**)(*owner + 0x28) + 0x10LL * entry->unk08);  // src: GUESS (medium) selected slot
     slot->unk0C |= 1u << bitIndex;

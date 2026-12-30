@@ -10,9 +10,9 @@ struct MemoryManager;
 namespace {
 // Struct_140ce3ca0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce3ca0_self {
-    void* unk00;  // 00
+    void* fillBuffer;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x30];
-    char unk38;                         // 38
+    char count;                         // 38  src: GUESS (low)
     char unk39;                         // 39
     unsigned char _pad_3A[0x6];
 };
@@ -24,8 +24,8 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140ce3ca0(Struct_140ce3ca0_self* self /* src: GUESS (high) */) {
-    if (self->unk00 == nullptr) {
-        unsigned count = (unsigned char)self->unk38;  // src: GUESS (medium) element count
+    if (self->fillBuffer == nullptr) {
+        unsigned count = (unsigned char)self->count;  // src: GUESS (medium) element count
         u64 hi;  // src: GUESS (high) high half of 64x32 product
         unsigned long long lo = _umul128(4, count, &hi);
         u64 allocSize = hi ? ~0ull : lo;  // src: GUESS (medium) byte size, saturated on overflow
@@ -34,7 +34,7 @@ extern "C" void sub_140ce3ca0(Struct_140ce3ca0_self* self /* src: GUESS (high) *
         // MemoryManager::GetThreadScrapHeap: allocates the buffer (align 0, not aligned)
         unsigned* fillBuf = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
         unsigned long long filled = 0;  // src: GUESS (medium) elements already written by unrolled loops
-        self->unk00 = fillBuf;
+        self->fillBuffer = fillBuf;
         unsigned* cursor = fillBuf;  // src: GUESS (medium) write pointer
         if (count) {
             if (count >= 4) {
@@ -55,10 +55,10 @@ extern "C" void sub_140ce3ca0(Struct_140ce3ca0_self* self /* src: GUESS (high) *
                     filled = (unsigned)filled + 4 * rounds;
                     do {
                         off += 0x10;
-                        *(unsigned*)(off + (unsigned long long)self->unk00 - 0x10) = 0x3C83126F;
-                        *(unsigned*)(off + (unsigned long long)self->unk00 - 0xC) = 0x3C83126F;
-                        *(unsigned*)(off + (unsigned long long)self->unk00 - 8) = 0x3C83126F;
-                        *(unsigned*)(off + (unsigned long long)self->unk00 - 4) = 0x3C83126F;
+                        *(unsigned*)(off + (unsigned long long)self->fillBuffer - 0x10) = 0x3C83126F;
+                        *(unsigned*)(off + (unsigned long long)self->fillBuffer - 0xC) = 0x3C83126F;
+                        *(unsigned*)(off + (unsigned long long)self->fillBuffer - 8) = 0x3C83126F;
+                        *(unsigned*)(off + (unsigned long long)self->fillBuffer - 4) = 0x3C83126F;
                         --roundsLeft;
                     } while (roundsLeft);
                 }
@@ -67,7 +67,7 @@ extern "C" void sub_140ce3ca0(Struct_140ce3ca0_self* self /* src: GUESS (high) *
                     u64 remaining = count - (unsigned)filled;  // src: GUESS (medium) elements left
                     do {
                         byteOff += 4;
-                        *(unsigned*)(byteOff + (unsigned long long)self->unk00 - 4) = 0x3C83126F;
+                        *(unsigned*)(byteOff + (unsigned long long)self->fillBuffer - 4) = 0x3C83126F;
                         --remaining;
                     } while (remaining);
                 }

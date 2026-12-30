@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140329df0_freeSlot) == 0x10, "Struct_140329df0_freeS
 namespace {
 // Struct_140329df0_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140329df0_outSlot {
-    Struct_140329df0_freeSlot* unk00;  // 00
+    Struct_140329df0_freeSlot* freeSlot;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140329df0_outSlot) == 0x8, "Struct_140329df0_outSlot layout");
 }
@@ -39,13 +39,13 @@ extern "C" char DAT_1431df758[];
 // Scans the table for `key`; claims the matching slot or the first free one via *outSlot.
 extern "C" unsigned char sub_140329df0(int key /* src: GUESS (medium) */, Struct_140329df0_outSlot* outSlot /* src: GUESS (medium) */) {
     unsigned char foundFlag = 0;  // src: GUESS (high)
-    outSlot->unk00 = 0;
+    outSlot->freeSlot = 0;
     unsigned int slotIndex = 0;  // src: GUESS (high)
     int* entry = (int*)g_BGSSoundCategory_InitItemImpl_data;  // src: GUESS (medium)
     int freeIndex = -1;  // src: GUESS (high)
     char* slot;  // src: GUESS (medium)
     do {
-        slot = (char*)outSlot->unk00;
+        slot = (char*)outSlot->freeSlot;
         if (slot) return foundFlag;
         int entryKey = *entry;  // src: GUESS (medium)
         if (freeIndex >= 0 || entryKey) {
@@ -53,7 +53,7 @@ extern "C" unsigned char sub_140329df0(int key /* src: GUESS (medium) */, Struct
             if (entryKey == key) {
                 foundFlag = 1;
                 slot = (char*)ARRAY_ELEMENT(Struct_140329df0_DAT_1431df750_el, g_SettingT, slotIndex);
-                *(void**)&outSlot->unk00 = slot;
+                *(void**)&outSlot->freeSlot = slot;
             }
         } else {
             freeIndex = slotIndex;
@@ -65,7 +65,7 @@ extern "C" unsigned char sub_140329df0(int key /* src: GUESS (medium) */, Struct
     unsigned char returnFlag = foundFlag;  // src: GUESS (medium)
     if (freeIndex >= 0) {
         Struct_140329df0_freeSlot* freeSlot = (Struct_140329df0_freeSlot*)ARRAY_ELEMENT(Struct_140329df0_DAT_1431df750_el, g_SettingT, freeIndex);  // src: GUESS (medium)
-        outSlot->unk00 = freeSlot;
+        outSlot->freeSlot = freeSlot;
         freeSlot->unk08 = key;  // key lives at +8 of each 0x50-byte slot
     }
     return returnFlag;  // src: GUESS (low)

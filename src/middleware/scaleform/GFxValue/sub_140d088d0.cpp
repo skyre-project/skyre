@@ -39,7 +39,7 @@ namespace {
 // Struct_140d088d0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d088d0_base {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long mask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d088d0_base) == 0x10, "Struct_140d088d0_base layout");
 }
@@ -66,8 +66,8 @@ static_assert(sizeof(Struct_140d088d0_node) == 0x20, "Struct_140d088d0_node layo
 namespace {
 // Struct_140d088d0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d088d0_t {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 00  src: GUESS (low)
+    unsigned long long capacity;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d088d0_t) == 0x10, "Struct_140d088d0_t layout");
 }
@@ -79,8 +79,8 @@ extern "C" void* sub_140d088d0(void** table /* src: GUESS (medium) */, void* hea
     if (t == 0) {
         GHashSetBase_GASStringNode_SetRawCapacity(table, heapOwner, 8);
     } else {
-        unsigned long long cnt = t->unk00;
-        unsigned long long cap = t->unk08;
+        unsigned long long cnt = t->count;
+        unsigned long long cap = t->capacity;
         if (5ULL * cnt > 4ULL * cap + 4ULL)
             GHashSetBase_GASStringNode_SetRawCapacity(table, heapOwner, 2ULL * cap + 2ULL);
     }
@@ -94,7 +94,7 @@ extern "C" void* sub_140d088d0(void** table /* src: GUESS (medium) */, void* hea
         *(unsigned long long*)&node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
         result = *keyHandle;
     } else {
-        unsigned long long mask = base->unk08;
+        unsigned long long mask = base->mask;
         unsigned long long j = idx;
         do {
             j = mask & (j + 1);

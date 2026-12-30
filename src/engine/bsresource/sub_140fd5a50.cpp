@@ -17,13 +17,13 @@ namespace {
 // Struct_140fd5a50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd5a50_table {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long probesLeft;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd5a50_table) == 0x10, "Struct_140fd5a50_table layout");
 }
 typedef unsigned long long u64;
 extern "C" long long sub_140fd5a50(Struct_140fd5a50_table* table /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, long long* hint /* src: GUESS (medium) */) {
-    int probesLeft = table->unk08;  // src: GUESS (medium) (starts as capacity, reused as loop counter)
+    int probesLeft = table->probesLeft;  // src: GUESS (medium) (starts as capacity, reused as loop counter)
     long long found = 0;  // src: GUESS (medium) (first matching or empty slot address)
     unsigned mask = probesLeft - 1;  // src: GUESS (low)
     unsigned hash = *key;  // src: GUESS (low)

@@ -72,7 +72,7 @@ namespace {
 // Struct_14030a310_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030a310_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 }
 extern "C" void* ForEachAndClearList(void** list, void* (*callback)(void*, void*), Opaque_1402a5f00_context* a3);
@@ -124,7 +124,7 @@ namespace {
 // Struct_14030a5d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030a5d0_list {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030a5d0_list) == 0x10, "Struct_14030a5d0_list layout");
 }
@@ -209,7 +209,7 @@ namespace {
 // Struct_14030a500_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030a500_owner {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float priority;  // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14030a500_owner) == 0x38, "Struct_14030a500_owner layout");
 }
@@ -217,7 +217,7 @@ namespace {
 // Struct_14030a500_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030a500_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030a500_node) == 0x10, "Struct_14030a500_node layout");
 }
@@ -225,7 +225,7 @@ namespace {
 // Struct_14030a500_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030a500_entry {
     long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    unsigned int priority;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     long long unk10;  // 10
 };
@@ -245,7 +245,7 @@ struct Struct_14030a580_entry {
     long long unk00;                    // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long entryData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14030a580_entry) == 0x18, "Struct_14030a580_entry layout");
 }
@@ -253,7 +253,7 @@ namespace {
 // Struct_14030a580_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030a580_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030a580_node) == 0x10, "Struct_14030a580_node layout");
 }
@@ -354,7 +354,7 @@ __int64* TESWeatherList::FlushList() {
     __int64* ret = 0;  // src: GUESS (low)
     while (node) {
         ret = ((FreeFn)operator_delete_sized)((void*)node->unk00, 0x18);
-        node = (Struct_14030a310_node*)node->unk08;
+        node = (Struct_14030a310_node*)node->next;
     }
     // Second list: detach each entry, release the current head, then free the entry.
     Struct_14030a310* cur = (Struct_14030a310*)*(__int64*)&self->dataHeader.flags;  // src: GUESS (medium)
@@ -468,8 +468,8 @@ void TESWeatherList::LoadWeatherListChunk(void* list__p, TESFile* file /* src: G
         if (entry) {
             if (list->unk00) {
                 ListNode* node = new ListNode((WeatherEntry_14030a5d0*)list->unk00);  // src: GUESS (medium)
-                node->next = (ListNode*)list->unk08;
-                list->unk08 = (__int64)node;
+                node->next = (ListNode*)list->next;
+                list->next = (__int64)node;
             }
             list->unk00 = (__int64)entry;
         }
@@ -504,14 +504,14 @@ long long TESWeatherList::GetWeatherOfType(char bitIndex /* src: GUESS (high) */
         Struct_14030a500_item* item = (Struct_14030a500_item*)entry->unk00;  // src: GUESS (medium) candidate item
         unsigned int priority;  // src: GUESS (medium) priority value
         if (owner)
-            priority = (unsigned int)(long long)owner->unk34;
+            priority = (unsigned int)(long long)owner->priority;
         else
-            priority = entry->unk08;
+            priority = entry->priority;
         if (item && ((unsigned char)(1u << bitIndex) & item->unk66F) != 0 && priority < bestPriority) {
             result = entry->unk00;
             bestPriority = priority;
         }
-        node = (Struct_14030a500_node*)node->unk08;
+        node = (Struct_14030a500_node*)node->next;
     }
     return result;
 }
@@ -528,11 +528,11 @@ bool TESWeatherList::UsesWeather(TESWeather* key /* src: GUESS (medium) */) {
         if (!entry) break;
         found = false;
         if (entry->unk00 == (long long)key) {
-            Struct_14030a580_entryData* entryData = (Struct_14030a580_entryData*)entry->unk10;  // src: GUESS (low) sub-object at entry+0x10
+            Struct_14030a580_entryData* entryData = (Struct_14030a580_entryData*)entry->entryData;  // src: GUESS (low) sub-object at entry+0x10
             int value = entryData ? (int)(long long)entryData->unk34 : entry->unk08;  // src: GUESS (low)
             if (value) found = true;
         }
-        node = (Struct_14030a580_node*)node->unk08;
+        node = (Struct_14030a580_node*)node->next;
         if (found) break;
     }
     return found;

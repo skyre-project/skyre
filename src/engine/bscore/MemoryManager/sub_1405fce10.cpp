@@ -37,7 +37,7 @@ namespace {
 // Struct_1405fce10_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fce10_cur {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long ctrl;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_1405fce10_cur) == 0x18, "Struct_1405fce10_cur layout");
@@ -50,7 +50,7 @@ namespace {
 // Struct_1405fce10_srcShared: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fce10_srcShared {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long ctrl;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fce10_srcShared) == 0x10, "Struct_1405fce10_srcShared layout");
 }
@@ -76,21 +76,21 @@ extern "C" __int64 sub_1405fce10(Struct_1405fce10_srcShared* srcShared /* src: G
     node = (Struct_1405fce10_cur*)ret;
     if (ret) {
         // copy shared pointer into the new node, addref control block
-        ctrl = (Struct_1405fce10_ctrl*)srcShared->unk08;
+        ctrl = (Struct_1405fce10_ctrl*)srcShared->ctrl;
         if (ctrl)
             _InterlockedIncrement((volatile long*)&ctrl->unk08);
-        ctrl = (Struct_1405fce10_ctrl*)srcShared->unk08;
+        ctrl = (Struct_1405fce10_ctrl*)srcShared->ctrl;
         obj = srcShared->unk00;
         objSaved = srcShared->unk00;
         ret = 0;
         node->unk00 = 0;
-        node->unk08 = 0;
+        node->ctrl = 0;
         if (ctrl) {
             _InterlockedIncrement((volatile long*)&ctrl->unk08);
             obj = objSaved;
         }
         node->unk00 = obj;
-        node->unk08 = (__int64)ctrl;
+        node->ctrl = (__int64)ctrl;
         node->unk10 = 0;
         // drop the temporary reference on the control block; destroy it when both counts reach zero
         if (ctrl) {
@@ -115,7 +115,7 @@ extern "C" __int64 sub_1405fce10(Struct_1405fce10_srcShared* srcShared /* src: G
         listHead[0] = (__int64)node;
     }
     // release the temporary reference on the source control block
-    ctrl2 = (Struct_1405fce10_ctrl2*)srcShared->unk08;
+    ctrl2 = (Struct_1405fce10_ctrl2*)srcShared->ctrl;
     if (ctrl2) {
         ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ctrl2->unk08, 0xFFFFFFFF);
         if ((int)ret == 1) {

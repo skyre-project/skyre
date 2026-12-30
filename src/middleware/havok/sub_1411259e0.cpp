@@ -18,7 +18,7 @@ namespace {
 // Struct_1411259e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411259e0_cur {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -29,7 +29,7 @@ namespace {
 // Struct_1411259e0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411259e0_cur2 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -40,7 +40,7 @@ namespace {
 // Struct_1411259e0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411259e0_shape {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int type;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411259e0_shape) == 0x1C, "Struct_1411259e0_shape layout");
 }
@@ -55,9 +55,9 @@ struct Struct_1411259e0_a2 {
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
     void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* aabbTreeRoot;                        // 50  src: GUESS (low)
     void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* tree;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411259e0_a2) == 0x68, "Struct_1411259e0_a2 layout");
 }
@@ -66,13 +66,13 @@ namespace {
 // Struct_1411259e0_cmd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411259e0_cmd {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
+    float hitFraction;                        // 10  src: GUESS (medium)
     float unk14;                        // 14
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
+    void* coll;                        // 20  src: GUESS (low)
+    unsigned long long pts;           // 28  src: GUESS (low)
+    unsigned int capacity;                 // 30  src: GUESS (low)
+    unsigned int numPoints;                 // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411259e0_cmd) == 0x38, "Struct_1411259e0_cmd layout");
 }
@@ -80,9 +80,9 @@ static_assert(sizeof(Struct_1411259e0_cmd) == 0x38, "Struct_1411259e0_cmd layout
 namespace {
 // Struct_1411259e0_coll2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411259e0_coll2 {
-    void* unk00;  // 00
+    void* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* motion;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411259e0_coll2) == 0x18, "Struct_1411259e0_coll2 layout");
 }
@@ -93,9 +93,9 @@ struct Struct_1411259e0_src {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
+    float maxExtraPenetration;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
+    unsigned long long filter;           // 18  src: GUESS (medium)
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
@@ -206,7 +206,7 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = "TtCollQueryWorldLinearCast";
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
@@ -231,13 +231,13 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
     *(uint64_t*)&fixedColl.capacity = 1;
     *(uint32_t*)&fixedColl.earlyOutHitFraction = 0x7f7fffee;
 
-    collector.filter = src->unk18;
+    collector.filter = src->filter;
     collector.castCollector = &fixedColl;
     collector.field40 = src->unk00;
     collector.field48 = src->unk08;
     collector.field4C = src->unk0C;
-    collector.maxExtraPenetration = src->unk10;
-    collector.field58 = src->unk18;
+    collector.maxExtraPenetration = src->maxExtraPenetration;
+    collector.field58 = src->filter;
     collector.field60 = src->unk20;
     collector.field68 = src->unk28;
     collector.field70 = *(__m128*)&src->unk30[0];
@@ -249,24 +249,24 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
         int64_t offset = 0;
         do {
             Struct_1411259e0_cmd* cmd = (Struct_1411259e0_cmd*)((uint8_t*)castJob->unk38 + offset);
-            uint64_t pts = cmd->unk28;
-            uint32_t cap = cmd->unk30;
+            uint64_t pts = cmd->pts;
+            uint32_t cap = cmd->capacity;
             fixedColl.points = pts;
             fixedColl.vftable = vtbl_14193f248;
             fixedColl.capacity = cap;
             fixedColl.numPoints = 0;
             *(uint32_t*)&fixedColl.earlyOutHitFraction = 0x7f7fffee;
 
-            Struct_1411259e0_coll2* coll = (Struct_1411259e0_coll2*)cmd->unk20;
+            Struct_1411259e0_coll2* coll = (Struct_1411259e0_coll2*)cmd->coll;
             __m128 to = *(__m128*)cmd;
-            Struct_1411259e0_motion* motion = (Struct_1411259e0_motion*)coll->unk10;
+            Struct_1411259e0_motion* motion = (Struct_1411259e0_motion*)coll->motion;
             __m128 diff = _mm_sub_ps(to, *(__m128*)&motion->unk30[0]);
             collector.collidable = (uint64_t)coll;
 
-            Struct_1411259e0_shape* shape = (Struct_1411259e0_shape*)coll->unk00;
+            Struct_1411259e0_shape* shape = (Struct_1411259e0_shape*)coll->shape;
             __m128 sq = _mm_mul_ps(diff, diff);
-            collector.type = shape->unk18;
-            collector.hitFraction = cmd->unk10;
+            collector.type = shape->type;
+            collector.hitFraction = cmd->hitFraction;
             float maxExtra = cmd->unk14;
             __m128 y = _mm_shuffle_ps(sq, sq, 0x55);
             __m128 xy = _mm_add_ss(y, sq);
@@ -278,13 +278,13 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
             float len = _mm_cvtss_f32(_mm_sqrt_ss(sum0));
             collector.pathLen = len;
 
-            Struct_1411259e0_coll2* coll2 = (Struct_1411259e0_coll2*)cmd->unk20;
+            Struct_1411259e0_coll2* coll2 = (Struct_1411259e0_coll2*)cmd->coll;
             float tol = cmd->unk14;
             if (castJob->unk48 != nullptr) {
                 castIn.userData = 0;
-                uint8_t* sh = (uint8_t*)coll2->unk00;
+                uint8_t* sh = (uint8_t*)coll2->shape;
                 (*(void(__fastcall**)(void*, void*, float, void*))(*(uint64_t*)sh + 0x38))(
-                    sh, coll2->unk10, tol, &aabb);
+                    sh, coll2->motion, tol, &aabb);
                 __m128 vmax = aabb.max;
                 __m128 half = _mm_shuffle_ps(hkQuadRealHalf, hkQuadRealHalf, 0);
                 __m128 one = kVec4_1_copy2;
@@ -302,15 +302,15 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
                 (*(void(__fastcall**)(void*, void*, void*))(*(uint64_t*)bp + 0xe8))(
                     bp, &castIn, &collector.vftable0);
             } else {
-                uint8_t* sh = (uint8_t*)coll2->unk00;
+                uint8_t* sh = (uint8_t*)coll2->shape;
                 (*(void(__fastcall**)(void*, void*, float, void*))(*(uint64_t*)sh + 0x38))(
-                    sh, coll2->unk10, tol, &aabb);
+                    sh, coll2->motion, tol, &aabb);
                 __m128 vmax = aabb.max;
                 __m128 half = _mm_shuffle_ps(hkQuadRealHalf, hkQuadRealHalf, 0);
                 __m128 center = _mm_mul_ps(_mm_add_ps(vmax, aabb.min), half);
                 __m128 ext = _mm_mul_ps(_mm_sub_ps(vmax, aabb.min), half);
                 __m128 endPt = _mm_add_ps(center, diff);
-                void* aabbTreeRoot = castJob->unk50;
+                void* aabbTreeRoot = castJob->aabbTreeRoot;
                 if (aabbTreeRoot != 0 || castJob->unk58 != 0) {
                     castIn.from = center;
                     castIn.to = endPt;
@@ -318,7 +318,7 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
                     hkAabbTree_linearCast_39f00(aabbTreeRoot, &aabb, &castIn, &collector.vftable2, 0.0f, 0, 0);
                     hkAabbTreeQueryUtils_castAabb(castJob->unk58, &aabb, &castIn, &collector.vftable3, 0.0f, 0, 0);
                 }
-                void* tree = castJob->unk60;
+                void* tree = castJob->tree;
                 if (tree != 0) {
                     castIn.from = center;
                     castIn.to = endPt;
@@ -327,7 +327,7 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
                 }
             }
             ++i;
-            cmd->unk34 = fixedColl.numPoints;
+            cmd->numPoints = fixedColl.numPoints;
             offset += 0x40;
         } while (i < castJob->unk40);
     }
@@ -337,7 +337,7 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
     if ((uint64_t)cur2 < tls2->unk18) {
         cur2->unk00 = str_Et;
         uint64_t tsc = __rdtsc();
-        cur2->unk08 = tsc;
+        cur2->tsc = tsc;
         tls2->unk08 = (uint64_t)&cur2->unk10;
     }
 

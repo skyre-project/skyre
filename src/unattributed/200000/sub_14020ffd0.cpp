@@ -22,7 +22,7 @@ namespace {
 // Struct_14020ffd0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020ffd0_node {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int count;  // 3FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020ffd0_node) == 0x400, "Struct_14020ffd0_node layout");
 }
@@ -86,12 +86,12 @@ extern "C" char sub_14020ffd0(DirTreeNode* tree /* src: GUESS (medium) */, char*
         for (;;) {
             Struct_14020ffd0_node* node = (Struct_14020ffd0_node*)*(char**)&((Struct_14020ffd0_path_a*)path)->unk00[lvl].unk00;  // src: GUESS (medium)
             unsigned long long slot = *(unsigned*)&((Struct_14020ffd0_path_a*)path)->unk40[lvl];  // src: GUESS (medium)
-            unsigned count = node->unk3FC;  // src: GUESS (medium)
+            unsigned count = node->count;  // src: GUESS (medium)
             if (count < 0x3e) {
                 ShiftSlotRunUpByOne(*(char**)&((Struct_14020ffd0_path_a*)path)->unk00[lvl].unk00, slot, count);
                 ((unsigned long long*)node)[slot] = sepKey;
                 ((Struct_14020ffd0_node_a*)node)->unk1F0[(unsigned)(slot + 1)] = sepAux;
-                node->unk3FC = count + 1;
+                node->count = count + 1;
             l5:
                 needRoot = 0;
             l6:

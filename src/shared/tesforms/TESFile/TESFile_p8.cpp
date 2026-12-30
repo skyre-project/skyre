@@ -16,7 +16,7 @@ namespace {
 // Struct_1401cbaf0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401cbaf0_entry {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cbaf0_entry) == 0x10, "Struct_1401cbaf0_entry layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1401cc4e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401cc4e0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cc4e0_node) == 0x10, "Struct_1401cc4e0_node layout");
 }
@@ -65,14 +65,14 @@ bool TESFile::GenIndexTable(Struct_1401cbaf0* loaded__p) {
                         resolved[i] = loadedFile;
                         break;
                     }
-                    entry = (Struct_1401cbaf0_entry*)entry->unk08;
+                    entry = (Struct_1401cbaf0_entry*)entry->next;
                     if (!entry || !entry->unk00) {
                         resolved[i] = 0;
                         ok = false;
                     }
                 }
                 i = (unsigned)(i + 1);
-                masterName = (Struct_1401cbaf0_entry*)masterName->unk08;
+                masterName = (Struct_1401cbaf0_entry*)masterName->next;
             } while (masterName);
         }
     } else {
@@ -109,8 +109,8 @@ __int64 TESFile::MastersChanged() {
         LABEL_11:
             mismatch = 1;
         }
-        pathNode = (Struct_1401cbaf0_entry*)pathNode->unk08;
-        sizeNode = (Struct_1401cbaf0_entry*)sizeNode->unk08;
+        pathNode = (Struct_1401cbaf0_entry*)pathNode->next;
+        sizeNode = (Struct_1401cbaf0_entry*)sizeNode->next;
         if (!pathNode) return mismatch;
     }
 }
@@ -122,10 +122,10 @@ unsigned long long TESFile::CheckMastersPresent() {
     Struct_1401cc4e0_node* node = (Struct_1401cc4e0_node*)&this->masters;  // src: GUESS (medium) list head at masters
     if (node == 0) return 1;
     do {
-        if (node->unk08 == 0 && node->unk00 == 0) break;  // empty tail node ends the walk
+        if (node->next == 0 && node->unk00 == 0) break;  // empty tail node ends the walk
         TESFile* found = g_pTESDataHandler->GetListFile((const char*)node->unk00);  // src: GUESS (medium) per-entry check result
         if (found == 0) return 0;
-        node = (Struct_1401cc4e0_node*)node->unk08;
+        node = (Struct_1401cc4e0_node*)node->next;
     } while (node != 0);
     return 1;
 }

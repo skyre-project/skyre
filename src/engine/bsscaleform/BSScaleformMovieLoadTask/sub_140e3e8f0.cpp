@@ -28,7 +28,7 @@ struct Struct_140e3e8f0_textContext {
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
+    void* textFactory;                        // 30  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
@@ -66,7 +66,7 @@ extern "C" StyledTextContextRecord* sub_140e3e8f0(GFxStyledText* self /* src: GU
             textContext->unk20 = 100;
             textContext->unk24 = 100;
             textContext->unk28 = 1;
-            textContext->unk30 = textFactory;
+            textContext->textFactory = textFactory;
             textContext->unk38 = 1;
             GFxValue_ctor_fcc30(&textContext->unk40, (GMemoryHeap*)textFactory);
             GFxValue_ctor_fcc30(&textContext->unk50, (GMemoryHeap*)textFactory);

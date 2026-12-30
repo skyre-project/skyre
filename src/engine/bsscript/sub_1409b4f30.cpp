@@ -43,7 +43,7 @@ struct Struct_1409b4f30_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     Struct_1409b4f30_entry* unk08;      // 08
-    Struct_1409b4f30_node* unk10;       // 10
+    Struct_1409b4f30_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4f30_node) == 0x18, "Struct_1409b4f30_node layout");
 }
@@ -97,7 +97,7 @@ extern "C" long long sub_1409b4f30(Struct_1409b4dd0* self /* src: GUESS (medium)
     bucketArray = (char*)self->unkD0;
     if (bucketArray) {
         node = &((Struct_1409b4f30_node*)bucketArray)[(unsigned long long)((self->unkB4 - 1) & hash)];
-        for (atChainEnd = (node->unk10 == nullptr); !atChainEnd; atChainEnd = ((char*)node == (char*)self->unkC0)) {
+        for (atChainEnd = (node->next == nullptr); !atChainEnd; atChainEnd = ((char*)node == (char*)self->unkC0)) {
             if (node->unk00 == key) {
                 refCount = (volatile long*)node->unk08;
                 if (refCount) {
@@ -114,7 +114,7 @@ extern "C" long long sub_1409b4f30(Struct_1409b4dd0* self /* src: GUESS (medium)
                 }
                 break;
             }
-            node = node->unk10;
+            node = node->next;
         }
     }
     found = 0;

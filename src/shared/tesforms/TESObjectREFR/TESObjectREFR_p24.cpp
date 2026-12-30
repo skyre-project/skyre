@@ -59,7 +59,7 @@ namespace {
 // Struct_1402f52b0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f52b0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1402f52b0_rtti* unk08;  // 08
+    Struct_1402f52b0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f52b0_rtti) == 0x10, "Struct_1402f52b0_rtti layout");
 }
@@ -132,7 +132,7 @@ void TESObjectREFR::UpdateAddonNodeSoundsRecursive(void* node__p, bool inherited
     unsigned childIndex = 0;  // src: GUESS (medium)
     if (rtti) {
         while ((char*)rtti != BSValueNode_ms_RTTI) {
-            rtti = rtti->unk08;
+            rtti = rtti->next;
             if (!rtti) goto next;
         }
         BGSAddonNode* addon = TESDataHandler_GetAddonNode(g_pTESDataHandler, node->unk12C);  // src: GUESS (medium)

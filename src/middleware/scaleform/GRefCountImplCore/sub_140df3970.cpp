@@ -33,9 +33,9 @@ static_assert(sizeof(Struct_140df3970_self) == 0x20, "Struct_140df3970_self layo
 namespace {
 // Struct_140df3970_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3970_v7 {
-    void* unk00;                        // 00
+    void* reloadedLoadProcesses;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* loadTask;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df3970_v7) == 0x18, "Struct_140df3970_v7 layout");
 }
@@ -61,12 +61,12 @@ extern "C" void* sub_140df3970(Struct_140df3970_self* loadTask /* src: GUESS (me
     EnterCriticalSection((LPCRITICAL_SECTION)&loaderImpl->LoadProcessesLock_cs);
     Struct_140df3970_v7* loadProcesses = (Struct_140df3970_v7*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x18u, 0);
     if (loadProcesses)
-        loadProcesses->unk10 = loadTask;
+        loadProcesses->loadTask = loadTask;
     else
         loadProcesses = nullptr;
     void* reloadedLoadProcesses = loaderImpl->LoadProcesses;
     loadProcesses->unk08 = &loaderImpl->LoadProcesses;
-    loadProcesses->unk00 = reloadedLoadProcesses;
+    loadProcesses->reloadedLoadProcesses = reloadedLoadProcesses;
     ((Struct_140df3970_unk38*)loaderImpl->LoadProcesses)->unk08 = loadProcesses;
     loaderImpl->LoadProcesses = loadProcesses;
     LeaveCriticalSection((LPCRITICAL_SECTION)&loaderImpl->LoadProcessesLock_cs);

@@ -84,7 +84,7 @@ namespace {
 // Struct_1407fda30_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407fda30_listNode {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fda30_listNode) == 0x10, "Struct_1407fda30_listNode layout");
 }
@@ -213,7 +213,7 @@ extern "C" TESObjectREFR* sub_1407fda30(__m128* ray /* src: GUESS (medium) */, P
                     Opaque_1407fda30_entry* foundEntry = nullptr;
                     Struct_1407fda30_listNode* listNode = (Struct_1407fda30_listNode*)&self->impacts;
                     while (listNode) {
-                        Opaque_1407fda30_next* next = (Opaque_1407fda30_next*)listNode->unk08;
+                        Opaque_1407fda30_next* next = (Opaque_1407fda30_next*)listNode->next;
                         if (!next && !listNode->unk00) {
                             break;
                         }

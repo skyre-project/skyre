@@ -49,7 +49,7 @@ namespace {
 // Struct_140d9efb0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9efb0_v4 {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* transformSlot;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d9efb0_v4) == 0x70, "Struct_140d9efb0_v4 layout");
 }
@@ -126,7 +126,7 @@ extern "C" void sub_140d9efb0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     if (!colorObject)
         return;
 
-    Struct_140d9efb0_v5* transformSlot = (Struct_140d9efb0_v5*)colorObject->unk68;
+    Struct_140d9efb0_v5* transformSlot = (Struct_140d9efb0_v5*)colorObject->transformSlot;
     if (transformSlot) {
         Struct_140d9efb0_target* target = (Struct_140d9efb0_target*)transformSlot->unk08;
         if (target) {
@@ -139,7 +139,7 @@ extern "C" void sub_140d9efb0(GASFnCall* fnCall /* src: GUESS (medium) */) {
                 GMemoryHeap* heap = GMemory_pGlobalHeap;
                 heap->vtbl->Free(heap, transformSlot);
             }
-            colorObject->unk68 = nullptr;
+            colorObject->transformSlot = nullptr;
         }
     }
 

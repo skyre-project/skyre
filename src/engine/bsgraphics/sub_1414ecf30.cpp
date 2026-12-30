@@ -26,7 +26,7 @@ struct Struct_1414ecf30_childNode {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1414ecf30_childNode) == 0x128, "Struct_1414ecf30_childNode layout");
@@ -64,7 +64,7 @@ extern "C" unsigned long long sub_1414ecf30(long long* o /* src: GUESS (medium) 
         } else {
             Struct_1414ecf30_childNode* childNode = (Struct_1414ecf30_childNode*)VCALL(o, 0x18);  // src: GUESS (medium) child container
             if (childNode == 0) return 0;
-            unsigned short childCount = childNode->unk122;  // src: GUESS (medium) child count
+            unsigned short childCount = childNode->childCount;  // src: GUESS (medium) child count
             for (unsigned idx = 0; idx < childCount; ++idx) {  // src: GUESS (medium) child index
                 if ((int)r == 1) return r;  // a child reported success; stop early
                 r = sub_1414ecf30(*(long long**)(childNode->unk118 + (unsigned long long)idx * 8), pv);

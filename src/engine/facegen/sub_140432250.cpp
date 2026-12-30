@@ -31,7 +31,7 @@ struct Struct_140432250_self {
     unsigned int unk08;                 // 08
     float unk0C;                        // 0C
     void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned int count;                 // 18  src: GUESS (low)
     unsigned char unk1C;                // 1C
     unsigned char _pad_1D[0x3];
 };
@@ -45,7 +45,7 @@ extern "C" char* sub_140432250(Struct_140432250_self* self /* src: GUESS (medium
         self->unk1C = src->unk1C;
         // vfunc at +0x78 is resynced with the copied type id; the bool argument is passed as true
         (*(void (**)(void*, unsigned, bool))(self->unk00)->unk78)(self, src->unk18, true);
-        unsigned count = self->unk18;  // src: GUESS (medium)
+        unsigned count = self->count;  // src: GUESS (medium)
         unsigned index = 0;  // src: GUESS (medium)
         if (count) {
             unsigned newCount;  // src: GUESS (medium)
@@ -62,7 +62,7 @@ extern "C" char* sub_140432250(Struct_140432250_self* self /* src: GUESS (medium
                         dst[index] = srcValue;
                         // a changed element marks the object as dirty
                         self->unk1C = 0;
-                        newCount = self->unk18;
+                        newCount = self->count;
                     }
                 }
                 index++;

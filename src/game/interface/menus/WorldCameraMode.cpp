@@ -132,7 +132,7 @@ namespace {
 // Struct_1409a0a40_savedCell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a0a40_savedCell {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* attachedData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a0a40_savedCell) == 0x18, "Struct_1409a0a40_savedCell layout");
 }
@@ -309,7 +309,7 @@ long long WorldCameraMode::SwitchWorldToLOD() {
         if (!curCell)
             goto L15;
         if ((char*)savedCell != TESWorldSpace_GetTerrainManager((char*)curCell)) {
-            BGSTerrainNode* attachedData = (BGSTerrainNode*)savedCell->unk10;  // src: GUESS (low)
+            BGSTerrainNode* attachedData = (BGSTerrainNode*)savedCell->attachedData;  // src: GUESS (low)
             if (attachedData)
                 BGSTerrainNode_Show(attachedData, 0);
         }

@@ -8,7 +8,7 @@ namespace {
 struct Struct_140cf69d0_chunk {
     unsigned char _pad_0[0x3E0];
     unsigned char unk3E0[0x20];         // 3E0  src: SHAPE (embedded object: address only)
-    long long unk400;                   // 400
+    long long pReserved;                   // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf69d0_chunk) == 0x408, "Struct_140cf69d0_chunk layout");
 }
@@ -21,7 +21,7 @@ extern "C" void sub_140cf69d0(GASPagedStack_GASValue_32* p) {
         return;
     }
     Struct_140cf69d0_chunk* chunk = (Struct_140cf69d0_chunk*)*(long long*)((long long)p->Pages_Data - 8 + (long long)p->Pages_Size * 8);
-    chunk->unk400 = p->pReserved;
+    chunk->pReserved = p->pReserved;
     p->pReserved = (long long)chunk;
     unsigned long long uVar1 = (unsigned long long)p->Pages_Size - 1;
     unsigned long long uVar3;
@@ -45,7 +45,7 @@ extern "C" void sub_140cf69d0(GASPagedStack_GASValue_32* p) {
     p->Pages_Size = uVar1;
     chunk = (Struct_140cf69d0_chunk*)*(long long*)((long long)p->Pages_Data - 8 + (long long)uVar1 * 8);
     p->pPageStart = (long long)chunk;
-    p->pPageEnd = (long long)&chunk->unk400;
+    p->pPageEnd = (long long)&chunk->pReserved;
     p->pCurrent = (long long)&chunk->unk3E0;
     if ((unsigned long long)p->Pages_Size > 1) {
         chunk = (Struct_140cf69d0_chunk*)(*(long long*)((long long)p->Pages_Data - 0x10 + (long long)p->Pages_Size * 8) + 0x3e0);

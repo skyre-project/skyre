@@ -9,7 +9,7 @@
 namespace {
 // Struct_140496510_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140496510_entry {
-    unsigned int unk00;  // 00
+    unsigned int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     char* unk08;  // 08
 };
@@ -81,7 +81,7 @@ void BGSVisitProceduresInitActorLocation::SetInitialRef(unsigned* handlePtr /* s
     unsigned handle = *handlePtr;  // src: GUESS (medium)
     unsigned index = handle & 0xfffff;  // src: GUESS (high)
     Struct_140496510_entry* entry = &((Struct_140496510_entry*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)index];  // src: GUESS (medium)
-    unsigned flags = entry->unk00;  // src: GUESS (medium)
+    unsigned flags = entry->flags;  // src: GUESS (medium)
     if (flags & 0x4000000u) {
         // generation bits must match the table entry
         if (((handle ^ flags) & 0x3f00000u) == 0) {

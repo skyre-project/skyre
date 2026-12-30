@@ -44,7 +44,7 @@ struct Struct_1408514f0_owner {
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* ent;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408514f0_owner) == 0x30, "Struct_1408514f0_owner layout");
 }
@@ -56,7 +56,7 @@ struct Struct_1408514f0_self {
     unsigned char _pad_0[0x8];
     void* combatGroupsBase;  // 08
     unsigned char _pad_10[0x2];
-    unsigned short unk12;  // 12
+    unsigned short count;  // 12  src: GUESS (low)
     unsigned char _pad_14[0xC];
     void* localActorTargetingMap;       // 20  // src: FO4_PDB (confidence: medium) (CombatManager::pLocalActorTargetingMap)
     void* threatMap;                        // 28
@@ -99,7 +99,7 @@ __forceinline void rel_ip(void* a /* src: GUESS (low) */, void* b /* src: GUESS 
 extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium) */) {
     // release each slot entry in the slot table
     unsigned int i = 0;  // src: GUESS (high)
-    WORD count = self->unk12;  // src: GUESS (high)
+    WORD count = self->count;  // src: GUESS (high)
     if (count) {
         do {
             char* slots = (char*)self->combatGroupsBase;  // src: GUESS (medium)
@@ -109,7 +109,7 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
                 rel(entry, 0x168);
             }
             ++i;
-            count = self->unk12;
+            count = self->count;
         } while (i < count);
     }
     // clear the slot table pointers
@@ -118,9 +118,9 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
         do {
             ((void**)self->combatGroupsBase)[(unsigned)j] = 0;
             j = j + 1;
-        } while (j < (WORD)self->unk12);
+        } while (j < (WORD)self->count);
     }
-    *(unsigned*)&self->unk12 = 0;
+    *(unsigned*)&self->count = 0;
 
     // global cache: release its array entries, then the array itself
     Struct_1408514f0* cache = (Struct_1408514f0*)CombatMagicEffectDataManager_pInstance;  // src: GUESS (medium)
@@ -175,7 +175,7 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
 
     // owner table: release keyed entries and reset counters
     Struct_1408514f0_owner* owner = (Struct_1408514f0_owner*)self->localActorTargetingMap;  // src: GUESS (medium)
-    Struct_1408514f0_arr* ent = (Struct_1408514f0_arr*)owner->unk28;  // src: GUESS (medium)
+    Struct_1408514f0_arr* ent = (Struct_1408514f0_arr*)owner->ent;  // src: GUESS (medium)
     if (ent) {
         unsigned count2 = owner->unk0C;  // src: GUESS (medium)
         if (count2) {

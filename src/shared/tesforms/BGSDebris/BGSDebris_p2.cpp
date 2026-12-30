@@ -225,8 +225,8 @@ extern "C" void BGSDebrisData_SetFileName(char* obj, const char* s);  // 14025ea
 namespace {
 // Struct_14025fae0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14025fae0_head {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* existing;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025fae0_head) == 0x10, "Struct_14025fae0_head layout");
 }
@@ -242,7 +242,7 @@ namespace {
 // Struct_14025f180_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14025f180_node {
     Struct_14025f180_unk00* unk00;      // 00
-    Struct_14025f180_node* unk08;       // 08
+    Struct_14025f180_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025f180_node) == 0x10, "Struct_14025f180_node layout");
 }
@@ -400,9 +400,9 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
     if (head) {
         for (;;) {
             if (inserted) return 1;
-            Struct_14025ea10* existing = (Struct_14025ea10*)cur->unk00;  // src: GUESS (medium) current list entry
+            Struct_14025ea10* existing = (Struct_14025ea10*)cur->existing;  // src: GUESS (medium) current list entry
             if (!existing) {
-                cur->unk00 = node;
+                cur->existing = node;
                 goto L39;
             }
             if (node->unk00 > existing->unk00) goto L25;
@@ -424,16 +424,16 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
             L18:
                 if (cmp <= 0) goto L25;
             }
-            if (!cur->unk08) {
+            if (!cur->next) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 void** nn = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list node
                 if (nn) {
                     nn[0] = node;
                     ((Struct_14025fae0_nn*)nn)->unk08 = 0;
-                    cur->unk08 = nn;
+                    cur->next = nn;
                 } else {
-                    cur->unk08 = 0;
+                    cur->next = 0;
                 }
                 goto L39;
             }
@@ -447,32 +447,32 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
                     nn[0] = node;
                     ((Struct_14025fae0_nn*)nn)->unk08 = 0;
                 }
-                prev->unk08 = nn;
+                prev->next = nn;
                 ((Struct_14025fae0_nn*)nn)->unk08 = cur;
                 goto L39;
             }
-            if (head->unk00) {
+            if (head->existing) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 void** nn = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list node
                 if (nn) {
-                    nn[0] = head->unk00;
+                    nn[0] = head->existing;
                     ((Struct_14025fae0_nn*)nn)->unk08 = 0;
-                    ((Struct_14025fae0_nn*)nn)->unk08 = head->unk08;
-                    head->unk08 = nn;
-                    head->unk00 = node;
+                    ((Struct_14025fae0_nn*)nn)->unk08 = head->next;
+                    head->next = nn;
+                    head->existing = node;
                     goto L39;
                 }
-                *(void* volatile*)8 = head->unk08;
-                head->unk08 = 0;
+                *(void* volatile*)8 = head->next;
+                head->next = 0;
             }
-            head->unk00 = node;
+            head->existing = node;
             goto L39;
         L39:
             inserted = 1;
         L40:
             prev = cur;
-            cur = (Struct_14025fae0_head*)cur->unk08;
+            cur = (Struct_14025fae0_head*)cur->next;
             if (!cur) return 1;
         }
     }
@@ -527,7 +527,7 @@ void BGSDebris::LoadDebrisModels() {
                     }
                 }
             }
-            node = node->unk08;
+            node = node->next;
         } while (node);
     }
 }

@@ -6,7 +6,7 @@ namespace {
 struct Struct_14038fbe0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14038fbe0_self) == 0x18, "Struct_14038fbe0_self layout");
@@ -14,17 +14,17 @@ static_assert(sizeof(Struct_14038fbe0_self) == 0x18, "Struct_14038fbe0_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_14038fbe0(Struct_14038fbe0_self* self /* src: GUESS (low) */, int index /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
-    unsigned cnt = self->unk10;  // src: GUESS (medium)
+    unsigned cnt = self->count;  // src: GUESS (medium)
     char* base = (char*)self->unk00;
     if (removeCount == (int)cnt) {
         // Removing everything: clear the count when there is a base, otherwise just subtract.
         if (base)
-            self->unk10 = 0;
+            self->count = 0;
         else
-            self->unk10 -= removeCount;
+            self->count -= removeCount;
     } else {
         // Shift the tail down over the removed range, then drop the count.
-        BSTArrayBase_MoveItems(&self->unk10, base, index, index + removeCount, (int)cnt - index - removeCount, 8);
-        self->unk10 -= removeCount;
+        BSTArrayBase_MoveItems(&self->count, base, index, index + removeCount, (int)cnt - index - removeCount, 8);
+        self->count -= removeCount;
     }
 }

@@ -47,7 +47,7 @@ namespace {
 // Struct_140374a30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140374a30_entry {
     unsigned char _pad_0[0x8];
-    Struct_140374a30_entry* unk08;  // 08
+    Struct_140374a30_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140374a30_entry) == 0x10, "Struct_140374a30_entry layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140374a30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140374a30_node {
     unsigned char _pad_0[0x18];
-    Struct_140374a30_list* unk18;  // 18
+    Struct_140374a30_list* list;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140374a30_node) == 0x20, "Struct_140374a30_node layout");
 }
@@ -68,8 +68,8 @@ namespace {
 // Struct_140374a30_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140374a30_bucket {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* match;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140374a30_bucket) == 0x18, "Struct_140374a30_bucket layout");
 }
@@ -91,7 +91,7 @@ struct Struct_140374a30_list {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* buckets;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140374a30_list) == 0xA0, "Struct_140374a30_list layout");
 }
@@ -138,13 +138,13 @@ extern "C" char sub_140374a30(SCRIPT_PARAMETER* arg1 /* src: GUESS (low) */, SCR
         if (!root) goto done;
         node = (Struct_140374a30_node*)root->AsNode();
         if (!node) goto done;
-        list = node->unk18;
+        list = node->list;
         if (!list) goto done;
         for (;;) {
             entry = (Struct_140374a30_entry*)(*(void* (**)(void*))(list->unk00)->unk10)(list);
             while (entry) {
                 if ((char*)entry == NiControllerManager_ms_RTTI) goto found;
-                entry = entry->unk08;
+                entry = entry->next;
             }
             list = (Struct_140374a30_list*)list->unk40;
             if (!list) goto done;
@@ -165,16 +165,16 @@ extern "C" char sub_140374a30(SCRIPT_PARAMETER* arg1 /* src: GUESS (low) */, SCR
         match = 0;
         BSFixedString_ctor_b1040((void**)key, (void* const*)g_PlayExplosion_Execute_data);
         BSCRC32_CRC_8Bytes(&hash, key[0]);
-        buckets = (char*)list->unk98;
+        buckets = (char*)list->buckets;
         if (buckets) {
             size_t bucketIdx = (size_t)(list->unk7C - 1) & (size_t)hash;  // src: GUESS (low)
             bucket = (Struct_140374a30_bucket*)(buckets + bucketIdx * 24);
-            if (bucket->unk10) {
+            if (bucket->next) {
                 while (bucket->unk00 != key[0]) {
-                    bucket = (Struct_140374a30_bucket*)bucket->unk10;
+                    bucket = (Struct_140374a30_bucket*)bucket->next;
                     if ((char*)bucket == (char*)list->unk88) goto LABEL_17;
                 }
-                match = (NiControllerSequence*)bucket->unk08;
+                match = (NiControllerSequence*)bucket->match;
             }
         }
     LABEL_17:

@@ -58,7 +58,7 @@ struct Struct_140544ec0_table {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int rowCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -83,7 +83,7 @@ struct Functor {
 
 extern "C" bool sub_140544ec0(Struct_140544ec0_table* table /* src: GUESS (medium) */, Struct_140544ab0* scrap /* src: GUESS (medium) */) {
     unsigned rowIndex = 0;  // src: GUESS (medium)
-    unsigned rowCount = table->unk10;  // src: GUESS (medium)
+    unsigned rowCount = table->rowCount;  // src: GUESS (medium)
     if (rowCount) {
         unsigned* scrapSize = &scrap->unk18;  // src: GUESS (medium)
         do {
@@ -130,7 +130,7 @@ extern "C" bool sub_140544ec0(Struct_140544ec0_table* table /* src: GUESS (mediu
                 scrapSize = &scrap->unk18;
             }
             rowIndex = rowIndex + 1;
-        } while (rowIndex < (rowCount = table->unk10));
+        } while (rowIndex < (rowCount = table->rowCount));
     }
     return rowCount != 0;
 }

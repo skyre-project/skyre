@@ -14,11 +14,11 @@ struct Struct_14101e130_self {
     float unk118;                       // 118
     float unk11C;                       // 11C
     float unk120;                       // 120
-    unsigned int unk124;                // 124
+    unsigned int count;                // 124  src: GUESS (low)
     unsigned int unk128;                // 128
     bool unk12C;                        // 12C
     bool unk12D;                        // 12D
-    bool unk12E;                        // 12E
+    bool paused;                        // 12E  src: GUESS (low)
     unsigned char _pad_12F[0x1];
 };
 static_assert(sizeof(Struct_14101e130_self) == 0x130, "Struct_14101e130_self layout");
@@ -44,7 +44,7 @@ extern "C" void sub_14101e130(Struct_14101e130_self* self) {
     if (self->unk128 != 0)
         return;
 
-    bool paused = self->unk12E;  // src: GUESS (medium)
+    bool paused = self->paused;  // src: GUESS (medium)
     float scaleX = self->unk114;  // src: GUESS (medium)
     float scaleY = self->unk118;  // src: GUESS (medium)
     self->unk11C = scaleX;
@@ -56,13 +56,13 @@ extern "C" void sub_14101e130(Struct_14101e130_self* self) {
     float baseY = bSynchronizeDynamicWidthAndHeight_Display ? scaleX : scaleY;  // src: GUESS (low)
 
     if (self->unk12C && (scaleY < 1.0f || scaleX < 1.0f)) {
-        unsigned int count = self->unk124;  // src: GUESS (high)
+        unsigned int count = self->count;  // src: GUESS (high)
         if (count >= uiResolutionChangeInterval_Display) {
             self->unk118 = QuantizeScale(baseY + fRatioIncreasePerSeconds_Display, self->unk28);
             self->unk114 = QuantizeScale(scaleX + fRatioIncreasePerSeconds_Display, self->unk24);
-            self->unk124 = 0;
+            self->count = 0;
         } else {
-            self->unk124 = count + 1;
+            self->count = count + 1;
         }
     } else if (self->unk12D && (scaleY > fLowestDynamicHeightRatio_Display || scaleX > fLowestDynamicWidthRatio_Display)) {
         float nextY = baseY - fRatioDecreasePerSeconds_Display;  // src: GUESS (medium)
@@ -74,6 +74,6 @@ extern "C" void sub_14101e130(Struct_14101e130_self* self) {
         if (nextX <= fLowestDynamicWidthRatio_Display)
             nextX = fLowestDynamicWidthRatio_Display;
         self->unk114 = QuantizeScale(nextX, self->unk24);
-        self->unk124 = 0;
+        self->count = 0;
     }
 }

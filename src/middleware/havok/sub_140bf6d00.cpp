@@ -9,8 +9,8 @@ struct Struct_140bf6d00_p {
     void* unk00;                        // 00
     int unk08;                          // 08
     int unk0C;                          // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int numRows;                 // 10  src: GUESS (low)
+    unsigned int numCols;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bf6d00_p) == 0x18, "Struct_140bf6d00_p layout");
 }
@@ -23,7 +23,7 @@ struct Opaque_140bf6d00_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bf6d00(Struct_140bf6d00_p* self, unsigned int numRows, unsigned int numCols, Opaque_140bf6d00_a4* packed /* src: GUESS (medium) */) {
     Struct_140bf6d00_p* p = self;
-    if (numCols != p->unk14 || numRows != p->unk10) {
+    if (numCols != p->numCols || numRows != p->numRows) {
         int capacity = p->unk0C & 0x3FFFFFFF;
         int unk08 = (int)numCols * (((int)(numRows + 3)) >> 2);
         if (capacity < unk08) {
@@ -34,8 +34,8 @@ extern "C" void sub_140bf6d00(Struct_140bf6d00_p* self, unsigned int numRows, un
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, newCapacity, 0x10);
         }
         p->unk08 = unk08;
-        p->unk10 = numRows;
-        p->unk14 = numCols;
+        p->numRows = numRows;
+        p->numCols = numCols;
     }
     hkMatrixNm_setElements(numRows, numCols, packed, self->unk00);
 }

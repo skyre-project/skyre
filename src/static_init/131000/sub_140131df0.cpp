@@ -17,7 +17,7 @@ namespace {
 // Struct_140131df0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140131df0_d {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* impl;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140131df0_d) == 0x40, "Struct_140131df0_d layout");
 }
@@ -45,11 +45,11 @@ extern "C" char* sub_140131df0(void* al, Struct_140131df0_first* first, char* la
   g.al = al;
   for (; (char*)first != last; ++first) {
     Struct_140131df0_d* d = (Struct_140131df0_d*)g.last;
-    d->unk38 = 0;
+    d->impl = 0;
     void** impl = *(void***)&first->unk38;
     if (impl != 0) {
       if (impl == (void**)first) {
-        d->unk38 = ((void* (*)(void*, void*))(*(void***)impl)[1])(impl, d);
+        d->impl = ((void* (*)(void*, void*))(*(void***)impl)[1])(impl, d);
         impl = *(void***)&first->unk38;
         if (impl == 0) {
           g.last += 0x40;
@@ -57,7 +57,7 @@ extern "C" char* sub_140131df0(void* al, Struct_140131df0_first* first, char* la
         }
         ((void (*)(void*, bool))(*(void***)impl)[0x20 / 8])(impl, impl != (void**)first);
       } else {
-        d->unk38 = impl;
+        d->impl = impl;
       }
       first->unk38 = 0;
     }

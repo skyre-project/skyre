@@ -21,7 +21,7 @@ namespace {
 struct Struct_1406da820_node {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406da820_node) == 0x18, "Struct_1406da820_node layout");
 }
@@ -50,9 +50,9 @@ extern "C" long long sub_1406da820(_A0xf43600f6__DispelAliasSpellVisitor* self /
                     // Hash bucket lookup; entry stays null if the key is not present.
                     if (g_BGSRefAlias_ptr_2) {
                         node = &((Struct_1406da820_node*)g_BGSRefAlias_ptr_2)[(unsigned long long)(hash & (g_BGSRefAlias_int_2 - 1))];
-                        if (node->unk10) {
+                        if (node->next) {
                             while (node->unk00 != form) {
-                                node = (Struct_1406da820_node*)node->unk10;
+                                node = (Struct_1406da820_node*)node->next;
                                 if ((void*)node == g_BGSRefAlias_pScatterEntry_2)
                                     goto LABEL_11;
                             }

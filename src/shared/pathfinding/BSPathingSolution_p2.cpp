@@ -366,10 +366,10 @@ namespace {
 struct Struct_1411d9f40_dst {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x80];          // 08
-    unsigned int unk88;                 // 88
-    unsigned int unk8C;                 // 8C
+    unsigned int firstLoadedVirtualNodeIndex;                 // 88  src: GUESS (medium)
+    unsigned int lastLoadedVirtualNodeIndex;                 // 8C  src: GUESS (medium)
     unsigned char unk90[0x18];          // 90
-    unsigned char unkA8;                // A8
+    unsigned char incompletePath;                // A8  src: GUESS (medium)
     unsigned char unkA9;                // A9
     unsigned char _pad_AA[0x6];
 };
@@ -723,9 +723,9 @@ long long BSPathingSolution::CopyTo(void* dst__p) {
     Struct_1411d9f40_dst* dst /* src: GUESS (medium) */ = (Struct_1411d9f40_dst*)dst__p;
     TagScope_1411d9f40 tag(0x4E);
     // fields at 0x88..0xA9 are not covered by the inferred header yet, so access by raw offset
-    dst->unk88 = src->firstLoadedVirtualNodeIndex;
-    dst->unk8C = src->lastLoadedVirtualNodeIndex;
-    dst->unkA8 = src->incompletePath;
+    dst->firstLoadedVirtualNodeIndex = src->firstLoadedVirtualNodeIndex;
+    dst->lastLoadedVirtualNodeIndex = src->lastLoadedVirtualNodeIndex;
+    dst->incompletePath = src->incompletePath;
     dst->unkA9 = src->requestGoalUnused;
     BSTSmallArray_PathFollowerRecord_Assign(&src->virtualNodeCapacity, &dst->unk08);
     return MovementAgentPathFollowerStandard_CopyRecArray(&src->currentPathingNodes, &dst->unk90);

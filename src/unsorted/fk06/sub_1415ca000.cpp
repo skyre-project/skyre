@@ -42,7 +42,7 @@ namespace {
 // Struct_1415ca000_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ca000_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* primaryButton;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ca000_arr) == 0x10, "Struct_1415ca000_arr layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_1415ca000_b_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415ca000_b_sub {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;  // 98
+    unsigned int col;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x3C];
     void* unkD8;  // D8
 };
@@ -100,9 +100,9 @@ struct Struct_1415ca000_b_second {
     unsigned char _pad_62[0x2];
     unsigned int unk64;                      // 64
     void* unk68;                             // 68
-    Struct_1415ca000_b_second_unk70* unk70;  // 70
+    Struct_1415ca000_b_second_unk70* highlightStyle;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x1C];
-    unsigned int unk94;                 // 94
+    unsigned int col;                 // 94  src: GUESS (low)
     unsigned int unk98;                 // 98
     unsigned int unk9C;                 // 9C
 };
@@ -232,12 +232,12 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
     }
 
     Struct_1415ca000_arr* arr0 = (Struct_1415ca000_arr*)pageState->entryList;
-    Struct_1415ca000_b_second* primaryButton = (Struct_1415ca000_b_second*)arr0->unk08;
-    if (primaryButton->unk94 != 0xFFFFFFFF) {
-        primaryButton->unk94 = 0xFFFFFFFF;
+    Struct_1415ca000_b_second* primaryButton = (Struct_1415ca000_b_second*)arr0->primaryButton;
+    if (primaryButton->col != 0xFFFFFFFF) {
+        primaryButton->col = 0xFFFFFFFF;
         arr0 = (Struct_1415ca000_arr*)pageState->entryList;
     }
-    Struct_1415ca000_b_second* b1_2 = (Struct_1415ca000_b_second*)arr0->unk08;
+    Struct_1415ca000_b_second* b1_2 = (Struct_1415ca000_b_second*)arr0->primaryButton;
     if (b1_2->unk98 != 0x89FFFFFF) {
         b1_2->unk98 = 0x89FFFFFF;
         Struct_1415ca000_sub* sub = (Struct_1415ca000_sub*)b1_2->unk68;
@@ -445,34 +445,34 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
         b_second->unk61 = 1;
         b_second->unk64 = 1;
         if (b_sub) {
-            uint32_t col = b_second->unk94;
-            if (b_sub->unk98 != col) {
+            uint32_t col = b_second->col;
+            if (b_sub->col != col) {
                 RefCountObj* rc = (RefCountObj*)b_sub->unkD8;
                 if (rc) {
                     GRefCountNTSImpl_Release(rc);
                 }
                 b_sub->unkD8 = 0;
-                b_sub->unk98 = col;
+                b_sub->col = col;
             }
         }
-        if (b_second->unk70 != nullptr) {
+        if (b_second->highlightStyle != nullptr) {
             UI_Button3_SetFromRgba(b_second, b_second->unk9C);
         }
     } else {
         b_second->unk64 = 2;
-        if (b_sub && b_sub->unk98 != 0x61A0A0A0) {
+        if (b_sub && b_sub->col != 0x61A0A0A0) {
             RefCountObj* rc = (RefCountObj*)b_sub->unkD8;
             if (rc) {
                 GRefCountNTSImpl_Release(rc);
             }
             b_sub->unkD8 = 0;
-            b_sub->unk98 = 0x61A0A0A0;
+            b_sub->col = 0x61A0A0A0;
         }
-        Struct_1415ca000_p70* highlightStyle = (Struct_1415ca000_p70*)b_second->unk70;
+        Struct_1415ca000_p70* highlightStyle = (Struct_1415ca000_p70*)b_second->highlightStyle;
         if (highlightStyle) {
             highlightStyle->unkA0 = 0x3DCCCCCD;
-            b_second->unk70->unkA4 = 0x3DCCCCCD;
-            b_second->unk70->unkA8 = 0x3DCCCCCD;
+            b_second->highlightStyle->unkA4 = 0x3DCCCCCD;
+            b_second->highlightStyle->unkA8 = 0x3DCCCCCD;
         }
     }
     pageState->unk20A = 0;

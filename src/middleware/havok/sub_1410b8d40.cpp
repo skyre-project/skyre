@@ -38,7 +38,7 @@ namespace {
 // Struct_1410b8d40_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b8d40_a3 {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b8d40_a3) == 0x6C, "Struct_1410b8d40_a3 layout");
 }
@@ -136,7 +136,7 @@ extern "C" void sub_1410b8d40(hkRagdollConstraintCinfo* cinfoIn /* src: GUESS (m
     dataOut->unk134 = src->unk134;
     dataOut->unk138 = src->unk138;
     sub_140b656a0((char*)dataOut, src->unk128);
-    float scale = cloneOpts->unk68;
+    float scale = cloneOpts->scale;
     if (scale != kFloat_1_copy10) {
         __m128 vScale = _mm_set1_ps(scale);
         _mm_storeu_ps((float*)&dataOut->unk60, _mm_mul_ps(vScale, _mm_loadu_ps((const float*)&dataOut->unk60)));

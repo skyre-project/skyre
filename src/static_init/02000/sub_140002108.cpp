@@ -9,7 +9,7 @@ namespace {
 // Struct_140002108_w: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140002108_w {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int rate;                          // 04  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x8];
     unsigned int unk14;                 // 14
@@ -44,7 +44,7 @@ extern "C" void sub_140002108(Struct_140002108_w* w, ptrdiff_t size, unsigned sh
     ((unsigned short*)w)[8] = (unsigned short)size - 0x12;
     ((unsigned short*)w)[7] = b;
     ((unsigned short*)w)[1] = ch;
-    w->unk04 = rate;
+    w->rate = rate;
     if (tag == 2) {
         *(unsigned short*)&w->unk14 = 7;
         ((unsigned short*)w)[9] = spb;

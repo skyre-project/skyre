@@ -8,7 +8,7 @@ namespace {
 struct Struct_140c60610_a1 {
     unsigned char _pad_0[0x8];
     unsigned char classes[0x8];           // 08  src: SHAPE (embedded object: address only)
-    int unk10;                          // 10
+    int capacity;                          // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c60610_a1) == 0x14, "Struct_140c60610_a1 layout");
 }
@@ -27,7 +27,7 @@ extern "C" char* hkCachedHashMap_hkStringMapOperations_getNext(char* a, char* b)
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool* sub_140c60610(Struct_140c60610_a1* self /* src: GUESS (medium) */, ArrData* classesOut /* name src: FO4_PDB */) {
-    int cap = self->unk10;
+    int cap = self->capacity;
     int n = classesOut->flags & 0x3fffffff;
     if (n < cap) {
         int doubledCapacity = 2 * n;

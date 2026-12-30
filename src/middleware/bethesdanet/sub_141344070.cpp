@@ -8,7 +8,7 @@ struct Struct_141344070_p {
     char* unk00;  // 00
     unsigned char _pad_8[0x200];
     unsigned char unk208[0x2F94];       // 208  src: SHAPE (embedded object: address only)
-    int unk319C;                        // 319C
+    int error;                        // 319C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141344070_p) == 0x31A0, "Struct_141344070_p layout");
 }
@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_141344070_p) == 0x31A0, "Struct_141344070_p layout")
 extern "C" void bnet_WinHttpTransport_CloseRequestHandle(void* self);  // 1413437f0
 
 extern "C" void sub_141344070(Struct_141344070_p* p, int error /* src: GUESS (medium) */) {
-    if (p->unk319C == 0 && error) {
+    if (p->error == 0 && error) {
         char* vt = p->unk00;
-        p->unk319C = error;
+        p->error = error;
         if (!(*(bool (**)(void*))(vt + 0x30))(p)) {
             _InterlockedExchange((volatile long*)&p->unk208, 2);
             bnet_WinHttpTransport_CloseRequestHandle(p);

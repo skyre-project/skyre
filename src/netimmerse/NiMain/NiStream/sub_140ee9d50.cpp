@@ -6,7 +6,7 @@
 namespace {
 // Struct_140ee9d50_popped: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee9d50_popped {
-    void* unk00;  // 00
+    void* nextNode;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee9d50_popped) == 0x8, "Struct_140ee9d50_popped layout");
 }
@@ -26,7 +26,7 @@ extern "C" void sub_140ee9d50(NiTStringTemplateMap* stringMap /* src: GUESS (low
                 void** node = ((void***)(*(void***)&self_->ppkHashTable))[bucketIndex];
                 (void)node;
                 Struct_140ee9d50_popped* popped = (Struct_140ee9d50_popped*)((void**)*(void***)&self_->ppkHashTable)[bucketIndex];  // src: GUESS (medium)
-                Opaque_140ee9d50_nextNode* nextNode = (Opaque_140ee9d50_nextNode*)popped->unk00;  // src: GUESS (medium)
+                Opaque_140ee9d50_nextNode* nextNode = (Opaque_140ee9d50_nextNode*)popped->nextNode;  // src: GUESS (medium)
                 ((void**)*(void***)&self_->ppkHashTable)[bucketIndex] = nextNode;
                 // Each popped node is handed to two virtual hooks (+0x20, +0x30) before the next pop.
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->ClearValue)(self, popped);  // class: GUESS (confidence: medium) (read, not recorded)

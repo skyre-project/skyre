@@ -9,7 +9,7 @@ struct Struct_1409a4d40_a1 {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409a4d40_a1) == 0x20, "Struct_1409a4d40_a1 layout");
@@ -65,7 +65,7 @@ struct IAllocatorFunctor {
 
 extern "C" uint64_t sub_1409a4d40(Struct_1409a4d40_a1* sourceRecord /* src: GUESS (medium) */) {
     LocalArray arr;
-    uint32_t count = sourceRecord->unk18;
+    uint32_t count = sourceRecord->count;
     for (uint32_t i = 0; i < count; ++i) {
         uint64_t* src = (uint64_t*)sourceRecord->unk08;
         uint32_t found = 0xFFFFFFFF;

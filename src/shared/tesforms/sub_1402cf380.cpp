@@ -26,7 +26,7 @@ struct Struct_1402cf380_obj {
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x14];
     unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    char* baseForm;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cf380_obj) == 0x48, "Struct_1402cf380_obj layout");
 }
@@ -123,7 +123,7 @@ extern "C" int sub_1402cf380(Table* table /* src: GUESS (medium) */, ListNode***
         RefGuard guard{&held};
         ListNode*** ctx = *ctxSlot;  // src: GUESS (low) list context
         if (obj && (obj->unk10 & 0x820) == 0) {
-            char* baseForm = obj->unk40;  // src: GUESS (medium) base form of obj
+            char* baseForm = obj->baseForm;  // src: GUESS (medium) base form of obj
             if (((TESObjectDOOR*)baseForm)->formType == 0x1D && baseForm != pJailMarker) {
                 auto checkFn = (void* (*)(char*))TESObjectREFR_GetTeleport;
                 Opaque_1402cf380_ok* ok = (Opaque_1402cf380_ok*)checkFn((char*)obj);  // src: GUESS (low) check result

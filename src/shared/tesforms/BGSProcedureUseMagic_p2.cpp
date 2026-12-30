@@ -220,7 +220,7 @@ namespace {
 // Struct_140490310_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140490310_holder {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* handler;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     unsigned long long unk30;  // 30
 };
@@ -745,11 +745,11 @@ u64 BGSProcedureUseMagic::ProcessLow(u64* arContext /* name src: FO4_PDB */) {
     Struct_140490310_owner* owner = (Struct_140490310_owner*)*(char**)(*arContext);  // src: GUESS (medium)
     if (owner->unkF8) {
         Struct_140490310_holder* holder = (Struct_140490310_holder*)arContext[1];  // src: GUESS (medium)
-        void** handler = (void**)holder->unk20;  // src: GUESS (medium)
+        void** handler = (void**)holder->handler;  // src: GUESS (medium)
         // Handler missing or not ready: ask self to (re)initialise it, then reload.
         if (!handler || !(*(unsigned char (**)(void*))((char*)*handler + 0x90))(handler)) {
             (*(void (**)(void*, void*))(*(char**)self + 0x48))(self, arContext);
-            handler = (void**)holder->unk20;
+            handler = (void**)holder->handler;
         }
         if (handler && (*(unsigned char (**)(void*))((char*)*handler + 0x90))(handler)) {
             lookupResult = (*(u64(**)(void*, void*))((char*)*handler + 0x18))(handler, owner);

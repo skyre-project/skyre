@@ -8,7 +8,7 @@ struct Struct_1403973b0_self {
     unsigned char _pad_0[0x60];
     void* unk60;  // 60
     unsigned char _pad_68[0x8];
-    unsigned int unk70;  // 70
+    unsigned int count;  // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_1403973b0_self) == 0x78, "Struct_1403973b0_self layout");
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_1403973b0_self) == 0x78, "Struct_1403973b0_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" long long sub_1403973b0(Struct_1403973b0_self* self /* src: GUESS (medium) */, char* item /* src: GUESS (medium) */) {
-    unsigned count = self->unk70;  // src: GUESS (medium)
-    unsigned* countPtr = &self->unk70;  // src: GUESS (medium)
+    unsigned count = self->count;  // src: GUESS (medium)
+    unsigned* countPtr = &self->count;  // src: GUESS (medium)
     s64 result = 0;  // src: GUESS (low)
     int index = -1;  // src: GUESS (medium)
     unsigned scanPos = 0;  // src: GUESS (medium)

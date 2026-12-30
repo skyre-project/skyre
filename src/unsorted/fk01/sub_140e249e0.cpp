@@ -29,7 +29,7 @@ struct Struct_140e249e0_self {
     unsigned long long unk40;           // 40
     unsigned long long unk48;           // 48
     unsigned short unk50;               // 50
-    unsigned short unk52;               // 52
+    unsigned short bitFlags;               // 52  src: GUESS (low)
     unsigned char _pad_54[0x4];
     unsigned long long unk58;           // 58
     unsigned long long unk60;           // 60
@@ -71,7 +71,7 @@ extern "C" void* sub_140e249e0(Struct_140e249e0_self* self, uint16_t bitFlags /*
     self->unk40 = 0;
     self->unk48 = 0;
     self->unk50 = 0;
-    self->unk52 = bitFlags;
+    self->bitFlags = bitFlags;
     self->unk58 = 0;
     self->unk60 = 0;
     self->unk68 = 0;

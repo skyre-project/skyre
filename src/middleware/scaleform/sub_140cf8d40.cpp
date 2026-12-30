@@ -9,7 +9,7 @@ struct Struct_140cf8d40_a1 {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long table;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf8d40_a1) == 0x20, "Struct_140cf8d40_a1 layout");
 }
@@ -20,7 +20,7 @@ extern "C" char sub_140cf8d40(Struct_140cf8d40_a1* self, unsigned long long page
     int statId;
     unsigned long long r8 = self->unk10;
     if (page >= r8) {
-        unsigned long long rdx = self->unk18;
+        unsigned long long rdx = self->table;
         void* newTable;
         if (rdx) {
             newTable = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)rdx, 8 * r8 + 0x28);
@@ -31,11 +31,11 @@ extern "C" char sub_140cf8d40(Struct_140cf8d40_a1* self, unsigned long long page
         if (!newTable)
             return 0;
         self->unk10 += 5;
-        self->unk18 = (unsigned long long)newTable;
+        self->table = (unsigned long long)newTable;
     }
     statId = 2;
-    ((void**)self->unk18)[page] = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (unsigned long long*)self, 0x2000, &statId);
-    if (!((void**)self->unk18)[page])
+    ((void**)self->table)[page] = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (unsigned long long*)self, 0x2000, &statId);
+    if (!((void**)self->table)[page])
         return 0;
     ++self->unk08;
     return 1;

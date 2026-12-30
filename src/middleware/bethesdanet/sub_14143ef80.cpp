@@ -20,7 +20,7 @@ static_assert(offsetof(Struct_14143ef80_response, unk1E30) == 0x1E30, "unk1E30")
 // the pending request the parsed data is attached to; src: SHAPE (unk<offset>)
 struct Struct_14143ef80_pending {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80  // src: GUESS (confidence: medium) (converted data)
+    void* list;                        // 80  // src: GUESS (confidence: medium) (converted data); name src: GUESS (low)
     void (*unk88)(void*);               // 88  // src: GUESS (confidence: medium) (deleter of unk80)
     unsigned long long unk90;           // 90  // src: GUESS (confidence: medium) (result code)
     unsigned char _pad_98[0x4C8 - 0x98];
@@ -155,8 +155,8 @@ extern "C" Struct_14143ef80_result* sub_14143ef80(Struct_14143ef80_self* self /*
     Struct_14143ef80_pending* pending = self->unk23028;
     void (*oldDeleter)(void*) = pending->unk88;
     pending->unk88 = (void (*)(void*))Delete_FixedVector_3cb30;
-    void* oldData = pending->unk80;
-    pending->unk80 = list;
+    void* oldData = pending->list;
+    pending->list = list;
     if (oldDeleter)
         oldDeleter(oldData);
     pending->unk4C8 = 1;

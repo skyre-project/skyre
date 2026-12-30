@@ -163,7 +163,7 @@ namespace {
 // Struct_140850c70_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140850c70_threadData {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int gen;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140850c70_threadData) == 0x2A10, "Struct_140850c70_threadData layout");
@@ -453,7 +453,7 @@ unsigned CombatMagicCasterRestore::GetObjectType_140850c70() {
         Opaque_140850c70_tlsBase* tlsBase = (Opaque_140850c70_tlsBase*)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array base from gs:[0x58])
         unsigned slotIndex = g_tls_index;  // src: GUESS (medium) (per-thread slot index)
         Struct_140850c70_threadData* threadData = (Struct_140850c70_threadData*)((char**)tlsBase)[slotIndex];  // src: GUESS (medium) (this thread's data block)
-        int localGen = threadData->unk2A08;  // src: GUESS (low) (per-thread generation counter)
+        int localGen = threadData->gen;  // src: GUESS (low) (per-thread generation counter)
         if (CombatMagicCasterRestore_GetObjectType_50c70_guard <= localGen)
             return CombatMagicCasterRestore_GetObjectType_50c70_static_int;
         crt_Init_thread_header(&CombatMagicCasterRestore_GetObjectType_50c70_guard);

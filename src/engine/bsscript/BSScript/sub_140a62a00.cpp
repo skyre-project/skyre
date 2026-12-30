@@ -23,7 +23,7 @@ namespace {
 // Struct_140a62a00_nativeFn: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a62a00_nativeFn {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
+    unsigned long long typeId;           // 28  src: GUESS (low)
     char* unk30;                        // 30
     unsigned char _pad_38[0xA];
     unsigned char unk42;  // 42
@@ -84,7 +84,7 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
             *tlsTag = 0x14;
             unsigned long long typeId = 0;  // src: GUESS (low)
             *(unsigned*)&typeId = 3;
-            nativeFn->unk28 = typeId;
+            nativeFn->typeId = typeId;
             ((Struct_140a62a00_unk30*)nativeFn->unk30)->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&typeId, (BSScript__IVirtualMachine*)*registrar);
             *tlsTag = prevTag;
         } else {
@@ -104,14 +104,14 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
             *tlsTag = 0x14;
             unsigned long long typeId = 0;  // src: GUESS (low)
             *(unsigned*)&typeId = 5;
-            nativeFn->unk28 = typeId;
+            nativeFn->typeId = typeId;
             ((Struct_140a62a00_unk30*)nativeFn->unk30)->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&typeId, (BSScript__IVirtualMachine*)*registrar);
             *tlsTag = prevTag;
             *(void**)nativeFn = vtbl_1419b1640;
             {
                 unsigned long long typeId2 = 0;
                 *(unsigned*)&typeId2 = 5;
-                nativeFn->unk28 = typeId2;
+                nativeFn->typeId = typeId2;
             }  // src: GUESS (low)
             nativeFn->unk42 = 1;
         } else {
@@ -129,7 +129,7 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
             nativeFn->unk50 = (void*)Papyrus_Sound_StopInstance;
             unsigned prevTag = *tlsTag;  // src: GUESS (low)
             *tlsTag = 0x14;
-            nativeFn->unk28 = 0;
+            nativeFn->typeId = 0;
             {
                 unsigned long long typeId = 0;
                 *(unsigned*)&typeId = 3;
@@ -151,7 +151,7 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
             nativeFn->unk50 = (void*)Papyrus_Sound_SetInstanceVolume;
             unsigned prevTag = *tlsTag;  // src: GUESS (low)
             *tlsTag = 0x14;
-            nativeFn->unk28 = 0;
+            nativeFn->typeId = 0;
             {
                 unsigned long long typeId = 0;
                 *(unsigned*)&typeId = 3;

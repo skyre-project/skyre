@@ -49,7 +49,7 @@ struct Struct_141483510_a1 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x9];
     unsigned char unk11[0x37];          // 11
-    void* unk48;                        // 48
+    void* fnTable;                        // 48  src: GUESS (low)
     void* unk50;                        // 50
     void* unk58;                        // 58
     unsigned char _pad_60[0x8];
@@ -61,12 +61,12 @@ static_assert(sizeof(Struct_141483510_a1) == 0x70, "Struct_141483510_a1 layout")
 namespace {
 // Struct_141483510_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141483510_v1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long headPtr;           // 00  src: GUESS (low)
+    unsigned long long tailPtr;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long tailOffset;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x1000];
-    unsigned long long unk1020;         // 1020
+    unsigned long long off;         // 1020  src: GUESS (low)
     unsigned long long unk1028;         // 1028
 };
 static_assert(sizeof(Struct_141483510_v1) == 0x1030, "Struct_141483510_v1 layout");
@@ -110,14 +110,14 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low
     frame.cBuffers = 4;
     frame.pBuffers = frame.bufs;
 
-    char* base = (char*)inputBuf->unk00;
-    if (inputBuf->unk00 == inputBuf->unk08)
+    char* base = (char*)inputBuf->headPtr;
+    if (inputBuf->headPtr == inputBuf->tailPtr)
         base = (char*)((uint64_t*)inputBuf + 4);
 
-    Opaque_141483510_pv* pv = (Opaque_141483510_pv*)(base + inputBuf->unk1020);
+    Opaque_141483510_pv* pv = (Opaque_141483510_pv*)(base + inputBuf->off);
     frame.bufs[0].cbBuffer = inputBuf->unk1028;
 
-    Struct_141483510_fnTable* fnTable = (Struct_141483510_fnTable*)session->unk48;
+    Struct_141483510_fnTable* fnTable = (Struct_141483510_fnTable*)session->fnTable;
     frame.bufs[0].pvBuffer = pv;
     frame.bufs[0].BufferType = 1;
     frame.bufs[1].cbBuffer = 0;
@@ -141,12 +141,12 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low
     status = fn(session->unk50, &frame.ulVersion, 0, nullptr);
     if (status == (int)0x80090318) {
         Struct_141483510_v1* retryBuf = (Struct_141483510_v1*)session->unk58;
-        long long headPtr = retryBuf->unk00;
-        long long tailPtr = retryBuf->unk08;
+        long long headPtr = retryBuf->headPtr;
+        long long tailPtr = retryBuf->tailPtr;
         char* start = (char*)headPtr;
         if (headPtr == tailPtr)
             start = (char*)((long long*)retryBuf + 4);
-        long long tailOffset = retryBuf->unk18;
+        long long tailOffset = retryBuf->tailOffset;
         long long extentEnd = headPtr + tailOffset;
         Struct_141483510_v15* tailNode = (Struct_141483510_v15*)((char*)retryBuf + tailOffset);
         char* end = (char*)extentEnd;
@@ -161,7 +161,7 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low
             }
             consumed = endAlt - startAlt;
         }
-        uint64_t off = retryBuf->unk1020;
+        uint64_t off = retryBuf->off;
         uint64_t len = retryBuf->unk1028;
         if ((uint64_t)consumed - off == len)
             FixedVector_resize_6e500((long long*)retryBuf, len + 0x1000 + off, extentEnd, tailPtr);

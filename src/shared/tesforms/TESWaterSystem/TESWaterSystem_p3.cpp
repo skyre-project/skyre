@@ -26,8 +26,8 @@ namespace {
 // Struct_14052d5b0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14052d5b0_entry {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    int unk18;                          // 18
+    long long posX;                    // 10  src: GUESS (low)
+    int posZ;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14052d5b0_entry) == 0x20, "Struct_14052d5b0_entry layout");
@@ -58,9 +58,9 @@ namespace {
 struct Struct_14052d5b0_ref {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x34];  // +20
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posX;                        // 54  src: GUESS (low)
+    float posY;                        // 58  src: GUESS (low)
+    float posZ;                        // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14052d5b0_ref) == 0x60, "Struct_14052d5b0_ref layout");
 }
@@ -136,7 +136,7 @@ struct Struct_1405297d0_cur;
 namespace {
 // Struct_1405297d0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405297d0_cur {
-    Struct_1405297d0_cur* unk00;  // 00
+    Struct_1405297d0_cur* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -180,9 +180,9 @@ void TESWaterSystem::UpdateActorInWater(unsigned* handle, bool track) {
         TESObjectREFR* anchor = (TESObjectREFR*)(g_pPlayer);  // src: GUESS (medium) (normalisation anchor)
         float anchorX = anchor->data.location.x;  // src: GUESS (medium) (anchor position X)
         float anchorY = anchor->data.location.y;  // src: GUESS (medium) (anchor position Y)
-        float posX = ref->unk54;  // src: GUESS (medium) (current ref position X)
-        float posY = ref->unk58;  // src: GUESS (medium) (current ref position Y)
-        float posZ = ref->unk5C;  // src: GUESS (medium) (current ref position Z)
+        float posX = ref->posX;  // src: GUESS (medium) (current ref position X)
+        float posY = ref->posY;  // src: GUESS (medium) (current ref position Y)
+        float posZ = ref->posZ;  // src: GUESS (medium) (current ref position Z)
 
         long long foundEntry = 0;  // src: GUESS (low) (out-param of map lookup)
         unsigned refKey = *handle;  // src: GUESS (medium) (map key from handle)
@@ -193,21 +193,21 @@ void TESWaterSystem::UpdateActorInWater(unsigned* handle, bool track) {
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
             entry = (Struct_14052d5b0_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, false);  // src: GUESS (medium) (allocation of entry)
             if (entry) {
-                entry->unk10 = 0;
-                entry->unk18 = 0;
+                entry->posX = 0;
+                entry->posZ = 0;
                 ((float*)entry)[0] = *(float*)NiPoint2_ZERO;
                 ((Struct_14052d5b0_foundEntry*)entry)->unk04 = *(float*)g_PlayerControls_Ctor_float;
                 ((Struct_14052d5b0_foundEntry*)entry)->unk08 = *(float*)NiPoint2_ZERO;
                 ((Struct_14052d5b0_foundEntry*)entry)->unk0C = *(float*)g_PlayerControls_Ctor_float;
-                *(float*)&entry->unk10 = *(float*)NiPoint3_ZERO;
+                *(float*)&entry->posX = *(float*)NiPoint3_ZERO;
                 ((Struct_14052d5b0_foundEntry*)entry)->unk14 = *(float*)g_HighProcessData_ctor_float;
-                *(float*)&entry->unk18 = *(float*)g_HighProcessData_ctor_float_2;
+                *(float*)&entry->posZ = *(float*)g_HighProcessData_ctor_float_2;
             } else {
                 entry = nullptr;
             }
-            *(float*)&entry->unk10 = posX;
+            *(float*)&entry->posX = posX;
             ((Struct_14052d5b0_foundEntry*)entry)->unk14 = posY;
-            *(float*)&entry->unk18 = posZ;
+            *(float*)&entry->posZ = posZ;
 
             unsigned handleKey = *handle;  // src: GUESS (medium) (key for insertion)
             unsigned hashKey = handleKey;  // src: GUESS (low) (copy passed to hash)
@@ -231,11 +231,11 @@ void TESWaterSystem::UpdateActorInWater(unsigned* handle, bool track) {
         }
 
         *(int*)&this->timeSinceLastRipplePlaced = 0;
-        float prevX = *(float*)&entry->unk10;  // src: GUESS (medium) (previous position X)
+        float prevX = *(float*)&entry->posX;  // src: GUESS (medium) (previous position X)
         float prevY = ((Struct_14052d5b0_foundEntry*)entry)->unk14;  // src: GUESS (medium) (previous position Y)
-        *(float*)&entry->unk10 = posX;
+        *(float*)&entry->posX = posX;
         ((Struct_14052d5b0_foundEntry*)entry)->unk14 = posY;
-        *(float*)&entry->unk18 = posZ;
+        *(float*)&entry->posZ = posZ;
         ((float*)entry)[0] = ((posX - anchorX) - -512.0f) * 0.0009765625f - 0.5f;
         ((Struct_14052d5b0_foundEntry*)entry)->unk04 = ((posY - anchorY) - -512.0f) * 0.0009765625f - 0.5f;
         ((Struct_14052d5b0_foundEntry*)entry)->unk08 = ((prevX - anchorX) - -512.0f) * 0.0009765625f - 0.5f;
@@ -327,7 +327,7 @@ __int64 TESWaterSystem::Reset(__int64 a2 /* src: GUESS (low) */) {
     Struct_1405297d0_cur* node = (Struct_1405297d0_cur*)*(char**)&this->actorsInWater.head;  // src: GUESS (low) head of singly linked list
     while (node) {
         Struct_1405297d0_cur* cur = node;  // src: GUESS (low) list node being freed
-        node = node->unk00;
+        node = node->next;
         cur->unk10 = 0;
         operator_delete_sized(cur, 0x18);
     }

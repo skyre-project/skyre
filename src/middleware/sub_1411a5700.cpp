@@ -29,7 +29,7 @@ struct Struct_1411a5700_a1 {
     void* unk88;                        // 88
     void* unk90;                        // 90
     unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
-    void* unkA0;                        // A0
+    void* rootNode;                        // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a5700_a1) == 0xA8, "Struct_1411a5700_a1 layout");
 }
@@ -64,7 +64,7 @@ extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low)
             unk10 = 0;
         __int64* unkA0;
         if (node->unk3C)
-            unkA0 = (long long*)object->unkA0;
+            unkA0 = (long long*)object->rootNode;
         else
             unkA0 = 0;
         __int64 freedBytes = (__int64)unkA0 + (long long)node->unk28 + (__int64)unk10;
@@ -118,7 +118,7 @@ extern "C" __int64 sub_1411a5700(Struct_1411a5700_a1* object /* src: GUESS (low)
         segmentStart = 0;
     __int64* rootNode;
     if (seg->unk3C)
-        rootNode = (long long*)object->unkA0;
+        rootNode = (long long*)object->rootNode;
     else
         rootNode = 0;
     __int64 mergedEnd = (__int64)rootNode + (long long)seg->unk28 + (__int64)segmentStart;

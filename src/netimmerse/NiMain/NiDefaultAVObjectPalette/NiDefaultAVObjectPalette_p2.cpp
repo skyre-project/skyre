@@ -46,7 +46,7 @@ namespace {
 // Struct_140f000d0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f000d0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* mapped;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f000d0_node) == 0x10, "Struct_140f000d0_node layout");
 }
@@ -536,7 +536,7 @@ long long NiDefaultAVObjectPalette::ProcessClone(NiCloningProcess* hashMap /* sr
     BSCRC32_CRC_8Bytes(&paletteHash, (unsigned long long)this);
     if (tbl->cloneMap.entries) {
         Struct_140f000d0_node* node = (Struct_140f000d0_node*)findNode((char*)tbl, paletteHash, (unsigned long long)this);  // src: GUESS (medium) found node
-        if (node) mapped = node->unk08;
+        if (node) mapped = node->mapped;
     }
     NiDefaultAVObjectPalette* cacheTarget = (NiDefaultAVObjectPalette*)mapped;  // src: GUESS (low) object that receives the cached value
     BSFadeNode* cachedKey = self->scene;  // src: GUESS (medium) key cached on this
@@ -545,7 +545,7 @@ long long NiDefaultAVObjectPalette::ProcessClone(NiCloningProcess* hashMap /* sr
         BSCRC32_CRC_8Bytes(&cachedKeyHash, (unsigned long long)cachedKey);
         if (tbl->cloneMap.entries) {
             Struct_140f000d0_node* node = (Struct_140f000d0_node*)findNode((char*)tbl, cachedKeyHash, (unsigned long long)cachedKey);  // src: GUESS (medium) found node
-            if (node) mapped = node->unk08;
+            if (node) mapped = node->mapped;
         }
         *(char**)&cacheTarget->scene = mapped;
     }
@@ -581,7 +581,7 @@ long long NiDefaultAVObjectPalette::ProcessClone(NiCloningProcess* hashMap /* sr
                         if (tbl->cloneMap.entries) {
                             Struct_140f000d0_node* node = (Struct_140f000d0_node*)findNode((char*)tbl, valueKeyHash, (unsigned long long)valueKey);  // src: GUESS (medium) found node
                             if (node) {
-                                ((NiAVObjectPalette*)cacheTarget)->SetAVObject(&keyCopy, (NiAVObject*)(node->unk08));
+                                ((NiAVObjectPalette*)cacheTarget)->SetAVObject(&keyCopy, (NiAVObject*)(node->mapped));
                                 goto L36;
                             }
                         }

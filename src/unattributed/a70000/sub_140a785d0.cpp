@@ -15,9 +15,9 @@ namespace {
 struct Struct_140a785d0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x10];          // 08
-    void* unk18;                        // 18
+    void* elems;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a785d0_self) == 0x30, "Struct_140a785d0_self layout");
@@ -29,7 +29,7 @@ struct Struct_140a785d0_other {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* otherElems;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -40,20 +40,20 @@ extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 14
 extern "C" bool sub_140a78920(void* a, void* b);
 
 extern "C" bool sub_140a785d0(Struct_140a785d0_self* self /* src: GUESS (medium) */, Struct_140a785d0_other* other /* src: GUESS (medium) */) {
-    int count = self->unk28;  // src: GUESS (medium) element count
+    int count = self->count;  // src: GUESS (medium) element count
     if (count != other->unk28)
         return false;
     unsigned i = 0;  // src: GUESS (high) loop index
     if (count) {
         do {
-            void** otherElems = (void**)other->unk18;  // src: GUESS (medium) element array
+            void** otherElems = (void**)other->otherElems;  // src: GUESS (medium) element array
             Struct_140a785d0_otherRec* otherRec = (Struct_140a785d0_otherRec*)otherElems[i];  // src: GUESS (medium) element record
-            void** selfElems = (void**)self->unk18;  // src: GUESS (medium) element array
+            void** selfElems = (void**)self->elems;  // src: GUESS (medium) element array
             Struct_140a785d0_otherRec* selfRec = (Struct_140a785d0_otherRec*)selfElems[i];  // src: GUESS (medium) element record
             if (selfRec->unk00 != otherRec->unk00 || selfRec->unk08 != otherRec->unk08 || !sub_140a78920((void**)selfRec + 2, (void**)otherRec + 2))
                 return false;
             i = i + 1;
-        } while (i < (unsigned int)self->unk28);
+        } while (i < (unsigned int)self->count);
     }
     return BSFixedString_EqualsNoCase(self, (const char*)other->unk00) &&
            BSFixedString_EqualsNoCase(&self->unk08, (const char*)other->unk08);

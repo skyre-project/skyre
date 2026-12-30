@@ -77,7 +77,7 @@ struct Struct_140cc2120_a3 {
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
     float unk70;                        // 70
     float unk74;                        // 74
-    void* unk78;                        // 78
+    void* limit;                        // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc2120_a3) == 0x80, "Struct_140cc2120_a3 layout");
 }
@@ -204,7 +204,7 @@ extern "C" void sub_140cc2120(Struct_140cc2120_a1* cdBodyA /* src: GUESS (low) *
     float sepDepth = w + dot;
     if (!(sepDepth <= 0.0f)) return;
     if (!(dot + castQuery->unk70 < 0.0f)) return;
-    float* limit = (float*)castQuery->unk78;
+    float* limit = (float*)castQuery->limit;
     if (!(w > *limit)) {
         if (w <= 0.0f || !(w > (w - sepDepth) * pointSink->earlyOutDistance)) {
             contactNormal = _mm_castsi128_ps(_mm_insert_epi32(_mm_castps_si128(contactNormal), 0, 3));
@@ -224,7 +224,7 @@ extern "C" void sub_140cc2120(Struct_140cc2120_a1* cdBodyA /* src: GUESS (low) *
     wrap.owner = cdBodyA;
     wrap.base = (char*)cdBodyA->unk00;
     wrap.idx = 0xffffffff;
-    int edi = ((Struct_140cc2120_unk78*)castQuery->unk78)->unk04 - 1;
+    int edi = ((Struct_140cc2120_unk78*)castQuery->limit)->unk04 - 1;
     float tcur = t;
     if (edi >= 0) {
         for (;;) {
@@ -244,7 +244,7 @@ extern "C" void sub_140cc2120(Struct_140cc2120_a1* cdBodyA /* src: GUESS (low) *
             float ndv = -d;
             float w2 = *(float*)&((Struct_140cc2120_c2*)(&c2))->unk2C;
             if ((ndv * tcur) + w2 > ndv) return;
-            if (w2 > *(float*)castQuery->unk78) {
+            if (w2 > *(float*)castQuery->limit) {
                 tcur = tcur + w2 / ndv;
                 if (tcur > pointSink->earlyOutDistance) return;
                 if (--edi >= 0) continue;

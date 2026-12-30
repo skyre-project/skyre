@@ -29,9 +29,9 @@ static_assert(sizeof(Struct_1403c9f60_ctx) == 0x18, "Struct_1403c9f60_ctx layout
 namespace {
 // Struct_1403c9f60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c9f60_node {
-    void* unk00;  // 00
+    void* children;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403c9f60_node) == 0x18, "Struct_1403c9f60_node layout");
@@ -50,10 +50,10 @@ struct CtxCopy {
 }
 
 extern "C" long long sub_1403c9f60(Struct_1403c9f60_node* node /* src: GUESS (low) */, Struct_1403c9f60_ctx* ctx /* src: GUESS (medium) */) {
-    unsigned count = node->unk10;  // src: GUESS (medium) child count at +0x10
+    unsigned count = node->count;  // src: GUESS (medium) child count at +0x10
     if (!count)
         return 1;
-    char** children = (char**)node->unk00;  // src: GUESS (medium) child array at +0x0
+    char** children = (char**)node->children;  // src: GUESS (medium) child array at +0x0
     char** childrenEnd = children + count;  // src: GUESS (high)
     if (children == childrenEnd)
         return 1;

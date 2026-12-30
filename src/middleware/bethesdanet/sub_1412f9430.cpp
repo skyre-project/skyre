@@ -70,7 +70,7 @@ struct Struct_1412f9430_s {
     unsigned char _pad_25[0x3];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;           // 30
+    unsigned long long count;           // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
     unsigned char _pad_40[0xF8];
     unsigned int unk138;  // 138
@@ -127,16 +127,16 @@ extern "C" void* sub_1412f9430(void* dest /* src: GUESS (high) */, Struct_1412f9
     d->unk24 = s->unk24;
     d->unk28 = s->unk28;
     d->unk30 = 0;
-    unsigned long long cnt = s->unk30;
+    unsigned long long cnt = s->count;
     if (cnt) {
         unsigned long long i = 0;
         do {
             *(unsigned long long*)((char*)&d->unk38 + 8 * i) = *(unsigned long long*)((char*)&s->unk38 + 8 * i);
             ++i;
-        } while (i < s->unk30);
+        } while (i < s->count);
     }
-    d->unk30 = s->unk30;
-    s->unk30 = 0;
+    d->unk30 = s->count;
+    s->count = 0;
     d->unk138 = s->unk138;
     d->unk140 = s->unk140;
     d->unk148 = s->unk148;

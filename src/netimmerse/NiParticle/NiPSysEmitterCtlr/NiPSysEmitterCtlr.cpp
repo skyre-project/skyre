@@ -126,7 +126,7 @@ namespace {
 // Struct_140f9bbb0_chainHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9bbb0_chainHead {
     unsigned char _pad_0[0x8];
-    Struct_140f9bbb0_chainHead* unk08;  // 08
+    Struct_140f9bbb0_chainHead* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9bbb0_chainHead) == 0x10, "Struct_140f9bbb0_chainHead layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_140f9bc50_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9bc50_chain {
     unsigned char _pad_0[0x8];
-    Struct_140f9bc50_chain* unk08;  // 08
+    Struct_140f9bc50_chain* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9bc50_chain) == 0x10, "Struct_140f9bc50_chain layout");
 }
@@ -168,9 +168,9 @@ static_assert(sizeof(Struct_140f9aaf0_keys) == 0x8, "Struct_140f9aaf0_keys layou
 namespace {
 // Struct_140f9bc50_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9bc50_listNode {
-    Struct_140f9bc50_listNode* unk00;  // 00
+    Struct_140f9bc50_listNode* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140f9bc50_handler* unk10;  // 10
+    Struct_140f9bc50_handler* handler;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f9bc50_listNode) == 0x18, "Struct_140f9bc50_listNode layout");
 }
@@ -187,9 +187,9 @@ static_assert(sizeof(Struct_140f9a270_ptrs) == 0x10, "Struct_140f9a270_ptrs layo
 namespace {
 // Struct_140f9bbb0_entryNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f9bbb0_entryNode {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140f9bbb0_entryNode* unk10;  // 10
+    Struct_140f9bbb0_entryNode* entryNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f9bbb0_entryNode) == 0x18, "Struct_140f9bbb0_entryNode layout");
 }
@@ -198,11 +198,11 @@ namespace {
 // Struct_140f9aaf0_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f9aaf0_data {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    Struct_140f9aaf0_keys* unk18;       // 18
-    int unk20;                          // 20
-    unsigned char unk24;                // 24
+    Struct_140f9aaf0_keys* keys;       // 18  src: GUESS (low)
+    int type;                          // 20  src: GUESS (low)
+    unsigned char stride;                // 24  src: GUESS (low)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_140f9aaf0_data) == 0x28, "Struct_140f9aaf0_data layout");
@@ -594,10 +594,10 @@ void NiPSysEmitterCtlr::Update(float* time) {
     unsigned char stride;  // src: GUESS (medium)
     Struct_140f9aaf0_keys* keys;  // src: GUESS (medium)
     if (data) {
-        count = data->unk10;
-        type = data->unk20;
-        stride = data->unk24;
-        keys = data->unk18;
+        count = data->count;
+        type = data->type;
+        stride = data->stride;
+        keys = data->keys;
         if (count) goto haveKeys;
     } else {
         count = 0;
@@ -918,19 +918,19 @@ char NiPSysEmitterCtlr::InterpTargetIsCorrectType(char* particleSystem /* src: G
     if (!listEntry)
         goto LABEL_6;
     for (;;) {
-        entryNode = listEntry->unk10;
-        listEntry = (Struct_140f9bbb0_entryNode*)listEntry->unk00;
+        entryNode = listEntry->entryNode;
+        listEntry = (Struct_140f9bbb0_entryNode*)listEntry->next;
         if (entryNode) {
-            if ((char*)entryNode->unk10 == (char*)(*(void**)&this->modifierName))
+            if ((char*)entryNode->entryNode == (char*)(*(void**)&this->modifierName))
                 break;
         }
         if (!listEntry)
             goto LABEL_6;
     }
-    chainHead = (Struct_140f9bbb0_chainHead*)(*(char* (**)(void*))((Struct_140f9bbb0_unk00*)entryNode->unk00)->unk10)(entryNode);
+    chainHead = (Struct_140f9bbb0_chainHead*)(*(char* (**)(void*))((Struct_140f9bbb0_unk00*)entryNode->next)->unk10)(entryNode);
     if (chainHead) {
         while ((char*)chainHead != NiPSysEmitter_ms_RTTI) {
-            chainHead = chainHead->unk08;
+            chainHead = chainHead->next;
             if (!chainHead)
                 return 0;
         }
@@ -951,8 +951,8 @@ char NiPSysEmitterCtlr::TargetIsRequiredType() {
         return 0;
     Struct_140f9bc50_handler* handler;  // src: GUESS (medium) list entry whose key matches this->unk50
     for (;;) {
-        handler = listNode->unk10;
-        listNode = listNode->unk00;
+        handler = listNode->handler;
+        listNode = listNode->next;
         if (handler) {
             if (handler->unk10 == (char*)(*(void**)&this->modifierName))
                 break;
@@ -963,7 +963,7 @@ char NiPSysEmitterCtlr::TargetIsRequiredType() {
     Struct_140f9bc50_chain* chain = (Struct_140f9bc50_chain*)(*(char* (**)(char*))(*(char**)handler + 0x10))((char*)handler);  // src: GUESS (medium) sentinel-terminated chain
     if (chain) {
         while ((char*)chain != NiPSysEmitter_ms_RTTI) {
-            chain = chain->unk08;
+            chain = chain->next;
             if (!chain)
                 return 0;
         }

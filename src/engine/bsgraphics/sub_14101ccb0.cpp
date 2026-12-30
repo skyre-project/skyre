@@ -38,13 +38,13 @@ struct Struct_14101ccb0_self {
     unsigned char _pad_0[0xB8];
     void* cameraDataCache;  // B8
     unsigned char _pad_C0[0x8];
-    unsigned int unkC8;  // C8
+    unsigned int count;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_14101ccb0_self) == 0xD0, "Struct_14101ccb0_self layout");
 }
 extern "C" char* sub_14101ccb0(Struct_14101ccb0_self* self /* src: GUESS (medium) */, NiCamera* key /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
-    unsigned count = self->unkC8;  // src: GUESS (high)
+    unsigned count = self->count;  // src: GUESS (high)
     if (count) {
         Struct_14101ccb0_entry* entry = (Struct_14101ccb0_entry*)self->cameraDataCache;  // src: GUESS (high)
         char* entryEnd = (char*)((Struct_14101ccb0_entry_el*)entry)[(unsigned long long)count].unk00;  // src: GUESS (high)

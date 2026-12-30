@@ -76,7 +76,7 @@ struct Struct_1404aee40_resTr {
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
     unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int scale;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404aee40_resTr) == 0x34, "Struct_1404aee40_resTr layout");
 }
@@ -88,7 +88,7 @@ struct Struct_1404aee40_elem {
     unsigned char _pad_38[0x10];
     unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    float unk68;                        // 68
+    float biasZ;                        // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1404aee40_elem) == 0x70, "Struct_1404aee40_elem layout");
@@ -101,15 +101,15 @@ namespace {
 // Struct_1404aee40_tr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404aee40_tr {
     unsigned char _pad_0[0x7C];
-    float unk7C;                        // 7C
-    float unk80;                        // 80
-    float unk84;                        // 84
-    float unk88;                        // 88
-    float unk8C;                        // 8C
-    float unk90;                        // 90
-    float unk94;                        // 94
-    float unk98;                        // 98
-    float unk9C;                        // 9C
+    float rotXX;                        // 7C  src: GUESS (low)
+    float rotXY;                        // 80  src: GUESS (low)
+    float rotXZ;                        // 84  src: GUESS (low)
+    float rotYX;                        // 88  src: GUESS (low)
+    float rotYY;                        // 8C  src: GUESS (low)
+    float rotYZ;                        // 90  src: GUESS (low)
+    float rotZX;                        // 94  src: GUESS (low)
+    float rotZY;                        // 98  src: GUESS (low)
+    float rotZZ;                        // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404aee40_tr) == 0xA0, "Struct_1404aee40_tr layout");
 }
@@ -286,7 +286,7 @@ struct Struct_1404af850_childList {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1404af850_childList) == 0x128, "Struct_1404af850_childList layout");
@@ -331,7 +331,7 @@ namespace {
 // Struct_1404af6e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404af6e0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404af6e0_node) == 0x10, "Struct_1404af6e0_node layout");
 }
@@ -339,7 +339,7 @@ namespace {
 // Struct_1404af6e0_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404af6e0_parent {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* list;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404af6e0_parent) == 0x20, "Struct_1404af6e0_parent layout");
 }
@@ -348,7 +348,7 @@ namespace {
 struct Struct_1404af6e0_bucket {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404af6e0_bucket) == 0x18, "Struct_1404af6e0_bucket layout");
 }
@@ -361,7 +361,7 @@ struct Struct_1404af6e0_target {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* buckets;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404af6e0_target) == 0xA0, "Struct_1404af6e0_target layout");
 }
@@ -415,7 +415,7 @@ static_assert(sizeof(Struct_1404afc70_children) == 0x128, "Struct_1404afc70_chil
 namespace {
 // Struct_1404afc70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404afc70_entry {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -428,7 +428,7 @@ struct Struct_1404afc70_owner {
     unsigned char _pad_8[0x160];
     void* unk168;  // 168
     unsigned char _pad_170[0x8];
-    int unk178;  // 178
+    int childCount;  // 178  src: GUESS (low)
     unsigned char _pad_17C[0x4];
 };
 static_assert(sizeof(Struct_1404afc70_owner) == 0x180, "Struct_1404afc70_owner layout");
@@ -767,20 +767,20 @@ void BSTempEffectParticle::Init() {
                 Struct_1404aee40_elem* elem = (Struct_1404aee40_elem*)arr.data[idx];  // src: GUESS (medium)
                 if (elem != nullptr) {
                     Struct_1404aee40_tr* tr = (Struct_1404aee40_tr*)elem->unk30;  // src: GUESS (medium)
-                    float rotXX = tr->unk7C;  // src: GUESS (low)
-                    float rotXY = tr->unk80;  // src: GUESS (low)
-                    float rotXZ = tr->unk84;  // src: GUESS (low)
-                    float rotZX = tr->unk94;  // src: GUESS (low)
-                    float rotZY = tr->unk98;  // src: GUESS (low)
-                    float rotZZ = tr->unk9C;  // src: GUESS (low)
+                    float rotXX = tr->rotXX;  // src: GUESS (low)
+                    float rotXY = tr->rotXY;  // src: GUESS (low)
+                    float rotXZ = tr->rotXZ;  // src: GUESS (low)
+                    float rotZX = tr->rotZX;  // src: GUESS (low)
+                    float rotZY = tr->rotZY;  // src: GUESS (low)
+                    float rotZZ = tr->rotZZ;  // src: GUESS (low)
 
                     __m128 rowAlpha = _mm_set_ss((rotZX * epsilonNeg) - (rotXX * one));  // src: GUESS (low)
                     float rowBeta = (rotZY * epsilonNeg) - (rotXY * one);  // src: GUESS (low)
                     __m128 rowGamma = _mm_set_ss((rotZZ * epsilonNeg) - (rotXZ * one));  // src: GUESS (low)
 
-                    float rotYX = tr->unk88;  // src: GUESS (low)
-                    float rotYY = tr->unk8C;  // src: GUESS (low)
-                    float rotYZ = tr->unk90;  // src: GUESS (low)
+                    float rotYX = tr->rotYX;  // src: GUESS (low)
+                    float rotYY = tr->rotYY;  // src: GUESS (low)
+                    float rotYZ = tr->rotYZ;  // src: GUESS (low)
 
                     float biasX = (rotXX * epsilonPos) - (rotZX * one);  // src: GUESS (low)
                     float biasY = (rotXY * epsilonPos) - (rotZY * one);  // src: GUESS (low)
@@ -804,7 +804,7 @@ void BSTempEffectParticle::Init() {
                     rowGamma = _mm_shuffle_ps(rowGamma, rowGamma, 0xe1);
                     _mm_storeu_ps((float*)&elem->unk58, rowGamma);
 
-                    elem->unk68 = biasZ;
+                    elem->biasZ = biasZ;
                     sz = arr.firstFreeEntry;
                 }
                 ++idx;
@@ -874,7 +874,7 @@ void BSTempEffectParticle::Init() {
         *(unsigned int*)&this->spawnNodeTransform.translate.x = resTr->unk24;
         *(unsigned int*)&this->spawnNodeTransform.translate.y = resTr->unk28;
         *(unsigned int*)&this->spawnNodeTransform.translate.z = resTr->unk2C;
-        *(unsigned int*)&this->spawnNodeTransform.scale = resTr->unk30;
+        *(unsigned int*)&this->spawnNodeTransform.scale = resTr->scale;
     }
 }
 
@@ -892,7 +892,7 @@ float BSTempEffectParticle::GetControllerLifetime(void* obj__p) {
     }
     Struct_1404af850_childList* childList = (Struct_1404af850_childList*)(long long)((NiObject*)obj)->AsNode();  // src: GUESS (low) (vtable slot 3 result)
     if (childList == 0) return maxSpan;
-    unsigned short childCount = childList->unk122;  // src: GUESS (medium) (count field)
+    unsigned short childCount = childList->childCount;  // src: GUESS (medium) (count field)
     if (childCount != 0) {
         s64 idx = 0;  // src: GUESS (high) (loop index)
         do {
@@ -963,13 +963,13 @@ void BSTempEffectParticle::ActivateSequenceByName(const char* name /* src: GUESS
     BSTempEffectParticle* self /* src: GUESS (medium) */ = this;
     Struct_1404af6e0_parent* parent = (Struct_1404af6e0_parent*)self->particleObject;  // src: GUESS (medium) (holds list owner at +0x30)
     if (!parent) return;
-    char* list = (char*)parent->unk18;  // src: GUESS (medium) (node list head)
+    char* list = (char*)parent->list;  // src: GUESS (medium) (node list head)
     if (!list) return;
     Struct_1404af6e0_node* node = (Struct_1404af6e0_node*)(*(void* (**)(void*))(*(char**)list + 0x10))(list);  // src: GUESS (medium) (first node via vtable)
     char found;  // src: GUESS (medium) (set when sentinel node is reached)
     if (node) {
         while ((char*)node != NiControllerManager_ms_RTTI) {
-            node = (Struct_1404af6e0_node*)node->unk08;
+            node = (Struct_1404af6e0_node*)node->next;
             if (!node) goto l6;
         }
         found = 1;
@@ -987,12 +987,12 @@ void BSTempEffectParticle::ActivateSequenceByName(const char* name /* src: GUESS
         void* const* strRef = (void* const*)BSFixedString_ctor_b0f90(&fixedName, name);  // src: GUESS (medium)
         BSFixedString_ctor_b1040(&key, (void*)strRef);
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-        char* buckets = (char*)target->unk98;  // src: GUESS (medium) (hash bucket array)
+        char* buckets = (char*)target->buckets;  // src: GUESS (medium) (hash bucket array)
         if (buckets) {
             Struct_1404af6e0_bucket* bucket = (Struct_1404af6e0_bucket*)(buckets + 0x18 * ((unsigned long long)(target->unk7C - 1) & hash));  // src: GUESS (medium)
-            if (bucket->unk10) {
+            if (bucket->next) {
                 while (bucket->unk00 != (unsigned long long)key) {
-                    bucket = (Struct_1404af6e0_bucket*)bucket->unk10;
+                    bucket = (Struct_1404af6e0_bucket*)bucket->next;
                     if ((unsigned long long*)bucket == (unsigned long long*)target->unk88) goto l17;
                 }
                 entry = (NiControllerSequence*)bucket->unk08;
@@ -1033,8 +1033,8 @@ void BSTempEffectParticle::CollectUniqueParticleKeysRecursive(long long* node /*
     }
 
     Struct_1404afc70_owner* owner = (Struct_1404afc70_owner*)(hasSentinel ? node : 0);  // src: GUESS (medium)
-    if (owner != 0 && owner->unk178 != 0) {
-        int childCount = owner->unk178;  // src: GUESS (medium)
+    if (owner != 0 && owner->childCount != 0) {
+        int childCount = owner->childCount;  // src: GUESS (medium)
         for (int idx = 0; idx < childCount; ++idx) {  // src: GUESS (medium)
             Struct_1404afc70_entry* entry = (Struct_1404afc70_entry*)owner->unk168;  // src: GUESS (low)
             bool inRange = true;  // src: GUESS (low)
@@ -1043,7 +1043,7 @@ void BSTempEffectParticle::CollectUniqueParticleKeysRecursive(long long* node /*
                     inRange = false;
                     break;
                 }
-                entry = (Struct_1404afc70_entry*)entry->unk00;
+                entry = (Struct_1404afc70_entry*)entry->next;
             }
             if (!inRange || entry == 0)
                 continue;

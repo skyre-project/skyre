@@ -33,7 +33,7 @@ namespace {
 struct Struct_1401d0240_cur {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d0240_cur) == 0x18, "Struct_1401d0240_cur layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1401cc550_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401cc550_link {
     unsigned char _pad_0[0x8];
-    Struct_1401cc550_link* unk08;  // 08
+    Struct_1401cc550_link* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cc550_link) == 0x10, "Struct_1401cc550_link layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_1401d0240_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d0240_walk {
     unsigned char _pad_0[0x10];
-    Struct_1401d0240_walk* unk10;  // 10
+    Struct_1401d0240_walk* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d0240_walk) == 0x18, "Struct_1401d0240_walk layout");
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_1401cc730_list_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401cc730_list_head {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cc730_list_head) == 0x10, "Struct_1401cc730_list_head layout");
 }
@@ -448,7 +448,7 @@ namespace {
 // Struct_1401cc390_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401cc390_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cc390_node) == 0x10, "Struct_1401cc390_node layout");
 }
@@ -525,7 +525,7 @@ struct Struct_1401d01c0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_1401d01c0_node* unk10;       // 10
+    Struct_1401d01c0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d01c0_node) == 0x18, "Struct_1401d01c0_node layout");
 }
@@ -694,7 +694,7 @@ bool TESFile::ResolveChildGraph() {
         link = (Struct_1401cc550_link*)&this->masters;
         if (this->masters.item) {
             for (step = 1; step < index; ++step) {
-                link = link->unk08;
+                link = link->next;
                 if (!link)
                     break;
             }
@@ -714,7 +714,7 @@ void TESFile::AddToDataHandler() {
     Struct_1401cc730_list_head* node = list_head;  // src: GUESS (medium)
     if (list_head == 0) goto L4;
     while (node->unk00 != (long long)this) {
-        node = (Struct_1401cc730_list_head*)node->unk08;
+        node = (Struct_1401cc730_list_head*)node->next;
         if (!node) goto L4;
     }
     goto tail;
@@ -722,7 +722,7 @@ L4:
     if (this) {
         Struct_1401cc730_list_head* cursor;  // src: GUESS (medium)
         // walk to the last node in the list
-        for (cursor = (Struct_1401cc730_list_head*)list_head->unk08; cursor; cursor = (Struct_1401cc730_list_head*)cursor->unk08)
+        for (cursor = (Struct_1401cc730_list_head*)list_head->next; cursor; cursor = (Struct_1401cc730_list_head*)cursor->next)
             list_head = cursor;
         if (list_head->unk00) {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -731,9 +731,9 @@ L4:
             if (new_node) {
                 *new_node = (long long)this;
                 new_node[1] = 0;
-                list_head->unk08 = (long long)new_node;
+                list_head->next = (long long)new_node;
             } else {
-                list_head->unk08 = 0;
+                list_head->next = 0;
             }
         } else {
             list_head->unk00 = (long long)this;
@@ -979,7 +979,7 @@ void TESFile::RemoveFromOwnedIDMap() {
         cur = (Struct_1401d0240_cur*)buckets;
         do {
             if ((char*)cur >= limit) break;
-            if (cur->unk10)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
@@ -995,10 +995,10 @@ void TESFile::RemoveFromOwnedIDMap() {
                 if (cur) owner = cur->unk08;
                 if (owner == (char*)this) break;
                 do ++cur;
-                while ((char*)cur < limit && !cur->unk10);
+                while ((char*)cur < limit && !cur->next);
             }
         } while (!cur);
-        Struct_1401d0240_next* next = (Struct_1401d0240_next*)cur->unk10;  // src: GUESS (medium) (chain link)
+        Struct_1401d0240_next* next = (Struct_1401d0240_next*)cur->next;  // src: GUESS (medium) (chain link)
         if (next) {
             if ((char*)next == (char*)reg->unk18) {
                 unsigned hash;  // src: GUESS (medium) (hash of entry key)
@@ -1008,7 +1008,7 @@ void TESFile::RemoveFromOwnedIDMap() {
                     Struct_1401d0240_walk* walk = (Struct_1401d0240_walk*)head->unk10;  // src: GUESS (medium) (chain walker)
                     while ((char*)walk != (char*)cur) {
                         head = (Struct_1401d0240_head*)walk;
-                        walk = walk->unk10;
+                        walk = walk->next;
                     }
                     head->unk10 = (char*)reg->unk18;
                 }
@@ -1016,7 +1016,7 @@ void TESFile::RemoveFromOwnedIDMap() {
             } else {
                 *(unsigned*)cur = next->unk00;
                 cur->unk08 = next->unk08;
-                cur->unk10 = next->unk10;
+                cur->next = next->unk10;
                 if ((char*)next >= (char*)cur) goto L31;
             }
             ++cur;
@@ -1029,7 +1029,7 @@ void TESFile::RemoveFromOwnedIDMap() {
             char found = 0;  // src: GUESS (medium) (chain node with link set)
             do {
                 if ((char*)cur >= limit) break;
-                if (cur->unk10)
+                if (cur->next)
                     found = 1;
                 else
                     ++cur;
@@ -1262,10 +1262,10 @@ unsigned long long TESFile::DependsOnMaster(const char* target /* src: GUESS (me
     Struct_1401cc390_node* node = (Struct_1401cc390_node*)&self->listMasters;  // src: GUESS (medium) list cursor
     if (node == 0) return 0;
     do {
-        if (node->unk08 == 0 && node->unk00 == 0) break;
+        if (node->next == 0 && node->unk00 == 0) break;
         int cmp = _stricmp((const char*)node->unk00, target);  // src: GUESS (medium) comparison result
         if (cmp == 0) return 1;
-        node = (Struct_1401cc390_node*)node->unk08;
+        node = (Struct_1401cc390_node*)node->next;
     } while (node != 0);
     // tail pointer is returned with its low byte masked off
     return (unsigned long long)node & ~0xffull;
@@ -1411,10 +1411,10 @@ unsigned long long TESFile::GetFileForTempID(unsigned int key /* src: GUESS (med
         return 0;
     unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(table->unk0C - 1);  // src: GUESS (medium) masked by bucket count - 1
     Struct_1401d01c0_node* node = (Struct_1401d01c0_node*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium) first entry in the bucket chain
-    if (!node->unk10)
+    if (!node->next)
         return 0;
     while (node->unk00 != key) {
-        node = node->unk10;
+        node = node->next;
         if ((char*)node == (char*)table->unk18)  // end-of-chain sentinel
             return 0;
     }

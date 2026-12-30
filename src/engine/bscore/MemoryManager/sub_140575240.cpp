@@ -37,7 +37,7 @@ namespace {
 // Struct_140575240_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140575240_e {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* blk;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140575240_e) == 0x18, "Struct_140575240_e layout");
 }
@@ -50,7 +50,7 @@ namespace {
 struct Struct_140575240_srcArr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140575240_srcArr) == 0x18, "Struct_140575240_srcArr layout");
@@ -78,7 +78,7 @@ struct ArrFunctor {
 
 extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (high) */, Struct_140575240* dstArr /* src: GUESS (high) */) {
     unsigned* dstCount = &((Struct_140575240_dstArr*)dstArr)->unk10;  // src: GUESS (medium)
-    unsigned srcCount = srcArr->unk10;  // src: GUESS (medium)
+    unsigned srcCount = srcArr->count;  // src: GUESS (medium)
 
     if (*dstCount >= srcCount) {
         unsigned copied = 0;  // src: GUESS (medium)
@@ -90,7 +90,7 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
                     sub_14125c530((char*)dstArr->unk00 + ((unsigned long long)copied++ << 6), src);
                     src += 0x40;
                 } while (src != end);
-                srcCount = srcArr->unk10;
+                srcCount = srcArr->count;
             }
             if (srcCount) {
                 unsigned long long cur = *dstCount;
@@ -136,7 +136,7 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
             Struct_140575240_e* e = (Struct_140575240_e*)((Struct_140575240_unk00*)dstArr->unk00)->unk28;
             unsigned long long n = *dstCount;
             do {
-                Opaque_140575240_blk* blk = (Opaque_140575240_blk*)e->unk10;
+                Opaque_140575240_blk* blk = (Opaque_140575240_blk*)e->blk;
                 if (blk) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -161,7 +161,7 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
                             result = BSTArrayBase_SetAllocSize(dstCount, &f, cap, srcCount, 0x40), result != 0)) {
         unsigned have = *dstCount;
         unsigned i = 0;
-        unsigned n = srcArr->unk10;
+        unsigned n = srcArr->count;
         if (n) {
             char* src = (char*)srcArr->unk00;
             char* end = src + ((unsigned long long)n << 6);

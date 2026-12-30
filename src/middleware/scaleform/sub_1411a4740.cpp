@@ -6,7 +6,7 @@ namespace {
 struct Struct_1411a4740_self {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    char* unk30;                        // 30
+    char* singleHandler;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a4740_self) == 0x38, "Struct_1411a4740_self layout");
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1411a4740_arr) == 0x10, "Struct_1411a4740_arr layout
 extern "C" bool sub_1411a4740(Struct_1411a4740_self* self) {
     void* queryTarget = (*(void* (**)(void*))(*(char**)self + 0x30))(self);
     if (*(char*)&self->unk28) {
-        Struct_1411a4740_arr* arr = (Struct_1411a4740_arr*)self->unk30;
+        Struct_1411a4740_arr* arr = (Struct_1411a4740_arr*)self->singleHandler;
         unsigned int i = 0;
         if (arr->unk08 != 0) {
             do {
@@ -31,12 +31,12 @@ extern "C" bool sub_1411a4740(Struct_1411a4740_self* self) {
                 void* elem = ((void**)data)[(unsigned long long)i];
                 bool r = (*(bool (**)(void*, void*))(*(char**)elem + 0x10))(elem, queryTarget);
                 if (r) return true;
-                arr = (Struct_1411a4740_arr*)self->unk30;
+                arr = (Struct_1411a4740_arr*)self->singleHandler;
                 i++;
             } while ((unsigned long long)i < arr->unk08);
         }
         return false;
     }
-    void* singleHandler = self->unk30;
+    void* singleHandler = self->singleHandler;
     return singleHandler && (*(bool (**)(void*, void*))(*(char**)singleHandler + 0x10))(singleHandler, queryTarget);
 }

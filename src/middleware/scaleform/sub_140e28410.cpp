@@ -14,8 +14,8 @@ namespace {
 // Struct_140e28410_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e28410_p {
     unsigned char _pad_0[0x40];
-    int unk40;                          // 40
-    int unk44;                          // 44
+    int outX;                          // 40  src: GUESS (low)
+    int outY;                          // 44  src: GUESS (low)
     unsigned char _pad_48[0x38];
     float unk80;                        // 80
     unsigned char unk84;                // 84
@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_140e28410_p) == 0x88, "Struct_140e28410_p layout");
 
 extern "C" void sub_140e28410(Struct_140e28410_self* self, float* outX, float* outY) {
     Struct_140e28410_p* p = (Struct_140e28410_p*)self->unk00;
-    *outX = p->unk40;
-    *outY = p->unk44;
+    *outX = p->outX;
+    *outY = p->outY;
     if ((int8_t)p->unk84 < 0) {
         *outX *= p->unk80;
         *outY *= p->unk80;

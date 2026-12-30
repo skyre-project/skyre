@@ -53,7 +53,7 @@ namespace {
 // Struct_140d693f0_env: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d693f0_env {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* strContext;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d693f0_env) == 0xF8, "Struct_140d693f0_env layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140d693f0_strCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d693f0_strCtx {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* emptyStr;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x508];
     char* unk520;  // 520
 };
@@ -236,18 +236,18 @@ void GASArrayObject::GAS_ArrayToString() {
         GFxLogBase_GFxLog_LogScriptError(arr->unk68 + 0x18, "256 levels of recursion is reached\n");
         Struct_140d0cd70* retVal = (Struct_140d0cd70*)fnCall->Result;  // src: GUESS (confidence: low) (read off the code: retVal -> Struct_140d0cd70)
         Struct_140d693f0_env* env = (Struct_140d693f0_env*)fnCall->Env;
-        Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->unkF0;
+        Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->strContext;
         if (retVal->unk00 >= 5u) {
             GASValue_DropRefs(retVal);
         }
         retVal->unk00 = 5;
-        Struct_140d693f0_emptyStr* emptyStr = (Struct_140d693f0_emptyStr*)strCtx->unk10;
+        Struct_140d693f0_emptyStr* emptyStr = (Struct_140d693f0_emptyStr*)strCtx->emptyStr;
         retVal->unk08 = emptyStr;
         ++emptyStr->unk10;
     } else {
         Buffer buf;
         Struct_140d693f0_env* env = (Struct_140d693f0_env*)fnCall->Env;
-        Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->unkF0;
+        Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->strContext;
         GStringBuffer_ctor_fcaa0((GStringBuffer*)&buf, (GMemoryHeap*)strCtx->unk520);
         GASArrayObject_JoinToString(arr, fnCall->Env, (GStringBuffer*)&buf, ",");
 

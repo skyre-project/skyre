@@ -30,7 +30,7 @@ namespace {
 struct Struct_1403194c0_s {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
+    int targetHandle;                          // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403194c0_s) == 0x24, "Struct_1403194c0_s layout");
 }
@@ -287,7 +287,7 @@ void BGSCameraShot::SetCameraLocation(NiNode* apLocation /* name src: FO4_PDB */
             Struct_1403194c0_s* s = (Struct_1403194c0_s*)out->GetOrientation((Struct_1402da3d0*)tmp);
             *(__m128*)((Struct_1403194c0_d*)d)->unk48 = *(__m128*)s;
             *(__m128*)((Struct_1403194c0_d*)d)->unk58 = *(__m128*)s->unk10;
-            d->targetHandle = s->unk20;
+            d->targetHandle = s->targetHandle;
         }
         BGSCameraShotTarget* locationTarget = this->locationNode;
         locationTarget->target.x = apLocation->world.translate.x;

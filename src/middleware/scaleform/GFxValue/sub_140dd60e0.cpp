@@ -17,7 +17,7 @@ namespace {
 // Struct_140dd60e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd60e0_self {
     unsigned char _pad_0[0xA8];
-    long long unkA8;  // A8
+    long long childArray;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd60e0_self) == 0xB0, "Struct_140dd60e0_self layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140dd60e0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd60e0_v5 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long childCount;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd60e0_v5) == 0x10, "Struct_140dd60e0_v5 layout");
 }
@@ -41,11 +41,11 @@ extern "C" long long sub_140dd60e0(long long objectBase /* src: GUESS (medium) *
     GASObject_ForEachChild_GC(objectBase, collector);
     GASFunctionRefBase_ForEachChild_GC_15850(objectBase + 0x78, collector);
     result = (Struct_140dd60e0_result*)GASFunctionRefBase_ForEachChild_GC_15850(objectBase + 0x90, collector);
-    Struct_140dd60e0_v5* childArray = (Struct_140dd60e0_v5*)self->unkA8;
+    Struct_140dd60e0_v5* childArray = (Struct_140dd60e0_v5*)self->childArray;
     if (childArray) {
-        unsigned long long childCount = childArray->unk08;
+        unsigned long long childCount = childArray->childCount;
         for (unsigned long long i = 0; i < childCount; ++i) {
-            result = (Struct_140dd60e0_result*)((long long*)(*(long long*)(self->unkA8)))[i];
+            result = (Struct_140dd60e0_result*)((long long*)(*(long long*)(self->childArray)))[i];
             if (result) {
                 unsigned* rc = (unsigned*)&result->unk10;
                 --*rc;

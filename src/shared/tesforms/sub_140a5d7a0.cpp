@@ -13,7 +13,7 @@ namespace {
 // Struct_140a5d7a0_items: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5d7a0_items {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a5d7a0_items) == 0x10, "Struct_140a5d7a0_items layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_140a5d7a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5d7a0_node {
     void* unk00;                        // 00
-    Struct_140a5d7a0_node* unk08;       // 08
+    Struct_140a5d7a0_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5d7a0_node) == 0x10, "Struct_140a5d7a0_node layout");
 }
@@ -67,10 +67,10 @@ extern "C" char sub_140a5d7a0(unsigned formKey /* src: GUESS (medium) */, Charac
                         found = 1;
                     } else {
                         found = sub_140a5d7a0(formKey, target);
-                        if (!found) node = node->unk08;
+                        if (!found) node = node->next;
                     }
                 } else {
-                    node = node->unk08;
+                    node = node->next;
                 }
             }
             if (!node) {
@@ -90,7 +90,7 @@ extern "C" char sub_140a5d7a0(unsigned formKey /* src: GUESS (medium) */, Charac
     unsigned count = list->numIDs;  // src: GUESS (medium) loop bound
     if (!count) return found;
     Struct_140a5d7a0_items* items = (Struct_140a5d7a0_items*)&list->IDs;  // src: GUESS (low) small-buffer or heap storage
-    unsigned capacity = items->unk08;  // src: GUESS (low) inline when <= 1
+    unsigned capacity = items->capacity;  // src: GUESS (low) inline when <= 1
     unsigned index = 0;  // src: GUESS (medium) loop counter
     u64 offset = 0;  // src: GUESS (medium) byte offset into item storage
     do {

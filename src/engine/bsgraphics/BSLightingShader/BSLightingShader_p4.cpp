@@ -13,9 +13,9 @@ struct Struct_14154ad10_base {
     int unkA4;                          // A4
     int unkA8;                          // A8
     unsigned char _pad_AC[0x4];
-    long long unkB0;  // B0
+    long long chainEnd;  // B0  src: GUESS (low)
     unsigned char _pad_B8[0x8];
-    long long unkC0;  // C0
+    long long bucketArray;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14154ad10_base) == 0xC8, "Struct_14154ad10_base layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_14154ad10_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154ad10_prevNode {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long chainEnd;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14154ad10_prevNode) == 0x10, "Struct_14154ad10_prevNode layout");
 }
@@ -48,7 +48,7 @@ namespace {
 struct Struct_14154ad10_entry {
     unsigned int unk00;                 // 00
     int unk04;                          // 04
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ad10_entry) == 0x10, "Struct_14154ad10_entry layout");
 }
@@ -93,10 +93,10 @@ unsigned long BSLightingShader::ReleasePixelShader(int key /* src: GUESS (medium
     unsigned bucketHash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&bucketHash, hashKey);
     Struct_14154ad10_base* base = (Struct_14154ad10_base*)this;  // src: GUESS (medium)
-    long long bucketArray = base->unkC0;  // src: GUESS (medium)
+    long long bucketArray = base->bucketArray;  // src: GUESS (medium)
     if (bucketArray) {
         Struct_14154ad10_entry* entry = &((Struct_14154ad10_entry*)bucketArray)[(bucketHash & (unsigned)(base->unkA4 - 1))];  // src: GUESS (medium)
-        while (entry->unk08 != nullptr) {
+        while (entry->next != nullptr) {
             if (entry->unk00 == hashKey) {
                 int remainingRefs = entry->unk04 - 1;  // src: GUESS (medium)
                 if (remainingRefs) {
@@ -105,7 +105,7 @@ unsigned long BSLightingShader::ReleasePixelShader(int key /* src: GUESS (medium
                     sub_141562af0(*(void**)g_BSShaderManager_Free_ptr, hashKey, &base->unk58);
                     unsigned bucketHash2;  // src: GUESS (medium)
                     BSCRC32_CRC_4Bytes(&bucketHash2, hashKey);
-                    long long bucketArray2 = base->unkC0;  // src: GUESS (medium)
+                    long long bucketArray2 = base->bucketArray;  // src: GUESS (medium)
                     if (bucketArray2) {
                         Struct_14154ad10_chainNode* chainNode = &((Struct_14154ad10_chainNode*)bucketArray2)[(bucketHash2 & (unsigned)(base->unkA4 - 1))];  // src: GUESS (medium)
                         if (chainNode->unk08) {
@@ -113,14 +113,14 @@ unsigned long BSLightingShader::ReleasePixelShader(int key /* src: GUESS (medium
                             while (*(unsigned*)chainNode != hashKey) {
                                 prevNode = (Struct_14154ad10_prevNode*)chainNode;
                                 chainNode = (Struct_14154ad10_chainNode*)chainNode->unk08;
-                                if ((long long)chainNode == base->unkB0)
+                                if ((long long)chainNode == base->chainEnd)
                                     goto LABEL_32;
                             }
                             Struct_14154ad10_nextNode* nextNode = (Struct_14154ad10_nextNode*)chainNode->unk08;  // src: GUESS (medium)
-                            long long chainEnd = base->unkB0;  // src: GUESS (medium)
+                            long long chainEnd = base->chainEnd;  // src: GUESS (medium)
                             if ((long long)nextNode == chainEnd) {
                                 if (prevNode)
-                                    prevNode->unk08 = chainEnd;
+                                    prevNode->chainEnd = chainEnd;
                                 chainNode->unk08 = 0;
                                 ++base->unkA8;
                             } else {
@@ -142,8 +142,8 @@ unsigned long BSLightingShader::ReleasePixelShader(int key /* src: GUESS (medium
                 }
                 break;
             }
-            entry = (Struct_14154ad10_entry*)entry->unk08;
-            if ((long long)entry == base->unkB0)
+            entry = (Struct_14154ad10_entry*)entry->next;
+            if ((long long)entry == base->chainEnd)
                 break;
         }
     }

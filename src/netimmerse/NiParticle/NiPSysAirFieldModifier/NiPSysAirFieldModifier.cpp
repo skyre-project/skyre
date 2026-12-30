@@ -16,7 +16,7 @@ namespace {
 // Struct_140fa5670_entryValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa5670_entryValue {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long successor;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fa5670_entryValue) == 0x38, "Struct_140fa5670_entryValue layout");
 }
@@ -26,7 +26,7 @@ namespace {
 struct Struct_140fa5670_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa5670_node) == 0x18, "Struct_140fa5670_node layout");
 }
@@ -250,9 +250,9 @@ unsigned long long NiPSysAirFieldModifier::ProcessClone(NiCloningProcess* table 
     if (buckets) {
         successor = 3ULL * ((unsigned long long)hash & (unsigned)(table->cloneMap.capacity - 1));
         node = (Struct_140fa5670_node*)(buckets + 0x18 * ((unsigned long long)hash & (unsigned)(table->cloneMap.capacity - 1)));
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140fa5670_node*)node->unk10;
+                node = (Struct_140fa5670_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)table->cloneMap.sentinel)
                     goto LABEL_7;
             }
@@ -265,9 +265,9 @@ LABEL_7:
         BSCRC32_CRC_8Bytes(&hash, key);
         buckets2 = (char*)table->cloneMap.entries;
         node2 = 0;
-        if (buckets2 && (node2 = (Struct_140fa5670_node*)(buckets2 + 0x18 * ((unsigned long long)hash & (unsigned)(table->cloneMap.capacity - 1))), node2->unk10)) {
+        if (buckets2 && (node2 = (Struct_140fa5670_node*)(buckets2 + 0x18 * ((unsigned long long)hash & (unsigned)(table->cloneMap.capacity - 1))), node2->next)) {
             while (node2->unk00 != key) {
-                node2 = (Struct_140fa5670_node*)node2->unk10;
+                node2 = (Struct_140fa5670_node*)node2->next;
                 if ((unsigned long long*)node2 == (unsigned long long*)table->cloneMap.sentinel)
                     goto LABEL_12;
             }
@@ -276,7 +276,7 @@ LABEL_7:
         LABEL_12:
             successor = (unsigned long long)this->fieldObj;
         }
-        entryValue->unk30 = successor;
+        entryValue->successor = successor;
     }
     return successor;  // src: GUESS (low)
 }

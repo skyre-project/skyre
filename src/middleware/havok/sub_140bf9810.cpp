@@ -50,7 +50,7 @@ namespace {
 // Struct_140bf9810_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf9810_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long queueData;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -85,12 +85,12 @@ extern "C" unsigned long long* sub_140bf9810(LPCRITICAL_SECTION cs, hkJobQueue__
     char job[256];
     char dynamicDataStorage[688];
     Struct_140bf9810_Value* Value = (Struct_140bf9810_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bf9810_v8* queueData = (Struct_140bf9810_v8*)Value->unk08;
+    Struct_140bf9810_v8* queueData = (Struct_140bf9810_v8*)Value->queueData;
     if ((unsigned long long)queueData < Value->unk18) {
         queueData->unk00 = str_TtfinishJob;
         unsigned long long t = __rdtsc();
         queueData->unk08 = t;
-        Value->unk08 = (unsigned long long)&queueData->unk10;
+        Value->queueData = (unsigned long long)&queueData->unk10;
     }
     char* lockedQueue = (char*)hkJobQueue_lockQueue(cs, dynamicDataStorage);
     if (!((unsigned int (*)(void*, void*, void*, int*))(((Struct_140bf9810_cs*)cs)->unk38))(cs, lockedQueue, oldJob, jobStatus)) {

@@ -20,8 +20,8 @@ namespace {
 // Struct_1415d4b10_initParams: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d4b10_initParams {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float widthF;                        // 18  src: GUESS (low)
+    float heightI;                        // 1C  src: GUESS (low)
     unsigned char _pad_20[0x4];
     unsigned int unk24;  // 24
 };
@@ -65,9 +65,9 @@ extern "C" void* sub_1415d4b10(long long unusedCtx /* src: GUESS (low) */, Struc
         *(long long*)g_UpdateFrameCounterAndCycleIndex_float = 0;
         *(int*)g_UpdateFrameCounterAndCycleIndex_int_2 = 0;
         __m128 zeroVec = _mm_setzero_ps();  // src: GUESS (medium)
-        float widthF = initParams->unk18;  // src: GUESS (medium)
+        float widthF = initParams->widthF;  // src: GUESS (medium)
         int widthI = widthF;  // src: GUESS (medium)
-        int heightI = initParams->unk1C;  // src: GUESS (medium)
+        int heightI = initParams->heightI;  // src: GUESS (medium)
         int vecInitA[4] = {widthI, heightI, 0, 0};  // src: GUESS (low)
         int vecInitB[4] = {widthI, heightI, 0, 0};  // src: GUESS (low)
         *(int*)g_MenuManager_UpdateViewportLayout_int_6 = 0;

@@ -532,7 +532,7 @@ struct Struct_1412b6070_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     char* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b6070_entry) == 0x18, "Struct_1412b6070_entry layout");
 }
@@ -934,12 +934,12 @@ extern "C" const char* sub_1412b6070(int errorCode /* src: GUESS (medium) */) {
 
     unsigned int mask = ((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk04 - 1;
     Struct_1412b6070_entry* entry = (Struct_1412b6070_entry*)(table + 0x18ULL * (hash & mask));
-    if (!entry->unk10)
+    if (!entry->next)
         return BNetErrorCodeToString(code);
 
     void* sentinel = ((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk10;
     while (entry->unk00 != (int)code) {
-        entry = (Struct_1412b6070_entry*)entry->unk10;
+        entry = (Struct_1412b6070_entry*)entry->next;
         if (entry == sentinel)
             return BNetErrorCodeToString(code);
     }

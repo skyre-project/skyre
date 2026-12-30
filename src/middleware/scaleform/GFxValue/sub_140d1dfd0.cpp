@@ -17,7 +17,7 @@ namespace {
 // Struct_140d1dfd0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1dfd0_v13 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int frameRefCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1dfd0_v13) == 0x14, "Struct_140d1dfd0_v13 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d1dfd0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1dfd0_v5 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1dfd0_v5) == 0x14, "Struct_140d1dfd0_v5 layout");
 }
@@ -92,9 +92,9 @@ extern "C" void sub_140d1dfd0(GASExecutionContext* self) {
         }
         if ((s.f & 2) == 0) {
             if (object) {
-                unsigned int refCount = object->unk10;
+                unsigned int refCount = object->refCount;
                 if ((refCount & 0x3FFFFFF) != 0) {
-                    object->unk10 = refCount - 1;
+                    object->refCount = refCount - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 }
             }
@@ -103,9 +103,9 @@ extern "C" void sub_140d1dfd0(GASExecutionContext* self) {
         if ((s.f & 1) == 0) {
             Struct_140d1dfd0_v13* closureFrame = s.q;
             if (closureFrame) {
-                unsigned int frameRefCount = closureFrame->unk10;
+                unsigned int frameRefCount = closureFrame->frameRefCount;
                 if ((frameRefCount & 0x3FFFFFF) != 0) {
-                    closureFrame->unk10 = frameRefCount - 1;
+                    closureFrame->frameRefCount = frameRefCount - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)closureFrame);
                 }
             }

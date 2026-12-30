@@ -51,7 +51,7 @@ namespace {
 // Struct_140b0b0a0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0b0a0_e {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* nodeClone;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b0b0a0_e) == 0x18, "Struct_140b0b0a0_e layout");
 }
@@ -163,7 +163,7 @@ extern "C" void* sub_140b0b0a0(hkbFootIkModifier* modifier /* src: GUESS (medium
                 long long idx = queue->pos;
                 Struct_140b0b0a0_e* e = &((Struct_140b0b0a0_e*)queue->data)[idx];
                 *(RingKey*)e = k;
-                e->unk10 = nodeClone;
+                e->nodeClone = nodeClone;
                 ++queue->pos;
                 ++queue->count;
             }

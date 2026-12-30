@@ -18,7 +18,7 @@ namespace {
 // Struct_140d42df0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d42df0_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int frameRefs;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d42df0_v9) == 0x18, "Struct_140d42df0_v9 layout");
@@ -55,9 +55,9 @@ extern "C" __int64 sub_140d42df0(GFxMovieRoot__ActionQueueType* self, Struct_140
     if ((unk40 & 1) == 0) {
         Struct_140d42df0_v9* unk38 = (Struct_140d42df0_v9*)object->unk38;
         if (unk38) {
-            int frameRefs = unk38->unk10;
+            int frameRefs = unk38->frameRefs;
             if ((frameRefs & 0x3FFFFFF) != 0) {
-                unk38->unk10 = frameRefs - 1;
+                unk38->frameRefs = frameRefs - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk38);
             }
         }

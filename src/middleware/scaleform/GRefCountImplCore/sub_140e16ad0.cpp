@@ -8,9 +8,9 @@ namespace {
 // Struct_140e16ad0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e16ad0_a1 {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
+    void* stream;                        // 50  src: GUESS (medium)
     unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    unsigned int baseOff;                 // 5C  src: GUESS (low)
     unsigned char _pad_60[0x24];
     int unk84;  // 84
 };
@@ -45,9 +45,9 @@ extern "C" __m128* sub_140e16ad0(Struct_140e16ad0_a1* glyphTable /* src: GUESS (
         ((int32_t*)boundsOut)[1] = 0;
         f1 = 0.0f;
     } else {
-        uint32_t baseOff = glyphTable->unk5C;
+        uint32_t baseOff = glyphTable->baseOff;
         GlyphBoundsReader reader;
-        reader.stream = (uint8_t**)glyphTable->unk50;
+        reader.stream = (uint8_t**)glyphTable->stream;
         uint32_t recOff = baseOff + 8 * glyphIndex;
         uint8_t* data = *reader.stream;
         uint32_t off4 = recOff + 4;

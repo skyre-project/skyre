@@ -28,7 +28,7 @@ namespace {
 // Struct_1403f6400_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f6400_prev {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sentinel;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f6400_prev) == 0x10, "Struct_1403f6400_prev layout");
 }
@@ -69,7 +69,7 @@ bool BGSAcousticSpaceListener::DequeueRemoval(void** keyRef /* src: GUESS (low) 
                 long long sentinel = (long long)(this->pendingRemovals.sentinel);  // src: GUESS (medium)
                 erased = true;
                 if ((long long)next == sentinel) {
-                    if (prev) prev->unk08 = sentinel;
+                    if (prev) prev->sentinel = sentinel;
                     *nextp = 0;
                 } else {
                     *nextp = 0;

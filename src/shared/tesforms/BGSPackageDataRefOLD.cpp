@@ -60,7 +60,7 @@ namespace {
 struct Struct_14044dd90_parent {
     Struct_14044dd90_unk00* unk00;  // 00
     unsigned char _pad_8[0xC];
-    unsigned int unk14;  // 14
+    unsigned int parentId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14044dd90_parent) == 0x18, "Struct_14044dd90_parent layout");
 }
@@ -228,7 +228,7 @@ void BGSPackageDataRefOLD::GetDescription(Opaque_14044dd90_out__p* out__p) {
     if (form) {
         Struct_14044dd90_parent* parent = form->unk60;  // src: GUESS (medium)
         if (parent) {
-            unsigned parentId = parent->unk14;  // src: GUESS (medium)
+            unsigned parentId = parent->parentId;  // src: GUESS (medium)
             unsigned selfId = form->unk14;  // src: GUESS (medium)
             const char* parentName = (*(const char* (**)(char*))(parent->unk00)->unk190)((char*)parent);  // src: GUESS (low)
             const char* selfName = (*(const char* (**)(char*))(form->unk00)->unk190)((char*)form);  // src: GUESS (low)

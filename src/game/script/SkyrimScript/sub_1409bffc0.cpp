@@ -21,7 +21,7 @@ struct Struct_1409bffc0_self {
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x8];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* elems;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bffc0_self) == 0x28, "Struct_1409bffc0_self layout");
 }
@@ -32,7 +32,7 @@ extern "C" void BSScript_Variable_Cleanup(void* var /* src: GUESS (low) */);  //
 
 extern "C" void sub_1409bffc0(Struct_1409bffc0_self* self /* src: GUESS (medium) */) {
     try {
-        char* elems = (char*)self->unk20;  // src: GUESS (medium)
+        char* elems = (char*)self->elems;  // src: GUESS (medium)
         if (elems) {
             int remaining = self->unk04;  // src: GUESS (medium)
             if (remaining) {
@@ -49,11 +49,11 @@ extern "C" void sub_1409bffc0(Struct_1409bffc0_self* self /* src: GUESS (medium)
                     elems += 0x20;
                     ++entry;
                 } while (remaining);
-                elems = (char*)self->unk20;
+                elems = (char*)self->elems;
             }
             ScrapHeap_Deallocate((ScrapHeap*)self->unk18, elems);
             *(unsigned long long*)&self->unk04 = 0;
-            self->unk20 = 0;
+            self->elems = 0;
             self->unk0C = 0;
         } else {
             *(unsigned long long*)&self->unk04 = 0;

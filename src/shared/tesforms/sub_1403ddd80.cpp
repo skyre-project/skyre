@@ -19,8 +19,8 @@ struct Struct_1403ddd80_inner {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* heap;                        // 18  src: GUESS (low)
+    void* slots;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403ddd80_inner) == 0x28, "Struct_1403ddd80_inner layout");
 }
@@ -50,13 +50,13 @@ extern "C" char* sub_1403ddd80(clib::BSTScatterTable* table /* src: GUESS (mediu
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (high) return type of sub_140cdd7e0
-    inner->unk18 = heap;
+    inner->heap = heap;
     unsigned long long* slots;  // src: GUESS (medium) allocated slot array
     if (requested)
         slots = heap->Allocate(16ULL * inner->unk04, 8);
     else
         slots = 0;
-    inner->unk20 = slots;
+    inner->slots = slots;
     if (requested) {
         if (slots) {
             unsigned int n = inner->unk04;

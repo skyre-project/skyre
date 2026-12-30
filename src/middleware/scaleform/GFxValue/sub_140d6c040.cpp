@@ -22,7 +22,7 @@ namespace {
 struct Struct_140d6c040_self {
     unsigned char _pad_0[0x70];
     void* unk70;                        // 70
-    unsigned long long unk78;           // 78
+    unsigned long long count;           // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
 };
@@ -34,7 +34,7 @@ extern "C" long long GASObject_Finalize_GC(void* p);  // 140d125c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140d6c040(Struct_140d6c040_self* self) {
-    size_t count = self->unk78;
+    size_t count = self->count;
     for (size_t i = 0; i < count; ++i) {
         void* p = ((void**)self->unk70)[i];
         if (p) {

@@ -86,8 +86,8 @@ namespace {
 struct Struct_140959f90_v10 {
     unsigned char _pad_0[0x10];
     char* unk10;                        // 10
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short length;               // 18  src: GUESS (low)
+    unsigned short capacity;               // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
     int unk38;                          // 38
@@ -1135,7 +1135,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                     messageBox = 0;
                 unsigned copyLen = 0x16;
                 char* oldText = messageBox->unk10;
-                unsigned capNow = messageBox->unk1A;
+                unsigned capNow = messageBox->capacity;
                 char* textPtr = oldText;
                 char* newText = oldText;
                 unsigned allocLen = 0x17;
@@ -1144,7 +1144,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                     char* allocBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x17, 0, false);
                     messageBox->unk10 = allocBuf;
                     capNow = allocBuf ? 0x17u : 0u;
-                    messageBox->unk1A = capNow;
+                    messageBox->capacity = capNow;
                     if (capNow < allocLen) allocLen = capNow;
                     textPtr = messageBox->unk10;
                     newText = textPtr;
@@ -1152,7 +1152,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 }
                 if (textPtr) {
                     if ((unsigned short)capNow == 0) {
-                        messageBox->unk18 = 0;
+                        messageBox->length = 0;
                     } else {
                         const char* src = "$SKY10_UPDATE_REQUIRED";
                         if (textPtr <= src) {
@@ -1165,7 +1165,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                         *(char*)(copyLen + messageBox->unk10) = 0;
                         unsigned short clampedLen = 0xFFFF;
                         if (copyLen <= 0xFFFF) clampedLen = copyLen;
-                        messageBox->unk18 = clampedLen;
+                        messageBox->length = clampedLen;
                         newText = messageBox->unk10;
                     }
                     if (oldText != newText && oldText) {

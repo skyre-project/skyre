@@ -84,7 +84,7 @@ struct Opaque_14050abd0_node;
 namespace {
 // Struct_14050b050_n2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050b050_n2 {
-    void* unk00;  // 00
+    void* treeObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050b050_n2) == 0x8, "Struct_14050b050_n2 layout");
 }
@@ -92,9 +92,9 @@ static_assert(sizeof(Struct_14050b050_n2) == 0x8, "Struct_14050b050_n2 layout");
 namespace {
 // Struct_14050b2b0_treeGroup: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050b2b0_treeGroup {
-    void* unk00;  // 00
+    void* treeNode;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x1D];
-    unsigned char unk25;  // 25
+    unsigned char lodIndex;  // 25  src: GUESS (low)
     unsigned char _pad_26[0x2];
 };
 static_assert(sizeof(Struct_14050b2b0_treeGroup) == 0x28, "Struct_14050b2b0_treeGroup layout");
@@ -117,8 +117,8 @@ namespace {
 struct Struct_14050b2b0_treeNode {
     void* unk00;  // 00
     unsigned char _pad_8[0x64];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
+    float worldX;                        // 6C  src: GUESS (low)
+    float worldY;                        // 70  src: GUESS (low)
     unsigned int unk74;                 // 74
 };
 static_assert(sizeof(Struct_14050b2b0_treeNode) == 0x78, "Struct_14050b2b0_treeNode layout");
@@ -458,7 +458,7 @@ namespace {
 // Struct_14050bfa0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050bfa0_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* ref;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050bfa0_entry) == 0x28, "Struct_14050bfa0_entry layout");
 }
@@ -485,13 +485,13 @@ namespace {
 struct Struct_14050c410_extents {
     unsigned char _pad_0[0x4];
     float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float extZ;                        // 08  src: GUESS (low)
+    float uvS;                        // 0C  src: GUESS (low)
+    float uvT;                        // 10  src: GUESS (low)
+    float uvU;                        // 14  src: GUESS (low)
+    float uvV;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* shape;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050c410_extents) == 0x28, "Struct_14050c410_extents layout");
 }
@@ -561,7 +561,7 @@ struct Struct_14050acd0_n {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050acd0_n) == 0x18, "Struct_14050acd0_n layout");
 }
@@ -576,7 +576,7 @@ struct Struct_14050acd0_node {
     unsigned char _pad_1C[0x4];
     unsigned int unk20;                 // 20
     char unk24;                         // 24
-    char unk25;                         // 25
+    char recordKey;                         // 25  src: GUESS (low)
     unsigned char _pad_26[0x2];
 };
 static_assert(sizeof(Struct_14050acd0_node) == 0x28, "Struct_14050acd0_node layout");
@@ -626,9 +626,9 @@ static_assert(sizeof(Struct_14050b550_src) == 0x20, "Struct_14050b550_src layout
 namespace {
 // Struct_14050b5f0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050b5f0_dst {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float posX;                        // 00  src: GUESS (low)
+    float posY;                        // 04  src: GUESS (low)
+    float posZ;                        // 08  src: GUESS (low)
     float unk0C;                        // 0C
     float unk10;                        // 10
     unsigned int unk14;                 // 14
@@ -718,13 +718,13 @@ void BGSDistantTreeBlock::ClearTrees() {
             NiNode* mgr = NiPointer_NiNode_BGSTerrainManager_spTreeNode;  // src: GUESS (medium) global manager
             if (mgr) {
                 Struct_14050b050_n2* treeNodeA = (Struct_14050b050_n2*)*(char**)(*(char**)this + off);  // src: GUESS (low) node reloaded
-                NiAVObject* treeObject = (NiAVObject*)treeNodeA->unk00;  // src: GUESS (low) node's first member
+                NiAVObject* treeObject = (NiAVObject*)treeNodeA->treeObject;  // src: GUESS (low) node's first member
                 if (treeObject) {
                     mgr->DetachChild2(treeObject);
                     Struct_14050b050_n2* treeNodeB = (Struct_14050b050_n2*)*(char**)(*(char**)this + off);  // src: GUESS (low) node reloaded
-                    char* c = (char*)treeNodeB->unk00;  // src: GUESS (medium) refcounted object held by node
+                    char* c = (char*)treeNodeB->treeObject;  // src: GUESS (medium) refcounted object held by node
                     if (c) {
-                        treeNodeB->unk00 = 0;
+                        treeNodeB->treeObject = 0;
                         if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)c)->_refCount, -1) == 1)
                             ((NiRefObject*)c)->DeleteThis();
                     }
@@ -784,7 +784,7 @@ void BGSDistantTreeBlock::Attach() {
         if (this->treeGroups.size > 0) {
             do {
                 Struct_14050b2b0_treeGroup* treeGroup = (Struct_14050b2b0_treeGroup*)((char***)this)[0][i];  // src: GUESS (medium) TreeGroup slot in treeGroups
-                unsigned int lodIndex = treeGroup->unk25;  // src: GUESS (medium) LOD level byte of the group
+                unsigned int lodIndex = treeGroup->lodIndex;  // src: GUESS (medium) LOD level byte of the group
                 Struct_14050b2b0_lodInfo* lodInfo;  // src: GUESS (medium) LOD table entry (0x28 stride)
                 if (lodIndex < g_BGSDistantTreeBlock_BSTArrayBase)
                     lodInfo = &((Struct_14050b2b0_lodInfo*)BSTArray_BGSDistantTreeBlock_TreeTypes)[(unsigned long long)lodIndex];
@@ -799,26 +799,26 @@ void BGSDistantTreeBlock::Attach() {
                 short cellY = terrainNode->baseCellY;  // src: GUESS (medium) grid Y
                 float worldY = (float)cellY * 4096.0f;  // src: GUESS (medium) world-space Y from grid
                 float worldX = (float)cellX * 4096.0f;  // src: GUESS (medium) world-space X from grid
-                Struct_14050b2b0_treeNode* treeNode = (Struct_14050b2b0_treeNode*)treeGroup->unk00;  // src: GUESS (low) scene node of the group
-                treeNode->unk6C = worldX;
-                treeNode->unk70 = worldY;
+                Struct_14050b2b0_treeNode* treeNode = (Struct_14050b2b0_treeNode*)treeGroup->treeNode;  // src: GUESS (low) scene node of the group
+                treeNode->worldX = worldX;
+                treeNode->worldY = worldY;
                 treeNode->unk74 = 0;
 
                 ObjB0* fadeNode = new ObjB0();  // src: GUESS (medium) fade node per the function summary
                 BSShaderProperty_SetFlags((char*)fadeNode, 0x24, 1);
                 this->SetupInstanceVB((BSInstanceTriShape*)treeGroup);
 
-                Struct_14050b2b0_curNode2* curNode2 = (Struct_14050b2b0_curNode2*)treeGroup->unk00;
+                Struct_14050b2b0_curNode2* curNode2 = (Struct_14050b2b0_curNode2*)treeGroup->treeNode;
                 if (fadeNode) {
                     ((NiAVObject*)fadeNode)->AttachProperty((NiAlphaProperty*)curNode2);
                 }
                 AssignRef((RefObj**)&curNode2->unk128, (RefObj*)fadeNode);
 
-                BSMultiStreamInstanceTriShape* curNode3 = (BSMultiStreamInstanceTriShape*)treeGroup->unk00;  // src: GUESS (confidence: medium) (read off the code: curNode3 -> BSMultiStreamInstanceTriShape)
+                BSMultiStreamInstanceTriShape* curNode3 = (BSMultiStreamInstanceTriShape*)treeGroup->treeNode;  // src: GUESS (confidence: medium) (read off the code: curNode3 -> BSMultiStreamInstanceTriShape)
                 curNode3->AttachProperty((NiAlphaProperty*)NiPointer_NiAlphaProperty_BGSDistantTreeBlock_spSharedAlpha);
 
                 NiNode* mgr = NiPointer_NiNode_BGSTerrainManager_spTreeNode;
-                mgr->AttachChild((NiAVObject*)(treeGroup->unk00), true);
+                mgr->AttachChild((NiAVObject*)(treeGroup->treeNode), true);
 
                 BGSTerrainNode* cell2 = this->node;
                 ((Struct_14050b2b0_manager*)cell2->manager)->unkCC = 1;
@@ -1130,9 +1130,9 @@ unsigned int BGSDistantTreeBlock::DeallocateStaticData() {
     unsigned int entryCount = g_BGSDistantTreeBlock_BSTArrayBase;  // src: GUESS (medium)
     for (unsigned int index = 0; index < entryCount; ++index) {  // src: GUESS (medium)
         Struct_14050bfa0_entry* entry = ARRAY_ELEMENT(Struct_14050bfa0_entry, (*(void**)&BSTArray_BGSDistantTreeBlock_TreeTypes), index);  // src: GUESS (medium)
-        void* ref = entry->unk20;  // src: GUESS (medium)
+        void* ref = entry->ref;  // src: GUESS (medium)
         if (ref) {
-            entry->unk20 = 0;
+            entry->ref = 0;
             relRef(ref);
             entryCount = g_BGSDistantTreeBlock_BSTArrayBase;
         }
@@ -1182,11 +1182,11 @@ unsigned BGSDistantTreeBlock::AllocateStaticDataForTreeType(void* extents__p) {
     unsigned short* idx = (unsigned short*)heap->Allocate(0x18, 8);  // src: GUESS (medium) index buffer
 
     float half = extents->unk04 * 0.5f;  // src: GUESS (medium) half extent
-    float extZ = extents->unk08;  // src: GUESS (low) z extent
-    float uvS = extents->unk0C;  // src: GUESS (low) uv value
-    float uvT = extents->unk10;  // src: GUESS (low) uv value
-    float uvU = extents->unk14;  // src: GUESS (low) uv value
-    float uvV = extents->unk18;  // src: GUESS (low) uv value
+    float extZ = extents->extZ;  // src: GUESS (low) z extent
+    float uvS = extents->uvS;  // src: GUESS (low) uv value
+    float uvT = extents->uvT;  // src: GUESS (low) uv value
+    float uvU = extents->uvU;  // src: GUESS (low) uv value
+    float uvV = extents->uvV;  // src: GUESS (low) uv value
     float negHalf = -half;  // src: GUESS (medium) negated half extent
 
     pos[0] = negHalf;
@@ -1242,11 +1242,11 @@ unsigned BGSDistantTreeBlock::AllocateStaticDataForTreeType(void* extents__p) {
     }
 
     BSTriShape* shape = BSTriShape_Create(4, idx, 8, (const NiPoint3*)pos, uv, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // src: GUESS (medium) shape object
-    NiRefObject* old = (NiRefObject*)extents->unk20;  // src: GUESS (medium) previously stored shape
+    NiRefObject* old = (NiRefObject*)extents->shape;  // src: GUESS (medium) previously stored shape
     if (((char*)old) != (char*)shape) {
         if (shape)
             _InterlockedIncrement((volatile long*)&shape->_refCount);
-        extents->unk20 = shape;
+        extents->shape = shape;
         if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
             old->DeleteThis();
     }
@@ -1275,13 +1275,13 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
     char* buckets = (char*)this->nextGroup.entries;  // src: GUESS (medium)
     if (buckets) {
         Struct_14050acd0_n* n = &((Struct_14050acd0_n*)buckets)[((unsigned long long)(this->nextGroup.capacity - 1) & h)];  // src: GUESS (medium)
-        bool end = n->unk10 == nullptr;  // src: GUESS (medium)
+        bool end = n->next == nullptr;  // src: GUESS (medium)
         while (!end) {
             if (n->unk00 == recordKey) {
                 node = (Struct_14050acd0_node*)n->unk08;
                 break;
             }
-            n = (Struct_14050acd0_n*)n->unk10;
+            n = (Struct_14050acd0_n*)n->next;
             end = (char*)n == (char*)this->nextGroup.sentinel;
         }
     }
@@ -1298,7 +1298,7 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
             BSTArrayBase_ctor((char*)&node->unk18);
         }
         Struct_14050acd0_nodeVal* nodeVal = (Struct_14050acd0_nodeVal*)node;  // src: GUESS (low)
-        node->unk25 = recordKey;
+        node->recordKey = recordKey;
         AllocFunctor f;  // src: GUESS (medium)
         f.vtbl = vtbl_1417e16e8;
         f.arr = this;
@@ -1362,11 +1362,11 @@ char BGSDistantTreeBlock::ExpandInstance(void* src__p, void* dst__p) {
     Struct_14050b5f0_dst* dst /* src: GUESS (medium) */ = (Struct_14050b5f0_dst*)dst__p;
     // Stores are not in source-field order: the fifth value goes to dst+0xC, not dst+0xA.
     float posX = Float16ToFloat32(src->unk04);  // src: GUESS (low)
-    dst->unk00 = posX;
+    dst->posX = posX;
     float posY = Float16ToFloat32(src->unk06);  // src: GUESS (low)
-    dst->unk04 = posY;
+    dst->posY = posY;
     float posZ = Float16ToFloat32(src->unk08);  // src: GUESS (low)
-    dst->unk08 = posZ;
+    dst->posZ = posZ;
     float f3 = Float16ToFloat32(src->unk0C);  // src: GUESS (low)
     dst->unk10 = f3;
     float f4 = Float16ToFloat32(src->unk0A);  // src: GUESS (low)

@@ -119,15 +119,15 @@ namespace {
 // Struct_1401680a0_activateRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401680a0_activateRef {
     int unk00;                          // 00
-    int unk04;                          // 04
+    int promptId;                          // 04  src: GUESS (low)
 };
 }
 namespace {
 // Struct_1401680a0_extraData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401680a0_extraData {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long activateRef;                    // 10  src: GUESS (low)
+    long long next;                    // 18  src: GUESS (medium)
 };
 }
 namespace {
@@ -255,7 +255,7 @@ namespace {
 struct Struct_14016b6e0_cursor {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -332,7 +332,7 @@ namespace {
 // Struct_14016d310_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14016d310_holder {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 }
 extern "C" char DAT_1417e9f78[];
@@ -546,7 +546,7 @@ void* ExtraDataList::GetActivateData(TESForm* form /* src: GUESS (high) */) {
                                 void* handleOut = 0;  // src: GUESS (low) -- out-param for handle
                                 int* got = (int*)((void* (*)(void*, void*))TESObjectREFR_GetHandle_f60c0)(form, &handleOut);  // src: GUESS (low)
                                 activateRef->unk00 = *got;
-                                activateRef->unk04 = promptId;
+                                activateRef->promptId = promptId;
                                 if (extraData == 0) {
                                     ExtraActivateRef* newExtra = (ExtraActivateRef*)MemoryManager_Allocate_0b9f0(0x28);  // src: GUESS (low) -- new ExtraDataList entry
                                     extraData = 0;
@@ -560,12 +560,12 @@ void* ExtraDataList::GetActivateData(TESForm* form /* src: GUESS (high) */) {
                                     }
                                     ((void (*)(void*, void*))ExtraDataList_Add)(self, extraData);
                                 }
-                                if (extraData->unk10 != 0) {
-                                    SNode* node = new SNode((void*)extraData->unk10);  // src: GUESS (low) -- chain node for old head
-                                    node->next = (void*)extraData->unk18;
-                                    extraData->unk18 = (long long)node;
+                                if (extraData->activateRef != 0) {
+                                    SNode* node = new SNode((void*)extraData->activateRef);  // src: GUESS (low) -- chain node for old head
+                                    node->next = (void*)extraData->next;
+                                    extraData->next = (long long)node;
                                 }
-                                extraData->unk10 = (long long)activateRef;
+                                extraData->activateRef = (long long)activateRef;
                                 break;
                             }
                             unsigned ni = (unsigned)i + 1;  // src: GUESS (low) -- loop step
@@ -762,7 +762,7 @@ void ExtraDataList::AddRoomLinkedPortalRef(int* value /* src: GUESS (high) */, l
         Struct_14016b6e0_cursor* cursor = (Struct_14016b6e0_cursor*)&holder->unk00;  // src: GUESS (medium) walks the overflow list
         do {
             if (cursor->unk00 == *value) return;
-            cursor = (Struct_14016b6e0_cursor*)cursor->unk08;
+            cursor = (Struct_14016b6e0_cursor*)cursor->next;
         } while (cursor != 0);
     }
     int incoming = *value;  // src: GUESS (medium) value to insert
@@ -1112,7 +1112,7 @@ void ExtraDataList::SetLitWaterRef(long long ref /* src: GUESS (medium) */, char
         if (addRef == 0) {
             BSExtraData* first;
             if (ref != 0 &&
-                ((first = (BSExtraData*)holder->unk18) != 0 || *head != 0)) {
+                ((first = (BSExtraData*)holder->next) != 0 || *head != 0)) {
                 long long* prev = head;  // src: GUESS (low)
                 long long* cur = head;  // src: GUESS (low)
                 long long* node;  // src: GUESS (low)
@@ -1123,7 +1123,7 @@ void ExtraDataList::SetLitWaterRef(long long ref /* src: GUESS (medium) */, char
                                 *head = 0;
                                 break;
                             }
-                            holder->unk18 = first->next;
+                            holder->next = first->next;
                             *head = (*(long long*)first);
                             first->next = 0;
                             BSSimpleList_Clear_7f6b0(first, 0, 0);
@@ -1141,7 +1141,7 @@ void ExtraDataList::SetLitWaterRef(long long ref /* src: GUESS (medium) */, char
                 }
             }
             // holder is empty again: remove it from the extra list
-            if (holder->unk18 == nullptr && *head == 0)
+            if (holder->next == nullptr && *head == 0)
                 ((void (*)(void*, long long, int))ExtraDataList_RemoveExtra)(self, (long long)holder, 1);
         } else {
             // skip if ref is already in the list
@@ -1152,8 +1152,8 @@ void ExtraDataList::SetLitWaterRef(long long ref /* src: GUESS (medium) */, char
             if (ref != 0) {
                 if (*head != 0) {
                     WNode* n = new WNode(*head);
-                    n->next = (long long)holder->unk18;
-                    holder->unk18 = n;
+                    n->next = (long long)holder->next;
+                    holder->next = n;
                 }
                 *head = ref;
             }

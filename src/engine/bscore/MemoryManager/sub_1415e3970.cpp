@@ -11,7 +11,7 @@ struct Struct_1415e3970_registryEntry;
 namespace {
 // Struct_1415e3970_tableSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3970_tableSlot {
-    Struct_1415e3970_registryEntry* unk00;  // 00
+    Struct_1415e3970_registryEntry* registryEntry;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e3970_tableSlot) == 0x8, "Struct_1415e3970_tableSlot layout");
 }
@@ -37,7 +37,7 @@ extern "C" void sub_1415e3970() {
     unsigned int entryCount = g_MemoryManager_Shutdown_bb9b0_count;  // src: GUESS (low)
     while (entryIndex < entryCount) {
         Struct_1415e3970_tableSlot* tableSlot = (Struct_1415e3970_tableSlot*)&g_MemoryManager_Shutdown_bb9b0_pSlot18[entryIndex];  // src: GUESS (medium)
-        char* registryEntry = (char*)tableSlot->unk00;  // src: GUESS (medium)
+        char* registryEntry = (char*)tableSlot->registryEntry;  // src: GUESS (medium)
         if (registryEntry) {
             // Free the owned block, unregister the entry's embedded slot, then release the entry itself.
             Opaque_1415e3970_entryBlock* entryBlock = (Opaque_1415e3970_entryBlock*)*(void**)registryEntry;  // src: GUESS (low)
@@ -48,7 +48,7 @@ extern "C" void sub_1415e3970() {
             operator_delete_sized(registryEntry, 0x18);
             entryCount = g_MemoryManager_Shutdown_bb9b0_count;
         }
-        tableSlot->unk00 = 0;
+        tableSlot->registryEntry = 0;
         ++entryIndex;
     }
     g_MemoryManager_Shutdown_bb9b0_count = 0;

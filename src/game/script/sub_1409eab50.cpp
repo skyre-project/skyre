@@ -16,7 +16,7 @@ namespace {
 // Struct_1409eab50_filter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eab50_filter {
     void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    unsigned char matches;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1409eab50_filter) == 0x10, "Struct_1409eab50_filter layout");
@@ -28,7 +28,7 @@ struct Struct_1409eab50_table {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409eab50_table) == 0x30, "Struct_1409eab50_table layout");
 }
@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1409eab50_table) == 0x30, "Struct_1409eab50_table la
 extern "C" bool GameScript_WriteFormIDToSave(BSStorage* a, unsigned int b);  // 1409cf9b0
 
 extern "C" unsigned int sub_1409eab50(Struct_1409eab50_table* table /* src: GUESS (low) */, Struct_1409eab50_filter* filter /* src: GUESS (low) */) {
-    char* entries = (char*)table->unk28;  // src: GUESS (medium) table entry array at +0x28
+    char* entries = (char*)table->entries;  // src: GUESS (medium) table entry array at +0x28
     Struct_1409eab50_cur* cur = 0;  // src: GUESS (medium) current entry cursor
     char* end = 0;  // src: GUESS (medium) one past the last entry
     uintptr_t limit = 0;  // src: GUESS (medium) byte address of the entry array end
@@ -56,8 +56,8 @@ extern "C" unsigned int sub_1409eab50(Struct_1409eab50_table* table /* src: GUES
     }
     while ((char*)cur != end) {
         if (running != 1) break;
-        bool matches = filter->unk08 && GameScript_WriteFormIDToSave((BSStorage*)filter->unk00, *(unsigned int*)cur);  // filter test on the current key (src: GUESS (low))
-        filter->unk08 = matches;
+        bool matches = filter->matches && GameScript_WriteFormIDToSave((BSStorage*)filter->unk00, *(unsigned int*)cur);  // filter test on the current key (src: GUESS (low))
+        filter->matches = matches;
         running = matches;
         do ++cur;
         while ((uintptr_t)cur < limit && !cur->unk08);  // skip empty slots

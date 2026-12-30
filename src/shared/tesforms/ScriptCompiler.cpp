@@ -91,7 +91,7 @@ static_assert(sizeof(Struct_14034b150_cur) == 0x10, "Struct_14034b150_cur layout
 namespace {
 // Struct_14034b150_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14034b150_link {
-    void* unk00;                        // 00
+    void* line;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_14034b150_link) == 0x10, "Struct_14034b150_link layout");
@@ -135,7 +135,7 @@ static_assert(sizeof(Struct_14034b6d0_apCompileData) == 0x80, "Struct_14034b6d0_
 namespace {
 // Struct_14034b6d0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14034b6d0_rec {
-    unsigned int unk00;  // 00
+    unsigned int flags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x40C];
     unsigned int unk410;  // 410
 };
@@ -147,7 +147,7 @@ namespace {
 // Struct_14034b6d0_cmd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14034b6d0_cmd {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034b6d0_cmd) == 0x10, "Struct_14034b6d0_cmd layout");
 }
@@ -176,7 +176,7 @@ namespace {
 // Struct_14034b7f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14034b7f0_node {
     Struct_14034b7f0_node_unk00* unk00;  // 00
-    void* unk08;                         // 08
+    void* nextNode;                         // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14034b7f0_node) == 0x10, "Struct_14034b7f0_node layout");
 }
@@ -352,17 +352,17 @@ int ScriptCompiler::GetNextExpression(void* st__p) {
     Struct_14034b150_link* link = (Struct_14034b150_link*)((Struct_14034b150_st*)st)->unk78;  // src: GUESS (medium) list tail cursor
     for (Struct_14034b150_cur* cur = (Struct_14034b150_cur*)link->unk08; cur; cur = cur->unk08)  // src: GUESS (medium) walker over list nodes
         link = (Struct_14034b150_link*)cur;
-    if (link->unk00) {
+    if (link->line) {
         Struct_14034b150_link* newNode = (Struct_14034b150_link*)heap_alloc(0x10);  // src: GUESS (high) list node allocation
         if (newNode) {
-            newNode->unk00 = line;
+            newNode->line = line;
             newNode->unk08 = 0;
             link->unk08 = newNode;
         } else {
             link->unk08 = 0;
         }
     } else {
-        link->unk00 = line;
+        link->line = line;
     }
     return line->opcode;
 }
@@ -503,7 +503,7 @@ char ScriptCompiler::Compile_14034b6d0(ScriptCompileContext* apCompileData /* na
     Struct_14034b6d0_cmd* cmd = (Struct_14034b6d0_cmd*)((Struct_14034b6d0_apCompileData*)apCompileData)->unk78;  // src: GUESS (medium) (list head at +0x78)
     if (!cmd) return 1;
     for (;;) {
-        Struct_14034b6d0_cmd* next = (Struct_14034b6d0_cmd*)cmd->unk08;  // src: GUESS (high) (cmd[1] is the link)
+        Struct_14034b6d0_cmd* next = (Struct_14034b6d0_cmd*)cmd->next;  // src: GUESS (high) (cmd[1] is the link)
         if (!next && !cmd->unk00) return 1;
         Struct_14034b6d0_rec* rec = (Struct_14034b6d0_rec*)cmd->unk00;  // src: GUESS (medium) (record at cmd[0])
         switch (rec->unk410) {
@@ -512,7 +512,7 @@ char ScriptCompiler::Compile_14034b6d0(ScriptCompileContext* apCompileData /* na
                 inBlock = 1;
                 goto LABEL_10;
             }
-            apCompileData->flags = rec->unk00;
+            apCompileData->flags = rec->flags;
             ((void (*)(ScriptCompileContext* a, const char* s))ScriptCompiler_ScriptError)(apCompileData, str_NestedBeginEndBlocksAreNotAllowed);
             return 0;
         case 0x11:
@@ -520,7 +520,7 @@ char ScriptCompiler::Compile_14034b6d0(ScriptCompileContext* apCompileData /* na
                 inBlock = 0;
                 goto LABEL_10;
             }
-            apCompileData->flags = rec->unk00;
+            apCompileData->flags = rec->flags;
             ((void (*)(ScriptCompileContext* a, const char* s))ScriptCompiler_ScriptError)(apCompileData, str_EndWithoutMatchingBegin);
             return 0;
         case 0x12:
@@ -531,12 +531,12 @@ char ScriptCompiler::Compile_14034b6d0(ScriptCompileContext* apCompileData /* na
             goto LABEL_10;
         default:
             if (inBlock) goto LABEL_10;
-            apCompileData->flags = rec->unk00;
+            apCompileData->flags = rec->flags;
             ((void (*)(ScriptCompileContext* a, const char* s))ScriptCompiler_ScriptError)(apCompileData, str_AllScriptCommandsMustBeInsideABeginEndBlock);
             return 0;
         }
     LABEL_10:
-        cmd = (Struct_14034b6d0_cmd*)cmd->unk08;
+        cmd = (Struct_14034b6d0_cmd*)cmd->next;
         if (!next) return 1;
     }
 }
@@ -552,7 +552,7 @@ int ScriptCompiler::CountBlockLines(void* apCompileData__p, int* apStartingLine 
     Struct_14034b7f0_node* node = (Struct_14034b7f0_node*)&apCompileData->listLines;  // src: GUESS (medium)
     if (node != 0) {
         for (;;) {
-            char** nextNode = (char**)node->unk08;  // src: GUESS (medium)
+            char** nextNode = (char**)node->nextNode;  // src: GUESS (medium)
             if (!nextNode && !node->unk00)
                 break;
             if (foundEnd)

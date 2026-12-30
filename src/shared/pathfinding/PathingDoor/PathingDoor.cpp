@@ -114,7 +114,7 @@ struct Struct_1404e1450_resolvedRef {
     unsigned char _pad_0[0x20];
     Struct_1404e1450_vtblPtr* unk20;    // 20
     unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
-    long long unk60;                    // 60
+    long long ownerData;                    // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e1450_resolvedRef) == 0x68, "Struct_1404e1450_resolvedRef layout");
 }
@@ -448,7 +448,7 @@ unsigned int PathingDoor::GetOtherSideDoorLoc(char* arRetLocation /* name src: F
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&formIdCopy, (char**)&resolvedRef);
             Struct_1404e1450_resolvedRef* resolvedRefCopy /* src: GUESS (low) */ = resolvedRef;
             if (resolvedRef) {
-                TESObjectCELL* ownerData /* src: GUESS (low) */ = (TESObjectCELL*)resolvedRef->unk60;
+                TESObjectCELL* ownerData /* src: GUESS (low) */ = (TESObjectCELL*)resolvedRef->ownerData;
                 void* dataHandle /* src: GUESS (low) */ = Pathing_pInstance;
                 TESWorldSpace* worldspace /* src: GUESS (medium) */ = ((TESObjectREFR*)resolvedRef)->GetWorldSpace();
                 void* targetRecord /* src: GUESS (medium) */ = TESObjectREFR_GetLinkedDoorTeleportPosition((TESObjectREFR*)resolvedRef);

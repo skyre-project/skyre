@@ -42,7 +42,7 @@ namespace {
 struct Struct_1409c9ff0_writer {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;  // 08
+    void* stream;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c9ff0_writer) == 0x10, "Struct_1409c9ff0_writer layout");
 }
@@ -104,7 +104,7 @@ extern "C" long long sub_1409c9ff0(Struct_1409c9ff0_owner* owner /* src: GUESS (
         flag = cur->unk04;
         if (!writer->unk00)
             goto LABEL_25;
-        stream = (SaveStorageWrapper*)writer->unk08;
+        stream = (SaveStorageWrapper*)writer->stream;
         key = *(unsigned int*)cur;
         if (stream->swapBytes)
             key = _byteswap_ulong(key);
@@ -117,7 +117,7 @@ extern "C" long long sub_1409c9ff0(Struct_1409c9ff0_owner* owner /* src: GUESS (
         } else if ((*(int (**)(char*, unsigned long long, unsigned int*, char*))((char*)(*(void**)stream) + 0x28))((char*)stream, 4, &key, (char*)owner)) {
             goto LABEL_25;
         }
-        stream2 = (SaveStorageWrapper*)writer->unk08;
+        stream2 = (SaveStorageWrapper*)writer->stream;
         writer->unk00 = 1;
         boolVal = flag != 0;
         if (stream2->useStreamBuffer && stream2->streamBuffer) {

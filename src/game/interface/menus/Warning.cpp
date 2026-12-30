@@ -10,9 +10,9 @@ namespace {
 
 // Struct_1415ed790_page: the page; src: SHAPE (unk<offset>, no class identity)
 struct Struct_1415ed790_page {
-    unsigned char unk00[0xB8];          // 00  UI_image: the logo
+    unsigned char logo[0xB8];          // 00  UI_image: the logo  src: GUESS (low)
     unsigned char unkB8[0xB8];          // B8  UI_image
-    unsigned char unk170[0xB8];         // 170  UI_image: the background
+    unsigned char background[0xB8];         // 170  UI_image: the background  src: GUESS (low)
     unsigned char unk228[0xE8];         // 228  UI_Text
     unsigned long long unk310;          // 310
     unsigned int unk318;                // 318
@@ -122,9 +122,9 @@ __forceinline void Listen(Struct_1415ed790_page* page, EventMethod method, int t
 void* Warning::Construct_1415ed790() {
     SKD_FN(1415ed790);
     Struct_1415ed790_page* page /* src: GUESS (high) */ = (Struct_1415ed790_page*)this;
-    UI_image_ctor(page->unk00, nullptr);
+    UI_image_ctor(page->logo, nullptr);
     UI_image_ctor(page->unkB8, nullptr);
-    UI_image_ctor(page->unk170, nullptr);
+    UI_image_ctor(page->background, nullptr);
     UI_Text* text = MakeText(page);  // src: GUESS (high)
     page->unk310 = 0;
     page->unk318 = 0;
@@ -135,12 +135,12 @@ void* Warning::Construct_1415ed790() {
     BSTArrayBase_ctor(&page->unk338);
     FillText(text);
 
-    UI_image* logo = (UI_image*)page->unk00;  // src: GUESS (low)
+    UI_image* logo = (UI_image*)page->logo;  // src: GUESS (low)
     ui::SetPicture(logo, ui::FindPicture(kPicture_Logo));
     ui::SetRect(logo, 0.0f, 0.0f, 443.0f, 205.0f);
     ui::Slots(logo)->MoveCenterTo(1920.0f, 1160.0f);
 
-    UI_image* background = (UI_image*)page->unk170;  // src: GUESS (medium)
+    UI_image* background = (UI_image*)page->background;  // src: GUESS (medium)
     ui::SetPicture(background, ui::FindPicture(kPicture_Background));
     ui::SetRect(background, 0.0f, 0.0f, 3840.0f, 2160.0f);
 

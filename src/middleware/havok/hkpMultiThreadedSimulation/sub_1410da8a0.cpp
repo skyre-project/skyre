@@ -61,7 +61,7 @@ struct Struct_1410da8a0_w {
     unsigned char _pad_0[0x40];
     char* unk40;  // 40
     unsigned char _pad_48[0x80];
-    char* unkC8;  // C8
+    char* disp;  // C8  src: GUESS (low)
     unsigned char _pad_D0[0x20];
     int unkF0;                          // F0
     int unkF4;                          // F4
@@ -79,7 +79,7 @@ namespace {
 // Struct_1410da8a0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410da8a0_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int tsc;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char* unk10;  // 10
 };
@@ -197,7 +197,7 @@ namespace {
 struct Struct_1410da8a0_a1 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    Struct_1410da8a0_a1_unk18* unk18;  // 18
+    Struct_1410da8a0_a1_unk18* world;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     float unk28;                        // 28
     float unk2C;                        // 2C
@@ -212,9 +212,9 @@ struct Struct_1410da8a0_a1 {
     unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
     int unkE8;                          // E8
     unsigned char _pad_EC[0x30];
-    int unk11C;  // 11C
+    int startIndex;  // 11C  src: GUESS (low)
     unsigned char _pad_120[0x8];
-    void* unk128;  // 128
+    void* jobQueue;  // 128  src: GUESS (low)
     unsigned char _pad_130[0x10];
     unsigned char unk140[0x8];  // 140  src: SHAPE (embedded object: address only)
 };
@@ -301,7 +301,7 @@ __forceinline void LogTimer(const void* tag) {
     if (cur < tls[3]) {
         *(const void**)cur = tag;
         uint64_t tsc = __rdtsc();
-        ((Struct_1410da8a0_cur*)cur)->unk08 = tsc;
+        ((Struct_1410da8a0_cur*)cur)->tsc = tsc;
         tls[1] = cur + 0x10;
     }
 }
@@ -311,7 +311,7 @@ __forceinline void LogTimer(const void* tag) {
 extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* self /* src: GUESS (medium) */, char* jobQueue /* src: GUESS (medium) */, char* taskGroup /* src: GUESS (medium) */) {
     LogTimer("TtPhysics");
 
-    hkpWorld_lock((long long)self->unk18);
+    hkpWorld_lock((long long)self->world);
     int status = 0;
     unsigned int savedVal = 0;
 
@@ -322,15 +322,15 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* self /* src: GUESS (medium
         (*(void(__fastcall**)(char*, char*, int))(*(uint64_t*)taskGroup + 0x18))(taskGroup, jobQueue, 0x15);
     }
 
-    Struct_1410da8a0* world = (Struct_1410da8a0*)self->unk18;
-    intptr_t startIdx = self->unk11C;
+    Struct_1410da8a0* world = (Struct_1410da8a0*)self->world;
+    intptr_t startIdx = self->startIndex;
     int count = world->unk48 - (int)startIdx;
     if (count > 1) {
         hkAlgorithm_quickSortRecursive_61fa0((void**)(&((unsigned long long*)world->unk40)[startIdx]), 0, count - 1, sub_1410dd030);
     }
 
-    for (int i = self->unk11C; i < self->unk18->unk48; ++i) {
-        Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)self->unk18;
+    for (int i = self->startIndex; i < self->world->unk48; ++i) {
+        Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)self->world;
         Struct_1410da8a0_elem* elem = (Struct_1410da8a0_elem*)((char**)w->unk40)[i];
         elem->unk2C = i;
     }
@@ -346,7 +346,7 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* self /* src: GUESS (medium
                 *(const char**)cur = "LtInterIsland";
                 cur->unk10 = "Stduplicates";
                 uint64_t tsc = __rdtsc();
-                cur->unk08 = tsc;
+                cur->tsc = tsc;
                 tls->unk08 = (uint64_t)cur + 0x18;
             }
         }
@@ -382,12 +382,12 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* self /* src: GUESS (medium
                 char* isl0 = ((Struct_1410da8a0_e0_b*)((char*)e0 + off0))->unk130;
                 char* isl1 = ((Struct_1410da8a0_e1_b*)((char*)e1 + off1))->unk130;
                 if (isl0 != isl1) {
-                    hkpWorldOperationUtil_internalMergeTwoIslands((char*)self->unk18, isl0, isl1);
+                    hkpWorldOperationUtil_internalMergeTwoIslands((char*)self->world, isl0, isl1);
                     isl0 = ((Struct_1410da8a0_e0_b*)((char*)e0 + off0))->unk130;
                 }
-                Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)self->unk18;
+                Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)self->world;
                 cbuf.island = (int64_t)isl0;
-                hkpProcessCollisionInput* disp = (hkpProcessCollisionInput*)w->unkC8;
+                hkpProcessCollisionInput* disp = (hkpProcessCollisionInput*)w->disp;
                 char* dispTable = (char*)(void*)disp->dispatcher;
                 intptr_t t0 = e0->unk2A;
                 intptr_t t1 = e1->unk2A;
@@ -399,7 +399,7 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* self /* src: GUESS (medium
                         int64_t agType = ((Struct_1410da8a0_agent*)agent)->unk10;
                         uint64_t streamLead = ((Struct_1410da8a0_agent*)agent)->unk18;
                         uint64_t streamTail = ((Struct_1410da8a0_agent*)agent)->unk20;
-                        Struct_1410da8a0_disp2* disp2 = self->unk18->unkC8;
+                        Struct_1410da8a0_disp2* disp2 = self->world->unkC8;
                         Struct_1410da8a0_entry* entry = (Struct_1410da8a0_entry*)&((Struct_1410da8a0_unk2750_el*)((disp2->unk00)->unk2750))[agType];
                         disp2->unk70 = entry;
                         disp2->unk28 = entry->unk10;
@@ -450,8 +450,8 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* self /* src: GUESS (medium
     }
 
     self->unkA0 = 0;
-    hkpWorld_checkConstraintsViolated((char*)self->unk18);
-    Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)self->unk18;
+    hkpWorld_checkConstraintsViolated((char*)self->world);
+    Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)self->world;
     self->unk28 = self->unk28 + self->unk2C;
     if (--(w->unkF8) == 0 && !w->unk100) {
         if (w->unkF0)
@@ -463,10 +463,10 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* self /* src: GUESS (medium
     if (hkOutOfMemoryState == 1) {
         status = 2;
         self->unk28 = self->unk28 - self->unk2C;
-        hkpWorld_unlock((char*)self->unk18);
+        hkpWorld_unlock((char*)self->world);
         LogTimer(str_Et);
     } else {
-        if (self->unk18->unk230) {
+        if (self->world->unk230) {
             LogTimer("TtPostCollideCB");
             StepInfo step;
             float cur = self->unk28;
@@ -478,17 +478,17 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* self /* src: GUESS (medium
             if (dt != 0.0f)
                 invDt = 1.0f / dt;
             step.invDeltaTime = invDt;
-            hkpWorldCallbackUtil_firePostCollideCallback((char*)self->unk18, (char*)&step);
+            hkpWorldCallbackUtil_firePostCollideCallback((char*)self->world, (char*)&step);
             LogTimer(str_Et);
         }
         EmptyFunction_58ae0();
         LogTimer(str_Et);
-        Struct_1410da8a0_w2* w2 = (Struct_1410da8a0_w2*)self->unk18;
+        Struct_1410da8a0_w2* w2 = (Struct_1410da8a0_w2*)self->world;
         if (w2->unk168)
-            self->unk128 = jobQueue;
+            self->jobQueue = jobQueue;
         hkpWorld_unlock((char*)w2);
         (*(void(__fastcall**)(char*))(self->unk00 + 0x30))((char*)self);
-        self->unk128 = 0;
+        self->jobQueue = 0;
         if (hkOutOfMemoryState == 1)
             status = 3;
     }
@@ -502,8 +502,8 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* self /* src: GUESS (medium
     }
 
     self->unk38 = status;
-    if (status && hkpWorld_GetMemoryWatchDog((char*)self->unk18)) {
-        hkpWorldMemoryUtil_tryToRecoverFromMemoryErrors((char*)self->unk18);
+    if (status && hkpWorld_GetMemoryWatchDog((char*)self->world)) {
+        hkpWorldMemoryUtil_tryToRecoverFromMemoryErrors((char*)self->world);
     }
 
     return (unsigned int)self->unk38;

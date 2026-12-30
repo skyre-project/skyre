@@ -25,7 +25,7 @@ struct Struct_1414c5c50_bucket {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    char* freeSlot;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c5c50_bucket) == 0x20, "Struct_1414c5c50_bucket layout");
 }
@@ -94,7 +94,7 @@ extern "C" char sub_1414c5c50(Opaque_1414c5c50_table* table /* src: GUESS (low) 
     int mask = (int)self->capacity - 1;  // src: GUESS (medium)
     Struct_1414c5c50_bucket* bucket = (Struct_1414c5c50_bucket*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)mask)];  // src: GUESS (medium)
     Struct_1414c5c50_node* node = (Struct_1414c5c50_node*)bucket;  // src: GUESS (medium)
-    if (bucket->unk18) {
+    if (bucket->freeSlot) {
         // walk the chain: if the key already exists, update its value and return
         do {
             if (node->unk00 == *key) {
@@ -121,8 +121,8 @@ extern "C" char sub_1414c5c50(Opaque_1414c5c50_table* table /* src: GUESS (low) 
         BSCRC32_CRC_8Bytes(rehash, bucket->unk00);
         Struct_1414c5c50_homeBucket* homeBucket = (Struct_1414c5c50_homeBucket*)&((Struct_Holder_cap_el*)buckets)[(rehash[0] & (unsigned)((int)self->capacity - 1))];  // src: GUESS (medium)
         if ((char*)bucket == (char*)homeBucket) {
-            BSScript_Variable_CopyFrom(freeSlot, bucket->unk18, key, value);
-            bucket->unk18 = (char*)freeSlot;
+            BSScript_Variable_CopyFrom(freeSlot, bucket->freeSlot, key, value);
+            bucket->freeSlot = (char*)freeSlot;
         } else {
             // occupant belongs to another chain: move it to the free slot and relink its predecessor
             Struct_1414c5c50_walker* walker;  // src: GUESS (medium)

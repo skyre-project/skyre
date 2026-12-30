@@ -153,7 +153,7 @@ namespace {
 struct Struct_1401d1510_owner {
     unsigned char _pad_0[0x28];
     Struct_1401d1510_unk28_el* unk28;   // 28
-    unsigned int unk30;                 // 30
+    unsigned int count;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1401d1510_owner) == 0x38, "Struct_1401d1510_owner layout");
@@ -561,13 +561,13 @@ void TESModel::sub_1401d1510(QueuedFile* src /* src: GUESS (medium) */) {
     if (owner == 0) return;
     unsigned char flagByte = (src->unk10) >> 0x10;  // src: GUESS (low) bits 16-23 of src+0x10
     unsigned int index = 0;  // src: GUESS (high) loop counter
-    unsigned int count = owner->unk30;  // src: GUESS (medium) entry count
+    unsigned int count = owner->count;  // src: GUESS (medium) entry count
     if (count != 0) {
         do {
             BGSTextureSet* entry = (BGSTextureSet*)(owner->unk28[(unsigned long long)index].unk00);  // src: GUESS (medium) entry array, stride 0x18
             if (entry != 0) BGSTextureSet_QueueTextureSet(entry, flagByte, src, 0);
             index = index + 1;
-            count = owner->unk30;
+            count = owner->count;
         } while (index < count);
     }
 }

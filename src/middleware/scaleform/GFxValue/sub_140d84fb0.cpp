@@ -24,7 +24,7 @@ namespace {
 // Struct_140d84fb0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d84fb0_e {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long link;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned char _pad_20[0x8];
     unsigned long long unk28;  // 28
@@ -36,7 +36,7 @@ namespace {
 // Struct_140d84fb0_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d84fb0_v17 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long link;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned char _pad_20[0x8];
     unsigned long long unk28;  // 28
@@ -65,9 +65,9 @@ extern "C" unsigned long long* sub_140d84fb0(unsigned long long* self, unsigned 
     unsigned long long b = base[1] & key;
     base[0]++;
     Struct_140d84fb0_e* e = (Struct_140d84fb0_e*)E(base, b);
-    unsigned long long link = e->unk10;
+    unsigned long long link = e->link;
     if (link == 0xFFFFFFFFFFFFFFFEULL) {
-        e->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        e->link = 0xFFFFFFFFFFFFFFFFULL;
         GStringLH_CopyConstructHelper((unsigned long long*)e + 4, (unsigned long long*)pmemAddr->unk00);
         result = (unsigned long long*)pmemAddr->unk08;
         e->unk28 = *result;
@@ -80,20 +80,20 @@ extern "C" unsigned long long* sub_140d84fb0(unsigned long long* self, unsigned 
         unsigned long long unk18 = e->unk18;
         Struct_140d84fb0_v17* emptyEntry = (Struct_140d84fb0_v17*)E(base, unk10);
         if (unk18 == b) {
-            emptyEntry->unk10 = link;
+            emptyEntry->link = link;
             emptyEntry->unk18 = e->unk18;
             GStringLH_CopyConstructHelper((unsigned long long*)emptyEntry + 4, (unsigned long long*)e + 4);
             emptyEntry->unk28 = e->unk28;
             GString_assign_fd1f0((unsigned long long*)e + 4, (unsigned long long*)pmemAddr->unk00);
             result = (unsigned long long*)pmemAddr->unk08;
             e->unk28 = *result;
-            e->unk10 = unk10;
+            e->link = unk10;
         } else {
             unsigned long long* previousLink = &E(base, unk18)[2];
             while (*previousLink != b) {
                 previousLink = &E(base, *previousLink)[2];
             }
-            emptyEntry->unk10 = link;
+            emptyEntry->link = link;
             emptyEntry->unk18 = e->unk18;
             GStringLH_CopyConstructHelper((unsigned long long*)emptyEntry + 4, (unsigned long long*)e + 4);
             emptyEntry->unk28 = e->unk28;
@@ -101,7 +101,7 @@ extern "C" unsigned long long* sub_140d84fb0(unsigned long long* self, unsigned 
             GString_assign_fd1f0((unsigned long long*)e + 4, (unsigned long long*)pmemAddr->unk00);
             result = (unsigned long long*)pmemAddr->unk08;
             e->unk28 = *result;
-            e->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            e->link = 0xFFFFFFFFFFFFFFFFULL;
         }
         e->unk18 = b;
     }

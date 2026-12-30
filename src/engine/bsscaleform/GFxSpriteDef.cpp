@@ -106,7 +106,7 @@ namespace {
 // Struct_140d5c720_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5c720_newEntry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int frameNumber;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d5c720_newEntry) == 0x10, "Struct_140d5c720_newEntry layout");
@@ -114,7 +114,7 @@ static_assert(sizeof(Struct_140d5c720_newEntry) == 0x10, "Struct_140d5c720_newEn
 namespace {
 // Struct_140d5c720_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5c720_entry {
-    long long unk00;                    // 00
+    long long entryIndex;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
 };
@@ -162,7 +162,7 @@ unsigned long long GFxSpriteDef::AddFrameName(Struct_140cfea00* nameNode /* src:
         long long bucket = nameHash & *(unsigned long long*)&((Struct_140d5c720_frameTable*)(*frameTable))->unk08;  // src: GUESS (low)
         entryIdx = bucket;
         entry = (Struct_140d5c720_entry*)&ARRAY_ELEMENT(Struct_140d5c720_frameTable_el, (*frameTable), bucket)->unk10[0];
-        if (entry->unk00 != -2 && entry->unk08 == bucket) {
+        if (entry->entryIndex != -2 && entry->unk08 == bucket) {
             while (1) {
                 if (entry->unk08 == bucket) {
                     nameChars = (unsigned char*)((entry->unk10 & 0xFFFFFFFFFFFFFFFCull) + 0xC);
@@ -174,7 +174,7 @@ unsigned long long GFxSpriteDef::AddFrameName(Struct_140cfea00* nameNode /* src:
                     } while (cmpByte);
                     if (!cmpDiff) break;
                 }
-                entryIdx = entry->unk00;
+                entryIdx = entry->entryIndex;
                 if (entryIdx == -1) goto LABEL_15;
                 entry = (Struct_140d5c720_entry*)&ARRAY_ELEMENT(Struct_140d5c720_tableData_el, tableData, entryIdx)->unk10[0];
             }
@@ -238,7 +238,7 @@ LABEL_28:
     long long bucket2 = frameHash & tableBase->unk08;  // src: GUESS (low)
     long long entryIdx2 = bucket2;  // src: GUESS (low)
     Struct_140d5c720_entry* entry2 = (Struct_140d5c720_entry*)&ARRAY_ELEMENT(Struct_140d5c720_tableBase_el, tableBase, bucket2)->unk10[0];  // src: GUESS (low)
-    if (entry2->unk00 == -2 || entry2->unk08 != bucket2)
+    if (entry2->entryIndex == -2 || entry2->unk08 != bucket2)
         return BSTScatterTable_Insert_59ac0(frameTable, frameTable, pairArgs, hashCopy);
     while (1) {
         if (entry2->unk08 == bucket2) {
@@ -252,7 +252,7 @@ LABEL_28:
             } while (cmpByte2);
             if (!cmpDiff2) break;
         }
-        entryIdx2 = entry2->unk00;
+        entryIdx2 = entry2->entryIndex;
         if (entryIdx2 == -1)
             return BSTScatterTable_Insert_59ac0(frameTable, frameTable, pairArgs, hashCopy);
         entry2 = (Struct_140d5c720_entry*)&ARRAY_ELEMENT(Struct_140d5c720_tableBase_el, tableBase, entryIdx2)->unk10[0];
@@ -262,6 +262,6 @@ LABEL_28:
     Struct_140d5c720_newEntry* newEntry = (Struct_140d5c720_newEntry*)ARRAY_ELEMENT(Struct_140d5c720_tableBase_el, tableBase, (entryIdx2 + 1));  // src: GUESS (medium)
     GString_assign_fd1f0(newEntry, nameNode);
     u64 returnValue = frameNumber;  // src: GUESS (medium)
-    newEntry->unk08 = frameNumber;
+    newEntry->frameNumber = frameNumber;
     return returnValue;  // src: GUESS (low)
 }

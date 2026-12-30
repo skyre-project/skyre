@@ -8,7 +8,7 @@ namespace {
 struct Struct_140b97660_self {
     unsigned char _pad_0[0x38];
     void* unk38;                        // 38
-    int unk40;                          // 40
+    int index;                          // 40  src: GUESS (low)
     unsigned int unk44;                 // 44
     unsigned char _pad_48[0x74];
     char unkBC;  // BC
@@ -36,7 +36,7 @@ extern "C" int* sub_140b97660(Struct_140b97660_self* self, int v) {
     unsigned cap;
 
     result = (int*)self->unk38;
-    n = self->unk40;
+    n = self->index;
     if (n > 0) {
         int r8 = 0;
         for (;;) {
@@ -63,13 +63,13 @@ extern "C" int* sub_140b97660(Struct_140b97660_self* self, int v) {
         }
     }
     cap = self->unk44 & 0x3fffffffu;
-    if ((unsigned int)self->unk40 == cap)
+    if ((unsigned int)self->index == cap)
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &self->unk38, 4);
     result = (int*)self->unk38;
     {
-        int idx = self->unk40;
+        int idx = self->index;
         result[idx] = v;
-        self->unk40 = idx + 1;
+        self->index = idx + 1;
     }
 
 tail:

@@ -10,7 +10,7 @@ namespace {
 // Struct_140b78670_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b78670_a2 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int size;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140b78670_a2) == 0x10, "Struct_140b78670_a2 layout");
@@ -33,7 +33,7 @@ extern "C" unsigned long long* sub_140b78670(hkpConstraintChainInstanceAction* s
     }
     unsigned long long* result = (unsigned long long*)entitiesOut->unk00;
     int size = constraintInstance->chainedEntities.size;
-    entitiesOut->unk08 = size;
+    entitiesOut->size = size;
     if (size > 0) {
         long long sourceOffset = (long long)constraintInstance->chainedEntities.data - (long long)result;
         do {

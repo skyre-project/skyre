@@ -6,7 +6,7 @@ namespace {
 struct Struct_1413da940_m {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned int unk18;                 // 18
+    unsigned int fillCount;                 // 18  src: GUESS (low)
     unsigned char unk1C[0x4];           // 1C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1413da940_m) == 0x20, "Struct_1413da940_m layout");
@@ -30,28 +30,28 @@ extern "C" int sub_1413da940(void* md, void* in, unsigned int inlen) {
                      "e:\\projects\\skyrimhd_skyrim10\\sdk10\\bethesdanet\\bdk\\external\\libtomcrypt\\src\\hashes\\md5.c",
                      0xFA);
 
-    if (m->unk18 > 0x40u)
+    if (m->fillCount > 0x40u)
         return 0x10;
     if (m->unk00 + (unsigned long long)inlen < m->unk00)
         return 0x19;
 
     if (n) {
         do {
-            unsigned int fillCount = m->unk18;
+            unsigned int fillCount = m->fillCount;
             if (fillCount || n < 0x40) {
                 unsigned int chunkSize = n;
                 if (n >= 0x40 - fillCount)
                     chunkSize = 0x40 - fillCount;
                 crt_memcpy((char*)&m->unk1C + fillCount, p, chunkSize);
-                m->unk18 += chunkSize;
+                m->fillCount += chunkSize;
                 p += chunkSize;
                 n -= chunkSize;
-                if (m->unk18 == 0x40) {
+                if (m->fillCount == 0x40) {
                     int r = md5_compress(m, &m->unk1C);
                     if (r)
                         return r;
                     m->unk00 += 0x200;
-                    m->unk18 = 0;
+                    m->fillCount = 0;
                 }
             } else {
                 int r = md5_compress(m, p);

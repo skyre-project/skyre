@@ -39,14 +39,14 @@ static_assert(sizeof(Struct_140c25ec0_p) == 0x44, "Struct_140c25ec0_p layout");
 namespace {
 // Struct_140c25ec0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c25ec0_a4 {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c25ec0_a4) == 0x8, "Struct_140c25ec0_a4 layout");
 }
 
 extern "C" void* sub_140c25ec0(const Struct_140c25ec0_a1* object /* src: GUESS (low) */, const float* scaleVals /* src: GUESS (low) */, float* out /* src: GUESS (medium) */, Struct_140c25ec0_a4* cursorHolder /* src: GUESS (low) */) {
     out[3] = scaleVals[2] * ((const float*)object)[0];
-    Struct_140c25ec0_p* p = (Struct_140c25ec0_p*)cursorHolder->unk00;
+    Struct_140c25ec0_p* p = (Struct_140c25ec0_p*)cursorHolder->next;
     *(float*)p = *(float*)p + 1.1920929e-7f;
     *(char*)p = 0x0A;
     p->unk30 = ((const float*)object)[2] * scaleVals[1];
@@ -55,6 +55,6 @@ extern "C" void* sub_140c25ec0(const Struct_140c25ec0_a1* object /* src: GUESS (
     p->unk3C = object->unk10;
     p->unk40 = object->unk14;
     char* next = (char*)((Struct_140c25ec0_p_2*)p)->unk50;
-    cursorHolder->unk00 = next;
+    cursorHolder->next = next;
     return next;
 }

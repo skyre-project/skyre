@@ -9,7 +9,7 @@ namespace {
 // Struct_140b63aa0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b63aa0_v6 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* mat;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b63aa0_v6) == 0x38, "Struct_140b63aa0_v6 layout");
 }
@@ -35,7 +35,7 @@ extern "C" void sub_140b63aa0(hkpConstraintInstance* self, clib::hkVector4f* piv
     Struct_140b63aa0_v9* unk28 = (Struct_140b63aa0_v9*)(void*)c->entities[0];
     char* p = unk28->unk30;
     Struct_140b63aa0_v6* unk30 = (Struct_140b63aa0_v6*)(void*)c->entities[1];
-    char* mat = unk30->unk30;
+    char* mat = unk30->mat;
     hkVector4_setTransformedPos_a71c0(pivotAinW, p, &pivotA);
     hkVector4_setTransformedPos_a71c0(pivotBinW, mat, &pivotInB);
 }

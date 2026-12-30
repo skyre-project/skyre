@@ -105,8 +105,8 @@ namespace {
 struct Struct_140d1b860_v12 {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    Struct_140d1b860_v12_unk18* unk18;  // 18
-    long long unk20;                    // 20
+    Struct_140d1b860_v12_unk18* keyNode;  // 18  src: GUESS (low)
+    long long sharedRef;                    // 20  src: GUESS (low)
     long long unk28;                    // 28
     char unk30;                         // 30
     unsigned char _pad_31[0x7];
@@ -117,8 +117,8 @@ static_assert(sizeof(Struct_140d1b860_v12) == 0x38, "Struct_140d1b860_v12 layout
 namespace {
 // Struct_140d1b860_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1b860_v14 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long sharedRef;                    // 00  src: GUESS (low)
+    long long frame;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_140d1b860_v14) == 0x18, "Struct_140d1b860_v14 layout");
@@ -160,18 +160,18 @@ LABEL_6: {
     if (unk00->unk10 == -2LL) {
         unk00->unk10 = -1LL;
         Struct_140d1b860_v13* keyNode = (Struct_140d1b860_v13*)*(long long*)pmemAddr->unk00;
-        *(long long*)&unk00->unk18 = (long long)keyNode;
+        *(long long*)&unk00->keyNode = (long long)keyNode;
         ++keyNode->unk10;
         Struct_140d1b860_v14* unk08 = (Struct_140d1b860_v14*)pmemAddr->unk08;
         unk00->unk30 = 0;
-        Struct_140d1b860_v15* sharedRef = (Struct_140d1b860_v15*)unk08->unk00;
-        unk00->unk20 = (long long)sharedRef;
+        Struct_140d1b860_v15* sharedRef = (Struct_140d1b860_v15*)unk08->sharedRef;
+        unk00->sharedRef = (long long)sharedRef;
         if (sharedRef)
             sharedRef->unk10 = (sharedRef->unk10 + 1) & 0x8fffffffu;
         unk00->unk28 = 0;
-        long long localFrame = unk08->unk08;
+        long long localFrame = unk08->frame;
         if (localFrame)
-            GASFunctionRefBase_SetLocalFrame((char*)&unk00->unk20, (char*)localFrame, unk08->unk10 & 1);
+            GASFunctionRefBase_SetLocalFrame((char*)&unk00->sharedRef, (char*)localFrame, unk08->unk10 & 1);
     } else {
         long long unk08 = base->unk08;
         unsigned long long unk10 = slotIndex;
@@ -180,16 +180,16 @@ LABEL_6: {
             unk10 = (unsigned long long)unk08 & (unk10 + 1);
             freeEntry = (Struct_140d1b860_v19*)((Struct_140d1b860_base_el*)base)[unk10].unk00;
         } while (freeEntry->unk10 != -2LL);
-        unsigned long long naturalIndex = (unsigned long long)unk00->unk18->unk14 & (unsigned long long)unk08;
+        unsigned long long naturalIndex = (unsigned long long)unk00->keyNode->unk14 & (unsigned long long)unk08;
         if (naturalIndex == slotIndex) {
             GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(&freeEntry->unk10, &unk00->unk10);
             Struct_140d1b860_v21* storedNode = (Struct_140d1b860_v21*)*(long long*)pmemAddr->unk00;
             ++storedNode->unk10;
-            Struct_140d1b860_v22* unk18 = (Struct_140d1b860_v22*)unk00->unk18;
+            Struct_140d1b860_v22* unk18 = (Struct_140d1b860_v22*)unk00->keyNode;
             if (--unk18->unk10 == 0)
                 GASStringNode_ReleaseNode((Obj*)unk18);
-            *(long long*)&unk00->unk18 = (long long)storedNode;
-            GASFunctionRefBase_Assign(&unk00->unk20, (long long*)pmemAddr->unk08);
+            *(long long*)&unk00->keyNode = (long long)storedNode;
+            GASFunctionRefBase_Assign(&unk00->sharedRef, (long long*)pmemAddr->unk08);
             unk00->unk10 = unk10;
         } else {
             long long* chainLink = (long long*)(&((unsigned long long*)base)[(5 * (long long)naturalIndex + 2)]);
@@ -199,11 +199,11 @@ LABEL_6: {
             *chainLink = unk10;
             Struct_140d1b860_v26* saved = (Struct_140d1b860_v26*)*(long long*)pmemAddr->unk00;
             ++saved->unk10;
-            Struct_140d1b860_v27* unk18 = (Struct_140d1b860_v27*)unk00->unk18;
+            Struct_140d1b860_v27* unk18 = (Struct_140d1b860_v27*)unk00->keyNode;
             if (--unk18->unk10 == 0)
                 GASStringNode_ReleaseNode((Obj*)unk18);
-            *(long long*)&unk00->unk18 = (long long)saved;
-            GASFunctionRefBase_Assign(&unk00->unk20, (long long*)pmemAddr->unk08);
+            *(long long*)&unk00->keyNode = (long long)saved;
+            GASFunctionRefBase_Assign(&unk00->sharedRef, (long long*)pmemAddr->unk08);
             unk00->unk10 = -1LL;
         }
     }

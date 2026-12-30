@@ -7,9 +7,9 @@
 namespace {
 // Struct_1411e9630_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411e9630_holder {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411e9630_holder) == 0x18, "Struct_1411e9630_holder layout");
@@ -20,9 +20,9 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" void sub_1411e9630(Struct_1411e9630_holder* holder /* src: GUESS (medium) */) {
-    if (holder->unk00) {
-        void** entries = (void**)holder->unk00;  // src: GUESS (medium)
-        unsigned count = holder->unk10;  // src: GUESS (medium)
+    if (holder->entries) {
+        void** entries = (void**)holder->entries;  // src: GUESS (medium)
+        unsigned count = holder->count;  // src: GUESS (medium)
         if (count) {
             unsigned remaining = count;  // src: GUESS (high)
             do {
@@ -36,8 +36,8 @@ extern "C" void sub_1411e9630(Struct_1411e9630_holder* holder /* src: GUESS (med
         }
         // frees the entry buffer (BSTArrayBase::FreeBuffer)
         BSTArrayHeapAllocator_Deallocate(holder);
-        holder->unk10 = 0;
+        holder->count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&holder->unk10);
+    BSTArrayBase_dtor_e0ca0(&holder->count);
     return BSTArrayHeapAllocator_dtor(holder);
 }

@@ -38,10 +38,10 @@ struct Struct_141620590_row {
     UI_Text3* unk60;                    // 60  the size
     unsigned char _pad_68[0x8];
     UI_Text3* unk70;                    // 70  the description
-    UI_image* unk78;                    // 78  the icon
+    UI_image* icon;                    // 78  the icon  src: GUESS (low)
     unsigned char _pad_80[0x8];
     void* unk88;                        // 88
-    UI_image* unk90;                    // 90  the highlight frame
+    UI_image* highlight;                    // 90  the highlight frame  src: GUESS (low)
     bool unk98;                         // 98
     unsigned char _pad_99[0x7];
     Struct_141620590_content* unkA0;    // A0
@@ -144,24 +144,24 @@ void* LoadOrderEntry_CC::Construct_141620590(void* box /* src: GUESS (high) */) 
     ui::ShowPlain(row->unk70);
 
     UI_image* highlight = ui::NewImage((UI_element*)row);
-    row->unk90 = highlight;
+    row->highlight = highlight;
     ui::SetPicture(highlight, ui::FindPicture(kPicture_Highlight));
-    row->unk90->unk59 = 1;  // drawn in nine parts
-    row->unk90->unk70 = 0.3f;
-    row->unk90->unk78 = 0.3f;
-    row->unk90->unk80 = 0.3f;
-    row->unk90->unk88 = 0.3f;
-    row->unk90->unk6C = 20.0f;
-    row->unk90->unk74 = 20.0f;
-    row->unk90->unk7C = 20.0f;
-    row->unk90->unk84 = 20.0f;
-    ui::SetRect(row->unk90, 0.0f, 0.0f, 1855.0f, 260.0f);
+    row->highlight->unk59 = 1;  // drawn in nine parts
+    row->highlight->unk70 = 0.3f;
+    row->highlight->unk78 = 0.3f;
+    row->highlight->unk80 = 0.3f;
+    row->highlight->unk88 = 0.3f;
+    row->highlight->unk6C = 20.0f;
+    row->highlight->unk74 = 20.0f;
+    row->highlight->unk7C = 20.0f;
+    row->highlight->unk84 = 20.0f;
+    ui::SetRect(row->highlight, 0.0f, 0.0f, 1855.0f, 260.0f);
 
     UI_image* icon = ui::NewImage((UI_element*)row);
-    row->unk78 = icon;
+    row->icon = icon;
     ui::SetPicture(icon, ui::FindPicture(kPicture_Icon));
-    ui::SetRect(row->unk78, 5.0f, 0.0f, 629.0f, 260.0f);
-    row->unk78->unk9C = 0.5f;
+    ui::SetRect(row->icon, 5.0f, 0.0f, 629.0f, 260.0f);
+    row->icon->unk9C = 0.5f;
 
     description.Tidy();
     sizeText.Tidy();

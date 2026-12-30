@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_140eaf890_bytes) == 0x8, "Struct_140eaf890_bytes lay
 namespace {
 // Struct_140eaf760_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eaf760_block {
-    unsigned char unk00;                // 00
+    unsigned char sizePrefix;                // 00  src: GUESS (low)
     unsigned char unk01;                // 01
     unsigned char unk02;                // 02
     unsigned char unk03;                // 03
@@ -109,7 +109,7 @@ LABEL_11:
     if (block) {
         if (emitValue) {
             sizePrefix = *sizeInOut;
-            block->unk00 = sizePrefix;
+            block->sizePrefix = sizePrefix;
             block->unk01 = sizePrefix >> 8;
             block->unk02 = sizePrefix >> 16;
             block->unk03 = sizePrefix >> 24;

@@ -5,7 +5,7 @@ namespace {
 // Struct_140ade770_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ade770_a1 {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* ref;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ade770_a1) == 0x70, "Struct_140ade770_a1 layout");
 }
@@ -14,8 +14,8 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ade770(Struct_140ade770_a1* self /* src: GUESS (high) */) {
-    RefObj* ref = (RefObj*)self->unk68;
+    RefObj* ref = (RefObj*)self->ref;
     if (ref)
         hkReferencedObject_RemoveReference(ref);
-    self->unk68 = 0;
+    self->ref = 0;
 }

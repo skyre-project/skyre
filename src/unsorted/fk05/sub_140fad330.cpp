@@ -11,7 +11,7 @@ struct Opaque_140fad330_buf2;
 namespace {
 // Struct_140fad330_pFlag2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fad330_pFlag2 {
-    unsigned char unk00;  // 00
+    unsigned char emitterActiveSize;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140fad330_pFlag2) == 0x8, "Struct_140fad330_pFlag2 layout");
@@ -87,7 +87,7 @@ extern "C" void sub_140fad330(NiPSysEmitterCtlrData* self, NiStream* stream /* s
         }
 
         Struct_140fad330_pFlag2* pFlag2 = (Struct_140fad330_pFlag2*)&g_NiBoolData_data[idx2];
-        unsigned char flag2 = pFlag2->unk00;
+        unsigned char flag2 = pFlag2->emitterActiveSize;
         Opaque_140fad330_buf2* buf2 = (Opaque_140fad330_buf2*)g_NiUVData_LoadBinary_data[idx2 + 30](stream, count2);
         NiAnimationKey_ms_fillderived[idx2 + 30](buf2, count2, flag2);
 
@@ -98,7 +98,7 @@ extern "C" void sub_140fad330(NiPSysEmitterCtlrData* self, NiStream* stream /* s
         }
 
         if (buf2 && emitterActiveCount) {
-            self->emitterActiveSize = pFlag2->unk00;
+            self->emitterActiveSize = pFlag2->emitterActiveSize;
             self->numEmitterActiveKeys = emitterActiveCount;
             self->pkEmitterActiveKeys = buf2;
             self->emitterActiveKeyType = idx2;

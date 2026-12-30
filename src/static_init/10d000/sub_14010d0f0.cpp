@@ -16,14 +16,14 @@ struct Struct_14010d0f0_s {
     char* unk00;                        // 00
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14010d0f0_s) == 0x20, "Struct_14010d0f0_s layout");
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 extern "C" void sub_14010d0f0(Struct_14010d0f0_s* s) {
-  unsigned long long cap = s->unk18;
+  unsigned long long cap = s->capacity;
   if (cap >= 0x10) {
     char* p = s->unk00;
     unsigned long long n = cap + 1;
@@ -36,6 +36,6 @@ extern "C" void sub_14010d0f0(Struct_14010d0f0_s* s) {
     operator_delete_sized(p, n);
   }
   s->unk10 = 0;
-  s->unk18 = 0xf;
+  s->capacity = 0xf;
   *(char*)s = 0;
 }

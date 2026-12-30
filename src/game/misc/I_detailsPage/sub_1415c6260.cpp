@@ -16,7 +16,7 @@ struct Struct_1415c6260_namePtr;
 namespace {
 // Struct_1415c6260_namePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c6260_namePtr {
-    Struct_1415c6260_namePtr* unk00;  // 00
+    Struct_1415c6260_namePtr* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -64,7 +64,7 @@ namespace {
 // Struct_1415c6260_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6260_self {
     unsigned char _pad_0[0x68];
-    Struct_1415c6260_self_unk68* unk68;  // 68
+    Struct_1415c6260_self_unk68* namePtr;  // 68  src: GUESS (low)
     void* unk70;                         // 70
     unsigned char _pad_78[0x108];
     Struct_1415c6260_self_unk180* unk180;  // 180
@@ -181,7 +181,7 @@ struct FuncObj {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415c6260(Struct_1415c6260_self* self /* src: GUESS (high) */) {
-    u64 reqSpace = self->unk68->unkB0;
+    u64 reqSpace = self->namePtr->unkB0;
     float fReq = reqSpace;
     u64 availSpace = self->unk180->unk90;
     float fAvail = availSpace;
@@ -214,9 +214,9 @@ extern "C" void sub_1415c6260(Struct_1415c6260_self* self /* src: GUESS (high) *
 
     std_string_append_14530((u64*)&prompt, " ", 1);
 
-    const Struct_1415c6260_namePtr* namePtr = (Struct_1415c6260_namePtr*)self->unk68;
+    const Struct_1415c6260_namePtr* namePtr = (Struct_1415c6260_namePtr*)self->namePtr;
     if ((u64)namePtr->unk18 >= 0x10) {
-        namePtr = namePtr->unk00;
+        namePtr = namePtr->next;
     }
     u64 len2 = -1;
     do {

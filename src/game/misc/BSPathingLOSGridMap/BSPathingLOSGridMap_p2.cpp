@@ -126,8 +126,8 @@ namespace {
 struct Struct_141200960_entry {
     unsigned int unk00;                 // 00
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    unsigned long long gridVal;           // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141200960_entry) == 0x18, "Struct_141200960_entry layout");
 }
@@ -213,7 +213,7 @@ struct Struct_141200bc0_entry {
     unsigned int navMeshID;             // 00  // src: FO4_PDB (confidence: medium) (BSNavmeshInfo::NavMeshID)
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141200bc0_entry) == 0x18, "Struct_141200bc0_entry layout");
 }
@@ -444,14 +444,14 @@ char BSPathingLOSGridMap::SetSeenTrianglesFromLOSMap(Struct_141203070** losMapHo
             if (table) {
                 unsigned int mask = this->navMeshToLOSGridMap.capacity - 1;
                 Struct_141200960_entry* entry = &((Struct_141200960_entry*)table)[(hash & mask)];
-                if (entry->unk10 != nullptr) {
+                if (entry->next != nullptr) {
                     char* sentinel = *(char**)&this->navMeshToLOSGridMap.sentinel;
                     do {
                         if (entry->unk00 == key) {
-                            gridVal = entry->unk08;
+                            gridVal = entry->gridVal;
                             goto found;
                         }
-                        entry = (Struct_141200960_entry*)entry->unk10;
+                        entry = (Struct_141200960_entry*)entry->next;
                     } while ((char*)entry != sentinel);
                 }
             }
@@ -500,10 +500,10 @@ char BSPathingLOSGridMap::IsLocationSeen(Struct_141200bc0* keyRef /* src: GUESS 
         return 0;
     unsigned long long bucket = (unsigned long long)(this->navMeshToLOSGridMap.capacity - 1) & (unsigned long long)hash;  // src: GUESS (low)
     Struct_141200bc0_entry* entry = &((Struct_141200bc0_entry*)buckets)[bucket];  // src: GUESS (low)
-    if (!entry->unk10)
+    if (!entry->next)
         return 0;
     while (entry->navMeshID != key) {
-        entry = (Struct_141200bc0_entry*)entry->unk10;
+        entry = (Struct_141200bc0_entry*)entry->next;
         if ((char*)entry == (char*)this->navMeshToLOSGridMap.sentinel)
             return 0;
     }

@@ -52,7 +52,7 @@ namespace {
 // Struct_140f85ce0_interpBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f85ce0_interpBase {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* ref;                        // 28  src: GUESS (medium)
     int unk30;                          // 30
     unsigned char _pad_34[0x4];
 };
@@ -411,11 +411,11 @@ BSGeometry* NiQuaternionInterpolator::GetSequenceInterpolator(float startTime /*
         vlong* newRef = nullptr;  // src: GUESS (medium)
         unk28Owner->GetSequenceData(startTime, endTime, &newRef);  // src: GUESS (low)
         RefGuard g{newRef};
-        vlong* oldRef = (vlong*)interpBase->unk28;  // src: GUESS (medium)
+        vlong* oldRef = (vlong*)interpBase->ref;  // src: GUESS (medium)
         if (oldRef != newRef) {
             if (newRef)
                 _InterlockedIncrement(newRef + 2);
-            *(vlong**)&interpBase->unk28 = newRef;
+            *(vlong**)&interpBase->ref = newRef;
             relRef(oldRef);
         }
         interpBase->unk30 = 0;

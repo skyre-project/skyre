@@ -18,7 +18,7 @@ namespace {
 // Struct_1405fe750_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fe750_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fe750_a2) == 0x40, "Struct_1405fe750_a2 layout");
 }
@@ -86,7 +86,7 @@ extern "C" __int64 sub_1405fe750(__int64 requestId /* src: GUESS (low) */, Struc
         BSPlatform_ContentId_ctor_5ac80(contentIdStorage);
         sub_141257a20((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)requestId, (char*)contentIdStorage);
         copyTarget = 0;
-        char** unk38 = (char**)object->unk38;
+        char** unk38 = (char**)object->function;
         if (unk38)
             copyTarget = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, copy);
         struct {
@@ -109,10 +109,10 @@ extern "C" __int64 sub_1405fe750(__int64 requestId /* src: GUESS (low) */, Struc
                 (*(void (**)(volatile signed __int32*))(*(char**)sizeCounter + 8))(sizeCounter);
         }
     }
-    __int64 function = (long long)object->unk38;
+    __int64 function = (long long)object->function;
     if (function) {
         (*(void (**)(__int64, __int64))(*(char**)function + 0x20))(function, function != (__int64)object);
-        object->unk38 = 0;
+        object->function = 0;
     }
     return requestMarketplaceById;
 }

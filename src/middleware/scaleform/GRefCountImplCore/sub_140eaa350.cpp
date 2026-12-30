@@ -13,7 +13,7 @@ struct Struct_140eaa350_self {
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
     unsigned char _pad_18[0x10];
-    int unk28;  // 28
+    int fileMode;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140eaa350_self) == 0x30, "Struct_140eaa350_self layout");
@@ -30,7 +30,7 @@ extern "C" void* sub_140eaa350(Struct_140eaa350_self* object /* src: GUESS (low)
     self->unk08 = 1;
     self->__vftable = GFILEFile_vftable;
     GString_ctor_fc640(&self->unk10, (unsigned long long*)path);
-    self->unk28 = fileMode;
+    self->fileMode = fileMode;
     GFILEFile_init(object);
     return object;
 }

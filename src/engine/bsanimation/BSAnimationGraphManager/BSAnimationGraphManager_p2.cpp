@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_14054b7b0_rtti) == 0x8, "Struct_14054b7b0_rtti layou
 namespace {
 // Struct_14054b7b0_tblCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054b7b0_tblCtx {
-    unsigned long long unk00;           // 00
+    unsigned long long table;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_14054b7b0_tblCtx) == 0x10, "Struct_14054b7b0_tblCtx layout");
@@ -443,7 +443,7 @@ namespace {
 struct Struct_140bc1a80_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x30];          // 10
-    int unk40;                          // 40
+    int storageMode;                          // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     void* unk48;                        // 48
     unsigned int unk50;                 // 50
@@ -596,7 +596,7 @@ void BSAnimationGraphManager::UpdateChildFlagsFromTable(uint64_t** scatterCtx /*
             if (rtti->unk00 == BShkbAnimationGraph_GraphTypeName) {
                 char* key = (char*)&slot->unk00->unkC0;  // src: GUESS (medium) scatter key
                 Struct_14054b7b0_tblCtx* tblCtx = (Struct_14054b7b0_tblCtx*)*scatterCtx;  // src: GUESS (medium) table context
-                ScatterTable* tbl = (ScatterTable*)tblCtx->unk00;
+                ScatterTable* tbl = (ScatterTable*)tblCtx->table;
                 unsigned hash = 0;  // src: GUESS (low) key hash
                 BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
                 ScatterEntry* entries = tbl->entries;
@@ -780,7 +780,7 @@ __int64 BSAnimationGraphManager::ForEachElement() {
     Struct_140bc1a80_self* self /* src: GUESS (medium) */ = (Struct_140bc1a80_self*)this;
     __int64 result = self->unk50;  // src: GUESS (medium) element count, returned as the result when no call is made
     if ((unsigned int)result) {
-        int storageMode = self->unk40;  // src: GUESS (low) sign selects heap vs inline storage
+        int storageMode = self->storageMode;  // src: GUESS (low) sign selects heap vs inline storage
         void** it = &self->unk48;  // src: GUESS (medium) iteration start
         if (storageMode >= 0)
             it = (void**)self->unk48;

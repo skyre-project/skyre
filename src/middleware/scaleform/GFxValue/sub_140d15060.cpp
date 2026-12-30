@@ -60,7 +60,7 @@ struct Struct_140d15060_arr {
     Struct_140d15060_unk20* unk20;  // 20
     unsigned char _pad_28[0x48];
     long long unk70;                    // 70
-    int unk78;                          // 78
+    int pushedCount;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140d15060_arr) == 0x80, "Struct_140d15060_arr layout");
@@ -162,7 +162,7 @@ extern "C" void sub_140d15060(GASFnCall* fnCall /* src: GUESS (medium) */) {
             if ((*(unsigned int (**)(char*))(av->unk20)->unk10)((char*)&av->unk20) == 7) {
                 arrayRef = (long long)arr;
                 arr->unk10 = (arr->unk10 + 1) & 0x8fffffff;
-                pushedCount = arr->unk78;
+                pushedCount = arr->pushedCount;
                 if (pushedCount > 0) {
                     long long idx = pushedCount - 1;
                     if (pushedCount - 1 >= 0) {

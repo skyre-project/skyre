@@ -36,7 +36,7 @@ namespace {
 // Struct_140272cb0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140272cb0_next {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140272cb0_next) == 0x10, "Struct_140272cb0_next layout");
 }
@@ -46,7 +46,7 @@ namespace {
 struct Struct_140272fa0_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x2];
-    unsigned short unk0A;  // 0A
+    unsigned short level;  // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140272fa0_entry) == 0x10, "Struct_140272fa0_entry layout");
@@ -345,8 +345,8 @@ long long* TESLevSpell::GetLeveledSpells(char* owner /* src: GUESS (low) */) {
             } while (node);
             Struct_140272cb0_next* next;  // src: GUESS (medium)
             for (next = (Struct_140272cb0_next*)head->next; next; head->next = (long long)next) {
-                long long* nextSlot = &next->unk08;  // src: GUESS (medium)
-                next = (Struct_140272cb0_next*)next->unk08;
+                long long* nextSlot = &next->next;  // src: GUESS (medium)
+                next = (Struct_140272cb0_next*)next->next;
                 *nextSlot = 0;
                 long long tempList = head->next;  // src: GUESS (medium)
                 if (tempList) {
@@ -357,8 +357,8 @@ long long* TESLevSpell::GetLeveledSpells(char* owner /* src: GUESS (low) */) {
             head->item = 0;
             if (next) {
                 do {
-                    long long* nextSlot = &next->unk08;  // src: GUESS (medium)
-                    next = (Struct_140272cb0_next*)next->unk08;
+                    long long* nextSlot = &next->next;  // src: GUESS (medium)
+                    next = (Struct_140272cb0_next*)next->next;
                     *nextSlot = 0;
                     LevSpellEntryNode* tempList = (LevSpellEntryNode*)head->next;  // src: GUESS (medium)
                     if (tempList)
@@ -421,7 +421,7 @@ void TESLevSpell::CalculateCurrentForm(int school /* src: GUESS (medium) */, uns
         do {
             Struct_140272fa0_entry* entry = (Struct_140272fa0_entry*)(entries + (unsigned long long)entryIdx * 0x18);  // src: GUESS (medium)
             s64* entryForm = (s64*)RTDynamicCast_a97da(entry->unk00, 0, desc_1420db9f8, desc_1420dba60, 0);  // src: GUESS (medium)
-            unsigned short level = entry->unk0A;  // src: GUESS (medium)
+            unsigned short level = entry->level;  // src: GUESS (medium)
             if (maxLevel < level) break;
             if (entryForm != 0) {
                 int formSchool = ((VFq)((long long*)(*entryForm))[0x66])(entryForm);  // src: GUESS (low)

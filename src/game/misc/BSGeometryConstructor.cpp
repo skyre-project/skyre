@@ -372,8 +372,8 @@ struct Struct_14158ed40_buf {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
     char* unk08;                        // 08
-    char* unk10;                        // 10
-    char* unk18;                        // 18
+    char* vtxBuffer;                        // 10  src: GUESS (low)
+    char* idxBuffer;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14158ed40_buf) == 0x20, "Struct_14158ed40_buf layout");
 }
@@ -870,10 +870,10 @@ unsigned long long BSGeometryConstructor::AppendRecord(unsigned count /* src: GU
   if (count) {
     unsigned k = 0;  // src: GUESS (medium)
     do {
-      char* vtxBuf = buf->unk10;  // src: GUESS (medium)
+      char* vtxBuf = buf->vtxBuffer;  // src: GUESS (medium)
       _mm_storeu_ps((float*)(vtxBuf + 0x10 * (size_t)(buf->unk00 + k)), _mm_loadu_ps(srcVec));
       unsigned idx = buf->unk04 + k;  // src: GUESS (medium)
-      char* idxBuf = buf->unk18;  // src: GUESS (medium)
+      char* idxBuf = buf->idxBuffer;  // src: GUESS (medium)
       unsigned short idxVal = *(unsigned short*)buf + k;  // src: GUESS (medium)
       *(unsigned short*)(idxBuf + 2 * (size_t)idx) = idxVal;
       result = (unsigned long long)idxBuf;

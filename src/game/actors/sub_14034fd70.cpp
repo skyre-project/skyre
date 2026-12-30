@@ -25,7 +25,7 @@ namespace {
 // Struct_14034fd70_avInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14034fd70_avInfo {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int flags;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14034fd70_avInfo) == 0x68, "Struct_14034fd70_avInfo layout");
@@ -51,7 +51,7 @@ extern "C" char sub_14034fd70(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         if (actorObj) {
             char** avInfoTable = (char**)g_ActorValueList_ctor_pTable;  // src: GUESS (medium)
             Struct_14034fd70_avInfo* avInfo = (Struct_14034fd70_avInfo*)avInfoTable[avInfoPair[0] + 1];  // src: GUESS (medium)
-            unsigned flags = avInfo->unk60;  // src: GUESS (low)
+            unsigned flags = avInfo->flags;  // src: GUESS (low)
             if (!((unsigned char)(flags >> 14) & 1)) {
                 char* avMod = (char*)((Struct_14034fd70_actorObj*)actorObj)->unkB8;  // src: GUESS (medium)
                 (*(void (**)(void*))(*(char**)avMod + 8))(avMod);

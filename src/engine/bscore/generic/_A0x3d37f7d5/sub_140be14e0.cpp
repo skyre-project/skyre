@@ -51,7 +51,7 @@ namespace {
 // Struct_140be14e0_queue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be14e0_queue {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* itBlock;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
@@ -169,7 +169,7 @@ extern "C" void* sub_140be14e0(Loader* self) {
                 it = (Item*)block->unk200;
             itBlock = 0;
         } else {
-            itBlock = (Struct_140be14e0_itBlock*)queue->unk08;
+            itBlock = (Struct_140be14e0_itBlock*)queue->itBlock;
             it = itBlock ? (Item*)queue->unk30 : 0;
             block = (Struct_140be14e0_block*)queue->unk18;
         }

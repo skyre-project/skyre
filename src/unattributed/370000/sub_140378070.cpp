@@ -15,7 +15,7 @@ namespace {
 // Struct_140378070_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140378070_actor {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long raceData;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140378070_actor) == 0x48, "Struct_140378070_actor layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140378070_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140378070_v12 {
     unsigned char _pad_0[0x158];
-    long long unk158;  // 158
+    long long currentRace;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140378070_v12) == 0x160, "Struct_140378070_v12 layout");
 }
@@ -60,10 +60,10 @@ extern "C" char sub_140378070(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         if (ref->formType == 0x3e)
             actor = (Struct_140378070_actor*)ref;
         if (actor) {
-            Struct_140378070_v12* raceData = (Struct_140378070_v12*)actor->unk40;
+            Struct_140378070_v12* raceData = (Struct_140378070_v12*)actor->raceData;
             long long raceFormId;
             if (raceData)
-                currentRace = raceData->unk158;
+                currentRace = raceData->currentRace;
             raceFormId = (long long)TESForm_GetFormByEditorID(Destination);
             if (!raceFormId || ((TESForm*)raceFormId)->formType != 0xe) {
                 strcat_s(Destination, 0x200, "Race");

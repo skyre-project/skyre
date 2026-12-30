@@ -8,7 +8,7 @@ namespace {
 struct Struct_1407b9630_owner {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
+    void* next;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b9630_owner) == 0x30, "Struct_1407b9630_owner layout");
 }
@@ -28,7 +28,7 @@ extern "C" __int64 sub_1407b9630(Struct_1407b9630_owner* owner /* src: GUESS (lo
         unsigned int key = *keyPtr;
         if (key == 0)
             return key;
-        Node* first = (Node*)self->unk28;  // src: GUESS (medium)
+        Node* first = (Node*)self->next;  // src: GUESS (medium)
         if (first || *head) {
             Node* cur = (Node*)head;  // src: GUESS (medium)
             Node* prev = (Node*)head;  // src: GUESS (medium)
@@ -44,7 +44,7 @@ extern "C" __int64 sub_1407b9630(Struct_1407b9630_owner* owner /* src: GUESS (lo
                         *head = 0;
                         return key;
                     }
-                    self->unk28 = first->next;
+                    self->next = first->next;
                     *head = first->key;
                     first->next = 0;
                     BSSimpleList_RemoveAll_8c2b0((L*)first, 0, 0);

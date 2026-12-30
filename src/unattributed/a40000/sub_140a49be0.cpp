@@ -22,7 +22,7 @@ struct Struct_140a49be0_functor {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned int unk10;                 // 10
-    float unk14;                        // 14
+    float scale;                        // 14  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140a49be0_functor) == 0x20, "Struct_140a49be0_functor layout");
@@ -61,7 +61,7 @@ extern "C" bool sub_140a49be0(BSScript__Internal__VirtualMachine* self /* src: G
         functor->unk0C = key;
         functor->unk00 = SkyrimScript_SetScaleFunctor_vftable;
         functor->unk10 = *srcOut;
-        functor->unk14 = scale;
+        functor->scale = scale;
         functor->unk18 = self;
         if (self)
             _InterlockedIncrement((volatile long*)&self->_refCount);

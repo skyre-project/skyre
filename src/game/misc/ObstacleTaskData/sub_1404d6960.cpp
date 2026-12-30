@@ -8,7 +8,7 @@ namespace {
 // Struct_1404d6960_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d6960_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* secondRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d6960_entry) == 0x18, "Struct_1404d6960_entry layout");
 }
@@ -22,7 +22,7 @@ extern "C" void sub_1404d6960(ObstacleTaskData* self /* src: GUESS (medium) */, 
             unsigned remaining = count;  // src: GUESS (medium)
             do {
                 // Each entry is 0x18 bytes: two refcounted pointers at +0x0 and +0x10.
-                BSNavmesh* secondRef = (BSNavmesh*)entry->unk10;  // src: GUESS (medium) [retyped secondRef -> BSNavmesh: GUESS (confidence: medium), read off the code]
+                BSNavmesh* secondRef = (BSNavmesh*)entry->secondRef;  // src: GUESS (medium) [retyped secondRef -> BSNavmesh: GUESS (confidence: medium), read off the code]
                 if (secondRef && _InterlockedExchangeAdd((volatile long*)&secondRef->_refCount, -1) == 1)
                     ((void (*)(void*, int))(*(BSNavmesh_vtbl**)secondRef)->__vecDelDtor)(secondRef, 1);
                 BSNavmesh* firstRef = (BSNavmesh*)*(void**)entry;  // src: GUESS (medium) [retyped firstRef -> BSNavmesh: GUESS (confidence: medium), read off the code]

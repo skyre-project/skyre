@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1407d85a0_actor) == 0x1B, "Struct_1407d85a0_actor la
 namespace {
 // Struct_1407d85a0_pBiped: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d85a0_pBiped {
-    void* unk00;  // 00
+    void* biped;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407d85a0_pBiped) == 0x8, "Struct_1407d85a0_pBiped layout");
 }
@@ -179,7 +179,7 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
                 TESObjectREFR* chr = (TESObjectREFR*)((actor->unk1A == 0x3E) ? (char*)actor : nullptr);  // src: GUESS (low)
                 if (chr) {
                     Struct_1407d85a0_pBiped* pBiped = (Struct_1407d85a0_pBiped*)chr->GetBiped2();  // src: GUESS (low)
-                    char* newBiped = (char*)pBiped->unk00;  // src: GUESS (medium)
+                    char* newBiped = (char*)pBiped->biped;  // src: GUESS (medium)
                     BipedAnim* oldBiped = (BipedAnim*)(biped.ptr);  // src: GUESS (medium)
                     if (newBiped != (char*)oldBiped) {
                         if (newBiped) {

@@ -19,7 +19,7 @@ struct Struct_140b3c8d0_a1 {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
+    void* table;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_140b3c8d0_a1) == 0x28, "Struct_140b3c8d0_a1 layout");
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140b3c8d0_a1) == 0x28, "Struct_140b3c8d0_a1 layout")
 namespace {
 // Struct_140b3c8d0_tbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b3c8d0_tbl {
-    void* unk00;  // 00
+    void* dispatcher;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -38,11 +38,11 @@ static_assert(sizeof(Struct_140b3c8d0_tbl) == 0x30, "Struct_140b3c8d0_tbl layout
 extern "C" void* sub_140b3c8d0(Struct_140b3c8d0_a1* input /* src: GUESS (medium) */, unsigned char* statusFlags /* src: GUESS (medium) */, long long* resultSlot /* src: GUESS (low) */) {
     *statusFlags &= 8u;
     *statusFlags |= 6u;
-    Struct_140b3c8d0_tbl* tbl = (Struct_140b3c8d0_tbl*)input->unk18;
+    Struct_140b3c8d0_tbl* tbl = (Struct_140b3c8d0_tbl*)input->table;
     char* unk00 = (char*)input->unk00;
     char* unk08 = (char*)input->unk08;
     void* unk20 = input->unk20;
-    Struct_140b3c8d0_v9* dispatcher = (Struct_140b3c8d0_v9*)tbl->unk00;
+    Struct_140b3c8d0_v9* dispatcher = (Struct_140b3c8d0_v9*)tbl->dispatcher;
     long long typeA = *(int*)(*(char**)unk00 + 0x18);
     char* unk6B0 = (char*)&dispatcher->unk6B0;
     if (!tbl->unk28)

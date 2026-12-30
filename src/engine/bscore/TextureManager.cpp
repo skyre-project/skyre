@@ -21,7 +21,7 @@ struct Struct_14059b870_taskObj {
     unsigned char _pad_0[0x28];
     void* unk28;  // 28
     unsigned char _pad_30[0x10];
-    void* unk40;  // 40
+    void* ctrl;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14059b870_taskObj) == 0x48, "Struct_14059b870_taskObj layout");
 }
@@ -76,7 +76,7 @@ void TextureManager::ProcessNextCreateTask() {
         (*(char (**)(void*, char**))(*(char**)func.impl + 0x10))(func.impl, &arg);
 
         // release refcounted object at task+0x40 (count at +8)
-        Struct_14059b870_ctrl* ctrl = (Struct_14059b870_ctrl*)taskObj->unk40;  // src: GUESS (low) refcounted member
+        Struct_14059b870_ctrl* ctrl = (Struct_14059b870_ctrl*)taskObj->ctrl;  // src: GUESS (low) refcounted member
         if (ctrl) {
             if (_InterlockedExchangeAdd((volatile long*)&ctrl->unk08, -1) == 1) {
                 if (ctrl) {

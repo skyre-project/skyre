@@ -13,7 +13,7 @@ namespace {
 // Struct_140c651b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c651b0_p {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char typeCode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c651b0_p) == 0x19, "Struct_140c651b0_p layout");
 }
@@ -27,7 +27,7 @@ extern "C" float sub_140c651b0(Struct_140c651b0_a1* self /* src: GUESS (high) */
     unsigned long long accessor[3];
     hkClassMemberAccessor_ctor_b0160(accessor, (char*)&self->unk10, handle);
     Struct_140c651b0_p* p = (Struct_140c651b0_p*)hkClassMemberAccessor_getClassMember((char*)accessor);
-    int typeCode = p->unk18;
+    int typeCode = p->typeCode;
     if (typeCode == 0xB) {
         char* r = hkClassMemberAccessor_asReal((char*)accessor, 0);
         return *(float*)r;

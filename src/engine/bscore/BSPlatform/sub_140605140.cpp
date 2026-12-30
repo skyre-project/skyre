@@ -54,9 +54,9 @@ namespace {
 // Struct_140605140_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140605140_self {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int index;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x3C];
-    void* unk68;  // 68
+    void* handler;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140605140_self) == 0x70, "Struct_140605140_self layout");
 }
@@ -87,7 +87,7 @@ extern "C" void sub_140605140(Struct_140605140_self* self /* src: GUESS (medium)
     char* owned;  // src: GUESS (low)
     unsigned char flagByte;  // src: GUESS (low)
     if (!mode) {
-        unsigned int idx = self->unk28;
+        unsigned int idx = self->index;
         Struct_140605140_entry* entry = (Struct_140605140_entry*)&((Struct_1406041b0_a0_el*)g_BSPlatform_ContentId_4)[(unsigned long long)idx];  // src: GUESS (low)
         char* slot;  // src: GUESS (low)
         BSPlatform_ContentId_ctor_5ac80(ctx);
@@ -114,7 +114,7 @@ L10:
         CsGuard guard;
         g_DeferredCallbackRegistry_Flush_flag = 1;
         flagByte = 1;
-        char* handler = (char*)self->unk68;  // src: GUESS (medium)
+        char* handler = (char*)self->handler;  // src: GUESS (medium)
         if (!handler) {
             std_Xbad_function_call();
         }

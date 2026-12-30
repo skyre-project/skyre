@@ -279,7 +279,7 @@ struct Struct_140ad2300_o {
     unsigned char _pad_8[0xC];
     short unk14;  // 14
     unsigned char _pad_16[0x1C];
-    short unk32;                        // 32
+    short count;                        // 32  src: GUESS (low)
     short unk34;                        // 34
     unsigned char _pad_36[0x2];
 };
@@ -331,11 +331,11 @@ namespace {
 // Struct_140ad2300_st: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad2300_st {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char normal;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0xF];
-    void* unk20;                        // 20
-    float unk28;                        // 28
-    unsigned char unk2C;                // 2C
+    void* solver;                        // 20  src: GUESS (low)
+    float err;                        // 28  src: GUESS (medium)
+    unsigned char hit;                // 2C  src: GUESS (medium)
     unsigned char unk2D;                // 2D
     unsigned char _pad_2E[0x2];
 };
@@ -811,19 +811,19 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                 in.ankle[0] = src[0];
                 in.ankle[1] = src[1];
                 in.ankle[2] = src[2];
-                Struct_140ad2300_solver* solver = (Struct_140ad2300_solver*)st->unk20;
+                Struct_140ad2300_solver* solver = (Struct_140ad2300_solver*)st->solver;
                 *(__m128*)solver->unk40 = up;
                 sub_140acb120((char**)modifier);
                 alignas(16) FootOut fo;
-                hkaFootPlacementIkSolver_doFootPlacement((char*)st->unk20, &in, &fo, &pose);
+                hkaFootPlacementIkSolver_doFootPlacement((char*)st->solver, &in, &fo, &pose);
                 sub_140acb120((char**)modifier);
-                *(__m128*)&st->unk10 = fo.normal;
-                st->unk28 = fo.err;
-                st->unk2C = fo.hit;
+                *(__m128*)&st->normal = fo.normal;
+                st->err = fo.err;
+                st->hit = fo.hit;
                 if (fo.hit)
-                    st->unk28 = hOff + fo.err;
+                    st->err = hOff + fo.err;
                 {
-                    float d = Dot3(_mm_mul_ps(*(__m128*)((Struct_140ad2300_unk20*)st->unk20)->unk50, in.ankle[0]));
+                    float d = Dot3(_mm_mul_ps(*(__m128*)((Struct_140ad2300_unk20*)st->solver)->unk50, in.ankle[0]));
                     st->unk2D = d < leg->unk30;
                 }
                 if (g[8] > 0.0f) {
@@ -835,7 +835,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                     p = _mm_sub_ps(p, _mm_mul_ps(Dot3Splat(_mm_mul_ps(up, *v)), up));
                     *v = p;
                     __m128 rd = Dot3Splat(_mm_mul_ps(*(__m128*)(*output + ((Struct_140ad2300_a3*)(*output))->unk14), up));
-                    float h = _mm_cvtss_f32(rd) + st->unk28;
+                    float h = _mm_cvtss_f32(rd) + st->err;
                     *v = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(h), _mm_set_ss(h), 0), up), p);
                     self->unk49 = 1;
                 }
@@ -891,10 +891,10 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                 Struct_140ad2300_o* o = (Struct_140ad2300_o*)*output;
                 int cnt = 0;
                 if (o->unk04 > 2)
-                    cnt = o->unk32;
+                    cnt = o->count;
                 hkaSampleAndCombineUtils_scaleTranslations(invScale, (char*)o + o->unk34, cnt);
                 o = (Struct_140ad2300_o*)*output;
-                if (o->unk04 > 2 && o->unk32 > 0) {
+                if (o->unk04 > 2 && o->count > 0) {
                     __m128* s0 = (__m128*)((char*)o + o->unk34 + 0x20);
                     *s0 = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(invScale), _mm_set_ss(invScale), 0), *s0);
                 }

@@ -27,10 +27,10 @@ namespace {
 // Struct_1414994a0_heap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414994a0_heap {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
-    unsigned long long unk20;           // 20
+    unsigned long long entries;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414994a0_heap) == 0x28, "Struct_1414994a0_heap layout");
 }
@@ -60,12 +60,12 @@ extern "C" char* sub_1414994a0(clib::BSTScatterTable* self /* src: GUESS (medium
     heap->unk18 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
     u64 entries;  // src: GUESS (medium) array of 0x28-byte records
     if (requestedCount)
-        entries = (u64)ScrapHeap_Allocate((ScrapHeap*)heap->unk18, 0x28ULL * heap->unk04, 8);
+        entries = (u64)ScrapHeap_Allocate((ScrapHeap*)heap->unk18, 0x28ULL * heap->count, 8);
     else
         entries = 0;
-    heap->unk20 = entries;
+    heap->entries = entries;
     if (requestedCount && entries) {
-        int count = heap->unk04;  // src: GUESS (medium) record count
+        int count = heap->count;  // src: GUESS (medium) record count
         if (count) {
             u64* cursor = &((Struct_1414994a0_entries*)entries)->unk20;  // src: GUESS (medium) walks each record's +0x20 field
             do {

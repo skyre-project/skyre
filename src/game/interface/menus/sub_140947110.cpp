@@ -24,8 +24,8 @@ struct Struct_140947110_outRec {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0xC];
     void* infoText;                        // 18
-    unsigned short unk20;               // 20
-    unsigned short unk22;               // 22
+    unsigned short outLength;               // 20  src: GUESS (low)
+    unsigned short bufSize;               // 22  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* shoutRecoveryText;                        // 28
     unsigned int unk30;                 // 30
@@ -66,7 +66,7 @@ extern "C" void* sub_140947110(Struct_140947110_outRec* outRec /* src: GUESS (me
     outRec->obj = 0;
     outRec->unk08 = 0;
     outRec->infoText = 0;
-    *(unsigned int*)&outRec->unk20 = 0;
+    *(unsigned int*)&outRec->outLength = 0;
     outRec->shoutRecoveryText = 0;
     outRec->unk30 = 0;
     outRec->view = 0;
@@ -81,7 +81,7 @@ extern "C" void* sub_140947110(Struct_140947110_outRec* outRec /* src: GUESS (me
     ((GFxMovieView*)srcRef->unk00)->vtbl->CreateObject((GFxMovieView*)srcRef->unk00, outRec, nullptr, nullptr, 0);
     copyLen = 0;
     oldBuf = (char*)outRec->infoText;
-    bufSize = outRec->unk22;
+    bufSize = outRec->bufSize;
     buf = oldBuf;
     bufCur = oldBuf;
     allocSize = 0x801;
@@ -92,7 +92,7 @@ extern "C" void* sub_140947110(Struct_140947110_outRec* outRec /* src: GUESS (me
         newBuf = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x801, 0, 0);
         outRec->infoText = newBuf;
         bufSize = newBuf != 0 ? 0x801 : 0;
-        outRec->unk22 = bufSize;
+        outRec->bufSize = bufSize;
         if (bufSize < 0x801)
             allocSize = newBuf != 0 ? 0x801 : 0;
         buf = (char*)outRec->infoText;
@@ -102,7 +102,7 @@ extern "C" void* sub_140947110(Struct_140947110_outRec* outRec /* src: GUESS (me
     }
     if (buf) {
         if (!(unsigned short)bufSize) {
-            outRec->unk20 = 0;
+            outRec->outLength = 0;
             goto LABEL_24;
         }
         if (buf > str_Empty_19) {
@@ -119,7 +119,7 @@ extern "C" void* sub_140947110(Struct_140947110_outRec* outRec /* src: GUESS (me
         outLen = 0xFFFF;
         if (copyLen <= 0xFFFF)
             outLen = copyLen;
-        outRec->unk20 = outLen;
+        outRec->outLength = outLen;
         bufCur = (char*)outRec->infoText;
     LABEL_24:
         // Release the old buffer if it was replaced.

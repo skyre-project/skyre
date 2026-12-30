@@ -16,7 +16,7 @@ namespace {
 // Struct_140d5a890_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5a890_v4 {
     unsigned char _pad_0[0x400];
-    long long unk400;  // 400
+    long long pReserved;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5a890_v4) == 0x408, "Struct_140d5a890_v4 layout");
 }
@@ -51,7 +51,7 @@ extern "C" long long sub_140d5a890(GASPagedStack_GASValue_32* gasValue) {
     }
     GASValue_dtor(unk00);
     Struct_140d5a890_v4* retiredPage = (Struct_140d5a890_v4*)*(long long*)((long long)gasValue->Pages_Data + 8 * (long long)gasValue->Pages_Size - 8);
-    retiredPage->unk400 = gasValue->pReserved;
+    retiredPage->pReserved = gasValue->pReserved;
     gasValue->pReserved = (long long)retiredPage;
     long long nextPage;
     do {

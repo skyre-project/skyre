@@ -7,7 +7,7 @@ namespace {
 // Struct_141474e50_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141474e50_p {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
+    long long count;                    // 30  src: GUESS (low)
     char* unk38;                        // 38
 };
 static_assert(sizeof(Struct_141474e50_p) == 0x40, "Struct_141474e50_p layout");
@@ -33,7 +33,7 @@ extern "C" long long sub_141474e50(void* str /* src: GUESS (medium) */, int* tok
     long long r = jReadParam(result + 1, str_Empty_19, tokenOut, 0, nodeSet);
     if (nodeSet) {
         Struct_141474e50_p* p = (Struct_141474e50_p*)nodeSet;
-        long long cnt = p->unk30;
+        long long cnt = p->count;
         char* data = p->unk38;
         long long nodesBytes = 0x48LL * cnt;
         char* end = data + nodesBytes;

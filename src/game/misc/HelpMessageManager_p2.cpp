@@ -55,7 +55,7 @@ struct Struct_140931500_arr {
     char* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140931500_arr) == 0x18, "Struct_140931500_arr layout");
@@ -167,7 +167,7 @@ void HelpMessageManager::UpdateTimedEntries() {
                 SpinLockGuard guard((volatile unsigned long*)&g->lock);
                 if (g->notifying) {
                     Struct_140931500_arr* arr = (Struct_140931500_arr*)&g->pendingUnregisters;  // src: GUESS (medium)
-                    unsigned sz = arr->unk10;  // src: GUESS (medium)
+                    unsigned sz = arr->size;  // src: GUESS (medium)
                     bool push = true;  // src: GUESS (medium)
                     if (sz) {
                         if (FindPtr((char* const*)arr, sz, (uint64_t)this) != 0xFFFFFFFFu)
@@ -175,7 +175,7 @@ void HelpMessageManager::UpdateTimedEntries() {
                     }
                     if (push) {
                         Functor f = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)arr};
-                        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium)
+                        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->unk08, 8);  // src: GUESS (medium)
                         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (idx != 0xFFFFFFFFu)
                             ((uint64_t*)arr->unk00)[idx] = (uint64_t)this;

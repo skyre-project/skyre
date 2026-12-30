@@ -75,7 +75,7 @@ namespace {
 struct Struct_141227190_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* ref;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141227190_entry) == 0x10, "Struct_141227190_entry layout");
 }
@@ -137,7 +137,7 @@ bool VisitReturnData::GetFirst(Struct_141227190* out /* src: GUESS (medium) */) 
         ((Struct_141227190_this*)this)->unk10 = 0;
         Struct_141227190_entry* entry = (Struct_141227190_entry*)((char*)table->container + ((Struct_141227190_this*)this)->unk14);  // src: GUESS (medium)
         out->unk00 = entry->unk00;
-        Struct_141227190_newPtr* newPtr = (Struct_141227190_newPtr*)entry->unk08;  // src: GUESS (medium)
+        Struct_141227190_newPtr* newPtr = (Struct_141227190_newPtr*)entry->ref;  // src: GUESS (medium)
         Struct_141227190_oldPtr* oldPtr = (Struct_141227190_oldPtr*)out->unk08;  // src: GUESS (medium)
         // Swap the refcounted pointer: take a ref on the new one, release the old one.
         if ((char*)newPtr != (char*)oldPtr) {
@@ -202,7 +202,7 @@ unsigned int VisitReturnData::GetNext(Struct_141227280* out /* src: GUESS (low) 
     if (count > index) {
         Struct_141227190_entry* entry = (Struct_141227190_entry*)&((unsigned char(*)[0x58])((char*)owner->container + ((Struct_141227280_this*)this)->unk14))[index];  // src: GUESS (medium) (0x58-byte record)
         out->unk00 = entry->unk00;
-        Struct_141227280_newRef* newRef = (Struct_141227280_newRef*)entry->unk08;  // src: GUESS (medium) (refcounted pointer from record)
+        Struct_141227280_newRef* newRef = (Struct_141227280_newRef*)entry->ref;  // src: GUESS (medium) (refcounted pointer from record)
         Struct_141227280_oldRef* oldRef = (Struct_141227280_oldRef*)out->unk08;  // src: GUESS (medium) (previous refcounted pointer held by out)
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)

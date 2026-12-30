@@ -16,7 +16,7 @@ struct Struct_14116cc50_self {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* context;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14116cc50_self) == 0x20, "Struct_14116cc50_self layout");
 }
@@ -35,6 +35,6 @@ extern "C" void* sub_14116cc50(Struct_14116cc50_self* self /* src: GUESS (medium
     self->unk08 = first;
     Opaque_14116cc50_second* second = (Opaque_14116cc50_second*)handle_pair->unk08;  // src: GUESS (medium)
     self->unk10 = second;
-    self->unk18 = ctx;
+    self->context = ctx;
     return second;  // src: GUESS (low)
 }

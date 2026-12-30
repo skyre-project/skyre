@@ -34,7 +34,7 @@ namespace {
 // Struct_140990340_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140990340_args {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double index;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140990340_args) == 0x18, "Struct_140990340_args layout");
 }
@@ -205,7 +205,7 @@ void UISaveLoadManager::ResetSaveList() {
 char UISaveLoadManager::PrepSaveGameScreenshot(FxDelegateArgs* delegateArgs /* src: GUESS (medium) */) {
     SKD_FN(140990340);
     Struct_140990340_args* args = (Struct_140990340_args*)delegateArgs->_args;
-    unsigned int idx = args->unk10;
+    unsigned int idx = args->index;
     BGSSaveLoadFileEntry* elem = nullptr;
 
     if (idx < *(unsigned int*)(BGSSaveLoadManager_GetSaveFileList((*(char**)&pSaveLoadManager)) + 0x10)) {

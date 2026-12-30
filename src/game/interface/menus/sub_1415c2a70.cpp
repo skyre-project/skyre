@@ -58,7 +58,7 @@ namespace {
 struct Struct_1415c2a70_image {
     Struct_1415c2a70_unk00* unk00;  // 00
     unsigned char _pad_8[0xC];
-    float unk14;                        // 14
+    float width;                        // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x14];
     Struct_1415c2a70_parent* unk30;  // 30
@@ -108,7 +108,7 @@ extern "C" void** sub_1415c2a70(Struct_1415c2a70_self* self /* src: GUESS (high)
     loc.f = width;
     loc.g = 20.0f;
     if (image->unk00 == (void*)UI_image3_vftable) {
-        image->unk14 = width;
+        image->width = width;
         *(void**)((Struct_1415c2a70_image_2*)image)->unk0C = 0;
         image->unk18 = 0x41a00000u;
     } else {

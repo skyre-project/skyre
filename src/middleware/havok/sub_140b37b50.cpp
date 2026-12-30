@@ -63,8 +63,8 @@ static_assert(sizeof(Struct_140b37b50_tri2) == 0x58, "Struct_140b37b50_tri2 layo
 namespace {
 // Struct_140b37b50_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b37b50_a4 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* shapesBase;                        // 00  src: GUESS (low)
+    int numShapes;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140b37b50_a4) == 0x10, "Struct_140b37b50_a4 layout");
@@ -197,7 +197,7 @@ extern "C" void sub_140b37b50(const __m128* invXf /* src: GUESS (low) */, hkpTri
                     }
 
                     char hasWindingErr = 0;
-                    int numShapes = shapes->unk08;
+                    int numShapes = shapes->numShapes;
                     if (numShapes > 0) {
                         __m128 nY = _mm_shuffle_ps(tri1Normal, tri1Normal, 0x55);
                         __m128 nX = _mm_shuffle_ps(tri1Normal, tri1Normal, 0x00);
@@ -208,7 +208,7 @@ extern "C" void sub_140b37b50(const __m128* invXf /* src: GUESS (low) */, hkpTri
 
                         int64_t shapeOffset = 0;
                         do {
-                            char* shapesBase = (char*)shapes->unk00;
+                            char* shapesBase = (char*)shapes->shapesBase;
                             char* targetShape = ((Struct_140b37b50_shapesBase*)((char*)shapesBase + shapeOffset))->unk40;
                             __m128 xf[4];
                             hkTransform_setMulInverseMul_a4460(xf, (const __m128*)&((Struct_hkpCdBody_motion_el*)shapesBase)[(int64_t)shapeIdx], invXf);
@@ -430,7 +430,7 @@ extern "C" void sub_140b37b50(const __m128* invXf /* src: GUESS (low) */, hkpTri
 
                             ++shapeIdx;
                             shapeOffset += 0x50;
-                        } while (shapeIdx < shapes->unk08);
+                        } while (shapeIdx < shapes->numShapes);
                     }
 
                     unsigned int edgeCode;

@@ -33,7 +33,7 @@ namespace {
 // Struct_14052e3b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052e3b0_owner {
     unsigned char _pad_0[0x128];
-    Struct_14052e3b0_node* unk128;  // 128
+    Struct_14052e3b0_node* ownerChild;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14052e3b0_owner) == 0x130, "Struct_14052e3b0_owner layout");
 }
@@ -78,7 +78,7 @@ struct Struct_14052e3b0_entry {
     void* unk20;                        // 20
     unsigned char _pad_28[0x18];
     Struct_14052e3b0_other* unk40;      // 40
-    Struct_14052e3b0_linked* unk48;     // 48
+    Struct_14052e3b0_linked* linked;     // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14052e3b0_entry) == 0x50, "Struct_14052e3b0_entry layout");
 }
@@ -109,7 +109,7 @@ extern "C" long long sub_14052e3b0(Struct_14052e3b0_self* self /* src: GUESS (me
 found:
     if (!entry) return 0;
     {
-        Struct_14052e3b0_linked* linked = entry->unk48;  // src: GUESS (medium)
+        Struct_14052e3b0_linked* linked = entry->linked;  // src: GUESS (medium)
         entry->unk1C = *(int*)&self->unkA8;
         if (linked) {
             linked->unk18 = *(int*)&self->unkA8;
@@ -124,7 +124,7 @@ found:
                 target->local.translate.z = pos2;
                 Struct_14052e3b0_owner* owner = (Struct_14052e3b0_owner*)(*(void* (**)(void*))(*(char**)linked->unk28 + 0x38))(target);  // src: GUESS (medium)
                 if (owner) {
-                    Struct_14052e3b0_node* ownerChild = owner->unk128;  // src: GUESS (medium)
+                    Struct_14052e3b0_node* ownerChild = owner->ownerChild;  // src: GUESS (medium)
                     if (ownerChild) {
                         if ((char*)(*(void* (**)(void*))(ownerChild->unk00)->unk10)(ownerChild) == g_SetShaderPropertyValueRecursive_data)
                             ownerChild->unkAC = *(int*)&self->unkA8;

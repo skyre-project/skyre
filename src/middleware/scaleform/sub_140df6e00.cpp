@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_140df6e00_v11) == 0x20, "Struct_140df6e00_v11 layout
 namespace {
 // Struct_140df6e00_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df6e00_a3 {
-    void* unk00;                        // 00
+    void* fontResource;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140df6e00_a3) == 0x10, "Struct_140df6e00_a3 layout");
@@ -124,16 +124,16 @@ extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medi
         if (!b && ((void* (*)(void*))hdata->vtbl->vfF)(hdata))
             *(unsigned int*)&hdata->Flags |= 0x40u;
     }
-    if (pbindData->unk00 == 0) {
+    if (pbindData->fontResource == 0) {
         void* resourceMemory = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)pbindHeap + 0x50))(pbindHeap, 0x58u, 0u);
         void* fontResource;
         if (resourceMemory)
             fontResource = GFxFontResource_ctor_17fb0(resourceMemory, hdata, pbindData->unk08);
         else
             fontResource = 0;
-        if (pbindData->unk00)
-            GFxResource_Release_07fb0((void**)pbindData->unk00);
-        pbindData->unk00 = fontResource;
+        if (pbindData->fontResource)
+            GFxResource_Release_07fb0((void**)pbindData->fontResource);
+        pbindData->fontResource = fontResource;
         return fontResource != 0;
     }
     return true;

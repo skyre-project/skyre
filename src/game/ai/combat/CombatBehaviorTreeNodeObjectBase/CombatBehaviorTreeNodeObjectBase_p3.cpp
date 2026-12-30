@@ -44,7 +44,7 @@ namespace {
 // Struct_1408708a0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408708a0_obj {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* slotTable;  // 138  src: GUESS (low)
     unsigned char _pad_140[0x10];
     unsigned int unk150;  // 150
     unsigned char _pad_154[0x4];
@@ -87,7 +87,7 @@ struct Struct_140872ae0_self {
     void* unk140;  // +140
     unsigned int unk148;                // 148
     unsigned char unk14C[0x8];          // 14C  src: SHAPE (embedded object: address only)
-    int unk154;                         // 154
+    int seqId;                         // 154  src: GUESS (low)
     void* unk158;  // +158
     void* unk160;  // +160
     unsigned int unk168;  // 168
@@ -125,7 +125,7 @@ long long CombatBehaviorTreeNodeObjectBase::CreateChildThreads() {
     SKD_FN(1408708a0);
     Struct_1408708a0_tlsSlot* tlsSlot = (Struct_1408708a0_tlsSlot*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x6A0);  // src: GUESS (medium)
     Struct_1408708a0_obj* obj = (Struct_1408708a0_obj*)tlsSlot->unk00;  // src: GUESS (medium)
-    Struct_1408708a0_slotTable* slotTable = (Struct_1408708a0_slotTable*)obj->unk138;  // src: GUESS (medium)
+    Struct_1408708a0_slotTable* slotTable = (Struct_1408708a0_slotTable*)obj->slotTable;  // src: GUESS (medium)
     unsigned passIndex = 0;  // src: GUESS (medium)
     if (this->childCount) {
         do {
@@ -198,7 +198,7 @@ void** CombatBehaviorTreeNodeObjectBase::Construct_140872ae0(CombatBehaviorNode*
     BSTArrayBase_ctor((void**)self + 0x32);  // src: GUESS (low)
     int seqId = owner->nextThreadID;  // src: GUESS (medium) sequence id taken from owner+0x70
     owner->nextThreadID = seqId + 1;
-    self->unk154 = seqId;
+    self->seqId = seqId;
     CombatBehaviorThread* ctxObj = (CombatBehaviorThread*)self->unk160;  // src: GUESS (low) object stored in ctx slot
     if (ctxObj != 0) {
         unsigned int* hdr = (unsigned int*)(int32_t*)&ctxObj->children.capacity;  // src: GUESS (medium) child array header

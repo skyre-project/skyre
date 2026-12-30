@@ -94,7 +94,7 @@ namespace {
 struct Struct_14044cf40_table {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk18;                 // 18
+    unsigned int entryCount;                 // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14044cf40_table) == 0x1C, "Struct_14044cf40_table layout");
 }
@@ -173,7 +173,7 @@ struct Struct_14044cea0_table {
     unsigned char _pad_0[0x8];
     Struct_14044cea0_unk08_el* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14044cea0_table) == 0x20, "Struct_14044cea0_table layout");
@@ -297,7 +297,7 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
 u64* BGSPackageDataNameMap::SetName(char key /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */) {
     SKD_FN(14044cf40);
     Struct_14044cf40_table* table /* src: GUESS (medium) */ = (Struct_14044cf40_table*)this;
-    unsigned int entryCount = table->unk18;  // src: GUESS (medium) element count at +0x18
+    unsigned int entryCount = table->entryCount;  // src: GUESS (medium) element count at +0x18
     char** buffer = (char**)&table->unk08;  // src: GUESS (low) entry storage sub-object at +0x8
     unsigned int foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) 0xFFFFFFFF means not found
     unsigned int scanIdx = 0;  // src: GUESS (high) linear scan cursor
@@ -389,7 +389,7 @@ const char* BGSPackageDataNameMap::GetName(unsigned char byteKey /* src: GUESS (
 void* BGSPackageDataNameMap::SetPublic(char key /* src: GUESS (low) */, char val /* src: GUESS (low) */) {
     SKD_FN(14044cea0);
     Struct_14044cea0_table* table /* src: GUESS (medium) */ = (Struct_14044cea0_table*)this;
-    unsigned int count = table->unk18;  // src: GUESS (high) (entry count at +0x18)
+    unsigned int count = table->count;  // src: GUESS (high) (entry count at +0x18)
     unsigned int found = 0xFFFFFFFFu;  // src: GUESS (medium) (matching slot index, or -1 if none)
     unsigned int i = 0;  // src: GUESS (high) (scan index)
     if (count) {

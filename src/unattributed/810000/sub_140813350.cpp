@@ -23,7 +23,7 @@ namespace {
 // Struct_140813350_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140813350_src {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* countPtr;                        // 08  src: GUESS (low)
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
     unsigned int unk18;  // 18
@@ -48,7 +48,7 @@ extern "C" void sub_140813350(Struct_140813350_src* src /* src: GUESS (medium) *
     buf->SaveDataEndian(((Struct_140813350_src_2*)src)->unk02, 1u);
     buf->SaveDataEndian(((Struct_140813350_src_2*)src)->unk03, 1u);
     Ctx writer((char*)buf);  // src: GUESS (medium) - vtable writer over buf
-    unsigned* countPtr = (unsigned int*)src->unk08;  // src: GUESS (medium) - optional count source
+    unsigned* countPtr = (unsigned int*)src->countPtr;  // src: GUESS (medium) - optional count source
     unsigned count = 0;  // src: GUESS (medium)
     if (countPtr)
         count = *countPtr;

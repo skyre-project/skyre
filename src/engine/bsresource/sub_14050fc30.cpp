@@ -51,7 +51,7 @@ namespace {
 // Struct_14050fc30_request: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14050fc30_request {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long poppedEntry;                    // 10  src: GUESS (low)
     unsigned char unk18[0x8];           // 18
 };
 static_assert(sizeof(Struct_14050fc30_request) == 0x20, "Struct_14050fc30_request layout");
@@ -79,7 +79,7 @@ static_assert(sizeof(Struct_14050fc30_pool) == 0x8170, "Struct_14050fc30_pool la
 namespace {
 // Struct_14050fc30_listTail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050fc30_listTail {
-    void* unk00;  // 00
+    void* moreHead;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050fc30_listTail) == 0x8, "Struct_14050fc30_listTail layout");
 }
@@ -231,7 +231,7 @@ extern "C" unsigned int sub_14050fc30(
 
                 acquired = true;
                 _mm_mfence();
-                request->unk10 = (int64_t)poppedEntry;
+                request->poppedEntry = (int64_t)poppedEntry;
                 *reinterpret_cast<uint64_t*>(poppedEntry) = keyData->unk00;
                 poppedEntry->unk08 = keyData->unk08;
                 BSFixedString_ctor_b1040((void**)poppedEntry->unk10,
@@ -259,7 +259,7 @@ extern "C" unsigned int sub_14050fc30(
             Opaque_14050fc30_moreHead* moreHead = nullptr;
             Struct_14050fc30_listTail* moreTail = nullptr;
             while (PopAllFromSlot(slot, (void**)&moreHead, (void***)&moreTail)) {
-                listTail->unk00 = moreHead;
+                listTail->moreHead = moreHead;
                 listTail = moreTail;
             }
 

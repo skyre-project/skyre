@@ -20,7 +20,7 @@ namespace {
 struct Struct_1404fae40_list {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* elems;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x68];
     unsigned char unk78[0x1];  // 78 only its address is used: extent unknown
 };
@@ -57,9 +57,9 @@ extern "C" unsigned sub_1404fae40(Struct_141204a20* rec /* src: GUESS (low) */, 
         vec[2] = z;
         char* elems;  // src: GUESS (medium) element buffer, inline or heap
         if ((int)list->unk00 >= 0)
-            elems = (char*)list->unk08;
+            elems = (char*)list->elems;
         else
-            elems = (char*)&list->unk08;  // src: GUESS (low)
+            elems = (char*)&list->elems;  // src: GUESS (low)
         BSVirtualPathingNode_ctor_03960((char*)&((Struct_1404fae40_a0_el*)elems)[index], (const NiPoint3*)vec, ctx);  // src: GUESS (low)
     }
     return index;  // src: GUESS (low)

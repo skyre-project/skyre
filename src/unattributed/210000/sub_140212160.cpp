@@ -16,7 +16,7 @@ struct Struct_140212160_node {
     unsigned char _pad_0[0x1F0];
     long long unk1F0;  // 1F0
     unsigned char _pad_1F8[0x204];
-    unsigned int unk3FC;  // 3FC
+    unsigned int splitCount;  // 3FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140212160_node) == 0x400, "Struct_140212160_node layout");
 }
@@ -125,7 +125,7 @@ extern "C" char sub_140212160(Struct_140212160_left* left /* src: GUESS (medium)
                 ((Struct_140212160_node_a*)node)->unk1F0[startPos] = childVal;
             l17:
                 sub_140210b70((char*)node, startPos, endPos, moveLen);
-                node->unk3FC = splitCount;
+                node->splitCount = splitCount;
                 left->unk3FC = newNodeCount;
                 return 1;
             }

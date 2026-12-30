@@ -8,7 +8,7 @@ namespace {
 // Struct_1415c17a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c17a0_entry {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* name;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c17a0_entry) == 0x88, "Struct_1415c17a0_entry layout");
 }
@@ -43,7 +43,7 @@ extern "C" void sub_1415c17a0(unsigned int callbackArg /* src: GUESS (low) */, P
             char** cursor = nameList.last;  // src: GUESS (medium) write position
             do {
                 Struct_1415c17a0_entry* entry = (Struct_1415c17a0_entry*)entries->first[index];  // src: GUESS (medium) current entry
-                char* name = (char*)entry->unk80;  // src: GUESS (medium) name string at +0x80
+                char* name = (char*)entry->name;  // src: GUESS (medium) name string at +0x80
                 if (!name)
                     name = str_Empty_19;  // empty-string fallback
                 long long nameVal = (long long)name;  // src: GUESS (low) name as integer for insert

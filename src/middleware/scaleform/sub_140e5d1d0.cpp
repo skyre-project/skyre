@@ -29,7 +29,7 @@ struct Struct_140e5d1d0_a1 {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* table;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5d1d0_a1) == 0x30, "Struct_140e5d1d0_a1 layout");
 }
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140e5d1d0_elem) == 0x20, "Struct_140e5d1d0_elem layo
 namespace {
 // Struct_140e5d1d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5d1d0_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long index;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -176,7 +176,7 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* stats /* src: GUESS (low) */,
             uint64_t k = key;
             uint64_t hash = (uint8_t)k + 0x5D02F409D62AEE81ULL * (uint8_t)(k >> 48) + 0xD7C3E496A311B1BFULL * (uint8_t)(k >> 56) + 0xFC5D1543EC5F01ULL * (uint8_t)(k >> 32) + 0x9B302C28162C613FULL * (uint8_t)(k >> 40) + 0x1003FULL * ((uint8_t)(k >> 8) + 0x1003FULL * ((uint8_t)(k >> 16) + 0x1003FULL * (uint8_t)(k >> 24))) - 0x514D9AFBC3E934FBULL;
 
-            Struct_140e5d1d0_table* table = (Struct_140e5d1d0_table*)stats->unk28;
+            Struct_140e5d1d0_table* table = (Struct_140e5d1d0_table*)stats->table;
             if (!table)
                 goto insert_new;
 
@@ -184,11 +184,11 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* stats /* src: GUESS (low) */,
                 uint64_t masked = hash & table->unk08;
                 int64_t idx = masked;
                 Struct_140e5d1d0_entry* entry = (Struct_140e5d1d0_entry*)((Struct_140e5d1d0_table_el*)table)[masked].unk10;
-                if ((int64_t)entry->unk00 == -2 || (uint64_t)entry->unk08 != masked)
+                if ((int64_t)entry->index == -2 || (uint64_t)entry->unk08 != masked)
                     goto insert_new;
 
                 while ((uint64_t)entry->unk08 != masked || (int64_t)entry->unk10 != key) {
-                    idx = entry->unk00;
+                    idx = entry->index;
                     if (idx == -1)
                         goto insert_new;
                     entry = (Struct_140e5d1d0_entry*)((Struct_140e5d1d0_table_el*)table)[idx].unk10;
@@ -210,7 +210,7 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* stats /* src: GUESS (low) */,
                     slot->unk08 = newVal;
                 } else {
                 insert_new:
-                    sub_140e57540((long long*)&stats->unk28, (unsigned long long)&stats->unk28, pair, hash);
+                    sub_140e57540((long long*)&stats->table, (unsigned long long)&stats->table, pair, hash);
                 }
             }
 

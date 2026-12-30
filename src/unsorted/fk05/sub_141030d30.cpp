@@ -27,7 +27,7 @@ struct Struct_141030d30_img {
     unsigned char _pad_1C[0x4];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* sPtr;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141030d30_img) == 0x30, "Struct_141030d30_img layout");
 }
@@ -43,7 +43,7 @@ struct Struct_141030d30_a5 {
     unsigned char _pad_14[0x4];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* dPtr;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141030d30_a5) == 0x30, "Struct_141030d30_a5 layout");
 }
@@ -144,10 +144,10 @@ extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* imageDesc /* src: G
                                 nullptr,
                                 img->unk18,
                                 img->unk20,
-                                img->unk28);
+                                img->sPtr);
                             if (hr >= 0) {
-                                char* sPtr = (char*)img->unk28;
-                                char* dPtr = (char*)destination->unk28;
+                                char* sPtr = (char*)img->sPtr;
+                                char* dPtr = (char*)destination->dPtr;
                                 if (sPtr && dPtr) {
                                     u64 y = 0;
                                     if (imageDesc->unk08 > 0) {

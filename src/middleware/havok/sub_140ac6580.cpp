@@ -23,7 +23,7 @@ namespace {
 // Struct_140ac6580_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac6580_a6 {
     Struct_140ac6580_v8* unk00;         // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140ac6580_a6) == 0x10, "Struct_140ac6580_a6 layout");
@@ -53,11 +53,11 @@ extern "C" void* hkTrackerSnapshot_findExactAllocation(void* self, void* key);  
 struct Opaque_140ac6580_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140ac6580(hkTrackerCachedHashMapLayoutHandler* self, hkTrackerTypeLayout* layout /* src: LE_MAP */, hkTrackerLayoutCalculator* calc, Opaque_140ac6580_a4* snapshot, Struct_140ac6580_a5* data, Struct_140ac6580_a6* infosOut) {
     void** typeCache = (void**)calc->typeCache;
-    if (infosOut->unk08 == (infosOut->unk0C & 0x3FFFFFFF))
+    if (infosOut->index == (infosOut->unk0C & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)infosOut, 0x20);
-    long long idx = infosOut->unk08;
+    long long idx = infosOut->index;
     Struct_140ac6580_v8* infoEntry = &infosOut->unk00[idx];
-    infosOut->unk08 = (int)idx + 1;
+    infosOut->index = (int)idx + 1;
     void* result = hkTrackerSnapshot_findExactAllocation(snapshot, data->unk00);
     if (result) {
         infoEntry->unk10 = data->unk00;

@@ -135,7 +135,7 @@ namespace {
 struct Struct_140d43d60_v67 {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    unsigned char functionFlags;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -394,10 +394,10 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                                 if ((*unk20)-- == 1) freeBlock(unk20);
                             }
                             dropRef((char*)expiredTimer->unk18);
-                            unsigned char functionFlags = expiredTimer->unk10;
+                            unsigned char functionFlags = expiredTimer->functionFlags;
                             if (!(functionFlags & 2)) dropRef((char*)expiredTimer->unk00);
                             expiredTimer->unk00 = 0;
-                            if (!(expiredTimer->unk10 & 1)) dropRef((char*)expiredTimer->unk08);
+                            if (!(expiredTimer->functionFlags & 1)) dropRef((char*)expiredTimer->unk08);
                             expiredTimer->unk08 = 0;
                             freeBlock(expiredTimer);
                         }

@@ -9,9 +9,9 @@
 namespace {
 // Struct_140cff010_strBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cff010_strBuf {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long buffer;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
+    long long capacity;                    // 10  src: GUESS (low)
     long long unk18;                    // 18
     char unk20;                         // 20
     unsigned char _pad_21[0x7];
@@ -35,7 +35,7 @@ extern "C" unsigned long long sub_140cff010(Struct_140cff010_strBuf* strBuf /* s
     long long srcLen = formattedLen;  // src: GUESS (medium)
     if (formattedLen >= 8)
         crt_report_rangecheckfailure();
-    long long oldLen = strBuf->unk08;  // src: GUESS (medium) current length of the buffer
+    long long oldLen = strBuf->length;  // src: GUESS (medium) current length of the buffer
     numBuf[formattedLen] = 0;
     if (srcLen < 0) {
         srcLen = -1;
@@ -44,23 +44,23 @@ extern "C" unsigned long long sub_140cff010(Struct_140cff010_strBuf* strBuf /* s
         } while (numBuf[srcLen]);
     }
     if (!strBuf->unk20)
-        pos = UTF8Util_GetByteIndex(pos, (const char*)strBuf->unk00, 0xFFFFFFFFFFFFFFFFull);
+        pos = UTF8Util_GetByteIndex(pos, (const char*)strBuf->buffer, 0xFFFFFFFFFFFFFFFFull);
     s64 newLen = srcLen + oldLen;  // src: GUESS (medium)
-    if ((unsigned long long)newLen >= (unsigned long long)strBuf->unk10) {
-        long long oldBuf = strBuf->unk00;  // src: GUESS (medium) current data pointer
+    if ((unsigned long long)newLen >= (unsigned long long)strBuf->capacity) {
+        long long oldBuf = strBuf->buffer;  // src: GUESS (medium) current data pointer
         long long newCap = ~(strBuf->unk18 - 1) & (strBuf->unk18 + newLen);  // src: GUESS (medium) grown capacity, aligned
-        strBuf->unk10 = newCap;
+        strBuf->capacity = newCap;
         long long newBuf;  // src: GUESS (medium) reallocated data pointer
         if (oldBuf)
             newBuf = ((long long (*)(void*, long long, long long))GMemory_pGlobalHeap->vtbl->Realloc)(GMemory_pGlobalHeap, oldBuf, newCap);
         else
             newBuf = (*(long long (**)(void*, long long, long long))(*(char**)strBuf->unk28 + 0x50))((void*)strBuf->unk28, newCap, 0);
-        strBuf->unk00 = newBuf;
+        strBuf->buffer = newBuf;
     }
-    memmove((char*)(pos + strBuf->unk00 + srcLen), (const char*)(pos + strBuf->unk00), oldLen - pos + 1);
-    memcpy((char*)(pos + strBuf->unk00), numBuf, srcLen);
-    strBuf->unk08 = newLen;
+    memmove((char*)(pos + strBuf->buffer + srcLen), (const char*)(pos + strBuf->buffer), oldLen - pos + 1);
+    memcpy((char*)(pos + strBuf->buffer), numBuf, srcLen);
+    strBuf->length = newLen;
     strBuf->unk20 = 0;
-    ((char*)strBuf->unk00)[newLen] = 0;
+    ((char*)strBuf->buffer)[newLen] = 0;
     return formattedLen;  // src: GUESS (low)
 }

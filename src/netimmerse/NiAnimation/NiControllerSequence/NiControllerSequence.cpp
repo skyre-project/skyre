@@ -137,7 +137,7 @@ namespace {
 // Struct_140f54c50_entryA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f54c50_entryA {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* interpChild;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x9];
     unsigned char unk19[0x7];  // 19  src: SHAPE (embedded object: address only)
 };
@@ -159,20 +159,20 @@ namespace {
 // Struct_140f54f40_otherBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f54f40_otherBase {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* otherName;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* otherInterp;                        // 20  src: GUESS (low)
+    void* otherIdTags;                        // 28  src: GUESS (low)
     float unk30;                        // 30
     unsigned char _pad_34[0x4];
-    void* unk38;                        // 38
+    void* otherTextKeys;                        // 38  src: GUESS (low)
     unsigned int unk40;                 // 40
     float unk44;                        // 44
     float unk48;                        // 48
     float unk4C;                        // 4C
     unsigned char _pad_50[0x10];
-    void* unk60;  // 60
+    void* otherOwner;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x20];
     unsigned long long unk88;  // 88
 };
@@ -757,7 +757,7 @@ bool NiControllerSequence::RegisterStreamables(NiStream* stream /* src: GUESS (h
             Struct_140f54c50_entryA* interpItem = (Struct_140f54c50_entryA*)(*(char**)&this->interpArray + 0x20LL * i);  // src: GUESS (low) (interpArray element, stride 0x20)
             if (interpItem->unk00)
                 (*(void (**)(void*, void*))(*(char**)interpItem->unk00 + 0xD0))(interpItem->unk00, stream);
-            void* interpChild = interpItem->unk08;  // src: GUESS (low) (second child of interp item)
+            void* interpChild = interpItem->interpChild;  // src: GUESS (low) (second child of interp item)
             if (interpChild)
                 (*(void (**)(void*, void*))(*(char**)interpChild + 0xD0))(interpChild, stream);
             char* idTag = *(char**)&this->idTagArray + 0x28LL * i;  // src: GUESS (medium) (idTagArray element, stride 0x28)
@@ -797,7 +797,7 @@ void NiControllerSequence::SaveBinary(NiStream* kStream /* name src: FO4_PDB */)
     for (uint32_t i = 0; i < this->arraySize; ++i) {  // src: GUESS (medium) (loop over interp/idTag arrays)
         Struct_140f54c50_entryA* entryA = &((Struct_140f54c50_entryA*)this->interpArray.unk00)[i];  // src: GUESS (medium) (interpArray entry)
         ReadLink((char*)kStream, entryA->unk00);
-        ReadLink((char*)kStream, entryA->unk08);
+        ReadLink((char*)kStream, entryA->interpChild);
         ReadBytes((char*)kStream, &entryA->unk19, 1);
 
         long long* entryB = (long long*)((Struct_140f544d0_unk00_el_2*)this->idTagArray.unk00)[i].unk00;  // src: GUESS (medium) (idTagArray entry)
@@ -834,7 +834,7 @@ bool NiControllerSequence::IsEqual(NiObject* object) {
     if (!this->NiObject::IsEqual(object))
         return false;
     const char* selfName = this->name.data;  // src: GUESS (high) name string of this
-    const char* otherName = (const char*)otherBase->unk10;  // src: GUESS (high) name string of other
+    const char* otherName = (const char*)otherBase->otherName;  // src: GUESS (high) name string of other
     if (selfName != otherName) {
         if (((int (*)(const char*, const char*))NiStricmp)(selfName, otherName))
             return false;
@@ -846,7 +846,7 @@ bool NiControllerSequence::IsEqual(NiObject* object) {
     if (count) {
         do {
             char* selfInterp = (char*)this->interpArray.unk00;  // src: GUESS (medium) interp item array of this
-            char* otherInterp = (char*)otherBase->unk20;  // src: GUESS (medium) interp item array of other
+            char* otherInterp = (char*)otherBase->otherInterp;  // src: GUESS (medium) interp item array of other
             size_t itemOff = (size_t)i << 5;  // src: GUESS (medium) 32-byte item stride
             Opaque_140f54f40_selfItemA* selfItemA = (Opaque_140f54f40_selfItemA*)*(void**)(selfInterp + itemOff);  // src: GUESS (low) first item pointer of this
             Opaque_140f54f40_otherItemA* otherItemA = (Opaque_140f54f40_otherItemA*)*(void**)(otherInterp + itemOff);  // src: GUESS (low) first item pointer of other
@@ -866,7 +866,7 @@ bool NiControllerSequence::IsEqual(NiObject* object) {
             }
             if (*(unsigned char*)(selfInterp + itemOff + 0x19) != *(unsigned char*)(otherInterp + itemOff + 0x19))
                 return false;
-            char* otherIdTags = (char*)otherBase->unk28;  // src: GUESS (medium) idTag array of other
+            char* otherIdTags = (char*)otherBase->otherIdTags;  // src: GUESS (medium) idTag array of other
             char* selfIdTags = (char*)this->idTagArray.unk00;  // src: GUESS (medium) idTag array of this
             size_t idx = (size_t)i * 5;  // src: GUESS (low) 40-byte idTag stride
             if (*(unsigned long long*)(selfIdTags + idx * 8) != *(unsigned long long*)(otherIdTags + idx * 8) || *(unsigned long long*)(selfIdTags + idx * 8 + 8) != *(unsigned long long*)(otherIdTags + idx * 8 + 8) || *(unsigned long long*)(selfIdTags + idx * 8 + 0x10) != *(unsigned long long*)(otherIdTags + idx * 8 + 0x10) || *(unsigned long long*)(selfIdTags + idx * 8 + 0x18) != *(unsigned long long*)(otherIdTags + idx * 8 + 0x18) || *(unsigned long long*)(selfIdTags + idx * 8 + 0x20) != *(unsigned long long*)(otherIdTags + idx * 8 + 0x20))
@@ -877,7 +877,7 @@ bool NiControllerSequence::IsEqual(NiObject* object) {
     if (otherBase->unk30 != this->seqWeight)
         return false;
     NiTextKeyExtraData* selfTextKeys = this->textKeys;  // src: GUESS (high) text key data of this
-    void* otherTextKeys = otherBase->unk38;  // src: GUESS (high) text key data of other
+    void* otherTextKeys = otherBase->otherTextKeys;  // src: GUESS (high) text key data of other
     if (selfTextKeys) {
         if (!otherTextKeys || !VCallE0(selfTextKeys, otherTextKeys))
             return false;
@@ -887,7 +887,7 @@ bool NiControllerSequence::IsEqual(NiObject* object) {
     if (this->cycleType != otherBase->unk40 || otherBase->unk44 != this->frequency || otherBase->unk48 != this->beginKeyTime || otherBase->unk4C != this->endKeyTime)
         return false;
     NiControllerManager* selfOwner = this->owner;  // src: GUESS (high) owning manager of this
-    Opaque_140f54f40_otherOwner* otherOwner = (Opaque_140f54f40_otherOwner*)otherBase->unk60;  // src: GUESS (high) owning manager of other
+    Opaque_140f54f40_otherOwner* otherOwner = (Opaque_140f54f40_otherOwner*)otherBase->otherOwner;  // src: GUESS (high) owning manager of other
     if (!selfOwner) {
         if (!otherOwner)
             return (unsigned long long)this->accumRootName.data == otherBase->unk88;

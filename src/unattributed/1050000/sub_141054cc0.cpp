@@ -14,7 +14,7 @@ namespace {
 // Struct_141054cc0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141054cc0_node {
     unsigned char _pad_0[0x400];
-    unsigned long long unk400;  // 400
+    unsigned long long nodeNext;  // 400  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141054cc0_node) == 0x408, "Struct_141054cc0_node layout");
 }
@@ -24,9 +24,9 @@ namespace {
 struct Struct_141054cc0_self {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* headSlot;                        // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long nodeNext;           // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     void* unk30;                        // 30
     unsigned int unk38;                 // 38
@@ -59,7 +59,7 @@ extern "C" void sub_141054cc0(Struct_141054cc0_self* self /* src: GUESS (medium)
                 if (curChunk == self->unk18) {
                     self->unk28 = 0;
                     *(unsigned long long*)&self->unk30 = 0;
-                    self->unk10 = headSlot;
+                    self->headSlot = headSlot;
                     self->unk18 = 0;
                 } else {
                     *(unsigned long long*)&self->unk30 = nextNode;
@@ -78,7 +78,7 @@ extern "C" void sub_141054cc0(Struct_141054cc0_self* self /* src: GUESS (medium)
             if (nextNode == self->unk18) {
                 self->unk28 = 0;
                 *(unsigned long long*)&self->unk30 = 0;
-                self->unk10 = headSlot;
+                self->headSlot = headSlot;
                 self->unk18 = 0;
             } else {
                 *(unsigned long long*)&self->unk30 = nextAfter;
@@ -88,18 +88,18 @@ extern "C" void sub_141054cc0(Struct_141054cc0_self* self /* src: GUESS (medium)
             nextNode = nextAfter;
         } while (nextAfter);
     }
-    self->unk10 = headSlot;
+    self->headSlot = headSlot;
     self->unk18 = 0;
     self->unk28 = 0;
     self->unk30 = nullptr;
-    if (self->unk20) {
+    if (self->nodeNext) {
         Struct_141054cc0_node* node;  // src: GUESS (medium)
         unsigned long long nodeNext;  // src: GUESS (medium)
         do {
-            node = (Struct_141054cc0_node*)self->unk20;
-            nodeNext = node->unk400;
+            node = (Struct_141054cc0_node*)self->nodeNext;
+            nodeNext = node->nodeNext;
             DeallocateFromScrapHeap(self, node);
-            self->unk20 = nodeNext;
+            self->nodeNext = nodeNext;
         } while (nodeNext);
     }
     ScrapHeapAllocator_Dtor(self);

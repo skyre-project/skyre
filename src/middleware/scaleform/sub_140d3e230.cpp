@@ -24,7 +24,7 @@ namespace {
 // Struct_140d3e230_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3e230_r {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* ploader;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3e230_r) == 0x30, "Struct_140d3e230_r layout");
 }
@@ -85,7 +85,7 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
     if (statesMem) {
         GFxMovieRoot* r8 = (GFxMovieRoot*)((unsigned long long*)self)[3];
         Struct_140d3e230_r* r = (Struct_140d3e230_r*)(void*)r8->pLevel0Def;
-        void* ploader = r->unk28;
+        void* ploader = r->ploader;
         void* pstates = (*(void* (**)(void*))(r8->unk10))(&r8->unk10);
         loadStates = GFxLoadStates_ctor_f71d0(statesMem, ploader, pstates, 0);
     } else {

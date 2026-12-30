@@ -16,7 +16,7 @@ namespace {
 // Struct_140ad7660_it: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ad7660_it {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* collidable;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
 };
 static_assert(sizeof(Struct_140ad7660_it) == 0x40, "Struct_140ad7660_it layout");
@@ -46,7 +46,7 @@ namespace {
 // Struct_140ad7660_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad7660_cur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -57,7 +57,7 @@ namespace {
 // Struct_140ad7660_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad7660_curEnd {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -68,8 +68,8 @@ namespace {
 // Struct_140ad7660_body: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad7660_body {
     unsigned char _pad_0[0xB8];
-    void* unkB8;                        // B8
-    int unkC0;                          // C0
+    void* props;                        // B8  src: GUESS (low)
+    int propCount;                          // C0  src: GUESS (low)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_140ad7660_body) == 0xC8, "Struct_140ad7660_body layout");
@@ -147,7 +147,7 @@ extern "C" void sub_140ad7660(
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = str_TtgetNearbyBodies;
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
@@ -166,15 +166,15 @@ extern "C" void sub_140ad7660(
     Struct_140ad7660_it* it = (Struct_140ad7660_it*)base;
     if (base != (char*)&((Struct_140ad7660_base_el*)base)[(int64_t)count]) {
         do {
-            Struct_140ad7660_collidable* collidable = (Struct_140ad7660_collidable*)it->unk30;
+            Struct_140ad7660_collidable* collidable = (Struct_140ad7660_collidable*)it->collidable;
             if (collidable->unk28 == 1) {
                 Struct_140ad7660_body* body = (Struct_140ad7660_body*)((char*)collidable + (int8_t)collidable->unk20);
                 if (skipMatch || skipUnset) {
-                    int64_t propCount = body->unkC0;
+                    int64_t propCount = body->propCount;
                     int64_t idx = 0;
                     int64_t propVal = 0;
                     if (propCount > 0) {
-                        PropertyEntry* props = (PropertyEntry*)body->unkB8;
+                        PropertyEntry* props = (PropertyEntry*)body->props;
                         PropertyEntry* p = props;
                         while (p->key != 0x1400) {
                             ++idx;
@@ -209,7 +209,7 @@ extern "C" void sub_140ad7660(
     if ((uint64_t)curEnd < tlsEnd->unk18) {
         curEnd->unk00 = str_Et;
         uint64_t tsc = __rdtsc();
-        curEnd->unk08 = tsc;
+        curEnd->tsc = tsc;
         tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
     }
 

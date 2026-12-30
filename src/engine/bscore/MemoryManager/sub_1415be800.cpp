@@ -13,7 +13,7 @@ struct MemoryManager;
 namespace {
 // Struct_1415be800_namePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415be800_namePtr {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415be800_namePtr) == 0x8, "Struct_1415be800_namePtr layout");
 }
@@ -114,7 +114,7 @@ struct BSStrGuard {
 }  // namespace
 
 extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /* src: GUESS (medium) */) {
-    const char* src = namePtr->unk00 ? (char*)namePtr->unk00 : str_Empty_19;
+    const char* src = namePtr->buffer ? (char*)namePtr->buffer : str_Empty_19;
     Struct_1415bf9b0* res;
     {
         KeyGuard kg(src);
@@ -167,7 +167,7 @@ extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /*
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_1415bf9b0* rec = (Struct_1415bf9b0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF8, 0, false);  // src: GUESS (medium)
             if (rec) {
-                BSStrGuard tmp(namePtr->unk00 ? (char*)namePtr->unk00 : str_Empty_19);
+                BSStrGuard tmp(namePtr->buffer ? (char*)namePtr->buffer : str_Empty_19);
                 rec->unk10 = 0;
                 rec->unk18 = 0xF;
                 ((char*)rec)[0] = 0;
@@ -246,12 +246,12 @@ extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /*
             where2->val = res;
         }
     }
-    char* buf = (char*)namePtr->unk00;
+    char* buf = (char*)namePtr->buffer;
     if (buf) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(buf, false);
-        namePtr->unk00 = nullptr;
+        namePtr->buffer = nullptr;
     }
     return (NamedObjectRecord*)res;
 }

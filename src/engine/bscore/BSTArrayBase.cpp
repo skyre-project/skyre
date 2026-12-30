@@ -44,7 +44,7 @@ struct Struct_1404086e0_mem {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
     int unk18;                          // 18
-    int unk1C;                          // 1C
+    int capFlags;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404086e0_mem) == 0x20, "Struct_1404086e0_mem layout");
 }
@@ -164,7 +164,7 @@ struct Guard_1404086e0 {
     ~Guard_1404086e0() {
         ((Struct_1404086e0_mem*)self)->unk10 = 0;
         // Capacity 0x80000000 marks the buffer as not owned, so it is not freed again.
-        ((Struct_1404086e0_mem*)self)->unk1C = 0x80000000u;
+        ((Struct_1404086e0_mem*)self)->capFlags = 0x80000000u;
         *(void**)self = hkpCdBodyPairCollector_vftable;
     }
 };
@@ -177,7 +177,7 @@ void BSTArrayBase::Destruct_1404086e0() noexcept {
     hkpAllCdBodyPairTempCollector* mem /* src: GUESS (medium) */ = (hkpAllCdBodyPairTempCollector*)this;
     Guard_1404086e0 guard(mem);
     Struct_1404086e0_mem* fields = (Struct_1404086e0_mem*)mem;
-    int capFlags = fields->unk1C;  // src: GUESS (medium) high bit set means not owned; low 30 bits are the element count
+    int capFlags = fields->capFlags;  // src: GUESS (medium) high bit set means not owned; low 30 bits are the element count
     if (capFlags >= 0) {
         int elementCount = capFlags & 0x3fffffff;  // src: GUESS (medium) count of 32-byte elements
         ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(fields->unk10, elementCount * 0x20);

@@ -39,7 +39,7 @@ namespace {
 struct Struct_140d0b700_p2 {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    long long unk08;                    // 08
+    long long inv;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_140d0b700_p2) == 0x18, "Struct_140d0b700_p2 layout");
@@ -72,24 +72,24 @@ extern "C" void* sub_140d0b700(GASValue* dst /* src: GUESS (medium) */, Struct_1
     *(char*)dst = src->unk00;
     switch (src->unk00) {
     case 2:
-        *(char*)(long long*)&dst->unk08 = *(char*)&src->unk08;
+        *(char*)(long long*)&dst->unk08 = *(char*)&src->inv;
         return dst;
     case 5:
     case 0xb: {
-        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->unk08;
+        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->inv;
         *(long long*)&dst->unk08 = (long long)v;
         int* rc = (int*)&v->unk10;
         *rc = *rc + 1;
         return dst;
     }
     case 3:
-        *(long long*)&dst->unk08 = src->unk08;
+        *(long long*)&dst->unk08 = src->inv;
         return dst;
     case 4:
-        *(int*)(long long*)&dst->unk08 = *(int*)&src->unk08;
+        *(int*)(long long*)&dst->unk08 = *(int*)&src->inv;
         return dst;
     case 6: {
-        Struct_140d0b700_o* o = (Struct_140d0b700_o*)src->unk08;
+        Struct_140d0b700_o* o = (Struct_140d0b700_o*)src->inv;
         if (o == 0) {
             *(long long*)&dst->unk08 = 0;
             return dst;
@@ -98,7 +98,7 @@ extern "C" void* sub_140d0b700(GASValue* dst /* src: GUESS (medium) */, Struct_1
         if (tc == 0x17) {
             *(char*)dst = 8;
             Out out;
-            Struct_140d0b700_inv* inv = (Struct_140d0b700_inv*)src->unk08;
+            Struct_140d0b700_inv* inv = (Struct_140d0b700_inv*)src->inv;
             Struct_140d0b700_inner* inner =
                 (Struct_140d0b700_inner*)((VfFetch)((void**)inv->unk20)[0x60 / 8])(&inv->unk20, &out);
             ((char*)dst)[0x18] = 0;
@@ -126,13 +126,13 @@ extern "C" void* sub_140d0b700(GASValue* dst /* src: GUESS (medium) */, Struct_1
             GRefCountBaseGC_323_ReleaseInternal(out.b);
             return dst;
         }
-        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->unk08;
+        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->inv;
         *(long long*)&dst->unk08 = (long long)v;
         v->unk10 = (v->unk10 + 1) & 0x8fffffff;
         return dst;
     }
     case 7: {
-        int* pi = (int*)src->unk08;
+        int* pi = (int*)src->inv;
         *(int**)(long long*)&dst->unk08 = pi;
         if (pi != 0) {
             *pi = *pi + 1;
@@ -143,7 +143,7 @@ extern "C" void* sub_140d0b700(GASValue* dst /* src: GUESS (medium) */, Struct_1
     case 8:
     case 0xc: {
         ((char*)dst)[0x18] = 0;
-        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->unk08;
+        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->inv;
         *(long long*)&dst->unk08 = (long long)v;
         if (v != 0)
             v->unk10 = (v->unk10 + 1) & 0x8fffffff;
@@ -155,7 +155,7 @@ extern "C" void* sub_140d0b700(GASValue* dst /* src: GUESS (medium) */, Struct_1
         break;
     }
     case 9: {
-        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->unk08;
+        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->inv;
         *(long long*)&dst->unk08 = (long long)v;
         v->unk10 = (v->unk10 + 1) & 0x8fffffff;
         break;

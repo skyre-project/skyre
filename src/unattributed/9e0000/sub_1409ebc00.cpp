@@ -71,7 +71,7 @@ namespace {
 struct Struct_1409ebc00_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    Struct_1409ebc00_node* unk10;       // 10
+    Struct_1409ebc00_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ebc00_node) == 0x18, "Struct_1409ebc00_node layout");
 }
@@ -131,7 +131,7 @@ reload:
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->sentinel);
 
         // bucket is occupied: take a free slot from the free list

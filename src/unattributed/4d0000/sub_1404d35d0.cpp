@@ -87,9 +87,9 @@ static_assert(sizeof(Struct_1404d35d0_pendingArr) == 0x18, "Struct_1404d35d0_pen
 namespace {
 // Struct_1404d35d0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d35d0_ctx {
-    void* unk00;                         // 00
+    void* list;                         // 00  src: GUESS (low)
     void* unk08;                         // 08
-    Struct_1404d35d0_pendingArr* unk10;  // 10
+    Struct_1404d35d0_pendingArr* pendingArr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d35d0_ctx) == 0x18, "Struct_1404d35d0_ctx layout");
 }
@@ -100,7 +100,7 @@ struct Struct_1404d35d0_list {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404d35d0_list) == 0x20, "Struct_1404d35d0_list layout");
@@ -110,7 +110,7 @@ namespace {
 // Struct_1404d35d0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d35d0_slot {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short wordValue;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1404d35d0_slot) == 0x10, "Struct_1404d35d0_slot layout");
@@ -120,11 +120,11 @@ namespace {
 // Struct_1404d35d0_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d35d0_ref {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short slotWord;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    int unk10;  // 10
+    int slotIndex;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* tableOwner;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d35d0_ref) == 0x20, "Struct_1404d35d0_ref layout");
 }
@@ -146,13 +146,13 @@ struct Rec {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medium) */, Struct_1404d35d0_ref* ref /* src: GUESS (medium) */) {
-    BSNavmesh* tableOwner = (BSNavmesh*)ref->unk18;  // src: GUESS (medium)
+    BSNavmesh* tableOwner = (BSNavmesh*)ref->tableOwner;  // src: GUESS (medium)
     char* slotTable = (char*)tableOwner->triangles.data;  // src: GUESS (medium)
-    unsigned slotWord = ref->unk08;
+    unsigned slotWord = ref->slotWord;
     Struct_1404d35d0_entry* entry = (Struct_1404d35d0_entry*)&((clib::BSNavmeshTriangle*)slotTable)[(unsigned long long)slotWord];  // src: GUESS (medium)
     if (!entry)
         return 1;
-    long long slotIdx = ref->unk10;  // src: GUESS (medium)
+    long long slotIdx = ref->slotIndex;  // src: GUESS (medium)
     if ((unsigned)slotIdx > 2)
         return 1;
     if (!(entry->unk0C & (1u << (unsigned)slotIdx)))
@@ -184,7 +184,7 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
                     if (bit & slotEntry->unk0C) {
                         Struct_1404d35d0_candidate* candidate = (Struct_1404d35d0_candidate*)((Struct_1404d35d0_data_el*)resolvedTable->extraEdgeInfo.data)[*wordPtr].unk00;  // src: GUESS (medium)
                         if (candidate) {
-                            if (candidate->unk04 == *(unsigned int*)ref->unk00 && candidate->unk08 == ref->unk08) {
+                            if (candidate->unk04 == *(unsigned int*)ref->unk00 && candidate->unk08 == ref->slotWord) {
                                 found = true;
                                 unsigned word = ownerRec->unk08;  // src: GUESS (medium)
                                 Rec rec;
@@ -192,8 +192,8 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
                                 rec.w = word;
                                 rec.d = idx;
                                 unsigned match = 0xffffffffu;  // src: GUESS (medium)
-                                Struct_1404d35d0_list* list = (Struct_1404d35d0_list*)ctx->unk00;  // src: GUESS (medium)
-                                unsigned count = list->unk18;  // src: GUESS (medium)
+                                Struct_1404d35d0_list* list = (Struct_1404d35d0_list*)ctx->list;  // src: GUESS (medium)
+                                unsigned count = list->count;  // src: GUESS (medium)
                                 unsigned i = 0;  // src: GUESS (medium)
                                 bool append = false;
                                 if (count) {
@@ -229,7 +229,7 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
         }
     } else {
         unsigned short wordValue = ownerRec->unk08;  // src: GUESS (medium)
-        Struct_1404d35d0_pendingArr* pendingArr = ctx->unk10;  // src: GUESS (medium)
+        Struct_1404d35d0_pendingArr* pendingArr = ctx->pendingArr;  // src: GUESS (medium)
         Functor f;
         f.vtbl = vtbl_1417e16e8;
         f.arr = pendingArr;
@@ -237,7 +237,7 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
         if (newIdx != 0xffffffffu) {
             Struct_1404d35d0_slot* slot = &((Struct_1404d35d0_slot*)pendingArr->unk00)[(unsigned long long)newIdx];  // src: GUESS (medium)
             slot->unk00 = owner;
-            slot->unk08 = wordValue;
+            slot->wordValue = wordValue;
         }
     }
     BSNavmesh* resolved2 = resolved;  // src: GUESS (medium)

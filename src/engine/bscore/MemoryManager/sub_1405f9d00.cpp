@@ -24,11 +24,11 @@ namespace {
 struct Struct_1405f9d00_desc {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
+    void* defaultName;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f9d00_desc) == 0x28, "Struct_1405f9d00_desc layout");
 }
@@ -90,7 +90,7 @@ extern "C" void sub_1405f9d00(Struct_1405f9d00_owner* owner /* src: GUESS (low) 
     releaser.p = 0;
     const char* defaultName = str_Empty_19;  // src: GUESS (low)
     const char* name = defaultName;  // src: GUESS (low)
-    if (desc->unk08) name = (char*)desc->unk08;
+    if (desc->name) name = (char*)desc->name;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1405f9d00_req* req = (Struct_1405f9d00_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, 0);  // src: GUESS (medium)
     Struct_1405f9d00_req* obj;  // src: GUESS (medium)
@@ -114,7 +114,7 @@ extern "C" void sub_1405f9d00(Struct_1405f9d00_owner* owner /* src: GUESS (low) 
     char* objData = (char*)&obj->unk10;  // src: GUESS (low)
     obj->unk30 = desc->unk18;
     obj->unk34 = desc->unk1C;
-    if (desc->unk20) defaultName = (char*)desc->unk20;
+    if (desc->defaultName) defaultName = (char*)desc->defaultName;
     BSString_Set_0d710(&obj->unk38, defaultName, 0);
     PairRef pairOut = {0, 0};  // src: GUESS (medium)
     if (obj) {

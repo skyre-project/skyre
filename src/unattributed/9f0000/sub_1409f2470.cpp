@@ -11,7 +11,7 @@ struct Struct_1409f2470_self {
     unsigned char unk18[0x18];          // 18
     void* unk30;                        // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     unsigned unk48;  // 48
     unsigned char _pad_4C[0x4];
@@ -82,7 +82,7 @@ extern "C" void sub_1409f2470(Struct_1409f2470_self* self /* src: GUESS (medium)
             BSTArray_Push_84d80(arr, &entryKey);  // append entry if not already present
     }
     {
-        unsigned count = self->unk40;  // src: GUESS (medium) element count of second list
+        unsigned count = self->count;  // src: GUESS (medium) element count of second list
         unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) index of entry in second list
         unsigned i = 0;  // src: GUESS (high) loop counter
         if (count) {
@@ -93,8 +93,8 @@ extern "C" void sub_1409f2470(Struct_1409f2470_self* self /* src: GUESS (medium)
             if (idx != 0xFFFFFFFFu) {
                 int cnt = 1;  // src: GUESS (medium) number of elements to erase
                 if (count - idx == 1) cnt = count - idx - 1;
-                BSTArrayBase_MoveItems(&self->unk40, self->unk30, idx, count - cnt, cnt, 8);  // erase entry from second list
-                --self->unk40;
+                BSTArrayBase_MoveItems(&self->count, self->unk30, idx, count - cnt, cnt, 8);  // erase entry from second list
+                --self->count;
             }
         }
     }

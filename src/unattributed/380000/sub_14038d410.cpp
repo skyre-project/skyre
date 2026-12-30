@@ -9,7 +9,7 @@ namespace {
 // Struct_14038d410_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038d410_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int guardSeen;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_14038d410_tlsBlock) == 0x2A10, "Struct_14038d410_tlsBlock layout");
@@ -55,7 +55,7 @@ extern "C" void sub_14038d410(void* self /* src: GUESS (low) */, int mode /* src
                     // one-time per-thread initialisation guarded by a shared counter
                     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) - TLS array base
                     Struct_14038d410_tlsBlock* tlsBlock = (Struct_14038d410_tlsBlock*)threadLocals[g_tls_index];  // src: GUESS (medium) - per-thread block
-                    int guardSeen = tlsBlock->unk2A08;  // src: GUESS (low) - last seen guard value
+                    int guardSeen = tlsBlock->guardSeen;  // src: GUESS (low) - last seen guard value
                     if (ImageSpaceEffectTemporalAA_Render_guard > guardSeen) {
                         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {

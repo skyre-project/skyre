@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140cbdac0_a1) == 0x20, "Struct_140cbdac0_a1 layout")
 namespace {
 // Struct_140cbdac0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cbdac0_v6 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long allocation;                    // 00  src: GUESS (low)
+    int size;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140cbdac0_v6) == 0x10, "Struct_140cbdac0_v6 layout");
@@ -42,7 +42,7 @@ extern "C" __int64 sub_140cbdac0(Struct_140cbdac0_a1* self /* src: GUESS (medium
     Struct_140cbdac0_v6* allocationEntry = &unk10->data[(__int64)unk10->count];
     unsigned int result = unk10->count + 1;
     unk10->count = result;
-    allocationEntry->unk00 = allocation;
-    allocationEntry->unk08 = size;
+    allocationEntry->allocation = allocation;
+    allocationEntry->size = size;
     return result;
 }

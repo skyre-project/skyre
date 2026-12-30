@@ -118,7 +118,7 @@ namespace {
 // Struct_141587f90_ParabolicLight_entries: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141587f90_ParabolicLight_entries {
     unsigned char _pad_0[0xDC];
-    unsigned int unkDC;  // DC
+    unsigned int half;  // DC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141587f90_ParabolicLight_entries) == 0xE0, "Struct_141587f90_ParabolicLight_entries layout");
 }
@@ -127,7 +127,7 @@ namespace {
 // Struct_141587f90_ParabolicLight_entriesAfter: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141587f90_ParabolicLight_entriesAfter {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* cullingProcess;  // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x48];
     void* unk130;  // 130
 };
@@ -364,7 +364,7 @@ struct ParabolicLight : BaseLight {
         Struct_141587f90_ParabolicLight_entries* entries = (Struct_141587f90_ParabolicLight_entries*)self->shadowMapDataList.data;  // src: GUESS (medium)
         if (extraMaps) {
             unsigned int half = baseSize >> 1;  // src: GUESS (medium)
-            entries->unkDC = half;
+            entries->half = half;
             ((Struct_141587f90_ParabolicLight_shadowMapDataList_data*)self->shadowMapDataList.data)->unkD8 = baseSize;
             ((Struct_141587f90_ParabolicLight_shadowMapDataList_data*)self->shadowMapDataList.data)->unk1C0 = 0;
             ((Struct_141587f90_ParabolicLight_shadowMapDataList_data*)self->shadowMapDataList.data)->unk1C4 = baseSize;
@@ -380,7 +380,7 @@ struct ParabolicLight : BaseLight {
             ((Struct_ParabolicLight_unk138*)(((Struct_141587f90_ParabolicLight_shadowMapDataList_data*)self->shadowMapDataList.data)->unk138))->unk150 = 0xF;
             ((Struct_141587f90_ParabolicLight_shadowMapDataList_data*)self->shadowMapDataList.data)->unk1D8 = 0;
         } else {
-            entries->unkDC = 0;
+            entries->half = 0;
             ((Struct_141587f90_ParabolicLight_shadowMapDataList_data*)self->shadowMapDataList.data)->unkD8 = baseSize;
         }
 
@@ -429,7 +429,7 @@ struct ParabolicLight : BaseLight {
         ((Struct_ParabolicLight_unkE0*)(((Struct_141587f90_ParabolicLight_shadowMapDataList_data*)self->shadowMapDataList.data)->unkE0))->unk30190 = accumulator;
 
         Struct_141587f90_ParabolicLight_entriesAfter* entriesAfter = (Struct_141587f90_ParabolicLight_entriesAfter*)self->shadowMapDataList.data;  // src: GUESS (medium)
-        *(void**)&self->cullingProcess = entriesAfter->unkE0;
+        *(void**)&self->cullingProcess = entriesAfter->cullingProcess;
         if (extraMaps) {
             NiCamera_SetViewFrustum(entriesAfter->unk130, &fr);
             Struct_141587f90_ParabolicLight_entriesB* entriesB = (Struct_141587f90_ParabolicLight_entriesB*)self->shadowMapDataList.data;  // src: GUESS (medium)

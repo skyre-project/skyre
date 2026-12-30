@@ -51,7 +51,7 @@ struct Struct_1404ddc50_outArr;
 namespace {
 // Struct_1404ddc50_outHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ddc50_outHolder {
-    Struct_1404ddc50_outArr* unk00;  // 00
+    Struct_1404ddc50_outArr* outArr;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ddc50_outHolder) == 0x8, "Struct_1404ddc50_outHolder layout");
 }
@@ -62,7 +62,7 @@ namespace {
 struct Struct_1404ddc50_refList {
     void* navMeshes;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404ddc50_refList) == 0x18, "Struct_1404ddc50_refList layout");
@@ -92,7 +92,7 @@ struct AllocFunctor {
 
 extern "C" void sub_1404ddc50(Struct_1404ddc50_refList* refList /* src: GUESS (medium) */, Struct_1404ddc50_outHolder* outHolder /* src: GUESS (medium) */) {
     LockGuard guard(NavMeshArray_ArrayAccessLock);  // src: GUESS (medium) RAII holder for the global read lock
-    unsigned entryCount = refList->unk10;  // src: GUESS (medium)
+    unsigned entryCount = refList->entryCount;  // src: GUESS (medium)
     if (entryCount) {
         char** it = (char**)refList->navMeshes;  // src: GUESS (medium)
         char** endIt = it + entryCount;  // src: GUESS (medium)
@@ -103,7 +103,7 @@ extern "C" void sub_1404ddc50(Struct_1404ddc50_refList* refList /* src: GUESS (m
                 if (entry)
                     _InterlockedIncrement((volatile long*)&entry->unk30);
                 unsigned long long handle = BSNavmesh_QNavmeshInfo((char*)ref);  // src: GUESS (low)
-                Struct_1404ddc50_outArr_2* outArr = (Struct_1404ddc50_outArr_2*)outHolder->unk00;  // src: GUESS (medium)
+                Struct_1404ddc50_outArr_2* outArr = (Struct_1404ddc50_outArr_2*)outHolder->outArr;  // src: GUESS (medium)
                 AllocFunctor allocator;  // src: GUESS (low)
                 allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocator.arr = (char*)outArr;

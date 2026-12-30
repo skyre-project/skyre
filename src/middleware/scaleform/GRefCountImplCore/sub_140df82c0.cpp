@@ -21,7 +21,7 @@ namespace {
 struct Struct_140df82c0_rb {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* pfontData;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     unsigned long long unk18;  // 18
@@ -55,17 +55,17 @@ extern "C" unsigned int* sub_140df82c0(GFxLoadProcess* self, unsigned int* handl
         unk10->BytesLeft = unk18 - 0x20;
     }
     rb->unk00 = 0x40000;
-    rb->unk08 = 0;
+    rb->pfontData = 0;
     rb->unk10 = 0;
     rb->unk18 = 0;
     GFxMovieDataDef__LoadTaskData* rdi = (GFxMovieDataDef__LoadTaskData*)(void*)self->pLoadData;
     rb->unk00 = *rid;
     if (pfontData)
         RefCountImpl_AddRef(pfontData);
-    void* r12 = rb->unk08;
+    void* r12 = rb->pfontData;
     if (r12)
         RefCountImpl_Release(r12);
-    rb->unk08 = pfontData;
+    rb->pfontData = pfontData;
     rb->unk10 = handleOut[2];
     if (!self->pFontData)
         self->pFontData = rb;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1403ea820_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ea820_cursor {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* probeObj;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1403ea820_cursor) == 0x18, "Struct_1403ea820_cursor layout");
@@ -24,7 +24,7 @@ struct Struct_1403ea820_self {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* records;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403ea820_self) == 0x28, "Struct_1403ea820_self layout");
 }
@@ -37,7 +37,7 @@ extern "C" __declspec(dllimport) int _strlwr_s(char*, size_t);
 extern "C" __declspec(dllimport) int strncmp(const char*, const char*, size_t);
 
 extern "C" int sub_1403ea820(Struct_1403ea820_self* self /* src: GUESS (high) */) {
-    char* records = (char*)self->unk20;  // src: GUESS (medium)
+    char* records = (char*)self->records;  // src: GUESS (medium)
     char* loopEnd = 0;  // src: GUESS (medium)
     Struct_1403ea820_cursor* cursor = 0;  // src: GUESS (medium)
     char* recordLimit = 0;  // src: GUESS (medium)
@@ -62,7 +62,7 @@ extern "C" int sub_1403ea820(Struct_1403ea820_self* self /* src: GUESS (high) */
         loopEnd = records + 0x18ull * self->unk04;
     }
     while ((char*)cursor != loopEnd) {
-        Opaque_1403ea820_probeObj* probeObj = (Opaque_1403ea820_probeObj*)cursor->unk08;  // src: GUESS (medium)
+        Opaque_1403ea820_probeObj* probeObj = (Opaque_1403ea820_probeObj*)cursor->probeObj;  // src: GUESS (medium)
         if (probeObj) {
             outFlag = 0;
             outCount = 0;

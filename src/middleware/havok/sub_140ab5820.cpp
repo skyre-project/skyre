@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140ab5820_a2) == 0x8, "Struct_140ab5820_a2 layout");
 namespace {
 // Struct_140ab5820_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab5820_e {
-    long long unk00;                    // 00
+    long long hashBits;                    // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -68,7 +68,7 @@ extern "C" unsigned long long sub_140ab5820(Struct_140ab5820_a1* self, Struct_14
             break;
         if (*(long long*)(off + self->unk00) == -1) {
             Struct_140ab5820_e* e = (Struct_140ab5820_e*)(self->unk00 + off);
-            e->unk00 = hashBits;
+            e->hashBits = hashBits;
             e->unk08 = object;
             e->unk10 = payload;
             ++self->unk08;

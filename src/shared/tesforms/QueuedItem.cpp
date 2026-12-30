@@ -56,7 +56,7 @@ namespace {
 // Struct_140734400_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140734400_owner {
     unsigned char _pad_0[0x8];
-    Struct_140734400_owner_unk08* unk08;  // 08
+    Struct_140734400_owner_unk08* baseForm;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
     long long unk38;                    // 38
     char unk40;                         // 40
@@ -183,7 +183,7 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
     Struct_140734400_owner* owner /* src: GUESS (low) */ = (Struct_140734400_owner*)this;
     Struct_140734400_form* form;  // src: GUESS (medium)
     unsigned char formType;  // src: GUESS (high)
-    if (!actor || !(form = (Struct_140734400_form*)owner->unk08) || !owner->unk40 || (formType = form->unk1A) > 0x2a ||
+    if (!actor || !(form = (Struct_140734400_form*)owner->baseForm) || !owner->unk40 || (formType = form->unk1A) > 0x2a ||
         !(0x60084000000ull & (1ull << formType)))
         return 0;
     int handleCount = Actor_ClampMovementModeForMount(g_pPlayer, 1);  // src: GUESS (low)
@@ -195,8 +195,8 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
     coll.p = owner->unk38;
     coll.n = handleCount;
     Rec rec;  // src: GUESS (low)
-    ModelLoader_BoundObjectInfo_ctor(&rec, (TESBoundObject*)(owner->unk08), actor);
-    Struct_140734400_baseForm* baseForm = (Struct_140734400_baseForm*)owner->unk08;  // src: GUESS (medium)
+    ModelLoader_BoundObjectInfo_ctor(&rec, (TESBoundObject*)(owner->baseForm), actor);
+    Struct_140734400_baseForm* baseForm = (Struct_140734400_baseForm*)owner->baseForm;  // src: GUESS (medium)
     unsigned char kind = baseForm->unk1A;  // src: GUESS (medium)
     unsigned key29[3], keyLoop[3], keyPair[3], keyWeapon[3];  // src: GUESS (low)
     unsigned* keyArgs;  // src: GUESS (low)
@@ -237,7 +237,7 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
         TESModelDB_TESQueuedHandles_AddRequest((long long)*pairEntry, (TESModel*)(rec.a), keyPair);
     }
     {
-        TESBoundObject* weaponModel = (TESBoundObject*)owner->unk08->unk110;  // src: GUESS (low)
+        TESBoundObject* weaponModel = (TESBoundObject*)owner->baseForm->unk110;  // src: GUESS (low)
         if (weaponModel) {
             Rec recWeapon;  // src: GUESS (low)
             ModelLoader_BoundObjectInfo_ctor(&recWeapon, weaponModel, actor);

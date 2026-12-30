@@ -6,13 +6,13 @@ struct NiQuaternion;
 namespace {
 // Struct_140f5fce0_outRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5fce0_outRecord {
-    float unk00;                        // 00
+    float negmax;                        // 00  src: GUESS (low)
     float unk04;                        // 04
     float unk08;                        // 08
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x8];
-    float unk1C;  // 1C
+    float scaleOut;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f5fce0_outRecord) == 0x20, "Struct_140f5fce0_outRecord layout");
 }
@@ -38,7 +38,7 @@ extern "C" void sub_140f5fce0(float* srcTriple /* src: GUESS (medium) */, Struct
         invScale = kFloat_1_copy10 / scaleIn;
         scaleOut = invScale;
     }
-    outRecord->unk1C = scaleOut;
+    outRecord->scaleOut = scaleOut;
     constScalar = *(float*)g_Sun_Update_float_2;
     _mm_storeu_ps(matrix, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
     _mm_storeu_ps(matrix + 4, _mm_loadu_ps((const float*)(NiMatrix3_IDENTITY + 0x10)));
@@ -50,7 +50,7 @@ extern "C" void sub_140f5fce0(float* srcTriple /* src: GUESS (medium) */, Struct
         NiQuaternion_ToRotation(&outRecord->unk0C, matrix);
     }
     if (*srcTriple == negmax) {
-        outRecord->unk00 = negmax;
+        outRecord->negmax = negmax;
     } else {
         float negY = -srcTriple[1];  // src: GUESS (medium) negated input component
         float negZ = -srcTriple[2];  // src: GUESS (medium) negated input component
@@ -62,6 +62,6 @@ extern "C" void sub_140f5fce0(float* srcTriple /* src: GUESS (medium) */, Struct
         float dotRow0 = ((negY * matrix[1]) + (negX * matrix[0])) + (negZ * matrix[2]);  // src: GUESS (low) row dot product
         outRecord->unk04 = (termXY + (negZ * matrix[5])) * invScale;
         outRecord->unk08 = ((termYZ7 + termX6) + termZ0) * invScale;
-        outRecord->unk00 = dotRow0 * invScale;
+        outRecord->negmax = dotRow0 * invScale;
     }
 }

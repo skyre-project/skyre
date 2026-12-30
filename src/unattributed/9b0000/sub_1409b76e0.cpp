@@ -8,7 +8,7 @@ struct Struct_1409b76e0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b76e0_node) == 0x18, "Struct_1409b76e0_node layout");
 }
@@ -25,10 +25,10 @@ extern "C" unsigned char sub_1409b76e0(clib::BSTScatterTable* map /* src: GUESS 
         // mask = bucket count - 1 (power-of-two table)
         unsigned long long idx = (unsigned long long)(map->capacity - 1) & hash;
         Struct_1409b76e0_node* node = &((Struct_1409b76e0_node*)buckets)[idx];  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             // walk the collision chain until the stored key matches
             while (node->unk00 != *key) {
-                node = (Struct_1409b76e0_node*)node->unk10;
+                node = (Struct_1409b76e0_node*)node->next;
                 if ((char*)node == (char*)map->sentinel)
                     return 0;
             }

@@ -102,9 +102,9 @@ namespace {
 // Struct_140547a50_elem: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140547a50_elem {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float fieldX;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    float unk10;  // 10
+    float fieldY;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     signed char unk18;  // +18
     unsigned char _pad_19[0x7];
@@ -181,7 +181,7 @@ struct Struct_14054baf0_result {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    Struct_14054baf0_result* unk10;     // 10
+    Struct_14054baf0_result* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054baf0_result) == 0x18, "Struct_14054baf0_result layout");
 }
@@ -194,7 +194,7 @@ struct Struct_140550ec0_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    char* unk28;  // 28
+    char* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140550ec0_table) == 0x30, "Struct_140550ec0_table layout");
 }
@@ -215,7 +215,7 @@ struct Struct_140bc3190_arr {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int arrCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc3190_arr) == 0x14, "Struct_140bc3190_arr layout");
 }
@@ -283,7 +283,7 @@ namespace {
 // Struct_140550ec0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140550ec0_bucket {
     void* unk00;                        // 00
-    Struct_140550ec0_bucket* unk08;     // 08
+    Struct_140550ec0_bucket* next;     // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140550ec0_bucket) == 0x10, "Struct_140550ec0_bucket layout");
 }
@@ -291,7 +291,7 @@ static_assert(sizeof(Struct_140550ec0_bucket) == 0x10, "Struct_140550ec0_bucket 
 namespace {
 // Struct_140550ec0_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140550ec0_outObj {
-    Struct_14054bcd0_slot* unk00;       // 00
+    Struct_14054bcd0_slot* keyPtr;       // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -320,7 +320,7 @@ static_assert(sizeof(Struct_14054baf0_owner_unk00) == 0x10, "Struct_14054baf0_ow
 namespace {
 // Struct_14054baf0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054baf0_owner {
-    Struct_14054baf0_owner_unk00* unk00;  // 00
+    Struct_14054baf0_owner_unk00* table;  // 00  src: GUESS (low)
     void* unk08;                          // 08
 };
 static_assert(sizeof(Struct_14054baf0_owner) == 0x10, "Struct_14054baf0_owner layout");
@@ -334,7 +334,7 @@ struct Struct_14054baf0_table {
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054baf0_table) == 0x30, "Struct_14054baf0_table layout");
 }
@@ -367,7 +367,7 @@ struct Struct_140bc1600_child {
     unsigned char _pad_0[0x40];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* list;                        // 48  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
@@ -381,7 +381,7 @@ namespace {
 struct Struct_14054bcd0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054bcd0_node) == 0x18, "Struct_14054bcd0_node layout");
 }
@@ -391,7 +391,7 @@ namespace {
 struct Struct_140bc1230_bucket {
     long long unk00;                    // 00
     Struct_14054bcd0_slot* unk08;       // 08
-    Struct_140bc1230_bucket* unk10;     // 10
+    Struct_140bc1230_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc1230_bucket) == 0x18, "Struct_140bc1230_bucket layout");
 }
@@ -401,9 +401,9 @@ namespace {
 struct Struct_140547a50_dst {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    float unk10;                        // 10
-    float unk14;                        // 14
-    char unk18;                         // 18
+    float fieldX;                        // 10  src: GUESS (low)
+    float fieldY;                        // 14  src: GUESS (low)
+    char flagByte;                         // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140547a50_dst) == 0x20, "Struct_140547a50_dst layout");
@@ -418,7 +418,7 @@ struct Struct_14054bcd0_bucketTable {
     unsigned char _pad_14[0x4];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054bcd0_bucketTable) == 0x30, "Struct_14054bcd0_bucketTable layout");
 }
@@ -897,7 +897,7 @@ namespace {
 // Struct_140bc2df0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc2df0_a3 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bc2df0_a3) == 0x18, "Struct_140bc2df0_a3 layout");
@@ -945,8 +945,8 @@ char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low)
                     u64 ptr0 = pair[0];  // src: GUESS (medium) first resolved pointer
                     if (ptr0) {
                         char flagByte = elem->unk18;  // src: GUESS (medium) trailing byte of entry
-                        float fieldY = elem->unk10;  // src: GUESS (medium) entry float at +0x10
-                        float fieldX = elem->unk08;  // src: GUESS (medium) entry float at +0x8
+                        float fieldY = elem->fieldY;  // src: GUESS (medium) entry float at +0x10
+                        float fieldX = elem->fieldX;  // src: GUESS (medium) entry float at +0x8
                         Functor g;  // src: GUESS (medium) functor for the append reserve call
                         g.vt = vtbl_1417efb40;
                         g.owner = outArr;
@@ -956,9 +956,9 @@ char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low)
                             Struct_140547a50_dst* dst = &((Struct_140547a50_dst*)outArr->unk08)[slot];  // src: GUESS (medium) destination record
                             dst->unk00 = ptr0;
                             dst->unk08 = ptr1;
-                            dst->unk10 = fieldX;
-                            dst->unk14 = fieldY;
-                            dst->unk18 = flagByte;
+                            dst->fieldX = fieldX;
+                            dst->fieldY = fieldY;
+                            dst->flagByte = flagByte;
                         }
                         result = 1;
                     }
@@ -1081,20 +1081,20 @@ int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medi
                     unsigned val[2];  // src: GUESS (medium) one 8-byte record at rsp+0x28
                     val[0] = 0;
                     unsigned long long key = (unsigned long long)&entry->unkC0;  // src: GUESS (medium) lookup key
-                    Struct_14054baf0_table* table = (Struct_14054baf0_table*)owner->unk00;  // src: GUESS (medium) hash table object
+                    Struct_14054baf0_table* table = (Struct_14054baf0_table*)owner->table;  // src: GUESS (medium) hash table object
                     unsigned hashOut;  // src: GUESS (low) hash output of sub_140ce25f0
                     BSCRC32_CRC_8Bytes(&hashOut, key);
-                    unsigned long long buckets = table->unk28;  // src: GUESS (low) bucket array
+                    unsigned long long buckets = table->buckets;  // src: GUESS (low) bucket array
                     if (buckets) {
                         result = &((Struct_14054baf0_result*)buckets)[(hashOut & (unsigned)(table->unk0C - 1))];
-                        for (bool done = result->unk10 == 0; !done;
+                        for (bool done = result->next == 0; !done;
                              done = (unsigned long long)result == table->unk18) {
                             if (result->unk00 == key) {
                                 val[0] = result->unk08;
                                 val[1] = result->unk0C;
                                 goto LABEL_13;
                             }
-                            result = result->unk10;
+                            result = result->next;
                         }
                     }
                     {
@@ -1103,7 +1103,7 @@ int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medi
                     }
                     val[1] = 0xFFFFFFFF;
                     char scratch[16];  // src: GUESS (low) scratch for sub_14054bf10
-                    result = (Struct_14054baf0_result*)BSScatterTable_Insert_4bf10((char*)((Struct_14054baf0_unk00*)owner->unk00)->unk08, &key, val, scratch);
+                    result = (Struct_14054baf0_result*)BSScatterTable_Insert_4bf10((char*)((Struct_14054baf0_unk00*)owner->table)->unk08, &key, val, scratch);
                 }
             }
         LABEL_13:
@@ -1170,38 +1170,38 @@ void BSAnimationGraphManager::RemoveTypedEntries(long long** ctx /* src: GUESS (
                     key = (unsigned long long)slot->unk00 + 0xC0;
                     bucketTable = (Struct_14054bcd0_bucketTable*)**ctx;
                     BSCRC32_CRC_8Bytes(&hashOut, key);
-                    buckets = bucketTable->unk28;
+                    buckets = bucketTable->buckets;
                     if (buckets) {
                         node = &((Struct_14054bcd0_node*)buckets)[(unsigned long long)(hashOut & (bucketTable->unk0C - 1))];
-                        if (node->unk10) {
+                        if (node->next) {
                             prev = 0;
                             while (node->unk00 != key) {
                                 prev = node;
-                                node = (Struct_14054bcd0_node*)node->unk10;
+                                node = (Struct_14054bcd0_node*)node->next;
                                 if ((unsigned long long)node == bucketTable->unk18)
                                     goto LABEL_22;
                             }
                             index = ((Struct_14054bcd0_unk10_el*)node)->unk0C;
-                            next = (Struct_14054bcd0_node*)node->unk10;
+                            next = (Struct_14054bcd0_node*)node->next;
                             tail = bucketTable->unk18;
                             if ((unsigned long long)next == tail) {
                                 if (prev)
-                                    prev->unk10 = tail;
-                                node->unk10 = 0;
+                                    prev->next = tail;
+                                node->next = 0;
                             } else {
-                                node->unk10 = 0;
+                                node->next = 0;
                                 if (next) {
                                     node->unk00 = next->unk00;
                                     node->unk08 = next->unk08;
-                                    node->unk10 = next->unk10;
+                                    node->next = next->next;
                                 } else {
                                     node->unk00 = 0;
                                     node->unk08 = 0;
-                                    node->unk10 = 0;
+                                    node->next = 0;
                                     *_errno() = 0x16;
                                     _invalid_parameter_noinfo();
                                 }
-                                next->unk10 = 0;
+                                next->next = 0;
                             }
                             ++bucketTable->unk10;
                             if (index != 0xFFFFFFFF) {
@@ -1276,17 +1276,17 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
                     if (!node)
                         table = 0;
                     if (table) {
-                        Struct_14054bcd0_slot* keyPtr = outObj->unk00;  // src: GUESS (medium)
+                        Struct_14054bcd0_slot* keyPtr = outObj->keyPtr;  // src: GUESS (medium)
                         Opaque_140550ec0_hashed* hashed = (Opaque_140550ec0_hashed*)((void* (*)(void*))InputEvent_QUserEvent_7eed0)(node);  // src: GUESS (medium)
                         BSFixedString_ctor_b1040(&tmpList, (void* const*)hashed);
                         BSCRC32_CRC_8Bytes(&crcHash, (unsigned long long)keyPtr->unk00);
-                        char* buckets = table->unk28;  // src: GUESS (medium)
+                        char* buckets = table->buckets;  // src: GUESS (medium)
                         char found = 0;  // src: GUESS (medium)
                         if (buckets) {
                             Struct_140550ec0_bucket* bucket = ARRAY_ELEMENT(Struct_140550ec0_bucket, buckets, (unsigned long long)((table->unk0C - 1) & crcHash));  // src: GUESS (medium)
-                            if (bucket->unk08) {
+                            if (bucket->next) {
                                 while (bucket->unk00 != keyPtr->unk00) {
-                                    bucket = bucket->unk08;
+                                    bucket = bucket->next;
                                     if ((void**)bucket == (void**)table->unk18)
                                         goto L16;
                                 }
@@ -1757,9 +1757,9 @@ unsigned char BSAnimationGraphManager::Load(AnimationStreamLoadGame* visitor /* 
                 BSCRC32_CRC_8Bytes((unsigned*)&hash, handle.v);
                 if (BSAnimationGraphManager_Load_static_qword_3) {
                     Struct_140bc1230_bucket* bucket = &((Struct_140bc1230_bucket*)BSAnimationGraphManager_Load_static_qword_3)[(hash & (unsigned)(BSAnimationGraphManager_Load_static_qword - 1))];  // src: GUESS (low)
-                    if (bucket->unk10) {
+                    if (bucket->next) {
                         while (bucket->unk00 != handle.v) {
-                            bucket = bucket->unk10;
+                            bucket = bucket->next;
                             if ((long long*)bucket == (long long*)BSAnimationGraphManager_Load_static_qword_2)
                                 goto L21;
                         }
@@ -1819,9 +1819,9 @@ unsigned char BSAnimationGraphManager::SendEventToSubManagers(unsigned long long
                 Guard_140bc1600 childLock;  // src: GUESS (medium) (scope guard for child lock)
                 BSAutoLock_BSSpinLock_ctor((void**)&childLock.p, (void*)((volatile unsigned long*)&child->unkA0));
                 for (unsigned int i = 0; i < child->unk50; ++i) {  // src: GUESS (high) (child entry index)
-                    unsigned long long** list = (unsigned long long**)&child->unk48;  // src: GUESS (low) (inline or heap child array)
+                    unsigned long long** list = (unsigned long long**)&child->list;  // src: GUESS (low) (inline or heap child array)
                     if (child->unk40 >= 0)
-                        list = (unsigned long long**)child->unk48;
+                        list = (unsigned long long**)child->list;
                     if (BShkbAnimationGraph_NotifyAnimationGraph((BShkbAnimationGraph*)list[i], visitCtx))
                         ++matchCount;
                 }
@@ -2030,7 +2030,7 @@ void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS 
             if (srcItem) {
                 Struct_140bc3190_arr* arr = (Struct_140bc3190_arr*)&this->boundChannels;  // src: GUESS (medium)
                 unsigned int matchIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-                unsigned int arrCount = arr->unk10;  // src: GUESS (medium)
+                unsigned int arrCount = arr->arrCount;  // src: GUESS (medium)
                 unsigned int scanIdx = 0;  // src: GUESS (medium)
                 if (arrCount != 0) {
                     size_t byteOff = 0;  // src: GUESS (medium)
@@ -2066,7 +2066,7 @@ void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS 
                             BSTArray_ReleaseRange((char*)&this->bumpedChannels, mapIdx, 1);
                             {
                                 HeapAllocFunctor func1(((char*)arr));
-                                unsigned int newIdx1 = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &func1, arr->unk08, 8);  // src: GUESS (medium)
+                                unsigned int newIdx1 = BSTArrayBase_AddUninitialized((unsigned*)&arr->arrCount, &func1, arr->unk08, 8);  // src: GUESS (medium)
                                 if (newIdx1 != 0xFFFFFFFF) {
                                     *(RefItem**)(*(char**)arr + (size_t)newIdx1 * 8) = moved;
                                     if (moved)
@@ -2202,7 +2202,7 @@ unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned lo
         BSTArray_Remove_c40b0(subMgrSlot, matchIdx, 1);
         if ((matchFlags & 1) != 0) {
             ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&innerGuard, (volatile unsigned long*)&((BSAnimationGraphManager*)(*managerRef))->updateLock.owningThread);
-            entryCount = source->unk10;
+            entryCount = source->entryCount;
             scrapBuf[0] = 0;
             scrapBuf[1] = 0;
             v23 = 0;

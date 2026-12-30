@@ -24,7 +24,7 @@ namespace {
 struct Struct_14127be20_a2 {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14127be20_a2) == 0x18, "Struct_14127be20_a2 layout");
@@ -223,7 +223,7 @@ extern "C" uint64_t sub_14127be20(void* a1, Struct_14127be20_a2* searchInput /* 
     uint64_t res = 0xFFFFFFFFFFFFFFFFULL;
 
     char* g = g_pBSPlatform_BSBethesdaPlatform;
-    if (g && g[0xA] != 0 && searchInput->unk10 > 0) {
+    if (g && g[0xA] != 0 && searchInput->count > 0) {
         ReqData req;
 
         uint64_t text = sub_1412b4b20();
@@ -249,13 +249,13 @@ extern "C" uint64_t sub_14127be20(void* a1, Struct_14127be20_a2* searchInput /* 
         req.f20 = 1;
         if (!req.f28) req.f28 = 1;
 
-        uint32_t count = searchInput->unk10;
+        uint32_t count = searchInput->count;
         req.f30 = count;
         if (!req.f38) req.f38 = 1;
 
         Struct_14127be20_cur* cur = (Struct_14127be20_cur*)(count ? searchInput->unk00 : nullptr);
         while (true) {
-            uint32_t c = searchInput->unk10;
+            uint32_t c = searchInput->count;
             char* end = c ? (searchInput->unk00 + 0x28ULL * c) : nullptr;
             if ((char*)cur == end)
                 break;

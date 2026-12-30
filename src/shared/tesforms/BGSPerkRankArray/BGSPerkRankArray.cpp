@@ -81,7 +81,7 @@ namespace {
 struct Struct_1401db120_src {
     unsigned char _pad_0[0x8];
     long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401db120_src) == 0x18, "Struct_1401db120_src layout");
@@ -148,7 +148,7 @@ BGSPerkRankArray* BGSPerkRankArray::CopyComponent_1401db120(BaseFormComponent* r
     Struct_1401db120_src* src = (Struct_1401db120_src*)castResult;  // src: GUESS (medium) source record array
     if (src) {
         if (src->unk08) {
-            unsigned int count = src->unk10;  // src: GUESS (medium) record count
+            unsigned int count = src->count;  // src: GUESS (medium) record count
             if (count) {
                 this->AllocatePerkRankArray(count);
                 size_t remaining = count;  // src: GUESS (medium) loop counter

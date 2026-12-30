@@ -23,7 +23,7 @@ struct Struct_1410aaf10_child {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1410aaf10_child) == 0x128, "Struct_1410aaf10_child layout");
@@ -39,7 +39,7 @@ extern "C" unsigned int sub_1410aaf10(void* node /* src: GUESS (medium) */, Stru
     if (status != 2) {
         Struct_1410aaf10_child* child = (Struct_1410aaf10_child*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (medium)
         if (child) {
-            unsigned int childCount = child->unk122;  // src: GUESS (medium)
+            unsigned int childCount = child->childCount;  // src: GUESS (medium)
             if (childCount) {
                 unsigned int childStatus;  // src: GUESS (medium)
                 size_t childOffset = 0;  // src: GUESS (medium)

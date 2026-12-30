@@ -28,8 +28,8 @@ struct Opaque_140189ea0_e;
 namespace {
 // Struct_14017b0d0_arrHdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14017b0d0_arrHdr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* elems;                        // 00  src: GUESS (low)
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -112,8 +112,8 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D::DeletingDtor_14017b0d0(unsigned co
         *(unsigned int*)&this->nextStorage = 0;
         if (!count) {
             // Count 0: release every held element reference before resetting.
-            elems = (volatile long**)arrHdr->unk00;
-            if (arrHdr->unk00) {
+            elems = (volatile long**)arrHdr->elems;
+            if (arrHdr->elems) {
                 totalCount = arrHdr->unk10;
                 if (totalCount) {
                     remaining = totalCount;
@@ -131,7 +131,7 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D::DeletingDtor_14017b0d0(unsigned co
         oldCount = arrHdr->unk10;
         if (count == oldCount)
             goto L18;
-        capacity = arrHdr->unk08;
+        capacity = arrHdr->capacity;
         if (count <= capacity) {
             if (count < oldCount) {
                 ReleaseRefCountedRange_7e7e0((char*)arrHdr, count, oldCount - count);

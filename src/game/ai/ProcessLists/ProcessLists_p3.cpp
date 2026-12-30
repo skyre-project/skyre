@@ -50,7 +50,7 @@ namespace {
 struct Struct_14077a790_keyArray {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14077a790_keyArray) == 0x18, "Struct_14077a790_keyArray layout");
@@ -101,7 +101,7 @@ void ProcessLists::AddReferenceUnique(unsigned* key /* src: GUESS (medium) */, i
     if (g.p) {
         Struct_14077a790_keyArray* keyArray = (Struct_14077a790_keyArray*)((char**)(&this->allProcesses[0]))[(long long)idx];  // src: GUESS (medium)
         int foundIdx = -1;  // src: GUESS (medium)
-        unsigned count = keyArray->unk10;  // src: GUESS (medium)
+        unsigned count = keyArray->count;  // src: GUESS (medium)
         if (count != 0) {
             do {
                 // key already present in the array: nothing to append
@@ -110,7 +110,7 @@ void ProcessLists::AddReferenceUnique(unsigned* key /* src: GUESS (medium) */, i
                 if (((unsigned*)keyArray->unk00)[i] != *key) foundIdx = -1;
                 unsigned ni = (unsigned)i + 1;  // src: GUESS (low)
                 i = ni;
-            } while ((unsigned)i < keyArray->unk10);
+            } while ((unsigned)i < keyArray->count);
             if (foundIdx != -1) return;
         }
         BSTArray_uint_Push(keyArray, key);

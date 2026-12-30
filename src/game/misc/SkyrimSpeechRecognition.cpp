@@ -27,7 +27,7 @@ namespace {
 // Struct_140a66b80_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a66b80_ctx {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* foundForm;                        // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
 };
 static_assert(sizeof(Struct_140a66b80_ctx) == 0x28, "Struct_140a66b80_ctx layout");
@@ -194,7 +194,7 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_even
 
                         bool ok = false;  // src: GUESS (medium)
                         if (foundForm && (((Struct_140a66b80_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x840) == 0x840 && *(uint8_t*)&g_pMenuControls->beastForm == 0 && (*((uint8_t*)foundForm->variations[0].word + 0x12) & 1) != 0 && Actor_GetCurrentVoiceState(g_pPlayer) == 0) {
-                            ctx->unk18 = foundForm;
+                            ctx->foundForm = foundForm;
                             int level = -1;  // src: GUESS (medium)
                             if (power == 1)
                                 level = 0;
@@ -204,15 +204,15 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_even
                                 level = 2;
 
                             if (level > TESShout_GetHighestUnlockedVariation(foundForm))
-                                level = TESShout_GetHighestUnlockedVariation(ctx->unk18);
+                                level = TESShout_GetHighestUnlockedVariation(ctx->foundForm);
 
                             unsigned long long cachedVal = Actor_GetEquippedShout(g_pPlayer);  // src: GUESS (medium)
                             ctx->unk20 = cachedVal;
                             if (!cachedVal)
                                 ctx->unk20 = Actor_GetEquippedPower(g_pPlayer);
 
-                            ActorEquipManager_EquipShout(ActorEquipManager_pInstance, g_pPlayer, ctx->unk18);
-                            Actor_Shout(g_pPlayer, (char*)ctx->unk18, level, nullptr);
+                            ActorEquipManager_EquipShout(ActorEquipManager_pInstance, g_pPlayer, ctx->foundForm);
+                            Actor_Shout(g_pPlayer, (char*)ctx->foundForm, level, nullptr);
                             ok = true;
                         }
                         Menu_SendUserEvent(entry, ok ? 1 : 0);

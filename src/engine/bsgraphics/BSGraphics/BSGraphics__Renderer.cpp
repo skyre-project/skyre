@@ -336,7 +336,7 @@ struct Struct_1410097f0_entry {
     unsigned char _pad_0[0x58];
     unsigned long long unk58;  // 58
     unsigned char _pad_60[0x10];
-    void* unk70;  // 70
+    void* swapChain;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410097f0_entry) == 0x78, "Struct_1410097f0_entry layout");
 }
@@ -464,12 +464,12 @@ namespace {
 struct Struct_14100c2f0_record {
     unsigned long long unk00;           // 00
     unsigned char unk08[0x8];           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long rowBits;           // 10  src: GUESS (low)
     int unk18;                          // 18
     int unk1C;                          // 1C
     int unk20;                          // 20
     unsigned char _pad_24[0xC];
-    unsigned long long unk30;  // 30
+    unsigned long long buffer;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100c2f0_record) == 0x38, "Struct_14100c2f0_record layout");
 }
@@ -513,7 +513,7 @@ namespace {
 struct Struct_14100d270_node {
     long long unk00;                    // 00
     unsigned char unk08[0x8];           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long count;           // 10  src: GUESS (low)
     int unk18;                          // 18
     int unk1C;                          // 1C
     int unk20;                          // 20
@@ -631,7 +631,7 @@ namespace {
 // Struct_14100e680_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100e680_req {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* provider;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100e680_req) == 0x18, "Struct_14100e680_req layout");
 }
@@ -640,7 +640,7 @@ namespace {
 // Struct_14100f290_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100f290_holder {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* srv;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100f290_holder) == 0x18, "Struct_14100f290_holder layout");
 }
@@ -650,7 +650,7 @@ namespace {
 // Struct_14100f310_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100f310_owner {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* subObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100f310_owner) == 0x18, "Struct_14100f310_owner layout");
 }
@@ -770,19 +770,19 @@ struct Struct_1410102d0_record {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
     void* unk10;                        // 10
-    int unk18;                          // 18
+    int sizeA;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
     unsigned long long unk28;           // 28
     void* unk30;                        // 30
-    int unk38;                          // 38
+    int sizeB;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0xC];
     unsigned long long unk48;           // 48
     void* unk50;                        // 50
-    int unk58;                          // 58
+    int sizeC;                          // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
     unsigned char unk60[0x8];           // 60
     unsigned char unk68[0x4];           // 68
-    unsigned int unk6C;                 // 6C
+    unsigned int dataSize;                 // 6C  src: GUESS (low)
     unsigned char unk70[0x20];          // 70
     unsigned char unk90[0x1];           // 90 only its address is used: extent unknown
 };
@@ -817,7 +817,7 @@ struct Struct_141010ae0_table {
     unsigned char _pad_30[0x8];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    void* unk48;  // 48
+    void* buckets;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141010ae0_table) == 0x50, "Struct_141010ae0_table layout");
 }
@@ -826,7 +826,7 @@ namespace {
 struct Struct_141010ae0_entry {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010ae0_entry) == 0x18, "Struct_141010ae0_entry layout");
 }
@@ -1274,7 +1274,7 @@ void BSGraphics__Renderer::ResetWindow(unsigned int index /* src: GUESS (medium)
     SKD_FN(1410097f0);
     RendererContext* self /* src: GUESS (medium) */ = (RendererContext*)this;
     Struct_1410097f0_entry* entry = (Struct_1410097f0_entry*)((Struct_1410097f0_self_el*)self)[index].unk00;  // src: GUESS (medium) per-slot record, stride 0x50
-    if (!entry->unk70)
+    if (!entry->swapChain)
         return;
 
     RECT Rect;  // src: GUESS (medium) client rect from GetClientRect
@@ -1290,7 +1290,7 @@ void BSGraphics__Renderer::ResetWindow(unsigned int index /* src: GUESS (medium)
     mode.scaling = globals->unk14;
     mode.scanlineOrdering = globals->unk18;
 
-    void* swapChain = entry->unk70;  // src: GUESS (medium) swap chain object
+    void* swapChain = entry->swapChain;  // src: GUESS (medium) swap chain object
     int currentDesc[18];  // src: GUESS (low) output buffer; [0]=width, [1]=height
     ((void (*)(void*, int*))(*(IDXGISwapChain_vtbl**)swapChain)->GetDesc)(swapChain, currentDesc);
     if (mode.width != currentDesc[0] || mode.height != currentDesc[1])
@@ -1301,12 +1301,12 @@ void BSGraphics__Renderer::ResetWindow(unsigned int index /* src: GUESS (medium)
     ((void (*)(void*, int*, void*))(*(IDXGISwapChain_vtbl**)selfSwapChain)->GetFullscreenState)(selfSwapChain, &fullscreenState, nullptr);
     HWND foregroundWnd = GetForegroundWindow();  // src: GUESS (medium) compared against window handle
     if (self->wantsFullScreen && !fullscreenState && foregroundWnd == (HWND)self->windowHandle) {
-        void* sc = entry->unk70;  // src: GUESS (medium) swap chain object
+        void* sc = entry->swapChain;  // src: GUESS (medium) swap chain object
         ((void (*)(void*, int, void*))(*(IDXGISwapChain_vtbl**)sc)->SetFullscreenState)(sc, 1, nullptr);
         needResize = true;
     }
     if (needResize) {
-        void* sc = entry->unk70;  // src: GUESS (medium) swap chain object
+        void* sc = entry->swapChain;  // src: GUESS (medium) swap chain object
         ((void (*)(void*, ModeDesc*))(*(IDXGISwapChain_vtbl**)sc)->ResizeTarget)(sc, &mode);
     }
     // Show the window unless it is minimized.
@@ -1482,7 +1482,7 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14100c2f0_record* record = (Struct_14100c2f0_record*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
-    record->unk10 = rowBits;
+    record->rowBits = rowBits;
     record->unk20 = 1;
     record->unk18 = -1;
     record->unk1C = scale * (int)((rowBits >> 2) & 0x3C);
@@ -1492,7 +1492,7 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_14100c2f0_buf* buf = (Opaque_14100c2f0_buf*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bufBytes, 0, false);  // src: GUESS (medium)
-    record->unk30 = (unsigned long long)buf;
+    record->buffer = (unsigned long long)buf;
     crt_memcpy_s_0c240(buf, 2ULL * count, srcData, 2ULL * count);
     if (flag) {
         Desc_14100c2f0 desc1;  // src: GUESS (medium)
@@ -1567,7 +1567,7 @@ void* BSGraphics__Renderer::CreateDynamicLineShape(s64 srcA /* src: GUESS (low) 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14100d270_node* node = (Struct_14100d270_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Struct_14100d270_node), 0, false);
-    node->unk10 = count;
+    node->count = count;
     node->unk20 = 1;
     node->unk18 = -1;
     node->unk1C = scale * (int)((count >> 2) & 0x3C);
@@ -1779,7 +1779,7 @@ void* BSGraphics__Renderer::CreateTextureFromFile(const char* path /* src: GUESS
 long long BSGraphics__Renderer::SaveTextureToFile(void* req__p, void* data /* src: GUESS (low) */, unsigned int size /* src: GUESS (low) */) {
     SKD_FN(14100e680);
     Struct_14100e680_req* req /* src: GUESS (low) */ = (Struct_14100e680_req*)req__p;
-    char* provider = (char*)req->unk10;  // src: GUESS (low)
+    char* provider = (char*)req->provider;  // src: GUESS (low)
     void* obj;  // src: GUESS (medium)
     (*(void (**)(void*, void**))(*(char**)provider + 0x38))(provider, &obj);
     BSGraphics_SaveD3D11TextureToFile(obj, (const char*)data, size);
@@ -1793,7 +1793,7 @@ __int64 BSGraphics__Renderer::GetTextureDimensions(void* holder__p, int* outWidt
     __int64 result;  // src: GUESS (low) return value of the release call; left uninitialised on the null-SRV path
     void* texture;  // src: GUESS (high) ID3D11Resource from SRV GetResource; D3D11_TEXTURE2D_DESC (0x2c): ID3D11Texture2D::GetDesc (vfunc +0x50) fills all of it (retail rsp+0x20..0x50)
     int desc[11];  // src: GUESS (high) D3D11_TEXTURE2D_DESC (0x2c): ID3D11Texture2D::GetDesc (vfunc +0x50) fills all of it (retail rsp+0x20..0x50)
-    void* srv = holder->unk10;  // src: GUESS (high) shader resource view stored at +0x10
+    void* srv = holder->srv;  // src: GUESS (high) shader resource view stored at +0x10
     if (srv) {
         // vfunc +0x38 on the SRV: GetResource
         (*(void (**)(void*, void**))(*(char**)srv + 0x38))(srv, &texture);
@@ -1814,7 +1814,7 @@ __int64 BSGraphics__Renderer::GetTextureDimensions(void* holder__p, int* outWidt
 unsigned int BSGraphics__Renderer::GetTextureFormat(void* owner__p) {
     SKD_FN(14100f310);
     Struct_14100f310_owner* owner /* src: GUESS (low) */ = (Struct_14100f310_owner*)owner__p;
-    char* subObject = owner->unk10;  // src: GUESS (low)
+    char* subObject = owner->subObject;  // src: GUESS (low)
     if (!subObject)
         return 0;
 
@@ -2015,7 +2015,7 @@ void* BSGraphics__Renderer::CreateComputeShaderFromStream(BSIStream* stream /* s
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Record is allocated with a 0x90-byte header followed by dataSize payload bytes.
     Struct_1410102d0_record* record = (Struct_1410102d0_record*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, dataSize + 0x90ULL, 0, 0);  // src: GUESS (medium)
-    record->unk6C = dataSize;
+    record->dataSize = dataSize;
     BSIOStreamTraits_Read(reader, &record->unk68, 4);  // src: GUESS (low)
     BSIOStreamTraits_Read(reader, &record->unk70, 0x20);  // src: GUESS (low)
     unsigned char flags[4];  // src: GUESS (low)
@@ -2029,7 +2029,7 @@ void* BSGraphics__Renderer::CreateComputeShaderFromStream(BSIStream* stream /* s
         sizeA = 0;
         record->unk10 = BSGraphics_Renderer_CreateComputeShaderFromStream_SCRATCH;
     }
-    record->unk18 = sizeA;
+    record->sizeA = sizeA;
     int sizeB;  // src: GUESS (low)
     if (flags[1]) {
         sizeB = 0x10 * flags[1];
@@ -2038,14 +2038,14 @@ void* BSGraphics__Renderer::CreateComputeShaderFromStream(BSIStream* stream /* s
         sizeB = 0;
         record->unk30 = BSGraphics_Renderer_CreateComputeShaderFromStream_SCRATCH;
     }
-    record->unk38 = sizeB;
+    record->sizeB = sizeB;
     if (flags[2]) {
         sizeC = 0x10 * flags[2];
     } else {
         record->unk48 = 0;
         record->unk50 = BSGraphics_Renderer_CreateComputeShaderFromStream_SCRATCH;
     }
-    record->unk58 = sizeC;
+    record->sizeC = sizeC;
     // Device vtbl+0x90 takes the payload bytes; device type is not in the shown headers.
     ((void (*)(void*, void*, unsigned, int, void*))(*(ID3D11Device_vtbl**)(*(void**)&BSGraphics_pDevice))->CreateComputeShader)(
         (*(void**)&BSGraphics_pDevice), &record->unk90, dataSize, 0, &record->unk60);
@@ -2077,14 +2077,14 @@ void* BSGraphics__Renderer::CleanupCommandBuffer(unsigned long long* key /* src:
     unsigned long long tableIndex = 10ULL * (unsigned)g_BSGraphics_SubmitAndAdvanceRingSlot_index;  // src: GUESS (medium)
     Struct_141010ae0_table* table = (Struct_141010ae0_table*)(g_RegisterStaticObjectArrayInit_data + tableIndex * 8);  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
-    char* buckets = (char*)table->unk48;  // src: GUESS (high)
+    char* buckets = (char*)table->buckets;  // src: GUESS (high)
     if (!buckets) return 0;
     unsigned mask = table->unk2C - 1;  // src: GUESS (high)
     Struct_141010ae0_entry* entry = (Struct_141010ae0_entry*)(buckets + 0x18ULL * (hash & mask));  // src: GUESS (medium)
-    if (!entry->unk10) return 0;
+    if (!entry->next) return 0;
     // walk the collision chain until the key matches or the chain end is reached
     while (entry->unk00 != *key) {
-        entry = (Struct_141010ae0_entry*)entry->unk10;
+        entry = (Struct_141010ae0_entry*)entry->next;
         if ((char*)entry == (char*)table->unk38) return entry;
     }
     Struct_141010ae0_node* node = (Struct_141010ae0_node*)entry->unk08;  // src: GUESS (medium)

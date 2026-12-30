@@ -25,7 +25,7 @@ namespace {
 // Struct_140dd4b80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd4b80_a1 {
     unsigned char _pad_0[0x18];
-    Struct_140dd4b80_a1_unk18* unk18;  // 18
+    Struct_140dd4b80_a1_unk18* state;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd4b80_a1) == 0x20, "Struct_140dd4b80_a1 layout");
 }
@@ -38,7 +38,7 @@ extern "C" __m128 xmmword_141A2B270;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd4b80(Struct_140dd4b80_a1* a1, __m128* outPosition /* src: GUESS (medium) */, __m128* outBounds /* src: GUESS (medium) */, int indexOffset /* src: GUESS (medium) */) {
-    Struct_140dd4b80_state* state = (Struct_140dd4b80_state*)a1->unk18;
+    Struct_140dd4b80_state* state = (Struct_140dd4b80_state*)a1->state;
     long long offset = indexOffset;
     char* tf = state->unk08;
     if (tf) {
@@ -50,7 +50,7 @@ extern "C" void sub_140dd4b80(Struct_140dd4b80_a1* a1, __m128* outPosition /* sr
         GFxMatrix2D_SetIdentity(mat);
         GFxCharacter_GetWorldMatrix_35960(tf, (unsigned*)mat);
 
-        char* tf1 = a1->unk18->unk08;
+        char* tf1 = a1->state->unk08;
         (*(void (**)(char*, __m128*, unsigned long long*))(*(char**)tf1 + 0x68))(tf1, &transformed, mat);
 
         __m128 scale = xmmword_141A2B270;
@@ -58,17 +58,17 @@ extern "C" void sub_140dd4b80(Struct_140dd4b80_a1* a1, __m128* outPosition /* sr
             *outPosition = _mm_div_ps(transformed, scale);
         }
 
-        char* tf2 = a1->unk18->unk08;
+        char* tf2 = a1->state->unk08;
         long long pos = (*(long long (**)(char*))(*(char**)tf2 + 0x360))(tf2);
 
-        char* tf3 = a1->unk18->unk08;
+        char* tf3 = a1->state->unk08;
         if (pos == -1) {
             pos = (*(long long (**)(char*))(*(char**)tf3 + 0x2F8))(tf3);
         } else {
             pos += (*(long long (**)(char*))(*(char**)tf3 + 0x368))(tf3);
         }
 
-        char* tf4 = a1->unk18->unk08;
+        char* tf4 = a1->state->unk08;
         long long idx = 0;
         if (pos + offset >= 0) {
             idx = pos + offset;

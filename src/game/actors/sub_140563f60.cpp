@@ -29,9 +29,9 @@ namespace {
 // Struct_140563f60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140563f60_self {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* entries;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
     void* unk98;  // 98
 };
@@ -49,10 +49,10 @@ struct SlotGuard {
 
 extern "C" void sub_140563f60(Struct_140563f60_self* self, Opaque_140563f60_obj* obj /* src: GUESS (medium) key being matched */) {
     SlotGuard g = {(char*)self};  // src: GUESS (medium) scope guard for the slot
-    unsigned int count = self->unk90;  // src: GUESS (medium) element count at +0x90
+    unsigned int count = self->count;  // src: GUESS (medium) element count at +0x90
     unsigned int index = 0;  // src: GUESS (high) loop index
     if (count) {
-        char** entries = (char**)self->unk80;  // src: GUESS (medium) element array at +0x80
+        char** entries = (char**)self->entries;  // src: GUESS (medium) element array at +0x80
         Struct_140563f60_entry* entry;  // src: GUESS (medium) matching element slot
         do {
             entry = (Struct_140563f60_entry*)&entries[index];
@@ -73,16 +73,16 @@ extern "C" void sub_140563f60(Struct_140563f60_self* self, Opaque_140563f60_obj*
                     if (_InterlockedExchangeAdd((long*)&refCounted->_refCount, -1) == 1)
                         refCounted->DeleteThis();
                 }
-                self->unk90 = 0;
+                self->count = 0;
             }
         } else {
             NiRefObject* released = (NiRefObject*)entry->unk00;  // src: GUESS (medium) element being removed
             // release the removed element's reference before compacting
             if (released && _InterlockedExchangeAdd((long*)&released->_refCount, -1) == 1)
                 released->DeleteThis();
-            BSTArrayBase_MoveItems(&self->unk90, self->unk80, index, index + 1,
-                                   (int)self->unk90 - index - 1, 8);
-            --*(int*)&self->unk90;
+            BSTArrayBase_MoveItems(&self->count, self->entries, index, index + 1,
+                                   (int)self->count - index - 1, 8);
+            --*(int*)&self->count;
         }
     }
 }

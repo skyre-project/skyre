@@ -12,7 +12,7 @@ struct Struct_1412b81a0_a1 {
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1412b81a0_a1) == 0x30, "Struct_1412b81a0_a1 layout");
@@ -77,8 +77,8 @@ extern "C" uint32_t sub_1412b81a0(Struct_1412b81a0_a1* source /* src: GUESS (med
         return 0x2F;
     }
 
-    if (source->unk28 > 0) {
-        uint32_t count = source->unk28;
+    if (source->count > 0) {
+        uint32_t count = source->count;
         if (count != 0) {
             SrcItem* cur = (SrcItem*)source->unk18;
             SrcItem* end = cur + count;

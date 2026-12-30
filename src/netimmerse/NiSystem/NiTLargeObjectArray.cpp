@@ -134,8 +134,8 @@ static_assert(sizeof(Struct_141084eb0_nonEmpty_e) == 0xC, "Struct_141084eb0_nonE
 namespace {
 // Struct_141084eb0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141084eb0_slot {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long ref;                    // 00  src: GUESS (low)
+    unsigned int dword;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141084eb0_slot) == 0x10, "Struct_141084eb0_slot layout");
@@ -169,7 +169,7 @@ static_assert(sizeof(Struct_141084fb0_entry) == 0xC, "Struct_141084fb0_entry lay
 namespace {
 // Struct_141084fb0_dstEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141084fb0_dstEntry {
-    void* unk00;                        // 00
+    void* ref;                        // 00  src: GUESS (medium)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -324,15 +324,15 @@ unsigned int NiTLargeObjectArray::SetAt(unsigned int index /* src: GUESS (medium
         }
     }
     __int64 newRef = (long long)src->data;  // src: GUESS (medium)
-    if (slot->unk00 != newRef) {
+    if (slot->ref != newRef) {
         Rel_141084eb0 oldRef;  // src: GUESS (medium)
-        oldRef.p = (volatile long*)slot->unk00;
+        oldRef.p = (volatile long*)slot->ref;
         if (newRef)
             _InterlockedIncrement((volatile long*)&((Struct_141084eb0_newRef*)newRef)->unk08[0]);
-        slot->unk00 = newRef;
+        slot->ref = newRef;
     }
     unsigned int srcDword = src->capacity;  // src: GUESS (medium)
-    slot->unk08 = srcDword;
+    slot->dword = srcDword;
     return srcDword;  // src: GUESS (low)
 }
 
@@ -373,13 +373,13 @@ char NiTLargeObjectArray::SetSize(unsigned int newCount /* src: GUESS (high) */)
                     unsigned long long off = (unsigned long long)j << 4;
                     Struct_141084fb0_dstEntry* srcEntry = (Struct_141084fb0_dstEntry*)(oldData + off);  // src: GUESS (medium)
                     Struct_141084fb0_dstEntry* dstEntry = (Struct_141084fb0_dstEntry*)((char*)this->_data + off);  // src: GUESS (medium)
-                    NiRefObject* dstRef = (NiRefObject*)dstEntry->unk00;  // src: GUESS (medium)
-                    Struct_141084fb0_srcRef* srcRef = (Struct_141084fb0_srcRef*)srcEntry->unk00;  // src: GUESS (medium)
-                    if ((char*)dstEntry->unk00 != (char*)srcRef) {
+                    NiRefObject* dstRef = (NiRefObject*)dstEntry->ref;  // src: GUESS (medium)
+                    Struct_141084fb0_srcRef* srcRef = (Struct_141084fb0_srcRef*)srcEntry->ref;  // src: GUESS (medium)
+                    if ((char*)dstEntry->ref != (char*)srcRef) {
                         // take a new reference on the source before dropping the old one
                         if (srcRef)
                             _InterlockedIncrement((volatile long*)&srcRef->unk08);
-                        dstEntry->unk00 = srcRef;
+                        dstEntry->ref = srcRef;
                         if (dstRef && _InterlockedExchangeAdd((volatile long*)&dstRef->_refCount, -1) == 1)
                             dstRef->DeleteThis();
                     }

@@ -6,13 +6,13 @@ namespace {
 // Struct_140914640_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140914640_a1 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140914640_a1) == 0x14, "Struct_140914640_a1 layout");
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140914640(Struct_140914640_a1* table /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (medium) */) {
-    int count = table->unk10;
+    int count = table->count;
     unsigned char bl = 0;
     int r8 = 0;
     unsigned int r9 = 0xFFFFFFFFu;

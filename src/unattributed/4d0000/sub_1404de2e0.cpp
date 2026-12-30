@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1404de2e0_bucket_2) == 0x8, "Struct_1404de2e0_bucket
 namespace {
 // Struct_1404de2e0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404de2e0_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long freeNode;           // 00  src: GUESS (low)
     void* unk08;                        // 08
     char* unk10;                        // 10
 };
@@ -54,7 +54,7 @@ struct Struct_1404de2e0_freeNode {
     int unk00;                          // 00
     int unk04;                          // 04
     void* unk08;                        // 08
-    char* unk10;                        // 10
+    char* nextNode;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404de2e0_freeNode) == 0x18, "Struct_1404de2e0_freeNode layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1404de2e0_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404de2e0_homeBucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404de2e0_homeBucket) == 0x18, "Struct_1404de2e0_homeBucket layout");
 }
@@ -96,7 +96,7 @@ struct Struct_1404de2e0_node {
     int unk00;                          // 00
     int unk04;                          // 04
     void* unk08;                        // 08
-    Struct_1404de2e0_node* unk10;       // 10
+    Struct_1404de2e0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404de2e0_node) == 0x18, "Struct_1404de2e0_node layout");
 }
@@ -167,7 +167,7 @@ extern "C" char sub_1404de2e0(clib::BSTScatterTableBody* self /* src: GUESS (med
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->sentinel);
 
         freeCount = self->free;
@@ -184,7 +184,7 @@ extern "C" char sub_1404de2e0(clib::BSTScatterTableBody* self /* src: GUESS (med
             freeNode = (Struct_1404de2e0_freeNode*)candidate;
         } while (!candidate);
         self->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(hashMoved, bucket->unk00);
+        BSCRC32_CRC_8Bytes(hashMoved, bucket->freeNode);
         homeBucket = (Struct_1404de2e0_homeBucket*)&((Struct_Holder_cap_el*)nodes)[(hashMoved[0] & (unsigned)(self->capacity - 1))];
         if ((char*)bucket == (char*)homeBucket) {
             nextNode = bucket->unk10;
@@ -193,15 +193,15 @@ extern "C" char sub_1404de2e0(clib::BSTScatterTableBody* self /* src: GUESS (med
             freeNode->unk08 = valuePtr->unk00;
             if (valuePtr->unk00)
                 _InterlockedIncrement((volatile long*)&valuePtr->unk00->unk08);
-            freeNode->unk10 = nextNode;
+            freeNode->nextNode = nextNode;
             bucket->unk10 = (char*)freeNode;
         } else {
-            for (walk = (Struct_1404de2e0_walk*)homeBucket->unk10; (char*)walk != (char*)bucket; walk = (Struct_1404de2e0_walk*)walk->unk10)
+            for (walk = (Struct_1404de2e0_walk*)homeBucket->freeNode; (char*)walk != (char*)bucket; walk = (Struct_1404de2e0_walk*)walk->unk10)
                 homeBucket = (Struct_1404de2e0_homeBucket*)walk;
-            *(__int64*)freeNode = bucket->unk00;
+            *(__int64*)freeNode = bucket->freeNode;
             freeNode->unk08 = bucket->unk08;
-            freeNode->unk10 = bucket->unk10;
-            homeBucket->unk10 = (char*)freeNode;
+            freeNode->nextNode = bucket->unk10;
+            homeBucket->freeNode = (char*)freeNode;
             nextLink = (char*)self->sentinel;
             *(int*)bucket = key[0];
             ((Struct_1404de2e0_bucket_2*)bucket)->unk04 = key[1];

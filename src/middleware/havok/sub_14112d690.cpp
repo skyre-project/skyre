@@ -27,7 +27,7 @@ struct Struct_14112d690_node {
     int unk28;                          // 28
     int unk2C;                          // 2C
     int splitCount;                     // 30  // src: GUESS (confidence: low) (number of entries copied from unk34)
-    int unk34[2];                       // 34  (read past its end like retail)
+    int splits[2];                       // 34  (read past its end like retail)  src: GUESS (low)
     char done;                          // 3C  // src: GUESS (confidence: low) (node is skipped when set)
     char unk3D;                         // 3D
     char unk3E;                         // 3E
@@ -43,7 +43,7 @@ struct Struct_14112d690_node {
 };
 static_assert(sizeof(Struct_14112d690_node) == 0x90, "Struct_14112d690_node layout");
 static_assert(offsetof(Struct_14112d690_node, bounds) == 0x10, "bounds");
-static_assert(offsetof(Struct_14112d690_node, unk34) == 0x34, "unk34");
+static_assert(offsetof(Struct_14112d690_node, splits) == 0x34, "unk34");
 static_assert(offsetof(Struct_14112d690_node, done) == 0x3C, "done");
 static_assert(offsetof(Struct_14112d690_node, axisMark) == 0x3F, "axisMark");
 static_assert(offsetof(Struct_14112d690_node, limitMin) == 0x48, "limitMin");
@@ -60,8 +60,8 @@ struct Struct_14112d690_state {
     int shift;                          // 24  // src: GUESS (confidence: medium) (aligned bounds are rounded to 1 << shift)
     unsigned char _pad_28[0x10];
     int unk38;                          // 38
-    int unk3C;                          // 3C
-    int unk40[2];                       // 40  (written past its end like retail)
+    int splitCount;                          // 3C  src: GUESS (medium)
+    int list[2];                       // 40  (written past its end like retail)  src: GUESS (low)
     int alignedMin[3];                  // 48
     int alignedMax[3];                  // 54
 };
@@ -133,9 +133,9 @@ extern "C" void sub_14112d690(Struct_14112d690_assembler* self /* src: GUESS (hi
         Struct_14112d690_state local;
         memcpy(&local, state, 0x48);
         local.unk38 = child->unk2C - child->unk28;
-        local.unk3C = child->splitCount;
-        int* list = local.unk40;
-        const int* splits = child->unk34;
+        local.splitCount = child->splitCount;
+        int* list = local.list;
+        const int* splits = child->splits;
         for (int k = 0; k < child->splitCount; ++k) {
             list[k] = splits[k];
             list[k + 1] = splits[k + 1] - splits[k];

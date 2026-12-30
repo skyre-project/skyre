@@ -11,7 +11,7 @@ struct Struct_140dd6980_a1 {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long pendingFlags;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd6980_a1) == 0x20, "Struct_140dd6980_a1 layout");
 }
@@ -30,7 +30,7 @@ extern "C" long long sub_140dd6980(Struct_140dd6980_a1* arrayState /* src: GUESS
             ++i;
         } while (i < n);
     }
-    unsigned long long pendingFlags = arrayState->unk18;
+    unsigned long long pendingFlags = arrayState->pendingFlags;
     if (arrayState->unk10) {
         if ((pendingFlags & 0xFFFFFFFFFFFFFFFEULL) != 0) {
             if (arrayState->unk08) {
@@ -38,7 +38,7 @@ extern "C" long long sub_140dd6980(Struct_140dd6980_a1* arrayState /* src: GUESS
                 ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)(arrayState->unk08));
                 arrayState->unk08 = 0;
             }
-            arrayState->unk18 = 0;
+            arrayState->pendingFlags = 0;
         }
     } else if (!pendingFlags) {
         GArrayDataBase_Reserve_daf10(&arrayState->unk08, &arrayState->unk08, 0);

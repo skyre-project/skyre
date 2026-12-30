@@ -54,7 +54,7 @@ struct Struct_14117f8a0_obj20 {
     void* unk20;                        // 20
     void* unk28;                        // 28
     void* unk30;                        // 30
-    char* unk38;                        // 38
+    char* bagSub;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117f8a0_obj20) == 0x40, "Struct_14117f8a0_obj20 layout");
 }
@@ -239,7 +239,7 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
         obj20->unk20 = nullptr;
         obj20->unk28 = nullptr;
         obj20->unk30 = nullptr;
-        obj20->unk38 = bagSub;
+        obj20->bagSub = bagSub;
     } else {
         obj20 = nullptr;
     }

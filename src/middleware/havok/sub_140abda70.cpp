@@ -8,10 +8,10 @@ namespace {
 struct Struct_140abda70_a1 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 0C  src: GUESS (low)
     void* unk10;                        // 10
     unsigned int unk18;                 // 18
-    int unk1C;                          // 1C
+    int count;                          // 1C  src: GUESS (low)
     unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
     char unk40;                         // 40
     unsigned char _pad_41[0x7];
@@ -27,7 +27,7 @@ extern "C" long long sub_140abda70(Struct_140abda70_a1* self /* src: GUESS (high
     if (self->unk40)
         hkStackTracer_CallTree_quit(&self->unk20);
     ((void (*)(void*))hkStackTracer_CallTree_dtor)(&self->unk20);
-    int cnt = self->unk1C;
+    int cnt = self->count;
     self->unk18 = 0;
     long long result = cnt;
     if (cnt >= 0) {
@@ -35,13 +35,13 @@ extern "C" long long sub_140abda70(Struct_140abda70_a1* self /* src: GUESS (high
         result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk10, n * 0x18u);
     }
     self->unk10 = 0;
-    self->unk1C = 0x80000000u;
-    int capacity = self->unk0C;
+    self->count = 0x80000000u;
+    int capacity = self->capacity;
     self->unk08 = 0;
     if (capacity >= 0) {
         result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk00, ((unsigned)capacity & 0x3fffffffu) << 5);
     }
-    self->unk0C = 0x80000000u;
+    self->capacity = 0x80000000u;
     self->unk00 = 0;
     return result;
 }

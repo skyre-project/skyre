@@ -107,7 +107,7 @@ namespace {
 // Struct_140b661d0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b661d0_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
+    float maxExtraPenetration;                        // 10  src: GUESS (medium)
     float unk14;                        // 14
 };
 static_assert(sizeof(Struct_140b661d0_a3) == 0x18, "Struct_140b661d0_a3 layout");
@@ -315,7 +315,7 @@ void hkpCachingShapePhantom::setPositionAndLinearCast_140b661d0(void* a2__p, voi
     __m128 splat = _mm_shuffle_ps(xyz, xyz, 0x00);
     volatile float lenTmp = _mm_cvtss_f32(_mm_sqrt_ss(splat));
     ci.cachedPathLength = lenTmp;
-    ci.maxExtraPenetration = endPos->unk10;
+    ci.maxExtraPenetration = endPos->maxExtraPenetration;
 
     int64_t idx = (int32_t)((uint32_t)self_->collisionDetails.size - 1);
     if (idx >= 0) {

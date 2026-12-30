@@ -39,7 +39,7 @@ namespace {
 // Struct_1407ce940_threadState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ce940_threadState {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int tlsField;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_1407ce940_threadState) == 0x770, "Struct_1407ce940_threadState layout");
@@ -52,7 +52,7 @@ struct Struct_1407ce940_entryList {
     unsigned char _pad_8[0x38];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* entries;                        // 48  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
 };
@@ -88,17 +88,17 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
         Struct_1407ce940_entryList* entryList = (Struct_1407ce940_entryList*)refHolder;  // src: GUESS (low) object whose +0x48 array is walked
         char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS block base
         Struct_1407ce940_threadState* threadState = (Struct_1407ce940_threadState*)*ARRAY_ELEMENT(char*, tlsBase, (unsigned long long)g_tls_index);  // src: GUESS (low) per-thread state block
-        unsigned int savedTlsField = threadState->unk768;  // src: GUESS (low) saved value restored below
-        threadState->unk768 = 0x3A;  // marks current state while the walk runs
+        unsigned int savedTlsField = threadState->tlsField;  // src: GUESS (low) saved value restored below
+        threadState->tlsField = 0x3A;  // marks current state while the walk runs
         BSAutoLock_BSSpinLock_ctor(guard, (void*)((long long)entryList + 0xA0));
         int keepVisiting = 1;  // src: GUESS (medium) loop continues while callback returns 1
         unsigned int entryIndex = 0;  // src: GUESS (medium) loop index over the entry array
         while (entryIndex < entryList->unk50) {
             if (keepVisiting != 1)
                 break;
-            char* entries = (char*)&entryList->unk48;  // src: GUESS (low) inline or heap array base
+            char* entries = (char*)&entryList->entries;  // src: GUESS (low) inline or heap array base
             if (entryList->unk40 >= 0)
-                entries = (char*)entryList->unk48;
+                entries = (char*)entryList->entries;
             keepVisiting = RagdollSystemUtils_EaseInRagdollConstraints_operator(&fb, (char*)ARRAY_ELEMENT(Struct_1407ce940_a1_el, entries, entryIndex));
             entryIndex++;
         }
@@ -115,7 +115,7 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
                 }
             }
         }
-        threadState->unk768 = savedTlsField;
+        threadState->tlsField = savedTlsField;
     }
     if (refHolder && _InterlockedExchangeAdd((volatile long*)&((Struct_1407ce940_refHolder*)refHolder)->unk08[0], -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);

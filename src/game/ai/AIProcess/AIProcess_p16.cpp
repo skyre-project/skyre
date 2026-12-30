@@ -48,7 +48,7 @@ namespace {
 // Struct_140722e10_furnOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140722e10_furnOut {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* ownedObj;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140722e10_furnOut) == 0x48, "Struct_140722e10_furnOut layout");
 }
@@ -488,7 +488,7 @@ bool AIProcess::ProcessGetUp(Actor* actor /* src: GUESS (medium) */) {
                 } else {
                     TESFurniture* ownedObj = nullptr;  // src: GUESS (low)
                     if (TESObjectREFR_IsFurniture_ffa40((char*)furnRef))
-                        ownedObj = (TESFurniture*)furnRef->unk40;
+                        ownedObj = (TESFurniture*)furnRef->ownedObj;
                     if (ownedObj)
                         TESFurniture_IsSpecial(ownedObj);
                     actor->StopInteractingQuick(1);

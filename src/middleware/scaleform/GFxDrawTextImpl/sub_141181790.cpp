@@ -66,7 +66,7 @@ namespace {
 struct Struct_141181790_mgr {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    char* impl;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141181790_mgr) == 0x20, "Struct_141181790_mgr layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_141181790_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141181790_rc {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* renderer;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141181790_rc) == 0x20, "Struct_141181790_rc layout");
 }
@@ -131,7 +131,7 @@ extern "C" void sub_141181790(GFxDrawTextImpl* self) {
         return;
     }
 
-    Struct_14117f660* impl = (Struct_14117f660*)mgr->unk18;  // src: GUESS (medium) manager implementation
+    Struct_14117f660* impl = (Struct_14117f660*)mgr->impl;  // src: GUESS (medium) manager implementation
     if ((impl->unk370 & 1) == 0) {
         // Display without BeginDisplay: report the error and bail out.
         char* logState = (char*)((Struct_141181790_unk00*)impl->unk00)->unk10;  // src: GUESS (low)
@@ -145,7 +145,7 @@ extern "C" void sub_141181790(GFxDrawTextImpl* self) {
     }
 
     Struct_141181790_rc* rc = (Struct_141181790_rc*)impl->unk98;  // src: GUESS (low)
-    void** renderer = (void**)rc->unk18;  // src: GUESS (medium) draw renderer
+    void** renderer = (void**)rc->renderer;  // src: GUESS (medium) draw renderer
     char* stateBag = (char*)&mgr->unk10;  // src: GUESS (low)
     RefObj* texState = (*(RefObj * (**)(void*, int))(*(char**)stateBag + 0x18))(stateBag, 0x10);  // src: GUESS (low)
     if (texState) {

@@ -7,31 +7,31 @@
 namespace {
 // Struct_140aa6d30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aa6d30_self {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long fresh;                    // 00  src: GUESS (low)
+    unsigned int flags;                 // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140aa6d30_self) == 0x10, "Struct_140aa6d30_self layout");
 }
 extern "C" void hkMapBase_insert_a6a60(void*, void*, long long, long long);  // 140aa6a60
 extern "C" void sub_140aa6d30(Struct_140aa6d30_self* self, void** alloc, int n) {
-    unsigned flags = self->unk08;
-    long long* old = (long long*)self->unk00;
+    unsigned flags = self->flags;
+    long long* old = (long long*)self->fresh;
     int cap = 8;
     if (8 < n) cap = n;
     int oldN = self->unk0C + 1;
     long long fresh = ((long long (*)(void*, unsigned))VT_(alloc, 8))(alloc, (unsigned)cap << 4);
-    self->unk00 = fresh;
+    self->fresh = fresh;
     if (0 < cap) {
         long long off = 0;
         long long left = cap;
         do {
-            *(long long*)(off + self->unk00) = -1;
+            *(long long*)(off + self->fresh) = -1;
             --left;
             off += 0x10;
         } while (left != 0);
     }
-    self->unk08 = 0;
+    self->flags = 0;
     self->unk0C = cap - 1;
     long long cnt = oldN;
     long long* p = old;

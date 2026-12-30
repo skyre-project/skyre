@@ -23,7 +23,7 @@ namespace {
 // Struct_14160fce0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160fce0_self {
     unsigned char _pad_0[0x88];
-    Struct_14160fce0_menuData* unk88;  // 88
+    Struct_14160fce0_menuData* menuData;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x18];
     void* unkA8;  // A8
     unsigned char _pad_B0[0x8];
@@ -41,10 +41,10 @@ extern "C" void** UIListMenu_SetSelectedIndex(void* self, int flag);  // 1416074
 extern "C" void** sub_14160fce0(Struct_14160fce0_self* self /* src: GUESS (high) */) {
     void* creationsAllDownloadedStr = StringInternMap_GetOrInsert("CreationsAllDownloaded");  // src: GUESS (medium)
     UI_Text2_SetText_08c20((UI_Text2*)self->unkA8, (const char*)creationsAllDownloadedStr);
-    Struct_14160fce0_menuData* menuData = self->unk88;  // src: GUESS (low)
+    Struct_14160fce0_menuData* menuData = self->menuData;  // src: GUESS (low)
     void* continueStr = StringInternMap_GetOrInsert("CONTINUE");  // src: GUESS (medium)
     UI_Text2_SetText_08c20((UI_Text2*)menuData->unk00->unk70, (const char*)continueStr);
-    UIButton_ResizeToFitText(*(void**)self->unk88);
+    UIButton_ResizeToFitText(*(void**)self->menuData);
     void** entries = UIListMenu_SetSelectedIndex(self, 0);  // src: GUESS (low)
     self->unkB8 = 1;  // sets the flag after entries are built
     return entries;  // src: GUESS (low)

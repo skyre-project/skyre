@@ -19,8 +19,8 @@ struct Opaque_1414c7f60_dstPrimary;
 namespace {
 // Struct_1414c7f60_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c7f60_dst {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* primary;                        // 00  src: GUESS (medium)
+    void* secondary;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c7f60_dst) == 0x10, "Struct_1414c7f60_dst layout");
 }
@@ -29,23 +29,23 @@ extern "C" void BSScript_Stack_Dtor(BSScript__Stack* self);  // 14149e350
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" char* sub_1414c7f60(Struct_1414c7f60_dst* dst /* src: GUESS (high) */, Struct_1414c7f60_dst* src /* src: GUESS (high) */) {
-    Opaque_1414c7f60_dstPrimary* srcPrimary = (Opaque_1414c7f60_dstPrimary*)src->unk00;  // src: GUESS (medium)
-    Opaque_1414c7f60_dstPrimary* dstPrimary = (Opaque_1414c7f60_dstPrimary*)dst->unk00;  // src: GUESS (medium)
+    Opaque_1414c7f60_dstPrimary* srcPrimary = (Opaque_1414c7f60_dstPrimary*)src->primary;  // src: GUESS (medium)
+    Opaque_1414c7f60_dstPrimary* dstPrimary = (Opaque_1414c7f60_dstPrimary*)dst->primary;  // src: GUESS (medium)
     if (srcPrimary != dstPrimary) {
         if (srcPrimary)
             _InterlockedIncrement((volatile long*)srcPrimary);
-        dst->unk00 = srcPrimary;
+        dst->primary = srcPrimary;
         if (dstPrimary && _InterlockedExchangeAdd((volatile long*)dstPrimary, -1) == 1) {
             BSScript_Stack_Dtor((BSScript__Stack*)dstPrimary);
             operator_delete_sized(dstPrimary, 0xa0);
         }
     }
-    Struct_1414c7f60_srcSecondary* srcSecondary = (Struct_1414c7f60_srcSecondary*)src->unk08;  // src: GUESS (medium)
-    BSScript__Internal__RawFuncCallQuery* dstSecondary = (BSScript__Internal__RawFuncCallQuery*)dst->unk08;  // src: GUESS (medium) [retyped dstSecondary -> BSScript__Internal__RawFuncCallQuery: GUESS (confidence: medium), read off the code]
+    Struct_1414c7f60_srcSecondary* srcSecondary = (Struct_1414c7f60_srcSecondary*)src->secondary;  // src: GUESS (medium)
+    BSScript__Internal__RawFuncCallQuery* dstSecondary = (BSScript__Internal__RawFuncCallQuery*)dst->secondary;  // src: GUESS (medium) [retyped dstSecondary -> BSScript__Internal__RawFuncCallQuery: GUESS (confidence: medium), read off the code]
     if ((char*)srcSecondary != (char*)dstSecondary) {
         if (srcSecondary)
             _InterlockedIncrement((volatile long*)&srcSecondary->unk08);
-        dst->unk08 = srcSecondary;
+        dst->secondary = srcSecondary;
         if (dstSecondary && _InterlockedExchangeAdd((volatile long*)&dstSecondary->_refCount, -1) == 1)
             ((void (*)(char*, int))(*(BSScript__Internal__RawFuncCallQuery_vtbl**)dstSecondary)->__vecDelDtor)((char*)dstSecondary, 1);
     }

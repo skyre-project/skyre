@@ -10,7 +10,7 @@
 namespace {
 // Struct_1415e8b20_nameSrc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e8b20_nameSrc {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -191,7 +191,7 @@ void UI_Text3::sub_1415e8b20() {
         if (!this->unkE0)
             nameSrc = (Struct_1415e8b20_nameSrc*)&this->unk58;
         if (nameSrc->unk18 >= 0x10)  // heap-allocated string when capacity >= 16
-            nameSrc = (Struct_1415e8b20_nameSrc*)nameSrc->unk00;
+            nameSrc = (Struct_1415e8b20_nameSrc*)nameSrc->next;
         DebugText* resolved = (DebugText*)CreateTextField_815b0(g_pGFxDrawTextManager, nameSrc, &this->unkE8, &this->unk98);  // src: GUESS (low)
         DebugText* prev = this->debugText;  // src: GUESS (medium)
         if (prev)

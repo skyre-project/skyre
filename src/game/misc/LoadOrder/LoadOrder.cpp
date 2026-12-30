@@ -239,7 +239,7 @@ struct Struct_1415f88c0_keyB;
 namespace {
 // Struct_1415f88c0_keyB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f88c0_keyB {
-    Struct_1415f88c0_keyB* unk00;  // 00
+    Struct_1415f88c0_keyB* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f88c0_keyB) == 0x8, "Struct_1415f88c0_keyB layout");
 }
@@ -289,7 +289,7 @@ namespace {
 // Struct_1415f8a10_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f8a10_cur {
     unsigned char _pad_0[0xA0];
-    Struct_1415f8a10_cur_unkA0* unkA0;  // A0
+    Struct_1415f8a10_cur_unkA0* card;  // A0  src: GUESS (low)
     bool unkA8;                         // A8
     unsigned char _pad_A9[0x7];
 };
@@ -808,7 +808,7 @@ void LoadOrder::ApplyIfChanged() {
         do {
             Struct_1415f88c0_keyB* keyB = (Struct_1415f88c0_keyB*)((long long)cur + delta - 0x18);  // src: GUESS (medium) key string of B record
             if (*(unsigned long long*)(delta + (long long)cur) >= 0x10u)
-                keyB = keyB->unk00;
+                keyB = keyB->next;
             char* keyA = (char*)((long long)cur - 0x18);  // src: GUESS (medium) key string of A record
             if (*(unsigned long long*)cur >= 0x10u)
                 keyA = *(char**)keyA;
@@ -853,7 +853,7 @@ void LoadOrder::RefreshList() {
     LoadOrder_SSB* sb;  // src: GUESS (medium) scrollbar
     bool more;  // src: GUESS (medium) selection is before the scroll end
     if (cur) {
-        Struct_1415f8a10_card* card = (Struct_1415f8a10_card*)cur->unkA0;  // src: GUESS (medium) item card
+        Struct_1415f8a10_card* card = (Struct_1415f8a10_card*)cur->card;  // src: GUESS (medium) item card
         if (!cur->unkA8 && card) {
             std_vector_T32_ctor(&items, &card->unk128);
         } else {
@@ -862,9 +862,9 @@ void LoadOrder::RefreshList() {
             items.c = nullptr;
         }
         DescriptionBox_SetContent(this->unk98, Str_1415f8a10(((Item*)cur)->GetName()), &items, true,
-                                  cur->unkA0->unkD5);
+                                  cur->card->unkD5);
         sb = this->unkA0;
-        long long pos = cur->unkA0->unkB0;  // src: GUESS (low) scroll position
+        long long pos = cur->card->unkB0;  // src: GUESS (low) scroll position
         sb->unk88 = pos;
         more = (unsigned long long)pos < (unsigned long long)sb->unk90;
     } else {

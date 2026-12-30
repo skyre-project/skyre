@@ -215,10 +215,10 @@ struct Struct_1406f5b00_params {
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
     float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float speedB;                        // 14  src: GUESS (low)
+    float speedC;                        // 18  src: GUESS (low)
     float unk1C;                        // 1C
-    float unk20;                        // 20
+    float speedE;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f5b00_params) == 0x24, "Struct_1406f5b00_params layout");
 }
@@ -298,8 +298,8 @@ struct Struct_140710480_pd {
     unsigned char unk1C;                // 1C
     unsigned char unk1D;                // 1D
     unsigned short unk1E;               // 1E
-    unsigned short unk20;               // 20
-    unsigned short unk22;               // 22
+    unsigned short loCount;               // 20  src: GUESS (low)
+    unsigned short hiCount;               // 22  src: GUESS (low)
     float unk24;                        // 24
     float unk28;                        // 28
 };
@@ -459,7 +459,7 @@ struct Struct_1407182a0_item {
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x34];
-    long long unk40;  // 40
+    long long stolenFormId;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407182a0_item) == 0x48, "Struct_1407182a0_item layout");
 }
@@ -489,7 +489,7 @@ struct Struct_140710480_center {
     unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
     void* unk40;                        // 40
     unsigned char _pad_48[0x8];
-    float unk50;  // 50
+    float heading;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140710480_center) == 0x58, "Struct_140710480_center layout");
@@ -508,7 +508,7 @@ namespace {
 // Struct_140710480_ref118: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140710480_ref118 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* pkgForm;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140710480_ref118) == 0x48, "Struct_140710480_ref118 layout");
 }
@@ -526,7 +526,7 @@ namespace {
 // Struct_140711cc0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140711cc0_state {
     unsigned char _pad_0[0x2CC];
-    float unk2CC;  // 2CC
+    float timer;  // 2CC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140711cc0_state) == 0x2D0, "Struct_140711cc0_state layout");
 }
@@ -572,7 +572,7 @@ struct Opaque_14070abf0_ptrArg__p;
 namespace {
 // Struct_1406ff550_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ff550_slot {
-    unsigned int unk00;  // 00
+    unsigned int refFormID;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -624,8 +624,8 @@ namespace {
 struct Struct_1406eddf0_item {
     unsigned char _pad_0[0x4];
     int unk04;                          // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int crimeHandle;                 // 08  src: GUESS (low)
+    unsigned int crimeOwnerHandle;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406eddf0_item) == 0x10, "Struct_1406eddf0_item layout");
 }
@@ -656,7 +656,7 @@ namespace {
 // Struct_1407121d0_x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407121d0_x {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407121d0_x) == 0x18, "Struct_1407121d0_x layout");
 }
@@ -963,7 +963,7 @@ namespace {
 // Struct_1406f5b00_follower: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f5b00_follower {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long existingParams;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f5b00_follower) == 0x100, "Struct_1406f5b00_follower layout");
 }
@@ -1252,7 +1252,7 @@ namespace {
 // Struct_140710480_ref114: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140710480_ref114 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* pkgForm;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140710480_ref114) == 0x48, "Struct_140710480_ref114 layout");
 }
@@ -2131,10 +2131,10 @@ void AIProcess::ProcessAlarm_Low(Actor* actorArg /* src: GUESS (medium) */) {
                 break;
             if (found)
                 break;
-            unsigned crimeHandle = item->unk08;  // src: GUESS (medium)
+            unsigned crimeHandle = item->crimeHandle;  // src: GUESS (medium)
             RefPtr_1406eddf0 refA;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&crimeHandle, &refA.p);
-            unsigned crimeOwnerHandle = item->unk0C;  // src: GUESS (medium)
+            unsigned crimeOwnerHandle = item->crimeOwnerHandle;  // src: GUESS (medium)
             RefPtr_1406eddf0 refB;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&crimeOwnerHandle, &refB.p);
             if (item->unk04 > 2) {
@@ -2315,7 +2315,7 @@ void AIProcess::SetActorsAnimation(Actor* pathHandle /* src: GUESS (medium) */, 
     Struct_1406f5b00_follower* follower = 0;  // src: GUESS (medium)
     Actor_GetCurrentPathingRequest(path, (long long**)&follower);
     if (follower != 0) {
-        Struct_1406f5b00_existingParams* existingParams = (Struct_1406f5b00_existingParams*)follower->unkF8;  // src: GUESS (medium)
+        Struct_1406f5b00_existingParams* existingParams = (Struct_1406f5b00_existingParams*)follower->existingParams;  // src: GUESS (medium)
         bool allocNew = (existingParams == 0);  // src: GUESS (medium)
         if (!allocNew) {
             addref8((Struct_140528cd0*)existingParams);
@@ -2335,20 +2335,20 @@ void AIProcess::SetActorsAnimation(Actor* pathHandle /* src: GUESS (medium) */, 
                 params->unk08 = 0;
                 *(void**)params = vtbl_1418cc528;
                 params->unk10 = speedA;
-                params->unk14 = speedB;
-                params->unk18 = speedC;
+                params->speedB = speedB;
+                params->speedC = speedC;
                 params->unk1C = speedA;
-                params->unk20 = speedE;
+                params->speedE = speedE;
             }
             if (newParams != 0) {
                 addref8(newParams);
                 addref8(newParams);
             }
-            void* oldParams = (void*)follower->unkF8;  // src: GUESS (medium)
+            void* oldParams = (void*)follower->existingParams;  // src: GUESS (medium)
             if (newParams != oldParams) {
                 if (newParams != 0)
                     addref8(newParams);
-                follower->unkF8 = (long long)newParams;
+                follower->existingParams = (long long)newParams;
                 if (oldParams != 0)
                     rel8((Struct_140528cd0*)oldParams);
             }
@@ -2364,10 +2364,10 @@ void AIProcess::SetActorsAnimation(Actor* pathHandle /* src: GUESS (medium) */, 
             float speedB = Actor_GetNormalizedAcceleration(pathCopy);  // src: GUESS (low)
             Struct_1406f5b00_params* params = (Struct_1406f5b00_params*)existingParams;  // src: GUESS (medium)
             params->unk10 = speedA;
-            params->unk14 = speedB;
-            params->unk18 = speedC;
+            params->speedB = speedB;
+            params->speedC = speedC;
             params->unk1C = speedA;
-            params->unk20 = speedE;
+            params->speedE = speedE;
         }
         if (existingParams != 0) {
             long long prevCount = _InterlockedExchangeAdd((long*)&existingParams->unk08, -1);  // src: GUESS (low)
@@ -2551,7 +2551,7 @@ long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium)
                                                       highObj->knowledgeArray.capacity, insertIdx, 0x10, highLock);  // src: GUESS (medium)
         if (grown != 0) {
             Struct_1406ff550_slot* slot = (Struct_1406ff550_slot*)&((Struct_1406ff550_entryArray_el*)(*entryArray))[(unsigned long long)insertIdx];
-            slot->unk00 = refFormID;
+            slot->refFormID = refFormID;
             slot->unk08 = entry;
             if (entry != 0) _InterlockedExchangeAdd((long*)&entry->unk08, 1);
             slot->unk08 = entry;
@@ -3226,7 +3226,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
     }
 
     if (center && center->unk40 == pXMarkerHeading && !*(unsigned char*)&self_->middleHigh->aimingTarget) {
-        float heading = center->unk50;  // src: GUESS (medium) (package heading)
+        float heading = center->heading;  // src: GUESS (medium) (package heading)
         float diff = NormAngle(heading - ((float (*)(char*, int))vt((char*)actor)[0x520 / 8])((char*)actor, 0));  // src: GUESS (medium) (angle to heading)
         float limit = fCombatAngleTolerance * kFloat_0p01745329;  // src: GUESS (medium) (max aim error in radians)
         if (fabsf(diff) > limit) {
@@ -3244,7 +3244,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
         Actor_StopMoving((char*)actor, (*(float*)&kFloat_1_copy10));
         if (self_->high)
             self_->high->ClearHeadtrackTarget(1, 1);
-        actor->SetHeading(center->unk50);
+        actor->SetHeading(center->heading);
     } else if (actor->IsMoving()) {
         Actor_StopMoving((char*)actor, (*(float*)&kFloat_1_copy10));
     }
@@ -3302,7 +3302,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
         self_->middleHigh->useItem = 0;
     } else {
         if (ref114 && (PackageTarget_GetTargType(pkgObj) == 0 || PackageTarget_GetTargType(pkgObj) == 3)) {
-            pkgForm = (char*)ref114->unk40;
+            pkgForm = (char*)ref114->pkgForm;
             self_->middleHigh->useItem = TESPackage_GetObjectTypeFromForm(pkgForm);
         } else if (PackageTarget_GetTargType(pkgObj) == 1) {
             pkgForm = PackageTarget_GetTargObject(pkgObj);
@@ -3311,12 +3311,12 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
             self_->middleHigh->useItem = (int)PackageTarget_GetTargObjectType(pkgObj);
         }
         if (ref114 && !self_->middleHigh->useItem) {
-            pkgForm = (char*)ref114->unk40;
+            pkgForm = (char*)ref114->pkgForm;
             self_->middleHigh->useItem = TESPackage_GetObjectTypeFromForm(pkgForm);
             if (ref118) {
                 unsigned h = self_->arrestTarget;  // src: GUESS (low) (handle)
                 this->SetTarget(actor, &h);
-                pkgForm = ref118->unk40;
+                pkgForm = ref118->pkgForm;
                 self_->middleHigh->useItem = TESPackage_GetObjectTypeFromForm(pkgForm);
             } else {
                 self_->middleHigh->useItem = 0;
@@ -3377,8 +3377,8 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
         if (!(((Struct_140710480_hi*)hi)->unk44A > 0) && weapon) {
             ((Struct_140710480_hi*)hi)->unk44A = 1;
             if (pd && pd->unk1C) {
-                unsigned hiCnt = pd->unk22;  // src: GUESS (medium) (volley max)
-                unsigned loCnt = pd->unk20;  // src: GUESS (medium) (volley min)
+                unsigned hiCnt = pd->hiCount;  // src: GUESS (medium) (volley max)
+                unsigned loCnt = pd->loCount;  // src: GUESS (medium) (volley min)
                 int n = BSRandom_UnsignedInt(GetSharedRandomGenerator(), hiCnt - loCnt) + loCnt;  // src: GUESS (low) (rolled volley size)
                 Struct_140710480_hi2* highState = (Struct_140710480_hi2*)self_->high;  // src: GUESS (low) (high-process data)
                 if (!(n > 0))
@@ -3434,7 +3434,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
             bool byForm = true;  // src: GUESS (medium) (lookup by form vs by kind)
             found = nullptr;
             if (ref114)
-                key = (TESBoundObject*)ref114->unk40;
+                key = (TESBoundObject*)ref114->pkgForm;
             else if (pkgForm)
                 key = (TESBoundObject*)pkgForm;
             else
@@ -3823,9 +3823,9 @@ void AIProcess::ProcessAmbushWait_High(Actor* actor /* src: GUESS (high) */) {
         unsigned int flags;
         if (!target || ((flags = target->formFlags), ((flags >> 11) & 1) != 0)) {
             Struct_140711cc0_state* state = (Struct_140711cc0_state*)this->high;
-            float timer = state->unk2CC;
+            float timer = state->timer;
             if (timer > 0.0f) {
-                state->unk2CC = timer - appTimer_2;
+                state->timer = timer - appTimer_2;
             } else {
                 this->SetTargetForPackage(actor);
                 if (!target) {
@@ -4071,7 +4071,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                     Struct_1407121d0_x* x = nullptr;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)h, (char**)&x);
                     if (x) {
-                        formId = x->unk14;
+                        formId = x->formId;
                         ReleaseRef_1407121d0((char*)x);
                     }
                 }
@@ -4893,7 +4893,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
         } else {
             TESFaction* merchantFaction = actor->vendorFaction;
             long long* stolenContainer = merchantFaction ? (long long*)merchantFaction->vendorData.merchantContainer : (long long*)actor;
-            long long stolenFormId = item->unk40;
+            long long stolenFormId = item->stolenFormId;
             PlayerCharacter* playerChar = (PlayerCharacter*)(*(long long*)&g_pPlayer);
             Opaque_1407182a0_v22* seedIndexPtr = (Opaque_1407182a0_v22*)ExtraDataList_GetInventoryChanges((char*)playerChar + 0x70);
             InventoryChanges_RemoveStolenItems((long long*)seedIndexPtr, playerChar, stolenContainer, stolenFormId, 0, 1);

@@ -7,23 +7,23 @@ namespace {
 struct Struct_140cb8650_a1 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int count;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cb8650_a1) == 0x10, "Struct_140cb8650_a1 layout");
 }
 extern "C" char DAT_1420bce08[];
 
 extern "C" long long sub_140cb8650(Struct_140cb8650_a1* matBuf /* src: GUESS (high) */) {
-    unsigned int cnt = matBuf->unk0C;
+    unsigned int cnt = matBuf->count;
     matBuf->unk08 = 0;
     if ((int)cnt < 0) {
         matBuf->unk00 = 0;
-        matBuf->unk0C = 0x80000000u;
+        matBuf->count = 0x80000000u;
         return 0;
     }
     unsigned int sz = (cnt & 0x3fffffffu) << 2;
     long long result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, matBuf->unk00, sz);
     matBuf->unk00 = 0;
-    matBuf->unk0C = 0x80000000u;
+    matBuf->count = 0x80000000u;
     return result;
 }

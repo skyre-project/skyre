@@ -19,7 +19,7 @@ namespace {
 // Struct_141061220_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141061220_entry {
     unsigned char _pad_0[0x8];
-    Struct_141061220_entry* unk08;  // 08
+    Struct_141061220_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141061220_entry) == 0x10, "Struct_141061220_entry layout");
 }
@@ -63,7 +63,7 @@ extern "C" unsigned long long sub_141061220(NiNode* self, Struct_141061220_rec* 
                     found = true;
                     break;
                 }
-                entry = entry->unk08;
+                entry = entry->next;
             }
             bhkRigidBody* sel = (bhkRigidBody*)(found ? sentinelList : 0);  // src: GUESS (low) -- list only if sentinel found
             if (sel != 0) sub_141061c50(rec, sel, (void*)rec->unk10, (void*)rec->unk08);

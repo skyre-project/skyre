@@ -10,7 +10,7 @@ namespace {
 // Struct_1415e2230_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e2230_entry {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* entryName;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e2230_entry) == 0x88, "Struct_1415e2230_entry layout");
 }
@@ -67,13 +67,13 @@ extern "C" void sub_1415e2230(void* unusedCtx /* src: GUESS (high) */, char*** e
         return;
 
     Struct_1415e2230_entry* entry = (Struct_1415e2230_entry*)**entryPtr;  // src: GUESS (medium)
-    MarketplaceContentEntry* marketEntry = (MarketplaceContentEntry*)FindMarketplaceItem(&entry->unk80);  // src: GUESS (medium)
+    MarketplaceContentEntry* marketEntry = (MarketplaceContentEntry*)FindMarketplaceItem(&entry->entryName);  // src: GUESS (medium)
     if (!marketEntry) {
         // No cached content for this name: build a temporary string and create one.
         BSStr nameBuf;  // src: GUESS (medium)
         nameBuf.data = nullptr;
         nameBuf.len = 0;
-        const char* entryName = entry->unk80;  // src: GUESS (medium)
+        const char* entryName = entry->entryName;  // src: GUESS (medium)
         const char* nameOrDefault = str_Empty_19;  // src: GUESS (medium)
         if (entryName)
             nameOrDefault = entryName;

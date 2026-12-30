@@ -20,7 +20,7 @@ namespace {
 // field names: those of GFxSubImageResourceCreator at the same offsets
 struct Struct_140df9560_a1 {
     void* __vftable;                        // 00
-    void* unk08;                        // 08
+    void* subImageResourceInfo;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df9560_a1) == 0x10, "Struct_140df9560_a1 layout");
 }
@@ -45,6 +45,6 @@ extern "C" char* sub_140df9560(Struct_140df9560_a1* object /* src: GUESS (low) *
     }
     (*(void (**)(void*, char*))(*(char**)DAT_1420ce000 + 8))(DAT_1420ce000, (char*)subImageResourceInfo);
     object->__vftable = DAT_1420ce000;
-    object->unk08 = subImageResourceInfo;
+    object->subImageResourceInfo = subImageResourceInfo;
     return (char*)object;
 }

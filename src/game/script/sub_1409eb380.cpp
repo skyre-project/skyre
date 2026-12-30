@@ -58,9 +58,9 @@ namespace {
 // Struct_1409eb380_refCounted: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409eb380_refCounted {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* innerC;                        // 08  src: GUESS (low)
+    void* innerB;                        // 10  src: GUESS (low)
+    void* innerA;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409eb380_refCounted) == 0x20, "Struct_1409eb380_refCounted layout");
 }
@@ -74,7 +74,7 @@ struct Struct_1409eb380_self {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* storage;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409eb380_self) == 0x28, "Struct_1409eb380_self layout");
 }
@@ -87,7 +87,7 @@ extern "C" int DAT_14369ac98;
 // refcounted pointer through destroyEntry; optionally frees the array storage.
 extern "C" __int64 sub_1409eb380(Struct_1409eb380_self* self /* src: GUESS (medium) */, __int64 (*destroyEntry)(__int64, __int64) /* src: GUESS (medium) */, bool freeStorage /* src: GUESS (medium) */) {
     __int64 callResult;  // src: GUESS (low)
-    Struct_1409eb380_entry_2* entry = (Struct_1409eb380_entry_2*)self->unk20;  // src: GUESS (medium)
+    Struct_1409eb380_entry_2* entry = (Struct_1409eb380_entry_2*)self->storage;  // src: GUESS (medium)
     if (entry) {
         int count = self->unk04;  // src: GUESS (medium)
         if (count) {
@@ -99,19 +99,19 @@ extern "C" __int64 sub_1409eb380(Struct_1409eb380_self* self /* src: GUESS (medi
                     entry->unk10 = 0;
                     if (refCounted) {
                         if (_InterlockedExchangeAdd((volatile long*)refCounted, -1) == 1) {
-                            Struct_1409eb380_innerA* innerA = (Struct_1409eb380_innerA*)refCounted->unk18;  // src: GUESS (low)
+                            Struct_1409eb380_innerA* innerA = (Struct_1409eb380_innerA*)refCounted->innerA;  // src: GUESS (low)
                             if (innerA && _InterlockedExchangeAdd((volatile long*)innerA, -1) == 1) {
                                 BSFixedString_Release(&innerA->unk10);
                                 BSFixedString_Release(&innerA->unk08);
                                 operator_delete_sized(innerA, 0x18);
                             }
-                            Struct_1409eb380_innerB* innerB = (Struct_1409eb380_innerB*)refCounted->unk10;  // src: GUESS (low)
+                            Struct_1409eb380_innerB* innerB = (Struct_1409eb380_innerB*)refCounted->innerB;  // src: GUESS (low)
                             if (innerB && _InterlockedExchangeAdd((volatile long*)innerB, -1) == 1) {
                                 BSFixedString_Release(&innerB->unk10);
                                 BSFixedString_Release(&innerB->unk08);
                                 operator_delete_sized(innerB, 0x18);
                             }
-                            Struct_1409eb380_innerC* innerC = (Struct_1409eb380_innerC*)refCounted->unk08;  // src: GUESS (low)
+                            Struct_1409eb380_innerC* innerC = (Struct_1409eb380_innerC*)refCounted->innerC;  // src: GUESS (low)
                             if (innerC && _InterlockedExchangeAdd((volatile long*)innerC, -1) == 1) {
                                 BSFixedString_Release(&innerC->unk10);
                                 BSFixedString_Release(&innerC->unk08);
@@ -126,13 +126,13 @@ extern "C" __int64 sub_1409eb380(Struct_1409eb380_self* self /* src: GUESS (medi
             count = self->unk04;
         }
         if (freeStorage) {
-            Struct_1409eb380_entry* storage = (Struct_1409eb380_entry*)self->unk20;  // src: GUESS (medium)
+            Struct_1409eb380_entry* storage = (Struct_1409eb380_entry*)self->storage;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(storage, false);
             self->unk04 = 0;
             count = 0;
-            self->unk20 = 0;
+            self->storage = 0;
         }
         self->unk08 = count;
         self->unk0C = count;

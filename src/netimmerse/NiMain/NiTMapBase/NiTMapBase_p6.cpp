@@ -9,7 +9,7 @@ struct Struct_1407721d0_map {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
+    long long buckets;                    // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -33,10 +33,10 @@ long long NiTMapBase::RemoveAll() {
     long long result;  // src: GUESS (low)
     if (map->unk08) {
         do {
-            for (result = map->unk10;
+            for (result = map->buckets;
                  ((long long*)result)[(unsigned long long)bucketIndex] != 0;
-                 result = map->unk10) {
-                char* buckets = (char*)map->unk10;  // src: GUESS (medium)
+                 result = map->buckets) {
+                char* buckets = (char*)map->buckets;  // src: GUESS (medium)
                 Struct_1407721d0_node* node = (Struct_1407721d0_node*)((void**)buckets)[(unsigned long long)bucketIndex];  // src: GUESS (medium)
                 ((void**)buckets)[(unsigned long long)bucketIndex] = node->unk00;
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)map)->ClearValue)(map, node);  // class: GUESS (confidence: medium) (read, not recorded)

@@ -48,7 +48,7 @@ namespace {
 // Struct_140b206b0_rng: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b206b0_rng {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int seed;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b206b0_rng) == 0x8, "Struct_140b206b0_rng layout");
 }
@@ -60,8 +60,8 @@ namespace {
 // Struct_140b206b0_p0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b206b0_p0 {
     unsigned char _pad_0[0x50];
-    Struct_140b206b0_p50* unk50;        // 50
-    unsigned long long unk58;           // 58
+    Struct_140b206b0_p50* propSet;        // 50  src: GUESS (low)
+    unsigned long long varContext;           // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b206b0_p0) == 0x60, "Struct_140b206b0_p0 layout");
 }
@@ -70,10 +70,10 @@ namespace {
 // Struct_140b206b0_p1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b206b0_p1 {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* varSet;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x38];
     long long unkC8;                    // C8
-    long long unkD0;                    // D0
+    long long varBase;                    // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b206b0_p1) == 0xD8, "Struct_140b206b0_p1 layout");
 }
@@ -108,7 +108,7 @@ static_assert(sizeof(Struct_140b206b0_p50) == 0x48, "Struct_140b206b0_p50 layout
 namespace {
 // Struct_140b206b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b206b0_a2 {
-    unsigned long long unk00;           // 00
+    unsigned long long charData;           // 00  src: GUESS (low)
     Struct_140b206b0_p1* unk08;         // 08
 };
 static_assert(sizeof(Struct_140b206b0_a2) == 0x10, "Struct_140b206b0_a2 layout");
@@ -311,9 +311,9 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
                         res = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(lhs), _mm_set_ss(rhs)));
                         break;
                     case 0x1D: {
-                        Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((Struct_140b206b0_unk00*)context->unk00)->unk58))->unk78;
-                        int seed = 0x19660D * rng->unk04 + 0x3C6EF35F;
-                        rng->unk04 = seed;
+                        Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((Struct_140b206b0_unk00*)context->charData)->unk58))->unk78;
+                        int seed = 0x19660D * rng->seed + 0x3C6EF35F;
+                        rng->seed = seed;
                         res = ((float)seed * 2.3283064e-10f) * (rhs - lhs) + lhs;
                         buf = stack.data;
                         sz = stack.size;
@@ -418,9 +418,9 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
                         break;
                     }
                 } else if (op == 1) {
-                    Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((Struct_140b206b0_unk00*)context->unk00)->unk58))->unk78;
-                    int seed = 0x19660D * rng->unk04 + 0x3C6EF35F;
-                    rng->unk04 = seed;
+                    Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((Struct_140b206b0_unk00*)context->charData)->unk58))->unk78;
+                    int seed = 0x19660D * rng->seed + 0x3C6EF35F;
+                    rng->seed = seed;
                     res = (float)seed * 2.3283064e-10f;
                     buf = stack.data;
                     sz = stack.size;
@@ -445,11 +445,11 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
             } else if (type == 3) {
                 float res = -1.0f;
                 if (tokenVal != -1.0f) {
-                    Struct_140b206b0_p0* charData = (Struct_140b206b0_p0*)context->unk00;
+                    Struct_140b206b0_p0* charData = (Struct_140b206b0_p0*)context->charData;
                     Struct_140b206b0_p1* instance = context->unk08;
-                    Struct_140b206b0_p58* varCtx = (Struct_140b206b0_p58*)charData->unk58;
+                    Struct_140b206b0_p58* varCtx = (Struct_140b206b0_p58*)charData->varContext;
                     res = hkbCompiledExpressionSet_getVariableAsFloat(
-                        (char**)(instance->unk88 + 0x20),
+                        (char**)(instance->varSet + 0x20),
                         (char*)varCtx->unkD8,
                         instance->unkC8,
                         varCtx->unkC8,
@@ -468,12 +468,12 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
             } else if (type == 7) {
                 float res = -1.0f;
                 if (tokenVal != -1.0f) {
-                    Struct_140b206b0_p0* charData = (Struct_140b206b0_p0*)context->unk00;
+                    Struct_140b206b0_p0* charData = (Struct_140b206b0_p0*)context->charData;
                     Struct_140b206b0_p1* instance = context->unk08;
                     int idx = tokenVal;
-                    Struct_140b206b0_p50* propSet = charData->unk50;
-                    long long varBase = instance->unkD0;
-                    Struct_140b206b0_v47* varSet = (Struct_140b206b0_v47*)instance->unk88;
+                    Struct_140b206b0_p50* propSet = charData->propSet;
+                    long long varBase = instance->varBase;
+                    Struct_140b206b0_v47* varSet = (Struct_140b206b0_v47*)instance->varSet;
                     char* variableValueSet = propSet->unk40->unk80;
                     unsigned long long toIdMap = hkbCharacterSetup_GetCharacterPropertyIdMap((char*)propSet);
                     res = hkbCompiledExpressionSet_getVariableAsFloat((char**)&varSet->unk30, variableValueSet, varBase, toIdMap, idx);

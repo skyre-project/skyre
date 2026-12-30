@@ -6,7 +6,7 @@ struct Struct_141251cc0_a1 {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int want;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141251cc0_a1) == 0x14, "Struct_141251cc0_a1 layout");
 }
@@ -19,7 +19,7 @@ extern "C" unsigned char sub_141251cc0(Struct_141251cc0_a1* self /* src: GUESS (
     unsigned unk10, unk08;
     if (want == 0)
         goto store;
-    unk10 = self->unk10;
+    unk10 = self->want;
     if (want == unk10)
         goto store;
     unk08 = self->unk08;
@@ -32,7 +32,7 @@ extern "C" unsigned char sub_141251cc0(Struct_141251cc0_a1* self /* src: GUESS (
         r = ok;
         if (!ok)
             return r;
-        unk10 = self->unk10;
+        unk10 = self->want;
         goto grow;
     }
     if (want < unk10)
@@ -40,6 +40,6 @@ extern "C" unsigned char sub_141251cc0(Struct_141251cc0_a1* self /* src: GUESS (
 grow:
     ConstructElem34Range(self, unk10, want - unk10);
 store:
-    self->unk10 = want;
+    self->want = want;
     return r;
 }

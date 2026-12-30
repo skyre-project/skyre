@@ -14,7 +14,7 @@ struct Struct_1415c5da0_creationName;
 namespace {
 // Struct_1415c5da0_creationName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c5da0_creationName {
-    Struct_1415c5da0_creationName* unk00;  // 00
+    Struct_1415c5da0_creationName* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -44,10 +44,10 @@ namespace {
 // Struct_1415c5da0_page: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c5da0_page {
     unsigned char _pad_0[0x68];
-    void* unk68;                         // 68
+    void* creationName;                         // 68  src: GUESS (low)
     Struct_1415c5da0_page_unk70* unk70;  // 70
     unsigned char _pad_78[0x188];
-    void* unk200;  // 200
+    void* dlg;  // 200  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c5da0_page) == 0x208, "Struct_1415c5da0_page layout");
 }
@@ -147,16 +147,16 @@ struct FuncStorage {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415c5da0(Struct_1415c5da0_page* page /* src: GUESS (low) owner page holding the dialog pointer at +0x200 */) {
     DialogYesNo* dlg = new DialogYesNo();  // src: GUESS (medium) new yes/no dialog instance
-    page->unk200 = dlg;
+    page->dlg = dlg;
 
     const char* prompt = (const char*)StringInternMap_GetOrInsert(str_CreationsSurePromptDelete);  // src: GUESS (medium) localized prompt text
     StdString str(prompt);  // src: GUESS (medium) message string built up from several parts
 
     std_string_append_14530((u64*)&str, str_Space_4, 1);
 
-    const Struct_1415c5da0_creationName* creationName = (Struct_1415c5da0_creationName*)page->unk68;  // src: GUESS (low) name of the creation being deleted
+    const Struct_1415c5da0_creationName* creationName = (Struct_1415c5da0_creationName*)page->creationName;  // src: GUESS (low) name of the creation being deleted
     if ((u64)creationName->unk18 >= 0x10)
-        creationName = creationName->unk00;
+        creationName = creationName->next;
     u64 nameLen = -1;  // src: GUESS (medium) length of the creation name
     do {
         ++nameLen;
@@ -192,9 +192,9 @@ extern "C" void sub_1415c5da0(Struct_1415c5da0_page* page /* src: GUESS (low) ow
     if (str.res >= 0x10)
         cstr = str.ptr;
 
-    UI_DialogYesNo_InitChildWidgets((char*)page->unk200, (long long)&xmm_local, (long long)cstr, (char*)&yesCallback, (char*)&noCallback);
+    UI_DialogYesNo_InitChildWidgets((char*)page->dlg, (long long)&xmm_local, (long long)cstr, (char*)&yesCallback, (char*)&noCallback);
 
-    UI_DialogYesNo* val = (UI_DialogYesNo*)page->unk200;  // src: GUESS (medium) dialog to enqueue
+    UI_DialogYesNo* val = (UI_DialogYesNo*)page->dlg;  // src: GUESS (medium) dialog to enqueue
     Struct_1415c5da0_vec* vec = (Struct_1415c5da0_vec*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (low) dialog queue vector
     char* end = (char*)vec->unk08;  // src: GUESS (medium) queue end pointer
     if ((char*)vec->unk10 == end) {

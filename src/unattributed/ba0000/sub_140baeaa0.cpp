@@ -29,7 +29,7 @@ struct Struct_140baeaa0_record {
     unsigned char unk00;                // 00
     unsigned char unk01;                // 01
     unsigned char _pad_2[0x1];
-    unsigned char unk03;                // 03
+    unsigned char outSize;                // 03  src: GUESS (low)
     unsigned char unk04;                // 04
     unsigned char unk05;                // 05
     unsigned char unk06;                // 06
@@ -121,7 +121,7 @@ extern "C" void sub_140baeaa0(void** ctx /* src: GUESS (medium) */, Struct_140ba
 
     Opaque_140baeaa0_entry* entry = (Opaque_140baeaa0_entry*)*(void**)((char*)(*ctx) + (uint64_t)record->unk01 * 0x90 + 0x1D18);  // src: GUESS (medium)
     int kind = hkpCollisionDispatcher_GetAgentTypeFromProcessFunc(entry) - 1;  // src: GUESS (medium)
-    *outSize = record->unk03;
+    *outSize = record->outSize;
     switch (kind) {
     case 0:
         sub_140baf000(payload);

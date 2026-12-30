@@ -75,7 +75,7 @@ namespace {
 // Struct_140d1a910_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1a910_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d1a910_node) == 0x18, "Struct_140d1a910_node layout");
@@ -118,7 +118,7 @@ extern "C" long long sub_140d1a910(Struct_140d1a910_a1* owner /* src: GUESS (med
     Struct_140d1a910_node* node = owner->unk20;
     if (node) {
         unsigned long long idx = 0;
-        unsigned long long cnt = node->unk08;
+        unsigned long long cnt = node->count;
         unsigned long long* p = (unsigned long long*)&node->unk10;
         do {
             if (*p != 0xFFFFFFFFFFFFFFFEull)

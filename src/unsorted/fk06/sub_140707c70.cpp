@@ -176,7 +176,7 @@ namespace {
 // Struct_140707c70_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140707c70_found {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long linkPtr;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140707c70_found) == 0x30, "Struct_140707c70_found layout");
 }
@@ -614,7 +614,7 @@ extern "C" void sub_140707c70(AIProcess* aiRunner /* src: GUESS (medium) */, Act
                         float threshZ = kFloat_100;
                         bool sameCell = true;
                         if (found) {
-                            uintptr_t linkPtr = found->unk28;
+                            uintptr_t linkPtr = found->linkPtr;
                             Struct_140707c70_doorObj* doorObj = (Struct_140707c70_doorObj*)(linkPtr ? (char*)(linkPtr - 0x28) : nullptr);
                             if (doorObj) {
                                 _InterlockedIncrement((volatile long*)&doorObj->unk30);

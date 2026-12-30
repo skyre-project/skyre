@@ -59,7 +59,7 @@ namespace {
 struct Struct_1405ea380_container {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405ea380_container) == 0x18, "Struct_1405ea380_container layout");
@@ -72,7 +72,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 extern "C" long long sub_1405ea380(Struct_1405ea380_container* container /* src: GUESS (medium) */, Opaque_1405ea380_unusedArg* unusedArg /* src: GUESS (low) */, char compactMode /* src: GUESS (low) */) {
     unsigned prevFlag = 0;  // src: GUESS (medium)
     Struct_1405ea380_handleItem* handleItem = 0;  // src: GUESS (medium)
-    unsigned count = container->unk10;  // src: GUESS (medium)
+    unsigned count = container->count;  // src: GUESS (medium)
     Struct_1405ea380_cur* cur = 0;  // src: GUESS (medium)
     if (count)
         cur = (Struct_1405ea380_cur*)container->unk00;
@@ -92,15 +92,15 @@ extern "C" long long sub_1405ea380(Struct_1405ea380_container* container /* src:
         if (expired) {
             if (compactMode) {
                 long long idx = ((char*)cur - (char*)container->unk00) / 0x18;  // src: GUESS (medium)
-                unsigned cnt = container->unk10;  // src: GUESS (medium)
+                unsigned cnt = container->count;  // src: GUESS (medium)
                 unsigned rem = cnt - (unsigned)idx - 1;  // src: GUESS (low)
                 int n = 1;  // src: GUESS (low)
                 if (rem < 1)
                     n = rem;
                 u64 byteOffset = 0x18ULL * (unsigned)idx;  // src: GUESS (low)
-                BSTArrayBase_MoveItems(&container->unk10, container->unk00, idx, cnt - n, n, 0x18);
-                count = container->unk10 - 1;
-                container->unk10 = count;
+                BSTArrayBase_MoveItems(&container->count, container->unk00, idx, cnt - n, n, 0x18);
+                count = container->count - 1;
+                container->count = count;
                 if (count)
                     cur = (Struct_1405ea380_cur*)((char*)container->unk00 + byteOffset);
                 else
@@ -109,15 +109,15 @@ extern "C" long long sub_1405ea380(Struct_1405ea380_container* container /* src:
                 char* base = (char*)container->unk00;  // src: GUESS (medium)
                 long long diff = (char*)cur - (char*)container->unk00;  // src: GUESS (medium)
                 long long index = diff / 0x18;  // src: GUESS (medium)
-                count = container->unk10;
+                count = container->count;
                 if (count == 1) {
                     if (base) {
-                        container->unk10 = 0;
+                        container->count = 0;
                         count = 0;
                     }
                 } else {
-                    BSTArrayBase_MoveItems(&container->unk10, base, index, index + 1, count - (unsigned)index - 1, 0x18);
-                    count = --container->unk10;
+                    BSTArrayBase_MoveItems(&container->count, base, index, index + 1, count - (unsigned)index - 1, 0x18);
+                    count = --container->count;
                 }
                 if (count) {
                     cur = (Struct_1405ea380_cur*)((Struct_1405ea380_unk00_el*)container->unk00)[(unsigned)index].unk00;
@@ -128,7 +128,7 @@ extern "C" long long sub_1405ea380(Struct_1405ea380_container* container /* src:
             }
         } else {
             ++cur;
-            count = container->unk10;
+            count = container->count;
         }
     }
     return ret;  // src: GUESS (low)

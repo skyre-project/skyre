@@ -33,9 +33,9 @@ struct Struct_140253450_srcBytes {
     unsigned char _pad_0[0x8];
     char unk08;                         // 08
     char unk09;                         // 09
-    char unk0A;                         // 0A
+    char rank;                         // 0A  src: GUESS (low)
     unsigned char _pad_B[0x5];
-    long long unk10;  // 10
+    long long music;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140253450_srcBytes) == 0x18, "Struct_140253450_srcBytes layout");
 }
@@ -400,20 +400,20 @@ void TESRegionDataSound::BlendInto(TESRegionData* apRegionData /* name src: FO4_
             return;
         srcFlag8 = srcBytes->unk08;
         if (((char*)this)[8]) {
-            if (srcFlag8 && (unsigned char)srcBytes->unk0A > (unsigned char)((char*)this)[0xA])
+            if (srcFlag8 && (unsigned char)srcBytes->rank > (unsigned char)((char*)this)[0xA])
                 goto L10;
             return;
         } else {
             if (srcFlag8)
                 goto L10;
             {
-                unsigned char srcRank = srcBytes->unk0A;  // src: GUESS (medium) src rank byte at +0xA
+                unsigned char srcRank = srcBytes->rank;  // src: GUESS (medium) src rank byte at +0xA
                 unsigned char dstRank = ((char*)this)[0xA];  // src: GUESS (medium) dst rank byte at +0xA
                 if (srcRank > dstRank) {
-                    long long srcMusic = srcBytes->unk10;  // src: GUESS (medium) music pointer copied from src
+                    long long srcMusic = srcBytes->music;  // src: GUESS (medium) music pointer copied from src
                     if (srcMusic != (long long)this->music) {
                         *(long long*)&this->music = srcMusic;
-                        srcRank = srcBytes->unk0A;
+                        srcRank = srcBytes->rank;
                     }
                 }
                 int mixA = (int)srcRank * (100 - (int)dstRank) + (int)dstRank * (int)dstRank;  // src: GUESS (low) weighted term
@@ -434,9 +434,9 @@ void TESRegionDataSound::BlendInto(TESRegionData* apRegionData /* name src: FO4_
     L10:
         ((char*)this)[8] = srcFlag8;
     L11:
-        TESRegionData_SetPriority(this, (int)(unsigned char)srcBytes->unk0A);
+        TESRegionData_SetPriority(this, (int)(unsigned char)srcBytes->rank);
         {
-            long long srcMusic2 = srcBytes->unk10;  // src: GUESS (medium) music pointer copied from src
+            long long srcMusic2 = srcBytes->music;  // src: GUESS (medium) music pointer copied from src
             if (srcMusic2 != (long long)this->music)
                 *(long long*)&this->music = srcMusic2;
         }

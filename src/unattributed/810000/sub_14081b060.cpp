@@ -24,7 +24,7 @@ struct Struct_14081b060_searchList {
     unsigned char _pad_0[0x8];
     void* targetArray;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14081b060_searchList) == 0x20, "Struct_14081b060_searchList layout");
@@ -138,7 +138,7 @@ extern "C" ResultArray* sub_14081b060(Struct_14081b060_searchList* searchList /*
     float scale = fMovementTargetAvoidRadiusMult;
     float maxDistSq = (offsetX * offsetX + offsetY * offsetY + offsetZ * offsetZ + radius * radius) * (scale * scale);
 
-    unsigned count = searchList->unk18;
+    unsigned count = searchList->count;
     if (count) {
         size_t offset = 0;
         size_t remaining = count;

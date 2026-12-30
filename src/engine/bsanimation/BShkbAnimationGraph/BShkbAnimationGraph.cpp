@@ -252,7 +252,7 @@ namespace {
 struct Struct_140ba4350_self {
     unsigned char _pad_0[0x38];
     char* unk38;                        // 38
-    int unk40;                          // 40
+    int unregisterCount;                          // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     Struct_140ba4350_unk48* unk48;  // 48
 };
@@ -394,7 +394,7 @@ namespace {
 // Struct_140bca490_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bca490_slot {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int firstTag;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bca490_slot) == 0x18, "Struct_140bca490_slot layout");
@@ -404,9 +404,9 @@ namespace {
 // Struct_140bd3040_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd3040_node {
     long long unk00;                    // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    Struct_140bd3040_node* unk10;  // 10
+    Struct_140bd3040_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd3040_node) == 0x18, "Struct_140bd3040_node layout");
 }
@@ -424,7 +424,7 @@ namespace {
 // Struct_140bd3a00_ragdollObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd3a00_ragdollObj {
     unsigned char _pad_0[0x10];
-    Struct_140bd3a00_ragdollSub* unk10;  // 10
+    Struct_140bd3a00_ragdollSub* ragdollSub;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd3a00_ragdollObj) == 0x18, "Struct_140bd3a00_ragdollObj layout");
 }
@@ -432,7 +432,7 @@ static_assert(sizeof(Struct_140bd3a00_ragdollObj) == 0x18, "Struct_140bd3a00_rag
 namespace {
 // Struct_140bd3a00_ragdollSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd3a00_ragdollSub {
-    Struct_140bd3a00_ragdollSubChild* unk00;  // 00
+    Struct_140bd3a00_ragdollSubChild* ragdollSubChild;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd3a00_ragdollSub) == 0x8, "Struct_140bd3a00_ragdollSub layout");
 }
@@ -471,7 +471,7 @@ namespace {
 // Struct_140bd4700_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd4700_cur {
     unsigned char _pad_0[0x8];
-    Struct_140bd4700_cur* unk08;  // 08
+    Struct_140bd4700_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd4700_cur) == 0x10, "Struct_140bd4700_cur layout");
 }
@@ -498,7 +498,7 @@ namespace {
 struct Struct_140bca490_arrHdr {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_140bca490_curData* unk08;  // 08
+    Struct_140bca490_curData* notify;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bca490_arrHdr) == 0x10, "Struct_140bca490_arrHdr layout");
 }
@@ -507,8 +507,8 @@ namespace {
 // Struct_140bd34e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd34e0_entry {
     long long unk00;                    // 00
-    long long unk08;                    // 08
-    Struct_140bd34e0_entry* unk10;      // 10
+    long long index;                    // 08  src: GUESS (low)
+    Struct_140bd34e0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd34e0_entry) == 0x18, "Struct_140bd34e0_entry layout");
 }
@@ -517,8 +517,8 @@ namespace {
 // Struct_140bd36a0_sub1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd36a0_sub1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* scanPtr;                        // 10  src: GUESS (low)
+    int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bd36a0_sub1) == 0x20, "Struct_140bd36a0_sub1 layout");
@@ -530,7 +530,7 @@ struct Struct_140bd3d20_sub {
     unsigned char _pad_0[0x28];
     void* unk28;  // 28
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int subCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140bd3d20_sub) == 0x40, "Struct_140bd3d20_sub layout");
@@ -542,7 +542,7 @@ struct Struct_140bca620_entry {
     unsigned long long unk00;           // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bca620_entry) == 0x18, "Struct_140bca620_entry layout");
 }
@@ -551,9 +551,9 @@ namespace {
 // Struct_140bd3100_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd3100_node {
     long long unk00;                    // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd3100_node) == 0x18, "Struct_140bd3100_node layout");
 }
@@ -562,14 +562,14 @@ namespace {
 // Struct_140bd4870_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd4870_v3 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* bodyCursor;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* cList;                        // 20  src: GUESS (low)
+    int numConstraints;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* indexCursor;                        // 30  src: GUESS (low)
+    int indexCount;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
     unsigned long long unk40;  // 40
 };
@@ -1456,7 +1456,7 @@ namespace {
 // Struct_140bd3fe0_typeInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd3fe0_typeInfo {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd3fe0_typeInfo) == 0x10, "Struct_140bd3fe0_typeInfo layout");
 }
@@ -1464,8 +1464,8 @@ namespace {
 // Struct_140bd3fe0_listObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd3fe0_listObj {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* listData;                        // 10  src: GUESS (low)
+    int listCount;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bd3fe0_listObj) == 0x20, "Struct_140bd3fe0_listObj layout");
@@ -1620,7 +1620,7 @@ void BShkbAnimationGraph::SetGraphVariableInt() {
             self, *(void**)(((char*)this->pendingRegisters.data) + 8 * (long long)i), 6);
         hkReferencedObject_RemoveReference(*(RefObj**)(((char*)this->pendingRegisters.data) + 8 * (long long)i));
     }
-    int unregisterCount = self->unk40;  // src: GUESS (medium)
+    int unregisterCount = self->unregisterCount;  // src: GUESS (medium)
     if (unregisterCount > 0) {
         long long entryOffset = 0;  // src: GUESS (low)
         do {
@@ -1629,7 +1629,7 @@ void BShkbAnimationGraph::SetGraphVariableInt() {
             --unregisterCount;
         } while (unregisterCount);
     }
-    self->unk40 = 0;
+    self->unregisterCount = 0;
     this->pendingRegisters.capacity = 0;
 }
 
@@ -1702,15 +1702,15 @@ int* BShkbAnimationGraph::GetVariableSlot(long long* key /* src: GUESS (medium) 
         if (buckets) {
             unsigned long long bucketIdx = (dbData->entryCount - 1u) & hash[0];  // src: GUESS (medium) mask = bucketCount - 1
             Struct_140bd34e0_entry* node = &((Struct_140bd34e0_entry*)buckets)[bucketIdx];  // src: GUESS (medium) node: key, index, next
-            if (node->unk10 != 0) {
+            if (node->next != 0) {
                 do {
                     if (node->unk00 == *key) {
-                        int index = node->unk08;  // src: GUESS (medium) stored index into entries
+                        int index = node->index;  // src: GUESS (medium) stored index into entries
                         if (index < 0) return 0;
                         if (entries->count <= index) return 0;  // bounds check against element count
                         return (int*)(&((unsigned int*)entries->data)[(long long)index]);
                     }
-                    node = node->unk10;
+                    node = node->next;
                 } while ((long long*)node != (long long*)dbData->entries);  // sentinel end node
             }
         }
@@ -1750,7 +1750,7 @@ long long BShkbAnimationGraph::InsertSortedRecord(int tag /* src: GUESS (medium)
         slot = (Struct_140bca490_slot*)&this->stateTags.data;
         if ((*(int*)&this->stateTags.capacity) >= 0)
             slot = (Struct_140bca490_slot*)(*(char**)&this->stateTags.data);
-        prevFirstTag = slot->unk10;
+        prevFirstTag = slot->firstTag;
     } else {
         prevFirstTag = 0;
     }
@@ -1810,13 +1810,13 @@ LABEL_26:
         goto LABEL_30;
     curData = (Struct_140bca490_curData*)&this->stateTags.data;
     if (arrHdr->unk00 >= 0)
-        curData = arrHdr->unk08;
+        curData = arrHdr->notify;
     if (prevFirstTag != curData->unk10) {
     LABEL_30:
         notifyArg = 0;
-        notifyArg = (Struct_140bca490_notifyArg*)&arrHdr->unk08;
+        notifyArg = (Struct_140bca490_notifyArg*)&arrHdr->notify;
         if (arrHdr->unk00 >= 0)
-            notifyArg = (Struct_140bca490_notifyArg*)arrHdr->unk08;
+            notifyArg = (Struct_140bca490_notifyArg*)arrHdr->notify;
         return BShkbAnimationGraph_SetVariableInt(this, g_striState, (char*)&notifyArg->unk10, hi);
     }
     return (long long)curData;
@@ -1850,7 +1850,7 @@ void BShkbAnimationGraph::RemoveVariableBinding(int tag /* src: GUESS (high) */,
         return;
     dataTag = (this->stateTags.capacity);
     dataBase = (Struct_140bca490_slot*)((dataTag >= 0) ? ((char*)this->stateTags.data) : ((char*)&this->stateTags.data));
-    firstTag = dataBase->unk10;
+    firstTag = dataBase->firstTag;
     scanIdx = 0;
     recCount = this->stateTagCount;
     foundIdx = -1;
@@ -1884,7 +1884,7 @@ LABEL26:
     if ((int)this->stateTagCount != 0) {
         curTag = (this->stateTags.capacity);
         firstRec = (Struct_140bca490_slot*)((curTag >= 0) ? ((char*)this->stateTags.data) : ((char*)&this->stateTags.data));
-        if (firstTag != firstRec->unk10) {
+        if (firstTag != firstRec->firstTag) {
             firstElem = (Struct_140bca620_firstElem*)((curTag >= 0) ? ((char*)this->stateTags.data) : ((char*)&this->stateTags.data));
             this->SetVariableInt((unsigned long long*)g_striState, &firstElem->unk10, (void*)scanIdx);
         }
@@ -1899,10 +1899,10 @@ LABEL26:
     if (!bucket)
         return;
     entry = &((Struct_140bca620_entry*)bucket)[(hashLo & (unsigned)((int)dbData->entryCount - 1))];
-    if (entry->unk10 == nullptr)
+    if (entry->next == nullptr)
         return;
     while (entry->unk00 != *(unsigned long long*)g_striState) {
-        entry = (Struct_140bca620_entry*)entry->unk10;
+        entry = (Struct_140bca620_entry*)entry->next;
         if ((char*)entry == (char*)dbData->entries)
             return;
     }
@@ -1938,14 +1938,14 @@ bool BShkbAnimationGraph::SetGraphVariableBool(long long* key /* src: GUESS (med
             if (((Struct_140bca010_unk10_el*)buckets)[bucket].unk10 != 0) {
                 do {
                     if (node->unk00 == *key) {
-                        int index = node->unk08;  // src: GUESS (medium)
+                        int index = node->index;  // src: GUESS (medium)
                         if (index >= 0 && index < behaviorData->count) {
                             ((unsigned*)behaviorData->data)[(long long)index] = val;
                             return true;
                         }
                         break;
                     }
-                    node = node->unk10;
+                    node = node->next;
                 } while ((char*)node != (char*)projectDB->entries);
             }
         }
@@ -1968,13 +1968,13 @@ bool BShkbAnimationGraph::SetGraphVariableFloat(long long* key /* src: GUESS (me
     if (bucketTable == 0) return false;
     unsigned long long bucketIndex = (projectDB->entryCount - 1u) & (unsigned long long)hash;  // src: GUESS (low)
     Struct_140bd3100_node* node = &((Struct_140bd3100_node*)bucketTable)[bucketIndex];  // src: GUESS (medium)
-    if (node->unk10 == nullptr) return false;
+    if (node->next == nullptr) return false;
     for (;;) {
         if (node->unk00 == *key) break;
-        node = (Struct_140bd3100_node*)node->unk10;
+        node = (Struct_140bd3100_node*)node->next;
         if ((char*)node == (char*)projectDB->entries) return false;
     }
-    long long index = node->unk08;  // src: GUESS (medium)
+    long long index = node->index;  // src: GUESS (medium)
     if (index < 0 || (int)index >= graphArray->count) return false;
     ((unsigned*)graphArray->data)[index] = *(unsigned*)&floatValue;
     return true;
@@ -1996,17 +1996,17 @@ bool BShkbAnimationGraph::SetGraphVariableInt(long long* key, int val) {
     if (!buckets) return false;
     unsigned long long bucketIndex = ((int)dbHelper->entryCount - 1u) & hash[0];  // src: GUESS (low)
     Struct_140bd3100_node* node = &((Struct_140bd3100_node*)buckets)[bucketIndex];  // src: GUESS (medium)
-    if (node->unk10 == nullptr) return false;
+    if (node->next == nullptr) return false;
     do {
         if (node->unk00 == *key) {
-            long long slot = node->unk08;  // src: GUESS (low)
+            long long slot = node->index;  // src: GUESS (low)
             if (slot >= 0 && (int)slot < resolvedArray->count) {
                 ((int*)resolvedArray->data)[slot] = val;
                 return true;
             }
             return false;
         }
-        node = (Struct_140bd3100_node*)node->unk10;
+        node = (Struct_140bd3100_node*)node->next;
     } while ((char*)node != (char*)dbHelper->entries);
     return false;
 }
@@ -2028,10 +2028,10 @@ char BShkbAnimationGraph::GetGraphVariableBool(unsigned long long* key__p /* src
     unsigned bucketMask = projectDB->entryCount - 1;  // src: GUESS (medium)
     u64 bucketIndex = hash & bucketMask;  // src: GUESS (medium)
     Struct_140bca620_entry* entry = &((Struct_140bca620_entry*)bucketArray)[bucketIndex];  // src: GUESS (medium)
-    if (!entry->unk10)
+    if (!entry->next)
         return 0;
     while (entry->unk00 != key->unk00) {
-        entry = (Struct_140bca620_entry*)entry->unk10;
+        entry = (Struct_140bca620_entry*)entry->next;
         if ((char*)entry == (char*)projectDB->entries)
             return 0;
     }
@@ -2059,11 +2059,11 @@ char BShkbAnimationGraph::GetGraphVariableFloat(unsigned long long* key__p /* sr
     // bucket count is a power of two, so count-1 works as a mask
     unsigned long long bucketIndex = key_out & (unsigned)(dbData->entryCount - 1);  // src: GUESS (medium)
     Struct_140bca620_entry* entry = &((Struct_140bca620_entry*)bucketTable)[bucketIndex];  // src: GUESS (medium)
-    if (!entry->unk10)
+    if (!entry->next)
         return 0;
     // walk the chain until the key matches or we return to the sentinel at dbData+0x88
     while (entry->unk00 != (unsigned long long)key->hash) {
-        entry = (Struct_140bca620_entry*)entry->unk10;
+        entry = (Struct_140bca620_entry*)entry->next;
         if ((char*)entry == (char*)dbData->entries)
             return 0;
     }
@@ -2092,14 +2092,14 @@ bool BShkbAnimationGraph::GetGraphVariableInt(long long* key__p /* src: GUESS (m
             if (((Struct_140bca010_unk10_el*)buckets)[bucketIndex].unk10 != 0) {
                 do {
                     if (entry->unk00 == (long long)key->unk00) {
-                        int index = entry->unk08;  // src: GUESS (medium)
+                        int index = entry->index;  // src: GUESS (medium)
                         if (-1 < index && index < graphVars->count) {
                             *out = ((int*)graphVars->data)[(long long)index];
                             return true;
                         }
                         break;
                     }
-                    entry = entry->unk10;
+                    entry = entry->next;
                 } while ((long long*)entry != (long long*)hashMap->entries);  // sentinel node ends the bucket chain
             }
         }
@@ -2141,36 +2141,36 @@ bool BShkbAnimationGraph::AddRagdollToWorld() {
 
             if (curTarget != (char*)ahkWorld) {
                 Struct_140bd36a0_sub1* sub1 = (Struct_140bd36a0_sub1*)GetSubObj((char*)this);
-                int count = sub1->unk18;
+                int count = sub1->count;
 
                 ScrapArray scrap(count, savedBytes);
                 ScrapEntry* arr = scrap.data;
 
-                for (int i = 0; i < sub1->unk18; ++i) {
-                    char* elem = ((char**)sub1->unk10)[(ptrdiff_t)i];
+                for (int i = 0; i < sub1->count; ++i) {
+                    char* elem = ((char**)sub1->scanPtr)[(ptrdiff_t)i];
                     arr[i].v0 = _mm_loadu_ps((const float*)(elem + 0x230));
-                    elem = ((char**)sub1->unk10)[(ptrdiff_t)i];
+                    elem = ((char**)sub1->scanPtr)[(ptrdiff_t)i];
                     arr[i].v1 = _mm_loadu_ps((const float*)(elem + 0x240));
-                    elem = ((char**)sub1->unk10)[(ptrdiff_t)i];
+                    elem = ((char**)sub1->scanPtr)[(ptrdiff_t)i];
                     arr[i].v2 = _mm_loadu_ps((const float*)(elem + 0x1A0));
-                    elem = ((char**)sub1->unk10)[(ptrdiff_t)i];
+                    elem = ((char**)sub1->scanPtr)[(ptrdiff_t)i];
                     arr[i].v3 = _mm_loadu_ps((const float*)(elem + 0x1E0));
                 }
 
                 this->InitRagdollImpl();
 
-                for (int i = 0; i < sub1->unk18; ++i) {
-                    char* elem = ((char**)sub1->unk10)[(ptrdiff_t)i];
+                for (int i = 0; i < sub1->count; ++i) {
+                    char* elem = ((char**)sub1->scanPtr)[(ptrdiff_t)i];
                     hkpEntity_Activate(elem);
                     hkpMotion* ifc = (hkpMotion*)(elem + 0x150);
                     ifc->setLinearVelocity(&arr[i].v0);
 
-                    elem = ((char**)sub1->unk10)[(ptrdiff_t)i];
+                    elem = ((char**)sub1->scanPtr)[(ptrdiff_t)i];
                     hkpEntity_Activate(elem);
                     ifc = (hkpMotion*)(elem + 0x150);
                     ifc->setAngularVelocity(&arr[i].v1);
 
-                    elem = ((char**)sub1->unk10)[(ptrdiff_t)i];
+                    elem = ((char**)sub1->scanPtr)[(ptrdiff_t)i];
                     hkpRigidBody_setPosition_4cef0((hkpRigidBody*)elem, (clib::hkVector4f*)&arr[i].v2, &arr[i].v3);
                 }
             }
@@ -2203,8 +2203,8 @@ bool BShkbAnimationGraph::RemoveRagdollFromWorld() {
         if (ragdollInst && hkbRagdollDriver_getRagdoll(ragdollInst)) {
             char* ragdollInstRefresh = (char*)this->characterInstance.unk30;  // src: GUESS (medium)
             Struct_140bd3a00_ragdollObj* ragdollObj = (Struct_140bd3a00_ragdollObj*)(ragdollInstRefresh ? (char*)hkbRagdollDriver_getRagdoll(ragdollInstRefresh) : 0);  // src: GUESS (medium)
-            Struct_140bd3a00_ragdollSub* ragdollSub = ragdollObj->unk10;  // src: GUESS (low)
-            Struct_140bd3a00_ragdollSubChild* ragdollSubChild = ragdollSub->unk00;  // src: GUESS (low)
+            Struct_140bd3a00_ragdollSub* ragdollSub = ragdollObj->ragdollSub;  // src: GUESS (low)
+            Struct_140bd3a00_ragdollSubChild* ragdollSubChild = ragdollSub->ragdollSubChild;  // src: GUESS (low)
             refreshNode = (Struct_140bd3a00_refreshNode*)(ragdollSubChild ? (char*)ragdollSubChild->unk10 : 0);
             if (refreshNode) {
                 char* refreshTarget = (char*)refreshNode->unk430;  // src: GUESS (low)
@@ -2288,7 +2288,7 @@ void BShkbAnimationGraph::SetRagdollConstraintsFromBhkConstraints() {
         if (!sub || !curItem)
             continue;
 
-        uint32_t subCount = sub->unk38;  // src: GUESS (low)
+        uint32_t subCount = sub->subCount;  // src: GUESS (low)
         for (uint32_t j = 0; j < subCount; ++j) {
             void** child = ((void***)sub->unk28)[j];  // src: GUESS (low)
             if (!child)
@@ -2334,10 +2334,10 @@ void BShkbAnimationGraph::RemoveAttachmentsFromWorldImpl() {
         do {
             int32_t matchIdx = 0;  // src: GUESS (low) (index of match in owner array, -1 if none)
             int64_t scanIdx = 0;  // src: GUESS (low) (loop counter while scanning owner array)
-            int64_t count = ownerData->unk18;
+            int64_t count = ownerData->count;
             if (count > 0) {
                 uint64_t target = *(uint64_t*)((char*)items + offset);
-                uint64_t* scanPtr = (uint64_t*)ownerData->unk10;  // src: GUESS (low) (cursor into owner array)
+                uint64_t* scanPtr = (uint64_t*)ownerData->scanPtr;  // src: GUESS (low) (cursor into owner array)
                 while (*scanPtr != target) {
                     ++matchIdx;
                     ++scanIdx;
@@ -2393,7 +2393,7 @@ void BShkbAnimationGraph::ToggleSyncOnUpdate(bool disable /* src: GUESS (medium)
                                 found = true;
                                 break;
                             }
-                            cur = cur->unk08;
+                            cur = cur->next;
                             if (!cur) break;
                         }
                     }
@@ -2431,7 +2431,7 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
     if (!ragdoll || !havokWorld)
         return;
 
-    Struct_140bd36a0_cur0* firstBody = (Struct_140bd36a0_cur0*)*(char**)ragdoll->unk10;
+    Struct_140bd36a0_cur0* firstBody = (Struct_140bd36a0_cur0*)*(char**)ragdoll->bodyCursor;
     if (!firstBody || !firstBody->unk10)
         return;
 
@@ -2445,7 +2445,7 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
         intptr_t bodyIndex = 0;
         int cap = arr.capAndFlags;
         while (true) {
-            char* item = ((char**)ragdoll->unk10)[bodyIndex];
+            char* item = ((char**)ragdoll->bodyCursor)[bodyIndex];
             if (arr.size == (cap & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &arr, 8);
             }
@@ -2472,14 +2472,14 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
         }
     }
 
-    intptr_t numConstraints = ragdoll->unk28;
+    intptr_t numConstraints = ragdoll->numConstraints;
     if (numConstraints > 0) {
         for (intptr_t i = 0; i < numConstraints; ++i) {
-            char** cList = (char**)ragdoll->unk20;
+            char** cList = (char**)ragdoll->cList;
             Struct_140bd36a0_cur0* cItem = (Struct_140bd36a0_cur0*)cList[i];
             if (!cItem->unk10) {
                 hkpWorld_addConstraint(havokWorld, (char*)cItem);
-                cList = (char**)ragdoll->unk20;
+                cList = (char**)ragdoll->cList;
             }
             Opaque_140bd4870_target* target = (Opaque_140bd4870_target*)((Struct_140bd4870_i*)cList[i])->unk28;
             int idx1 = 0;
@@ -2487,7 +2487,7 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
             intptr_t searchCount = ragdoll->unk18;
             intptr_t foundIdx = -1;
             if (searchCount > 0) {
-                void** bodyCursor = (void**)ragdoll->unk10;
+                void** bodyCursor = (void**)ragdoll->bodyCursor;
                 while (*bodyCursor != target) {
                     ++idx1;
                     ++j;
@@ -2496,10 +2496,10 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
                         goto not_found;
                 }
                 if (idx1 != -1) {
-                    intptr_t indexCount = ragdoll->unk38;
+                    intptr_t indexCount = ragdoll->indexCount;
                     if (indexCount > 0) {
                         foundIdx = 0;
-                        int* indexCursor = (int*)ragdoll->unk30;
+                        int* indexCursor = (int*)ragdoll->indexCursor;
                         while (*indexCursor != idx1) {
                             ++foundIdx;
                             ++indexCursor;
@@ -2516,7 +2516,7 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float dt /* src: GUESS (low) */)
             if (!*(unsigned char*)hkpConstraintInstance_isEnabled(cList[i], flagOut) &&
                 foundIdx != -1 &&
                 ((Struct_140bd4870_x28_el*)(*(uintptr_t*)&((Struct_140bd4870_unk40*)ragdoll->unk40)->unk28))[foundIdx].unk08) {
-                hkpConstraintInstance_setEnabled((hkpConstraintInstance*)((void**)ragdoll->unk20)[i], true);
+                hkpConstraintInstance_setEnabled((hkpConstraintInstance*)((void**)ragdoll->cList)[i], true);
             }
         }
     }
@@ -2670,11 +2670,11 @@ char BShkbAnimationGraph::GetVariableValue(unsigned long long* keyPtr /* src: GU
         return 0;
     unsigned long long bucketIndex = (unsigned long long)(projectDB->entryCount - 1) & (unsigned long long)keyHash;  // src: GUESS (low)
     Struct_140bca620_entry* bucketEntry = (Struct_140bca620_entry*)&((Struct_140bd5520_bucketTable_el*)bucketTable)[(bucketIndex * 3)];  // src: GUESS (medium)
-    if (!bucketEntry->unk10)
+    if (!bucketEntry->next)
         return 0;
     unsigned long long keyValue = *keyPtr;  // src: GUESS (medium)
     while (bucketEntry->unk00 != keyValue) {
-        bucketEntry = (Struct_140bca620_entry*)bucketEntry->unk10;
+        bucketEntry = (Struct_140bca620_entry*)bucketEntry->next;
         if ((char*)bucketEntry == (char*)projectDB->entries)
             return 0;
     }
@@ -2701,10 +2701,10 @@ char BShkbAnimationGraph::FindVariableValue(unsigned long long* key /* src: GUES
         return 0;
     // 0x18-byte bucket entries; index is hash masked by (count - 1)
     Struct_140bca620_entry* entry = &((Struct_140bca620_entry*)buckets)[(unsigned long long)(hash & (unsigned)((int)dbData->entryCount - 1))];  // src: GUESS (medium)
-    if (!entry->unk10)
+    if (!entry->next)
         return 0;
     while (entry->unk00 != *key) {
-        entry = (Struct_140bca620_entry*)entry->unk10;
+        entry = (Struct_140bca620_entry*)entry->next;
         if ((char*)entry == (char*)dbData->entries)
             return 0;
     }
@@ -2725,10 +2725,10 @@ char BShkbAnimationGraph::LookupAndStoreValue(unsigned long long* key /* src: GU
     if (!bucketArray)
         return 0;
     Struct_140bca620_entry* entry = &((Struct_140bca620_entry*)bucketArray)[(hashOut & (unsigned long long)(unsigned)((int)projectDB->entryCount - 1))];  // src: GUESS (medium)
-    if (!entry->unk10)
+    if (!entry->next)
         return 0;
     while (entry->unk00 != *key) {
-        entry = (Struct_140bca620_entry*)entry->unk10;
+        entry = (Struct_140bca620_entry*)entry->next;
         if ((char*)entry == (char*)projectDB->entries)
             return 0;
     }
@@ -2754,10 +2754,10 @@ char BShkbAnimationGraph::SetVariableInt(unsigned long long* key /* src: GUESS (
         return 0;
     unsigned long long idx = (unsigned long long)(unsigned)((int)db->entryCount - 1) & (unsigned long long)hash;  // src: GUESS (medium)
     Struct_140bca620_entry* node = &((Struct_140bca620_entry*)entries)[idx];  // src: GUESS (medium)
-    if (!node->unk10)
+    if (!node->next)
         return 0;
     while (node->unk00 != *key) {
-        node = (Struct_140bca620_entry*)node->unk10;
+        node = (Struct_140bca620_entry*)node->next;
         if ((char*)node == (char*)db->entries)
             return 0;
     }
@@ -3203,14 +3203,14 @@ void BShkbAnimationGraph::SetMotionType_140bd3fe0(int motionKind /* src: GUESS (
     Struct_140bd3fe0_listObj* listObj = (Struct_140bd3fe0_listObj*)(driverPtr ? (char*)hkbRagdollDriver_getRagdoll(driverPtr) : nullptr);
 
     for (int i = 0; i < arr.size; ++i) {
-        int listCount = listObj->unk18;
+        int listCount = listObj->listCount;
         int foundIdx = 0;
         ptrdiff_t j = 0;
         if (listCount <= 0) {
             foundIdx = -1;
         } else {
             char* target = arr.data[i];
-            char** listData = (char**)listObj->unk10;
+            char** listData = (char**)listObj->listData;
             while (*listData != target) {
                 ++foundIdx;
                 ++j;
@@ -3240,7 +3240,7 @@ void BShkbAnimationGraph::SetMotionType_140bd3fe0(int motionKind /* src: GUESS (
                         isMatch = true;
                         break;
                     }
-                    typeInfo = (Struct_140bd3fe0_typeInfo*)typeInfo->unk08;
+                    typeInfo = (Struct_140bd3fe0_typeInfo*)typeInfo->next;
                 }
                 if (isMatch)
                     matchedObj = (Struct_140bd3fe0_matchedObj*)prop;

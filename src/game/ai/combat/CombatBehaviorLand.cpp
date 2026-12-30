@@ -54,11 +54,11 @@ namespace {
 // Struct_1408ab2d0_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408ab2d0_mgr {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int hVal;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actor;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ab2d0_mgr) == 0xD8, "Struct_1408ab2d0_mgr layout");
 }
@@ -214,9 +214,9 @@ void CombatBehaviorLand::Enter() {
         Actor* actor = nullptr;
         unsigned int hVal = 0;
         if (mgr->unkC8 != 0) {
-            actor = (Actor*)mgr->unkD0;
+            actor = (Actor*)mgr->actor;
         } else {
-            hVal = mgr->unk28;
+            hVal = mgr->hVal;
         }
 
         LookupPair pair;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1414c9c40_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c9c40_head {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* free;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c9c40_head) == 0x20, "Struct_1414c9c40_head layout");
 }
@@ -24,13 +24,13 @@ bool BSTCommonLLMessageQueue::PopInternal_FunctionMessage(void* dst /* src: GUES
     Struct_1414c9c40_head* head = (Struct_1414c9c40_head*)this->head;  // src: GUESS (medium)
     if (head) {
         BSScript_Internal_FunctionMessage_assign(dst, head);
-        this->head = head->unk18;
+        this->head = head->free;
         BSTStaticFreeList* targetList = this->freeList;  // src: GUESS (medium)
         BSScript_Internal_FunctionMessage_dtor(head);
         // spin-lock at targetList+8 guards the push
         while (_InterlockedCompareExchange((volatile long*)&targetList->lock, 1, 0));
         _mm_mfence();
-        head->unk18 = targetList->free;
+        head->free = targetList->free;
         targetList->free = head;
         _mm_mfence();
         _InterlockedCompareExchange((volatile long*)&targetList->lock, 0, 1);

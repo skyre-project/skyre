@@ -9,8 +9,8 @@ namespace {
 // Struct_140ec8360_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec8360_record {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    unsigned int unk10;                 // 10
+    int flags;                          // 0C  src: GUESS (low)
+    unsigned int size;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
@@ -30,9 +30,9 @@ extern "C" void BSResource_Table_FindOrCreateRecord(void*, void*, void*);  // 14
 extern "C" void sub_140ec8080(void* self, void* a2, void* a3, unsigned int a4, unsigned int a5, void* a6, unsigned char a7, char a8);
 extern "C" void sub_140ec8360(Struct_140ec8360_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, Struct_140ec8360_record* record /* src: GUESS (medium) */) {
     // flags word at +0xc; sign bit selects the stream-info path
-    int flags = record->unk0C;  // src: GUESS (medium)
+    int flags = record->flags;  // src: GUESS (medium)
     if (flags < 0) {
-        unsigned rawSize = record->unk10;  // src: GUESS (medium)
+        unsigned rawSize = record->size;  // src: GUESS (medium)
         sub_140ec8080(owner, key, &record->unk20, rawSize & 0x7fffffffu, flags & 0x3fffffff,
                       &record->unk18, (flags & 0x40000000) != 0, (int)rawSize < 0);
         return;

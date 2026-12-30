@@ -32,9 +32,9 @@ namespace {
 // Struct_14100fc10_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100fc10_slots {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* fieldA;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* fieldB;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
     void* unk38;                        // 38
     void* unk40;                        // 40
@@ -81,7 +81,7 @@ extern "C" unsigned int* sub_14100fc10(Opaque_14100fc10_ctx* ctx /* src: GUESS (
         slots->unk20 = g_ReadTaggedRecordFromStream_data;
         fieldA = 0;
     }
-    slots->unk18 = fieldA;
+    slots->fieldA = fieldA;
     Opaque_14100fc10_fieldB* fieldB;  // src: GUESS (low)
     if (flags[1]) {
         fieldB = (Opaque_14100fc10_fieldB*)g_SaveRecordToStream_data_2[flags[1]];
@@ -89,7 +89,7 @@ extern "C" unsigned int* sub_14100fc10(Opaque_14100fc10_ctx* ctx /* src: GUESS (
         slots->unk30 = g_ReadTaggedRecordFromStream_data;
         fieldB = 0;
     }
-    slots->unk28 = fieldB;
+    slots->fieldB = fieldB;
     if (flags[2])
         slot7 = (Opaque_14100fc10_slot7*)g_SaveRecordToStream_data_3[flags[2]];
     else

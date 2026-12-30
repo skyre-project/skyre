@@ -59,7 +59,7 @@ namespace {
 struct Struct_140e654c0_vDesc {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* vWriter;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e654c0_vDesc) == 0x10, "Struct_140e654c0_vDesc layout");
 }
@@ -154,7 +154,7 @@ struct Struct_140e654c0_v16 {
     unsigned char _pad_4D0[0x18];
     unsigned char unk4E8;  // 4E8
     unsigned char _pad_4E9[0x7];
-    unsigned int unk4F0;  // 4F0
+    unsigned int vertexCount;  // 4F0  src: GUESS (low)
     unsigned char _pad_4F4[0x14];
     void* unk508;                       // 508
     unsigned long long unk510;          // 510
@@ -604,7 +604,7 @@ extern "C" char sub_140e654c0(
             unk20->unk4C8 = 0;
             int unk4A0 = 2;
             unk20->unk4E8 = 0;
-            *(uint64_t*)&unk20->unk4F0 = 0;
+            *(uint64_t*)&unk20->vertexCount = 0;
             unk20->unk510 = 0;
 
             uint16_t flags18 = (lineStyle->StyleFlags);
@@ -685,10 +685,10 @@ extern "C" char sub_140e654c0(
                 meshData->unk08 = 0xFFFFFFFFFFFFFFFFULL;
                 *(uint32_t*)&((Struct_140e654c0_self*)(*((char**)self + 9)))->unk10 = (lineStyle->pComplexFill != nullptr) ? 1 : 0;
 
-                uint32_t vertexCount = unk20->unk4F0;
+                uint32_t vertexCount = unk20->vertexCount;
                 if (vertexCount <= 0xFFFE) {
                     GFxVertexArray_Resize(v83, vertexCount);
-                    uint32_t unk4F0 = unk20->unk4F0;
+                    uint32_t unk4F0 = unk20->vertexCount;
                     if (isScalable) {
                         if (unk4F0) {
                             do {
@@ -713,7 +713,7 @@ extern "C" char sub_140e654c0(
                                 uint32_t facArg = (vertexIndex == 0xFFFFFFFFU) ? maskColorB : maskColorA;
                                 (*(SetFactorFn*)((uintptr_t)unk08->unk00 + 0x28))(unk08, pageTable, facArg);
                                 ++index;
-                            } while (index < unk20->unk4F0);
+                            } while (index < unk20->vertexCount);
                         }
                     } else if (unk4F0) {
                         do {
@@ -730,17 +730,17 @@ extern "C" char sub_140e654c0(
                             uint32_t facArg = (vertexColor == 0xFFFFFFFFU) ? maskColorB : maskColorA;
                             (*(SetFactorFn*)((uintptr_t)unk08->unk00 + 0x28))(unk08, vertexAddress, facArg);
                             ++index;
-                        } while (index < unk20->unk4F0);
+                        } while (index < unk20->vertexCount);
                     }
                     *((char*)self->unk55) = 1;
                     index = 0;
                 }
             } else {
                 GFxVertexArray_SetFormat((char*)v83, 1);
-                GFxVertexArray_Resize(v83, unk20->unk4F0);
+                GFxVertexArray_Resize(v83, unk20->vertexCount);
                 uint32_t vertexCursor = 0;
                 **((uint64_t**)self + 9) = 1;
-                uint32_t unk4F0 = unk20->unk4F0;
+                uint32_t unk4F0 = unk20->vertexCount;
                 if (isScalable) {
                     if (unk4F0) {
                         do {
@@ -757,11 +757,11 @@ extern "C" char sub_140e654c0(
                                 ptOut.y = (ptOut.y > 32767.0f) ? 32767.0f : -32768.0f;
                             }
                             Struct_140e654c0_vDesc* vDesc = (Struct_140e654c0_vDesc*)*((char**)self + 0xF);
-                            void* vWriter = vDesc->unk08;
+                            void* vWriter = vDesc->vWriter;
                             uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(vertexCursor * vDesc->unk04);
                             (*(SetVertexFn*)(*(uintptr_t*)vWriter + 8))(vWriter, dst, ptOut.x, ptOut.y, 0);
                             ++vertexCursor;
-                        } while (vertexCursor < unk20->unk4F0);
+                        } while (vertexCursor < unk20->vertexCount);
                     }
                 } else if (unk4F0) {
                     do {
@@ -770,11 +770,11 @@ extern "C" char sub_140e654c0(
                         float vx = page[idx3];
                         float vy = page[idx3 + 1];
                         Struct_140e654c0_vDesc* vDesc = (Struct_140e654c0_vDesc*)*((char**)self + 0xF);
-                        void* vWriter = vDesc->unk08;
+                        void* vWriter = vDesc->vWriter;
                         uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(vertexCursor * vDesc->unk04);
                         (*(SetVertexFn*)(*(uintptr_t*)vWriter + 8))(vWriter, dst, vx, vy, 0);
                         ++vertexCursor;
-                    } while (vertexCursor < unk20->unk4F0);
+                    } while (vertexCursor < unk20->vertexCount);
                 }
             }
 
@@ -939,7 +939,7 @@ extern "C" char sub_140e654c0(
                                 ptOut.y = (ptOut.y > 32767.0f) ? 32767.0f : -32768.0f;
                             }
                             Struct_140e654c0_vDesc* vDesc = (Struct_140e654c0_vDesc*)*((char**)self + 0xF);
-                            void* vWriter = vDesc->unk08;
+                            void* vWriter = vDesc->vWriter;
                             uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(transformedVertex * vDesc->unk04);
                             (*(SetVertexFn*)(*(uintptr_t*)vWriter + 8))(vWriter, dst, ptOut.x, ptOut.y, 0);
                             ++transformedVertex;
@@ -952,7 +952,7 @@ extern "C" char sub_140e654c0(
                         float vx = page[vertexPageOffset * 2];
                         float vy = page[vertexPageOffset * 2 + 1];
                         Struct_140e654c0_vDesc* vDesc = (Struct_140e654c0_vDesc*)*((char**)self + 0xF);
-                        void* vWriter = vDesc->unk08;
+                        void* vWriter = vDesc->vWriter;
                         uintptr_t dst = *((uintptr_t*)self + 0xE) + (uintptr_t)(transformedVertex * vDesc->unk04);
                         (*(SetVertexFn*)(*(uintptr_t*)vWriter + 8))(vWriter, dst, vx, vy, 0);
                         ++transformedVertex;

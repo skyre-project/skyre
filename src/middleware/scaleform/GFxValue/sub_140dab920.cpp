@@ -17,10 +17,10 @@ namespace {
 // Struct_140dab920_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dab920_e {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* prev;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* pPrev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dab920_e) == 0x20, "Struct_140dab920_e layout");
 }
@@ -50,8 +50,8 @@ extern "C" void sub_140dab920(Struct_140d59770* self, GRefCountCollector_323* po
                     if (((v >> 0x1b) & 1) == 0) {
                         GRefCountBaseGC_323* head = pool->pLastPtr;
                         GRefCountBaseGC_323* prev = (GRefCountBaseGC_323*)(void*)head->pNext;
-                        e->unk18 = (void*)prev->pPrev;
-                        e->unk08 = prev;
+                        e->pPrev = (void*)prev->pPrev;
+                        e->prev = prev;
                         *(void**)&prev->pPrev = e;
                         *(void**)&head->pNext = e;
                         pool->pLastPtr = (GRefCountBaseGC_323*)e;

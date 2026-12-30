@@ -23,7 +23,7 @@ namespace {
 // Struct_14023fc90_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14023fc90_home {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* freeSlot;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14023fc90_home) == 0x10, "Struct_14023fc90_home layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_14023fc90_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14023fc90_walk {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023fc90_walk) == 0x10, "Struct_14023fc90_walk layout");
 }
@@ -47,7 +47,7 @@ struct Struct_14023fc90_freeSlot {
     unsigned short unk00;               // 00
     unsigned char unk02;                // 02
     unsigned char _pad_3[0x5];
-    Struct_14023fc90_freeSlot* unk08;  // 08
+    Struct_14023fc90_freeSlot* next;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14023fc90_freeSlot) == 0x10, "Struct_14023fc90_freeSlot layout");
 }
@@ -120,17 +120,17 @@ extern "C" char sub_14023fc90(clib::BSTScatterTableBody* table /* src: GUESS (lo
                 unsigned long long savedNext = (unsigned long long)bucket->unk08;  // src: GUESS (medium) (saved chain link)
                 freeSlot->unk00 = *key;
                 freeSlot->unk02 = value->unk00;
-                *(unsigned long long*)&freeSlot->unk08 = savedNext;
+                *(unsigned long long*)&freeSlot->next = savedNext;
                 bucket->unk08 = freeSlot;
             } else {
                 // Displaced key is out of place: move it to the free slot and take its bucket.
-                Struct_14023fc90_walk* walk = (Struct_14023fc90_walk*)home->unk08;  // src: GUESS (medium) (walks chain to predecessor)
+                Struct_14023fc90_walk* walk = (Struct_14023fc90_walk*)home->freeSlot;  // src: GUESS (medium) (walks chain to predecessor)
                 while ((char*)walk != (char*)bucket) {
                     home = (Struct_14023fc90_home*)walk;
-                    walk = (Struct_14023fc90_walk*)walk->unk08;
+                    walk = (Struct_14023fc90_walk*)walk->next;
                 }
                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
-                home->unk08 = (char*)freeSlot;
+                home->freeSlot = (char*)freeSlot;
                 Struct_14023fc90_freeSlot* oldHead = (Struct_14023fc90_freeSlot*)*(char**)&table->sentinel;  // src: GUESS (medium) (previous chain head)
                 bucket->unk00 = *key;
                 bucket->unk02 = value->unk00;

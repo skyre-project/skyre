@@ -28,11 +28,11 @@ namespace {
 struct Struct_141174ce0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    void* listHead;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* nextTail;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
-    Struct_141174ce0_next* unk30;       // 30
+    Struct_141174ce0_next* next;       // 30  src: GUESS (low)
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
 };
@@ -53,19 +53,19 @@ extern "C" long long sub_141174ce0(Struct_141174ce0_self* self /* src: GUESS (me
     if (self->unk38) {
         // Walk the first list, advancing the cursor and releasing blocks as they are passed.
         do {
-            *(unsigned long long*)&self->unk30 += 8;
+            *(unsigned long long*)&self->next += 8;
             Struct_141174ce0_bucketEnd* bucketEnd = (Struct_141174ce0_bucketEnd*)(*listHead + 0x400);  // src: GUESS (low) (end of current block)
-            if ((unsigned long long)self->unk30 < (unsigned long long)bucketEnd) {
+            if ((unsigned long long)self->next < (unsigned long long)bucketEnd) {
                 cur = *listHead;
             } else {
                 cur = (char*)bucketEnd->unk00;
                 if (*listHead == (char*)self->unk18) {
                     self->unk28 = 0;
-                    *(unsigned long long*)&self->unk30 = 0;
-                    self->unk10 = listHead;
+                    *(unsigned long long*)&self->next = 0;
+                    self->listHead = listHead;
                     self->unk18 = nullptr;
                 } else {
-                    *(char**)&self->unk30 = cur;
+                    *(char**)&self->next = cur;
                 }
                 releaseFn((char*)self, *listHead);
                 *listHead = cur;
@@ -80,27 +80,27 @@ extern "C" long long sub_141174ce0(Struct_141174ce0_self* self /* src: GUESS (me
             next = ((Struct_141174ce0_cur*)cur)->unk400;
             if (cur == (char*)self->unk18) {
                 self->unk28 = 0;
-                *(unsigned long long*)&self->unk30 = 0;
-                self->unk10 = listHead;
+                *(unsigned long long*)&self->next = 0;
+                self->listHead = listHead;
                 self->unk18 = nullptr;
             } else {
-                *(char**)&self->unk30 = next;
+                *(char**)&self->next = next;
             }
             releaseFn((char*)self, cur);
             *listHead = next;
             cur = next;
         } while (next);
     }
-    self->unk10 = listHead;
+    self->listHead = listHead;
     self->unk18 = nullptr;
     self->unk28 = 0;
-    self->unk30 = nullptr;
-    if (self->unk20) {
+    self->next = nullptr;
+    if (self->nextTail) {
         // Release every node of the second list.
         do {
-            nextTail = *(char**)((char*)self->unk20 + 0x400);
-            releaseFn((char*)self, (char*)self->unk20);
-            self->unk20 = nextTail;
+            nextTail = *(char**)((char*)self->nextTail + 0x400);
+            releaseFn((char*)self, (char*)self->nextTail);
+            self->nextTail = nextTail;
         } while (nextTail);
     }
     return ((TailFn)ScrapHeapAllocator_Dtor)((char*)self);

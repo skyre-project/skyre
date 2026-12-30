@@ -8,9 +8,9 @@ namespace {
 struct Struct_14100fdd0_record {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
+    unsigned int dataSize;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x34];
-    void* unk48;  // 48
+    void* tagPtr;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x18];
     unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
 };
@@ -40,8 +40,8 @@ extern "C" void* sub_14100fdd0(void* unusedArg0 /* src: GUESS (low) */, const Op
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14100fdd0_record* record = (Struct_14100fdd0_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, dataSize + 0x68, 0, false);  // src: GUESS (medium)
     crt_memcpy_s_0c240(&record->unk68, dataSize, srcData, dataSize);  // src: GUESS (low)
-    record->unk48 = tagPtr;
-    record->unk10 = dataSize;
+    record->tagPtr = tagPtr;
+    record->dataSize = dataSize;
     // notify the registered hook object of the new block
     ((void (*)(void*, void*, unsigned, unsigned, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateVertexShader)(
         BSGraphics_pDevice, &record->unk68, dataSize, 0, &record->unk08);

@@ -11,7 +11,7 @@ struct Struct_1413435c0_self {
     void* unk238;                       // 238
     void* unk240;                       // 240
     unsigned char _pad_248[0x400];
-    void* unk648;                       // 648
+    void* buffer;                       // 648  src: GUESS (low)
     void* unk650;                       // 650
     void* unk658;                       // 658
     unsigned char _pad_660[0x17A0];
@@ -26,11 +26,11 @@ extern "C" void* DAT_143356370;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413435c0(Struct_1413435c0_self* self) {
     bnet_JsonNode_ClearChildren(&self->unk1E00);
-    void* buffer = self->unk648;
+    void* buffer = self->buffer;
     if (buffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
-        self->unk648 = 0;
+        self->buffer = 0;
         self->unk650 = 0;
         self->unk658 = 0;
     }

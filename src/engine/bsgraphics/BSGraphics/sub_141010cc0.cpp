@@ -19,8 +19,8 @@ namespace {
 // Struct_141010cc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010cc0_node {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long info;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010cc0_node) == 0x18, "Struct_141010cc0_node layout");
 }
@@ -29,13 +29,13 @@ namespace {
 // Struct_141010cc0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010cc0_slot {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long count;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x14];
     unsigned int unk2C;  // 2C
     unsigned char _pad_30[0x8];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    unsigned long long unk48;  // 48
+    unsigned long long buckets;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141010cc0_slot) == 0x50, "Struct_141010cc0_slot layout");
 }
@@ -59,21 +59,21 @@ extern "C" char sub_141010cc0(Opaque_141010cc0_ctx* ctx /* src: GUESS (low) */, 
     float countF;  // src: GUESS (low)
     BSGraphics_CollectGPUTimerResults(slot);
     BSCRC32_CRC_8Bytes(&hash, *keyPtr);
-    unsigned long long buckets = slot->unk48;  // src: GUESS (medium)
+    unsigned long long buckets = slot->buckets;  // src: GUESS (medium)
     if (!buckets) goto L5;
     node = (Struct_141010cc0_node*)(buckets + 0x18ULL * (unsigned long long)(hash & (slot->unk2C - 1)));
-    if (!node->unk10) goto L5;
+    if (!node->next) goto L5;
     key = *keyPtr;
     while (node->unk00 != key) {
-        node = (Struct_141010cc0_node*)node->unk10;
+        node = (Struct_141010cc0_node*)node->next;
         if ((unsigned long long*)node == (unsigned long long*)slot->unk38) goto L5;
     }
-    info = (Struct_141010cc0_info*)node->unk08;
+    info = (Struct_141010cc0_info*)node->info;
     if (info) {
         span = info->unk18 - info->unk10;
         spanF = span;
         if (span < 0) spanF = spanF + kFloat_1p844674e19;
-        count = slot->unk10;
+        count = slot->count;
         countF = count;
         if (count < 0) countF = countF + kFloat_1p844674e19;
         rate = (spanF / countF) * kFloat_1000;

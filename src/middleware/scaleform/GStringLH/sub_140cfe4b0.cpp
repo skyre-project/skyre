@@ -19,7 +19,7 @@ namespace {
 // Struct_140cfe4b0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cfe4b0_src {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long ownerSrc;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cfe4b0_src) == 0x10, "Struct_140cfe4b0_src layout");
 }
@@ -33,7 +33,7 @@ extern "C" unsigned long long sub_140cfe4b0(Struct_140cfe3d0* out /* src: GUESS 
     switch (tag) {
     case 0: ownerSrc = GMemory_pGlobalHeap; break;
     case 1: ownerSrc = ((void* (*)(void*, void*))VT_(GMemory_pGlobalHeap, 0x78))(GMemory_pGlobalHeap, src); break;
-    case 2: ownerSrc = (void*)src->unk08; break;  // tag 2: owner is the inline second word
+    case 2: ownerSrc = (void*)src->ownerSrc; break;  // tag 2: owner is the inline second word
     }
     unsigned long long result;  // src: GUESS (medium) returned value / length
     if (ownerSrc == ownerOut) {

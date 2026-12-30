@@ -80,7 +80,7 @@ namespace {
 // Struct_1410969c0_t1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410969c0_t1 {
     unsigned char _pad_0[0xD0];
-    Struct_1410969c0_t2* unkD0;  // D0
+    Struct_1410969c0_t2* subobject;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410969c0_t1) == 0xD8, "Struct_1410969c0_t1 layout");
 }
@@ -145,14 +145,14 @@ struct Struct_141096bd0_input {
     unsigned char unk10[0x10];  // +10
     unsigned char unk20;  // 20
     unsigned char _pad_21[0x3];
-    unsigned int unk24;  // 24
+    unsigned int filterInfo;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141096bd0_input) == 0x28, "Struct_141096bd0_input layout");
 }
 namespace {
 // Struct_141096bd0_rootCollidable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141096bd0_rootCollidable {
-    void* unk00;  // 00
+    void* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x14];
@@ -164,7 +164,7 @@ namespace {
 // Struct_141096bd0_output: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141096bd0_output {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float frac;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x3C];
     void* unk50;  // 50
 };
@@ -244,7 +244,7 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
         phantomInfo = 0;
     } else {
         Struct_1410969c0_t1* owner = ((Struct_1410969c0_self*)this)->unk10;
-        Struct_1410969c0_t2* subobject = owner->unkD0;
+        Struct_1410969c0_t2* subobject = owner->subobject;
         if (subobject == 0)
             phantomInfo = 0;
         else
@@ -324,7 +324,7 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
     RayCastInput localInput;
     RayCastOutput localOutput;
 
-    uint32_t filterInfo = input->unk24;  // src: GUESS (medium)
+    uint32_t filterInfo = input->filterInfo;  // src: GUESS (medium)
     localOutput.hitFraction = 1.0f;
     *(uint64_t*)&localOutput.extraInfo = ~0ULL;
     localOutput.shapeKeyIndex = 0;
@@ -349,9 +349,9 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
         ptrdiff_t offset = idx << 4;
         do {
             Struct_141096bd0_rootCollidable* collidable = (Struct_141096bd0_rootCollidable*)((Struct_141096bd0_data*)((char*)(((hkpCachingShapePhantom*)this)->collisionDetails.data) + offset))->unk08;  // src: GUESS (medium)
-            hkpShape* shape = (hkpShape*)collidable->unk00;
+            hkpShape* shape = (hkpShape*)collidable->shape;
             if (shape != nullptr) {
-                if (bhkCollisionFilter_pInstance->CompareFilterInfo(input->unk24, collidable->unk2C)) {
+                if (bhkCollisionFilter_pInstance->CompareFilterInfo(input->filterInfo, collidable->unk2C)) {
                     const __m128* xf = (const __m128*)collidable->unk10;
 
                     __m128 fromOffset = _mm_sub_ps(_mm_loadu_ps((const float*)input), _mm_loadu_ps((const float*)&xf[3]));
@@ -399,8 +399,8 @@ void hkpCachingShapePhantomRay::castRay_141096bd0(void* input__p, void* output__
 
                     if (res != 0) {
                         float frac = localOutput.hitFraction;  // src: GUESS (medium)
-                        if (!hit || frac < output->unk10) {
-                            output->unk10 = frac;
+                        if (!hit || frac < output->frac) {
+                            output->frac = frac;
                             hit = true;
                             _mm_storeu_ps((float*)output, localOutput.normal);
                             output->unk50 = collidable;

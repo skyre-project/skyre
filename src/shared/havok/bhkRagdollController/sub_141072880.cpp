@@ -4,7 +4,7 @@ namespace {
 // Struct_141072880_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141072880_entryRef {
     unsigned char _pad_0[0xD0];
-    char* unkD0;  // D0
+    char* ctrl;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141072880_entryRef) == 0xD8, "Struct_141072880_entryRef layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_141072880_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141072880_self {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* entryList;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141072880_self) == 0x58, "Struct_141072880_self layout");
 }
@@ -48,7 +48,7 @@ extern "C" unsigned long long hkpRagdollConstraintData_getConeMotor(void* entry 
 
 // Writes the two floats into the sub-object at +0x18 / +0x1C, but only when its state byte at +0x10 is 1..3.
 extern "C" void sub_141072880(Struct_141072880_self* self /* src: GUESS (medium) */, float valueAt1C /* src: GUESS (low) */, float valueAt18 /* src: GUESS (low) */) {
-    Struct_141072880_entryList* entryList = (Struct_141072880_entryList*)self->unk50;  // src: GUESS (low)
+    Struct_141072880_entryList* entryList = (Struct_141072880_entryList*)self->entryList;  // src: GUESS (low)
     if (entryList) {
         int index = 0;  // src: GUESS (low)
         if (entryList->unk28 > 0) {
@@ -57,7 +57,7 @@ extern "C" void sub_141072880(Struct_141072880_self* self /* src: GUESS (medium)
                 Struct_141072880_entryRef* entryRef = (Struct_141072880_entryRef*)*(char**)(*(char**)((char*)entryList->unk20 + byteOffset) + 0x18);  // src: GUESS (low)
                 int typeId = (*(int (**)(void*))(*(char**)entryRef + 0x58))(entryRef);  // src: GUESS (low)
                 if (typeId == 2) {
-                    Struct_141072880_ctrl* ctrl = (Struct_141072880_ctrl*)entryRef->unkD0;  // src: GUESS (medium)
+                    Struct_141072880_ctrl* ctrl = (Struct_141072880_ctrl*)entryRef->ctrl;  // src: GUESS (medium)
                     if (ctrl && (unsigned char)(ctrl->unk10 - 1) <= 2u) {
                         ctrl->unk18 = valueAt18;
                         ctrl->unk1C = valueAt1C;

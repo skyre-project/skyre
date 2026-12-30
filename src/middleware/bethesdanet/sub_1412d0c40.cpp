@@ -7,7 +7,7 @@
 namespace {
 // Struct_1412d0c40_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d0c40_rsi {
-    void* unk00;                        // 00
+    void* movedCallable;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
@@ -84,7 +84,7 @@ extern "C" void* sub_1412d0c40(uint64_t* source /* src: GUESS (medium) */) {
             movedCallable = nullptr;
         }
 
-        rsi->unk00 = movedCallable;
+        rsi->movedCallable = movedCallable;
         rsi->unk08 = movedPair[1];
         movedPair[0] = nullptr;
         movedPair[1] = nullptr;

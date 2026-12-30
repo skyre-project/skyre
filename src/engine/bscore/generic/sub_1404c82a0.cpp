@@ -11,7 +11,7 @@ namespace {
 // Struct_1404c82a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c82a0_entry {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char flags;  // 42  src: GUESS (low)
     unsigned char _pad_43[0x5];
 };
 static_assert(sizeof(Struct_1404c82a0_entry) == 0x48, "Struct_1404c82a0_entry layout");
@@ -23,7 +23,7 @@ struct Struct_1404c82a0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c82a0_node) == 0x18, "Struct_1404c82a0_node layout");
 }
@@ -56,20 +56,20 @@ extern "C" __int64 sub_1404c82a0(_A0xd3a8acba__ClearPrecomputedPathFlag* ctx /* 
         __int64 nodes = (long long)mgr->infoMap.entries;  // src: GUESS (medium)
         if (nodes) {
             Struct_1404c82a0_node* node = (Struct_1404c82a0_node*)(nodes + 0x18LL * (bucket & (unsigned int)(mgr->infoMap.capacity - 1)));  // src: GUESS (medium)
-            for (bool done = node->unk10 == 0; !done;
+            for (bool done = node->next == 0; !done;
                  done = ((__int64)node == (long long)mgr->infoMap.sentinel)) {  // src: GUESS (low)
                 if (node->unk00 == formId) {
                     entry = (Struct_1404c82a0_entry*)node->unk08;
                     break;
                 }
-                node = (Struct_1404c82a0_node*)node->unk10;
+                node = (Struct_1404c82a0_node*)node->next;
             }
         }
     }
-    unsigned char flags = entry->unk42;  // src: GUESS (medium)
+    unsigned char flags = entry->flags;  // src: GUESS (medium)
     if (flags & 0x40) {
         // Clear the 0x40 flag, then notify the handler.
-        entry->unk42 = flags & 0xBF;
+        entry->flags = flags & 0xBF;
         EmptyFunction_c3370(entry, true);
     }
     return 1;

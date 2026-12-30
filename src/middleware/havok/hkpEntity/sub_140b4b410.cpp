@@ -27,7 +27,7 @@ namespace {
 struct Struct_140b4b410_owner {
     unsigned char _pad_0[0x100];
     void* unk100;                       // 100
-    unsigned short unk108;              // 108
+    unsigned short count;              // 108  src: GUESS (low)
     unsigned char _pad_10A[0x6];
 };
 static_assert(sizeof(Struct_140b4b410_owner) == 0x110, "Struct_140b4b410_owner layout");
@@ -43,7 +43,7 @@ extern "C" void sub_140b4b410(hkpRigidBody* self) {
                 Struct_140b4b410_child* child = (Struct_140b4b410_child*)((long long*)self->constraintsSlave.data)[(long long)idx];
                 long long n = 0;
                 Struct_140b4b410_owner* owner = (Struct_140b4b410_owner*)(child->unk30 ^ child->unk28 ^ ((unsigned long long)self));
-                unsigned short cnt = owner->unk108;
+                unsigned short cnt = owner->count;
                 if (cnt != 0) {
                     long long* base = (long long*)owner->unk100;
                     long long* it = base;

@@ -17,7 +17,7 @@ namespace {
 // Struct_140576bc0_fnBox: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140576bc0_fnBox {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* fnTarget;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140576bc0_fnBox) == 0x40, "Struct_140576bc0_fnBox layout");
 }
@@ -42,7 +42,7 @@ struct Struct_140576bc0_a1 {
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     void* unk20;                        // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140576bc0_a1) == 0x38, "Struct_140576bc0_a1 layout");
@@ -73,7 +73,7 @@ struct LockGuard {
 extern "C" void sub_140576bc0(Struct_140576bc0_a1* list /* src: GUESS (medium) */) {
     LockGuard guard((char*)&list->unk18);
 
-    uint32_t count = list->unk30;
+    uint32_t count = list->count;
     char** begin;
     char** end;
     if (count) {
@@ -90,11 +90,11 @@ extern "C" void sub_140576bc0(Struct_140576bc0_a1* list /* src: GUESS (medium) *
         ModManager_LoadPNGIntoScaleformTexture((char*)item, (char*)ctx, (char*)list->unk10);
         if (item) {
             Struct_140576bc0_fnBox* fnBox = (Struct_140576bc0_fnBox*)&item->unk38;
-            void* fnTarget = fnBox->unk38;
+            void* fnTarget = fnBox->fnTarget;
             if (fnTarget) {
                 bool notInline = (fnTarget != (void*)fnBox);
                 (*(void (**)(void*, bool))(*(uint64_t*)fnTarget + 0x20))(fnTarget, notInline);
-                fnBox->unk38 = nullptr;
+                fnBox->fnTarget = nullptr;
             }
             Struct_140576bc0_refObj* refObj = (Struct_140576bc0_refObj*)item->unk28;
             if (refObj) {
@@ -113,6 +113,6 @@ extern "C" void sub_140576bc0(Struct_140576bc0_a1* list /* src: GUESS (medium) *
 
     if (list->unk20) {
         BSTArrayHeapAllocator_Deallocate(&list->unk20);
-        list->unk30 = 0;
+        list->count = 0;
     }
 }

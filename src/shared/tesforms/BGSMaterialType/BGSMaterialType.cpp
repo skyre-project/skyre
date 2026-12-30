@@ -67,7 +67,7 @@ struct Struct_1403226f0_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403226f0_entry) == 0x18, "Struct_1403226f0_entry layout");
 }
@@ -180,7 +180,7 @@ BGSMaterialType* BGSMaterialType::GetMaterialType(int key /* src: GUESS (high) *
         if ((&((Struct_1403226f0_unk10_el*)g_BGSMaterialType_ptr_2)[bucketIndex])->unk10 != 0) {
             // walk the chain via the next pointer at +0x10; DAT_14207e2a8 is the end sentinel
             while (entry->unk00 != key) {
-                entry = (Struct_1403226f0_entry*)entry->unk10;
+                entry = (Struct_1403226f0_entry*)entry->next;
                 if ((char*)entry == g_BGSMaterialType_ptr) return nullptr;
             }
             value = (BGSMaterialType*)entry->unk08;

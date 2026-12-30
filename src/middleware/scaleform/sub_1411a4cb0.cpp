@@ -9,7 +9,7 @@ namespace {
 struct Struct_1411a4cb0_a1 {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long capacity;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a4cb0_a1) == 0x18, "Struct_1411a4cb0_a1 layout");
 }
@@ -28,7 +28,7 @@ extern "C" void sub_1411a4cb0(Struct_1411a4cb0_a1* self, long long pheapAddr /* 
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, unk00);
             self->unk00 = 0;
-            self->unk10 = 0;
+            self->capacity = 0;
             return;
         }
     } else {
@@ -36,11 +36,11 @@ extern "C" void sub_1411a4cb0(Struct_1411a4cb0_a1* self, long long pheapAddr /* 
         cap = (newCapacity + 3) & 0xFFFFFFFFFFFFFFFCull;
         if (unk00) {
             self->unk00 = (long long)((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, unk00, cap * 8);
-            self->unk10 = cap;
+            self->capacity = cap;
             return;
         }
         int flags = 2;
         self->unk00 = (long long)((GMemoryHeap*)mm)->vtbl->Alloc_A((GMemoryHeap*)mm, cap * 8, &flags);
     }
-    self->unk10 = cap;
+    self->capacity = cap;
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_141620e60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141620e60_self {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* state;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141620e60_self) == 0x60, "Struct_141620e60_self layout");
 }
@@ -26,7 +26,7 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" float DAT_141b5bec8;
 
 extern "C" void sub_141620e60(Struct_141620e60_self* self /* src: GUESS (medium) */) {
-    Struct_141620e60_state* state = (Struct_141620e60_state*)self->unk58;  // src: GUESS (medium)
+    Struct_141620e60_state* state = (Struct_141620e60_state*)self->state;  // src: GUESS (medium)
     if (state->unkA8 != kFloat_60) {
         Opaque_141620e60_handle* handle = (Opaque_141620e60_handle*)(state->unkD8);  // src: GUESS (low)
         if (handle)

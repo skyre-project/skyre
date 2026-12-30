@@ -33,7 +33,7 @@ namespace {
 // Struct_1409b64f0_prevBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b64f0_prevBucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b64f0_prevBucket) == 0x18, "Struct_1409b64f0_prevBucket layout");
 }
@@ -71,7 +71,7 @@ struct Struct_1409b64f0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409b64f0_node* unk10;       // 10
+    Struct_1409b64f0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b64f0_node) == 0x18, "Struct_1409b64f0_node layout");
 }
@@ -132,7 +132,7 @@ extern "C" char sub_1409b64f0(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)map->sentinel);
         freeCount = map->free;
         freeSlot = 0;
@@ -161,11 +161,11 @@ extern "C" char sub_1409b64f0(clib::BSTScatterTableBody* map /* src: GUESS (medi
             bucket->unk10 = freeSlot;
         } else {
             // Occupant is foreign: move it to the free slot and put the new entry in its place.
-            for (cur = (Struct_1409b64f0_cur*)prevBucket->unk10; (char*)cur != (char*)bucket; cur = (Struct_1409b64f0_cur*)cur->unk10)
+            for (cur = (Struct_1409b64f0_cur*)prevBucket->freeSlot; (char*)cur != (char*)bucket; cur = (Struct_1409b64f0_cur*)cur->unk10)
                 prevBucket = (Struct_1409b64f0_prevBucket*)cur;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
             freeSlot->unk10 = bucket->unk10;
-            prevBucket->unk10 = (char*)freeSlot;
+            prevBucket->freeSlot = (char*)freeSlot;
             head = (char*)map->sentinel;
             bucket->unk00 = *key;
             *(volatile long**)&bucket->unk08 = *valuePtr;

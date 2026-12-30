@@ -125,7 +125,7 @@ struct Struct_14049a190_locPtr {
     unsigned char _pad_0[0x54];
     unsigned int unk54;                 // 54
     unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    unsigned int outZ;                 // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049a190_locPtr) == 0x60, "Struct_14049a190_locPtr layout");
 }
@@ -409,8 +409,8 @@ namespace {
 // Struct_14049cfb0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14049cfb0_pair {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    char unk10;                         // 10
+    void* next;                        // 08  src: GUESS (low)
+    char checkNext;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14049cfb0_pair) == 0x18, "Struct_14049cfb0_pair layout");
@@ -831,7 +831,7 @@ unsigned* TESPackage::GetLocationCoord(unsigned* outPos /* src: GUESS (high) */,
         locPtr = (Struct_14049a190_locPtr*)((long long (*)(long long*, int))TESObjectREFR_GetLinkedRef)(target, 0);
         outPos[0] = locPtr->unk54;
         outPos[1] = locPtr->unk58;
-        outZ = locPtr->unk5C;
+        outZ = locPtr->outZ;
         goto L_3fa;
     }
     case 8:
@@ -1496,8 +1496,8 @@ char TESPackage::EvaluateEscortReference(void* aiEnumData__p) {
     if (!aiEnumData)
         return 0;
     TESForm* target = (TESForm*)aiEnumData->unk00;  // src: GUESS (medium)
-    char* next = (char*)aiEnumData->unk08;  // src: GUESS (medium)
-    char checkNext = aiEnumData->unk10;  // src: GUESS (medium)
+    char* next = (char*)aiEnumData->next;  // src: GUESS (medium)
+    char checkNext = aiEnumData->checkNext;  // src: GUESS (medium)
     if (!((bool (*)(void*))(*(TESForm_vtbl**)target)->IsBoundObject)(target))
         return 0;
     if (!TESObjectREFR_GetIsOfType(this, (long long)target))

@@ -41,7 +41,7 @@ namespace {
 // Struct_141090bf0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141090bf0_t {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* worldObj;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
     void* unk30;  // 30
 };
@@ -85,7 +85,7 @@ void* bhkUnaryAction::ProcessEntity(char* target /* src: GUESS (medium) */) {
     if (t)
         t = (Struct_141090bf0_t*)t->unk30;
     if (t) {
-        Struct_141090bf0_v7* worldObj = (Struct_141090bf0_v7*)t->unk18;  // src: GUESS (low) world/entity object
+        Struct_141090bf0_v7* worldObj = (Struct_141090bf0_v7*)t->worldObj;  // src: GUESS (low) world/entity object
         if (worldObj) {
             r = (*(void* (**)(void*))(worldObj->unk00)->unk138)(worldObj);
             if (!r && !((Struct_141090bf0_target*)target)->unkC6E0) {

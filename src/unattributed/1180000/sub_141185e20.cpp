@@ -25,11 +25,11 @@ namespace {
 // Struct_141185e20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141185e20_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* allocator;                        // 08  src: GUESS (low)
+    unsigned long long pivotCount;           // 10  src: GUESS (low)
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x31F];
-    unsigned long long unk338;          // 338
+    unsigned long long numRecords;          // 338  src: GUESS (low)
     unsigned long long unk340;          // 340
 };
 static_assert(sizeof(Struct_141185e20_self) == 0x348, "Struct_141185e20_self layout");
@@ -38,10 +38,10 @@ extern "C" void* crt_memmove(void*, void*, unsigned long long);  // 1415a97f2
 
 // Free/compact one 0x18-byte record at index a2: vcall alloc vt+0x20 and vt+0x10, shift tail via memmove, decrement count.
 extern "C" unsigned long long sub_141185e20(Struct_141185e20_self* self, unsigned long long index /* src: GUESS (medium) */) {
-    unsigned long long pivotCount = self->unk10;  // src: GUESS (low)
+    unsigned long long pivotCount = self->pivotCount;  // src: GUESS (low)
     Struct_141185e20_record* record = (Struct_141185e20_record*)((Struct_141185e20_self_el*)self)[index].unk00;  // src: GUESS (medium)
     unsigned long long blockIndex = (record->unk40 + 8 * pivotCount - 1) >> (self->unk18 + 3);  // src: GUESS (low)
-    void* allocator = self->unk08;  // src: GUESS (low)
+    void* allocator = self->allocator;  // src: GUESS (low)
     // Release the record's backing block through the allocator's vtable.
     (*(void (**)(void*, unsigned long long, unsigned long long))(*(char**)allocator + 0x20))(
         allocator,
@@ -51,13 +51,13 @@ extern "C" unsigned long long sub_141185e20(Struct_141185e20_self* self, unsigne
         allocator,
         record->unk38,
         record->unk40);
-    unsigned long long numRecords = self->unk338;  // src: GUESS (medium)
+    unsigned long long numRecords = self->numRecords;  // src: GUESS (medium)
     // Close the gap by moving the tail records down one slot.
     if (index + 1 < numRecords) {
         crt_memmove(&record->unk38, &record->unk50, 0x18 * (numRecords - index) - 0x18);
-        numRecords = self->unk338;
+        numRecords = self->numRecords;
     }
-    self->unk338 = numRecords - 1;
+    self->numRecords = numRecords - 1;
     self->unk340 = 0xFFFFFFFFFFFFFFFFull;
     return numRecords - 1;
 }

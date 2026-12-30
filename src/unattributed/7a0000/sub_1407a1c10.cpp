@@ -4,7 +4,7 @@
 namespace {
 // Struct_1407a1c10_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a1c10_rec {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
     unsigned int unk48;                 // 48
@@ -17,7 +17,7 @@ extern "C" void BSFixedString_Release(void*);  // 140eb1100
 
 extern "C" void sub_1407a1c10(Struct_1407a1c10_rec* rec /* src: GUESS (medium) */) {
     typedef void (*elem_fn)(void*);  // src: GUESS (low)
-    int flags = rec->unk00;  // src: GUESS (low)
+    int flags = rec->flags;  // src: GUESS (low)
     void** elems = (void**)&rec->unk08;  // src: GUESS (medium)
     void* head = elems;  // src: GUESS (low)
     if (flags >= 0)

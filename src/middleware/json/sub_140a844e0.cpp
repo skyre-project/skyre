@@ -12,7 +12,7 @@ namespace {
 // Struct_140a844e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a844e0_a1 {
     void* unk00;                        // 00
-    char unk08;                         // 08
+    char type;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140a844e0_a1) == 0x10, "Struct_140a844e0_a1 layout");
@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140a844e0_v9) == 0x30, "Struct_140a844e0_v9 layout")
 extern "C" void std_write_82b80(void* os, const char* s);  // 140382b80: operator<<(ostream&, const char*)
 
 extern "C" long long* sub_140a844e0(Struct_140a844e0_a1* self /* src: GUESS (medium) */, const char* key /* name src: FO4_PDB */, const char* end /* name src: FO4_PDB */) {
-    char type = self->unk08;
+    char type = self->type;
     if (!type)
         return nullptr;
     if (type != 7) {

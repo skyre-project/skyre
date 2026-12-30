@@ -20,14 +20,14 @@ struct Struct_14119b2a0_png_ptr {
     char* unk200;  // 200
     unsigned char _pad_208[0x20];
     unsigned int unk228;                // 228
-    unsigned int unk22C;                // 22C
+    unsigned int rowbytes;                // 22C  src: GUESS (low)
     unsigned char unk230;               // 230
     unsigned char unk231;               // 231
     unsigned char unk232;               // 232
     unsigned char unk233;               // 233
     unsigned char _pad_234[0x1F];
     unsigned char unk253;               // 253
-    unsigned char unk254;               // 254
+    unsigned char pass;               // 254  src: GUESS (low)
     unsigned char _pad_255[0x1];
     unsigned char unk256;  // 256
     unsigned char _pad_257[0x1];
@@ -62,14 +62,14 @@ extern "C" void sub_14119b2a0(Struct_14119b2a0_png_ptr* png_ptr, void** row, uns
     unsigned int count = num_rows;
     do {
         void* rp = *row;
-        if (png_ptr->unk1F0 == 0 && png_ptr->unk254 == 0) {
+        if (png_ptr->unk1F0 == 0 && png_ptr->pass == 0) {
             if ((png_ptr->unk14C & 0x400) == 0)
                 png_error((char*)png_ptr, str_pngWriteInfoWasNeverCalledBeforePngWrite);
             png_write_start_row((char*)png_ptr);
         }
 
         if (png_ptr->unk253 != 0 && (png_ptr->unk154 & 2) != 0) {
-            switch (png_ptr->unk254) {
+            switch (png_ptr->pass) {
             case 0:
                 if ((png_ptr->unk1F0 & 7) != 0) {
                     png_write_finish_row((char*)png_ptr);
@@ -135,12 +135,12 @@ extern "C" void sub_14119b2a0(Struct_14119b2a0_png_ptr* png_ptr, void** row, uns
             else
                 rowbytes = (pixel_depth * width + 7) >> 3;
 
-            png_ptr->unk22C = rowbytes;
+            png_ptr->rowbytes = rowbytes;
             png_crc_read_a7020(png_ptr, png_ptr->unk200 + 1, rp, rowbytes);
         }
 
         if (png_ptr->unk253 != 0) {
-            uint8_t pass = png_ptr->unk254;
+            uint8_t pass = png_ptr->pass;
             if (pass < 6 && (png_ptr->unk154 & 2) != 0) {
                 png_do_write_interlace(&png_ptr->unk228, png_ptr->unk200 + 1, pass);
                 if (png_ptr->unk228 == 0) {
@@ -161,7 +161,7 @@ extern "C" void sub_14119b2a0(Struct_14119b2a0_png_ptr* png_ptr, void** row, uns
         {
             void (*write_row_fn)(char*, uint32_t, int) = *(void (**)(char*, uint32_t, int))(&png_ptr->unk300);
             if (write_row_fn)
-                write_row_fn((char*)png_ptr, png_ptr->unk1F0, png_ptr->unk254);
+                write_row_fn((char*)png_ptr, png_ptr->unk1F0, png_ptr->pass);
         }
 
     next_row:

@@ -5,7 +5,7 @@ namespace {
 // Struct_140f84600_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f84600_obj {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* sink;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f84600_obj) == 0x2A0, "Struct_140f84600_obj layout");
 }
@@ -21,7 +21,7 @@ struct Struct_140f84600_sink {
 static_assert(sizeof(Struct_140f84600_sink) == 0x18, "Struct_140f84600_sink layout");
 }
 extern "C" unsigned int sub_140f84600(Struct_140f84600_obj* obj /* src: GUESS (low) */, unsigned int* outValue /* src: GUESS (medium) */) {
-    Struct_140f84600_sink* sink = (Struct_140f84600_sink*)obj->unk298;  // src: GUESS (low) object holding the callback at +0x10
+    Struct_140f84600_sink* sink = (Struct_140f84600_sink*)obj->sink;  // src: GUESS (low) object holding the callback at +0x10
     int flag = 4;  // src: GUESS (low) in/out size argument passed by pointer
     unsigned int value;  // src: GUESS (medium) out-value filled by the callback
     sink->unk08 += (((int (*)(void*, unsigned int*, int, int*, int))sink->unk10))(sink, &value, 4, &flag, 1);

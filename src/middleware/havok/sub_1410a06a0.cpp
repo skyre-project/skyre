@@ -87,7 +87,7 @@ struct Struct_1410a06a0_v8 {
     int unk18;                          // 18
     int unk1C;                          // 1C
     unsigned char unk20[0x30];          // 20  src: SHAPE (embedded object: address only)
-    void* unk50;                        // 50
+    void* body;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a06a0_v8) == 0x58, "Struct_1410a06a0_v8 layout");
 }
@@ -125,9 +125,9 @@ extern "C" void* sub_1410a06a0(hkpAllRayHitCollector* self, hkpCdBody* body, Str
             unk50 = (char*)result;
             result = result->unk18;
         } while (result);
-        hitRec->unk50 = unk50;
+        hitRec->body = unk50;
     } else {
-        hitRec->unk50 = body;
+        hitRec->body = body;
     }
     return result;
 }

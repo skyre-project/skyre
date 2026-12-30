@@ -15,7 +15,7 @@ namespace {
 struct Struct_140b8b510_c {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    int unk18;                          // 18
+    int index;                          // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b8b510_c) == 0x1C, "Struct_140b8b510_c layout");
 }
@@ -44,7 +44,7 @@ extern "C" int sub_140b8b510(Struct_140b8b510_self* self, const __m128* v) {
     Struct_140b8b510_b* b = (Struct_140b8b510_b*)self->unk08;
     hkPushInt((char*)&b->unk20, 8);
     Struct_140b8b510_c* c = (Struct_140b8b510_c*)self->unk08;
-    int idx = c->unk18;
+    int idx = c->index;
     hkPushVec((char*)&c->unk10, v);
     hkPushVec((char*)&self->unk08->unk10, v + 1);
     hkPushVec((char*)&self->unk08->unk10, v + 2);

@@ -25,7 +25,7 @@ struct Struct_140ddfc30_a1 {
     unsigned char unk48;  // 48
     unsigned char _pad_49[0x1];
     unsigned short unk4A;               // 4A
-    unsigned short unk4C;               // 4C
+    unsigned short dist;               // 4C  src: GUESS (low)
     unsigned char _pad_4E[0x2];
     unsigned int unk50;                 // 50
     float unk54;                        // 54
@@ -33,7 +33,7 @@ struct Struct_140ddfc30_a1 {
     unsigned int unk5C;                 // 5C
     float unk60;                        // 60
     float unk64;                        // 64
-    unsigned int unk68;                 // 68
+    unsigned int col;                 // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
     float unk70;  // 70
     unsigned char _pad_74[0x4];
@@ -61,7 +61,7 @@ extern "C" char sub_140ddfc30(Struct_140ddfc30_a1* filterBase /* src: GUESS (med
     }
     if (strcmp(name, "angle") == 0) {
         filterBase->unk4A = (int16_t)(10 * GASValue_ToInt32((Val*)valueArg, (char*)env));
-        float dist = (float)(int16_t)filterBase->unk4C;
+        float dist = (float)(int16_t)filterBase->dist;
         float rad = ((float)(int16_t)filterBase->unk4A * 3.1415927f) / 1800.0f;
         float c = cosf(rad);
         float s = sinf(rad);
@@ -80,13 +80,13 @@ extern "C" char sub_140ddfc30(Struct_140ddfc30_a1* filterBase /* src: GUESS (med
     if (strcmp(name, "color") == 0) {
         uint32_t col = GASValue_ToUInt32((char*)valueArg, (char*)env);
         uint8_t oldAlpha = ((Struct_140ddfc30_a1_2*)filterBase)->unk6B;
-        filterBase->unk68 = col;
+        filterBase->col = col;
         ((Struct_140ddfc30_a1_2*)filterBase)->unk6B = oldAlpha;
         return 1;
     }
     if (strcmp(name, "distance") == 0) {
-        filterBase->unk4C = (int16_t)(20 * GASValue_ToInt32((Val*)valueArg, (char*)env));
-        float dist = (float)(int16_t)filterBase->unk4C;
+        filterBase->dist = (int16_t)(20 * GASValue_ToInt32((Val*)valueArg, (char*)env));
+        float dist = (float)(int16_t)filterBase->dist;
         float rad = ((float)(int16_t)filterBase->unk4A * 3.1415927f) / 1800.0f;
         float c = cosf(rad);
         float s = sinf(rad);

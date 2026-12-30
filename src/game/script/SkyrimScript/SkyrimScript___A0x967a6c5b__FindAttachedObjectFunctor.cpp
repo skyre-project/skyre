@@ -21,7 +21,7 @@ namespace {
 struct Struct_1409c0a40_cur {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c0a40_cur) == 0x18, "Struct_1409c0a40_cur layout");
 }
@@ -56,7 +56,7 @@ unsigned SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::sub_1409c0a40(ch
                     this->foundObject = chain;
                 }
             } else {
-                char* next = cur->unk10;  // src: GUESS (medium)  successor node
+                char* next = cur->next;  // src: GUESS (medium)  successor node
                 if (next != (char*)cur) {
                     BSScript__ObjectTypeInfo* old = (BSScript__ObjectTypeInfo*)cur;  // src: GUESS (medium)  node being released
                     cur = (Struct_1409c0a40_cur*)next;

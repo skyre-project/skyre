@@ -6,8 +6,8 @@ namespace {
 // Struct_1412a7a30_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a7a30_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* ownedValue;                        // 08  src: GUESS (low)
+    void* delFn;                        // 10  src: GUESS (low)
     unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk78[0x1DA0];        // 78  src: SHAPE (embedded object: address only)
     unsigned char unk1E18;              // 1E18
@@ -54,8 +54,8 @@ extern "C" long long* sub_1412a7a30(long long* out /* src: GUESS (medium) */, St
     d->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_DocumentResult_5_1_1_bnet_impl_StdA;
     d->unk08 = 0;
     d->unk10 = 0;
-    if ((char*)&d->unk08 != (char*)&source->unk08) {
-        void* src = source->unk08;
+    if ((char*)&d->unk08 != (char*)&source->ownedValue) {
+        void* src = source->ownedValue;
         if (src && src == (char*)&source->unk18) {
             {
                 OutGuard g;
@@ -63,16 +63,16 @@ extern "C" long long* sub_1412a7a30(long long* out /* src: GUESS (medium) */, St
                 long long r = (*(long long (**)(void*, void*, void*, unsigned int))(*(char**)obj + 0x18))(obj, &g, &d->unk18, 0x60u);
                 bnet_std_Functional_assign_acb10(&d->unk08, (void*)r);
             }
-            DelFn delFn = (DelFn)source->unk10;
-            source->unk10 = 0;
-            void* ownedValue = source->unk08;
-            source->unk08 = 0;
+            DelFn delFn = (DelFn)source->delFn;
+            source->delFn = 0;
+            void* ownedValue = source->ownedValue;
+            source->ownedValue = 0;
             if (delFn)
                 delFn(ownedValue);
             if (delFn)
                 delFn(0);
         } else {
-            bnet_std_Functional_assign_acb10(&d->unk08, &source->unk08);
+            bnet_std_Functional_assign_acb10(&d->unk08, &source->ownedValue);
         }
     }
     bnet_DocumentsParams_ctor(&d->unk78, &source->unk78);

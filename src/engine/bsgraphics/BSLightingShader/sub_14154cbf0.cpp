@@ -8,7 +8,7 @@ namespace {
 // Struct_14154cbf0_texHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154cbf0_texHandle {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154cbf0_texHandle) == 0x18, "Struct_14154cbf0_texHandle layout");
 }
@@ -21,7 +21,7 @@ extern "C" void sub_14154cbf0(NiSourceTexture* self, BSLightingShaderMaterialBas
     Struct_14154cbf0_texHandle* texHandle = (Struct_14154cbf0_texHandle*)*(long long*)&self->rendererTexture;  // src: GUESS (medium) -- cached renderer texture handle
     int propVal = material->pad74;  // src: GUESS (medium) -- material property compared against cache
     if (texHandle)
-        texHandle = (Struct_14154cbf0_texHandle*)texHandle->unk10;
+        texHandle = (Struct_14154cbf0_texHandle*)texHandle->next;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_5 != (long long)texHandle) {
         g_BSGraphics_Renderer_Init_07b70_ptr_5 = (long long)texHandle;
         g_BSGraphics_Renderer_Init_07b70_index |= 0x10u;

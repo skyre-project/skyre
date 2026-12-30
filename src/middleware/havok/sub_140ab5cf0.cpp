@@ -15,7 +15,7 @@ namespace {
 struct Struct_140ab5cf0_a2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int count;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ab5cf0_a2) == 0x10, "Struct_140ab5cf0_a2 layout");
 }
@@ -23,7 +23,7 @@ struct Tab140ab5b10;
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 
 extern "C" void sub_140ab5cf0(Tab140ab5b10* self, Struct_140ab5cf0_a2* other) {
-    long long cnt = other->unk0C;
+    long long cnt = other->count;
     if (cnt >= 0) {
         long long i = 0;
         cnt += 1;

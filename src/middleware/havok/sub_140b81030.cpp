@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_140b81030_v4) == 0x10, "Struct_140b81030_v4 layout")
 namespace {
 // Struct_140b81030_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b81030_v9 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long mgr;                    // 00  src: GUESS (low)
+    long long listener;                    // 08  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -49,8 +49,8 @@ extern "C" __int64 sub_140b81030(Struct_140b81030_a1* self, __int64 mgr /* src: 
     Struct_140b81030_v9* newCollision = &unk40->unk00[unk08];
     __int64 result = (unsigned int)(unk08 + 1);
     unk40->unk08 = result;
-    newCollision->unk00 = mgr;
-    newCollision->unk08 = listener;
+    newCollision->mgr = mgr;
+    newCollision->listener = listener;
     newCollision->unk10 = source;
     return result;
 }

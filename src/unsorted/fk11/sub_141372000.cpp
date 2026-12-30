@@ -14,14 +14,14 @@ struct Opaque_141372000_ctx;
 namespace {
 // Struct_141372000_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141372000_a2 {
-    void* unk00;                        // 00
+    void* bucket;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     unsigned char _pad_10[0x10];
     int unk20;                          // 20
     int unk24;                          // 24
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    int unk38;                          // 38
+    long long fitCode;                    // 28  src: GUESS (low)
+    long long fmtCode;                    // 30  src: GUESS (low)
+    int qual;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141372000_a2) == 0x40, "Struct_141372000_a2 layout");
@@ -159,7 +159,7 @@ extern "C" void* sub_141372000(Opaque_141372000_a1* result /* src: GUESS (medium
 
     if (!memcmp(imageRef, &z, 0x40)) {
         guard.p = nullptr;
-        FixedString_Append_71f50(&pathText.p0, (long long)imageRef->unk00);
+        FixedString_Append_71f50(&pathText.p0, (long long)imageRef->bucket);
         uint64_t slen = bnet_StringLength("/");
         FixedString_2047_Append((unsigned long long*)&pathText.p0, "/", slen);
         FixedString_Append_71f50(&pathText.p0, (long long)imageRef->unk08);
@@ -177,14 +177,14 @@ extern "C" void* sub_141372000(Opaque_141372000_a1* result /* src: GUESS (medium
         JsonWriter_ctor_ffec0((char*)&jsonBuilder);
         JsonWriter_BeginObject((char*)&jsonBuilder);
 
-        const char* bucket = (const char*)imageRef->unk00;
+        const char* bucket = (const char*)imageRef->bucket;
         AppendQuotedStr(jsonBuilder, scratch, "bucket", bucket);
 
         const char* key = (const char*)imageRef->unk08;
         AppendQuotedStr(jsonBuilder, scratch, "key", key);
 
         JsonWriter_BeginObject_Named((char*)&jsonBuilder, "edits");
-        if (imageRef->unk20 || imageRef->unk24 || imageRef->unk28) {
+        if (imageRef->unk20 || imageRef->unk24 || imageRef->fitCode) {
             JsonWriter_BeginObject_Named((char*)&jsonBuilder, "resize");
             int w = imageRef->unk20;
             if (w)
@@ -192,7 +192,7 @@ extern "C" void* sub_141372000(Opaque_141372000_a1* result /* src: GUESS (medium
             int h = imageRef->unk24;
             if (h)
                 AppendKeyInt(jsonBuilder, scratch, "height", h);
-            long long fitCode = imageRef->unk28;
+            long long fitCode = imageRef->fitCode;
             if (fitCode) {
                 const char* fitStr = GetFitModeString(fitCode);
                 AppendQuotedStr(jsonBuilder, scratch, "fit", fitStr);
@@ -200,18 +200,18 @@ extern "C" void* sub_141372000(Opaque_141372000_a1* result /* src: GUESS (medium
             JsonWriter_EndObject((Q*)&jsonBuilder);
         }
 
-        long long fmtCode = imageRef->unk30;
+        long long fmtCode = imageRef->fmtCode;
         if (fmtCode) {
             const char* fmtStr = GetImageFormatName(fmtCode);
             JsonWriter_BeginObject_Named((char*)&jsonBuilder, fmtStr);
-            int qual = imageRef->unk38;
+            int qual = imageRef->qual;
             if (qual)
                 AppendKeyInt(jsonBuilder, scratch, "quality", qual);
             JsonWriter_EndObject((Q*)&jsonBuilder);
         }
 
         JsonWriter_EndObject((Q*)&jsonBuilder);
-        long long fmtCode2 = imageRef->unk30;
+        long long fmtCode2 = imageRef->fmtCode;
         if (fmtCode2) {
             const char* fmtStr2 = GetImageFormatName(fmtCode2);
             JsonWriter_WriteTextMember(&jsonBuilder, "outputFormat", (void*)fmtStr2);

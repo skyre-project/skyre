@@ -22,11 +22,11 @@ struct Struct_141480fc0_self {
     void* unk120;                       // 120
     unsigned long long unk128;          // 128
     unsigned char _pad_130[0x18];
-    unsigned long long unk148;          // 148
-    unsigned long long unk150;          // 150
-    unsigned long long unk158;          // 158
-    unsigned long long unk160;          // 160
-    unsigned long long unk168;          // 168
+    unsigned long long socket;          // 148  src: GUESS (low)
+    unsigned long long host;          // 150  src: GUESS (low)
+    unsigned long long port;          // 158  src: GUESS (low)
+    unsigned long long service;          // 160  src: GUESS (low)
+    unsigned long long flags;          // 168  src: GUESS (low)
     unsigned char unk170[0x10];         // 170  src: SHAPE (embedded object: address only)
     unsigned long long unk180;          // 180
     unsigned long long unk188;          // 188
@@ -63,11 +63,11 @@ extern "C" void* sub_141480fc0(
     self->unk18 = vtbl_141b20cf8;
     self->unk120 = vtbl_141b20d08;
 
-    self->unk148 = socket;
-    self->unk150 = host;
-    self->unk158 = port;
-    self->unk160 = service;
-    self->unk168 = flags;
+    self->socket = socket;
+    self->host = host;
+    self->port = port;
+    self->service = service;
+    self->flags = flags;
     _mm_storeu_ps((float*)&self->unk170, _mm_loadu_ps((const float*)argument));
     self->unk180 = 0;
     self->unk188 = *timeoutRef;

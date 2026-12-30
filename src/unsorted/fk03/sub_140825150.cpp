@@ -9,14 +9,14 @@ struct Struct_140825150_self {
     unsigned char _pad_0[0xC8];
     void* unkC8;  // C8
     unsigned char _pad_D0[0x8];
-    unsigned int unkD8;  // D8
+    unsigned int count;  // D8  src: GUESS (low)
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_140825150_self) == 0xE0, "Struct_140825150_self layout");
 }
 
 extern "C" TESAmmo* sub_140825150(Struct_140825150_self* self) {
-    uint32_t count = self->unkD8;
+    uint32_t count = self->count;
     uint32_t i = 0;
     if (count) {
         TESAmmo** data = (TESAmmo**)self->unkC8;  // src: GUESS (confidence: low) (read off the code: data -> TESAmmo)

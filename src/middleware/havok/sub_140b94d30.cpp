@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140b94d30_a1_2) == 0x2C, "Struct_140b94d30_a1_2 layo
 namespace {
 // Struct_140b94d30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b94d30_a1 {
-    long long unk00;  // 00
+    long long queryTag;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];
     int unk20;                          // 20
     int unk24;                          // 24
@@ -50,7 +50,7 @@ extern "C" __int64 sub_140b94d30(Struct_140b94d30_a1* object /* src: GUESS (low)
         __int64 c;
     } f;
     __int64 unk20 = moppCode->unk20;
-    object->unk00 = queryTag;
+    object->queryTag = queryTag;
     float t = posIn[0] - moppCode->unk10;
     f.c = 0x10;
     object->unk20 = (int)(t * moppCode->unk1C) - 1;

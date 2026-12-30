@@ -20,15 +20,15 @@ static_assert(sizeof(Struct_14055a7d0_src) == 0x24, "Struct_14055a7d0_src layout
 namespace {
 // Struct_14055a7d0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055a7d0_e {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    unsigned int unk0C;                 // 0C
+    float posX;                        // 00  src: GUESS (low)
+    float posY;                        // 04  src: GUESS (low)
+    float posZ;                        // 08  src: GUESS (low)
+    unsigned int flags;                 // 0C  src: GUESS (low)
     float unk10;                        // 10
     unsigned char unk14[0x10];          // 14  src: SHAPE (embedded object: address only)
     float unk24;                        // 24
     unsigned char _pad_28[0xC];
-    unsigned int unk34;  // 34
+    unsigned int tailFlags;  // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055a7d0_e) == 0x38, "Struct_14055a7d0_e layout");
 }
@@ -65,14 +65,14 @@ extern "C" unsigned sub_14055a7d0(clib::BSTArray<void>* array /* src: GUESS (hig
         unsigned idx = BSTArrayBase_AddUninitialized(&array->size, &allocator,
                                                      array->capacity, 0x38);  // src: GUESS (medium)
         Struct_14055a7d0_e* e = (Struct_14055a7d0_e*)(*(char**)array + (size_t)idx * 0x38);  // src: GUESS (medium)
-        e->unk00 = posX;
-        e->unk04 = posY;
-        e->unk08 = posZ;
-        e->unk0C = flags;
+        e->posX = posX;
+        e->posY = posY;
+        e->posZ = posZ;
+        e->flags = flags;
         e->unk10 = value;
         _mm_storeu_ps((float*)&e->unk14, headPart);
         _mm_storeu_ps(&e->unk24, tailPart);
-        e->unk34 = tailFlags;
+        e->tailFlags = tailFlags;
         return idx;
     } catch (...) {
         throw;

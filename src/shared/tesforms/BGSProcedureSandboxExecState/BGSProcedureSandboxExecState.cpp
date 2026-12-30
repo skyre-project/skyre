@@ -143,7 +143,7 @@ struct Struct_14047dd90_subobj {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long helperObject;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14047dd90_subobj) == 0x20, "Struct_14047dd90_subobj layout");
 }
@@ -694,10 +694,10 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::Construct() {
     subobj->unk10 = 0;
     subobj->unk00 = vtbl_1418c5d00;
     subobj->unk08 = vtbl_1418c5d70;
-    subobj->unk18 = 0;
+    subobj->helperObject = 0;
 
     void* helperObject = new MM18();  // src: GUESS (medium)
-    *(void**)&subobj->unk18 = helperObject;
+    *(void**)&subobj->helperObject = helperObject;
     subobj->unk00 = vtbl_1418c5de0;
     subobj->unk08 = vtbl_1418c5e50;
 

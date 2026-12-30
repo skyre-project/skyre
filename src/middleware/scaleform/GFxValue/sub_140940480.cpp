@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140940480_a1) == 0x18, "Struct_140940480_a1 layout")
 namespace {
 // Struct_140940480_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140940480_v4 {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140940480_v4) == 0x8, "Struct_140940480_v4 layout");
 }
@@ -30,7 +30,7 @@ extern "C" long long sub_140940480(Struct_140940480_a1* visitor /* src: GUESS (m
         goto L7;
     extraList = (Struct_140940480_v4*)unk08->extraList;
     if (extraList)
-        extraList = (Struct_140940480_v4*)extraList->unk00;
+        extraList = (Struct_140940480_v4*)extraList->next;
     if (extraList == visitor->unk08 && ItemList_Item_GetFilterFlag(containerMenuItemEntry) == visitor->unk10) {
         ((char*)visitor)[0x18] = 1;
         return 0;

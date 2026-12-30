@@ -35,7 +35,7 @@ struct Struct_1401fc5a0_self {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* outerEntries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401fc5a0_self) == 0x28, "Struct_1401fc5a0_self layout");
 }
@@ -46,13 +46,13 @@ struct Struct_1401fc5a0_value {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* innerEntries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401fc5a0_value) == 0x30, "Struct_1401fc5a0_value layout");
 }
 
 extern "C" bool sub_1401fc5a0(Struct_1401fc5a0_self* self, Struct_1401fc5a0_query* query /* src: GUESS (high) (query = {u32 mask; u8 hit}) */) {
-    char* outerEntries = (char*)self->unk20;  // src: GUESS (medium) (outer hash map entry array)
+    char* outerEntries = (char*)self->outerEntries;  // src: GUESS (medium) (outer hash map entry array)
     Struct_1401fc5a0_outerIt* outerIt = nullptr;  // src: GUESS (medium) (current outer entry)
     char* outerEnd = nullptr;  // src: GUESS (medium) (end sentinel for outer iteration)
     char* outerScanEnd = nullptr;  // src: GUESS (medium) (bound of the occupied-slot scan)
@@ -71,7 +71,7 @@ extern "C" bool sub_1401fc5a0(Struct_1401fc5a0_self* self, Struct_1401fc5a0_quer
         Struct_1401fc5a0_outerIt* innerIt = nullptr;  // src: GUESS (medium) (current inner entry)
         char* innerEnd = nullptr;  // src: GUESS (medium) (end sentinel for inner iteration)
         char* innerScanEnd = nullptr;  // src: GUESS (medium) (bound of the inner occupied-slot scan)
-        char* innerEntries = (char*)value->unk28;  // src: GUESS (medium) (inner map entry array)
+        char* innerEntries = (char*)value->innerEntries;  // src: GUESS (medium) (inner map entry array)
         if (innerEntries) {
             innerScanEnd = innerEntries + (unsigned long long)value->unk0C * 0x18;
             innerIt = (Struct_1401fc5a0_outerIt*)innerEntries;

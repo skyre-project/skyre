@@ -14,7 +14,7 @@ namespace {
 // Struct_1409b4dd0_foundEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b4dd0_foundEntry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long pairNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b4dd0_foundEntry) == 0x10, "Struct_1409b4dd0_foundEntry layout");
 }
@@ -25,7 +25,7 @@ struct Struct_1409b4dd0_slot {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4dd0_slot) == 0x18, "Struct_1409b4dd0_slot layout");
 }
@@ -84,7 +84,7 @@ extern "C" bool sub_1409b4dd0(Struct_1409b4dd0* self /* src: GUESS (medium) */, 
     char** nameA;  // src: GUESS (medium)
     if (bucketTable) {
         Struct_1409b4dd0_slot* slot = &((Struct_1409b4dd0_slot*)bucketTable)[(hash & (self->unkB4 - 1))];  // src: GUESS (medium)
-        for (bool done = (slot->unk10 == 0); !done; done = ((__int64)slot == self->unkC0)) {
+        for (bool done = (slot->next == 0); !done; done = ((__int64)slot == self->unkC0)) {
             if (slot->unk00 == key) {
                 volatile long* candidate = (volatile long*)slot->unk08;  // src: GUESS (medium)
                 if (candidate) {
@@ -92,7 +92,7 @@ extern "C" bool sub_1409b4dd0(Struct_1409b4dd0* self /* src: GUESS (medium) */, 
                     _InterlockedIncrement(candidate);
                     entry.p = candidate;
                     BSTSmartPointerIntrusiveRefCount_Release_b9000(nullptr);
-                    __int64 pairNode = foundEntry->unk08;  // src: GUESS (medium)
+                    __int64 pairNode = foundEntry->pairNode;  // src: GUESS (medium)
                     if (pairNode) {
                         found = true;
                         nameA = (char**)(pairNode + 8);
@@ -101,7 +101,7 @@ extern "C" bool sub_1409b4dd0(Struct_1409b4dd0* self /* src: GUESS (medium) */, 
                 }
                 break;
             }
-            slot = (Struct_1409b4dd0_slot*)slot->unk10;
+            slot = (Struct_1409b4dd0_slot*)slot->next;
         }
     }
     found = false;
@@ -110,7 +110,7 @@ copy_out:
     BSFixedString_assign_b11e0(outA, nameA);
     char** nameB;  // src: GUESS (medium)
     if (found)
-        nameB = (char**)(foundEntry->unk08 + 0x10LL);
+        nameB = (char**)(foundEntry->pairNode + 0x10LL);
     else
         nameB = (char**)GetEmptyUserEvent();
     BSFixedString_assign_b11e0(outB, nameB);

@@ -11,7 +11,7 @@ namespace {
 // Struct_1415e49d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e49d0_owner {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long helper;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e49d0_owner) == 0x40, "Struct_1415e49d0_owner layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1415e49d0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e49d0_out {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long constructed;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e49d0_out) == 0x10, "Struct_1415e49d0_out layout");
 }
@@ -34,12 +34,12 @@ extern "C" long long* sub_1415e49d0(Struct_1415e49d0_out* out, unsigned key /* s
     else
         constructed = 0;  // src: GUESS (low)
     out->unk00 = constructed + 0x10;
-    out->unk08 = constructed;
-    long long* helper = (long long*)owner->unk38;  // src: GUESS (medium)
+    out->constructed = constructed;
+    long long* helper = (long long*)owner->helper;  // src: GUESS (medium)
     if (helper) {
         // slot 4 of the helper's vtable; flag is true when helper is not the owner itself
         (*(void (**)(void*, bool))(*(char**)helper + 0x20))(helper, helper != (long long*)owner);
-        owner->unk38 = 0;
+        owner->helper = 0;
     }
     return (long long*)out;
 }

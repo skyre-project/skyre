@@ -100,7 +100,7 @@ struct Struct_141616410_headerLabel {
     unsigned char _pad_9C[0xC];
     float unkA8;  // A8
     unsigned char _pad_AC[0x2C];
-    void* unkD8;  // D8
+    void* ref;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141616410_headerLabel) == 0xE0, "Struct_141616410_headerLabel layout");
 }
@@ -358,18 +358,18 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     Struct_141616410_headerLabel* headerLabel = (Struct_141616410_headerLabel*)new ObjF8(this, "Search results for: ");  // src: GUESS (medium)
     this->unkA8 = (UI_Text3*)headerLabel;
     if (headerLabel->unkA8 != 56.0f) {
-        void* previousRef = headerLabel->unkD8;  // src: GUESS (low)
+        void* previousRef = headerLabel->ref;  // src: GUESS (low)
         if (previousRef)
             GRefCountNTSImpl_Release(previousRef);
-        headerLabel->unkD8 = nullptr;
+        headerLabel->ref = nullptr;
         headerLabel->unkA8 = 56.0f;
     }
     headerLabel = (Struct_141616410_headerLabel*)this->unkA8;
     if (headerLabel->unk98 != 0xFFFFFFFF) {
-        void* previousRef = headerLabel->unkD8;  // src: GUESS (low)
+        void* previousRef = headerLabel->ref;  // src: GUESS (low)
         if (previousRef)
             GRefCountNTSImpl_Release(previousRef);
-        headerLabel->unkD8 = nullptr;
+        headerLabel->ref = nullptr;
         headerLabel->unk98 = 0xFFFFFFFF;
     }
     headerLabel = (Struct_141616410_headerLabel*)this->unkA8;

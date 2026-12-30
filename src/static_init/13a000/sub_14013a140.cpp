@@ -9,7 +9,7 @@ namespace {
 struct Struct_14013a140_str {
     char* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long size;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_14013a140_str) == 0x20, "Struct_14013a140_str layout");
@@ -24,7 +24,7 @@ extern "C" long long sub_14013a140(Struct_14013a140_str* str, const unsigned cha
   } while (set[n] != 0);
   const char* data = (char*)str;
   if ((u64)str->unk18 >= 0x10) data = (const char*)str->unk00;
-  u64 size = (u64)str->unk10;
+  u64 size = (u64)str->size;
   if (n != 0 && pos < size) {
     char table[256];
     crt_memset(table, 0, 0x100);

@@ -18,9 +18,9 @@ namespace {
 struct Struct_140a44bb0_item {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int count;                 // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    int formId;                          // 14  src: GUESS (low)
     int unk18;                          // 18
     char unk1C;                         // 1C
     unsigned char _pad_1D[0x3];
@@ -77,10 +77,10 @@ extern "C" char sub_140a44bb0(volatile int* owner /* src: GUESS (low) */, unsign
             int tmpKey;  // src: GUESS (low)
             unsigned* keyPtr = srcName->GetHandle((unsigned*)&tmpKey);  // src: GUESS (low)
             item->unk08 = 0;
-            item->unk0C = count;
+            item->count = count;
             item->unk00 = SkyrimScript_AddItemFunctor_vftable;
             item->unk10 = *keyPtr;
-            item->unk14 = formId;
+            item->formId = formId;
             item->unk18 = extra;
             item->unk1C = flag;
             *(volatile int**)&item->unk20 = owner;

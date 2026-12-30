@@ -59,8 +59,8 @@ namespace {
 // Struct_1406867e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406867e0_entry {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    Struct_1406867e0_entry* unk10;      // 10
+    unsigned long long handler;           // 08  src: GUESS (low)
+    Struct_1406867e0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406867e0_entry) == 0x18, "Struct_1406867e0_entry layout");
 }
@@ -371,15 +371,15 @@ extern "C" void sub_1406867e0(Actor* pathActor /* src: GUESS (low) */, bool rest
                     BSCRC32_CRC_8Bytes(&hash, *qTypePtr);
                     if (AIProcess_ProcessLand_High_static_ptr_2) {
                         Struct_1406867e0_entry* entry = &((Struct_1406867e0_entry*)AIProcess_ProcessLand_High_static_ptr_2)[(hash & (unsigned int)(AIProcess_ProcessLand_High_static_qword - 1))];
-                        if (entry->unk10) {
+                        if (entry->next) {
                             unsigned long long key = *qTypePtr;
                             Opaque_140669920_sentinel* sentinel = (Opaque_140669920_sentinel*)AIProcess_ProcessLand_High_static_ptr;
                             while (entry->unk00 != key) {
-                                entry = entry->unk10;
+                                entry = entry->next;
                                 if ((void*)entry == sentinel)
                                     goto done_lookup;
                             }
-                            BSTDerivedCreator* handler = (BSTDerivedCreator*)entry->unk08;
+                            BSTDerivedCreator* handler = (BSTDerivedCreator*)entry->handler;
                             if (handler)
                                 handler->Destroy(allocatedLoc);
                         }

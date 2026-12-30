@@ -6,10 +6,10 @@
 namespace {
 // Struct_140ea5710_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea5710_a1 {
-    void* unk00;  // 00
+    void* bufferStart;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea5710_a1) == 0x20, "Struct_140ea5710_a1 layout");
 }
@@ -23,7 +23,7 @@ extern "C" __declspec(dllimport) void free(void*);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140ea5710(Struct_140ea5710_a1* target /* src: GUESS (medium) */, unsigned short* Src) {
-    target->unk18 = 7;
+    target->capacity = 7;
     target->unk10 = 0;
     *(unsigned short*)target = 0;
     unsigned long long n = 0xFFFFFFFFFFFFFFFFULL;
@@ -31,11 +31,11 @@ extern "C" char* sub_140ea5710(Struct_140ea5710_a1* target /* src: GUESS (medium
         ++n;
     while (Src[n]);
     _ReadWriteBarrier();
-    unsigned long long cap = target->unk18;
+    unsigned long long cap = target->capacity;
     if (n <= cap) {
         char* bufferStart = (char*)target;
         if (cap >= 8)
-            bufferStart = (char*)target->unk00;
+            bufferStart = (char*)target->bufferStart;
         target->unk10 = n;
         unsigned long long bytes = 2 * n;
         crt_memmove(bufferStart, Src, bytes);
@@ -60,17 +60,17 @@ extern "C" char* sub_140ea5710(Struct_140ea5710_a1* target /* src: GUESS (medium
     else
         buf = (char*)malloc(sz);
     target->unk10 = n;
-    target->unk18 = newCapacity;
+    target->capacity = newCapacity;
     unsigned long long bytes = 2 * n;
     char* nb = buf;
     crt_memcpy(nb, Src, bytes);
     *(unsigned short*)(nb + bytes) = 0;
-    if (cap >= 8 && target->unk00) {
+    if (cap >= 8 && target->bufferStart) {
         if (g_scePad_Shutdown_data)
-            ((void (*)(void*))g_scePad_Shutdown_data)(target->unk00);
+            ((void (*)(void*))g_scePad_Shutdown_data)(target->bufferStart);
         else
-            free(target->unk00);
+            free(target->bufferStart);
     }
-    target->unk00 = nb;
+    target->bufferStart = nb;
     return (char*)target;
 }

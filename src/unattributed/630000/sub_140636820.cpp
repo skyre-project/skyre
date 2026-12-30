@@ -9,7 +9,7 @@ namespace {
 // Struct_140636820_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140636820_cur {
     void* unk00;                        // 00
-    Struct_140636820_cur* unk08;        // 08
+    Struct_140636820_cur* next;        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140636820_cur) == 0x10, "Struct_140636820_cur layout");
 }
@@ -33,8 +33,8 @@ extern "C" void sub_140636820(Struct_140636820_list* list /* src: GUESS (low) */
     Opaque_140636820_result* result;  // src: GUESS (medium)
     if (cur) {
         do {
-            result = (Opaque_140636820_result*)(&cur->unk08);
-            cur = cur->unk08;
+            result = (Opaque_140636820_result*)(&cur->next);
+            cur = cur->next;
             *(void**)result = 0;
             Struct_140636820_cur* head = (Struct_140636820_cur*)list->unk08;  // src: GUESS (medium)
             if (head) {

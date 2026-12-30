@@ -13,7 +13,7 @@ struct Struct_1412209b0_entry {
     char unk00;  // 00
     unsigned char _pad_1[0x7];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    Struct_1412209b0_entry* unk10;      // 10
+    Struct_1412209b0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412209b0_entry) == 0x18, "Struct_1412209b0_entry layout");
 }
@@ -26,7 +26,7 @@ struct Struct_1412209b0_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0xC0];
-    void* unkE0;  // E0
+    void* buckets;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412209b0_table) == 0xE8, "Struct_1412209b0_table layout");
 }
@@ -40,14 +40,14 @@ extern "C" unsigned char sub_1412209b0(char key /* src: GUESS (high) */, Opaque_
     Struct_1412209b0_table* table = (Struct_1412209b0_table*)QRegisteredArbiterTypesMap();  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_GenerateCRC_e2510(&hash, &keyByte, 1);
-    char* buckets = (char*)table->unkE0;  // src: GUESS (medium)
+    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     unsigned char result = 0;  // src: GUESS (high)
     if (buckets) {
         Struct_1412209b0_entry* entry = (Struct_1412209b0_entry*)(buckets + 0x18 * (hash & (unsigned)(table->unk0C - 1)));  // src: GUESS (medium)
-        if (entry->unk10) {
+        if (entry->next) {
             // bucket entries are 0x18 bytes: key at +0, value at +8, chain link at +0x10
             while (entry->unk00 != keyByte) {
-                entry = entry->unk10;
+                entry = entry->next;
                 if ((char*)entry == (char*)table->unk18)
                     return 0;
             }

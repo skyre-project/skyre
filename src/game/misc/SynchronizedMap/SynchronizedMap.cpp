@@ -113,9 +113,9 @@ namespace {
 // Struct_140fc4880_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc4880_cursor {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* bucketFirst;                        // 08  src: GUESS (low)
+    void* bucketSecond;                        // 10  src: GUESS (low)
+    void* bucketThird;                        // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
@@ -331,9 +331,9 @@ void* SynchronizedMap::CreateBucketIterator(unsigned bucketIndex /* src: GUESS (
         cursor->unk28 = 0;
         cursor->unk30 = 0;
         cursor->unk00 = this;
-        cursor->unk08 = bucketFirst;
-        cursor->unk10 = bucketSecond;
-        cursor->unk18 = bucketThird;
+        cursor->bucketFirst = bucketFirst;
+        cursor->bucketSecond = bucketSecond;
+        cursor->bucketThird = bucketThird;
         cursor->unk20 = 0;
         cursor->unk38 = 0;
         cursor->unk40 = 0;

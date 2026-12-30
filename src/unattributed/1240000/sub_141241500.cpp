@@ -20,8 +20,8 @@ struct Struct_141241500_self {
     void* unk20;                        // 20
     void* unk28;                        // 28
     void* unk30;                        // 30
-    float unk38;                        // 38
-    float unk3C;                        // 3C
+    float weight;                        // 38  src: GUESS (low)
+    float scaled;                        // 3C  src: GUESS (low)
     void* unk40;                        // 40
 };
 static_assert(sizeof(Struct_141241500_self) == 0x48, "Struct_141241500_self layout");
@@ -33,10 +33,10 @@ extern "C" void* sub_141241500(Struct_141241500_self* self /* src: GUESS (high) 
     BSScrapArray_ctor_436f0(self, 0x20);  // src: GUESS (low)
     self->unk30 = last;
     self->unk20 = source;
-    self->unk38 = weight;
+    self->weight = weight;
     self->unk28 = extra;
     float scaled = fMaxDistanceFromNavmeshMult_Pathfinding * scale;  // src: GUESS (medium) scale times global constant
     self->unk40 = target;
-    self->unk3C = scaled;
+    self->scaled = scaled;
     return self;  // src: GUESS (low)
 }

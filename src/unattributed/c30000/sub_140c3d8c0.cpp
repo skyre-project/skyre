@@ -120,10 +120,10 @@ struct Struct_140c3d8c0_obj {
     unsigned char unk86;  // 86
     unsigned char _pad_87[0x9];
     char* unk90;                        // 90
-    int unk98;                          // 98
+    int nAnims;                          // 98  src: GUESS (low)
     unsigned char _pad_9C[0x14];
     char* unkB0;                        // B0
-    unsigned int unkB8;                 // B8
+    unsigned int nTrig;                 // B8  src: GUESS (low)
     unsigned char _pad_BC[0x4];
     float unkC0;  // C0
     unsigned char _pad_C4[0xC];
@@ -560,8 +560,8 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 pb.p = nullptr;
                 *(uint32_t*)&pb.len = 0;
                 BShkbUtils_BuildNodePath(entry->unk60, &obj->unk38, pb.buf);
-                uint32_t nTrig = obj->unkB8;
-                int nAnims = obj->unk98;
+                uint32_t nTrig = obj->nTrig;
+                int nAnims = obj->nAnims;
                 if (((int)hkbStateMachine_getStateIndex((char*)obj, obj->unk80, 0) < nAnims &&
                      (nTrig != 0 || obj->unk86 > 1 || obj->unk68 != obj->unk80)) ||
                     bAlwaysSaveAllInfo_Animation[0] != 0) {
@@ -651,7 +651,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                         BSFixedString_assign_b11e0(&tr.s1, EmptyStatic());
 
                         long long bi = (int16_t)hkbStateMachine_getStateIndex((char*)obj, te->unk1C, 0);
-                        if ((int)bi >= 0 && (int)bi < obj->unk98) {
+                        if ((int)bi >= 0 && (int)bi < obj->nAnims) {
                             char* tmp;
                             FsInit(&tmp, NameAt((char*)obj, bi));
                             BSFixedString_assign_b11e0(&tr.s1, &tmp);

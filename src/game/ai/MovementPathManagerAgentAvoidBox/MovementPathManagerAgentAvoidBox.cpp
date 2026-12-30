@@ -145,10 +145,10 @@ namespace {
 struct Struct_14122f740_a1 {
     Struct_14122f740_unk00* unk00;  // 00
     unsigned char _pad_8[0x14];
-    float unk1C;  // 1C
+    float deceleration;  // 1C  src: GUESS (low)
     unsigned char _pad_20[0x58];
     unsigned char unk78[0x10];          // 78
-    void* unk88;                        // 88
+    void* path;                        // 88  src: GUESS (low)
     bool unk90;                         // 90
     unsigned char _pad_91[0x7];
 };
@@ -420,15 +420,15 @@ long long MovementPathManagerAgentAvoidBox::SetNewPath(void** agentPtr /* src: G
             deceleration = ((IMovementParameters*)parameters)->GetDeceleration();
         else
             deceleration = 2.0f;
-        pathManager->unk1C = deceleration;
+        pathManager->deceleration = deceleration;
         pathManager->unk90 = (((Struct_14122f740_agentPtr*)(*agentPtr))->unkD0 & 0xc) != 8;
         result = (long long)(*agentPtr);
         Struct_14122f740_v8* newPath = (Struct_14122f740_v8*)((Struct_14122f740_agentPtr*)(*agentPtr))->unkC8;
-        Struct_14122f740_v9* unk88 = (Struct_14122f740_v9*)pathManager->unk88;
+        Struct_14122f740_v9* unk88 = (Struct_14122f740_v9*)pathManager->path;
         if ((char*)newPath != (char*)unk88) {
             if (newPath)
                 _InterlockedIncrement((volatile long*)&newPath->unk08);
-            pathManager->unk88 = newPath;
+            pathManager->path = newPath;
             if (unk88) {
                 unsigned r = _InterlockedExchangeAdd((volatile long*)&unk88->unk08, -1);
                 result = r;

@@ -10,7 +10,7 @@ struct Opaque_140f08950_tableData;
 namespace {
 // Struct_140f08950_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f08950_entries {
-    void* unk00;  // 00
+    void* tableData;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
 };
@@ -28,8 +28,8 @@ extern "C" char sub_140f08950(Struct_140f08950_entries* table /* src: GUESS (med
         size_t entryOffset = 0;  // src: GUESS (medium)
         for (;;) {
             size_t tableCount = table->unk0C;  // src: GUESS (medium)
-            const Opaque_140f08950_tableData* tableData = (Opaque_140f08950_tableData*)table->unk00;  // src: GUESS (medium)
-            unsigned short key = *(unsigned short*)((char*)entries->unk00 + entryOffset);  // src: GUESS (medium)
+            const Opaque_140f08950_tableData* tableData = (Opaque_140f08950_tableData*)table->tableData;  // src: GUESS (medium)
+            unsigned short key = *(unsigned short*)((char*)entries->tableData + entryOffset);  // src: GUESS (medium)
             match = (Opaque_140f08950_match*)bsearch(&key, tableData, tableCount, 2, CompareIndices_08a00);
             if (!match)
                 break;

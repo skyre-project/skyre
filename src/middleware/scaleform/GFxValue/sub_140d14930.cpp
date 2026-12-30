@@ -72,7 +72,7 @@ namespace {
 // Struct_140d14930_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d14930_tbl {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long mask;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d14930_tbl) == 0x18, "Struct_140d14930_tbl layout");
@@ -103,7 +103,7 @@ extern "C" void sub_140d14930(GASObject* self, GASStringContext* stringContext, 
     void** unk18 = (void**)&self->unk18;
     Struct_140d14930_tbl* tbl = (Struct_140d14930_tbl*)*unk18;
     if (tbl) {
-        unsigned long long mask = tbl->unk08;
+        unsigned long long mask = tbl->mask;
         unsigned long long k = 0;
         unsigned long long* p = (unsigned long long*)&tbl->unk10;
         do {

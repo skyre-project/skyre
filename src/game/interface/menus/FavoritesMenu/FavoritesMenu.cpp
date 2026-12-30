@@ -110,7 +110,7 @@ namespace {
 // Struct_14092cda0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092cda0_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char flagOld;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14092cda0_self) == 0x41, "Struct_14092cda0_self layout");
 }
@@ -252,7 +252,7 @@ namespace {
 // Struct_14092d0d0_boundForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092d0d0_boundForm {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14092d0d0_boundForm) == 0x1B, "Struct_14092d0d0_boundForm layout");
 }
@@ -356,7 +356,7 @@ struct Struct_14092ccd0_arg {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    double unk10;  // 10
+    double selection;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14092ccd0_arg) == 0x18, "Struct_14092ccd0_arg layout");
 }
@@ -499,7 +499,7 @@ bool FavoritesMenu::CanProcess(void* event /* src: GUESS (medium) */) {
 unsigned int FavoritesMenu::ProcessButton(char* params /* src: GUESS (medium) */) {
     SKD_FN(14092cda0);
     Struct_14092cda0_self* self /* src: GUESS (medium) */ = (Struct_14092cda0_self*)this;
-    unsigned char flagOld = self->unk40;  // src: GUESS (medium) original flag, returned unchanged
+    unsigned char flagOld = self->flagOld;  // src: GUESS (medium) original flag, returned unchanged
     if (!flagOld) {
         if (((Struct_14092cda0_params*)params)->unk28 == 0.0f)
             goto L6;
@@ -517,13 +517,13 @@ L5:
 L6:
     if (0.0f > ((Struct_14092cda0_params*)params)->unk2C)
         return (unsigned int)(unsigned char)(flagOld);
-    self->unk40 = 0;
+    self->flagOld = 0;
     return (unsigned int)(unsigned char)(flagOld);
 L9: {
     Opaque_14092cda0_subobj* subobj = (Opaque_14092cda0_subobj*)(*(void* (**)(void*))(*(char**)params + 0x10))(params);  // src: GUESS (low) sub-object from vtable slot 2
     unsigned char subFlag = GetUserEventIndex(subobj);  // src: GUESS (low) value returned by sub-object query
     FavoritesMenu_AssignHotkey((char*)self - 0x30, subFlag);
-    self->unk40 = 1;
+    self->flagOld = 1;
     return (unsigned int)(unsigned char)(flagOld);
 }
 }
@@ -610,7 +610,7 @@ bool FavoritesMenu::UseHotkeyItem(unsigned char hotkeySlot /* src: GUESS (medium
         ((void (*)(char* a))MagicFavorites_ValidateFavorites)((*(char**)&g_pMagicFavorites));
         Struct_14092d0d0_boundForm* boundForm = (Struct_14092d0d0_boundForm*)sub_1409512c0((*(char**)&g_pMagicFavorites), (char*)(uintptr_t)hotkeySlot);  // src: GUESS (medium)
         if (boundForm) {
-            unsigned char formType = boundForm->unk1A;  // src: GUESS (high)
+            unsigned char formType = boundForm->formType;  // src: GUESS (high)
             if (formType == 0x16) {
                 if (equipSlot) {
                     ActorEquipManager_EquipSpell(ActorEquipManager_pInstance, (*(char**)&g_pPlayer), boundForm, equipSlot);
@@ -751,7 +751,7 @@ void FavoritesMenu::ItemSelect() {
     if (callbackData->unk30 > 0) {
         Struct_14092ccd0_arg* arg = (Struct_14092ccd0_arg*)callbackData->unk28;  // src: GUESS (medium)
         if ((arg->unk08 & 0x8F) == 3) {
-            double selection = arg->unk10;  // src: GUESS (medium)
+            double selection = arg->selection;  // src: GUESS (medium)
             if (selection == 0.0) {
                 FavoritesMenu* self = (FavoritesMenu*)callbackData->unk18;  // src: GUESS (medium) [retyped self -> FavoritesMenu: GUESS (confidence: medium), read off the code]
                 long long getterResult = ((GetterFn)BGSEquipSlot_GetRightHandSlot)();  // src: GUESS (low)

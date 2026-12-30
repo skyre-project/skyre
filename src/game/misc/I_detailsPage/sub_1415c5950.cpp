@@ -16,7 +16,7 @@ struct Opaque_1415c5950_otherObj;
 namespace {
 // Struct_1415c5950_itemName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c5950_itemName {
-    Struct_1415c5950_itemName* unk00;  // 00
+    Struct_1415c5950_itemName* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -28,9 +28,9 @@ namespace {
 struct Struct_1415c5950_item {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x3C];
-    void* unk40;  // 40
+    void* cbObj;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
-    void* unk58;  // 58
+    void* otherObj;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c5950_item) == 0x60, "Struct_1415c5950_item layout");
 }
@@ -40,7 +40,7 @@ namespace {
 struct Struct_1415c5950_self {
     unsigned char _pad_0[0x60];
     void* unk60;                        // 60
-    void* unk68;                        // 68
+    void* itemName;                        // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c5950_self) == 0x70, "Struct_1415c5950_self layout");
 struct Struct_1415c5950_listener;
@@ -242,7 +242,7 @@ extern "C" void sub_1415c5950(Struct_1415c5950_self* self /* src: GUESS (medium)
     ScopedVec strVec;  // src: GUESS (medium)
     ScopedScrapArray scrap;  // src: GUESS (medium)
 
-    MarketplaceContent_PopulateScrapArray(self->unk68, (ScrapArray*)&scrap);
+    MarketplaceContent_PopulateScrapArray(self->itemName, (ScrapArray*)&scrap);
 
     uint32_t count = scrap.alloc.size;  // src: GUESS (medium)
     if (count) {
@@ -282,13 +282,13 @@ extern "C" void sub_1415c5950(Struct_1415c5950_self* self /* src: GUESS (medium)
     for (uint32_t i = 0; i < g_TESFileContainer_KillAll_BSTArrayBase; ++i) {  // src: GUESS (medium)
         Struct_1415c5950_item* item = (Struct_1415c5950_item*)g_pEntry_3[i];  // src: GUESS (medium)
         if (item->unk00 == 0xB) {
-            Struct_1415c5950_listener* cbObj = (Struct_1415c5950_listener*)item->unk40;  // src: GUESS (medium)
+            Struct_1415c5950_listener* cbObj = (Struct_1415c5950_listener*)item->cbObj;  // src: GUESS (medium)
             if (cbObj) {
                 *(uint32_t*)&vecAddr = 0;
                 int typeId = 0xB;  // src: GUESS (medium)
                 ((void (*)(void*, int*, PtrVec*, u64*))cbObj->unk00->unk10)(cbObj, &typeId, &ptrVec.v, &vecAddr);
             }
-            Opaque_1415c5950_otherObj* otherObj = (Opaque_1415c5950_otherObj*)item->unk58;  // src: GUESS (medium)
+            Opaque_1415c5950_otherObj* otherObj = (Opaque_1415c5950_otherObj*)item->otherObj;  // src: GUESS (medium)
             if (otherObj) {
                 BSPlatform_DispatchEventToHandlers((char*)otherObj, 0xB, (__int64)&ptrVec.v, 0);
             }
@@ -300,9 +300,9 @@ extern "C" void sub_1415c5950(Struct_1415c5950_self* self /* src: GUESS (medium)
         ScopedStdString msg(label);  // src: GUESS (medium)
         std_string_append_14530(msg.buf, " \"", 2);
 
-        const Struct_1415c5950_itemName* itemName = (Struct_1415c5950_itemName*)self->unk68;  // src: GUESS (medium)
+        const Struct_1415c5950_itemName* itemName = (Struct_1415c5950_itemName*)self->itemName;  // src: GUESS (medium)
         if ((const uint64_t)itemName->unk18 >= 0x10) {
-            itemName = itemName->unk00;
+            itemName = itemName->next;
         }
         u64 itemLen = -1;  // src: GUESS (medium)
         do {

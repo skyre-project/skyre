@@ -12,7 +12,7 @@ struct Struct_1413e07b0_self {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x14];
-    long long unk20;                    // 20
+    long long cached;                    // 20  src: GUESS (low)
     unsigned char unk28[0x620];         // 28  src: SHAPE (embedded object: address only)
     unsigned char unk648[0x1790];       // 648  src: SHAPE (embedded object: address only)
     unsigned char unk1DD8[0x50];        // 1DD8  src: SHAPE (embedded object: address only)
@@ -27,7 +27,7 @@ extern "C" char str_141b0cb80[];
 extern "C" char str_141ad2750[];
 
 extern "C" long long* sub_1413e07b0(Struct_1413e07b0_self* self, long long* out) {
-    long long cached = self->unk20;
+    long long cached = self->cached;
     if (cached != 0) {
         out[1] = cached;
         out[0] = (long long)&self->unk28;

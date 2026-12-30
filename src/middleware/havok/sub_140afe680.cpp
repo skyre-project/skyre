@@ -78,7 +78,7 @@ namespace {
 // Struct_140afe680_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afe680_v19 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -89,7 +89,7 @@ namespace {
 // Struct_140afe680_v23: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afe680_v23 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long endCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -157,21 +157,21 @@ extern "C" void* sub_140afe680(Struct_140afe680_a1* sceneCharacters, Opaque_140a
         } while (curIndex <= (int)unk0C);
     }
     Struct_140afe680_v19* monitorStream = (Struct_140afe680_v19*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140afe680_v20* timerCommand = (Struct_140afe680_v20*)monitorStream->unk08;
+    Struct_140afe680_v20* timerCommand = (Struct_140afe680_v20*)monitorStream->timerCommand;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
         timerCommand->unk00 = str_LtgenerateWithSceneModifiers;
         timerCommand->unk08 = __rdtsc();
-        monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     hkbSceneModifierUtils_applySceneModifiers(sceneCharacters, sceneModifiers, numSceneModifier, timestep);
     void* result = TlsGetValue(hkMonitorStream_m_instance);
     Struct_140afe680_v23* endStream = (Struct_140afe680_v23*)result;
-    Struct_140afe680_v24* endCommand = (Struct_140afe680_v24*)endStream->unk08;
+    Struct_140afe680_v24* endCommand = (Struct_140afe680_v24*)endStream->endCommand;
     if ((unsigned long long)endCommand < endStream->unk18) {
         endCommand->unk00 = str_lt;
         result = (void*)__rdtsc();
         endCommand->unk08 = (unsigned)(unsigned long long)result;
-        endStream->unk08 = (unsigned long long)&endCommand->unk10;
+        endStream->endCommand = (unsigned long long)&endCommand->unk10;
     }
     return result;
 }

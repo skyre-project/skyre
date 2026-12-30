@@ -12,7 +12,7 @@ namespace {
 struct Struct_1406b78f0_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406b78f0_list) == 0x18, "Struct_1406b78f0_list layout");
@@ -22,7 +22,7 @@ extern "C" TESModel* TESObjectARMA_GetBipedTESModel_7d040(TESObjectARMA* self, i
 extern "C" char* BSAutoQueuedResourceCollection_arrow_b3120(void* self);  // 1401b3120: BGSProjectile::GetOrCreateModelHandle
 
 extern "C" long long sub_1406b78f0(Struct_1406b78f0_list* list /* src: GUESS (low) */, clib::BSTArray<void>* ctx /* src: GUESS (low) */) {
-    unsigned count = list->unk10;  // src: GUESS (medium) entry count at +0x10
+    unsigned count = list->count;  // src: GUESS (medium) entry count at +0x10
     if (!count)
         return 1;
     void** cur = (void**)list->unk00;  // src: GUESS (medium) entry array at +0

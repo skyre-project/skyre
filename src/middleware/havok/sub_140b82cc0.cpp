@@ -79,7 +79,7 @@ namespace {
 struct Struct_140b82cc0_other {
     unsigned char _pad_0[0x110];
     void* unk110;                       // 110
-    int unk118;                         // 118
+    int count;                         // 118  src: GUESS (low)
     unsigned char _pad_11C[0x4];
 };
 static_assert(sizeof(Struct_140b82cc0_other) == 0x120, "Struct_140b82cc0_other layout");
@@ -115,11 +115,11 @@ extern "C" long long sub_140b82cc0(hkpConstraintInstance* self) {
     int k = 1 - rec->whoIsMaster;
     Struct_140b82cc0_other* other = (Struct_140b82cc0_other*)((char**)(((unsigned char*)&rec->entities[0])))[(long long)k];
     long long* tab = (long long*)other->unk110;
-    int cnt = other->unk118;
+    int cnt = other->count;
     cnt = cnt - 1;
     Struct_140b82cc0_last* last = (Struct_140b82cc0_last*)tab[(long long)cnt];
     tab[slot] = (long long)last;
-    --other->unk118;
+    --other->count;
     last->unk60->unk3A = slot;
     char* payload = (char*)(long long)rec->runtime;
     Struct_140b82cc0_mine* mine = (Struct_140b82cc0_mine*)((char**)(((unsigned char*)&rec->entities[0])))[rec->whoIsMaster];

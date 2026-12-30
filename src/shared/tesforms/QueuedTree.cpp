@@ -25,7 +25,7 @@ struct Struct_14043e4f0_targetRef;
 namespace {
 // Struct_14043e4f0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043e4f0_holder {
-    Struct_14043e4f0_targetRef* unk00;  // 00
+    Struct_14043e4f0_targetRef* targetRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043e4f0_holder) == 0x8, "Struct_14043e4f0_holder layout");
 }
@@ -78,7 +78,7 @@ unsigned char QueuedTree::InitializeSkinnedTree(BSTreeNode* self /* src: GUESS (
     Struct_14043e4f0_targetRef* targetRef = 0;  // src: GUESS (medium) (candidate target from holder chain)
     if (self) {
         Struct_14043e4f0_holder* holder = (Struct_14043e4f0_holder*)self->children.data;  // src: GUESS (medium)
-        targetRef = holder->unk00;
+        targetRef = holder->targetRef;
     }
     if (self->switchNode == nullptr) {
         if (targetRef) {

@@ -21,7 +21,7 @@ namespace {
 // Struct_140bec540_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bec540_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* flagPtr;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bec540_entry) == 0x10, "Struct_140bec540_entry layout");
 }
@@ -92,7 +92,7 @@ extern "C" char sub_140bec540(Struct_140bca010* key /* src: GUESS (medium) */,
         }
         useFallback = entry == 0;
         if (entry) {
-            unsigned int* flagPtr = (unsigned int*)entry->unk08;  // src: GUESS (medium)
+            unsigned int* flagPtr = (unsigned int*)entry->flagPtr;  // src: GUESS (medium)
             if (flagPtr) {
                 *outBool = *flagPtr != 0;
                 result = 1;

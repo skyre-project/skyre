@@ -35,7 +35,7 @@ struct Struct_141515780_parent {
     unsigned char _pad_120[0x2];
     unsigned short unk122;  // 122
     unsigned char _pad_124[0x8];
-    int unk12C;  // 12C
+    int index;  // 12C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141515780_parent) == 0x130, "Struct_141515780_parent layout");
 }
@@ -48,7 +48,7 @@ extern "C" char sub_141515780(Struct_141515780_self* self /* src: GUESS (medium)
     if (parent && !flagBit) {
         if ((char*)(*(void* (**)(void*))(parent->unk00)->unk10)(parent) != NiSwitchNode_ms_RTTI)
             return sub_141515780((Struct_141515780_self*)parent);
-        int index = parent->unk12C;  // src: GUESS (medium)
+        int index = parent->index;  // src: GUESS (medium)
         char* entry;  // src: GUESS (medium)
         // out-of-range index yields no entry
         if (index < 0 || index >= (int)parent->unk122)

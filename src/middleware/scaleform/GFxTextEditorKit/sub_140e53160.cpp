@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140e53160_ref) == 0xC, "Struct_140e53160_ref layout"
 namespace {
 // Struct_140e53160_span: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e53160_span {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long spanPtr;           // 00  src: GUESS (low)
+    unsigned long long spanLength;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e53160_span) == 0x10, "Struct_140e53160_span layout");
 }
@@ -80,11 +80,11 @@ extern "C" unsigned long long sub_140e53160(GFxTextEditorKit* self /* src: GUESS
         return result;
     } else {
         Struct_140e53160_span* span = (Struct_140e53160_span*)sub_140d94150((char*)stream);  // src: GUESS (low)
-        if (span->unk08) {
+        if (span->spanLength) {
             *(unsigned short*)&self->Flags &= (unsigned short)~0x40u;
             char* defaultName = str_Empty_15;  // src: GUESS (low)
-            unsigned long long spanLen = span->unk08;  // src: GUESS (low)
-            char* spanPtr = (char*)span->unk00;  // src: GUESS (low)
+            unsigned long long spanLen = span->spanLength;  // src: GUESS (low)
+            char* spanPtr = (char*)span->spanPtr;  // src: GUESS (low)
             char* queue = (char*)*(Struct_140e51400**)&self->pDocView;  // src: GUESS (low)
             if (minOffset == maxOffset) {
                 buf3b[2] = spanLen;

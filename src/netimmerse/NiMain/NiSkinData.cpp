@@ -64,8 +64,8 @@ struct Struct_140f0d710_bone {
     float unk3C;                        // 3C
     unsigned int unk40;                 // 40
     unsigned char _pad_44[0x4];
-    unsigned long long unk48;           // 48
-    unsigned short unk50;               // 50
+    unsigned long long weights;           // 48  src: GUESS (low)
+    unsigned short numVerts;               // 50  src: GUESS (low)
     unsigned char _pad_52[0x6];
 };
 static_assert(sizeof(Struct_140f0d710_bone) == 0x58, "Struct_140f0d710_bone layout");
@@ -110,7 +110,7 @@ namespace {
 struct Struct_140f0db80_entry {
     unsigned char _pad_0[0x34];
     unsigned char unk34[0x14];          // 34
-    void* unk48;                        // 48
+    void* weights;                        // 48  src: GUESS (low)
     unsigned short unk50;               // 50
     unsigned char _pad_52[0x6];
 };
@@ -127,7 +127,7 @@ struct Struct_140f0dd70_selfBone {
     float unk40;                        // 40
     unsigned char _pad_44[0x4];
     void* unk48;                        // 48
-    unsigned short unk50;               // 50
+    unsigned short keyCount;               // 50  src: GUESS (low)
     unsigned char _pad_52[0x6];
 };
 static_assert(sizeof(Struct_140f0dd70_selfBone) == 0x58, "Struct_140f0dd70_selfBone layout");
@@ -299,8 +299,8 @@ void NiSkinData::LoadBinary(NiStream* strm /* src: GUESS (high) */) {
             bone->unk38 = g_HighProcessData_ctor_float;
             bone->unk3C = g_HighProcessData_ctor_float_2;
             bone->unk40 = 0;
-            bone->unk48 = 0;
-            bone->unk50 = 0;
+            bone->weights = 0;
+            bone->numVerts = 0;
             bone->unk30 = 0;
             memcpy(bone, g_TESObjectBOOK_Activate_vector, 16);
             memcpy(((Struct_140f0d710_bone_2*)bone)->unk10, (char*)&((Struct_140f0d710_DAT_14331c480*)g_TESObjectBOOK_Activate_vector)->unk10[0], 16);
@@ -329,9 +329,9 @@ void NiSkinData::LoadBinary(NiStream* strm /* src: GUESS (high) */) {
         Struct_140f0d710_bone* bone = (Struct_140f0d710_bone*)((Struct_140f0d710_boneData_el*)this->boneData)[(unsigned long long)boneIdx].unk00;  // src: GUESS (low)
         NiTransform_LoadBinary_f5d50(bone, strm);  // src: GUESS (low)
         NiBound_LoadBinary(&bone->unk34, strm);  // src: GUESS (low)
-        ReadN((char*)strm, &bone->unk50, 2, &info);
+        ReadN((char*)strm, &bone->numVerts, 2, &info);
         if (hasVertexWeights) {
-            unsigned long long numVerts = bone->unk50;  // src: GUESS (high) numVertices at E+0x50
+            unsigned long long numVerts = bone->numVerts;  // src: GUESS (high) numVertices at E+0x50
             info = numVerts;
             char* weights = (char*)Alloc(numVerts * 8);  // src: GUESS (high) VertexWeight[numVertices]
             info = (unsigned long long)weights;
@@ -341,14 +341,14 @@ void NiSkinData::LoadBinary(NiStream* strm /* src: GUESS (high) */) {
                     vw->unk04 = 0;
                 }
             }
-            *(char**)&bone->unk48 = weights;
-            for (unsigned wIdx = 0; wIdx < bone->unk50; ++wIdx) {
-                Struct_140f0d710_vw* vw = &((Struct_140f0d710_vw*)bone->unk48)[(unsigned long long)wIdx];  // src: GUESS (low)
+            *(char**)&bone->weights = weights;
+            for (unsigned wIdx = 0; wIdx < bone->numVerts; ++wIdx) {
+                Struct_140f0d710_vw* vw = &((Struct_140f0d710_vw*)bone->weights)[(unsigned long long)wIdx];  // src: GUESS (low)
                 ReadN((char*)strm, vw, 2, &info);
                 ReadN((char*)strm, &vw->unk04, 4, &info);
             }
         } else {
-            bone->unk48 = 0;
+            bone->weights = 0;
         }
     }
 }
@@ -394,7 +394,7 @@ long long NiSkinData::SaveBinary_140f0db80(NiStream* stream) {
                 unsigned int j = 0;  // src: GUESS (medium)
                 if (entry->unk50) {
                     do {
-                        char* weights = (char*)entry->unk48;  // src: GUESS (medium)
+                        char* weights = (char*)entry->weights;  // src: GUESS (medium)
                         NiBinaryStream* archive4 = stream->oStr;  // src: GUESS (medium)
                         tag = 2;
                         Struct_140f0db80_weight* weight = (Struct_140f0db80_weight*)(weights + 8LL * j);  // src: GUESS (medium)
@@ -440,8 +440,8 @@ bool NiSkinData::IsEqual(NiObject* object) {
                     break;
                 if (objBone->unk40 != selfBone->unk40)
                     break;
-                unsigned short keyCount = selfBone->unk50;  // src: GUESS (low) sub-array count
-                if (keyCount != objBone->unk50)
+                unsigned short keyCount = selfBone->keyCount;  // src: GUESS (low) sub-array count
+                if (keyCount != objBone->keyCount)
                     break;
                 unsigned int keyIndex = 0;  // src: GUESS (medium) loop index over sub-array
                 if (keyCount) {

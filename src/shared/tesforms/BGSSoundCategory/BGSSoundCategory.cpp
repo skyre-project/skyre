@@ -67,7 +67,7 @@ namespace {
 // Struct_140329640_outData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140329640_outData {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int volumeMult;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140329640_outData) == 0x28, "Struct_140329640_outData layout");
@@ -135,7 +135,7 @@ namespace {
 // Struct_140329a30_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140329a30_base {
     unsigned char _pad_0[0x10];
-    Struct_140329820_child* unk10;      // 10
+    Struct_140329820_child* linked;      // 10  src: GUESS (low)
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
 };
@@ -384,7 +384,7 @@ long long BGSSoundCategory::InitItemImpl_140329640() {
             Struct_140329640_outData* outData = 0;  // src: GUESS (low)
             if (GetSliderSettingFor(formIDCopy, (void**)&outData)) {
                 if (outData)
-                    *(unsigned int*)&this->volumeMult = outData->unk20;
+                    *(unsigned int*)&this->volumeMult = outData->volumeMult;
             } else {
                 // No resolved entry: fall back to the default menu value scaled by the global factor.
                 float menuValue = (float)this->defaultMenuValue * kFloat_1p525902em5;  // src: GUESS (medium)
@@ -488,7 +488,7 @@ bool BGSSoundCategory::CategoryMute_140329a30() {
     BSISoundCategory* self = (BSISoundCategory*)(void*)this;
     Struct_140329a30_base* base = (Struct_140329a30_base*)self;  // src: GUESS (medium) raw byte view of self; offsets don't match BGSSoundCategory members
     if (!(base->unk18 & 1)) {
-        Struct_140329820_child* linked = base->unk10;  // src: GUESS (low) pointer stored at +0x10
+        Struct_140329820_child* linked = base->linked;  // src: GUESS (low) pointer stored at +0x10
         if (!linked)
             return false;
         if (!(*(unsigned char (**)(void*))(linked->unk30)->unk50)(&linked->unk30))  // src: GUESS (low) vslot 0x50 = slot 0x0A

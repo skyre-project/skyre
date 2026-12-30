@@ -7,7 +7,7 @@
 namespace {
 // Struct_1413e10d0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is HttpResponse, field names from there)
 struct Struct_1413e10d0_a1 {
-    unsigned long long unk00;  // 00
+    unsigned long long reqId;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int status;  // 0C
     unsigned char _pad_10[0x218];
@@ -85,7 +85,7 @@ struct JsonLogBuf {
 }  // namespace
 
 extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* request /* src: GUESS (medium) */, unsigned long long* textMembers /* src: GUESS (medium) */, unsigned long long* listMembers /* src: GUESS (medium) */) {
-    unsigned long long reqId = request->unk00;
+    unsigned long long reqId = request->reqId;
     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
             bnet_Log_BDK_Network_f8170((void*)1, "Response received (%llu): HTTP %d", reqId, request->status);
@@ -155,7 +155,7 @@ extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* request /* src: GUESS (medium
 
     if (request->unk1E28 != nullptr) {
         if (isJson) {
-            unsigned long long id = request->unk00;
+            unsigned long long id = request->reqId;
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) > 0 && (*textMembers != 0 || *listMembers != 0)) {
                 JsonLogBuf jbuf;
                 jbuf.len = 0;

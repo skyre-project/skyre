@@ -45,7 +45,7 @@ namespace {
 struct Struct_14123d430_bufA {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int capA;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -101,7 +101,7 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
 
     {
         unsigned countA = bufA->unk18;  // src: GUESS (medium) element count
-        unsigned capA = bufA->unk10;  // src: GUESS (medium) capacity
+        unsigned capA = bufA->capA;  // src: GUESS (medium) capacity
         unsigned needA = countA + 0x20;  // src: GUESS (medium) required capacity
         if (needA > capA) {
             Src = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -124,7 +124,7 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
         do {
             allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             allocArgs[1] = bufA;
-            unsigned slotA = BSTArrayBase_AddUninitialized(&bufA->unk18, (IAllocatorFunctor*)allocArgs, bufA->unk10, 0x10);  // src: GUESS (medium) slot index
+            unsigned slotA = BSTArrayBase_AddUninitialized(&bufA->unk18, (IAllocatorFunctor*)allocArgs, bufA->capA, 0x10);  // src: GUESS (medium) slot index
             allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (slotA != 0xFFFFFFFFu) {
                 Struct_14123d430_dst* dst = &((Struct_14123d430_dst*)bufA->unk08)[slotA];  // src: GUESS (medium) destination element

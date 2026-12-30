@@ -7,7 +7,7 @@ namespace {
 // Struct_1401a43c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a43c0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a43c0_entry) == 0x10, "Struct_1401a43c0_entry layout");
 }
@@ -44,7 +44,7 @@ extern "C" unsigned int sub_1401a43c0(Opaque_1401a43c0_ctx* ctx /* src: GUESS (l
                 Struct_1401a43c0_entry* entry = (Struct_1401a43c0_entry*)(*(void* (**)(void*))(*(char**)child + 0x10))(child);  // src: GUESS (medium)
                 if (entry) {
                     while ((char*)entry != NiLight_ms_RTTI) {
-                        entry = (Struct_1401a43c0_entry*)entry->unk08;
+                        entry = (Struct_1401a43c0_entry*)entry->next;
                         if (!entry)
                             goto LABEL_12;
                     }

@@ -28,7 +28,7 @@ namespace {
 // Struct_14035a810_scriptRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035a810_scriptRef {
     unsigned char _pad_0[0x24];
-    unsigned char unk24;  // 24
+    unsigned char stateByte;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14035a810_scriptRef) == 0x25, "Struct_14035a810_scriptRef layout");
 }
@@ -68,7 +68,7 @@ extern "C" char sub_14035a810(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
             if (scriptRef) {
                 long long packageBase = (long long)actor->GetPackageSetAsPcurrent();  // src: GUESS (low) (package of actor)
                 if (packageBase == (long long)scriptRef || (long long)ExtraDataList_GetPackageExtra((char*)actor + 0x70) == (long long)scriptRef) {
-                    unsigned char stateByte = scriptRef->unk24;  // src: GUESS (medium) (state switch value)
+                    unsigned char stateByte = scriptRef->stateByte;  // src: GUESS (medium) (state switch value)
                     if (stateByte == 2) {
                         TESPackage_SetWaiting(scriptRef, 0);
                         AIProcess_SetProcedureIndexRunning(actor->currentProcess, 3);

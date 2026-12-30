@@ -74,9 +74,9 @@ namespace {
 // Struct_140d68190_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d68190_self {
     unsigned char _pad_0[0x68];
-    void* unk68;                        // 68
+    void* logPtr;                        // 68  src: GUESS (low)
     void* unk70;                        // 70
-    int unk78;                          // 78
+    int count;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x18];
     unsigned char unk94;  // 94
     unsigned char _pad_95[0x3];
@@ -226,7 +226,7 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
     if (newArr) {
         Struct_140d68190_fn* fn = (Struct_140d68190_fn*)fnRef.fn;
         char* envPtr = (char*)(*(void**)&fnCall->Env);
-        char* logPtr = (char*)self->unk68;
+        char* logPtr = (char*)self->logPtr;
 
         SortFunctor sf;
         sf.thisPtr = (char*)((Struct_140d68190_ctx*)newArr)->unk20;
@@ -245,12 +245,12 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
         sf.log = logPtr;
 
         if (flags & 8) {
-            int64_t count = self->unk78;
+            int64_t count = self->count;
             TempArray pairs = {nullptr, 0, 0};
             GArrayDataBase_int_Reserve(&pairs, &pairs, (uint64_t)count + ((uint64_t)count >> 2));
             int idx = 0;
             pairs.size = count;
-            if (self->unk78 > 0) {
+            if (self->count > 0) {
                 ArrayPair* p = (ArrayPair*)pairs.data;
                 int64_t off = 0;
                 do {
@@ -259,7 +259,7 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                     ++p;
                     ++idx;
                     p[-1].val = *(void**)((char*)self->unk70 + off - 8);
-                } while (idx < self->unk78);
+                } while (idx < self->count);
             }
             if (!G_QuickSortSlicedSafe_GArray_IndexedValue_GASArraySortOnFunctor(&pairs, 0, count, &sf)) {
                 GASEnvironment_LogScriptError((char*)(*(void**)&fnCall->Env), "Error at Array.sort: sorting failed, check your sort functor\n");
@@ -287,7 +287,7 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
             }
         INDEXED_POPULATE:
             int j = 0;
-            if (self->unk78 > 0) {
+            if (self->count > 0) {
                 ArrayPair* cur = pData;
                 do {
                     int curIdx = cur->idx;
@@ -318,7 +318,7 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                     GASValue_dtor((char*)&v);
                     ++j;
                     ++cur;
-                } while (j < self->unk78);
+                } while (j < self->count);
             }
             GASValue_SetAsObject((char*)(*(int64_t*)&fnCall->Result), (char*)newArr);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, pairs.data);
